@@ -1,0 +1,88 @@
+# The tram
+
+The campaign's tram: one small, rigid, battery-powered car, drawn so that every poster, page and model shows the same vehicle. This folder holds its paint definitions, its flat drawings and a 3D viewer. This file says how the car looks, why, and how to change it.
+
+It is a campaign illustration, not an engineering design. The size and wheel positions follow a real vehicle; everything else is styling.
+
+The shape and the two liveries are settled. Don't change them, and don't bring back anything listed as rejected, unless asked. When a new choice is made, write it into the section it belongs to, with its reason.
+
+## Shape
+
+- **Size.** The published dimensions of the Coventry Very Light Rail vehicle: 11.0 m long, 2.637 m wide and 3.165 m tall, with two bogies 7.6 m apart. Sources are in `docs/facts/comparables.md`.
+- **Proportions.** These make the car read as small, as much as its size does. Windows are tall and panoramic, two between the doors, like the Coventry car. More and smaller windows, a high sill or over-tall doors make it look like a longer vehicle.
+- **Nose.** Rounded and sloped, with cab glass that wraps toward it. A flat face looked boxy, and a rounded but upright nose was also rejected.
+- **Headlight.** One, at the centre of each nose, not two. California's rule for light rail vehicles asks for "a headlight or headlights", so one is allowed. The rule is sourced in `docs/facts/bay-area-today.md`.
+- **Other lamps.** Slim red and amber lamps at the outer corners of each nose. The car runs in both directions, so each end is sometimes the rear and needs tail and stop lamps.
+- **Roll sign.** It reads FOURTH STREET. A modern car would use a display behind the windscreen; the roll sign is a deliberate retro touch.
+- **No marks.** No fleet number, which would confuse people, no operator panel and no agency marks.
+- **Details for believability.** Body skirts over the wheels, a low roof fairing with a charging contact, and a dark bumper strip with a tow hatch.
+
+## Liveries
+
+Two are kept. Both have cream above the belt line and a charcoal roof.
+
+- **Bow-tie.** Teal below, with an ochre belt line and a cream bow-tie on each nose, meeting at the headlight. Its outer points wrap onto the sides. It is the modern update of East Bay Street Railways car 352.
+- **Hillside.** Dark green below, with a khaki belt line and one line of brick-red squares at headlight height. The squares run round the whole car, broken only by the doors and lamps, with two either side of each headlight. No bow-tie. The colors come from Berkeley Arts & Crafts revival poster lettering.
+
+Rejected:
+
+- **A livery that copies current AC Transit buses.** The precedent is Oakland's bus rapid transit line, which has its own brand and livery and not AC Transit's.
+- **Orange, after the Key System's transbay trains.**
+- **The Key System's key logo or name as branding on the car.** AC Transit took over the Key System and would probably own a new tram line, but using that identity uninvited would be presumptuous and could only create ill will. This is about branding only. Writing about the Key System as history is fine anywhere, and so is showing historical material that carries the key logo, such as an old photo or timetable.
+
+### Adding or changing a livery
+
+Each livery is an entry in `liveries.json`:
+
+- `name` — the label on the viewer's button
+- `lower` — body color below the belt line
+- `door` — door frame color, a darker shade of `lower`
+- `stripe` — the thin belt line
+- `bowtie` — true for the cream bow-tie on each nose
+- `squares` — true for the belt of brick squares round the car
+
+Every color is a reference to a token in `style/colors.tokens.json`, such as `{color.livery.bay-teal}`. Add a new color there first. A livery that needs a new kind of marking needs code in both `build.py` and `viewer/template.html`.
+
+## Making a change
+
+`build.py` builds the drawings and the viewer from three sources: `liveries.json` for paint, its own code for the 2D shape, and `viewer/template.html` for the 3D model and its page. It needs Python 3 and only the standard library.
+
+- Edit a source, then run `python build.py`. Never edit `drawings/` or `viewer/index.html` by hand.
+- Never write a color value in `build.py` or the template. Name the token, such as `{color.lettering.paper}`, and the build swaps in the value.
+- A change to the shape has to be made twice, as the last section explains.
+- Look at the result in both liveries, in the drawings and in the 3D viewer, before calling a change done.
+
+## What is built
+
+- `drawings/tram-<livery>.svg` — front and side views. Each file has two groups, `front` and `side`. They are plain vectors on a transparent background and import into design tools as editable shapes.
+- `viewer/index.html` — the 3D viewer. Open it in a browser. It needs a network connection, because it loads three.js 0.170.0 from the jsDelivr CDN.
+
+## The 3D viewer
+
+Drag to turn the car, scroll or pinch to zoom. Buttons switch livery, jump to preset views, hide the scale figure and save the current view as a PNG.
+
+The model is a flat-colored reference for shape and paint. It is not finished art, and its side and nose outlines are simpler than a real industrial design would be. Use a saved view as the reference for a painted illustration, so that the car stays the same from poster to poster.
+
+The body is one lofted surface, built from a table of heights, half-lengths and half-widths. The paint is drawn flat on a canvas, in metres, with distance round the car across and height above the rail up, and is then wrapped onto the body. That is why markings such as the bow-tie turn the corners of the nose correctly.
+
+## The shape is defined twice
+
+`build.py` draws the 2D views in pixels and `viewer/template.html` builds the 3D model in metres. They share no geometry, so change both and keep them in step.
+
+In the drawings, 30 px is one foot (98.43 px is one metre) and the top of the rail is y=600, so a height in metres is (600 - y) / 98.43. These numbers must agree:
+
+| What | `build.py` | `viewer/template.html` |
+|---|---|---|
+| Top of car | y=289 | fairing top at 3.165 |
+| Roof band starts | y=320 | 2.845 |
+| Belt line | y=498 to 503 | 0.985 to 1.036 |
+| Bumper strip top | y=576 | 0.244 |
+| Window sill and head | y=486, y=338 | 1.158, 2.662 |
+| Doors along the side | x=600 to 740 and 1220 to 1360 | 2.438 to 3.861 either side of centre |
+| Headlight centre | y=540 | 0.61 |
+| Squares | y=532 to 548, 36 px apart | 0.53 to 0.69, 0.366 apart |
+
+## Not yet decided
+
+- Which livery leads.
+- Whether the roll sign should be set in Northbrae. It uses a system font now.

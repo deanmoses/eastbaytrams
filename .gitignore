@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# Photos with no confirmed license. Keep out of the public repo.
+/reference/
+
+# Each Claude session's own checkout, and settings for this machine alone
+.claude/worktrees/
+.claude/settings.local.json
+
+# Left by Wrangler when it is run by hand
+.wrangler/
+node_modules/

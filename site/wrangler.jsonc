@@ -1,0 +1,19 @@
+// The Worker that serves eastbaytrams.org. It has no code: Cloudflare serves the files in public/ as they are, which
+// on the free plan is free and unlimited. site/CLAUDE.md explains publishing.
+{
+    "name": "eastbaytrams-site",
+    // The EastBayTrams account, the same id as in infra/main.tf.
+    "account_id": "cde23353170dc81224d3dcdcc36af9d6",
+    "compatibility_date": "2026-12-26",
+    "assets": {
+        "directory": "./public",
+        // An address that matches no file answers with public/404.html and status 404.
+        "not_found_handling": "404-page"
+    },
+    // The site's only address. Attaching a custom domain has Cloudflare make its DNS record and certificate, so
+    // infra/ holds no record for the bare domain.
+    "routes": [{ "pattern": "eastbaytrams.org", "custom_domain": true }],
+    // No second copy of the site at a workers.dev address, and none per version.
+    "workers_dev": false,
+    "preview_urls": false
+}

@@ -1,0 +1,37 @@
+{
+  "note": "The tram's paint: which color goes where. Every color is a reference to a token in style/colors.tokens.json. build.py reads this file to make the 2D drawings and the 3D viewer page.",
+  "common": {
+    "cream": "{color.livery.car-cream}",
+    "roof": "{color.livery.roof-charcoal}",
+    "fairing": "{color.tram.fairing-grey}",
+    "glass": "{color.tram.window-glass}",
+    "ink": "{color.landscape.foreground-ink}",
+    "valance": "{color.tram.skirt-charcoal}",
+    "lamp": "{color.tram.lamp-glow}",
+    "brick": "{color.lettering.brick-square}",
+    "amber": "{color.landscape.poppy-ochre}",
+    "paper": "{color.lettering.paper}",
+    "grass": "{color.landscape.meadow-green}",
+    "contact": "{color.tram.contact-grey}",
+    "ground": "{color.tram.ground}"
+  },
+  "default": "bowtie",
+  "liveries": {
+    "bowtie": {
+      "name": "Bow-tie",
+      "lower": "{color.livery.bay-teal}",
+      "door": "{color.tram.bay-teal-deep}",
+      "stripe": "{color.landscape.poppy-ochre}",
+      "bowtie": true,
+      "squares": false
+    },
+    "hillside": {
+      "name": "Hillside",
+      "lower": "{color.lettering.letter-green}",
+      "door": "{color.tram.letter-green-deep}",
+      "stripe": "{color.lettering.outline-khaki}",
+      "bowtie": false,
+      "squares": true
+    }
+  }
+}

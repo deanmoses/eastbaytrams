@@ -1,0 +1,27 @@
+#!/bin/sh
+# The checks CI runs, before a push leaves the machine. A push to main publishes the site at once, with CI beside it
+# and not before it, so this is the check that comes before production. Git runs it once `core.hooksPath` is set, as
+# the root CLAUDE.md says. Run it by hand with `.githooks/pre-push origin < /dev/null`.
+#
+# The checks read the working tree, so it must hold exactly what is pushed: no uncommitted changes, and the commit
+# pushed is the one checked out.
+set -e
+
+if ! git diff --quiet HEAD --; then
+    echo "pre-push: commit or discard the uncommitted changes first; the checks read the working tree." >&2
+    exit 1
+fi
+
+HEAD_SHA=$(git rev-parse HEAD)
+while read -r _ local_sha _ _; do
+    case "$local_sha" in
+    *[!0]*) ;;
+    *) continue ;; # a branch being deleted
+    esac
+    if [ "$local_sha" != "$HEAD_SHA" ]; then
+        echo "pre-push: push the commit that is checked out (git push origin HEAD:main), so the checks see it." >&2
+        exit 1
+    fi
+done
+
+exec "$(git rev-parse --show-toplevel)/scripts/check.sh"

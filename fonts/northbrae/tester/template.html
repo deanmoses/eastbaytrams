@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>@@SHORT@@ type tester</title>
+<meta name="claude:search" content="A type tester for @@SHORT@@, a draft capitals-only display font in the Berkeley Arts and Crafts tradition. Type any words onto a sign and see them in the font, with regular and bold weights, size, spacing, color, outline and an alternate kicked A. Also shows the same words at small sizes. Also called a font tester, font preview or specimen page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy&display=swap">
+<style>
+@font-face{font-family:"@@FAMILY@@";src:url(data:font/woff2;base64,@@REGULAR@@) format("woff2");font-weight:400}
+@font-face{font-family:"@@FAMILY@@";src:url(data:font/woff2;base64,@@BOLD@@) format("woff2");font-weight:700}
+:root{color-scheme:light dark;--bg:light-dark({color.livery.car-cream},{color.landscape.foreground-ink});--ink:light-dark({color.landscape.foreground-ink},{color.lettering.paper});--key:light-dark({color.lettering.paper},{color.tram.letter-green-deep});--line:light-dark({color.lettering.outline-khaki},{color.lettering.letter-green});--on:light-dark({color.lettering.brick-square},{color.landscape.tile-red})}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Sorts Mill Goudy",Georgia,serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+h1,h2{font-weight:400;line-height:1.1;margin:0}h1{font-size:32px}h2{font-size:24px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-block:20px 14px}header p{margin:4px 0 0}
+#sign{background:var(--sb);color:var(--si);padding-block:clamp(28px,6vw,72px)}
+#stack{display:grid;max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+#type,#back{grid-area:1/1;margin:0 0 -.23em;border:0;padding:.12em 0 .3em;width:100%;font-family:"@@FAMILY@@",Georgia,serif;font-size:90px;font-weight:400;line-height:.9;white-space:pre-wrap;overflow-wrap:break-word;text-align:center;font-kerning:normal}
+#type{resize:none;background:none;color:inherit;overflow:hidden;display:block;height:calc(100% + .23em);border-radius:0;caret-color:var(--sa)}
+@supports (-webkit-touch-callout:none){#type{width:calc(100% + 6px);margin-inline:-3px}}
+#type:focus-visible{outline:2px dashed var(--sa);outline-offset:8px}
+#type::placeholder{color:inherit;opacity:.45}
+#back{color:transparent;pointer-events:none;user-select:none}
+#miss{margin:0;color:var(--on)}#miss:empty{display:none}
+</style>
+<header class="w"><h1>@@SHORT@@ type tester</h1><p>Tap the sign and type your own words.</p></header>
+<section id="sign" aria-label="Sign"><div id="stack"><div id="back" aria-hidden="true"></div><textarea id="type" rows="1" spellcheck="false" autocomplete="off" autocorrect="off" aria-label="Your words" placeholder="Type here">Bring back
+the trams</textarea></div></section>
+
+<style>
+#ctl{padding-block:20px 8px;display:grid;gap:22px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>span{flex:0 0 100%}
+.k{min-height:44px;min-width:44px;padding:6px 16px;background:var(--key);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.k[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#marks .k{font-family:"@@FAMILY@@",serif;font-size:24px;line-height:1}
+.sw{width:64px;height:44px;border-radius:6px;border:1px solid var(--line);cursor:pointer;font:26px/1 "@@FAMILY@@",serif;padding:4px 0 0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--ink)}
+.cols{display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.sl label{display:flex;justify-content:space-between}.sl input{width:100%;height:44px;margin:0;accent-color:var(--on);display:block}
+</style>
+<main class="w">
+<div id="ctl">
+<p id="miss" role="status"></p>
+<div class="row" id="marks"><span>Hard-to-find marks, added where you're typing</span></div>
+<div class="row"><button class="k" id="bold" aria-pressed="false">Bold</button><button class="k" id="kick" aria-pressed="false">Kicked A</button><button class="k" id="edge" aria-pressed="true">Outline</button><button class="k" id="left" aria-pressed="false">Align left</button><button class="k" id="fit" aria-pressed="true">Fit to width</button><button class="k" id="reset">Reset</button></div>
+<div class="cols sl">
+<div><label for="size">Size <output id="o-size"></output></label><input type="range" id="size" min="16" max="300" value="90"></div>
+<div><label for="track">Letter spacing <output id="o-track"></output></label><input type="range" id="track" min="-40" max="150" value="0" step="5"></div>
+<div><label for="lead">Line spacing <output id="o-lead"></output></label><input type="range" id="lead" min="70" max="140" value="78"></div>
+</div>
+<div class="row" id="cols"><span>Sign color</span></div>
+<div class="row" id="pre"><span>Words to try</span></div>
+</div>
+
+<style>
+#small{padding-block:34px 14px}
+#small div{display:grid;grid-template-columns:64px 1fr;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+#small b{font:400 1em/1.1 "@@FAMILY@@",serif;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:16px 0 44px;max-width:68ch}footer p{margin:0 0 10px}
+</style>
+<section id="small"><h2>The same words, small</h2><p style="margin:4px 0 14px">Look for letters that fill in, and pairs with odd gaps.</p>
+<div><span>48 px</span><b style="font-size:48px"></b></div><div><span>32 px</span><b style="font-size:32px"></b></div><div><span>20 px</span><b style="font-size:20px"></b></div><div><span>14 px</span><b style="font-size:14px"></b></div></section>
+<footer><p>This is a working draft: two weights, capitals only, so lowercase keys type capitals too. Your words stay in this browser.</p></footer>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),t=$('type'),bk=$('back'),KEY='northbrae-tester';
+const base={text:'Bring back\nthe trams',bold:false,kick:false,edge:true,left:false,fit:true,size:90,track:0,lead:78,col:0};
+// ground, letters, outline
+const cols=[['Green on paper','{color.lettering.paper}','{color.lettering.letter-green}','{color.lettering.outline-khaki}'],['Paper on green','{color.lettering.letter-green}','{color.lettering.paper}','{color.tram.letter-green-deep}'],['Brick on paper','{color.lettering.paper}','{color.lettering.brick-square}','{color.lettering.border-gold}'],['Paper on brick','{color.lettering.brick-square}','{color.lettering.paper}','{color.landscape.foreground-ink}'],['Green on gold','{color.lettering.border-gold}','{color.lettering.letter-green}','{color.lettering.paper}'],['Gold on blue','{color.landscape.bay-blue}','{color.tram.lamp-glow}','{color.landscape.foreground-ink}'],['Black on white','#ffffff','#000000','#ffffff']];
+const pre=['Northbrae','East Bay trams','Berkeley trams','Bring back\nthe trams','Shattuck Avenue','Telegraph · Solano','Next stop:\nNorth Berkeley','Quick, quiet\n& zero exhaust','“Get on board!”','ABCDEFGHI\nJKLMNOPQR\nSTUVWXYZ&\n0123456789'];
+const has=new Set('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,·•:;!?\'"’‘“”-–—/()&…+ \n\u00a0');
+const ring=Array.from({length:32},(_,i)=>{const a=i*Math.PI/16;return `${(Math.cos(a)*.034).toFixed(4)}em ${(Math.sin(a)*.034).toFixed(4)}em 0 var(--sa)`}).join(',');
+const probe=document.createElement('span');
+probe.style.cssText='position:absolute;visibility:hidden;white-space:pre;left:0;top:0;font:100px "@@FAMILY@@",serif';
+$('sign').style.position='relative';$('sign').style.overflow='hidden';$('sign').append(probe);
+let s={...base};
+const load=o=>{for(const k in base)if(o&&typeof o[k]===typeof base[k])s[k]=o[k];if(!cols[s.col])s.col=0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+function draw(){
+  const feat=s.kick?'"ss01" 1':'normal',ls=s.track/1000+'em';
+  const wt=s.bold?700:400;probe.style.fontWeight=wt;probe.style.letterSpacing=ls;probe.style.fontFeatureSettings=feat;
+  if(s.fit){
+    let w=1;for(const l of (s.text||'Type here').split('\n')){probe.textContent=l;w=Math.max(w,probe.getBoundingClientRect().width)}
+    probe.textContent='';
+    s.size=Math.max(16,Math.min(300,Math.floor(bk.clientWidth*.965/w*100)));
+  }
+  for(const e of [t,bk]){const y=e.style;y.fontSize=s.size+'px';y.letterSpacing=ls;y.lineHeight=s.lead/100;y.textAlign=s.left?'left':'center';y.fontFeatureSettings=feat;y.fontWeight=wt}
+  bk.textContent=(s.text||'Type here')+'\u200b';bk.style.textShadow=s.edge?ring:'none';
+  if(t.value!==s.text)t.value=s.text;
+  t.scrollTop=0;
+  const c=cols[s.col],y=$('sign').style;y.setProperty('--sb',c[1]);y.setProperty('--si',c[2]);y.setProperty('--sa',c[3]);
+  for(const k of ['bold','kick','edge','left','fit'])$(k).setAttribute('aria-pressed',s[k]);
+  for(const k of ['size','track','lead'])$(k).value=s[k];
+  $('o-size').textContent=s.size+' px';$('o-track').textContent=(s.track>0?'+':'')+s.track;$('o-lead').textContent=s.lead+'%';
+  document.querySelectorAll('.sw').forEach((e,i)=>e.setAttribute('aria-pressed',i===s.col));
+  document.querySelectorAll('#small b').forEach(e=>{e.textContent=s.text.replace(/\s*\n\s*/g,' ')||'Type here';e.style.letterSpacing=ls;e.style.fontWeight=wt;e.style.fontFeatureSettings=feat});
+  const bad=[...new Set([...s.text.toUpperCase()].filter(x=>!has.has(x)))];
+  $('miss').textContent=bad.length?`Not drawn yet, so shown in another font: ${bad.join(' ')}`:'';
+}
+const set=o=>{Object.assign(s,o);draw();save()};
+const btn=(p,cl,txt,label,f)=>{const b=document.createElement('button');b.className=cl;b.textContent=txt;if(label)b.setAttribute('aria-label',label);b.onclick=f;$(p).append(b);return b};
+[['·','word dot'],['“','opening quote'],['”','closing quote'],['’','apostrophe'],['–','dash'],['&','ampersand']].forEach(([c,l])=>{
+  const b=btn('marks','k',c,'Add '+l,()=>{t.focus();t.setRangeText(c,t.selectionStart,t.selectionEnd,'end');set({text:t.value})});
+  b.onpointerdown=e=>e.preventDefault()});
+cols.forEach((c,i)=>{const b=btn('cols','sw','A',c[0],()=>set({col:i}));b.title=c[0];b.style.background=c[1];b.style.color=c[2]});
+pre.forEach((p,i)=>btn('pre','k',i===pre.length-1?'Every letter':p.replace(/\n/g,' '),'',()=>set({text:p,fit:true})));
+t.addEventListener('scroll',()=>{t.scrollTop=0;t.scrollLeft=0});
+t.addEventListener('input',()=>set({text:t.value}));
+for(const k of ['bold','kick','edge','left','fit'])$(k).onclick=()=>set({[k]:!s[k]});
+$('size').oninput=e=>set({size:+e.target.value,fit:false});
+for(const k of ['track','lead'])$(k).oninput=e=>set({[k]:+e.target.value});
+$('reset').onclick=()=>set({...base});
+const start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}load(d);draw();
+  const ro=new ResizeObserver(()=>{if(s.fit)draw()});ro.observe($('stack'));
+  (document.fonts?Promise.all([400,700].map(w=>document.fonts.load(w+' 90px "@@FAMILY@@"'))):Promise.resolve()).then(draw,draw)};
+window.claude?.hot?.snapshot?.(()=>s);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

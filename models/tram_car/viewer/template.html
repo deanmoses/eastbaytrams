@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>East Bay tram, 3D reference</title>
+<style>
+:root{--paper:{color.lettering.paper};--ink:{color.landscape.foreground-ink};--green:{color.lettering.letter-green};--khaki:{color.lettering.outline-khaki};--teal:{color.livery.bay-teal};--cream:{color.livery.car-cream};--brick:{color.lettering.brick-square}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:12px 16px 6px}
+h1{margin:0;font-size:20px;line-height:1.2;color:var(--green);text-wrap:balance}
+header p{margin:4px 0 0;font-size:14px;line-height:1.35}
+</style>
+<header>
+<h1>East Bay tram, 3D reference</h1>
+<p>Drag to turn it, pinch or scroll to zoom. This is a flat-colored model for checking shape and paint, not finished art.</p>
+</header>
+
+<style>
+#stage{flex:1;min-height:0;position:relative}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#msg{position:absolute;left:16px;right:16px;top:16px;margin:0;font-size:15px;line-height:1.4}
+</style>
+<div id="stage">
+<canvas id="view" aria-label="3D view of the tram. Drag to rotate."></canvas>
+<p id="msg" role="status"></p>
+</div>
+
+<style>
+#controls{padding:8px 12px 14px;display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--khaki)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;min-width:56px}
+.row button{min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--green);background:transparent;font-size:15px;font-weight:600;cursor:pointer}
+.row button[aria-pressed="true"]{background:var(--green);color:var(--cream)}
+.row button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+#save{background:var(--brick);border-color:var(--brick);color:#fff}
+#note{font-size:14px;line-height:1.35;margin:0;min-height:1.35em}
+</style>
+<div id="controls">
+<div class="row" role="group" aria-label="Livery"><span>Livery</span><div class="row" id="liveries"></div></div>
+<div class="row" role="group" aria-label="View"><span>View</span>
+<button type="button" data-view="quarter">Three-quarter</button>
+<button type="button" data-view="side">Side</button>
+<button type="button" data-view="front">Front</button>
+<button type="button" data-view="low">Low</button>
+<button type="button" data-view="high">High</button>
+</div>
+<div class="row"><span>Still</span><button type="button" id="save">Save image</button><button type="button" id="figure" aria-pressed="true">Scale figure</button></div>
+<p id="note" role="status"></p>
+</div>
+
+<style>
+#shot{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 92%,transparent);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+#shot.open{display:flex}
+#shot img{max-width:100%;max-height:70%;border:3px solid var(--cream)}
+#shot p{color:var(--cream);margin:0;font-size:16px;text-align:center;line-height:1.4}
+#shot button{min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--cream);background:transparent;color:var(--cream);font-size:16px;font-weight:600}
+</style>
+<div id="shot" role="dialog" aria-modal="true" aria-label="Saved view">
+<img id="shotImg" alt="Still image of the current tram view">
+<p>Press and hold the picture to save it.</p>
+<button type="button" id="shotClose">Close</button>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ---------------------------------------------------------------
+// LIVERIES and shared colors. build.py fills these in from
+// ../liveries.json and style/colors.tokens.json. Edit those, not this page.
+// ---------------------------------------------------------------
+const LIVERIES = __LIVERIES__;
+const COMMON = __COMMON__;
+const DEFAULT_LIVERY = __DEFAULT__;
+const COLORS = COMMON;
+
+// ---------------------------------------------------------------
+// BODY SHAPE, in metres. Coventry Very Light Rail published size:
+// 11.0 long, 2.637 wide, 3.165 tall.
+// ---------------------------------------------------------------
+const XS = 4.0;          // the sides are straight from -XS to +XS
+const NOSE_P = 0.62;     // nose roundness in plan (lower = boxier)
+const NH = 14;           // segments per half nose
+const VH = 3.2;          // texture height in metres
+// height, half length, half width
+const PROFILE = [
+  [0.12, 5.12, 1.00], [0.16, 5.27, 1.15], [0.20, 5.36, 1.25], [0.25, 5.42, 1.285], [0.31, 5.455, 1.305],
+  [0.45, 5.47, 1.312], [0.73, 5.486, 1.3185], [1.00, 5.472, 1.3185], [1.43, 5.447, 1.3185], [1.75, 5.395, 1.312],
+  [2.07, 5.337, 1.30], [2.33, 5.255, 1.265], [2.59, 5.168, 1.22], [2.76, 5.07, 1.15], [2.93, 4.958, 1.06],
+  [2.99, 4.87, 1.01], [3.04, 4.775, 0.95], [3.065, 4.66, 0.86], [3.078, 4.51, 0.757], [3.09, 4.3, 0.55], [3.095, 4.0, 0.3],
+];
+
+function ringPoints(a, b) {
+  const pts = [];
+  const nose = (t, sign) => {
+    const c = Math.cos(t), s = Math.sin(t);
+    return [sign * (XS + (a - XS) * Math.pow(Math.abs(c), NOSE_P)), b * Math.sign(s) * Math.pow(Math.abs(s), NOSE_P)];
+  };
+  for (let k = 0; k <= NH; k++) pts.push(nose((k / NH) * Math.PI / 2, -1));           // rear tip round to the near side
+  pts.push([XS, b]);                                                                    // near side
+  for (let k = 1; k <= 2 * NH; k++) pts.push(nose(Math.PI / 2 - (k / (2 * NH)) * Math.PI, 1)); // front nose
+  pts.push([-XS, -b]);                                                                  // far side
+  for (let k = 1; k <= NH; k++) pts.push(nose(-Math.PI / 2 + (k / NH) * Math.PI / 2, -1));     // back to the rear tip
+  return pts;
+}
+
+// Distances round the widest ring. The paint is laid out along this line.
+const REF = ringPoints(5.5, 1.3185);
+const CUM = [0];
+for (let j = 1; j < REF.length; j++) CUM.push(CUM[j - 1] + Math.hypot(REF[j][0] - REF[j - 1][0], REF[j][1] - REF[j - 1][1]));
+const M = REF.length, PERIM = CUM[M - 1];
+const LH = CUM[NH];                     // half a nose, tip to the start of the side
+const SIDE_A = LH, SIDE_B = CUM[NH + 1 + 2 * NH];
+const NOSE_FRONT = CUM[NH + 1 + NH];
+
+function buildBody() {
+  const pos = [], uv = [], idx = [];
+  PROFILE.forEach(([y, a, b]) => {
+    ringPoints(a, b).forEach(([x, z], j) => { pos.push(x, y, z); uv.push(CUM[j] / PERIM, y / VH); });
+  });
+  for (let i = 0; i < PROFILE.length - 1; i++) for (let j = 0; j < M - 1; j++) {
+    const p = i * M + j, q = p + 1, r = p + M, s = r + 1;
+    idx.push(p, r, q, q, r, s);
+  }
+  const cap = (ring, y, flip) => {
+    const c = pos.length / 3; pos.push(0, y, 0); uv.push(0.5, y / VH);
+    for (let j = 0; j < M - 1; j++) { const p = ring * M + j; flip ? idx.push(c, p + 1, p) : idx.push(c, p, p + 1); }
+  };
+  cap(PROFILE.length - 1, 3.097, false);
+  cap(0, 0.12, true);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  const n = g.attributes.normal;     // blend the seam at the rear tip so no line shows
+  for (let i = 0; i < PROFILE.length; i++) {
+    const p = i * M, q = p + M - 1;
+    const v = new THREE.Vector3(n.getX(p) + n.getX(q), n.getY(p) + n.getY(q), n.getZ(p) + n.getZ(q)).normalize();
+    n.setXYZ(p, v.x, v.y, v.z); n.setXYZ(q, v.x, v.y, v.z);
+  }
+  return g;
+}
+
+// ---------------------------------------------------------------
+// PAINT. Drawn flat, in metres: across = distance round the car,
+// up = height above the rail. It then wraps onto the body.
+// ---------------------------------------------------------------
+const TEX_W = 8192, TEX_H = 1024;
+const paintCanvas = document.createElement('canvas');
+paintCanvas.width = TEX_W; paintCanvas.height = TEX_H;
+const ctx = paintCanvas.getContext('2d');
+const SX = TEX_W / PERIM, SY = TEX_H / VH;
+
+function rr(x, y, w, h, r, fill) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  ctx.fillStyle = fill; ctx.fill();
+}
+function label(text, s, y, heightM) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.font = `700 ${Math.round(heightM * SY)}px system-ui, sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = COLORS.cream;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+  ctx.fillText(text, s * SX, TEX_H - y * SY); ctx.restore();
+}
+function square(s, liv) {
+  ctx.fillStyle = COLORS.cream; ctx.fillRect(s - 0.098, 0.512, 0.196, 0.196);
+  ctx.fillStyle = COLORS.brick; ctx.fillRect(s - 0.078, 0.532, 0.156, 0.156);
+}
+
+function paintSide(base, liv) {
+  const S = x => base + x + XS;
+  for (const [x0, x1] of [[-3.861, -2.438], [2.438, 3.861]]) {
+    rr(S(x0), 0.224, x1 - x0, 2.519, 0.12, liv.door);
+    const w = (x1 - x0 - 0.244) / 2;
+    rr(S(x0) + 0.081, 0.325, w, 2.317, 0.08, COLORS.glass);
+    rr(S(x0) + 0.163 + w, 0.325, w, 2.317, 0.08, COLORS.glass);
+  }
+  rr(S(-2.276), 1.158, 2.195, 1.504, 0.14, COLORS.glass);
+  rr(S(0.081), 1.158, 2.195, 1.504, 0.14, COLORS.glass);
+  rr(S(-0.75), 2.69, 1.5, 0.15, 0.03, COLORS.ink);
+  label('FOURTH STREET', S(0), 2.765, 0.1);
+  if (liv.squares) for (let k = 0; k < 12; k++) square(S(-2.073 + k * 0.3658), liv);
+}
+
+function paintNose(c, liv) {
+  rr(c - 1.25, 1.158, 2.5, 1.44, 0.14, COLORS.glass);                 // windscreen
+  for (const sgn of [-1, 1]) {
+    const d0 = 1.39, d1 = LH - 0.02;                                   // cab side glass, wrapping the corner
+    rr(sgn > 0 ? c + d0 : c - d1, 1.158, d1 - d0, 1.504, 0.14, COLORS.glass);
+    if (liv.bowtie) {
+      const dw = 0.62 * LH, da = LH + 0.06, X = d => c + sgn * d;
+      ctx.beginPath(); ctx.moveTo(X(0.1), 0.61);
+      ctx.quadraticCurveTo(X(dw * 0.5), 0.80, X(dw), 0.935);
+      ctx.quadraticCurveTo(X((dw + da) / 2), 0.80, X(da), 0.61);
+      ctx.quadraticCurveTo(X((dw + da) / 2), 0.42, X(dw), 0.262);
+      ctx.quadraticCurveTo(X(dw * 0.5), 0.42, X(0.1), 0.61);
+      ctx.closePath(); ctx.fillStyle = COLORS.cream; ctx.fill();
+    }
+    if (liv.squares) for (const d of [0.41, 0.78, LH - 1.0, LH - 0.634, LH - 0.268]) square(c + sgn * d, liv);
+    rr(sgn > 0 ? c + 1.22 : c - 1.29, 0.51, 0.07, 0.18, 0.015, COLORS.brick);   // tail and stop lamp, drawn over the bow-tie
+    rr(sgn > 0 ? c + 1.12 : c - 1.18, 0.51, 0.06, 0.18, 0.015, COLORS.amber);   // turn indicator
+  }
+  rr(c - 0.66, 2.655, 1.32, 0.17, 0.03, COLORS.ink);
+  label('FOURTH STREET', c, 2.74, 0.11);
+  ctx.fillStyle = COLORS.roof; ctx.beginPath(); ctx.arc(c, 0.61, 0.185, 0, Math.PI * 2); ctx.fill();   // headlight
+  ctx.fillStyle = COLORS.lamp; ctx.beginPath(); ctx.arc(c, 0.61, 0.125, 0, Math.PI * 2); ctx.fill();
+  rr(c - 0.17, 0.14, 0.34, 0.07, 0.02, COLORS.fairing);                    // tow hatch
+}
+
+function paint(liv) {
+  ctx.setTransform(SX, 0, 0, -SY, 0, TEX_H);
+  ctx.fillStyle = COLORS.roof;    ctx.fillRect(0, 0, PERIM, VH);
+  ctx.fillStyle = COLORS.cream;   ctx.fillRect(0, 1.036, PERIM, 1.809);
+  ctx.fillStyle = liv.lower;      ctx.fillRect(0, 0.244, PERIM, 0.741);
+  ctx.fillStyle = liv.stripe;     ctx.fillRect(0, 0.985, PERIM, 0.051);
+  ctx.fillStyle = COLORS.valance; ctx.fillRect(0, 0, PERIM, 0.244);
+  paintSide(SIDE_A, liv); paintSide(SIDE_B, liv);
+  for (const c of [NOSE_FRONT, 0, PERIM]) paintNose(c, liv);
+}
+
+// ---------------------------------------------------------------
+// SCENE
+// ---------------------------------------------------------------
+const canvas = document.getElementById('view');
+const msg = document.getElementById('msg'), note = document.getElementById('note');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { msg.textContent = 'This browser could not start 3D graphics, so the model cannot be shown here.'; throw e; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(COLORS.paper);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 400);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 1.45, 0);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI / 2 - 0.02;
+controls.minDistance = 5; controls.maxDistance = 80;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6ac, 2.2));
+const sun = new THREE.DirectionalLight(0xfff4dc, 1.6);
+sun.position.set(9, 14, 8); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 8, bottom: -8, near: 1, far: 40 });
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+const texture = new THREE.CanvasTexture(paintCanvas);
+texture.colorSpace = THREE.SRGBColorSpace;
+texture.wrapS = THREE.RepeatWrapping;
+texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+const flat = hex => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.75 });
+
+const tram = new THREE.Group();
+const body = new THREE.Mesh(buildBody(), new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6, side: THREE.DoubleSide }));
+body.castShadow = true; tram.add(body);
+const fairing = new THREE.Mesh(new THREE.BoxGeometry(6.7, 0.075, 1.2), flat(COLORS.fairing));
+fairing.position.y = 3.125; fairing.castShadow = true; tram.add(fairing);
+const contact = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.03, 0.5), flat(COLORS.contact));
+contact.position.set(-2.4, 3.168, 0); tram.add(contact);
+const wheelGeo = new THREE.CylinderGeometry(0.225, 0.225, 0.12, 28).rotateX(Math.PI / 2);
+for (const x of [-4.3, -3.3, 3.3, 4.3]) for (const z of [-0.7175, 0.7175]) {
+  const w = new THREE.Mesh(wheelGeo, flat(COLORS.ink)); w.position.set(x, 0.225, z); tram.add(w);
+}
+scene.add(tram);
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64).rotateX(-Math.PI / 2), flat(COLORS.ground));
+ground.position.y = -0.02; ground.receiveShadow = true; scene.add(ground);
+const grass = new THREE.Mesh(new THREE.PlaneGeometry(70, 3.2).rotateX(-Math.PI / 2), flat(COLORS.grass));
+grass.position.y = -0.01; grass.receiveShadow = true; scene.add(grass);
+for (const z of [-0.7175, 0.7175]) {
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(70, 0.03, 0.07), flat(COLORS.ink));
+  rail.position.set(0, -0.005, z); scene.add(rail);
+}
+
+const person = new THREE.Group();   // about 5 ft 8 in
+const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 1.12, 6, 16), flat(COLORS.ink)); torso.position.y = 0.73;
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 20, 16), flat(COLORS.ink)); head.position.y = 1.615;
+person.add(torso, head); person.position.set(6.6, 0, 1.9);
+person.traverse(o => { o.castShadow = true; });
+scene.add(person);
+
+// ---------------------------------------------------------------
+// VIEWS, LIVERY SWITCH, SAVING
+// ---------------------------------------------------------------
+const VIEWS = { quarter: [0.72, 0.2, 0.66], side: [0, 0.03, 1], front: [1, 0.05, 0.0001], low: [0.8, -0.06, 0.6], high: [0.62, 0.55, 0.56] };
+function setView(name) {
+  const dir = new THREE.Vector3(...VIEWS[name]).normalize();
+  const tv = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), th = tv * camera.aspect;
+  // half width and half height the view must hold, plus how far the car reaches toward the camera
+  const [halfW, halfH, toward] = name === 'front' ? [2.1, 2.1, 5.5] : name === 'side' ? [7.6, 2.2, 1.4] : [6.6, 3.0, 3.6];
+  const dist = Math.max(halfW / th, halfH / tv) + toward;
+  camera.position.copy(controls.target).addScaledVector(dir, dist);
+  if (camera.position.y < 0.25) camera.position.y = 0.25;
+  controls.update();
+}
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+
+let livery = DEFAULT_LIVERY;
+const liveryBox = document.getElementById('liveries');
+function setLivery(key) {
+  livery = LIVERIES[key] ? key : DEFAULT_LIVERY;
+  paint(LIVERIES[livery]); texture.needsUpdate = true;
+  for (const b of liveryBox.children) b.setAttribute('aria-pressed', String(b.dataset.key === livery));
+}
+for (const [key, liv] of Object.entries(LIVERIES)) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.key = key; b.textContent = liv.name;
+  b.addEventListener('click', () => setLivery(key));
+  liveryBox.appendChild(b);
+}
+for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => setView(b.dataset.view));
+const figureBtn = document.getElementById('figure');
+figureBtn.addEventListener('click', () => {
+  person.visible = !person.visible; figureBtn.setAttribute('aria-pressed', String(person.visible));
+});
+
+const shot = document.getElementById('shot'), shotImg = document.getElementById('shotImg');
+document.getElementById('shotClose').addEventListener('click', () => shot.classList.remove('open'));
+let downloads = null;
+window.claude?.use?.('downloads').then(d => { downloads = d; }).catch(() => {});
+document.getElementById('save').addEventListener('click', () => {
+  renderer.render(scene, camera);
+  if (!window.claude) {   // opened as a plain file or on a normal web server: an ordinary download works
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png'); a.download = `tram-${livery}.png`; a.click(); return;
+  }
+  if (!downloads) { shotImg.src = canvas.toDataURL('image/png'); shot.classList.add('open'); return; }
+  canvas.toBlob(async blob => {
+    try { await downloads.save({ filename: `berkeley-tram-${livery}.png`, data: blob }); note.textContent = 'Image saved.'; }
+    catch (e) {
+      if (e && e.code === 'declined') { note.textContent = 'Save cancelled.'; return; }
+      renderer.render(scene, camera); shotImg.src = canvas.toDataURL('image/png'); shot.classList.add('open');
+    }
+  }, 'image/png');
+});
+
+function start(saved) {
+  resize(); setLivery(saved && saved.livery); setView('quarter');
+  new ResizeObserver(resize).observe(canvas);
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+}
+window.claude?.hot?.snapshot?.(() => ({ livery }));
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

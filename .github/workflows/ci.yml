@@ -1,0 +1,28 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    # A superseded pull request run can go; a push to main runs to completion so main's status is never left unknown.
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+    contents: read
+
+jobs:
+    # The one check a pull request must pass, named in scripts/github-setup.sh. It runs what the pre-push hook runs.
+    # When there are more checks, make them jobs of their own and have this one need them all.
+    merge-ok:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+            - name: Check
+              run: scripts/check.sh

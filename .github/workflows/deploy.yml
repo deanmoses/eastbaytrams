@@ -1,0 +1,45 @@
+name: Deploy
+
+# Every push to main that changes the site publishes it to eastbaytrams.org, the only environment. Admins push to main
+# directly; anyone else's change arrives by a pull request whose merge is that push. A push that touches nothing under
+# site/ deploys nothing. A run can also be started by hand on main, to publish it again.
+on:
+    push:
+        branches: [main]
+        paths: ['site/**', 'scripts/check.sh', '.github/workflows/deploy.yml']
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    production:
+        # Only main: a run started by hand on another branch does nothing.
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        environment:
+            name: production
+            url: https://eastbaytrams.org
+        # One deploy at a time. A run in progress always finishes. A newer push that arrives meanwhile waits, and
+        # replaces any older run still waiting, which loses nothing: the newest commit holds every older one.
+        concurrency:
+            group: deploy-production
+            cancel-in-progress: false
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+            # Never publish copies of the colors, font or drawings that are behind their sources.
+            - name: Check
+              run: scripts/check.sh
+            # Uploads site/public as the Worker's files. The account and the domain are named in site/wrangler.jsonc,
+            # so the token is all Wrangler needs. The version is pinned so that a deploy never changes by itself.
+            - name: Deploy
+              working-directory: site
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  WRANGLER_SEND_METRICS: 'false'
+                  WRANGLER_HIDE_BANNER: 'true'
+                  TARGET: ${{ github.sha }}
+              run: npx --yes wrangler@4.177.0 deploy --tag "$TARGET" --message "$TARGET"
