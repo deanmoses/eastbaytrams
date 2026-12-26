@@ -48,6 +48,7 @@ Run `python3 site/render.py` after changing a page in `art/`, and also after `bu
 - **Masthead.** It follows the lettering dress in `.claude/rules/visual-style.md`: green Northbrae Bold with a khaki outline at 78% line height, a row of brick squares, and a gold band outside a thin green line.
 - **The tram picture.** Each drawing file holds a front and a side view. The `<img>` crops to the side view with an SVG view in its address, `#svgView(viewBox(430,280,1100,326))`, and the stylesheet sets the image's `aspect-ratio` to the same 1100 by 326. Change the two together: if they differ, the front view shows at the edge.
 - **Livery.** The page shows the Bow-tie livery. Which livery leads the campaign is still undecided, as `models/tram_car/CLAUDE.md` says, so this is a placeholder choice.
+- **The town list.** The roll of eleven towns in the first section is set in Northbrae Bold in brick, as a line with a weight of its own. The owner asked for it on 26 December 2026. The towns and their order, north to south, come from `docs/facts/bay-area-history.md`.
 - **Light only.** The page has no dark mode. It is meant to look like printed paper.
 
 ## Search engines and shared links
