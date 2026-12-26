@@ -13,40 +13,6 @@ Facts about the East Bay's old tram and ferry systems. `CLAUDE.md` in this folde
 
 All of this section rests on one web page. Find a second source before building a poster on a date.
 
-## The network and its towns
-
-The old network was several companies' lines, most of them later joined in the Key System, plus Southern Pacific's electric trains. Town by town, what is left to see is in `tram-towns.md`.
-
-- **Extent.** Francis "Borax" Smith's network of lines "eventually stretched from Richmond to San Leandro". Confirmed: [KQED](https://www.kqed.org/news/12073762/the-rise-and-fall-of-bay-area-streetcar-transit-system).
-- **Hayward.** The line through San Leandro reached Hayward from 1892 until 10 March 1935. Confirmed: [Hayward Area Historical Society](https://www.haywardareahistory.org/history-of-the-electric-railway).
-- **The Key System's towns.** It "provided mass transit in the cities of Oakland, Berkeley, Alameda, Emeryville, Piedmont, San Leandro, Richmond, Albany, and El Cerrito" from 1903 until 1960. Weak source: [Wikipedia, Key System](https://en.wikipedia.org/wiki/Key_System). The sentence covers trains and buses as well as streetcars.
-- **San Pablo.** The East Shore and Suburban Railway "ran streetcar trains in Richmond, San Pablo, and El Cerrito". Weak source: [Wikipedia, East Shore and Suburban Railway](https://en.wikipedia.org/wiki/East_Shore_and_Suburban_Railway).
-- **Southern Pacific's electric trains,** the East Bay Electric Lines, "served the cities of Berkeley, Albany, Emeryville, Oakland, Alameda, and San Leandro" from 1 June 1911 to 26 July 1941. Weak source: [Wikipedia, East Bay Electric Lines](https://en.wikipedia.org/wiki/East_Bay_Electric_Lines).
-- **The list to use,** north to south: Richmond, San Pablo, El Cerrito, Albany, Berkeley, Emeryville, Oakland, Piedmont, Alameda, San Leandro, Hayward.
-- **Say:** "from Richmond to Hayward". Do not say "Berkeley, Oakland and the towns between": no town lies between them, and it leaves out most of the network.
-- **Unchecked:** Kensington. Leave it out. Also unchecked: the number of lines and of cars.
-
-## Firsts and lasts
-
-- **First horsecar, 1869.** Public transit in the East Bay "dates back to 1869, when a horse-drawn rail car began carrying passengers along Telegraph and Broadway in Oakland". Confirmed: [UC Berkeley Graduate School of Journalism](https://projects.journalism.berkeley.edu/actransit/conis_feature.html), [Wikipedia, Oakland Railroad Company](https://en.wikipedia.org/wiki/Oakland_Railroad_Company).
-- **First electric line in Oakland, 1891.** The Oakland and Berkeley Rapid Transit line up Grove Street, now Martin Luther King Jr. Way, to Berkeley started service on 12 May 1891. Single source: [Oakland LocalWiki](https://localwiki.org/oakland/Oakland_Consolidated_Street_Railway). Another essay gives 1890. Do not say "first in the East Bay": no source says so.
-- **Last streetcars, 1948.** "The last Key streetcars ran on November 28, 1948, replaced by buses." Weak source: [Wikipedia, Key System](https://en.wikipedia.org/wiki/Key_System). [Hayward Area Historical Society](https://www.haywardareahistory.org/history-of-the-electric-railway) gives 27 November. **Say:** "in November 1948", or "until 1948".
-- **Last trains, 1958.** The last transbay train ran on 20 April 1958. Confirmed: [Wikipedia, Key System](https://en.wikipedia.org/wiki/Key_System), [Oakland LocalWiki](https://localwiki.org/oakland/Key_System). A plaque in Oakland gives the last train from Piedmont Avenue as 19 April.
-
-## Size
-
-- **Riders.** "The Key System and other streetcar operations" carried "more than 100 million passengers a year at their peak in the 1920s". Confirmed: [KQED](https://www.kqed.org/news/12073762/the-rise-and-fall-of-bay-area-streetcar-transit-system). The figure is for all the East Bay's streetcar companies together, not the Key System alone.
-- **Track.** "At its height during the 1940s, the Key System had over 66 miles (106 km) of track." Weak source: [Wikipedia, Key System](https://en.wikipedia.org/wiki/Key_System).
-
-## Trams and land
-
-This is the evidence for "trams built this place".
-
-- **The Realty Syndicate.** Smith and his partner Frank Havens "had purchased about 13,000 acres, more than 20 square miles", through the Realty Syndicate, and the streetcar and train system "was designed to serve the new neighborhoods that would be developed on the syndicate's properties". Confirmed: [KQED](https://www.kqed.org/news/12073762/the-rise-and-fall-of-bay-area-streetcar-transit-system). A [1983 East Bay Express essay](https://people.well.com/user/mareev/publications/essays/Key_System.html) also gives 13,000 acres.
-- **Lots.** By 1912, property subdividers "had created more than 50,000 new residential lots close to streetcar routes" in Oakland. Confirmed: [KQED](https://www.kqed.org/news/12073762/the-rise-and-fall-of-bay-area-streetcar-transit-system), citing Mitchell Schwarzer's book "Hella Town".
-- **Shopping streets.** Streetcar lines brought "the creation of commercial districts like Grand Lake, Rockridge, Piedmont Avenue and along stretches of San Pablo Avenue and East 14th Street, now International Boulevard". Confirmed: [KQED](https://www.kqed.org/news/12073762/the-rise-and-fall-of-bay-area-streetcar-transit-system).
-- **Say:** the lines were "designed to serve the new neighborhoods" on the syndicate's land. Do not say the lines were built "to sell land": no source puts it that way.
-
 ## The Key System
 
 - **Streetcar colors.** The streetcars were originally dark green and cream, and later orange. Confirmed: [Wikipedia, Key System](https://en.wikipedia.org/wiki/Key_System).
@@ -62,7 +28,6 @@ This is the evidence for "trams built this place".
 - **Built** by the St. Louis Car Company in 1911. Confirmed: [Western Railway Museum](https://www.wrm.org/visit/car-roster/passenger-cars/streetcars/item/58-east-bay-street-railways-352).
 - **In East Bay service** until 1948, then used as a storage shed in the Berkeley hills. Confirmed: [Western Railway Museum](https://www.wrm.org/visit/car-roster/passenger-cars/streetcars/item/58-east-bay-street-railways-352).
 - **Restored** to operation in 1985, and shown in its 1931 appearance. Confirmed: [Western Railway Museum](https://www.wrm.org/visit/car-roster/passenger-cars/streetcars/item/58-east-bay-street-railways-352).
-- **Where it ran.** The museum says only "in the East Bay Area", and its one located photo is in downtown Oakland. Do not call it a Berkeley car.
 - **Its colors** are not described on the museum's page. The campaign's livery colors were estimated by eye from a photo.
 
 ## The Northbrae Tunnel

@@ -13,9 +13,12 @@ The site is expected to grow. The agreed next step, when it does, is SvelteKit w
 - `public/` — the whole site. This folder is what gets published, and nothing outside it is. Links between its files are relative, so the pages also work under the local server, which serves them at `/site/public/`.
 - `public/index.html`, `public/style.css` — the page and its one stylesheet, written by hand.
 - `public/404.html` — what any address with no file answers. It can be asked for at any depth, so its links start at the root, `/`, and it looks unstyled under the local server.
+- `public/robots.txt`, `public/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
 - `wrangler.jsonc` — the config of the Cloudflare Worker that serves `public/`.
-- `public/built/` — copies of shared assets from the rest of the repo, made by `build.py`. Never edit them by hand.
-- `build.py` — refreshes `public/built/`. It needs Python 3 and only the standard library.
+- `public/built/` — files made by the two scripts below. Never edit them by hand.
+- `build.py` — copies shared assets from the rest of the repo into `public/built/`. It needs Python 3 and only the standard library.
+- `art/` — small pages that draw the site's pictures: the icons and the link-preview picture. They are sources, not part of the site.
+- `render.py` — photographs the pages in `art/` into `public/built/`. It needs a Mac with Google Chrome.
 
 `public/built/` holds:
 
@@ -25,10 +28,19 @@ The site is expected to grow. The agreed next step, when it does, is SvelteKit w
 
 Run `python3 site/build.py` after any change to the colors, the font or the tram, and commit the result. A change to the page or stylesheet needs no build.
 
+`render.py` adds the pictures:
+
+- `favicon.ico` — the tab icon: 16 px from `art/icon-tiny.html`, 32 and 48 px from `art/icon-small.html`.
+- `icon-192.png` — the same icon, larger, for search results, from `art/icon.html`.
+- `apple-touch-icon.png` — the icon on a phone's home screen, from `art/touch-icon.html`.
+- `og.png` — the picture in a shared link's preview, 1200 by 630, from `art/og.html`.
+
+Run `python3 site/render.py` after changing a page in `art/`, and also after `build.py` has changed a color, the font or the tram, then look at each picture and commit them. No check runs it, because it needs Chrome and two runs do not give the same bytes. So a stale picture is not caught: running it is on whoever makes the change.
+
 ## Rules
 
 - **Colors.** Never write a color value in the HTML or CSS. Use a variable from `built/colors.css`. A new color goes in `style/colors.tokens.json` first, then run the build.
-- **The tram.** Show it only with the drawings in `built/`. Never redraw it for the site.
+- **Copy.** Every fact on the page comes from `docs/facts/`, in wording those files support. Read their "Say" and "Do not say" lines before writing about the ferry, bus rapid transit or Hopkins Street.
 - **No third-party requests.** The page loads nothing from another host: no web fonts, analytics or scripts. Body text uses serif fonts already on the reader's device.
 - **No contact details.** The domain has no mail service, and the repo is public.
 
@@ -38,6 +50,17 @@ Run `python3 site/build.py` after any change to the colors, the font or the tram
 - **The tram picture.** Each drawing file holds a front and a side view. The `<img>` crops to the side view with an SVG view in its address, `#svgView(viewBox(430,280,1100,326))`, and the stylesheet sets the image's `aspect-ratio` to the same 1100 by 326. Change the two together: if they differ, the front view shows at the edge.
 - **Livery.** The page shows the Bow-tie livery. Which livery leads the campaign is still undecided, as `models/tram_car/CLAUDE.md` says, so this is a placeholder choice.
 - **Light only.** The page has no dark mode. It is meant to look like printed paper.
+
+## Search engines and shared links
+
+The `<head>` of `index.html` holds what a search engine or a link preview reads. It is all static.
+
+- **Title and description** are what a search result shows. Keep the title under about 60 characters and the description under about 160.
+- **Whole addresses.** The canonical link, the `og:` tags and the structured data need addresses with the domain, `https://eastbaytrams.org/...`. Everything else in the page stays relative.
+- **Structured data** names the site and the campaign as "East Bay Trams", with "San Francisco East Bay Trams" as the other name. It names no person.
+- **The icon is the tram's front view.** At 192 px and on a phone's home screen it is the drawing in `built/`, cropped. In a browser tab that drawing turns to mush, so 32 and 48 px use a simplified drawing of the same car: same outline and colors, a shorter windscreen, a taller teal band, a larger bow-tie and headlight, and no roll sign, corner lamps or wheels. At 16 px even that is too much, so the icon is the bow-tie alone, with the headlight where its points meet, on the livery's teal. The owner chose both on 26 December 2026. A browser picks the size, so an ordinary screen shows the bow-tie and a high-density one the small tram. If the tram's front or the Bow-tie livery changes, redraw `art/icon-small.html` and `art/icon-tiny.html` to match.
+- **A new page** needs its own title, description, canonical link and `og:` tags, and a line in `sitemap.xml`.
+- **Not done:** the site is not registered with Google Search Console or Bing Webmaster Tools. That is the owner's to do, and proving ownership takes a DNS record in `infra/`.
 
 ## Publishing
 
@@ -49,7 +72,7 @@ The site is served by a Cloudflare Worker named `eastbaytrams-site`, in the camp
 - **The domain** is attached as a custom domain in `wrangler.jsonc`, which has Cloudflare make the DNS record and certificate. So `infra/` holds no record for the bare domain, and must not gain one.
 - **Wrangler's version** is pinned in the deploy workflow. Raise it there on purpose, never to `latest`.
 - **Wrangler, not Cloudflare's newer `cf` CLI,** because `cf` is configured by a TypeScript file and this repo has no Node project. Revisit this when the site moves to SvelteKit.
-- **The token.** The workflow reads the repository secret `CLOUDFLARE_API_TOKEN`: an account API token of the campaign's account, made from the "Edit Cloudflare Workers" template and limited to that account and the eastbaytrams.org zone. It is a different token from the one in `infra/.env`. Only the owner makes it or sets the secret. Never print or handle its value.
+- **The token.** The workflow reads the repository secret `CLOUDFLARE_API_TOKEN`: an account API token of the campaign's account with two permissions and no more: Workers Admin on the account, which a deploy needs to create the Worker, and Workers Routes Write on the eastbaytrams.org zone, which attaching the domain needs. It is a different token from the one in `infra/.env`. Only the owner makes it or sets the secret. Never print or handle its value.
 - **Undoing a bad publish:** revert the commit and push. The push publishes the previous state.
 
 ## Looking at it

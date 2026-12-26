@@ -1,0 +1,5 @@
+# Everyone is welcome to read and index the site.
+User-agent: *
+Allow: /
+
+Sitemap: https://eastbaytrams.org/sitemap.xml

@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- The picture shown when a link to the site is shared: 1200 by 630, the size link previews expect.
+     render.py photographs this page. Sizes are in px because the size is fixed. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="art.css">
+<style>
+body { display: block; background: var(--color-lettering-paper); padding: 26px; box-sizing: border-box; }
+.plate { box-sizing: border-box; width: 100%; height: 100%; border: 16px solid var(--color-lettering-border-gold); border-radius: 12px;
+  outline: 3px solid var(--color-lettering-letter-green); outline-offset: -26px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+.kicker, .motto { margin: 0; font: 700 30px/1 "Northbrae"; letter-spacing: 0.06em; color: var(--color-lettering-letter-green); }
+.kicker { margin-top: 52px; }
+h1 { margin: 16px 0 0; font: 700 118px/0.9 "Northbrae"; color: var(--color-lettering-letter-green);
+  -webkit-text-stroke: 8px var(--color-lettering-outline-khaki); paint-order: stroke fill; stroke-linejoin: round; white-space: nowrap; }
+.squares { width: 238px; height: 14px; margin: 18px 0 16px;
+  background: linear-gradient(90deg, var(--color-lettering-brick-square) 50%, transparent 50%) 0 0 / 28px 100% repeat-x; }
+.scene { margin-top: auto; width: 100%; padding-bottom: 22px;
+  background: linear-gradient(var(--color-landscape-meadow-green), var(--color-landscape-meadow-green)) bottom / 100% 34px no-repeat; }
+.scene img { display: block; margin: 0 auto; width: 640px; aspect-ratio: 1100 / 326; }
+</style>
+<div class="plate">
+  <p class="kicker">San Francisco</p>
+  <h1>East Bay Trams</h1>
+  <div class="squares"></div>
+  <p class="motto">Trams built this place. Bring them back.</p>
+  <div class="scene"><img src="../public/built/tram-bowtie.svg#svgView(viewBox(430,280,1100,326))" alt=""></div>
+</div>
