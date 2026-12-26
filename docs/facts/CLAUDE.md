@@ -1,9 +1,10 @@
 # Facts
 
-What the campaign knows, with a source for every claim. Checked on 26 December 2026. Use only what is here in public copy, in the wording given.
+What the campaign knows, with a source for every claim. Checked on 26 December 2026.
 
 - `comparables.md` — other cities' systems: Coventry and Moscow
-- `bay-area-history.md` — the old East Bay tram and ferry systems
+- `bay-area-history.md` — the old East Bay tram and ferry systems: the towns they served, their dates and size, and the land they opened
+- `tram-towns.md` — town by town, what the trams left behind that a resident can still see
 - `bay-area-today.md` — current politics, plans and rules in Berkeley, the East Bay and California
 
 `../brief.md` is the owner's founding brief. It says what the campaign wants. It is not a source of facts, and where it disagrees with these files, these files are right.

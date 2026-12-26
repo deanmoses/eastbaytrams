@@ -40,7 +40,6 @@ Run `python3 site/render.py` after changing a page in `art/`, and also after `bu
 ## Rules
 
 - **Colors.** Never write a color value in the HTML or CSS. Use a variable from `built/colors.css`. A new color goes in `style/colors.tokens.json` first, then run the build.
-- **Copy.** Every fact on the page comes from `docs/facts/`, in wording those files support. Read their "Say" and "Do not say" lines before writing about the ferry, bus rapid transit or Hopkins Street.
 - **No third-party requests.** The page loads nothing from another host: no web fonts, analytics or scripts. Body text uses serif fonts already on the reader's device.
 - **No contact details.** The domain has no mail service, and the repo is public.
 
