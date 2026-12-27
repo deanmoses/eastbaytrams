@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Richmond",
+    "file": "richmond.json",
+    "streets": 962,
+    "blocks": 4706
+  },
+  {
+    "name": "North Richmond",
+    "file": "north-richmond.json",
+    "streets": 54,
+    "blocks": 238
+  },
+  {
+    "name": "East Richmond Heights",
+    "file": "east-richmond-heights.json",
+    "streets": 53,
+    "blocks": 173
+  },
+  {
+    "name": "El Sobrante",
+    "file": "el-sobrante.json",
+    "streets": 249,
+    "blocks": 705
+  },
+  {
+    "name": "San Pablo",
+    "file": "san-pablo.json",
+    "streets": 226,
+    "blocks": 966
+  },
+  {
+    "name": "Rollingwood",
+    "file": "rollingwood.json",
+    "streets": 18,
+    "blocks": 54
+  },
+  {
+    "name": "El Cerrito",
+    "file": "el-cerrito.json",
+    "streets": 253,
+    "blocks": 1170
+  },
+  {
+    "name": "Kensington",
+    "file": "kensington.json",
+    "streets": 92,
+    "blocks": 265
+  },
+  {
+    "name": "Albany",
+    "file": "albany.json",
+    "streets": 70,
+    "blocks": 616
+  },
+  {
+    "name": "Berkeley",
+    "file": "berkeley.json",
+    "streets": 502,
+    "blocks": 4706
+  },
+  {
+    "name": "Emeryville",
+    "file": "emeryville.json",
+    "streets": 82,
+    "blocks": 499
+  },
+  {
+    "name": "Oakland",
+    "file": "oakland.json",
+    "streets": 2547,
+    "blocks": 17006
+  },
+  {
+    "name": "Piedmont",
+    "file": "piedmont.json",
+    "streets": 159,
+    "blocks": 644
+  },
+  {
+    "name": "Alameda",
+    "file": "alameda.json",
+    "streets": 753,
+    "blocks": 3897
+  },
+  {
+    "name": "San Leandro",
+    "file": "san-leandro.json",
+    "streets": 816,
+    "blocks": 3898
+  },
+  {
+    "name": "Ashland",
+    "file": "ashland.json",
+    "streets": 154,
+    "blocks": 733
+  },
+  {
+    "name": "San Lorenzo",
+    "file": "san-lorenzo.json",
+    "streets": 244,
+    "blocks": 891
+  },
+  {
+    "name": "Cherryland",
+    "file": "cherryland.json",
+    "streets": 92,
+    "blocks": 469
+  },
+  {
+    "name": "Castro Valley",
+    "file": "castro-valley.json",
+    "streets": 818,
+    "blocks": 2891
+  },
+  {
+    "name": "Fairview",
+    "file": "fairview.json",
+    "streets": 215,
+    "blocks": 651
+  },
+  {
+    "name": "Hayward",
+    "file": "hayward.json",
+    "streets": 1523,
+    "blocks": 6059
+  }
+]

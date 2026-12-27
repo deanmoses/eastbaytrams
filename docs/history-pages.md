@@ -107,7 +107,7 @@ A page for each old system: a company's trams or trains, with the companies it g
 - **It runs wholly in the visitor's browser.** No outside geocoding service: what a visitor types never leaves their device, and the Worker stays without code.
 - **Distance is measured to a line, not to a stop.** No source read gives stops. A tram stopped at any corner where someone rang the bell or flagged it, so the line is near enough the same answer.
 - **An address becomes a point from Census street data.** The Census edges file that `maps/network/fetch.py` already downloads gives each block of each street its house-number range on each side and its ZIP codes.
-- **The address file is small.** Measured on 27 December 2026 from the 2024 files: every named street within 800 m of a line is 3,352 streets in about 30,000 blocks. Kept as each block's two ends and its number ranges, that is about 1.9 MB, and 0.4 MB compressed; Berkeley's share is 63 kB compressed and Oakland's 196 kB. A third of the blocks have no number range, so a house number there is placed from the same street's neighboring blocks. How well that works is not tested.
+- **Each place has an address file of its own,** so a visitor loads one. `maps/addresses/` builds them, for the 11 cities and the 10 places beside them that are no city, such as Kensington: every named street there, whether or not a line ran near it. Someone a mile from any line is still told how far the nearest was. Berkeley's file is 62 kB compressed and Oakland's, the largest, 239 kB. A quarter to a third of blocks have no number range, so a house number there is put at the end of the block whose numbers come nearest, and marked as not exact.
 - **The visitor picks a street from a list as they type,** then adds a house number or a cross street. Free text is never parsed, so there is nothing to misread. A street alone works too, as does a corner, such as "Dwight and College".
 - **Walking distance is 800 m,** about ten minutes. The nearest line is always shown, even when it is farther.
 - **A "no" is worded with care.** Some lines are not drawn yet, as `maps/network/CLAUDE.md` lists, so the page says none was found on the map so far, never that no tram ran there.
@@ -118,7 +118,7 @@ A page for each old system: a company's trams or trains, with the companies it g
 It is built in this order:
 
 1. **The measuring code.** Done: `site/src/lib/lookup/near.ts`, with a test. Given a point, it returns every line with how far off it is and the nearest place on it.
-2. **The address file.** `maps/network/fetch.py` writes it and commits it: the streets near a line, with each block's ends, number ranges and city. The page loads it only when a visitor starts to type.
+2. **The address files.** Done: `maps/addresses/` builds and commits one for each place, and `site/src/lib/lookup/address.ts` turns a house number or a corner into a point from one, with a test. The files hold nothing about the old lines. Not done: serving a file to the browser, which the page does.
 3. **The page,** as a development page. It needs the map component to frame a point and mark it.
 4. **The shareable link.**
 5. **Street pages,** if wanted.
