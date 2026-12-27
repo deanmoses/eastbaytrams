@@ -5,8 +5,8 @@ import type { Frame, Kind, Label, Point } from '../map/types.ts';
 
 /** What the page says of a route that no build can work out: an entry of `data/routes.json`. */
 export interface RouteContent {
-    /** The route's number in the routes layer of `maps/network/network.json`. */
-    route: string;
+    /** The route's permanent id in `maps/network/network.json`, such as `key-24`. */
+    id: string;
     /** The page's address under the route pages' folder. */
     slug: string;
     /** The Key System's name for the route, every word spelled out. */
@@ -39,6 +39,9 @@ export interface Closing {
 
 /** A route as `maps/network/network.json` lists it. */
 export interface ListedRoute {
+    /** Its permanent id, such as `key-24`, which every file joins on. */
+    id: string;
+    /** Its number in 1932, or letters where it had none. */
     no: string;
     name: string;
     kind: Kind;
@@ -100,8 +103,8 @@ export interface Overlaps {
     };
     'bus routes': Record<string, { name: string; service: Service }>;
     lines: {
-        source: 'routes' | 'track-1916';
-        route: string;
+        /** The old line's permanent id. */
+        id: string;
         covered: { any: number; 'all-day': number };
         buses: { route: string; service: Service; share: number; stretches: SharedStretch[] }[];
     }[];
@@ -137,6 +140,9 @@ export interface BusNow {
 
 /** Everything a route's page shows, joined from the files. */
 export interface RoutePage {
+    /** Its permanent id, such as `key-24`: what the map lights it up by. */
+    id: string;
+    /** Its number in 1932. */
     route: string;
     slug: string;
     /** The page's heading: "Route 24, the Dwight Way line". */

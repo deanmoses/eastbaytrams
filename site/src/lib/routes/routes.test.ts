@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { strands } from '../map/drawing.ts';
 import type { Network } from '../map/types.ts';
 import { inMiles, inWords, routePages, spelledOut } from './routes.ts';
 import type { Overlaps, RouteContents, RouteList, Sources } from './types.ts';
@@ -121,4 +122,15 @@ test('a date and a length are put in words', () => {
     assert.equal(inWords('1911-07'), 'July 1911');
     assert.equal(inWords('1916'), '1916');
     assert.equal(inMiles(4616), '2.9');
+});
+
+test('the map lights up every drawn route by the id its page gives', () => {
+    for (const candidate of pages.filter((each) => each.frame !== undefined)) {
+        const lit = strands(network, undefined, { routes: [candidate.id] }).filter((strand) => strand.lit);
+        assert.ok(lit.length > 0, candidate.id);
+        assert.ok(
+            lit.every((strand) => strand.kind === 'tram'),
+            candidate.id,
+        );
+    }
 });

@@ -55,7 +55,7 @@ it, under "Route pages".
 
 <main>
     <header>
-        <p class="kicker"><a href={resolve('/')}>East Bay Trams</a> · The tram routes of 1932</p>
+        <p class="kicker"><a href={resolve('/')}>East Bay Trams</a></p>
         <h1>{route.heading}</h1>
         <Squares />
         <dl>
@@ -110,14 +110,12 @@ it, under "Route pages".
                 network={data.network}
                 water={data.water}
                 frame={route.frame}
-                lit={{ routes: [route.route] }}
+                lit={{ routes: [route.id] }}
                 labels={[...data.towns, ...route.labels]}
                 alt="{route.heading}, lit up on a map of the old tram and train lines around it."
             />
             <figcaption>
-                {named} at full strength, within the old network. Trams are in brick. Trains are in green: the Key Route&rsquo;s
-                dashed and the Southern Pacific&rsquo;s solid. The tram routes are those of {inWords(route.date)}, on
-                the track of about 1916. The shore is today&rsquo;s.
+                {named} in red. The paler lines are the East Bay&rsquo;s other trams and, in green, its trains.
             </figcaption>
         </figure>
     {/if}

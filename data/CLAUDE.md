@@ -6,7 +6,7 @@ Everything else on a route's page comes from files other folders build: the stre
 
 ## A route's entry
 
-- **`route`** is the route's number in the `routes` layer of `maps/network/network.json`, as `"24"`. It is how this file is joined to the others until every line has an id, which `docs/history-pages.md` plans under "Architecture". Every route of that layer has one entry here, and the site's tests fail when one is missing or extra.
+- **`id`** is the route's permanent id in the `routes` layer of `maps/network/network.json`, as `key-24`. Every file is joined on it. Every route of that layer has one entry here, and the site's tests fail when one is missing or extra.
 - **`slug`** is the page's address: the number and the name, as `24-dwight-way`. Lower case, with hyphens. Once a page is live, its slug does not change without a redirect from the old one.
 - **`title`** is the Key System's name for the route with every word spelled out: `East 18th and West 16th` for "E 18th & W 16th". The page's heading is built from it.
 - **`towns`** lists the towns the route ran through, in the order it ran. Left out where nobody has worked it out.

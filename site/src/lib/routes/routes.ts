@@ -7,7 +7,6 @@ import type {
     BusNow,
     ListedRoute,
     Overlaps,
-    RouteContent,
     RouteContents,
     RouteList,
     RouteMet,
@@ -148,17 +147,15 @@ function middleOf(line: Line): Point | undefined {
     return points[0];
 }
 
-/** The routes that used a stretch of street, by number. */
-const routesOn = (line: Line): string[] => (line.properties.routes ?? []).map((use) => use.route);
+/** The routes that used a stretch of street, by id. */
+const routesOn = (line: Line): string[] => (line.properties.routes ?? []).map((use) => use.id);
 
 /** In the order route numbers are read: 2 before 10, and a route with letters for a number last. */
 const byNumber = (a: string, b: string): number => a.localeCompare(b, 'en', { numeric: true });
 
 /** The page's heading. A route with no number of its own, such as the Chestnut Street cars, is named alone. */
-function headingOf(content: RouteContent): string {
-    return /^\d+$/v.test(content.route)
-        ? `Route ${content.route}, the ${content.title} line`
-        : `The ${content.title} line`;
+function headingOf(number: string, title: string): string {
+    return /^\d+$/v.test(number) ? `Route ${number}, the ${title} line` : `The ${title} line`;
 }
 
 /** The part of the world a map of these stretches shows: the stretches, a margin, and a shape that suits a page. */
@@ -199,14 +196,16 @@ function labelsOf(lines: Line[]): Label[] {
 }
 
 /** The streets a route ran along, in the order it ran, each with the other routes on the same rails. */
-function streetsOf(listed: ListedRoute, lines: Line[]): StreetRidden[] {
+function streetsOf(listed: ListedRoute, lines: Line[], numberOf: Map<string, string>): StreetRidden[] {
     const drawn = new Set(lines.map((line) => line.properties.street));
     const ridden = listed.runs.flatMap((run) => run.streets.slice(1, -1));
     // A street the list names twice is told once, and one the list does not name is told last.
     const inOrder = [...new Set([...ridden.filter((street) => drawn.has(street)), ...drawn])];
     return inOrder.map((street) => {
         const stretches = lines.filter((line) => line.properties.street === street);
-        const others = stretches.flatMap((line) => routesOn(line)).filter((route) => route !== listed.no);
+        const others = stretches
+            .flatMap((line) => routesOn(line))
+            .flatMap((id) => (id === listed.id ? [] : (numberOf.get(id) ?? [])));
         return {
             name: spelledOut(street),
             metres: Math.round(stretches.reduce((sum, line) => sum + lengthOf(line), 0)),
@@ -223,8 +222,8 @@ function endsOf(listed: ListedRoute): string[] {
 }
 
 /** The all-day buses that follow the route, longest first. */
-function busesOf(route: string, overlaps: Overlaps): { buses: BusNow[]; covered: number | undefined } {
-    const line = overlaps.lines.find((entry) => entry.source === 'routes' && entry.route === route);
+function busesOf(id: string, overlaps: Overlaps): { buses: BusNow[]; covered: number | undefined } {
+    const line = overlaps.lines.find((entry) => entry.id === id);
     if (line === undefined) return { buses: [], covered: undefined };
     const buses = line.buses
         .filter((bus) => bus.service === 'all-day' && bus.share >= FOLLOWS)
@@ -244,12 +243,12 @@ function busesOf(route: string, overlaps: Overlaps): { buses: BusNow[]; covered:
 
 /** Fails when the content file and the route list do not hold the same routes, or two pages share an address. */
 function checked(contents: RouteContents, list: RouteList): void {
-    const listed = new Set(list.routes.lines.map((route) => route.no));
-    const written = contents.routes.map((content) => content.route);
+    const listed = new Set(list.routes.lines.map((route) => route.id));
+    const written = contents.routes.map((content) => content.id);
     const missing = [...listed].filter((route) => !written.includes(route));
-    if (missing.length > 0) throw new Error(`data/routes.json has no entry for route ${missing.join(', ')}.`);
+    if (missing.length > 0) throw new Error(`data/routes.json has no entry for ${missing.join(', ')}.`);
     const extra = written.filter((route, index) => !listed.has(route) || written.indexOf(route) !== index);
-    if (extra.length > 0) throw new Error(`data/routes.json has an entry too many for route ${extra.join(', ')}.`);
+    if (extra.length > 0) throw new Error(`data/routes.json has an entry too many for ${extra.join(', ')}.`);
     const slugs = contents.routes.map((content) => content.slug);
     const twice = slugs.find((slug, index) => slugs.indexOf(slug) !== index);
     if (twice !== undefined) throw new Error(`data/routes.json gives two routes the address ${twice}.`);
@@ -275,42 +274,47 @@ export function routePages(
         for (const route of routesOn(line)) linesOf.set(route, [...(linesOf.get(route) ?? []), line]);
     }
     const pieces = new Map([...linesOf].map(([route, lines]) => [route, lines.flatMap((line) => segments(line))]));
-    const contentOf = new Map(contents.routes.map((content) => [content.route, content]));
+    const contentOf = new Map(contents.routes.map((content) => [content.id, content]));
+    const numberOf = new Map(list.routes.lines.map((listed) => [listed.id, listed.no]));
+    const byRouteNumber = (a: string, b: string): number => byNumber(numberOf.get(a) ?? a, numberOf.get(b) ?? b);
 
     /** The routes another one met: first those it shared a street with, then those it only crossed or touched. */
-    function met(route: string, streets: StreetRidden[]): RouteMet[] {
-        const shared = new Set(streets.flatMap((street) => street.shared));
-        const mine = pieces.get(route) ?? [];
+    function met(id: string): RouteMet[] {
+        const shared = new Set((linesOf.get(id) ?? []).flatMap((line) => routesOn(line)));
+        shared.delete(id);
+        const mine = pieces.get(id) ?? [];
         const near = [...pieces]
-            .filter(([other]) => other !== route && !shared.has(other))
+            .filter(([other]) => other !== id && !shared.has(other))
             .filter(([, theirs]) => mine.some((a) => theirs.some((b) => between(a, b) <= MEETS)))
             .map(([other]) => other);
         const named = (other: string, how: RouteMet['how']): RouteMet[] => {
             const content = contentOf.get(other);
-            return content === undefined
+            const number = numberOf.get(other);
+            return content === undefined || number === undefined
                 ? []
-                : [{ route: other, slug: content.slug, heading: headingOf(content), how }];
+                : [{ route: number, slug: content.slug, heading: headingOf(number, content.title), how }];
         };
         return [
-            ...[...shared].toSorted(byNumber).flatMap((other) => named(other, 'shared')),
-            ...near.toSorted(byNumber).flatMap((other) => named(other, 'crossed')),
+            ...[...shared].toSorted(byRouteNumber).flatMap((other) => named(other, 'shared')),
+            ...near.toSorted(byRouteNumber).flatMap((other) => named(other, 'crossed')),
         ];
     }
 
     return list.routes.lines.flatMap((listed): RoutePage[] => {
-        const content = contentOf.get(listed.no);
+        const content = contentOf.get(listed.id);
         if (content === undefined) return [];
-        const lines = linesOf.get(listed.no) ?? [];
-        const streets = streetsOf(listed, lines);
+        const lines = linesOf.get(listed.id) ?? [];
+        const streets = streetsOf(listed, lines, numberOf);
         const cited = new Set([
             ...lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])),
             ...(listed.closed ?? []).map((closing) => closing.source),
         ]);
         return [
             {
+                id: listed.id,
                 route: listed.no,
                 slug: content.slug,
-                heading: headingOf(content),
+                heading: headingOf(listed.no, content.title),
                 title: content.title,
                 towns: content.towns ?? [],
                 otherNames: content['other names'] ?? [],
@@ -322,8 +326,8 @@ export function routePages(
                 ends: endsOf(listed),
                 metres: Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0)),
                 streets,
-                met: met(listed.no, streets),
-                ...busesOf(listed.no, overlaps),
+                met: met(listed.id),
+                ...busesOf(listed.id, overlaps),
                 frame: frameOf(lines),
                 labels: labelsOf(lines),
                 sources: Object.entries(sources.sources)
