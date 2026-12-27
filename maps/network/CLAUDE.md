@@ -12,7 +12,7 @@ Neither is on the website yet: the owner has not approved one for the site, and 
 ## Files
 
 - `network.json` — the network, in two layers of lines written the same way. Written by hand.
-  - `track` is streets that had rails, by kind, with every source that shows them. It does not say which numbered route ran where. Today it holds Berkeley and Oakland about 1916.
+  - `track` is streets that had rails, by kind, with every source that shows them. It does not say which numbered route ran where. Today it holds track about 1916 from Richmond to Hayward: Berkeley and Oakland read closely, and Richmond, East Oakland, Alameda and the line to Hayward from the small 1911 map.
   - `routes` is the numbered services of one date, each as the streets it ran along. Today it holds the Key System's tram routes of 5 December 1932.
 - `sources.json` — the sources `network.json` cites, by id: title, maker, the date of the network each shows, address and rights. Written by hand.
 - `labels.json`, `labels-1916.json` — one per picture: the lettering and title plate, and also which `layer` of `network.json` the picture is drawn from, the `frame` of the world it shows, its `width` and the file it is written `out` to. Written by hand.
@@ -30,7 +30,7 @@ A route has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern
 
 - **Names are today's, as the Census spells them:** `Martin Luther King Jr Way`, not the Grove Street of 1932. The build finds where two streets meet, and when two street names meet in more than one place it takes the shortest run.
 - **A first or last name may be a place** from `places`, a point given as longitude and latitude, where no cross street marks the spot.
-- **`also called`** gathers a street the Census files under several names.
+- **`also called`** gathers a street the Census files under several names. The Census files some stretches without the last word, as `Grand` for `Grand Ave`. `fetch.py` takes those by itself only while no other street here shares the short name, so when you add `Grand St`, list `Grand` under `Grand Ave` here. If a picture or `data/routes.geojson` changes after a fetch though you did not touch its lines, this is the likely cause.
 - **`goes on at`** lists the ends of a route that are not real ends, because the route carries on off the map or along a part not yet drawn. Those ends get no dot.
 - **`drawn`** is `all` or `part`, in the `routes` layer only, and `note` says what is missing or could not be made out.
 - **`closed`** lists when a route, or a named `part` of it, closed, each with its `source`. No opening dates are recorded yet: no source seen gives them.
@@ -72,8 +72,8 @@ The build stops and says which run failed when two streets do not meet or a stre
 
 - **How it was read.** The 1911 map colors trams and Key Route trains differently and is easy to follow, so the lines were read from it. The 1916 map names every cross street but is a soft blueprint with boundary lines drawn over it; it was used for the ends of track it marks and for lines built after 1911. A line seen only on the 1911 map is assumed to have still been there in 1916.
 - **Reading the 1916 map.** A street with track is drawn as a double line, with each cross street a named stub. Single thin lines marked `S.P.Co.` are the Southern Pacific. Heavy solid and dashed lines are town boundaries, added in 1917, not track. North is to the left.
-- **Not read yet:** East Oakland, which is carried over from the 1932 list, and everything outside Berkeley and Oakland. Each line's `note` says what else was not made out.
-- **The Southern Pacific trains are from the 1927 map,** the only one that draws them. They are assumed to have run on the same streets in 1916. Only their street running in Berkeley and west Oakland is drawn: not the main line along the shore, the piers, East Oakland or Alameda.
+- **Outside Berkeley and Oakland** the track layer is a thinner reading, and most of it lies outside this picture's frame. Richmond, Alameda and the line to Hayward are from the 1911 map, which is small there: only the streets it names were taken, and each line's `note` lists the lines seen but not placed. Those are the East Shore and Suburban's lines in Richmond other than San Pablo Avenue, Macdonald Avenue and 23rd Street; the San Lorenzo branch; the California Railway to Leona Heights; and the west end of the Alameda lines. East Oakland keeps the streets of the 1932 list, with the 1911 map's named streets added as evidence.
+- **The Southern Pacific trains are from the 1927 map,** the only one that draws them. They are assumed to have run on the same streets in 1916. Only their street running is drawn: in Berkeley and west Oakland, on Lincoln, Encinal and Central avenues and Fernside Boulevard in Alameda, and on Bancroft Avenue to Dutton Avenue. Not drawn: the main line along the shore, the piers, the Fruitvale bridge, and the stretches on their own right of way.
 - **Trains are drawn in the ink color,** under the trams, with a key in the title plate: the Southern Pacific's solid, the Key Route's dashed. `STROKES` in `build.py` sets this.
 - **A street shows only one line.** Where a tram and a train shared a street, as on Shattuck Avenue and Adeline Street, the tram covers the train, and the Southern Pacific covers the Key Route. So the picture shows fewer lines than there were.
 - **Town names lie under the lines,** all the same size, inked lightly. The owner asked for one weight for every town. Names under the lines was a question the owner raised and has not yet settled. A label with `"under": true` is drawn this way.
@@ -99,4 +99,4 @@ Each route's `note` in `network.json` says what is missing or assumed. In short:
 - **Assumed streets,** where the 1932 list names two streets that do not meet or gives only a place: Macdonald Avenue through Richmond, the way from 12th Street to East 14th Street, 14th Avenue up to Foothill, 23rd and 29th avenues to the Park Street bridge, Pleasant Valley and Moraga avenues into Piedmont, and the end at A Street in Hayward.
 - **Downtown Oakland is simplified.** The list gives cars going out on one street and back on the next; one street is drawn.
 - **Nothing drawn has been checked against a printed source.** The 1916 map agrees with the list on two points looked at: track on Hearst Avenue between Oxford and Euclid, and an end of track on Arlington Avenue near Amherst.
-- **The East Shore and Suburban lines in Richmond and San Pablo,** which `docs/research/tram-towns.md` says ran until November 1933, are not in the 1932 list beyond route 1, so San Pablo has no line on the map.
+- **The East Shore and Suburban lines in Richmond and San Pablo,** which `docs/research/tram-towns.md` says ran until November 1933, are not in the 1932 list beyond route 1, so San Pablo has no line on `network.svg`. Three of them are in the `track` layer, from the 1911 map.

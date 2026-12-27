@@ -12,11 +12,13 @@
     "International Blvd": ["E 14th St", "E 14th"],
     "Macdonald Ave": ["W Macdonald Ave"],
     "Martin Luther King Jr Way": ["Martin Luther King Jr", "Martin Luther King"],
-    "Grand Ave": ["W Grand Ave", "W Grand"],
+    "Grand Ave": ["W Grand Ave", "W Grand", "Grand"],
+    "23rd Ave": ["23rd"],
+    "Bancroft Way": ["Bancroft"],
     "Broadway Ter": ["Broadway Terrace"]
   },
   "track": {
-    "about": "Tram, Key Route train and Southern Pacific train track in Berkeley and Oakland about 1916. No source here is dated 1916 except the system map: a stretch whose evidence is a map of 1911 or 1927, or the list of 1932, is assumed to have had track in 1916 too.",
+    "about": "Tram, Key Route train and Southern Pacific train track about 1916, from Richmond to Hayward. Berkeley and Oakland were read most closely; Richmond, East Oakland, Alameda and the line to Hayward are from the 1911 map alone, at a small scale. No source here is dated 1916 except the system map: a stretch whose evidence is a map of 1911 or 1927, or the list of 1932, is assumed to have had track in 1916 too.",
     "date": "1916",
     "geometry": "track-1916.geojson",
     "lines": [
@@ -334,13 +336,14 @@
       {
         "name": "East Oakland",
         "kind": "tram",
-        "note": "Not yet read from the 1911 or 1916 map. The 1911 map shows much the same lines here.",
+        "note": "The streets are those of the 1932 list. The 1911 map shows lines on the same pattern and names East 12th, East 14th, East 16th and East 21st streets and Fruitvale Avenue on them, but at its scale the numbered avenues could not be told apart, so only the streets it names are marked as seen on it.",
         "goes on at": ["29th Ave", "55th Ave", "High St", "35th Ave", "Fruitvale Ave", "E 27th St", "13th Ave"],
         "runs": [
           {
             "streets": ["Broadway", "12th St", "Lake Merritt Blvd", "1st Ave", "International Blvd", "29th Ave"],
             "evidence": [
               {"basis": "read", "source": "tundria-1932", "streets": ["12th St", "International Blvd"]},
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["International Blvd"]},
               {"basis": "guessed", "streets": ["Lake Merritt Blvd", "1st Ave"]}
             ]
           },
@@ -360,13 +363,129 @@
           {
             "streets": ["E 18th St", "14th Ave", "E 21st St", "25th Ave", "26th Ave", "E 27th St", "Fruitvale Ave"],
             "evidence": [
-              {"basis": "read", "source": "tundria-1932", "streets": ["14th Ave", "E 21st St", "25th Ave", "26th Ave", "E 27th St"]}
+              {"basis": "read", "source": "tundria-1932", "streets": ["14th Ave", "E 21st St", "25th Ave", "26th Ave", "E 27th St"]},
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["E 21st St"]}
             ]
           },
           {
             "streets": ["International Blvd", "23rd Ave", "E 27th St"],
             "evidence": [
-              {"basis": "read", "source": "tundria-1932", "streets": ["23rd Ave"]}
+              {"basis": "read", "source": "tundria-1932", "streets": ["23rd Ave"]},
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["23rd Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "East 14th Street to Hayward",
+        "kind": "tram",
+        "note": "The 1911 map names East 14th Street on the line as far as San Leandro and draws it on through Hayward. The end at A Street is the 1932 list's. The map also shows a branch to San Lorenzo, leaving the line between San Leandro and Hayward, and a short spur north from the car barn in Elmhurst; their streets were not made out, so neither is drawn.",
+        "goes on at": ["29th Ave"],
+        "runs": [
+          {
+            "streets": ["29th Ave", "International Blvd", "Mission Blvd", "A St"],
+            "evidence": [
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["International Blvd"]},
+              {"basis": "read", "source": "tundria-1932", "streets": ["International Blvd"]},
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Mission Blvd"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fruitvale Avenue",
+        "kind": "tram",
+        "note": "The 1911 map names Fruitvale Avenue on the line. Its ends are the 1932 list's.",
+        "runs": [
+          {
+            "streets": ["E 12th St", "Fruitvale Ave", "Macarthur Blvd"],
+            "evidence": [
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Fruitvale Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "38th Avenue",
+        "kind": "tram",
+        "note": "The 1911 map shows a line north from East 14th Street, east of Fruitvale Avenue, to a street it names Idaho. It is taken to be the 38th Avenue of the 1932 list. Further east the map shows the California Railway running from the shore up to Leona Heights; its streets were not made out and it is not drawn.",
+        "runs": [
+          {
+            "streets": ["Macarthur Blvd", "38th Ave", "International Blvd"],
+            "evidence": [
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["38th Ave"]},
+              {"basis": "read", "source": "tundria-1932", "streets": ["38th Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Park Street",
+        "kind": "tram",
+        "note": "The 1911 map names the line Park Avenue in Oakland and Park Street in Alameda. The streets in Oakland are those assumed for route 9 in the routes layer.",
+        "goes on at": ["International Blvd"],
+        "runs": [
+          {
+            "streets": ["International Blvd", "23rd Ave", "29th Ave", "Park St", "San Jose Ave"],
+            "evidence": [
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["23rd Ave", "29th Ave"]},
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Park St"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Alameda",
+        "kind": "tram",
+        "note": "The 1911 map names Webster Street, Santa Clara Avenue, High Street and San Jose Avenue on the line. It draws the line running further down Webster Street and coming back to Santa Clara Avenue by another street, and San Jose Avenue's line turning toward it at the west end by a street it seems to name King Avenue; neither was made out. The crossing from Oakland is not drawn.",
+        "goes on at": ["Atlantic Ave", "Grand St"],
+        "runs": [
+          {
+            "streets": ["Atlantic Ave", "Webster St", "Santa Clara Ave", "High St", "San Jose Ave", "Grand St"],
+            "evidence": [
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Webster St", "Santa Clara Ave", "High St", "San Jose Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "East Shore and Suburban: San Pablo Avenue",
+        "kind": "tram",
+        "note": "The East Shore and Suburban Railway, which the 1911 map draws in its own color. The map names San Pablo Avenue on the line. The north end, in the town of San Pablo, is a guess at where the map's line stops.",
+        "goes on at": ["Central Ave"],
+        "runs": [
+          {
+            "streets": ["Central Ave", "San Pablo Ave", "Church Ln"],
+            "evidence": [
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["San Pablo Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "East Shore and Suburban: Macdonald Avenue",
+        "kind": "tram",
+        "note": "The 1911 map names Macdonald Avenue on the line. West of the Santa Fe tracks it draws the line on to Point Richmond and round to a ferry or quarry it names San Pablo, and it draws shorter lines on Ohio Street, Sixth Street, B Street and Fourth Street, and one from the car barn by way of Pullman Avenue to San Pablo Avenue. Their streets were not made out and they are not drawn.",
+        "goes on at": ["Garrard Blvd"],
+        "runs": [
+          {
+            "streets": ["Garrard Blvd", "Macdonald Ave", "San Pablo Ave"],
+            "evidence": [
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Macdonald Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "East Shore and Suburban: 23rd Street",
+        "kind": "tram",
+        "note": "The 1911 map draws a line north from Macdonald Avenue along a road it names Road No. 14, to the town of San Pablo. It is taken to be 23rd Street. Where it ended was not made out.",
+        "goes on at": ["Rheem Ave"],
+        "runs": [
+          {
+            "streets": ["Macdonald Ave", "23rd St", "Rheem Ave"],
+            "evidence": [
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["23rd St"]}
             ]
           }
         ]
@@ -528,6 +647,55 @@
             "streets": ["Wood St", "18th St", "San Pablo Ave"],
             "evidence": [
               {"basis": "inferred", "source": "bridge-report-1927", "streets": ["18th St"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lincoln Avenue line",
+        "kind": "sp",
+        "note": "From the 1927 map, which names Lincoln Avenue beside the line. West of here the line ran on to the Alameda pier, and east over the Fruitvale bridge to Oakland; neither is drawn.",
+        "goes on at": ["Webster St", "Tilden Way"],
+        "runs": [
+          {
+            "streets": ["Webster St", "Lincoln Ave", "Tilden Way"],
+            "evidence": [
+              {"basis": "inferred", "source": "bridge-report-1927", "streets": ["Lincoln Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Encinal Avenue line",
+        "kind": "sp",
+        "note": "From the 1927 map. The line rounds the east end of Alameda on Fernside Boulevard, which the map names, and comes back along Encinal Avenue; west of about Sherman Street it shifts a block to Central Avenue. Where it shifts, and its way on to the pier, were not made out.",
+        "goes on at": ["Tilden Way", "Sherman St", "Webster St"],
+        "runs": [
+          {
+            "streets": ["Tilden Way", "Fernside Blvd", "Encinal Ave", "Sherman St"],
+            "evidence": [
+              {"basis": "read", "source": "bridge-report-1927", "streets": ["Fernside Blvd"]},
+              {"basis": "inferred", "source": "bridge-report-1927", "streets": ["Encinal Ave"]}
+            ]
+          },
+          {
+            "streets": ["Sherman St", "Central Ave", "Webster St"],
+            "evidence": [
+              {"basis": "inferred", "source": "bridge-report-1927", "streets": ["Central Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dutton Avenue line",
+        "kind": "sp",
+        "note": "From the 1927 map, which draws the line curving north from Fruitvale on its own right of way and then running straight east to the edge of the map. The straight part is taken to be Bancroft Avenue. The part on its own right of way is not drawn.",
+        "goes on at": ["Havenscourt Blvd"],
+        "runs": [
+          {
+            "streets": ["Havenscourt Blvd", "Bancroft Ave", "Dutton Ave"],
+            "evidence": [
+              {"basis": "inferred", "source": "bridge-report-1927", "streets": ["Bancroft Ave"]}
             ]
           }
         ]
