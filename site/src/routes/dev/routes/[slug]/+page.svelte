@@ -7,11 +7,12 @@ it, under "Route pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
+    import CellNote from '#lib/blocks/CellNote.svelte';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
-    import { inMiles, inWords } from '#lib/routes/routes.ts';
+    import { inMiles, inWords, wasCalled } from '#lib/routes/routes.ts';
     import type { BusNow, RouteMet } from '#lib/routes/types.ts';
     import type { PageProps } from './$types';
 
@@ -127,12 +128,7 @@ it, under "Route pages".
                             <th scope="row">
                                 {street.name}
                                 {#each street.formerly as old (old.name + old.town + old.where)}
-                                    <small>
-                                        Was {old.name}{old.until === undefined ? '' : ` ${old.until}`}{old.where ===
-                                        'not stated'
-                                            ? ''
-                                            : `: ${old.where}`}.
-                                    </small>
+                                    <CellNote>{wasCalled(old)}</CellNote>
                                 {/each}
                             </th>
                             <td>{inMiles(street.metres)}</td>
@@ -164,7 +160,7 @@ it, under "Route pages".
                             <td>
                                 {event.part.charAt(0).toUpperCase() + event.part.slice(1)}
                                 {#if event.cited !== undefined && event.link !== undefined}
-                                    <small><a href={event.link}>{event.cited}</a></small>
+                                    <CellNote><a href={event.link}>{event.cited}</a></CellNote>
                                 {/if}
                             </td>
                         </tr>
@@ -257,13 +253,6 @@ it, under "Route pages".
 </main>
 
 <style>
-    /* A note under a table cell's own words: an old street name, or where a date was read. */
-    td small,
-    th small {
-        display: block;
-        font-weight: 400;
-    }
-
     .buses {
         padding: 0;
         list-style: none;

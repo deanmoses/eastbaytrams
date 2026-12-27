@@ -7,12 +7,13 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
+    import CellNote from '#lib/blocks/CellNote.svelte';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import type { RouteHere } from '#lib/cities/types.ts';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
-    import { inMiles } from '#lib/routes/routes.ts';
+    import { inMiles, wasCalled } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -94,7 +95,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                             <th scope="row">{event.when.charAt(0).toUpperCase() + event.when.slice(1)}</th>
                             <td>
                                 {event.what}
-                                <small><a href={event.source.url}>{event.source.title}</a></small>
+                                <CellNote><a href={event.source.url}>{event.source.title}</a></CellNote>
                             </td>
                         </tr>
                     {/each}
@@ -174,12 +175,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                             <th scope="row">
                                 {street.name}
                                 {#each street.formerly as old (old.name + old.where)}
-                                    <small>
-                                        Was {old.name}{old.until === undefined ? '' : ` ${old.until}`}{old.where ===
-                                        'not stated'
-                                            ? ''
-                                            : `: ${old.where}`}.
-                                    </small>
+                                    <CellNote>{wasCalled(old)}</CellNote>
                                 {/each}
                             </th>
                             <td>{miles(street.metres)}</td>
@@ -245,12 +241,3 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         </section>
     {/if}
 </main>
-
-<style>
-    /* A note under a table cell's own words: an old street name, or where a date was read. */
-    td small,
-    th small {
-        display: block;
-        font-weight: 400;
-    }
-</style>

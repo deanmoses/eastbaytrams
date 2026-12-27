@@ -120,6 +120,17 @@ export function untilOf(date: string, when?: 'by' | 'after' | 'about'): string {
     return `until ${inWords(date, when)}`;
 }
 
+/**
+ * What a street was called, as a sentence under its name of today: "Was Grove Street until November 8, 1983: the
+ * whole street in Berkeley." Where the name applied is left off when the data says it is not stated, with or without
+ * a researcher's guess after it.
+ */
+export function wasCalled(old: { name: string; where: string; until: string | undefined }): string {
+    const until = old.until === undefined ? '' : ` ${old.until}`;
+    const where = old.where.startsWith('not stated') ? '' : `: ${old.where}`;
+    return `Was ${old.name}${until}${where}.`;
+}
+
 /** A length in miles, to a tenth. */
 export const inMiles = (metres: number): string => (metres / 1609.344).toFixed(1);
 

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { isLine, strands } from '../map/drawing.ts';
 import type { Network } from '../map/types.ts';
-import { routePages } from '../routes/routes.ts';
+import { lengthOf, routePages } from '../routes/routes.ts';
 import type { Overlaps, RouteContents, RouteList, Sources } from '../routes/types.ts';
 import { cityPages } from './cities.ts';
 import type { CityContents, Remnants, Town } from './types.ts';
@@ -61,14 +61,18 @@ test("every line of the file that lies in a city is on that city's page", () => 
     assert.deepEqual([...placed].toSorted(), pages.map((city) => city.name).toSorted());
 });
 
-test('a city lists every route whose page names it, and a route names every city that lists it', () => {
+test('the towns a route names are the cities the map puts 150 m or more of it in', () => {
+    const lines = network.features.filter((feature) => isLine(feature));
     for (const route of routes) {
-        const listing = pages.filter((city) => city.routes.some((here) => here.slug === route.slug));
-        for (const town of route.towns)
-            assert.ok(
-                listing.some((city) => city.name === town),
-                `${town} does not list ${route.heading}`,
-            );
+        const metres = new Map<string, number>();
+        for (const line of lines) {
+            const { town } = line.properties;
+            const uses = [...(line.properties.routes ?? []), ...(line.properties.track_lines ?? [])];
+            if (town === undefined || uses.every((use) => use.id !== route.id)) continue;
+            metres.set(town, (metres.get(town) ?? 0) + lengthOf(line));
+        }
+        const drawn = [...metres].filter(([, length]) => length >= 150).map(([town]) => town);
+        assert.deepEqual(route.towns.toSorted(), drawn.toSorted(), route.heading);
     }
 });
 

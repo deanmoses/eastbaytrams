@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { strands } from '../map/drawing.ts';
 import type { Network } from '../map/types.ts';
-import { inMiles, inWords, routePages, spelledOut } from './routes.ts';
+import { inMiles, inWords, routePages, spelledOut, wasCalled } from './routes.ts';
 import type { Overlaps, RouteContents, RouteList, Sources } from './types.ts';
 
 const repo = new URL('../../../../', import.meta.url);
@@ -231,4 +231,14 @@ test('a line of track and a route that ran on part of it name each other', () =>
         true,
     );
     assert.ok(page('3').met.some((other) => other.slug === 'washington-street' && other.how === 'shared'));
+});
+
+test('an old street name says where it applied, unless the data does not state it', () => {
+    const old = { name: 'Grove Street', until: 'until 1983' };
+    assert.equal(wasCalled({ ...old, where: 'the whole street' }), 'Was Grove Street until 1983: the whole street.');
+    assert.equal(wasCalled({ ...old, where: 'not stated' }), 'Was Grove Street until 1983.');
+    assert.equal(
+        wasCalled({ ...old, where: 'not stated; about Addison Street by the addresses', until: undefined }),
+        'Was Grove Street.',
+    );
 });
