@@ -78,8 +78,3 @@ The site is served by a Cloudflare Worker named `eastbaytrams-site`, in the camp
 ## Looking at it
 
 Start the `pages` server from `.claude/launch.json`, which serves the repo root, and open `/site/public/index.html`. Check it at phone width as well as on a wide screen. After a push, look at https://eastbaytrams.org itself.
-
-## Known weak points
-
-- The dates for the University & Ferries line (1891, 1903, 1937) rest on a single web page, as `docs/facts/bay-area-history.md` warns. The page uses them. Replace or confirm them when a second source is found.
-- "More is coming" promises posters, maps and ways to help. None exists on the site yet.
