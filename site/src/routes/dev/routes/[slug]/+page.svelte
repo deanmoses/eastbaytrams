@@ -23,10 +23,12 @@ it, under "Route pages".
     const named = $derived(/^\d+$/v.test(route.route) ? `Route ${route.route}` : 'This line');
     const kinds = { period: 'A record of the time.', secondary: 'A later history.', web: 'A website.' };
 
+    /** What the page is about, in a sentence: a numbered route, or a line that had no number. */
+    const thing = $derived(route.kind === 'route' ? 'route' : 'line');
     const shared = $derived(route.met.filter((other) => other.how === 'shared'));
     const crossed = $derived(route.met.filter((other) => other.how === 'crossed'));
     const description = $derived(
-        `${named} of the Key System ran along ${list.format(route.streets.map((street) => street.name))}` +
+        `${named}${route.kind === 'route' ? ' of the Key System' : ''} ran along ${list.format(route.streets.map((street) => street.name))}` +
             `${route.towns.length > 0 ? ` in ${list.format(route.towns)}` : ''}. Its map, its streets and the bus there now.`,
     );
 
@@ -97,7 +99,7 @@ it, under "Route pages".
                 network={data.network}
                 water={data.water}
                 frame={route.frame}
-                lit={{ routes: [route.id] }}
+                lit={route.lit}
                 labels={[...data.towns, ...route.labels]}
                 alt="{route.heading}, lit up on a map of the old tram and train lines around it."
             />
@@ -181,16 +183,16 @@ it, under "Route pages".
                             <b>{bus.operator} {bus.route}</b>{bus.name === '' || bus.name === bus.route
                                 ? ''
                                 : `, ${bus.name}`}. It runs along {along(bus)}:
-                            {percent(bus.share)} of the old route.
+                            {percent(bus.share)} of the old {thing}.
                         </li>
                     {/each}
                 </ul>
                 {#if route.covered < 0.995}
                     <p>
-                        An all-day bus runs along {percent(route.covered)} of the old route. The rest has none.
+                        An all-day bus runs along {percent(route.covered)} of the old {thing}. The rest has none.
                     </p>
                 {:else}
-                    <p>An all-day bus runs along the whole of the old route.</p>
+                    <p>An all-day bus runs along the whole of the old {thing}.</p>
                 {/if}
             {:else}
                 <p>No all-day bus follows these streets today.</p>
@@ -208,7 +210,7 @@ it, under "Route pages".
 
     {#if route.met.length > 0}
         <section>
-            <h2>The routes it met</h2>
+            <h2>The lines it met</h2>
             {#if shared.length > 0}
                 <h3>Shared a street with</h3>
                 <ul>
@@ -225,11 +227,8 @@ it, under "Route pages".
     {/if}
 
     <section>
-        <h2>One line of {data.count}</h2>
-        <p>
-            On {inWords(route.date)}, the Key System ran {data.count} tram routes, from Richmond to Hayward. No one line made
-            the East Bay tram territory. The network did.
-        </p>
+        <h2>One line of many</h2>
+        <p>No one line made the East Bay tram territory. The network did.</p>
         <p><a href={resolve('/')}>East Bay Trams</a> is a campaign to bring that network back.</p>
     </section>
 

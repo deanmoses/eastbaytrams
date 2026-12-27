@@ -23,6 +23,21 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
         const dates = data.routes.flatMap((route) => route.span.map(({ date }) => date)).toSorted();
         return [dates[0]?.slice(0, 4) ?? '', dates.at(-1)?.slice(0, 4) ?? ''];
     });
+    // The numbered routes, then the lines that no numbered route ran on.
+    const groups = $derived([
+        {
+            title: 'The numbered routes',
+            about: 'The services the Key System ran in 1932, by their numbers of that year.',
+            column: 'Route',
+            routes: data.routes.filter((route) => route.kind === 'route'),
+        },
+        {
+            title: 'Other lines',
+            about: 'Lines that none of those routes ran on.',
+            column: 'Line',
+            routes: data.routes.filter((route) => route.kind === 'line'),
+        },
+    ]);
     /** The years a route ran: "1909 to 1938". */
     const ran = (span: { date: string }[]): string => span.map(({ date }) => date.slice(0, 4)).join(' to ');
 </script>
@@ -45,35 +60,36 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
             network={data.network}
             water={data.water}
             frame={data.frame}
-            show={{ layers: ['routes'] }}
+            show={{ kinds: ['tram'] }}
             labels={data.towns}
-            alt="Map of the Key System's tram routes in 1932, from Richmond through Berkeley and Oakland to Hayward."
+            alt="Map of the East Bay's tram lines, from Richmond through Berkeley and Oakland to Hayward."
         />
     </figure>
 
-    <section>
-        <h2>Every route</h2>
-        <table>
-            <thead>
-                <tr><th>Route</th><th>Through</th><th>Miles</th><th>Ran</th></tr>
-            </thead>
-            <tbody>
-                {#each data.routes as route (route.slug)}
-                    <tr>
-                        <th scope="row">
-                            <a href={resolve('/dev/routes/[slug]', { slug: route.slug })}>
-                                {named(route)}
-                            </a>
-                        </th>
-                        <td>{through(route.towns)}</td>
-                        <td>{inMiles(route.metres)}{route.drawn === 'part' ? ' or more' : ''}</td>
-                        <td>{ran(route.span)}</td>
-                    </tr>
-                {/each}
-            </tbody>
-        </table>
-        <p><small>A length marked &ldquo;or more&rdquo; is of a route not yet drawn to its end.</small></p>
-    </section>
+    {#each groups as group (group.title)}
+        <section>
+            <h2>{group.title}</h2>
+            <p>{group.about}</p>
+            <table>
+                <thead>
+                    <tr><th>{group.column}</th><th>Through</th><th>Miles</th><th>Ran</th></tr>
+                </thead>
+                <tbody>
+                    {#each group.routes as route (route.slug)}
+                        <tr>
+                            <th scope="row">
+                                <a href={resolve('/dev/routes/[slug]', { slug: route.slug })}>{named(route)}</a>
+                            </th>
+                            <td>{through(route.towns)}</td>
+                            <td>{inMiles(route.metres)}{route.drawn === 'part' ? ' or more' : ''}</td>
+                            <td>{ran(route.span)}</td>
+                        </tr>
+                    {/each}
+                </tbody>
+            </table>
+        </section>
+    {/each}
+    <p><small>A length marked &ldquo;or more&rdquo; is of a route not yet drawn to its end.</small></p>
 </main>
 
 <style>

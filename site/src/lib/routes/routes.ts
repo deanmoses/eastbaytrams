@@ -50,7 +50,7 @@ const OTHERS_CLEAR = 2.2;
 const EDGE = 0.06;
 
 // What the route list calls a date's part when the date holds for all of the route.
-const WHOLE = 'the whole route';
+const WHOLE = new Set(['the whole route', 'the whole line']);
 
 const METRES_PER_DEGREE = 111_320;
 // How much shorter a degree of longitude is than one of latitude, at the middle of the East Bay. One value for the
@@ -402,10 +402,12 @@ function spanOf(events: Event[]): RoutePage['span'] {
 /** Fails when the content file and the route list do not hold the same routes, or two pages share an address. */
 function checked(contents: RouteContents, list: RouteList): void {
     const listed = new Set(list.routes.lines.map((route) => route.id));
+    const track = new Set(list.track.lines.map((line) => line.id));
     const written = contents.routes.map((content) => content.id);
+    // Every route of the list has a page. A line of track has one only where the content file gives it one.
     const missing = [...listed].filter((route) => !written.includes(route));
     if (missing.length > 0) throw new Error(`data/routes.json has no entry for ${missing.join(', ')}.`);
-    const extra = written.filter((route, index) => !listed.has(route) || written.indexOf(route) !== index);
+    const extra = written.filter((id, index) => (!listed.has(id) && !track.has(id)) || written.indexOf(id) !== index);
     if (extra.length > 0) throw new Error(`data/routes.json has an entry too many for ${extra.join(', ')}.`);
     const slugs = contents.routes.map((content) => content.slug);
     const twice = slugs.find((slug, index) => slugs.indexOf(slug) !== index);
@@ -427,18 +429,33 @@ export function routePages(
 ): RoutePage[] {
     checked(contents, list);
     const stretches = network.features.filter((feature) => isLine(feature));
+    const contentOf = new Map(contents.routes.map((content) => [content.id, content]));
+    // The lines of track that have a page: those the content file names.
+    const paged = list.track.lines.filter((line) => contentOf.has(line.id));
+    const pagedIds = new Set(paged.map((line) => line.id));
+    /** What has a page and used a stretch of street: the routes, and the lines of track with a page. */
+    const pagesOn = (line: Line): string[] => [
+        ...routesOn(line),
+        ...(line.properties.track_lines ?? []).map((use) => use.id).filter((id) => pagedIds.has(id)),
+    ];
     const linesOf = new Map<string, Line[]>();
     for (const line of stretches) {
-        for (const route of routesOn(line)) linesOf.set(route, [...(linesOf.get(route) ?? []), line]);
+        for (const id of pagesOn(line)) linesOf.set(id, [...(linesOf.get(id) ?? []), line]);
     }
     const pieces = new Map([...linesOf].map(([route, lines]) => [route, lines.flatMap((line) => segments(line))]));
-    const contentOf = new Map(contents.routes.map((content) => [content.id, content]));
-    const numberOf = new Map(list.routes.lines.map((listed) => [listed.id, listed.no]));
-    const byRouteNumber = (a: string, b: string): number => byNumber(numberOf.get(a) ?? a, numberOf.get(b) ?? b);
+    const numberOf = new Map(
+        list.routes.lines.flatMap((listed) => (listed.no === undefined ? [] : [[listed.id, listed.no]])),
+    );
+    // Routes in the order of their numbers, then the lines that had none, by name.
+    const inOrder = (a: string, b: string): number =>
+        byNumber(
+            numberOf.get(a) ?? `~${contentOf.get(a)?.title ?? a}`,
+            numberOf.get(b) ?? `~${contentOf.get(b)?.title ?? b}`,
+        );
 
     /** The routes another one met: first those it shared a street with, then those it only crossed or touched. */
     function met(id: string): RouteMet[] {
-        const shared = new Set((linesOf.get(id) ?? []).flatMap((line) => routesOn(line)));
+        const shared = new Set((linesOf.get(id) ?? []).flatMap((line) => pagesOn(line)));
         shared.delete(id);
         const mine = pieces.get(id) ?? [];
         const near = [...pieces]
@@ -447,18 +464,18 @@ export function routePages(
             .map(([other]) => other);
         const named = (other: string, how: RouteMet['how']): RouteMet[] => {
             const content = contentOf.get(other);
-            const number = numberOf.get(other);
-            return content === undefined || number === undefined
+            const number = numberOf.get(other) ?? '';
+            return content === undefined
                 ? []
                 : [{ route: number, slug: content.slug, heading: headingOf(number, content.title), how }];
         };
         return [
-            ...[...shared].toSorted(byRouteNumber).flatMap((other) => named(other, 'shared')),
-            ...near.toSorted(byRouteNumber).flatMap((other) => named(other, 'crossed')),
+            ...[...shared].toSorted(inOrder).flatMap((other) => named(other, 'shared')),
+            ...near.toSorted(inOrder).flatMap((other) => named(other, 'crossed')),
         ];
     }
 
-    return list.routes.lines.flatMap((listed): RoutePage[] => {
+    return [...list.routes.lines, ...paged].flatMap((listed): RoutePage[] => {
         const content = contentOf.get(listed.id);
         if (content === undefined) return [];
         const lines = linesOf.get(listed.id) ?? [];
@@ -480,7 +497,7 @@ export function routePages(
                 change: entry.from !== undefined,
                 did: didOf(what, entry, mixed),
                 part: entry.part,
-                whole: entry.part === WHOLE,
+                whole: WHOLE.has(entry.part),
                 date: entry.date,
                 when: inWords(entry.date, entry.when),
                 cited: sources.sources[entry.source]?.title,
@@ -489,15 +506,16 @@ export function routePages(
         return [
             {
                 id: listed.id,
-                route: listed.no,
+                route: listed.no ?? '',
+                kind: pagedIds.has(listed.id) ? 'line' : 'route',
+                lit: pagedIds.has(listed.id) ? { track: [listed.id] } : { routes: [listed.id] },
                 slug: content.slug,
-                heading: headingOf(listed.no, content.title),
+                heading: headingOf(listed.no ?? '', content.title),
                 title: content.title,
                 towns: content.towns ?? [],
                 otherNames: content['other names'] ?? [],
                 history: content.history ?? [],
-                date: list.routes.date,
-                drawn: listed.drawn,
+                drawn: listed.drawn ?? 'all',
                 caveat: listed.caveat,
                 events,
                 span: spanOf(events),

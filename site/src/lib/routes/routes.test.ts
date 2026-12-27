@@ -31,7 +31,7 @@ const NOT_DRAWN: string[] = [];
 
 test('every route of the list has one page, at an address of its own', () => {
     assert.deepEqual(
-        pages.map((candidate) => candidate.route),
+        pages.filter((candidate) => candidate.kind === 'route').map((candidate) => candidate.route),
         list.routes.lines.map((listed) => listed.no),
     );
     assert.equal(new Set(pages.map((candidate) => candidate.slug)).size, pages.length);
@@ -51,10 +51,10 @@ test('every route is drawn and has a map, but for the ones known not to be', () 
 
 test('every street the list has a route ride is a street it is drawn on', () => {
     for (const listed of list.routes.lines) {
-        const told = new Set(page(listed.no).streets.map((street) => street.name));
+        const told = new Set(page(listed.no ?? '').streets.map((street) => street.name));
         for (const run of listed.runs) {
             for (const street of run.streets.slice(1, -1)) {
-                assert.ok(told.has(spelledOut(street)), `route ${listed.no}, ${street}`);
+                assert.ok(told.has(spelledOut(street)), `${listed.id}, ${street}`);
             }
         }
     }
@@ -135,7 +135,7 @@ test('a date and a length are put in words', () => {
 
 test('the map lights up every drawn route by the id its page gives', () => {
     for (const candidate of pages.filter((each) => each.frame !== undefined)) {
-        const lit = strands(network, undefined, { routes: [candidate.id] }).filter((strand) => strand.lit);
+        const lit = strands(network, undefined, candidate.lit).filter((strand) => strand.lit);
         assert.ok(lit.length > 0, candidate.id);
         assert.ok(
             lit.every((strand) => strand.kind === 'tram'),
@@ -200,4 +200,31 @@ test('an old street name of a town the route did not reach is left out', () => {
     const names = page('16').streets.flatMap((street) => street.formerly.map((old) => old.name));
     assert.ok(names.includes('East 14th Street'));
     assert.ok(names.every((name) => !name.startsWith('Hayward Avenue')));
+});
+
+test('a line of track that no route of 1932 ran on has a page of its own', () => {
+    const terrace = pages.find((candidate) => candidate.id === 'ot-broadway-terrace');
+    assert.equal(terrace?.kind, 'line');
+    assert.equal(terrace.heading, 'The Broadway Terrace line');
+    assert.equal(terrace.slug, 'broadway-terrace');
+    assert.deepEqual(
+        terrace.span.map((fact) => fact.when),
+        ['1907', 'January 29, 1928'],
+    );
+    // No route ran along it, so no street of it is shared.
+    assert.ok(terrace.streets.some((street) => street.name === 'Broadway Terrace' && street.shared.length === 0));
+    // A line the routes ran all of has none: its dates are told on the route's page.
+    assert.equal(
+        pages.some((candidate) => candidate.id === 'ot-telegraph'),
+        false,
+    );
+});
+
+test('a line of track and a route that ran on part of it name each other', () => {
+    const washington = pages.find((candidate) => candidate.id === 'ot-washington');
+    assert.equal(
+        washington?.met.some((other) => other.route === '3' && other.how === 'shared'),
+        true,
+    );
+    assert.ok(page('3').met.some((other) => other.slug === 'washington-street' && other.how === 'shared'));
 });

@@ -11,9 +11,10 @@ export const load: PageServerLoad = () => ({
     /** The frame of the Python build's picture of the routes, and its town names. Its title plate is left off. */
     frame: labels.frame,
     towns: labels.labels.filter((label) => label.at !== undefined),
-    routes: pages.map(({ slug, route, heading, title, ends, towns, metres, drawn, span }) => ({
+    routes: pages.map(({ slug, route, kind, heading, title, ends, towns, metres, drawn, span }) => ({
         slug,
         route,
+        kind,
         heading,
         title,
         ends,

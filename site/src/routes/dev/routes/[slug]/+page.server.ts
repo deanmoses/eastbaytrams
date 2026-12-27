@@ -34,8 +34,6 @@ export const load: PageServerLoad = ({ params }) => {
         network: lines,
         water,
         towns,
-        /** How many routes the list has. */
-        count: pages.length,
         credit,
     };
 };

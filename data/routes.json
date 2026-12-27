@@ -38,6 +38,15 @@
             "towns": ["Berkeley", "Oakland"],
             "other names": [{ "name": "G", "from": "1934-11" }, { "name": "K" }]
         },
-        { "id": "key-chestnut", "slug": "chestnut-street", "title": "Chestnut Street", "towns": ["Oakland"] }
+        { "id": "key-chestnut", "slug": "chestnut-street", "title": "Chestnut Street", "towns": ["Oakland"] },
+        { "id": "ot-alameda", "slug": "alameda", "title": "Alameda", "towns": ["Oakland", "Alameda"] },
+        { "id": "ot-ashby", "slug": "ashby-avenue", "title": "Ashby Avenue", "towns": ["Berkeley"] },
+        { "id": "ot-broadway-terrace", "slug": "broadway-terrace", "title": "Broadway Terrace", "towns": ["Oakland"] },
+        { "id": "ot-east-12th", "slug": "east-12th-street", "title": "East 12th Street", "towns": ["Oakland"] },
+        { "id": "ot-hopkins", "slug": "hopkins-street", "title": "Hopkins Street", "towns": ["Berkeley"] },
+        { "id": "ot-shattuck-north", "slug": "north-shattuck", "title": "North Shattuck", "towns": ["Berkeley"] },
+        { "id": "ot-spruce", "slug": "spruce-street", "title": "Spruce Street", "towns": ["Berkeley"] },
+        { "id": "ot-washington", "slug": "washington-street", "title": "Washington Street", "towns": ["Oakland"] },
+        { "id": "ess-23rd", "slug": "richmond-23rd-street", "title": "Richmond 23rd Street", "towns": ["Richmond"] }
     ]
 }

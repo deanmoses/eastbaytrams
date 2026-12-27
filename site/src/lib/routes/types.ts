@@ -68,12 +68,12 @@ export interface OldName {
 export interface ListedRoute {
     /** Its permanent id, such as `key-24`, which every file joins on. */
     id: string;
-    /** Its number in 1932, or letters where it had none. */
-    no: string;
+    /** A route's number in 1932, or letters where it had none. A line of the track layer has none. */
+    no?: string;
     name: string;
     kind: Kind;
-    /** Whether the whole route is drawn. */
-    drawn: 'all' | 'part';
+    /** Whether the whole route is drawn. A line of the track layer does not say. */
+    drawn?: 'all' | 'part';
     /** What is missing or assumed, written for a researcher. The pages do not show it. */
     note?: string;
     /** The same for a visitor, in one to three plain sentences: what is not drawn, and what is not certain. */
@@ -97,6 +97,8 @@ export interface RouteList {
         date: string;
         lines: ListedRoute[];
     };
+    /** The track of about 1916, a line to each stretch of rails. One that no route of 1932 ran on has a page. */
+    track: { lines: ListedRoute[] };
 }
 
 /** A source that the network data cites: an entry of `maps/network/sources.json`. */
@@ -186,6 +188,7 @@ export interface Event {
 
 /** Another route that this one met. */
 export interface RouteMet {
+    /** Its number, or nothing for a line that had none. */
     route: string;
     slug: string;
     /** As the page's heading names it. */
@@ -218,8 +221,10 @@ export interface RoutePage {
     towns: string[];
     otherNames: OtherName[];
     history: string[];
-    /** The date the route is drawn for, as `1932-12-05`. */
-    date: string;
+    /** A numbered service of the 1932 list, or a line of track that no such route ran on. */
+    kind: 'route' | 'line';
+    /** What lights it up on the network map: a route by its id among the routes, a line among the track. */
+    lit: { routes: string[] } | { track: string[] };
     drawn: 'all' | 'part';
     /** What of the route is not drawn or not certain, in the data's words for a visitor. */
     caveat: string | undefined;
