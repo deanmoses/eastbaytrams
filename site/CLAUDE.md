@@ -29,7 +29,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `eslint.config.ts`, `prettier.config.ts`, `stylelint.config.ts`, `knip.jsonc` — the lint's config. "The lint" below.
 - `.npmrc` — npm refuses a Node older than `package.json` allows, and never picks a package version less than 7 days old.
 - `vite.config.ts` — the build's config: SvelteKit, its static adapter, and the step that keeps development pages out of `build/`.
-- `package.json`, `package-lock.json` — the Node packages, at exact versions. Raise one on purpose, and commit the lockfile with it. `allowScripts` in `package.json` says which packages may run a script when installed: none do.
+- `package.json`, `package-lock.json` — the Node packages, at exact versions. Dependabot raises them, as "Dependency updates" below says. To raise one by hand, commit the lockfile with it. `allowScripts` in `package.json` says which packages may run a script when installed: none do.
 - **TypeScript stays at 6,** not 7. The owner chose 6 on 27 December 2026, because `svelte-check` calls its TypeScript 7 support experimental and needs a helper package for it. The lint's typed rules also need it: they come from typescript-eslint, which does not take TypeScript 7 yet (8.76 allows below 6.1). TypeScript has no part in building the site.
 - `wrangler.jsonc` — the config of the Cloudflare Worker that serves `build/`.
 - `art/` — small pages that draw the site's pictures: the icons and the link-preview picture. They are sources, not part of the site.
@@ -82,6 +82,17 @@ Run `python3 site/render.py` after changing a page in `art/`, a color, the font 
 - **A parent adjusts a block through a CSS variable,** not by reaching into it. The hero sets `--title-size` and `--squares-margin` for the lettering and squares inside it.
 - **Links start at the root.** `vite.config.ts` sets `paths.relative` to false, because `404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
 - **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
+
+## Dependency updates
+
+Dependabot proposes updates every Monday, as pull requests: the packages of `site/`, and the actions the workflows use. `.github/dependabot.yml` is its config.
+
+- **Small updates merge themselves.** `.github/workflows/dependabot-auto-merge.yml` merges a patch, a minor of a package past 0.x, and any update of an action, once the `merge-ok` check passes on it.
+- **A major stays open** until a session is asked to take it: read its release notes against the code first.
+- **A merged update is not published by its own merge.** It goes out with the next deploy.
+- **Nothing is proposed in its first 7 days,** apart from a fix for a known vulnerability.
+- **Held where they are:** TypeScript below 6.1, and `@types/node` at the major of `.node-version`.
+- **Not covered:** the Wrangler version in the deploy workflow.
 
 ## Development pages
 

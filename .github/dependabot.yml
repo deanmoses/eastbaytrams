@@ -1,0 +1,70 @@
+# Weekly dependency updates. Each pull request runs CI like any other. .github/workflows/dependabot-auto-merge.yml
+# merges a minor or patch update, and any update of a GitHub Action, when `merge-ok` passes; a major, and a minor of a
+# package still at 0.x, stays open until a session is asked to take it.
+#
+# Not covered: the Wrangler version, which is written in .github/workflows/deploy.yml and raised there by hand.
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /site
+      schedule:
+          interval: weekly
+          day: monday
+      # A newly published version waits this long before it is proposed, so a package hijacked and pulled within days
+      # never lands here. site/.npmrc has npm wait as long.
+      cooldown:
+          default-days: 7
+      # Minor and patch updates only: a major comes alone, since each is its own migration to review. A package joins
+      # the first group that names it. The groups are small so that one failing package holds back only its own.
+      groups:
+          # Judged by running them, and a failure here stops nothing a visitor sees.
+          tooling:
+              update-types: [minor, patch]
+              patterns:
+                  - eslint*
+                  - '@eslint/*'
+                  - '@eslint-community/*'
+                  - typescript-eslint
+                  - stylelint*
+                  - postcss-html
+                  - prettier*
+                  - knip
+                  - svelte-check
+                  - globals
+                  - jiti
+          # A family whose packages only work at matching versions.
+          svelte:
+              update-types: [minor, patch]
+              patterns: [svelte, '@sveltejs/*']
+          # The rest, apart from the packages that shape the build, which each get a pull request of their own. A 0.x
+          # package breaks in its minors, so the auto-merge workflow holds those, and can only tell for a package
+          # that comes alone: add any new 0.x package to the exclusions.
+          other:
+              update-types: [minor, patch]
+              patterns: ['*']
+              exclude-patterns:
+                  - vite
+                  - typescript
+      ignore:
+          # typescript-eslint takes TypeScript below 6.1 only, as site/CLAUDE.md says. Drop this when it takes more.
+          - dependency-name: typescript
+            update-types: [version-update:semver-major, version-update:semver-minor]
+          # The types follow the Node that site/.node-version names, and are raised with it.
+          - dependency-name: '@types/node'
+            update-types: [version-update:semver-major]
+      commit-message:
+          prefix: chore(deps)
+      open-pull-requests-limit: 10
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+      cooldown:
+          default-days: 7
+      groups:
+          actions:
+              patterns: ['*']
+      commit-message:
+          prefix: chore(ci)

@@ -29,9 +29,15 @@ gh api --silent -X PATCH "repos/$REPO" --input - <<'JSON'
 }
 JSON
 
+# Alerts for known-vulnerable dependencies, and pull requests that fix them without waiting for the weekly run of
+# .github/dependabot.yml.
+echo "Dependabot alerts and security updates"
+gh api --silent -X PUT "repos/$REPO/vulnerability-alerts"
+gh api --silent -X PUT "repos/$REPO/automated-security-fixes"
+
 # main is guarded by two rulesets and not by branch protection, which cannot let admins push while holding everyone
 # else to a pull request. Admins, the Claude sessions included, push to main directly: the pre-push hook has run the
-# checks, and the push publishes the site. Anyone else's change comes by a pull request whose `merge-ok` check passed
+# checks, and the push publishes the site. Anyone else's change, Dependabot's included, comes by a pull request whose `merge-ok` check passed
 # on a branch up to date with main; no approvals, since one person maintains this. No one, admins included, can
 # force-push or delete main.
 
