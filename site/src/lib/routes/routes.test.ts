@@ -26,7 +26,7 @@ const page = (route: string) => {
 
 // Routes the list names but gives no streets for, so nothing of them is drawn. Take a route out when
 // maps/network/ draws it.
-const NOT_DRAWN = ['8'];
+const NOT_DRAWN: string[] = [];
 
 test('every route of the list has one page, at an address of its own', () => {
     assert.deepEqual(

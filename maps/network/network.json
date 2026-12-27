@@ -901,11 +901,19 @@
         "name": "Arlington",
         "kind": "tram",
         "drawn": "all",
-        "note": "The same streets as route 1 from Jefferson Street to Hayward.",
+        "note": "The 1932 list gives it the same streets as route 1 from Jefferson Street to Hayward, and so the same assumptions: the 12th Street dam, now Lake Merritt Boulevard, First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. The list names it Arlington, though it runs nowhere near Arlington Avenue; that was not looked into.",
         "closed": [
           {"part": "San Leandro to Hayward", "date": "1935-03-10", "source": "tundria-1932"}
         ],
-        "runs": []
+        "runs": [
+          {
+            "streets": ["Jefferson St", "12th St", "Lake Merritt Blvd", "1st Ave", "International Blvd", "Mission Blvd", "A St"],
+            "evidence": [
+              {"basis": "read", "source": "tundria-1932", "streets": ["12th St", "International Blvd", "Mission Blvd"]},
+              {"basis": "guessed", "streets": ["Lake Merritt Blvd", "1st Ave"]}
+            ]
+          }
+        ]
       },
       {
         "id": "key-9",
