@@ -84,11 +84,21 @@ It needs these, in order:
 
 ### System pages
 
-A page for each old train system, such as:
+A page for each old system: a company's trams or trains, with the companies it grew out of. It answers "what was the Key System?" and "who ran the red trains?". Built as development pages, at `/dev/systems`.
 
-- the Key System
-- Southern Pacific's red trains
-- Richmond's East Shore and Suburban
+- **Three systems have a page:** the Key System, the Southern Pacific's red trains, and Richmond's East Shore and Suburban.
+- **To answer: the address.** The development pages are at `/dev/systems/key-system`, `/dev/systems/southern-pacific` and `/dev/systems/east-shore-and-suburban`. Where they go when live is not decided: under `/systems`, or at the top level as the cities are.
+- **A line belongs to a system by its company,** the `company` the route data gives every route and line. The systems file says which companies each system covers, and every company is in one system, so no line is left without one.
+- **The Key System's page takes in its forerunners:** the numbered routes, which the data gives to the Key System, and the lines it gives to Oakland Traction and the Key Route, the companies of the 1911 map. So it holds both the trams and the trains that crossed the bay. Not decided: whether those trains, the lettered lines, want a page of their own.
+- **The East Shore and Suburban has its own page,** though it was merged into the Key System's forerunner in 1912 and its lines ran on until 1932 and 1933. Its page says so and links to the Key System's, which links back. The Key System's route 1 ran on its first line, along Macdonald Avenue, so that street is counted on both pages.
+- **No page says a company ran a line after it was merged away in 1912.** The East Shore and Suburban's page tells the later years as those of "the lines the railway had built".
+- **What a page holds,** in order: the heading and what the system was; its dates that have a name, such as its first and last tram, its miles of street, its cities and the system it joined; the map with its lines lit up in the whole network; its lines, each linked to its route page where it has one, as numbered routes, other tram lines and trains; the cities it ran in, each linked to its page; its story, and a table of its dates with the source of each; what is not certain; the pitch for the whole network; and the sources.
+- **A section shows only when its data exists,** as on a route page.
+- **It is made the way a city page is.** A systems file in `data/`, written by hand, holds each system's address, names, companies, dates and prose. A module in `site/src/lib/`, with a test of its own, joins it to the built files. `site/CLAUDE.md` describes them, under "System pages".
+- **The map cannot light the Key System alone.** The network map's filters choose lines by kind or by track line, and a system is some numbered routes and some track lines. So the Key System's map lights every tram line, the East Shore and Suburban's six lines in Richmond among them, and its caption says so. It wants a filter by company in the map component.
+- **Route and city pages do not link to a system's page yet.**
+- **To answer:** whether the Southern Pacific's page is named for the red trains or for the East Bay Electric Lines, the company's own name for them. No source read says the trains were red: the name is from the title of a book that was not read.
+- **Left off for want of research:** how many cars or riders each system had, its fares, its car houses and shops, the ferries the trains met, and any photo. The Southern Pacific's own trams, of 1912 to 1926 or 1930, are told as not certain and are not drawn.
 
 ### Street lookup
 

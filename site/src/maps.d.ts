@@ -70,3 +70,10 @@ declare module '#data/remnants.json' {
     const value: Remnants;
     export default value;
 }
+
+declare module '#data/systems.json' {
+    import type { SystemContents } from '#lib/systems/types.ts';
+
+    const value: SystemContents;
+    export default value;
+}

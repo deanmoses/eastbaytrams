@@ -15,7 +15,7 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 - `maps/network/` — maps of the old tram network, drawn by a script from lists of routes: the whole network of 1932, and Berkeley and Oakland about 1916. First cuts, not yet on the website
 - `maps/buses/` — which of today's bus routes, AC Transit's and the Emery Go-Round's, run along the streets of each old line, worked out by a script from the operators' timetable feeds and written to `overlaps.json`. The website's route pages read it
 - `maps/shoreline/` — the bay shore of the tram era as data, built by a script from government surveys: the water, the ferry piers and the track on them, for 1931 and 1920. Not yet used by the maps in `maps/network/`, which still draw today's shore
-- `data/` — what the website's history pages say that no build can work out, written by hand: each old route's page address, name, towns and history, the same for each city, and what the trams left that can still be seen
+- `data/` — what the website's history pages say that no build can work out, written by hand: each old route's page address, name, towns and history, the same for each city, each company's system with its dates and history, and what the trams left that can still be seen
 - `site/` — the website: a SvelteKit project whose build writes every page to a plain file, the network map component, and the config of the Cloudflare Worker that serves the built files
 - `infra/` — OpenTofu config for the campaign's Cloudflare account: the DNS records of eastbaytrams.org
 - `scripts/` — the checks every change must pass, the lint of the whole repo, the GitHub repository's settings, and the cleanup of finished worktrees

@@ -1,6 +1,6 @@
 # Page content
 
-Three files hold what the website's history pages say that no build can work out: `routes.json` for the route pages, `cities.json` for the city pages and `remnants.json` for what is left to see. All are written by hand, from the research in `docs/research/`.
+Four files hold what the website's history pages say that no build can work out: `routes.json` for the route pages, `cities.json` for the city pages, `systems.json` for the system pages and `remnants.json` for what is left to see. All are written by hand, from the research in `docs/research/`.
 
 ## Routes
 
@@ -27,6 +27,22 @@ Everything else on a route's page comes from files other folders build: the stre
 - **`first`** and **`last`** are the first and the last day a tram ran in the city. Each has a `date`, as `1892-05-07`, `1892-05` or `1892`; `when`, which is `by`, `after` or `about` where the source does not give the date outright; `what`, a sentence for a visitor on what happened that day; and `source`, a `title` and a `url`. Left out where no source gives one. A build cannot work them out: a line's dates in `maps/network/network.json` are for parts of it told in words, and Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram. A train of the Key Route or the Southern Pacific is not a tram: its dates go in `history`.
 - **`history`** is the city's story, a paragraph to an entry. Left out where there is nothing sourced to say.
 - **`sources`** lists what `history` rests on, each a `title` and a `url`.
+
+## A system's entry
+
+`systems.json` holds what a system's page says that no build can work out. A system is a company's trams or trains, with the companies it grew out of. `docs/history-pages.md` plans the pages, under "System pages", and `site/CLAUDE.md` says how the site reads this file, under "System pages". A system's lines, its cities and its length of track come from `maps/network/`. Do not repeat them here.
+
+- **`slug`** is the page's address: the name in lower case, with hyphens, as `key-system`.
+- **`name`** is the system's name in a list or a caption, with no article: `Key System`. **`title`** is the page's heading: `The Key System`.
+- **`companies`** lists the `company` values of `maps/network/network.json` whose routes and lines are this system's. It is the whole join: a line belongs to the system that names its company. Every company of that file is in one system and no more, and the site's build stops when one is in none or in two, or when a system names a company no line has. So a new company in the network file needs a system here in the same change.
+- **`into`** is the `slug` of the system this one was merged into. Left out for a system that was not.
+- **`summary`** says what the system was, in a sentence or two. It goes under the page's heading.
+- **`dates`** lists what happened to the system and when. Each has a `date`, as `1904-07-28`, `1933-11` or `1904`; `when`, which is `by`, `after` or `about` where the source does not give the date outright; `what`, a sentence for a visitor; and `source`, a `title` and a `url`. One with a `label`, such as `Last tram`, is also among the facts at the head of the page, under that name. A line's own openings and closings are in `maps/network/network.json`: give here only the dates of the system as a whole.
+- **`history`** is the system's story, a paragraph to an entry. Left out where there is nothing sourced to say.
+- **`uncertain`** lists what is not known or not settled, a sentence or two to an entry, from the research's own notes of what sources disagree on or what was not found. Left out where there is nothing.
+- **`sources`** lists what `history` rests on, each a `title` and a `url`.
+
+Never write that a company ran a line after it was merged away. Oakland Traction, the Key Route and the East Shore and Suburban became the San Francisco-Oakland Terminal Railways on 21 March 1912, so a line of theirs that ran on after that is told as a line "the railway had built", or as part of what became the Key System.
 
 ## A remnant's entry
 

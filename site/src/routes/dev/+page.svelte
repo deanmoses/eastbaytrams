@@ -1,0 +1,97 @@
+<!--
+@component
+The index of the development pages: where the owner starts. It links every page under dev/, with a line on what each
+shows. A development page itself: the build leaves it out.
+-->
+<script lang="ts">
+    import { resolve } from '$app/paths';
+    import PageTitle from '#lib/blocks/PageTitle.svelte';
+
+    // The history pages, in the order docs/history-pages.md plans them, then the pages that show the map and the type.
+    const groups = [
+        {
+            title: 'History pages',
+            pages: [
+                {
+                    href: resolve('/dev/routes'),
+                    name: 'Routes',
+                    shows: 'A page for each old line: the numbered tram routes, the tram lines none of them ran on, and the train lines. Each has its map, streets, dates, buses of today and sources.',
+                },
+                {
+                    href: resolve('/dev/cities'),
+                    name: 'Cities',
+                    shows: 'A page for each of the 11 cities: whether trams ran there and when, its lines, its streets and what is left to see.',
+                },
+                {
+                    href: resolve('/dev/systems'),
+                    name: 'Systems',
+                    shows: 'A page for each company\u{2019}s system: the Key System, the Southern Pacific\u{2019}s red trains and the East Shore and Suburban, each with its lines, cities and dates.',
+                },
+            ],
+        },
+        {
+            title: 'The map',
+            pages: [
+                {
+                    href: resolve('/dev/maps'),
+                    name: 'Maps',
+                    shows: 'The network map component drawing the old network in several ways, with controls for what is drawn and lit.',
+                },
+                {
+                    href: resolve('/dev/front-map'),
+                    name: 'Front map',
+                    shows: 'The candidate picture for the front page: Berkeley and Oakland about 1916, over the bay shore of 1920, drawn twice.',
+                },
+                {
+                    href: resolve('/dev/suspects'),
+                    name: 'Suspects',
+                    shows: 'Where the old network\u{2019}s data needs a second look: shapes that look wrong, and lines that rest on a guess.',
+                },
+            ],
+        },
+        {
+            title: 'The look',
+            pages: [
+                {
+                    href: resolve('/dev/type'),
+                    name: 'Type',
+                    shows: 'A specimen of the shared stylesheet: every type size and space, and each plain element a long page uses.',
+                },
+            ],
+        },
+    ];
+</script>
+
+<svelte:head>
+    <title>Development pages · East Bay Trams</title>
+</svelte:head>
+
+<main>
+    <PageTitle title="Development pages" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
+        <p>Work that is not on the live site yet. No build publishes these pages.</p>
+    </PageTitle>
+
+    {#each groups as group (group.title)}
+        <section>
+            <h2>{group.title}</h2>
+            <dl>
+                {#each group.pages as page (page.href)}
+                    <dt><a href={page.href}>{page.name}</a></dt>
+                    <dd>{page.shows}</dd>
+                {/each}
+            </dl>
+        </section>
+    {/each}
+</main>
+
+<style>
+    dt {
+        margin-top: var(--space-m);
+        font-family: var(--display);
+        font-weight: 700;
+    }
+
+    dd {
+        margin: 0;
+    }
+</style>
