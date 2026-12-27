@@ -36,7 +36,16 @@ A page for each old streetcar route, with historical photos and generated maps.
 - **Include the lettered transbay lines** (A, B, C, E, F, H) as its own clearly marked set. They are more famous than the trams.
 - Include Southern Pacific's red trains.
 - **Which bus runs the same streets now.** "The bus you ride is this tram's ghost".
-- **To answer:** routes changed over time: the 31 on Alcatraz became the G, then the K. Is a page "route 6 as of 1932", or the College Avenue line across its whole life?
+- **A page is a route: a service, not a street.** A numbered car ran along many streets, and several routes shared one street: College Avenue carried the 6 and the 31. The owner settled this on 27 December 2026. "Were there trams on College Avenue?" is a street question, which street lookup answers.
+- **The address is the number and the name,** as `/routes/6-college`. The name is the Key System's own name for the service. The number is that of 5 December 1932, the one date the route data has.
+- **One page covers the route's whole life.** A renumbering, such as the 31 on Alcatraz becoming the G and then the K, is told on that page. The map on it shows one date.
+- **Every other name redirects to the page,** and the page says each name in its text, since a search engine ranks the text and not the redirect. The route database lists a route's other names with their dates, and the build writes the redirects, the "also known as" line and the alternate names in the structured data from that list. A name that fits two routes, as G does, gets a small page that links to both. Not built yet. Not checked: how the site's Worker serves a redirect.
+- **What a page holds,** in order: the heading with the ends, towns, length and closing date; the map with the route lit up in the whole network; every street the route ran along, each with the other routes that shared it; a short history; the buses that run there now; what is not known yet; the routes it met; the pitch for the whole network; and the sources.
+- **A section shows only when its data exists.** Nothing is filled in to cover a gap.
+- **The 23 tram routes of 1932 come first.** The transbay lines and the Southern Pacific's trains follow as their own set: the data has them only as track of about 1916, not as the lettered services.
+- **To answer:** when a tram route ended its life as a transbay line, as the 31 did as the K, which page is the canonical one.
+- **To answer:** whether a route's page goes live before its facts are checked in print. The 1932 list comes from one compilation that names no sources.
+- **No photos yet.** None the project can publish has been found.
 
 ### City pages
 
@@ -86,6 +95,7 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 
 ## Architecture
 
+- **Every line has an id that never changes:** short and readable, made of the operator and the line's earliest known name or number, as `key-6`, `key-chestnut` or `sp-ellsworth`. Not a random id: the files are written by hand and read in diffs. Files join on it, and a line's number, name and page address can then change. The owner agreed to this on 27 December 2026. Not in the data yet: until it is, files join on the route number of 1932.
 - **A database of routes** with rich metadata: the dates each route existed, its stops on any given date, since some routes grew, and which bus routes overlap it now. A JSON file will do for now.
 - **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. `maps/network/` builds it and commits it. It is what the network map component draws, what street lookup measures against and what the year slider filters. The map build writes it as `maps/network/data/network.geojson`, with each stretch of street once, and `maps/network/CLAUDE.md` describes it. It does not yet carry opening dates or old street names.
 - **A database of maps:** what the East Bay, and maybe Treasure Island and San Francisco, looked like on a given date.
