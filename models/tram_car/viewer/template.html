@@ -22,7 +22,7 @@ header p{margin:4px 0 0;font-size:14px;line-height:1.35}
 </style>
 <header>
 <h1>East Bay tram, 3D reference</h1>
-<p>Drag to turn it, pinch or scroll to zoom. This is a flat-colored model for checking shape and paint, not finished art.</p>
+<p>Drag to turn it, pinch or scroll to zoom. Rendered shows materials and light. Flat shows the plain paint, for checking shape and color.</p>
 </header>
 
 <style>
@@ -54,6 +54,10 @@ header p{margin:4px 0 0;font-size:14px;line-height:1.35}
 <button type="button" data-view="low">Low</button>
 <button type="button" data-view="high">High</button>
 </div>
+<div class="row" role="group" aria-label="Look"><span>Look</span>
+<button type="button" data-look="rendered">Rendered</button>
+<button type="button" data-look="flat">Flat</button>
+</div>
 <div class="row"><span>Still</span><button type="button" id="save">Save image</button><button type="button" id="figure" aria-pressed="true">Scale figure</button></div>
 <p id="note" role="status"></p>
 </div>
@@ -77,6 +81,7 @@ header p{margin:4px 0 0;font-size:14px;line-height:1.35}
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // ---------------------------------------------------------------
 // LIVERIES and shared colors. build.py fills these in from
@@ -103,69 +108,228 @@ const PROFILE = [
   [2.99, 4.87, 1.01], [3.04, 4.775, 0.95], [3.065, 4.66, 0.86], [3.078, 4.51, 0.757], [3.09, 4.3, 0.55], [3.095, 4.0, 0.3],
 ];
 
-function ringPoints(a, b) {
-  const pts = [];
+// One point of the ring at half length a and half width b. q counts round the
+// ring from the rear tip, and may fall between two of its M points.
+const M = 4 * NH + 3;
+function ringPoint(a, b, q) {
   const nose = (t, sign) => {
     const c = Math.cos(t), s = Math.sin(t);
     return [sign * (XS + (a - XS) * Math.pow(Math.abs(c), NOSE_P)), b * Math.sign(s) * Math.pow(Math.abs(s), NOSE_P)];
   };
-  for (let k = 0; k <= NH; k++) pts.push(nose((k / NH) * Math.PI / 2, -1));           // rear tip round to the near side
-  pts.push([XS, b]);                                                                    // near side
-  for (let k = 1; k <= 2 * NH; k++) pts.push(nose(Math.PI / 2 - (k / (2 * NH)) * Math.PI, 1)); // front nose
-  pts.push([-XS, -b]);                                                                  // far side
-  for (let k = 1; k <= NH; k++) pts.push(nose(-Math.PI / 2 + (k / NH) * Math.PI / 2, -1));     // back to the rear tip
-  return pts;
+  if (q <= NH) return nose((q / NH) * Math.PI / 2, -1);                                // rear tip round to the near side
+  if (q < NH + 1) return [-XS + 2 * XS * (q - NH), b];                                 // near side
+  if (q <= 3 * NH + 1) return nose(Math.PI / 2 - ((q - NH - 1) / (2 * NH)) * Math.PI, 1);   // front nose
+  if (q < 3 * NH + 2) return [XS - 2 * XS * (q - 3 * NH - 1), -b];                      // far side
+  return nose(-Math.PI / 2 + ((q - 3 * NH - 2) / NH) * Math.PI / 2, -1);               // back to the rear tip
+}
+function ringPoints(a, b) {
+  return Array.from({ length: M }, (_, j) => ringPoint(a, b, j));
 }
 
 // Distances round the widest ring. The paint is laid out along this line.
 const REF = ringPoints(5.5, 1.3185);
 const CUM = [0];
 for (let j = 1; j < REF.length; j++) CUM.push(CUM[j - 1] + Math.hypot(REF[j][0] - REF[j - 1][0], REF[j][1] - REF[j - 1][1]));
-const M = REF.length, PERIM = CUM[M - 1];
+const PERIM = CUM[M - 1];
 const LH = CUM[NH];                     // half a nose, tip to the start of the side
 const SIDE_A = LH, SIDE_B = CUM[NH + 1 + 2 * NH];
 const NOSE_FRONT = CUM[NH + 1 + NH];
 
-function buildBody() {
-  const pos = [], uv = [], idx = [];
-  PROFILE.forEach(([y, a, b]) => {
-    ringPoints(a, b).forEach(([x, z], j) => { pos.push(x, y, z); uv.push(CUM[j] / PERIM, y / VH); });
-  });
-  for (let i = 0; i < PROFILE.length - 1; i++) for (let j = 0; j < M - 1; j++) {
-    const p = i * M + j, q = p + 1, r = p + M, s = r + 1;
-    idx.push(p, r, q, q, r, s);
+// ---------------------------------------------------------------
+// POINTS ON THE BODY. s = distance round the car in metres, as in the
+// paint; y = height above the rail. Raised parts are placed with these,
+// so they sit where the paint puts the same feature.
+// ---------------------------------------------------------------
+// Between the rows of PROFILE the body follows a smooth curve through them,
+// and between the points of a ring it follows the nose curve itself, so
+// points added to the grid do not show as flat patches.
+const PY = PROFILE.map(r => r[0]), TOP = PROFILE.length - 1;
+const slopes = c => PROFILE.map((r, i) => {
+  const i0 = Math.max(0, i - 1), i1 = Math.min(TOP, i + 1);
+  return (PROFILE[i1][c] - PROFILE[i0][c]) / (PY[i1] - PY[i0]);
+});
+const SLOPE = [null, slopes(1), slopes(2)];
+function profileAt(y) {
+  let i = 0;
+  while (i < TOP - 1 && PY[i + 1] < y) i++;
+  const h = PY[i + 1] - PY[i], t = (y - PY[i]) / h, t2 = t * t, t3 = t2 * t;
+  const at = c => (2 * t3 - 3 * t2 + 1) * PROFILE[i][c] + (t3 - 2 * t2 + t) * h * SLOPE[c][i] + (3 * t2 - 2 * t3) * PROFILE[i + 1][c] + (t3 - t2) * h * SLOPE[c][i + 1];
+  return [at(1), at(2)];
+}
+function surfPoint(s, y) {
+  s = ((s % PERIM) + PERIM) % PERIM; y = Math.min(PY[TOP], Math.max(PY[0], y));
+  let j = 0;
+  while (j < M - 2 && CUM[j + 1] < s) j++;
+  const [a, b] = profileAt(y), [x, z] = ringPoint(a, b, j + (s - CUM[j]) / (CUM[j + 1] - CUM[j]));
+  return new THREE.Vector3(x, y, z);
+}
+function surfBase(s, y) {   // the point on the plain body, and the direction pointing out of it there
+  const p = surfPoint(s, y), e = 0.02;
+  const n = surfPoint(s + e, y).sub(surfPoint(s - e, y)).cross(surfPoint(s, y + e).sub(surfPoint(s, y - e))).normalize();
+  return { p, n };
+}
+
+// DOORS. They sit back from the body side in a recess, in the rendered look.
+const DOORS = [[-3.861, -2.438], [2.438, 3.861]];       // along the side, either side of centre
+const DOOR_Y0 = 0.224, DOOR_H = 2.519, DOOR_R = 0.12, DOOR_DEPTH = 0.045, DOOR_RAMP = 0.03;
+const DOOR_S = [SIDE_A, SIDE_B].flatMap(base => DOORS.map(([x0, x1]) => [base + x0 + XS, base + x1 + XS]));
+// ROLL SIGNS, one on each nose and each side: where it starts round the car, its foot, width, height and letter height.
+// Each is a box let into the body, in the rendered look.
+const SIGNS = [...[NOSE_FRONT, 0].map(c => [c - 0.66, 2.655, 1.32, 0.17, 0.11]), ...[SIDE_A, SIDE_B].map(base => [base + XS - 0.75, 2.69, 1.5, 0.15, 0.1])];
+const SIGN_RAMP = 0.018;
+// Every recess: centre and half size round the car and up it, corner radius, depth, the width of its sloping wall, and how fine a grid it needs.
+const RECESSES = [
+  ...DOOR_S.map(([d0, d1]) => [(d0 + d1) / 2, (d1 - d0) / 2, DOOR_Y0 + DOOR_H / 2, DOOR_H / 2, DOOR_R, DOOR_DEPTH, DOOR_RAMP, 0.025]),
+  ...SIGNS.map(([s0, y0, w, h]) => [s0 + w / 2, w / 2, y0 + h / 2, h / 2, 0.03, 0.035, SIGN_RAMP, 0.015]),
+];
+const wrapS = s => ((s % PERIM) + PERIM) % PERIM;
+function recessDepth(s, y) {
+  for (const [cs, hs, cy, hy, r, depth, ramp] of RECESSES) {
+    const ds = Math.abs(wrapS(s - cs + PERIM / 2) - PERIM / 2), dy = Math.abs(y - cy);
+    if (ds > hs || dy > hy) continue;
+    const qx = ds - (hs - r), qy = dy - (hy - r);
+    const sd = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;   // distance in from the edge
+    const k = Math.min(1, Math.max(0, -sd / ramp));
+    return depth * k * k * (3 - 2 * k);
   }
-  const cap = (ring, y, flip) => {
+  return 0;
+}
+function surf(s, y) {   // the same on the rendered body, which has the recesses
+  const { p, n } = surfBase(s, y), d = recessDepth(s, y);
+  if (d) p.addScaledVector(n, -d);
+  return { p, n };
+}
+
+// The body: a grid of points round the car and up it. The rendered body
+// has a finer grid over each recess, so the recesses have clean edges.
+function buildBody(recessed) {
+  const tidy = list => list.sort((a, b) => a - b).filter((v, i, l) => !i || v - l[i - 1] > 1e-4);
+  const ss = [...CUM], ys = PROFILE.map(r => r[0]);
+  if (recessed) {
+    for (const [cs, hs, cy, hy, , , , step] of RECESSES) {
+      for (let s = cs - hs - 0.05; s <= cs + hs + 0.05; s += step) ss.push(wrapS(s));
+      for (let y = cy - hy - 0.05; y <= cy + hy + 0.05; y += step) ys.push(y);
+    }
+  }
+  const S = tidy(ss), Y = tidy(ys), N = S.length;
+  const pos = [], uv = [], idx = [];
+  for (const y of Y) for (const s of S) {
+    let p = surfPoint(s, y);
+    if (recessed && recessDepth(s, y)) p = surf(s, y).p;
+    pos.push(p.x, p.y, p.z); uv.push(s / PERIM, y / VH);
+  }
+  for (let i = 0; i < Y.length - 1; i++) for (let j = 0; j < N - 1; j++) {
+    const p = i * N + j, q = p + 1, r = p + N, s = r + 1;
+    idx.push(p, q, r, q, s, r);     // wound so the faces look outward
+  }
+  const cap = (row, y, flip) => {
     const c = pos.length / 3; pos.push(0, y, 0); uv.push(0.5, y / VH);
-    for (let j = 0; j < M - 1; j++) { const p = ring * M + j; flip ? idx.push(c, p + 1, p) : idx.push(c, p, p + 1); }
+    for (let j = 0; j < N - 1; j++) { const p = row * N + j; flip ? idx.push(c, p, p + 1) : idx.push(c, p + 1, p); }
   };
-  cap(PROFILE.length - 1, 3.097, false);
+  cap(Y.length - 1, 3.097, false);
   cap(0, 0.12, true);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
-  const n = g.attributes.normal;     // blend the seam at the rear tip so no line shows
-  for (let i = 0; i < PROFILE.length; i++) {
-    const p = i * M, q = p + M - 1;
-    const v = new THREE.Vector3(n.getX(p) + n.getX(q), n.getY(p) + n.getY(q), n.getZ(p) + n.getZ(q)).normalize();
-    n.setXYZ(p, v.x, v.y, v.z); n.setXYZ(q, v.x, v.y, v.z);
-  }
+  const n = g.attributes.normal;     // outside the recesses, light the body as the smooth shape it stands for
+  Y.forEach((y, i) => S.forEach((s, j) => {
+    if (recessed && recessDepth(s, y)) return;
+    const v = surfBase(s, y).n; n.setXYZ(i * N + j, v.x, v.y, v.z);
+  }));
   return g;
+}
+// A raised part that follows the body: a patch from s0 to s1 and y0 to y1,
+// standing `lift` proud, with edges rounded over `r`.
+function pad(s0, s1, y0, y1, lift, material, r = 0.02) {
+  const nS = Math.max(8, Math.min(72, Math.ceil((s1 - s0) / 0.03))), nY = Math.max(6, Math.min(24, Math.ceil((y1 - y0) / 0.012)));
+  const edge = d => { const k = 1 - Math.min(1, d / r); return Math.sqrt(1 - k * k); };
+  const pos = [], uv = [], idx = [];
+  for (let iv = 0; iv <= nY; iv++) for (let iu = 0; iu <= nS; iu++) {
+    const u = iu / nS, v = iv / nY, { p, n } = surf(s0 + (s1 - s0) * u, y0 + (y1 - y0) * v);
+    p.addScaledVector(n, 0.002 + lift * edge(Math.min(u, 1 - u) * (s1 - s0)) * edge(Math.min(v, 1 - v) * (y1 - y0)));
+    pos.push(p.x, p.y, p.z); uv.push(u, v);
+  }
+  for (let iv = 0; iv < nY; iv++) for (let iu = 0; iu < nS; iu++) {
+    const a = iv * (nS + 1) + iu, c = a + nS + 1;
+    idx.push(a, a + 1, c, a + 1, c + 1, c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, material); m.castShadow = true;
+  return m;
+}
+// A raised frame in one piece, round the patch from s0 to s1 and y0 to y1,
+// `width` wide, with rounded corners and a rounded section.
+function frame(s0, s1, y0, y1, width, lift, material, ri = 0.02) {
+  const path = [];    // points on the inner edge, each with the direction pointing away from the patch
+  const line = (ax, ay, bx, by, nx, ny) => {
+    const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 0.05));
+    for (let i = 0; i < n; i++) path.push([ax + (bx - ax) * i / n, ay + (by - ay) * i / n, nx, ny]);
+  };
+  const arc = (cx, cy, a0) => {
+    for (let i = 0; i <= 8; i++) { const a = a0 + i / 8 * Math.PI / 2; path.push([cx + ri * Math.cos(a), cy + ri * Math.sin(a), Math.cos(a), Math.sin(a)]); }
+  };
+  line(s0 + ri, y0, s1 - ri, y0, 0, -1); arc(s1 - ri, y0 + ri, -Math.PI / 2);
+  line(s1, y0 + ri, s1, y1 - ri, 1, 0);  arc(s1 - ri, y1 - ri, 0);
+  line(s1 - ri, y1, s0 + ri, y1, 0, 1);  arc(s0 + ri, y1 - ri, Math.PI / 2);
+  line(s0, y1 - ri, s0, y0 + ri, -1, 0); arc(s0 + ri, y0 + ri, Math.PI);
+  const K = 10, L = path.length, pos = [], idx = [];
+  for (const [s, y, nx, ny] of path) for (let k = 0; k <= K; k++) {
+    const d = width * k / K, e = 1 - Math.min(1, Math.min(d, width - d) / (width * 0.38));
+    const { p, n } = surf(s + nx * d, y + ny * d);
+    p.addScaledVector(n, 0.002 + lift * Math.sqrt(1 - e * e)); pos.push(p.x, p.y, p.z);
+  }
+  for (let i = 0; i < L; i++) for (let k = 0; k < K; k++) {
+    const a = i * (K + 1) + k, c = ((i + 1) % L) * (K + 1) + k;
+    idx.push(a, a + 1, c, a + 1, c + 1, c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, material); m.castShadow = true;
+  return m;
 }
 
 // ---------------------------------------------------------------
 // PAINT. Drawn flat, in metres: across = distance round the car,
 // up = height above the rail. It then wraps onto the body.
+// The same layout is drawn three times: the color, the finish (how
+// glossy each part is) and the relief (what stands proud or sits back).
+// The last two are only used by the rendered look.
 // ---------------------------------------------------------------
-const TEX_W = 8192, TEX_H = 1024;
-const paintCanvas = document.createElement('canvas');
-paintCanvas.width = TEX_W; paintCanvas.height = TEX_H;
-const ctx = paintCanvas.getContext('2d');
-const SX = TEX_W / PERIM, SY = TEX_H / VH;
+function makePass(w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  return { canvas: c, ctx: c.getContext('2d'), sx: w / PERIM, sy: h / VH, h };
+}
+const PASSES = { color: makePass(8192, 1024), finish: makePass(4096, 512), relief: makePass(4096, 512) };
+let PASS, STYLE, ctx, SX, SY, TEX_H;
+let rendered = true;
+// Not colors: the finish texture holds clear coat, roughness and metalness
+// in its red, green and blue channels, and the relief texture holds height.
+const fin = (coat, rough, metal) => `rgb(${Math.round(coat * 255)},${Math.round(rough * 255)},${Math.round(metal * 255)})`;
+const lvl = v => `rgb(${v},${v},${v})`;
+const PAINTWORK = fin(1, 0.42, 0), GLAZING = fin(1, 0.04, 0.3);
+const styles = liv => ({
+  color: { roof: COLORS.roof, cream: COLORS.cream, lower: liv.lower, stripe: liv.stripe, valance: COLORS.valance, door: liv.door,
+    glass: COLORS.glass, doorglass: COLORS.glass, sign: COLORS.ink, gasket: rendered ? COLORS.ink : null, doorseal: rendered ? COLORS.ink : null },
+  finish: { roof: fin(0, 0.6, 0), cream: PAINTWORK, lower: PAINTWORK, stripe: PAINTWORK, valance: fin(0, 0.85, 0), door: PAINTWORK,
+    glass: GLAZING, doorglass: GLAZING, sign: fin(1, 0.1, 0.3), gasket: fin(0, 0.8, 0), doorseal: fin(0, 0.8, 0) },
+  relief: { roof: lvl(128), cream: lvl(128), lower: lvl(128), stripe: lvl(158), valance: lvl(116), door: lvl(128),
+    glass: lvl(98), doorglass: lvl(106), sign: lvl(128), gasket: lvl(168), seam: lvl(36) },
+});
+// A named part takes its style from the pass. A plain color is paint, so it is only drawn in the color pass.
+function styleOf(kind) {
+  const s = STYLE[kind];
+  return s !== undefined ? s : (PASS === 'color' && kind[0] === '#' ? kind : null);
+}
 
-function rr(x, y, w, h, r, fill) {
+function rr(x, y, w, h, r, kind) {
+  const fill = styleOf(kind);
+  if (!fill) return;
   ctx.beginPath();
   ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
   ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
@@ -173,7 +337,20 @@ function rr(x, y, w, h, r, fill) {
   ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
   ctx.fillStyle = fill; ctx.fill();
 }
+function band(kind, y, h) {
+  const fill = styleOf(kind);
+  if (fill) { ctx.fillStyle = fill; ctx.fillRect(0, y, PERIM, h); }
+}
+const GASKET = 0.028;
+function pane(x, y, w, h, r) {   // a window: glass set back inside a rubber gasket
+  rr(x - GASKET, y - GASKET, w + 2 * GASKET, h + 2 * GASKET, r + GASKET, 'gasket');
+  rr(x, y, w, h, r, 'glass');
+}
+function sign(x, y, w, h) {
+  rr(x, y, w, h, 0.03, 'sign');
+}
 function label(text, s, y, heightM) {
+  if (PASS !== 'color') return;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.font = `700 ${Math.round(heightM * SY)}px system-ui, sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = COLORS.cream;
@@ -181,31 +358,35 @@ function label(text, s, y, heightM) {
   ctx.fillText(text, s * SX, TEX_H - y * SY); ctx.restore();
 }
 function square(s, liv) {
+  if (PASS !== 'color') return;
   ctx.fillStyle = COLORS.cream; ctx.fillRect(s - 0.098, 0.512, 0.196, 0.196);
   ctx.fillStyle = COLORS.brick; ctx.fillRect(s - 0.078, 0.532, 0.156, 0.156);
 }
 
 function paintSide(base, liv) {
   const S = x => base + x + XS;
-  for (const [x0, x1] of [[-3.861, -2.438], [2.438, 3.861]]) {
-    rr(S(x0), 0.224, x1 - x0, 2.519, 0.12, liv.door);
+  for (const [x0, x1] of DOORS) {
+    const seal = rendered ? 0.03 : 0;      // the rubber seal on the wall of the recess
+    rr(S(x0), DOOR_Y0, x1 - x0, DOOR_H, DOOR_R, 'doorseal');
+    rr(S(x0) + seal, DOOR_Y0 + seal, x1 - x0 - 2 * seal, DOOR_H - 2 * seal, DOOR_R - seal, 'door');
     const w = (x1 - x0 - 0.244) / 2;
-    rr(S(x0) + 0.081, 0.325, w, 2.317, 0.08, COLORS.glass);
-    rr(S(x0) + 0.163 + w, 0.325, w, 2.317, 0.08, COLORS.glass);
+    rr(S(x0) + 0.081, 0.325, w, 2.317, 0.08, 'doorglass');
+    rr(S(x0) + 0.163 + w, 0.325, w, 2.317, 0.08, 'doorglass');
+    rr(S((x0 + x1) / 2) - 0.006, 0.25, 0.012, 2.467, 0, 'seam');     // where the two leaves meet
   }
-  rr(S(-2.276), 1.158, 2.195, 1.504, 0.14, COLORS.glass);
-  rr(S(0.081), 1.158, 2.195, 1.504, 0.14, COLORS.glass);
-  rr(S(-0.75), 2.69, 1.5, 0.15, 0.03, COLORS.ink);
+  pane(S(-2.276), 1.158, 2.195, 1.504, 0.14);
+  pane(S(0.081), 1.158, 2.195, 1.504, 0.14);
+  sign(S(-0.75), 2.69, 1.5, 0.15);
   label('FOURTH STREET', S(0), 2.765, 0.1);
   if (liv.squares) for (let k = 0; k < 12; k++) square(S(-2.073 + k * 0.3658), liv);
 }
 
 function paintNose(c, liv) {
-  rr(c - 1.25, 1.158, 2.5, 1.44, 0.14, COLORS.glass);                 // windscreen
+  pane(c - 1.25, 1.158, 2.5, 1.44, 0.14);                             // windscreen
   for (const sgn of [-1, 1]) {
     const d0 = 1.39, d1 = LH - 0.02;                                   // cab side glass, wrapping the corner
-    rr(sgn > 0 ? c + d0 : c - d1, 1.158, d1 - d0, 1.504, 0.14, COLORS.glass);
-    if (liv.bowtie) {
+    pane(sgn > 0 ? c + d0 : c - d1, 1.158, d1 - d0, 1.504, 0.14);
+    if (liv.bowtie && PASS === 'color') {
       const dw = 0.62 * LH, da = LH + 0.06, X = d => c + sgn * d;
       ctx.beginPath(); ctx.moveTo(X(0.1), 0.61);
       ctx.quadraticCurveTo(X(dw * 0.5), 0.80, X(dw), 0.935);
@@ -218,22 +399,27 @@ function paintNose(c, liv) {
     rr(sgn > 0 ? c + 1.22 : c - 1.29, 0.51, 0.07, 0.18, 0.015, COLORS.brick);   // tail and stop lamp, drawn over the bow-tie
     rr(sgn > 0 ? c + 1.12 : c - 1.18, 0.51, 0.06, 0.18, 0.015, COLORS.amber);   // turn indicator
   }
-  rr(c - 0.66, 2.655, 1.32, 0.17, 0.03, COLORS.ink);
+  sign(c - 0.66, 2.655, 1.32, 0.17);
   label('FOURTH STREET', c, 2.74, 0.11);
-  ctx.fillStyle = COLORS.roof; ctx.beginPath(); ctx.arc(c, 0.61, 0.185, 0, Math.PI * 2); ctx.fill();   // headlight
-  ctx.fillStyle = COLORS.lamp; ctx.beginPath(); ctx.arc(c, 0.61, 0.125, 0, Math.PI * 2); ctx.fill();
+  if (PASS === 'color') {
+    ctx.fillStyle = COLORS.roof; ctx.beginPath(); ctx.arc(c, 0.61, 0.185, 0, Math.PI * 2); ctx.fill();   // headlight
+    ctx.fillStyle = COLORS.lamp; ctx.beginPath(); ctx.arc(c, 0.61, 0.125, 0, Math.PI * 2); ctx.fill();
+  }
   rr(c - 0.17, 0.14, 0.34, 0.07, 0.02, COLORS.fairing);                    // tow hatch
 }
 
 function paint(liv) {
-  ctx.setTransform(SX, 0, 0, -SY, 0, TEX_H);
-  ctx.fillStyle = COLORS.roof;    ctx.fillRect(0, 0, PERIM, VH);
-  ctx.fillStyle = COLORS.cream;   ctx.fillRect(0, 1.036, PERIM, 1.809);
-  ctx.fillStyle = liv.lower;      ctx.fillRect(0, 0.244, PERIM, 0.741);
-  ctx.fillStyle = liv.stripe;     ctx.fillRect(0, 0.985, PERIM, 0.051);
-  ctx.fillStyle = COLORS.valance; ctx.fillRect(0, 0, PERIM, 0.244);
-  paintSide(SIDE_A, liv); paintSide(SIDE_B, liv);
-  for (const c of [NOSE_FRONT, 0, PERIM]) paintNose(c, liv);
+  const all = styles(liv);
+  for (PASS of Object.keys(PASSES)) {
+    const P = PASSES[PASS];
+    ctx = P.ctx; SX = P.sx; SY = P.sy; TEX_H = P.h; STYLE = all[PASS];
+    ctx.setTransform(SX, 0, 0, -SY, 0, TEX_H);
+    band('roof', 0, VH); band('cream', 1.036, 1.809); band('lower', 0.244, 0.741);
+    band('stripe', 0.985, 0.051); band('valance', 0, 0.244);
+    band('seam', 2.839, 0.012);                                            // the joint under the roof
+    paintSide(SIDE_A, liv); paintSide(SIDE_B, liv);
+    for (const c of [NOSE_FRONT, 0, PERIM]) paintNose(c, liv);
+  }
 }
 
 // ---------------------------------------------------------------
@@ -257,7 +443,11 @@ controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI / 2 - 0.02;
 controls.minDistance = 5; controls.maxDistance = 80;
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6ac, 2.2));
+const hemi = new THREE.HemisphereLight(0xffffff, 0xcfc6ac, 2.2);
+scene.add(hemi);
+// A plain lit room for the glass and paint to reflect. Only the rendered look uses it.
+const roomLight = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.9;
 const sun = new THREE.DirectionalLight(0xfff4dc, 1.6);
 sun.position.set(9, 14, 8); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -265,33 +455,118 @@ Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 8, bottom: -8, nea
 sun.shadow.bias = -0.0004;
 scene.add(sun);
 
-const texture = new THREE.CanvasTexture(paintCanvas);
+const wrapped = pass => {
+  const tx = new THREE.CanvasTexture(PASSES[pass].canvas);
+  tx.wrapS = THREE.RepeatWrapping; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return tx;
+};
+const texture = wrapped('color'), finishTex = wrapped('finish'), reliefTex = wrapped('relief');
 texture.colorSpace = THREE.SRGBColorSpace;
-texture.wrapS = THREE.RepeatWrapping;
-texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const flat = hex => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.75 });
+const part = (hex, more) => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, side: THREE.DoubleSide, ...more });
+const lens = (hex, glow) => new THREE.MeshPhysicalMaterial({ color: hex, emissive: hex, emissiveIntensity: glow, roughness: 0.15, clearcoat: 1, side: THREE.DoubleSide });
+const steel = part(COLORS.contact, { metalness: 0.85, roughness: 0.35 });
+const rubber = part(COLORS.ink, { roughness: 0.9 });
 
 const tram = new THREE.Group();
-const body = new THREE.Mesh(buildBody(), new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6, side: THREE.DoubleSide }));
+const flatBody = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6, side: THREE.DoubleSide });
+const richBody = new THREE.MeshPhysicalMaterial({
+  map: texture, roughness: 1, metalness: 1, roughnessMap: finishTex, metalnessMap: finishTex,
+  clearcoat: 1, clearcoatMap: finishTex, clearcoatRoughness: 0.1, bumpMap: reliefTex, bumpScale: 2.5, side: THREE.DoubleSide,
+});
+const plainShape = buildBody(false), recessedShape = buildBody(true);
+const body = new THREE.Mesh(recessedShape, richBody);
 body.castShadow = true; tram.add(body);
-const fairing = new THREE.Mesh(new THREE.BoxGeometry(6.7, 0.075, 1.2), flat(COLORS.fairing));
-fairing.position.y = 3.125; fairing.castShadow = true; tram.add(fairing);
+
+// Roof fairing: a low slab with rounded ends and edges. Its top is the top of the car.
+function slab(len, wid, r, depth, bevel) {
+  const x = len / 2 - bevel, z = wid / 2 - bevel, s = new THREE.Shape();
+  s.moveTo(-x + r, -z); s.lineTo(x - r, -z); s.quadraticCurveTo(x, -z, x, -z + r);
+  s.lineTo(x, z - r); s.quadraticCurveTo(x, z, x - r, z);
+  s.lineTo(-x + r, z); s.quadraticCurveTo(-x, z, -x, z - r);
+  s.lineTo(-x, -z + r); s.quadraticCurveTo(-x, -z, -x + r, -z);
+  return new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 5, curveSegments: 12 }).rotateX(-Math.PI / 2);
+}
+const fairing = new THREE.Mesh(slab(6.7, 1.2, 0.42, 0.05, 0.03), flat(COLORS.fairing));
+fairing.position.y = 3.1625 - 0.08; fairing.castShadow = true; tram.add(fairing);
 const contact = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.03, 0.5), flat(COLORS.contact));
 contact.position.set(-2.4, 3.168, 0); tram.add(contact);
-const wheelGeo = new THREE.CylinderGeometry(0.225, 0.225, 0.12, 28).rotateX(Math.PI / 2);
+
+// Wheels: a steel tread on the rail and a flange inside it, in the groove.
+const treadGeo = new THREE.CylinderGeometry(0.225, 0.225, 0.12, 36).rotateX(Math.PI / 2);
+const flangeGeo = new THREE.CylinderGeometry(0.25, 0.25, 0.025, 36).rotateX(Math.PI / 2);
 for (const x of [-4.3, -3.3, 3.3, 4.3]) for (const z of [-0.7175, 0.7175]) {
-  const w = new THREE.Mesh(wheelGeo, flat(COLORS.ink)); w.position.set(x, 0.225, z); tram.add(w);
+  const w = new THREE.Mesh(treadGeo, steel); w.position.set(x, 0.225, z); tram.add(w);
+  const f = new THREE.Mesh(flangeGeo, steel); f.position.set(x, 0.225, z - Math.sign(z) * 0.0725); tram.add(f);
 }
+
+// RAISED PARTS, shown in the rendered look only. Each sits over the same
+// feature in the paint, so the flat look still shows it.
+const details = new THREE.Group();
+const redLens = lens(COLORS.brick, 0.7), amberLens = lens(COLORS.amber, 0.45), hatch = part(COLORS.fairing, { roughness: 0.5 });
+for (const c of [NOSE_FRONT, 0]) {
+  const { p, n } = surf(c, 0.61);                          // headlight: a steel bezel round a lit lens
+  const lamp = new THREE.Group();
+  lamp.add(new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.03, 14, 48), steel));
+  lamp.add(new THREE.Mesh(new THREE.SphereGeometry(0.135, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2).scale(1, 1, 0.35), lens(COLORS.lamp, 1.3)));
+  lamp.position.copy(p).addScaledVector(n, 0.012);
+  lamp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+  details.add(lamp);
+  for (const sgn of [-1, 1]) {                              // corner lamps
+    details.add(pad(sgn > 0 ? c + 1.22 : c - 1.29, sgn > 0 ? c + 1.29 : c - 1.22, 0.51, 0.69, 0.016, redLens, 0.015));
+    details.add(pad(sgn > 0 ? c + 1.12 : c - 1.18, sgn > 0 ? c + 1.18 : c - 1.12, 0.51, 0.69, 0.016, amberLens, 0.015));
+  }
+  details.add(pad(c - 1.7, c + 1.7, 0.13, 0.25, 0.05, rubber, 0.04));            // bumper
+  details.add(pad(c - 0.17, c + 0.17, 0.14, 0.21, 0.062, hatch, 0.012));         // tow hatch
+}
+for (const base of [SIDE_A, SIDE_B]) for (const [x0, x1] of DOORS)                 // door sills
+  details.add(pad(base + x0 + XS + 0.02, base + x1 + XS - 0.02, DOOR_Y0, 0.275, 0.05, steel, 0.012));
+for (const x of [-3.8, 3.8]) for (const z of [-1, 1]) {                            // what shows of each bogie below the skirt
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.09, 0.05), rubber); frame.position.set(x, 0.105, z * 0.81);
+  const brake = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.08), rubber); brake.position.set(x, 0.06, z * 0.7175);
+  details.add(frame, brake);
+}
+// Roll signs: a lettered blind on the floor of its box, behind glass, with a slim surround in one piece on the body.
+const signFrame = part(COLORS.roof, { roughness: 0.45 });
+for (const [s0, y0, w, h, textH] of SIGNS) {
+  const c = document.createElement('canvas'), k = 640;      // pixels per metre
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const g = c.getContext('2d');
+  g.fillStyle = COLORS.ink; g.fillRect(0, 0, c.width, c.height);
+  g.font = `700 ${Math.round(textH * k)}px system-ui, sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = COLORS.cream;
+  if ('letterSpacing' in g) g.letterSpacing = '3px';
+  g.fillText('FOURTH STREET', c.width / 2, c.height / 2 + textH * k * 0.04);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const face = new THREE.MeshPhysicalMaterial({ map: tx, roughness: 0.08, clearcoat: 1, side: THREE.DoubleSide });
+  const m = SIGN_RAMP;
+  details.add(pad(s0 + m, s0 + w - m, y0 + m, y0 + h - m, 0.002, face, 0.004));
+  details.add(frame(s0, s0 + w, y0, y0 + h, 0.022, 0.008, signFrame, 0.03));
+}
+tram.add(details);
 scene.add(tram);
 
 const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64).rotateX(-Math.PI / 2), flat(COLORS.ground));
 ground.position.y = -0.02; ground.receiveShadow = true; scene.add(ground);
 const grass = new THREE.Mesh(new THREE.PlaneGeometry(70, 3.2).rotateX(-Math.PI / 2), flat(COLORS.grass));
 grass.position.y = -0.01; grass.receiveShadow = true; scene.add(grass);
-for (const z of [-0.7175, 0.7175]) {
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(70, 0.03, 0.07), flat(COLORS.ink));
-  rail.position.set(0, -0.005, z); scene.add(rail);
+for (const z of [-0.7175, 0.7175]) {   // grooved rail: a steel head, and a groove inside it for the flange
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(70, 0.03, 0.065), steel);
+  rail.position.set(0, -0.005, z); rail.receiveShadow = true; scene.add(rail);
+  const groove = new THREE.Mesh(new THREE.BoxGeometry(70, 0.02, 0.06), flat(COLORS.ink));
+  groove.position.set(0, -0.004, z - Math.sign(z) * 0.0625); scene.add(groove);
 }
+// A soft dark patch under the car, so it sits on the ground.
+const shade = document.createElement('canvas'); shade.width = 256; shade.height = 64;
+const sc = shade.getContext('2d');
+sc.setTransform(128, 0, 0, 32, 128, 32);
+const fade = sc.createRadialGradient(0, 0, 0, 0, 0, 1);
+fade.addColorStop(0, COLORS.ink + '77'); fade.addColorStop(0.6, COLORS.ink + '55'); fade.addColorStop(1, COLORS.ink + '00');
+sc.fillStyle = fade; sc.fillRect(-1, -1, 2, 2);
+const shadeTex = new THREE.CanvasTexture(shade); shadeTex.colorSpace = THREE.SRGBColorSpace;
+const underShadow = new THREE.Mesh(new THREE.PlaneGeometry(13.2, 3.5).rotateX(-Math.PI / 2),
+  new THREE.MeshBasicMaterial({ map: shadeTex, transparent: true, depthWrite: false }));
+underShadow.position.y = 0.012; details.add(underShadow);
 
 const person = new THREE.Group();   // about 5 ft 8 in
 const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 1.12, 6, 16), flat(COLORS.ink)); torso.position.y = 0.73;
@@ -325,7 +600,7 @@ let livery = DEFAULT_LIVERY;
 const liveryBox = document.getElementById('liveries');
 function setLivery(key) {
   livery = LIVERIES[key] ? key : DEFAULT_LIVERY;
-  paint(LIVERIES[livery]); texture.needsUpdate = true;
+  paint(LIVERIES[livery]); texture.needsUpdate = finishTex.needsUpdate = reliefTex.needsUpdate = true;
   for (const b of liveryBox.children) b.setAttribute('aria-pressed', String(b.dataset.key === livery));
 }
 for (const [key, liv] of Object.entries(LIVERIES)) {
@@ -334,6 +609,18 @@ for (const [key, liv] of Object.entries(LIVERIES)) {
   b.addEventListener('click', () => setLivery(key));
   liveryBox.appendChild(b);
 }
+// The rendered look adds finish, relief, raised parts and reflected light. The flat look is the plain paint.
+function setLook(on) {
+  rendered = on;
+  body.material = on ? richBody : flatBody; body.geometry = on ? recessedShape : plainShape;
+  details.visible = on;
+  scene.environment = on ? roomLight : null;
+  renderer.toneMapping = on ? THREE.NeutralToneMapping : THREE.NoToneMapping;
+  hemi.intensity = on ? 0.6 : 2.2; sun.intensity = on ? 2.1 : 1.6;
+  setLivery(livery);   // the window gaskets are painted in the rendered look only
+  for (const b of document.querySelectorAll('[data-look]')) b.setAttribute('aria-pressed', String((b.dataset.look === 'rendered') === on));
+}
+for (const b of document.querySelectorAll('[data-look]')) b.addEventListener('click', () => setLook(b.dataset.look === 'rendered'));
 for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => setView(b.dataset.view));
 const figureBtn = document.getElementById('figure');
 figureBtn.addEventListener('click', () => {
@@ -361,11 +648,11 @@ document.getElementById('save').addEventListener('click', () => {
 });
 
 function start(saved) {
-  resize(); setLivery(saved && saved.livery); setView('quarter');
+  resize(); livery = saved && saved.livery; setLook(!saved || saved.look !== 'flat'); setView('quarter');
   new ResizeObserver(resize).observe(canvas);
   renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 }
-window.claude?.hot?.snapshot?.(() => ({ livery }));
+window.claude?.hot?.snapshot?.(() => ({ livery, look: rendered ? 'rendered' : 'flat' }));
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
 </script>
 </body>

@@ -59,9 +59,23 @@ Every color is a reference to a token in `style/colors.tokens.json`, such as `{c
 
 ## The 3D viewer
 
-Drag to turn the car, scroll or pinch to zoom. Buttons switch livery, jump to preset views, hide the scale figure and save the current view as a PNG.
+Drag to turn the car, scroll or pinch to zoom. Buttons switch livery, jump to preset views, switch between the rendered and flat looks, hide the scale figure and save the current view as a PNG.
 
-The model is a flat-colored reference for shape and paint. It is not finished art, and its side and nose outlines are simpler than a real industrial design would be. Use a saved view as the reference for a painted illustration, so that the car stays the same from poster to poster.
+The model is a reference for shape and paint. It is not finished art, and its side and nose outlines are simpler than a real industrial design would be. Use a saved view as the reference for a painted illustration, so that the car stays the same from poster to poster.
+
+It has two looks:
+
+- **Rendered**, the default, is for believability: glossy glass, clear-coated paint, a lit room reflected in both, and raised parts.
+- **Flat** is the plain paint under even light, for checking shape and color. It must keep working: every raised part sits over the same feature in the paint, so hiding the raised parts loses nothing.
+
+How the rendered look is made:
+
+- **Finish and relief.** The paint layout is drawn three times: color, finish (clear coat, roughness and metalness) and relief (height). A part drawn with a name, such as `glass` or `door`, gets a style in each; a part drawn with a plain color is paint only. Relief sets the glass back and raises the window gaskets and belt line.
+- **Recesses.** The rendered body is a second mesh with real recesses: the doors set back 4.5 cm and lined with a dark seal, and a 3.5 cm box for each roll sign. The flat body is the plain shape. Add a recess to `RECESSES`.
+- **Raised parts.** The headlight, corner lamps, bumper, tow hatch, door sills and roll signs are real geometry, placed by the same distance-round-the-car and height that the paint uses, so they stay in step with it. Add a new one with `pad()`, or `frame()` for a surround in one piece. Each roll sign is a lettered face on the floor of its box, with a slim surround in one piece on the body. A sign standing proud in a frame was rejected: it looked stuck on.
+- **Under the skirt.** Only the lowest 12 cm of the running gear shows: flanged steel wheels, and a bogie frame and track brake each side. The skirts have no wheel arches, because arches would change the settled shape.
+- **Roof.** The fairing is a low slab with rounded ends, and the charging contact sits on it. Nothing else goes on the roof: equipment there makes the car look bigger, and a clean roof shows that there are no wires.
+- **Rails.** Grooved rail: a steel head with a groove inside it for the wheel flange.
 
 The body is one lofted surface, built from a table of heights, half-lengths and half-widths. The paint is drawn flat on a canvas, in metres, with distance round the car across and height above the rail up, and is then wrapped onto the body. That is why markings such as the bow-tie turn the corners of the nose correctly.
 
