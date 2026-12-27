@@ -1,11 +1,9 @@
 # Headers Cloudflare adds to every file it serves from this folder. This file itself is never served.
 #
-# Content-Security-Policy lists what a page may load: stylesheets, pictures and fonts from this site, and one script,
-# Cloudflare's Web Analytics beacon, which Cloudflare adds to each page as it serves it. The beacon comes from
-# static.cloudflareinsights.com and reports to this site's own /cdn-cgi/rum; cloudflareinsights.com is where it
-# reports when a page is served from anywhere else. No other script may run, no form may be sent, and no other site
-# may show these pages inside a frame. A page that needs more must widen the policy here first, or the browser blocks it silently.
-# X-Frame-Options repeats the frame ban for browsers that predate the policy's.
+# Content-Security-Policy here only keeps other sites from showing these pages inside a frame. What a page may load
+# and run is set in vite.config.ts, under `csp`: SvelteKit writes that part into each page as a <meta> tag, which
+# cannot carry a ban on framing. A browser enforces both. X-Frame-Options repeats the ban for browsers that predate
+# the policy's.
 #
 # Referrer-Policy has a link to another site tell it only that the reader came from eastbaytrams.org, never from
 # which page.
@@ -16,7 +14,7 @@
 # has a new name and a browser may keep the old one for a year without asking again. Everything else keeps
 # Cloudflare's default, which has the browser ask each time whether its copy is still good.
 /*
-  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: frame-ancestors 'none'
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
 

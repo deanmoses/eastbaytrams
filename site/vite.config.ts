@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, rmSync } from 'node:fs';
+import { rmSync } from 'node:fs';
 import path from 'node:path';
 import adapterStatic from '@sveltejs/adapter-static';
 import { enhancedImages } from '@sveltejs/enhanced-img';
@@ -24,23 +24,12 @@ function adapter(): Adapter {
         ...inner,
         async adapt(builder) {
             await inner.adapt(builder);
-            if (!keepDevPages) {
-                rmSync(path.resolve('build', 'dev'), { recursive: true, force: true });
-                rmSync(path.resolve('build', 'dev.html'), { force: true });
+            if (keepDevPages) {
+                return;
             }
-            // SvelteKit writes its JavaScript whenever any page might run in the browser, and a development page
-            // does, in the dev server. If no page that was built loads it, it is not published.
-            const pages = readdirSync('build', { recursive: true, encoding: 'utf8' }).filter((file) =>
-                file.endsWith('.html'),
-            );
-            const isLoaded = pages.some((file) =>
-                readFileSync(path.join('build', file), 'utf8').includes('_app/immutable/entry/'),
-            );
-            if (!isLoaded) {
-                for (const unused of ['immutable/entry', 'immutable/chunks', 'immutable/nodes', 'version.json']) {
-                    rmSync(path.resolve('build', '_app', unused), { recursive: true, force: true });
-                }
-            }
+
+            rmSync(path.resolve('build', 'dev'), { recursive: true, force: true });
+            rmSync(path.resolve('build', 'dev.html'), { force: true });
         },
     };
 }
@@ -56,6 +45,22 @@ export default defineConfig({
             adapter: adapter(),
             // Links start at the root, not at the page, because 404.html is shown at any depth.
             paths: { relative: false },
+            // What a page may load and run: this site's own files, and Cloudflare's Web Analytics beacon, which
+            // Cloudflare adds to each page as it serves it. static/_headers bans framing, which this cannot.
+            csp: {
+                mode: 'auto',
+                directives: {
+                    'default-src': ['none'],
+                    'script-src': ['self', 'https://static.cloudflareinsights.com'],
+                    'style-src': ['self'],
+                    'style-src-attr': ['unsafe-inline'],
+                    'img-src': ['self', 'data:'],
+                    'font-src': ['self'],
+                    'connect-src': ['self', 'https://cloudflareinsights.com'],
+                    'base-uri': ['none'],
+                    'form-action': ['self'],
+                },
+            },
         }),
     ],
     resolve: {

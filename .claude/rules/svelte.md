@@ -27,7 +27,6 @@ Rules for the site's components and its shared stylesheet. `site/CLAUDE.md` cove
 - **No `:global` without asking the owner.** The site has none. What two places share is a component, never a rule that reaches into another component's markup.
 - **A font or picture a page loads goes through the build,** not `static/`, so that it gets an address named after its contents and a year's caching. `site/src/style.css` names the font files in `built/` by relative path. A file in `site/static/` keeps its name when it changes, so a browser asks for it again on every visit: that folder is for files other sites name by path, such as the icons and `og.png`.
 - **A picture is an `<enhanced:img>`,** not an `<img>`. Keep the file in `site/src/lib/pictures/`, import it in the page with its widths, as `picture.webp?w=1536;1152;768;540&enhanced`, and hand it to the block that shows it, as the front page does for `Hero.svelte`. The build writes it at each width as AVIF and WebP. Give the element a `sizes` that says how wide it is drawn. Without the widths the build writes two sizes only.
-- **No `style=` attribute.** The content security policy blocks it, as "Rules" in `site/CLAUDE.md` says, and the lint refuses it.
 
 ## Writing a component
 
@@ -37,4 +36,4 @@ Rules for the site's components and its shared stylesheet. `site/CLAUDE.md` cove
 - **Every component is in runes mode,** which `site/svelte-options.ts` sets: `export let` and `$:` are errors.
 - **Import a component from its own file,** through `#lib/` from a page and by a relative path from a neighbor. No index file that re-exports.
 - **A table's column header is `<th scope="col">` and its row header `<th scope="row">`,** holding the name alone. A date shown from the data goes through `DateInWords.svelte`.
-- **A component draws at build time.** Pages ship no JavaScript, so what a component shows must be in the HTML it renders. Code that needs the browser is behind `browser` from `$app/env`, and reaches a visitor only on a page that turns `csr` on, which `site/CLAUDE.md` covers.
+- **A component's content is in the HTML the build writes.** It then runs in the browser as any Svelte component does. Code that needs the browser is behind `browser` from `$app/env`.

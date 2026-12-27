@@ -6,7 +6,6 @@ The source of eastbaytrams.org. For now it has one page a visitor sees, the camp
 
 The site is a SvelteKit project. Its build writes every page ahead of time to a plain HTML file in `build/`, and the Cloudflare Worker serves those files with no code of its own. The owner's plan for this is in `docs/history-pages.md`, under "Build strategy". The site moved from hand-written HTML on 27 December 2026.
 
-- **Pages ship no JavaScript.** `src/routes/+layout.ts` turns it off for every page, so a page is HTML and CSS only. A page that needs to run in the browser sets `csr = true` in its own `+page.ts`, and must first widen the content security policy, as "Rules" says.
 - **The build never runs Python.** What it borrows from the rest of the repo is already built and committed there.
 - **The code is TypeScript,** under every check the compiler offers: `tsconfig.json` lists them. Components are `<script lang="ts">`. Node runs `assets.ts` and the tests as they are, with no compile step, so a relative import ends in `.ts`, and syntax Node cannot strip (enums, namespaces, parameter properties) is an error.
 - **This is SvelteKit 3,** which differs from version 2 in ways older notes get wrong: its config is in `vite.config.ts`, there is no `svelte.config.js`, `$lib` is written `#lib`, and `$app/environment` is `$app/env`. Look up its current docs before changing the config.
@@ -26,7 +25,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/hooks.server.ts` — runs as each page is built, and has the page's head preload the bold face of the typeface, which the title is set in. The regular face, used by map lettering alone, is left to load when needed.
 - `src/pictures.d.ts` — the type of a picture imported with its widths.
 - `static/` — files published as they are, at the same path: `static/robots.txt` is served at `/robots.txt`.
-- `static/_headers` — the headers Cloudflare adds to the files it serves: the security headers on every file, and a year's caching on the files under `/_app/immutable/`, which the build names after their contents. It is read by Cloudflare and never served. No local server sends them.
+- `static/_headers` — the headers Cloudflare adds to the files it serves: the ban on framing and the referrer policy on every file, and a year's caching on the files under `/_app/immutable/`, which the build names after their contents. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt` — what search engines read first: everyone may index the site, and where its sitemap is.
 - `src/routes/sitemap.xml/+server.ts` — writes `sitemap.xml`, the list of the site's pages, from the pages under `src/routes/`.
 - `src/lib/site.ts` — the site's address and names, for the places that must give a whole address.
@@ -37,7 +36,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `svelte-options.ts` — the Svelte compiler's options, in a file of their own so that the build and the lint read the same ones.
 - `eslint.config.ts`, `prettier.config.ts`, `stylelint.config.ts`, `knip.jsonc` — the lint's config. "The lint" below.
 - `.npmrc` — npm refuses a Node older than `package.json` allows, and never picks a package version less than 7 days old.
-- `vite.config.ts` — the build's config: SvelteKit, its static adapter, and the step that keeps development pages out of `build/`.
+- `vite.config.ts` — the build's config: SvelteKit, its static adapter, the content security policy, and the step that keeps development pages out of `build/`.
 - `package.json`, `package-lock.json` — the Node packages, at exact versions. Dependabot raises them, as "Dependency updates" below says. To raise one by hand, commit the lockfile with it. `allowScripts` in `package.json` says which packages may run a script when installed: none do.
 - **TypeScript stays at 6,** not 7. The owner chose 6 on 27 December 2026, because `svelte-check` calls its TypeScript 7 support experimental and needs a helper package for it. The lint's typed rules also need it: they come from typescript-eslint, which does not take TypeScript 7 yet (8.76 allows below 6.1). TypeScript has no part in building the site.
 - `wrangler.jsonc` — the config of the Cloudflare Worker that serves `build/`.
@@ -53,6 +52,7 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 - `npm run dev` — the dev server, with every page including the development pages. The `site` entry of `.claude/launch.json` starts it on port 5183, or on a free port when another session's server holds that one.
 - `npm run build` — writes the site to `build/`, without the development pages. This is what gets published.
 - `npm run build:dev-pages` — the same, with the development pages kept, to look at them as built files. Never publish this build.
+- `npm run preview` — serves what the last build wrote, as the live site would. The `site-built` entry of `.claude/launch.json` starts it.
 - `npm run check` — the type check of the pages, components and build scripts, by `svelte-check`. A warning fails it.
 - `npm run lint` — the lint, below. `npm run format` rewrites files the way its formatter wants them, and `npm run lint:fix` applies the fixes ESLint and Stylelint can make themselves.
 - `npm run quality` — format, lint, type check and tests in one, to run before a commit. It does not build: `scripts/check.sh` does.
@@ -107,8 +107,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 - **`/dev/cities`** is the index of the city pages, and **`/dev/cities/berkeley`** one of the 11 it links to. "City pages" below.
 - **`/dev/front-map`** is the candidate picture for the front page, for the owner to judge: the track of about 1916 cropped tight on Berkeley and Oakland, over the bay shore of 1920 from `maps/shoreline/data/water-1920.json`, which the `#shore` alias reaches. It is drawn twice, with the town names large and pale under the lines and with them beside the lines. Its key is HTML under the picture, so it stays readable on a phone. The site only reads `maps/shoreline/`. Never edit it from here.
 - **`/dev/suspects`** shows where the old network's data needs a second look. `src/lib/map/suspects.ts` finds the places whose shape looks wrong: a hook or spike, a step sideways, a stub, and a kind of line that stops where the file marks no end. The page rings and lists them, then lights the lines whose best evidence is a guess or an inference. A suspect is fixed in `maps/network/`, never here, and not every suspect is a fault: a hill street winds. The thresholds are at the top of that file. `suspects.test.ts` tests it on made-up lines, then holds the real file to `maps/network/suspects-accepted.json`, the faults that folder has let stand: a suspect with no entry there fails the test, and so does an entry that matches no suspect. So a push of map data with a new shape fault is refused. The fix is in `maps/network/`: mend the fault, or list it with a reason.
-- **`/dev/maps`** shows the network map component drawing the combined geometry file in several ways: the track of about 1916, the routes of 1932, the shared streets close up, a route and a track line lit up, and what one source shows. In the dev server it also runs in the browser, with controls that change what is drawn and lit.
-- **JavaScript only reaches `build/` when a built page loads it.** SvelteKit writes its browser code whenever any page might run in the browser, and `/dev/maps` does in the dev server. `vite.config.ts` removes that code from a build in which no page loads it.
+- **`/dev/maps`** shows the network map component drawing the combined geometry file in several ways: the track of about 1916, the routes of 1932, the shared streets close up, a route and a track line lit up, and what one source shows. Its controls change what is drawn and lit.
 
 ## The network map
 
@@ -179,7 +178,7 @@ A page for each of the 11 cities the old network ran in, which `docs/history-pag
 
 - **Colors.** Never write a color value in a page, a component or CSS. Use a variable from `src/built/colors.css`, or one of the short names `src/style.css` gives them. A new color goes in `style/colors.tokens.json` first.
 - **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026 as the site's only analytics. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under a local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. Add no other analytics.
-- **The content security policy.** `static/_headers` lets a page load stylesheets, pictures and fonts from this site, and the Web Analytics script, and nothing else: no other script runs, no inline `<style>` or `style=` attribute applies, no form is sent, and nothing loads from another host. A Svelte component's `<style>` is safe: the build writes it to a stylesheet file under `_app/`. A `style=` attribute in a component is blocked, and so is the script SvelteKit puts in a page that runs in the browser. The browser blocks what the policy leaves out without any sign on the page, and no local server sends the policy, so a break shows only on the live site. Before a page uses something new, widen the policy in the same commit, and look at the live page and its console after the push.
+- **The content security policy** is set in `vite.config.ts`, under `csp`, and SvelteKit writes it into each built page. It allows the site's own scripts, styles, pictures and fonts, and nothing from another host but the analytics. `static/_headers` adds the ban on framing. Before a page loads something from elsewhere, widen the policy in the same commit. `npm run preview` serves the built site with the policy in force: a blocked thing shows in the browser's console there.
 - **No contact details.** The domain has no mail service, and the repo is public.
 
 ## How the page is made
