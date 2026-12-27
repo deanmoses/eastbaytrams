@@ -73,6 +73,8 @@ On 27 December 2026 eight lines were drawn and looked at: Telegraph (1932 route 
 
 After the track layer grew to take in Richmond, Alameda and the Hayward line, three of the new lines were drawn and looked at the same day: Alameda, and the East Shore and Suburban's San Pablo Avenue and 23rd Street lines. They matched as they should: on the Alameda line the buses follow Webster Street and Santa Clara Avenue, none runs on San Jose Avenue, and only a short stretch of High Street is shared.
 
+The old lines were then retraced so that a street the Census draws as two roadways follows one of them, which moved lines on wide streets sideways by up to 20 m. The rebuild lost no bus on those streets, and the measurements behind `NEAR` came out the same, so 30 m stayed. International Boulevard and San Pablo Avenue were drawn and looked at: the buses still sit on the line. Only the two Park Boulevard lines changed much, because the retrace made them 2.5 km shorter.
+
 ## Known weaknesses
 
 - **Only AC Transit.** Other operators' buses are not matched: the Emery Go-Round in Emeryville, the university's shuttles in Berkeley, WestCAT north of Richmond. A line with no bus here may have one of theirs. Park Avenue in Emeryville is the one to check first. The old lines stop at Church Lane in San Pablo, south of WestCAT's area, so WestCAT matters little as they are drawn now.
