@@ -2,9 +2,9 @@
 //
 // Into src/built/, for the build to bundle:
 //   colors.css          every color in style/colors.tokens.json, as a CSS variable
+//   Northbrae-*.woff2   the campaign typeface, from fonts/northbrae/fonts/
 //
 // Into static/built/, to be published as they are, beside the pictures render.py makes:
-//   Northbrae-*.woff2   the campaign typeface, from fonts/northbrae/fonts/
 //   tram-*.svg          the tram drawings, from models/tram_car/drawings/
 //
 // vite.config.ts runs it when the dev server starts and at the start of every build. render.py needs these files
@@ -51,12 +51,12 @@ function writeSharedAssets(): void {
     mkdirSync(bundled, { recursive: true });
     writeFileSync(path.join(bundled, 'colors.css'), colorsCss());
     const copies = [
-        { folder: path.join(repo, 'fonts', 'northbrae', 'fonts'), wanted: /\.woff2$/v },
-        { folder: path.join(repo, 'models', 'tram_car', 'drawings'), wanted: /^tram-.*\.svg$/v },
+        { folder: path.join(repo, 'fonts', 'northbrae', 'fonts'), wanted: /\.woff2$/v, into: bundled },
+        { folder: path.join(repo, 'models', 'tram_car', 'drawings'), wanted: /^tram-.*\.svg$/v, into: out },
     ];
-    for (const { folder, wanted } of copies) {
+    for (const { folder, wanted, into } of copies) {
         for (const name of readdirSync(folder).filter((file) => wanted.test(file))) {
-            copyFileSync(path.join(folder, name), path.join(out, name));
+            copyFileSync(path.join(folder, name), path.join(into, name));
         }
     }
 }

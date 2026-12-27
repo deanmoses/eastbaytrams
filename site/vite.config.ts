@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import adapterStatic from '@sveltejs/adapter-static';
+import { enhancedImages } from '@sveltejs/enhanced-img';
 import type { Adapter } from '@sveltejs/kit';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
@@ -47,6 +48,9 @@ function adapter(): Adapter {
 export default defineConfig({
     plugins: [
         sharedAssets(),
+        // Writes a picture imported with `?enhanced` at several widths and in newer formats. It must come before
+        // SvelteKit.
+        enhancedImages(),
         sveltekit({
             compilerOptions,
             adapter: adapter(),

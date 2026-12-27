@@ -1,12 +1,12 @@
 <!--
 @component
-The front page, the campaign's front door: the hero poster, three short sections and the footer. Its head holds what
+The front page, the campaign's front door: the hero poster and three short sections. Its head holds what
 a search engine and a link preview read, which "Search engines and shared links" in site/CLAUDE.md explains.
 -->
 <script lang="ts">
-    import { asset } from '$app/paths';
     import Hero from '#lib/blocks/Hero.svelte';
-    import SiteFooter from '#lib/blocks/SiteFooter.svelte';
+    // The widths the build writes the picture at, in px. The file itself is 1536 wide.
+    import tramOnStreet from '#lib/pictures/tram-on-street.webp?w=1536;1152;768;540&enhanced';
 
     // Tells search engines the site's name and whose it is. It names no person.
     const structuredData = {
@@ -71,9 +71,7 @@ a search engine and a link preview read, which "Search engines and shared links"
     kicker="San Francisco"
     title="East Bay Trams"
     motto="Trams built this place. Bring them back."
-    picture={asset('hero/tram-on-street.webp')}
-    pictureWidth={1536}
-    pictureHeight={1024}
+    picture={tramOnStreet}
     alt="A small green and cream tram signed Fourth Street on a street of shops, with people walking, a cyclist in a bike lane and golden hills behind."
 />
 
@@ -108,8 +106,6 @@ a search engine and a link preview read, which "Search engines and shared links"
         <p>Stay tuned. This campaign is just beginning.</p>
     </section>
 </main>
-
-<SiteFooter />
 
 <style>
     /* The roll of towns the old network served, set in the display face. */

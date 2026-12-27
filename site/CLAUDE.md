@@ -13,14 +13,17 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 
 ## What is here
 
-- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares.
+- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the footer under every page.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
-- `src/app.html` — the frame every page is set in: the icons and the font preload. It names no stylesheet: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
+- `src/app.html` — the frame every page is set in, with the icons. It names no stylesheet and no font: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
 - **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `src/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
 - `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
-- `src/built/` — `colors.css`, made by `assets.ts`, below. Git ignores it. Never edit it by hand.
+- `src/built/` — `colors.css` and the font files, made by `assets.ts`, below. Git ignores it. Never edit it by hand.
+- `src/lib/pictures/` — the pictures pages show. The build writes each at several widths and in newer formats, as `.claude/rules/svelte.md` says.
+- `src/hooks.server.ts` — runs as each page is built, and has the page's head preload the bold face of the typeface, which the title is set in. The regular face, used by map lettering alone, is left to load when needed.
+- `src/pictures.d.ts` — the type of a picture imported with its widths.
 - `static/` — files published as they are, at the same path: `static/robots.txt` is served at `/robots.txt`.
 - `static/_headers` — the headers Cloudflare adds to the files it serves: the security headers on every file, and a year's caching on the files under `/_app/immutable/`, which the build names after their contents. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt`, `static/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
@@ -54,7 +57,7 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 
 `scripts/check.sh` runs the repo's lint, then this lint, the type check, the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
 
-`assets.ts` runs at the start of every build and when the dev server starts. Git ignores what it writes. It writes `colors.css` into `src/built/`, for the build to bundle, and the rest into `static/built/`, to be published as they are:
+`assets.ts` runs at the start of every build and when the dev server starts. Git ignores what it writes. It writes `colors.css` and the font into `src/built/`, for the build to bundle under addresses named after their contents, and the tram drawings into `static/built/`, to be published as they are:
 
 - `colors.css` — every color in `style/colors.tokens.json` as a CSS variable. The token `{color.livery.bay-teal}` becomes `--color-livery-bay-teal`.
 - `Northbrae-*.woff2` — the campaign typeface, from `fonts/northbrae/fonts/`.

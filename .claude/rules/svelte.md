@@ -24,6 +24,8 @@ Rules for the site's components and its shared stylesheet. `site/CLAUDE.md` cove
 - **Links start at the root.** `site/vite.config.ts` sets `paths.relative` to false, because `site/build/404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
 - **A hover's style goes in `@media (hover: hover)`,** which the lint checks: a touch screen leaves a hover on after the tap.
 - **No `:global` without asking the owner.** The site has none. What two places share is a component, never a rule that reaches into another component's markup.
+- **A font or picture a page loads goes through the build,** not `static/`, so that it gets an address named after its contents and a year's caching. `site/src/style.css` names the font files in `built/` by relative path. A file in `site/static/` keeps its name when it changes, so a browser asks for it again on every visit: that folder is for files other sites name by path, such as the icons and `og.png`.
+- **A picture is an `<enhanced:img>`,** not an `<img>`. Keep the file in `site/src/lib/pictures/`, import it in the page with its widths, as `picture.webp?w=1536;1152;768;540&enhanced`, and hand it to the block that shows it, as the front page does for `Hero.svelte`. The build writes it at each width as AVIF and WebP. Give the element a `sizes` that says how wide it is drawn. Without the widths the build writes two sizes only.
 - **No `style=` attribute.** The content security policy blocks it, as "Rules" in `site/CLAUDE.md` says, and the lint refuses it.
 
 ## Writing a component

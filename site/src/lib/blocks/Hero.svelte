@@ -1,9 +1,11 @@
 <!--
 @component
 The hero: a poster. A picture fills the foot of the double-bordered frame, and the title sits above it and in its
-sky. The picture is 3 by 2, with sky across its top fifth or so.
+sky. The picture is 3 by 2, with sky across its top fifth or so. The build writes it at several widths and in newer
+formats, and a browser takes the smallest that fills the frame.
 -->
 <script lang="ts">
+    import type { Picture } from '@sveltejs/enhanced-img';
     import Frame from './Frame.svelte';
     import TitleLettering from './TitleLettering.svelte';
 
@@ -14,19 +16,27 @@ sky. The picture is 3 by 2, with sky across its top fifth or so.
         title: string;
         /** The line under the squares. */
         motto: string;
-        /** The picture's address, with its size in px and what a screen reader says in its place. */
-        picture: string;
-        pictureWidth: number;
-        pictureHeight: number;
+        /** The picture, imported with `?enhanced` on the end of its path. */
+        picture: Picture;
+        /** What a screen reader says in the picture's place. */
         alt: string;
     }
 
-    let { kicker, title, motto, picture, pictureWidth, pictureHeight, alt }: Props = $props();
+    let { kicker, title, motto, picture, alt }: Props = $props();
 </script>
 
 <header class="hero">
     <Frame>
-        <img class="landscape" src={picture} width={pictureWidth} height={pictureHeight} {alt} />
+        <!-- The picture is as wide as the frame, which grows to --measure-wide. At a phone's width it is cropped
+             square, so it is drawn half as wide again as the frame. It is the largest thing on the page, so the
+             browser is told to fetch it first. -->
+        <enhanced:img
+            class="landscape"
+            src={picture}
+            sizes="(width <= 40rem) 150vw, min(72rem, 100vw)"
+            fetchpriority="high"
+            {alt}
+        />
         <div class="title">
             <TitleLettering {kicker} {title} {motto} />
         </div>
