@@ -2,7 +2,8 @@
 @component
 The hero: a poster. A picture fills the foot of the double-bordered frame, and the title sits above it and in its
 sky. The picture is 3 by 2, with sky across its top fifth or so. The build writes it at several widths and in newer
-formats, and a browser takes the smallest that fills the frame.
+formats, and a browser takes the smallest that fills the frame. It goes first inside the page's `<main>`, so that the
+title is part of what the page is about, and runs the whole width of the page.
 -->
 <script lang="ts">
     import type { Picture } from '@sveltejs/enhanced-img';
@@ -48,6 +49,14 @@ formats, and a browser takes the smallest that fills the frame.
         --title-size: var(--size-title);
         --squares-margin: var(--space-m);
         --frame-max: var(--measure-wide);
+
+        /* The hero is a child of main, which holds its children to a column of text inside a gutter. It runs the whole
+           width of the page instead, from the top, and leaves main's space under itself. A box of its own keeps
+           the frame's margins inside it. */
+        display: flow-root;
+        max-width: none;
+        margin: calc(-1 * var(--space-m)) calc(-1 * var(--gutter)) 0;
+        padding-bottom: var(--space-m);
 
         /* The hero is laid out by its own width, below, not the window's. */
         container-type: inline-size;

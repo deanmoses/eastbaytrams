@@ -13,8 +13,8 @@ Cloudflare serve with status 404. It is shown at any depth, which is why the sit
     <meta name="robots" content="noindex" />
 </svelte:head>
 
-<Masthead kicker="East Bay Trams" title="End of the line" motto="There is no page at this address." />
-
 <main>
+    <Masthead kicker="East Bay Trams" title="End of the line" motto="There is no page at this address." />
+
     <p><a href={resolve('/')}>Back to the front page</a></p>
 </main>

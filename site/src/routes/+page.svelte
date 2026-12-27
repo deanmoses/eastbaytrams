@@ -49,15 +49,15 @@ engines the site's name and whose it is, which "Search engines and shared links"
     {@html structuredDataTag(structuredData)}
 </svelte:head>
 
-<Hero
-    kicker="San Francisco"
-    title="East Bay Trams"
-    motto="Trams built this place. Bring them back."
-    picture={tramOnStreet}
-    alt="A small green and cream tram signed Fourth Street on a street of shops, with people walking, a cyclist in a bike lane and golden hills behind."
-/>
-
 <main>
+    <Hero
+        kicker="San Francisco"
+        title="East Bay Trams"
+        motto="Trams built this place. Bring them back."
+        picture={tramOnStreet}
+        alt="A small green and cream tram signed Fourth Street on a street of shops, with people walking, a cyclist in a bike lane and golden hills behind."
+    />
+
     <section>
         <!-- The no-break spaces leave one place to break, so a phone shows two lines: "The East Bay", "is tram territory". -->
         <h2>The East&nbsp;Bay is&nbsp;tram&nbsp;territory</h2>
@@ -65,7 +65,7 @@ engines the site's name and whose it is, which "Search engines and shared links"
             Trams ran here from 1869 to 1948. The first was a horse-drawn car on Telegraph and Broadway in Oakland. At
             their peak in the 1920s, East Bay streetcars carried more than 100 million passengers a year.
         </p>
-        <p>Then the tracks came up. <b>It&rsquo;s time to lay them again.</b></p>
+        <p>Then the tracks came up. <strong>It&rsquo;s time to lay them again.</strong></p>
         <p class="towns">
             Richmond, San&nbsp;Pablo, El&nbsp;Cerrito, Albany, Berkeley, Emeryville, Oakland, Piedmont, Alameda,
             San&nbsp;Leandro, Hayward.
@@ -75,7 +75,7 @@ engines the site's name and whose it is, which "Search engines and shared links"
     <section>
         <h2>A new kind of tram</h2>
         <p>One small car that fits the streets we already have.</p>
-        <ul class="points">
+        <ul class="points" role="list">
             <li><b>Small &amp; light.</b> Cheaper: shallow tracks leave most utilities where they are.</li>
             <li><b>Battery-powered.</b> No overhead wires or poles.</li>
             <li><b>On time.</b> In its own lane, so traffic can&rsquo;t hold it up.</li>
