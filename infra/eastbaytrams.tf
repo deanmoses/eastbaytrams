@@ -14,6 +14,9 @@ locals {
     { name = "eastbaytrams.org", type = "TXT", content = "v=spf1 -all" },
     { name = "*._domainkey.eastbaytrams.org", type = "TXT", content = "v=DKIM1; p=" },
     { name = "_dmarc.eastbaytrams.org", type = "TXT", content = "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s" },
+    # www has nothing behind it: the redirect below answers at Cloudflare's edge before any server is asked. 100:: is
+    # the address that discards whatever is sent to it, there because a proxied name must have a record.
+    { name = "www.eastbaytrams.org", type = "AAAA", content = "100::", proxied = true },
   ]
 }
 
@@ -26,8 +29,33 @@ resource "cloudflare_dns_record" "eastbaytrams" {
   # whose case is part of them.
   content  = each.value.type == "TXT" ? each.value.content : lower(each.value.content)
   priority = lookup(each.value, "priority", null)
-  proxied  = false
+  proxied  = lookup(each.value, "proxied", false)
   # The records change rarely, so an hour's caching costs little. Lower it an hour ahead of a change that may need
-  # undoing fast.
-  ttl = 3600
+  # undoing fast. A proxied record's is Cloudflare's to set, which 1 says.
+  ttl = lookup(each.value, "proxied", false) ? 1 : 3600
+}
+
+# The site has one address, the bare domain, and www sends a browser there for good, keeping the path and the query.
+# A request over plain HTTP is sent straight to HTTPS in the same step.
+resource "cloudflare_ruleset" "eastbaytrams_redirects" {
+  zone_id = local.eastbaytrams_zone_id
+  name    = "default"
+  kind    = "zone"
+  phase   = "http_request_dynamic_redirect"
+  rules = [
+    {
+      description = "www to the bare domain"
+      action      = "redirect"
+      expression  = "(http.host eq \"www.eastbaytrams.org\")"
+      action_parameters = {
+        from_value = {
+          status_code           = 301
+          preserve_query_string = true
+          target_url = {
+            expression = "concat(\"https://eastbaytrams.org\", http.request.uri.path)"
+          }
+        }
+      }
+    },
+  ]
 }

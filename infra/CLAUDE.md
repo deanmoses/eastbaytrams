@@ -5,6 +5,7 @@ OpenTofu config for the campaign's Cloudflare account, EastBayTrams, which holds
 ## What it manages
 
 - The DNS records of `eastbaytrams.org`, in `eastbaytrams.tf`. Add a record to `local.eastbaytrams_records`.
+- The redirect from `www.eastbaytrams.org` to the bare domain, in the same file: a proxied `www` record with nothing behind it, and a redirect rule that answers for it at Cloudflare's edge. The site has one address, and `site/wrangler.jsonc` attaches the Worker to the bare domain only.
 
 The domain is registered with Cloudflare Registrar, which made the zone and holds its nameservers. The config names the zone by its id and never creates or destroys it. The registration itself, its renewal and its contact details are not managed here.
 
@@ -40,6 +41,6 @@ A run killed mid-way leaves its lock behind. Remove it with the id the refusal p
 These are made by hand in the Cloudflare dashboard, since the config cannot create what it needs in order to run.
 
 1. **The `opentofu-state` R2 bucket**, which needs R2 turned on for the account.
-2. **The account API token**, made under Manage Account, Account API Tokens, not under the user's profile, since the script verifies it as an account token. Its permissions: DNS Write on the account's zones, and Workers R2 Storage Write on the account, which the state needs. It goes in `infra/.env` as `CLOUDFLARE_TERRAFORM_API_TOKEN`; `.env.example` shows the form. A resource of a new kind needs its permission added to the token.
+2. **The account API token**, made under Manage Account, Account API Tokens, not under the user's profile, since the script verifies it as an account token. Its permissions: DNS Write and Dynamic URL Redirects Write on the account's zones, and Workers R2 Storage Write on the account, which the state needs. It goes in `infra/.env` as `CLOUDFLARE_TERRAFORM_API_TOKEN`; `.env.example` shows the form. A resource of a new kind needs its permission added to the token.
 
 Then `infra/tofu.sh init`, once per checkout.

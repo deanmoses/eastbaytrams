@@ -68,7 +68,7 @@ The site is served by a Cloudflare Worker named `eastbaytrams-site`, in the camp
 
 - **A push to `main` publishes.** `.github/workflows/deploy.yml` runs when anything under `site/` changes: it runs `scripts/check.sh`, then `wrangler deploy`. Never deploy by hand, and never change the Worker in the Cloudflare dashboard.
 - **The free plan is enough,** and the site must stay within it. Requests for static files are free and unlimited. The limits are 20,000 files and 25 MiB a file. Adding code to the Worker would bring a daily request limit, so ask the owner first.
-- **One address.** The Worker answers only at `eastbaytrams.org`. Its `workers.dev` address and per-version preview addresses are off. `www.eastbaytrams.org` is not set up.
+- **One address.** The Worker answers only at `eastbaytrams.org`. Its `workers.dev` address and per-version preview addresses are off. `www.eastbaytrams.org` redirects to it, by a rule in `infra/`, not by the Worker.
 - **The domain** is attached as a custom domain in `wrangler.jsonc`, which has Cloudflare make the DNS record and certificate. So `infra/` holds no record for the bare domain, and must not gain one.
 - **Wrangler's version** is pinned in the deploy workflow. Raise it there on purpose, never to `latest`.
 - **Wrangler, not Cloudflare's newer `cf` CLI,** because `cf` is configured by a TypeScript file and this repo has no Node project. Revisit this when the site moves to SvelteKit.
