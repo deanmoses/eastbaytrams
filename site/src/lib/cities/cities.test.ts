@@ -1,0 +1,116 @@
+// Checks the city pages against the files they are made from: run by `npm test`.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { isLine, strands } from '../map/drawing.ts';
+import type { Network } from '../map/types.ts';
+import { routePages } from '../routes/routes.ts';
+import type { Overlaps, RouteContents, RouteList, Sources } from '../routes/types.ts';
+import { cityPages } from './cities.ts';
+import type { CityContents, Remnants, Town } from './types.ts';
+
+const repo = new URL('../../../../', import.meta.url);
+const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, repo), 'utf8'));
+
+const contents = read('data/cities.json') as CityContents;
+const remnants = read('data/remnants.json') as Remnants;
+const towns = read('maps/network/data/towns.json') as Town[];
+const list = read('maps/network/network.json') as RouteList;
+const network = read('maps/network/data/network.geojson') as Network;
+const sources = read('maps/network/sources.json') as Sources;
+const routes = routePages(
+    read('data/routes.json') as RouteContents,
+    list,
+    network,
+    read('maps/buses/overlaps.json') as Overlaps,
+    sources,
+);
+
+const pages = cityPages(contents, remnants, towns, list, network, routes, sources);
+const page = (name: string) => {
+    const found = pages.find((candidate) => candidate.name === name);
+    assert.ok(found, `no page for ${name}`);
+    return found;
+};
+
+test('every city of the limits file has one page, at an address of its own', () => {
+    assert.deepEqual(
+        pages.map((city) => city.name),
+        towns.map((town) => town.name),
+    );
+    assert.equal(new Set(pages.map((city) => city.slug)).size, pages.length);
+});
+
+test('every city has lines, streets and a map that lights them by its name', () => {
+    for (const city of pages) {
+        assert.ok(city.frame, `${city.name} has no map`);
+        assert.ok(city.streets.length > 0, `${city.name} has no streets`);
+        assert.ok(city.metres.tram > 0, `${city.name} has no tram line`);
+        const lit = strands(network, undefined, city.lit).filter((strand) => strand.lit);
+        assert.ok(lit.length > 0, `the map lights nothing in ${city.name}`);
+        assert.ok(
+            lit.every((strand) => strand.line.properties.town === city.name),
+            `the map lights a line outside ${city.name}`,
+        );
+    }
+});
+
+test("every line of the file that lies in a city is on that city's page", () => {
+    const lines = network.features.filter((feature) => isLine(feature));
+    const placed = new Set(lines.flatMap((line) => line.properties.town ?? []));
+    assert.deepEqual([...placed].toSorted(), pages.map((city) => city.name).toSorted());
+});
+
+test('a city lists every route whose page names it, and a route names every city that lists it', () => {
+    for (const route of routes) {
+        const listing = pages.filter((city) => city.routes.some((here) => here.slug === route.slug));
+        for (const town of route.towns)
+            assert.ok(
+                listing.some((city) => city.name === town),
+                `${town} does not list ${route.heading}`,
+            );
+    }
+});
+
+test('Berkeley comes out as the files have it', () => {
+    const berkeley = page('Berkeley');
+    assert.equal(berkeley.slug, 'berkeley');
+    assert.equal(berkeley.heading, 'The trams of Berkeley');
+    // Route 24 ran in Berkeley alone, so all of it is here.
+    const dwight = routes.find((route) => route.slug === '24-dwight-way');
+    assert.equal(berkeley.routes.find((route) => route.slug === '24-dwight-way')?.metres, dwight?.metres);
+    assert.ok(berkeley.trains.some((train) => train.kind === 'key'));
+    assert.ok(berkeley.trains.some((train) => train.kind === 'sp'));
+    assert.deepEqual(
+        berkeley.neighbors.map((other) => other.name),
+        ['Albany', 'Oakland'],
+    );
+    const grove = berkeley.streets.find((street) => street.name === 'Martin Luther King Jr Way');
+    assert.equal(
+        grove?.formerly.some((old) => old.name === 'Grove Street'),
+        true,
+    );
+    assert.ok(berkeley.remnants.some((remnant) => remnant.id === 'northbrae-tunnel'));
+});
+
+test('a first and a last tram are told in words, with their source', () => {
+    const hayward = page('Hayward');
+    assert.equal(hayward.first?.when, 'May 7, 1892');
+    assert.equal(hayward.last?.when, 'March 10, 1935');
+    assert.ok(hayward.sources.some((source) => source.url === hayward.first?.source.url));
+});
+
+test('a remnant is on the page of its own city and no other', () => {
+    for (const remnant of remnants.remnants) {
+        const showing = pages.filter((city) => city.remnants.some((shown) => shown.id === remnant.id));
+        assert.deepEqual(
+            showing.map((city) => city.name),
+            [remnant.town],
+        );
+    }
+});
+
+test('no source is listed twice on a page', () => {
+    for (const city of pages)
+        assert.equal(new Set(city.sources.map((source) => source.url)).size, city.sources.length, city.name);
+});

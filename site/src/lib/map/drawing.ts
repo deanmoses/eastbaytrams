@@ -129,8 +129,9 @@ export function bestBasis(line: Line, kind: Kind): Basis | undefined {
 }
 
 /** Whether a kind of line on a stretch of street is among those chosen. */
-function chosen(line: Line, kind: Kind, { kinds, layers, track, routes, date, basis }: Selection = {}): boolean {
+function chosen(line: Line, kind: Kind, { kinds, layers, track, routes, towns, date, basis }: Selection = {}): boolean {
     if (kinds && !kinds.includes(kind)) return false;
+    if (towns && (line.properties.town === undefined || !towns.includes(line.properties.town))) return false;
     if (basis) {
         const best = bestBasis(line, kind);
         if (!best || !basis.includes(best)) return false;

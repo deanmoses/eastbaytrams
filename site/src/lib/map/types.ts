@@ -183,6 +183,8 @@ export interface Selection {
     track?: string[];
     /** Tram lines these numbered routes used, by id, such as `['key-6']`, or `'all'` for any numbered route. */
     routes?: string[] | 'all';
+    /** Lines inside these cities' limits of today, by name, such as `['Berkeley']`. */
+    towns?: string[];
     /**
      * Lines that a source of this date shows, or that a route used on it. A date matches by how it starts, so `1911`
      * finds `1911-07`.

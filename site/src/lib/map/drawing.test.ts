@@ -106,6 +106,13 @@ test('a route is found by its id', () => {
     assert.equal(strands(network, { routes: [id] }).length, on.length);
 });
 
+test('a city is found by its name, and its lines are those the file puts in it', () => {
+    const inTown = lines.filter((line) => line.properties.town === 'Berkeley');
+    assert.ok(inTown.length > 0, 'no stretch is in Berkeley');
+    const found = strands(network, { towns: ['Berkeley'] });
+    assert.deepEqual(new Set(found.map((strand) => strand.line)), new Set(inTown));
+});
+
 test('lighting a route leaves every line drawn, some of them faint', () => {
     const lit = { routes: ['key-6'] };
     const all = strands(network, undefined, lit);

@@ -57,7 +57,7 @@ A page for each old streetcar route, with historical photos and generated maps.
 
 ### City pages
 
-A page for each city, which answers "were there trams in Berkeley?" and "what happened to them?". It is the page a search lands on, and the route pages are the detail it links to. Not built yet.
+A page for each city, which answers "were there trams in Berkeley?" and "what happened to them?". It is the page a search lands on, and the route pages are the detail it links to. Built as development pages, at `/dev/cities`.
 
 - **Eleven cities get a page:** Richmond, San Pablo, El Cerrito, Albany, Berkeley, Emeryville, Oakland, Piedmont, Alameda, San Leandro and Hayward. Kensington, Ashland and Cherryland are not cities, and wait.
 - **The address is the city's name at the top level,** as `/berkeley`. It is the page shared most, and it matches the local names the campaign uses, such as "Berkeley Trams". A later neighborhood page cannot take a city's name.
@@ -75,7 +75,7 @@ It needs these, in order:
 
 1. **City limits in the map data.** `maps/network/fetch.py` fetches today's limits from the Census, and `maps/network/build.py` cuts each line of the geometry file where it crosses a limit and writes on it the town it lies in. Done. That gives a page its frame, lines, streets and length of track. The towns of a route in `data/routes.json` could then be built and not written by hand.
 2. **The cities file and the remnants file,** `data/cities.json` and `data/remnants.json`, with their description in `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`. Done.
-3. **The join, its test and the development pages:** an index of the cities and a page for each, and the links from the route pages.
+3. **The join, its test and the development pages:** an index of the cities and a page for each, and the links from the route pages. Done: `site/CLAUDE.md` describes them, under "City pages".
 4. **Research for each city:** its first and last tram, and anything for San Pablo and San Leandro, which have nothing to see yet. `docs/research/tram-towns.md` has dates for Richmond, Alameda and Hayward only.
 
 ### System pages

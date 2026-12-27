@@ -63,7 +63,16 @@ it, under "Route pages".
             {#if route.towns.length > 0}
                 <div>
                     <dt>Through</dt>
-                    <dd>{list.format(route.towns)}</dd>
+                    <dd>
+                        {#each route.towns as town, index (town)}
+                            {index === 0 ? '' : ', '}
+                            {#if data.cities[town] === undefined}
+                                {town}
+                            {:else}
+                                <a href={resolve('/dev/cities/[slug]', { slug: data.cities[town] })}>{town}</a>
+                            {/if}
+                        {/each}
+                    </dd>
                 </div>
             {/if}
             {#if route.metres > 0}

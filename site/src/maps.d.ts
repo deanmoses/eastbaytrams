@@ -49,3 +49,24 @@ declare module '#data/routes.json' {
     const value: RouteContents;
     export default value;
 }
+
+declare module '#maps/data/towns.json' {
+    import type { Town } from '#lib/cities/types.ts';
+
+    const value: Town[];
+    export default value;
+}
+
+declare module '#data/cities.json' {
+    import type { CityContents } from '#lib/cities/types.ts';
+
+    const value: CityContents;
+    export default value;
+}
+
+declare module '#data/remnants.json' {
+    import type { Remnants } from '#lib/cities/types.ts';
+
+    const value: Remnants;
+    export default value;
+}

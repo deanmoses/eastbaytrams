@@ -112,7 +112,7 @@ export function inWords(date: string, when?: 'by' | 'after' | 'about'): string {
 }
 
 /** When an old street name went, in words: `until 1996`, `until about 1911`, `until 1921 or earlier`. */
-function untilOf(date: string, when?: 'by' | 'after' | 'about'): string {
+export function untilOf(date: string, when?: 'by' | 'after' | 'about'): string {
     if (when === 'by') return `until ${inWords(date)} or earlier`;
     return `until ${inWords(date, when)}`;
 }
@@ -161,7 +161,7 @@ function segments(line: Line): Segment[] {
     });
 }
 
-const lengthOf = (line: Line): number => segments(line).reduce((sum, [from, to]) => sum + span(from, to), 0);
+export const lengthOf = (line: Line): number => segments(line).reduce((sum, [from, to]) => sum + span(from, to), 0);
 
 /** The place halfway along a stretch of street. */
 function middleOf(line: Line): Point | undefined {
@@ -192,7 +192,7 @@ function headingOf(number: string, title: string): string {
 }
 
 /** The part of the world a map of these stretches shows: the stretches, a margin, and a shape that suits a page. */
-function frameOf(lines: Line[]): Frame | undefined {
+export function frameOf(lines: Line[]): Frame | undefined {
     const points = lines.flatMap((line) => line.geometry.coordinates);
     if (points.length === 0) return undefined;
     const west = Math.min(...points.map((point) => point[0]));
@@ -233,7 +233,7 @@ function namingSpots(lines: Line[], [west, south, east, north]: Frame): { line: 
  * The map's street names: each street of the route, set large along the longest stretch of it the route used, then
  * the longer of the other streets that carried a line, set smaller where they do not crowd a name already there.
  */
-function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
+export function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
     const lettering = (line: Line, at: Point, size: number): Label => ({
         text: spelledOut(line.properties.street),
         size,

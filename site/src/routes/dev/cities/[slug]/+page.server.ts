@@ -1,0 +1,19 @@
+// A city's page. Every city of data/cities.json has one. site/CLAUDE.md says more, under "City pages".
+import { error } from '@sveltejs/kit';
+import { pages, townNames } from '#lib/cities/built.ts';
+import { lines } from '#lib/routes/built.ts';
+import water from '#maps/data/water.json';
+import type { EntryGenerator, PageServerLoad } from './$types';
+
+export const entries: EntryGenerator = () => pages.map((page) => ({ slug: page.slug }));
+
+export const load: PageServerLoad = ({ params }) => {
+    const page = pages.find((candidate) => candidate.slug === params.slug);
+    if (page === undefined) error(404, 'There is no city page at this address.');
+    return {
+        page,
+        network: lines,
+        water,
+        towns: page.frame === undefined ? [] : townNames(page.frame),
+    };
+};
