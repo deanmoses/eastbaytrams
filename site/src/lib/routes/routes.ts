@@ -508,6 +508,8 @@ export function routePages(
                 id: listed.id,
                 route: listed.no ?? '',
                 kind: pagedIds.has(listed.id) ? 'line' : 'route',
+                // A line's company is that of the 1911 map, and three of them merged the year after: say the year.
+                company: pagedIds.has(listed.id) ? `${listed.company}, in 1911` : `The ${listed.company}`,
                 lit: pagedIds.has(listed.id) ? { track: [listed.id] } : { routes: [listed.id] },
                 slug: content.slug,
                 heading: headingOf(listed.no ?? '', content.title),

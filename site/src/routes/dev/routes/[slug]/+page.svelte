@@ -72,6 +72,10 @@ it, under "Route pages".
                     <dd>{inMiles(route.metres)} miles{route.drawn === 'part' ? ', as far as it is drawn' : ''}</dd>
                 </div>
             {/if}
+            <div>
+                <dt>Run by</dt>
+                <dd>{route.company}</dd>
+            </div>
             {#each route.span as fact (fact.label)}
                 <div>
                     <dt>{fact.label}</dt>
@@ -123,7 +127,10 @@ it, under "Route pages".
                                 {street.name}
                                 {#each street.formerly as old (old.name + old.town + old.where)}
                                     <small>
-                                        Was {old.name}{old.until === undefined ? '' : ` ${old.until}`}: {old.where}.
+                                        Was {old.name}{old.until === undefined ? '' : ` ${old.until}`}{old.where ===
+                                        'not stated'
+                                            ? ''
+                                            : `: ${old.where}`}.
                                     </small>
                                 {/each}
                             </th>

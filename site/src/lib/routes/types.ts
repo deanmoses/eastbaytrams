@@ -72,6 +72,11 @@ export interface ListedRoute {
     no?: string;
     name: string;
     kind: Kind;
+    /**
+     * Who ran it, in words a page can show: `Key System` for a route, and for a line of track the company of the
+     * 1911 map, such as `Oakland Traction`, which merged into another in 1912.
+     */
+    company: string;
     /** Whether the whole route is drawn. A line of the track layer does not say. */
     drawn?: 'all' | 'part';
     /** What is missing or assumed, written for a researcher. The pages do not show it. */
@@ -223,6 +228,8 @@ export interface RoutePage {
     history: string[];
     /** A numbered service of the 1932 list, or a line of track that no such route ran on. */
     kind: 'route' | 'line';
+    /** Who ran it: for a route the company of 1932, and for a line the company of 1911, with that year said. */
+    company: string;
     /** What lights it up on the network map: a route by its id among the routes, a line among the track. */
     lit: { routes: string[] } | { track: string[] };
     drawn: 'all' | 'part';

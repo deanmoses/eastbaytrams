@@ -39,7 +39,8 @@
             "other names": [{ "name": "G", "from": "1934-11" }, { "name": "K" }]
         },
         { "id": "key-chestnut", "slug": "chestnut-street", "title": "Chestnut Street", "towns": ["Oakland"] },
-        { "id": "ot-alameda", "slug": "alameda", "title": "Alameda", "towns": ["Oakland", "Alameda"] },
+        { "id": "ot-santa-clara", "slug": "santa-clara-avenue", "title": "Santa Clara Avenue", "towns": ["Oakland", "Alameda"] },
+        { "id": "ot-san-jose", "slug": "san-jose-avenue", "title": "San Jose Avenue", "towns": ["Alameda"] },
         { "id": "ot-ashby", "slug": "ashby-avenue", "title": "Ashby Avenue", "towns": ["Berkeley"] },
         { "id": "ot-broadway-terrace", "slug": "broadway-terrace", "title": "Broadway Terrace", "towns": ["Oakland"] },
         { "id": "ot-east-12th", "slug": "east-12th-street", "title": "East 12th Street", "towns": ["Oakland"] },
