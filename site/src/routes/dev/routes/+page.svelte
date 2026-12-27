@@ -5,6 +5,7 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
+    import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import { inMiles } from '#lib/routes/routes.ts';
@@ -55,7 +56,7 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
         <p>The East Bay&rsquo;s tram routes. The oldest opened in {years[0]} and the last closed in {years[1]}.</p>
     </PageTitle>
 
-    <figure class="map">
+    <MapFigure>
         <NetworkMap
             network={data.network}
             water={data.water}
@@ -64,7 +65,7 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
             labels={data.names}
             alt="Map of the East Bay's tram lines, from Richmond through Berkeley and Oakland to Hayward."
         />
-    </figure>
+    </MapFigure>
 
     {#each groups as group (group.title)}
         <section>
@@ -91,11 +92,3 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
     {/each}
     <p><small>A length marked &ldquo;or more&rdquo; is of a route not yet drawn to its end.</small></p>
 </main>
-
-<style>
-    /* The map runs wider than the text. */
-    .map {
-        max-width: var(--measure-wide);
-        margin-top: var(--space-xl);
-    }
-</style>

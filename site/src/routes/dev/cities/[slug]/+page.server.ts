@@ -1,6 +1,7 @@
 // A city's page. Every city of data/cities.json has one. site/CLAUDE.md says more, under "City pages".
 import { error } from '@sveltejs/kit';
-import { pages, townNames } from '#lib/cities/built.ts';
+import { pages } from '#lib/cities/built.ts';
+import { townNames } from '#lib/map/town-names.ts';
 import { lines } from '#lib/routes/built.ts';
 import water from '#maps/data/water.json';
 import type { EntryGenerator, PageServerLoad } from './$types';

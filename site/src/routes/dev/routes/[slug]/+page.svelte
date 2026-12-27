@@ -7,6 +7,8 @@ it, under "Route pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
+    import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
+    import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import { inMiles, inWords } from '#lib/routes/routes.ts';
@@ -32,6 +34,49 @@ it, under "Route pages".
             `${route.towns.length > 0 ? ` in ${list.format(route.towns)}` : ''}. Its map, its streets and the bus there now.`,
     );
 
+    /** The facts at the head of the page. One with nothing to say is left out. */
+    const facts: Fact[] = $derived([
+        ...(route.ends.length > 0
+            ? [{ label: route.ends.length === 2 ? 'Ran between' : 'Ended at', text: list.format(route.ends) }]
+            : []),
+        ...(route.towns.length > 0
+            ? [
+                  {
+                      label: 'Through',
+                      links: route.towns.map((town) => ({
+                          text: town,
+                          href:
+                              data.cities[town] === undefined
+                                  ? undefined
+                                  : resolve('/dev/cities/[slug]', { slug: data.cities[town] }),
+                      })),
+                  },
+              ]
+            : []),
+        ...(route.metres > 0
+            ? [
+                  {
+                      label: 'Length',
+                      text: `${inMiles(route.metres)} miles${route.drawn === 'part' ? ', as far as it is drawn' : ''}`,
+                  },
+              ]
+            : []),
+        { label: 'Run by', text: route.company },
+        ...route.span.map((fact) => ({ label: fact.label, text: fact.when })),
+        ...(route.otherNames.length > 0
+            ? [
+                  {
+                      label: 'Also known as',
+                      text: list.format(
+                          route.otherNames.map(({ name, from }) =>
+                              from === undefined ? name : `${name}, from ${inWords(from)}`,
+                          ),
+                      ),
+                  },
+              ]
+            : []),
+    ]);
+
     /** Where a bus runs along the route: "Dwight Way from 7th Street to Shattuck Avenue". */
     function along(bus: BusNow): string {
         return list.format(
@@ -53,61 +98,11 @@ it, under "Route pages".
 
 <main>
     <PageTitle title={route.heading} above={{ href: resolve('/dev/routes'), text: 'The tram routes' }}>
-        <dl>
-            {#if route.ends.length > 0}
-                <div>
-                    <dt>{route.ends.length === 2 ? 'Ran between' : 'Ended at'}</dt>
-                    <dd>{list.format(route.ends)}</dd>
-                </div>
-            {/if}
-            {#if route.towns.length > 0}
-                <div>
-                    <dt>Through</dt>
-                    <dd>
-                        {#each route.towns as town, index (town)}
-                            {index === 0 ? '' : ', '}
-                            {#if data.cities[town] === undefined}
-                                {town}
-                            {:else}
-                                <a href={resolve('/dev/cities/[slug]', { slug: data.cities[town] })}>{town}</a>
-                            {/if}
-                        {/each}
-                    </dd>
-                </div>
-            {/if}
-            {#if route.metres > 0}
-                <div>
-                    <dt>Length</dt>
-                    <dd>{inMiles(route.metres)} miles{route.drawn === 'part' ? ', as far as it is drawn' : ''}</dd>
-                </div>
-            {/if}
-            <div>
-                <dt>Run by</dt>
-                <dd>{route.company}</dd>
-            </div>
-            {#each route.span as fact (fact.label)}
-                <div>
-                    <dt>{fact.label}</dt>
-                    <dd>{fact.when}</dd>
-                </div>
-            {/each}
-            {#if route.otherNames.length > 0}
-                <div>
-                    <dt>Also known as</dt>
-                    <dd>
-                        {list.format(
-                            route.otherNames.map(({ name, from }) =>
-                                from === undefined ? name : `${name}, from ${inWords(from)}`,
-                            ),
-                        )}
-                    </dd>
-                </div>
-            {/if}
-        </dl>
+        <Facts {facts} />
     </PageTitle>
 
     {#if route.frame}
-        <figure class="map">
+        <MapFigure caption="{named} in red. The paler lines are the East Bay’s other trams and, in green, its trains.">
             <NetworkMap
                 network={data.network}
                 water={data.water}
@@ -116,10 +111,7 @@ it, under "Route pages".
                 labels={[...data.towns, ...route.labels]}
                 alt="{route.heading}, lit up on a map of the old tram and train lines around it."
             />
-            <figcaption>
-                {named} in red. The paler lines are the East Bay&rsquo;s other trams and, in green, its trains.
-            </figcaption>
-        </figure>
+        </MapFigure>
     {/if}
 
     {#if route.streets.length > 0}
@@ -265,45 +257,6 @@ it, under "Route pages".
 </main>
 
 <style>
-    /* The facts at a glance: a ruled list, the name of each fact beside it. */
-    dl {
-        margin: var(--space-l) 0 0;
-        border-top: 2px solid var(--green);
-        text-align: start;
-    }
-
-    dl div {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0 var(--space-m);
-        padding: var(--space-xs) 0;
-        border-bottom: 1px solid var(--khaki);
-    }
-
-    dt {
-        flex: 0 0 9rem;
-        font-family: var(--display);
-        font-weight: 700;
-        letter-spacing: var(--tracking-display);
-        color: var(--brick);
-    }
-
-    dd {
-        flex: 1 1 12rem;
-        margin: 0;
-    }
-
-    /* The map runs wider than the text. */
-    .map {
-        max-width: var(--measure-wide);
-        margin-top: var(--space-xl);
-    }
-
-    .map figcaption {
-        max-width: var(--measure);
-        margin-inline: auto;
-    }
-
     /* A note under a table cell's own words: an old street name, or where a date was read. */
     td small,
     th small {

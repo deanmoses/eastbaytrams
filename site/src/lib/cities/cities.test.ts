@@ -114,3 +114,40 @@ test('no source is listed twice on a page', () => {
     for (const city of pages)
         assert.equal(new Set(city.sources.map((source) => source.url)).size, city.sources.length, city.name);
 });
+
+test('a tram line with no page is named only where no page covers its street', () => {
+    const paged = new Set(routes.map((route) => route.id));
+    const lines = network.features.filter((feature) => isLine(feature));
+    for (const city of pages) {
+        for (const unlinked of city.routes.filter((route) => route.slug === undefined)) {
+            const listed = list.track.lines.find((line) => line.name === unlinked.heading);
+            assert.ok(listed, `${unlinked.heading} is no line of the track layer`);
+            assert.equal(paged.has(listed.id), false, `${unlinked.heading} has a page and no link to it`);
+            const alone = lines.some(
+                (line) =>
+                    line.properties.town === city.name &&
+                    line.properties.track_lines?.some((use) => use.id === listed.id) === true &&
+                    [...(line.properties.routes ?? []), ...(line.properties.track_lines ?? [])].every(
+                        (use) => !paged.has(use.id),
+                    ),
+            );
+            assert.ok(alone, `a page covers all of ${unlinked.heading} in ${city.name}`);
+        }
+    }
+    // The East Shore and Suburban's line is San Pablo's only one, and has no page.
+    assert.deepEqual(
+        page('San Pablo').routes.map((route) => route.slug),
+        [undefined],
+    );
+});
+
+test('two cities whose lines meet each name the other', () => {
+    for (const city of pages) {
+        for (const other of city.neighbors)
+            assert.ok(
+                page(other.name).neighbors.some((back) => back.name === city.name),
+                `${other.name} does not name ${city.name}`,
+            );
+    }
+    assert.deepEqual(page('Hayward').neighbors, []);
+});

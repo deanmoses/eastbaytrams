@@ -5,6 +5,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
+    import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import { inMiles } from '#lib/routes/routes.ts';
@@ -36,7 +37,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
         </p>
     </PageTitle>
 
-    <figure class="map">
+    <MapFigure>
         <NetworkMap
             network={data.network}
             water={data.water}
@@ -44,7 +45,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
             labels={data.towns}
             alt="Map of the East Bay's old tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
         />
-    </figure>
+    </MapFigure>
 
     <section>
         <h2>The cities</h2>
@@ -71,11 +72,3 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
         </p>
     </section>
 </main>
-
-<style>
-    /* The map runs wider than the text. */
-    .map {
-        max-width: var(--measure-wide);
-        margin-top: var(--space-xl);
-    }
-</style>

@@ -1,6 +1,7 @@
 // A route's page. Every route of the list has one. site/CLAUDE.md says more, under "Route pages".
 import { error } from '@sveltejs/kit';
-import { slugs, townNames } from '#lib/cities/built.ts';
+import { slugs } from '#lib/cities/built.ts';
+import { townNames } from '#lib/map/town-names.ts';
 import { credit, lines, pages } from '#lib/routes/built.ts';
 import water from '#maps/data/water.json';
 import type { EntryGenerator, PageServerLoad } from './$types';

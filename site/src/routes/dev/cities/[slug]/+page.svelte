@@ -7,7 +7,10 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
+    import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
+    import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
+    import type { RouteHere } from '#lib/cities/types.ts';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import { inMiles } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
@@ -27,6 +30,17 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
             ? `Yes. Trams ran along ${inMiles(city.metres.tram)} miles of ${city.name}\u{2019}s streets.`
             : `No tram line is drawn inside ${city.name}\u{2019}s limits of today.`,
     );
+    /** The first and the last tram, where a source gives them. */
+    const events = $derived([
+        ...(city.first === undefined ? [] : [{ label: 'First tram', ...city.first }]),
+        ...(city.last === undefined ? [] : [{ label: 'Last tram', ...city.last }]),
+    ]);
+    /** The facts at the head of the page. One with nothing to say is left out. */
+    const facts: Fact[] = $derived([
+        ...events.map((event) => ({ label: event.label, text: event.when })),
+        ...(city.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(city.metres.tram)} miles` }] : []),
+        ...(city.metres.train > 0 ? [{ label: 'Train streets', text: `${inMiles(city.metres.train)} miles` }] : []),
+    ]);
     const description = $derived(
         `Were there trams in ${city.name}? ${answer} The map, the routes, the streets and what is left to see.`,
     );
@@ -37,39 +51,24 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     <meta name="description" content={description} />
 </svelte:head>
 
+{#snippet named(route: RouteHere)}
+    {#if route.slug === undefined}
+        {route.heading}
+    {:else}
+        <a href={resolve('/dev/routes/[slug]', { slug: route.slug })}>{route.heading}</a>
+    {/if}
+{/snippet}
+
 <main>
     <PageTitle title={city.heading} above={{ href: resolve('/dev/cities'), text: 'The tram towns' }}>
         <p>{answer}</p>
-        <dl>
-            {#if city.first}
-                <div>
-                    <dt>First tram</dt>
-                    <dd>{city.first.when}</dd>
-                </div>
-            {/if}
-            {#if city.last}
-                <div>
-                    <dt>Last tram</dt>
-                    <dd>{city.last.when}</dd>
-                </div>
-            {/if}
-            {#if city.metres.tram > 0}
-                <div>
-                    <dt>Tram streets</dt>
-                    <dd>{inMiles(city.metres.tram)} miles</dd>
-                </div>
-            {/if}
-            {#if city.metres.train > 0}
-                <div>
-                    <dt>Train streets</dt>
-                    <dd>{inMiles(city.metres.train)} miles</dd>
-                </div>
-            {/if}
-        </dl>
+        <Facts {facts} />
     </PageTitle>
 
     {#if city.frame}
-        <figure class="map">
+        <MapFigure
+            caption="The lines inside {city.name}’s limits of today: trams in red and trains in green. The paler lines are the rest of the East Bay’s network."
+        >
             <NetworkMap
                 network={data.network}
                 water={data.water}
@@ -78,14 +77,10 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                 labels={[...data.towns, ...city.labels]}
                 alt="The old tram and train lines of {city.name}, lit up on a map of the lines around them."
             />
-            <figcaption>
-                The lines inside {city.name}&rsquo;s limits of today: trams in red and trains in green. The paler lines
-                are the rest of the East Bay&rsquo;s network.
-            </figcaption>
-        </figure>
+        </MapFigure>
     {/if}
 
-    {#if city.first !== undefined || city.last !== undefined}
+    {#if events.length > 0}
         <section>
             <h2>First and last</h2>
             <table>
@@ -93,16 +88,14 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                     <tr><th>Date</th><th>What</th></tr>
                 </thead>
                 <tbody>
-                    {#each [city.first, city.last] as event (event?.date)}
-                        {#if event}
-                            <tr>
-                                <th scope="row">{event.when.charAt(0).toUpperCase() + event.when.slice(1)}</th>
-                                <td>
-                                    {event.what}
-                                    <small><a href={event.source.url}>{event.source.title}</a></small>
-                                </td>
-                            </tr>
-                        {/if}
+                    {#each events as event (event.label)}
+                        <tr>
+                            <th scope="row">{event.when.charAt(0).toUpperCase() + event.when.slice(1)}</th>
+                            <td>
+                                {event.what}
+                                <small><a href={event.source.url}>{event.source.title}</a></small>
+                            </td>
+                        </tr>
                     {/each}
                 </tbody>
             </table>
@@ -122,9 +115,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                         {#each numbered as route (route.heading)}
                             <tr>
                                 <th scope="row">
-                                    <a href={resolve('/dev/routes/[slug]', { slug: route.slug ?? '' })}>
-                                        {route.heading}
-                                    </a>
+                                    {@render named(route)}
                                 </th>
                                 <td>{miles(route.metres)}</td>
                             </tr>
@@ -142,13 +133,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                         {#each others as route (route.heading)}
                             <tr>
                                 <th scope="row">
-                                    {#if route.slug === undefined}
-                                        {route.heading}
-                                    {:else}
-                                        <a href={resolve('/dev/routes/[slug]', { slug: route.slug })}>
-                                            {route.heading}
-                                        </a>
-                                    {/if}
+                                    {@render named(route)}
                                 </th>
                                 <td>{miles(route.metres)}</td>
                             </tr>
@@ -261,45 +246,6 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
 </main>
 
 <style>
-    /* The facts at a glance: a ruled list, the name of each fact beside it. */
-    dl {
-        margin: var(--space-l) 0 0;
-        border-top: 2px solid var(--green);
-        text-align: start;
-    }
-
-    dl div {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0 var(--space-m);
-        padding: var(--space-xs) 0;
-        border-bottom: 1px solid var(--khaki);
-    }
-
-    dt {
-        flex: 0 0 9rem;
-        font-family: var(--display);
-        font-weight: 700;
-        letter-spacing: var(--tracking-display);
-        color: var(--brick);
-    }
-
-    dd {
-        flex: 1 1 12rem;
-        margin: 0;
-    }
-
-    /* The map runs wider than the text. */
-    .map {
-        max-width: var(--measure-wide);
-        margin-top: var(--space-xl);
-    }
-
-    .map figcaption {
-        max-width: var(--measure);
-        margin-inline: auto;
-    }
-
     /* A note under a table cell's own words: an old street name, or where a date was read. */
     td small,
     th small {
