@@ -97,12 +97,7 @@ with a link to its page. The trains are a set of their own, last, split by compa
         caption="Trams in red. Trains in dark green: the Key Route’s dashed and the Southern Pacific’s solid, each as far as its track along streets is drawn."
     >
         <PickMap
-            network={data.network}
-            water={data.water}
-            frame={data.frame}
-            base={data.base}
-            cards={data.cards}
-            labels={data.names}
+            map={data.map}
             alt="Map of the East Bay's tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
         />
     </MapFigure>

@@ -68,18 +68,13 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         <Facts {facts} />
     </PageTitle>
 
-    {#if city.frame}
+    {#if data.map}
         <MapFigure
             caption="The lines inside {city.name}’s limits of today: trams in red and trains in green. The paler lines are the rest of the East Bay’s network."
         >
             <PickMap
-                network={data.network}
-                water={data.water}
-                frame={city.frame}
-                base={data.base}
-                cards={data.cards}
+                map={data.map}
                 lit={city.lit}
-                labels={[...data.towns, ...city.labels]}
                 alt="The old tram and train lines of {city.name}, lit up on a map of the lines around them."
             />
         </MapFigure>

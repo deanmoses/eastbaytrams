@@ -256,3 +256,15 @@ export interface Base {
     streets: Pick<Street, 'class' | 'points'>[];
     landmarks: Landmark[];
 }
+
+/** All that a page's map is drawn from. `pageMap()` in `src/lib/routes/map.ts` makes it. */
+export interface MapData {
+    network: Network;
+    water: Water[];
+    frame: Frame;
+    /** Today's streets and landmarks, under the lines. */
+    base: Base;
+    labels: Label[];
+    /** A card for every line the map makes a link of. */
+    cards: Card[];
+}

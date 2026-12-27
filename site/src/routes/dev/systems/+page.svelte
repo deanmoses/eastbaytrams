@@ -39,12 +39,7 @@ pages".
 
     <MapFigure caption="Trams in red, Key Route trains in dashed green and Southern Pacific trains in solid green.">
         <PickMap
-            network={data.network}
-            water={data.water}
-            frame={data.frame}
-            base={data.base}
-            cards={data.cards}
-            labels={data.names}
+            map={data.map}
             alt="Map of the East Bay's old tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
         />
     </MapFigure>

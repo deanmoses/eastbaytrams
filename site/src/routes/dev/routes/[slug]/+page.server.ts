@@ -1,12 +1,10 @@
 // A route's page. Every route of the list has one. site/CLAUDE.md says more, under "Route pages".
 import { error } from '@sveltejs/kit';
 import { slugs } from '#lib/cities/built.ts';
-import { townNames } from '#lib/routes/towns.ts';
 import { pages as systems } from '#lib/systems/built.ts';
 import { systemOf } from '#lib/systems/systems.ts';
-import { cards, credit, lines, pages } from '#lib/routes/built.ts';
-import { baseFor } from '#lib/map/base.ts';
-import water from '#maps/data/water.json';
+import { credit, pages } from '#lib/routes/built.ts';
+import { pageMap } from '#lib/routes/map.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () => pages.map((page) => ({ slug: page.slug }));
@@ -16,14 +14,8 @@ export const load: PageServerLoad = ({ params }) => {
     if (page === undefined) error(404, 'There is no route page at this address.');
     return {
         page,
-        network: lines,
-        water,
-        /** A card for every other line that has a page, shown when its line is clicked. */
-        cards: cards.filter((card) => card.id !== page.id),
-        /** Today's streets and landmarks, under the lines. */
-        base: baseFor(page.frame),
-        /** The town names under the map's lines. */
-        towns: page.frame === undefined ? [] : townNames(page.frame),
+        /** The map, with every other line that has a page a link. */
+        map: pageMap(page.frame, { labels: page.labels, without: page.id }),
         /** Each city's page address, by the city's name, for the towns the page names. */
         cities: slugs,
         /** The page address of the system the route or line belonged to, for "Run by". */

@@ -39,12 +39,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
 
     <MapFigure>
         <PickMap
-            network={data.network}
-            water={data.water}
-            frame={data.frame}
-            base={data.base}
-            cards={data.cards}
-            labels={data.towns}
+            map={data.map}
             alt="Map of the East Bay's old tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
         />
     </MapFigure>

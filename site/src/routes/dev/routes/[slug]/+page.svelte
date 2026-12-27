@@ -130,17 +130,12 @@ it, under "Route pages".
         <Facts {facts} />
     </PageTitle>
 
-    {#if route.frame}
+    {#if data.map}
         <MapFigure {caption}>
             <PickMap
-                network={data.network}
-                water={data.water}
-                frame={route.frame}
-                base={data.base}
-                cards={data.cards}
+                map={data.map}
                 strong
                 lit={route.lit}
-                labels={[...data.towns, ...route.labels]}
                 alt="{route.heading}, lit up on a map of the old tram and train lines around it."
             />
         </MapFigure>

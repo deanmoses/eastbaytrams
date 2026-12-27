@@ -105,16 +105,11 @@ docs/history-pages.md plans it, under "System pages".
         <Facts {facts} />
     </PageTitle>
 
-    {#if system.frame}
+    {#if data.map}
         <MapFigure {caption}>
             <PickMap
-                network={data.network}
-                water={data.water}
-                frame={system.frame}
-                base={data.base}
-                cards={data.cards}
+                map={data.map}
                 lit={system.lit}
-                labels={[...data.towns, ...system.labels]}
                 alt="The lines of the {system.name}, lit up on a map of the East Bay's old tram and train lines."
             />
         </MapFigure>

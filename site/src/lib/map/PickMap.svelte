@@ -7,24 +7,18 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
     import { clearCorner } from './drawing.ts';
     import LineCard from './LineCard.svelte';
     import NetworkMap from './NetworkMap.svelte';
-    import type { Base, Card, Frame, Label, MapLink, Network, Selection, Water } from './types.ts';
+    import type { Card, MapData, MapLink, Selection } from './types.ts';
 
     interface Props {
-        network: Network;
-        water: Water[];
-        frame: Frame;
+        map: MapData;
         lit?: Selection | undefined;
         /** The lit lines are the page's subject, drawn heavier. */
         strong?: boolean;
-        labels?: Label[];
-        /** Today's streets and landmarks, to draw under the lines. */
-        base?: Base | undefined;
         alt: string;
-        /** A card for every line the map makes a link of. */
-        cards: Card[];
     }
 
-    let { network, water, frame, lit, strong = false, labels = [], base, alt, cards }: Props = $props();
+    let { map, lit, strong = false, alt }: Props = $props();
+    const { network, water, frame, base, labels, cards } = $derived(map);
 
     const links = $derived(cards.map(({ id, href, heading }) => ({ id, href, label: heading })));
     // The line the reader clicked, whose card is on the map.
