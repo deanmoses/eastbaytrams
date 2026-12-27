@@ -13,7 +13,8 @@
     "paper": "{color.lettering.paper}",
     "grass": "{color.landscape.meadow-green}",
     "contact": "{color.tram.contact-grey}",
-    "ground": "{color.tram.ground}"
+    "ground": "{color.tram.ground}",
+    "sky": "{color.landscape.bay-blue}"
   },
   "default": "bowtie",
   "liveries": {

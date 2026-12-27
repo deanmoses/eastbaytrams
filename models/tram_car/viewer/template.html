@@ -81,7 +81,6 @@ header p{margin:4px 0 0;font-size:14px;line-height:1.35}
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // ---------------------------------------------------------------
 // LIVERIES and shared colors. build.py fills these in from
@@ -247,13 +246,20 @@ function buildBody(recessed) {
   return g;
 }
 // A raised part that follows the body: a patch from s0 to s1 and y0 to y1,
-// standing `lift` proud, with edges rounded over `r`.
-function pad(s0, s1, y0, y1, lift, material, r = 0.02) {
+// standing `lift` proud, with edges rounded over `r`, and with its four
+// corners rounded to the radius `corner`.
+function pad(s0, s1, y0, y1, lift, material, r = 0.02, corner = 0) {
   const nS = Math.max(8, Math.min(72, Math.ceil((s1 - s0) / 0.03))), nY = Math.max(6, Math.min(24, Math.ceil((y1 - y0) / 0.012)));
   const edge = d => { const k = 1 - Math.min(1, d / r); return Math.sqrt(1 - k * k); };
   const pos = [], uv = [], idx = [];
   for (let iv = 0; iv <= nY; iv++) for (let iu = 0; iu <= nS; iu++) {
-    const u = iu / nS, v = iv / nY, { p, n } = surf(s0 + (s1 - s0) * u, y0 + (y1 - y0) * v);
+    const u = iu / nS, v = iv / nY;
+    let s = s0 + (s1 - s0) * u, y = y0 + (y1 - y0) * v;
+    if (corner) {   // pull the points outside a corner's arc back onto it
+      const cs = Math.min(s1 - corner, Math.max(s0 + corner, s)), cy = Math.min(y1 - corner, Math.max(y0 + corner, y)), d = Math.hypot(s - cs, y - cy);
+      if (d > corner) { s = cs + (s - cs) / d * corner; y = cy + (y - cy) / d * corner; }
+    }
+    const { p, n } = surf(s, y);
     p.addScaledVector(n, 0.002 + lift * edge(Math.min(u, 1 - u) * (s1 - s0)) * edge(Math.min(v, 1 - v) * (y1 - y0)));
     pos.push(p.x, p.y, p.z); uv.push(u, v);
   }
@@ -318,14 +324,14 @@ let rendered = true;
 // in its red, green and blue channels, and the relief texture holds height.
 const fin = (coat, rough, metal) => `rgb(${Math.round(coat * 255)},${Math.round(rough * 255)},${Math.round(metal * 255)})`;
 const lvl = v => `rgb(${v},${v},${v})`;
-const PAINTWORK = fin(1, 0.42, 0), GLAZING = fin(1, 0.04, 0.3);
+const PAINTWORK = fin(1, 0.42, 0), GLAZING = fin(1, 0.04, 0);
 const styles = liv => ({
   color: { roof: COLORS.roof, cream: COLORS.cream, lower: liv.lower, stripe: liv.stripe, valance: COLORS.valance, door: liv.door,
     glass: COLORS.glass, doorglass: COLORS.glass, sign: COLORS.ink, gasket: rendered ? COLORS.ink : null, doorseal: rendered ? COLORS.ink : null },
   finish: { roof: fin(0, 0.6, 0), cream: PAINTWORK, lower: PAINTWORK, stripe: PAINTWORK, valance: fin(0, 0.85, 0), door: PAINTWORK,
     glass: GLAZING, doorglass: GLAZING, sign: fin(1, 0.1, 0.3), gasket: fin(0, 0.8, 0), doorseal: fin(0, 0.8, 0) },
   relief: { roof: lvl(128), cream: lvl(128), lower: lvl(128), stripe: lvl(158), valance: lvl(116), door: lvl(128),
-    glass: lvl(98), doorglass: lvl(106), sign: lvl(128), gasket: lvl(168), seam: lvl(36) },
+    glass: lvl(96), doorglass: lvl(104), sign: lvl(128), gasket: lvl(170), joint: lvl(84), seam: lvl(36) },
 });
 // A named part takes its style from the pass. A plain color is paint, so it is only drawn in the color pass.
 function styleOf(kind) {
@@ -347,8 +353,24 @@ function band(kind, y, h) {
   const fill = styleOf(kind);
   if (fill) { ctx.fillStyle = fill; ctx.fillRect(0, y, PERIM, h); }
 }
+// GLASS: each pane as where it starts round the car, its foot, width, height and corner radius.
+function sideGlass(base) {
+  const S = x => base + x + XS, doors = [];
+  for (const [x0, x1] of DOORS) {
+    const w = (x1 - x0 - 0.244) / 2;
+    doors.push([S(x0) + 0.081, 0.325, w, 2.317, 0.08], [S(x0) + 0.163 + w, 0.325, w, 2.317, 0.08]);
+  }
+  return { windows: [[S(-2.276), 1.158, 2.195, 1.504, 0.14], [S(0.081), 1.158, 2.195, 1.504, 0.14]], doors };
+}
+function noseGlass(c) {   // the windscreen, and the cab side glass wrapping each corner
+  const d0 = 1.39, d1 = LH - 0.02;
+  return [[c - 1.25, 1.158, 2.5, 1.44, 0.14], [c + d0, 1.158, d1 - d0, 1.504, 0.14], [c - d1, 1.158, d1 - d0, 1.504, 0.14]];
+}
+// A window: a raised dark seal round the glass, with a fine joint outside it.
+// The seal's lip is what makes the edge of the glass read, most of all along the foot.
 const GASKET = 0.028;
-function pane(x, y, w, h, r) {   // a window: glass set back inside a rubber gasket
+function pane(x, y, w, h, r) {
+  rr(x - GASKET - 0.008, y - GASKET - 0.008, w + 2 * GASKET + 0.016, h + 2 * GASKET + 0.016, r + GASKET + 0.008, 'joint');
   rr(x - GASKET, y - GASKET, w + 2 * GASKET, h + 2 * GASKET, r + GASKET, 'gasket');
   rr(x, y, w, h, r, 'glass');
 }
@@ -385,23 +407,19 @@ function paintSide(base, liv) {
     const seal = rendered ? 0.03 : 0;      // the rubber seal on the wall of the recess
     rr(S(x0), DOOR_Y0, x1 - x0, DOOR_H, DOOR_R, 'doorseal');
     rr(S(x0) + seal, DOOR_Y0 + seal, x1 - x0 - 2 * seal, DOOR_H - 2 * seal, DOOR_R - seal, 'door');
-    const w = (x1 - x0 - 0.244) / 2;
-    rr(S(x0) + 0.081, 0.325, w, 2.317, 0.08, 'doorglass');
-    rr(S(x0) + 0.163 + w, 0.325, w, 2.317, 0.08, 'doorglass');
     rr(S((x0 + x1) / 2) - 0.006, 0.25, 0.012, 2.467, 0, 'seam');     // where the two leaves meet
   }
-  pane(S(-2.276), 1.158, 2.195, 1.504, 0.14);
-  pane(S(0.081), 1.158, 2.195, 1.504, 0.14);
+  const glass = sideGlass(base);
+  for (const g of glass.doors) rr(...g, 'doorglass');
+  for (const g of glass.windows) pane(...g);
   sign(S(-0.75), 2.69, 1.5, 0.15);
   label(SIGN_TEXT, S(0), 2.765, 0.1);
   if (liv.squares) for (let k = 0; k < 12; k++) square(S(-2.073 + k * 0.3658), liv);
 }
 
 function paintNose(c, liv) {
-  pane(c - 1.25, 1.158, 2.5, 1.44, 0.14);                             // windscreen
+  for (const g of noseGlass(c)) pane(...g);
   for (const sgn of [-1, 1]) {
-    const d0 = 1.39, d1 = LH - 0.02;                                   // cab side glass, wrapping the corner
-    pane(sgn > 0 ? c + d0 : c - d1, 1.158, d1 - d0, 1.504, 0.14);
     if (liv.bowtie && PASS === 'color') {
       const dw = 0.62 * LH, da = LH + 0.06, X = d => c + sgn * d;
       ctx.beginPath(); ctx.moveTo(X(0.1), 0.61);
@@ -461,8 +479,22 @@ controls.minDistance = 5; controls.maxDistance = 80;
 
 const hemi = new THREE.HemisphereLight(0xffffff, 0xcfc6ac, 2.2);
 scene.add(hemi);
-// A plain lit room for the glass and paint to reflect. Only the rendered look uses it.
-const roomLight = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+// An open sky for the glass and paint to reflect: pale at the horizon, bluer overhead,
+// over the ground color. Only the rendered look uses it.
+const skyGeo = new THREE.SphereGeometry(50, 96, 48), skyTint = [], sunDir = new THREE.Vector3(9, 14, 8).normalize();
+const horizon = new THREE.Color(COLORS.paper), zenith = new THREE.Color(COLORS.paper).lerp(new THREE.Color(COLORS.sky), 0.45), below = new THREE.Color(COLORS.ground);
+for (let i = 0; i < skyGeo.attributes.position.count; i++) {
+  const h = skyGeo.attributes.position.getY(i) / 50;
+  const c = h < 0 ? below.clone().lerp(horizon, Math.max(0, 1 + h * 12)) : horizon.clone().lerp(zenith, Math.sqrt(h));
+  let k = h < 0 ? 0.35 + 1.25 * Math.max(0, 1 + h * 12) : 1.6;   // the ground reflects much less light than the sky
+  const toSun = new THREE.Vector3().fromBufferAttribute(skyGeo.attributes.position, i).normalize().dot(sunDir);
+  k += 14 * Math.max(0, (toSun - 0.94) / 0.06) ** 2;              // a bright patch round the sun, for a glint on the glass
+  skyTint.push(c.r * k, c.g * k, c.b * k);
+}
+skyGeo.setAttribute('color', new THREE.Float32BufferAttribute(skyTint, 3));
+const skyScene = new THREE.Scene();
+skyScene.add(new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+const roomLight = new THREE.PMREMGenerator(renderer).fromScene(skyScene, 0.02).texture;
 scene.environmentIntensity = 0.9;
 const sun = new THREE.DirectionalLight(0xfff4dc, 1.6);
 sun.position.set(9, 14, 8); sun.castShadow = true;
@@ -542,6 +574,11 @@ for (const x of [-3.8, 3.8]) for (const z of [-1, 1]) {                         
   const brake = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.08), rubber); brake.position.set(x, 0.06, z * 0.7175);
   details.add(frame, brake);
 }
+// Glass: each pane is its own sheet, flush with the body, so it can reflect more than paint does.
+const glazing = new THREE.MeshPhysicalMaterial({ color: COLORS.glass, roughness: 0.03, ior: 1.6, clearcoat: 1, clearcoatRoughness: 0.02, side: THREE.DoubleSide });
+const panes = [...[SIDE_A, SIDE_B].flatMap(base => { const g = sideGlass(base); return [...g.windows, ...g.doors]; }), ...[NOSE_FRONT, 0].flatMap(noseGlass)];
+const INSET = 0.008;   // each sheet stops short of the seal, so the seal's lip shows
+for (const [s0, y0, w, h, r] of panes) details.add(pad(s0 + INSET, s0 + w - INSET, y0 + INSET, y0 + h - INSET, 0, glazing, 0.004, r - INSET));
 // Roll signs: a lettered blind on the floor of its box, behind glass, with a slim surround in one piece on the body.
 const signFrame = part(COLORS.roof, { roughness: 0.45 }), signBlinds = [];
 for (const [s0, y0, w, h, textH] of SIGNS) {
