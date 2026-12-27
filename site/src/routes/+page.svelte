@@ -109,32 +109,36 @@
 <style>
     /* The roll of towns the old network served, set in the display face. */
     .towns {
-        margin: 1.4rem 0;
+        margin-block: var(--space-l);
+        font-family: var(--display);
+        font-weight: 700;
+        line-height: var(--leading-display);
 
         /* The letters shrink on the narrowest phones, so the lines break as they do
 		   at 375px. At a fixed size, a two-word name was left alone on a line. */
-        font: 700 clamp(min(1.25rem, 5.2vw), 4vw, 1.6rem)/1.3 var(--display);
-        letter-spacing: 0.03em;
+        /* stylelint-disable-next-line declaration-property-value-disallowed-list -- the scale's size, capped by the window's width */
+        font-size: min(var(--size-lead), 5.2vw);
+        letter-spacing: var(--tracking-display);
         color: var(--brick);
         text-wrap: balance;
     }
 
     .points {
         list-style: none;
-        margin: 1.25rem 0 0;
+        margin: var(--space-l) 0 0;
         padding: 0;
         border-top: 2px solid var(--green);
     }
 
     .points li {
-        padding: 0.7rem 0;
+        padding: var(--space-s) 0;
         border-bottom: 1px solid var(--khaki);
     }
 
     .points b {
         font-family: var(--display);
         font-weight: 700;
-        letter-spacing: 0.03em;
+        letter-spacing: var(--tracking-display);
         color: var(--brick);
         margin-right: 0.35em;
     }

@@ -114,24 +114,19 @@ The network map component, drawing both geometry files. A development page: the 
 </main>
 
 <style>
+    /* Everything on this page runs wide, the text too. */
     .dev {
-        max-width: 76rem;
-    }
-
-    .dev h1 {
-        font: 700 3rem/1 var(--display);
-        color: var(--green);
-        margin: 1rem 0;
+        --measure: 76rem;
     }
 
     .dev h2 {
-        margin-top: 3rem;
+        margin-top: var(--space-2xl);
     }
 
     form {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem 1.5rem;
-        margin-bottom: 1rem;
+        gap: var(--space-xs) var(--space-l);
+        margin-bottom: var(--space-m);
     }
 </style>

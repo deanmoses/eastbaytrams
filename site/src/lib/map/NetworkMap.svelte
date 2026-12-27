@@ -187,12 +187,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         max-width: 100%;
         height: auto;
 
-        --map-paper: var(--color-lettering-paper);
-        --map-water: var(--color-livery-bay-teal);
-        --map-tram: var(--color-lettering-brick-square);
-        --map-ink: var(--color-lettering-letter-green);
-        --map-on-water: var(--color-livery-car-cream);
-        --map-band: var(--color-lettering-border-gold);
+        --map-paper: var(--paper);
+        --map-water: var(--teal);
+        --map-tram: var(--brick);
+        --map-ink: var(--green);
+        --map-on-water: var(--cream);
+        --map-band: var(--gold);
     }
 
     .paper {
@@ -263,7 +263,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     }
 
     .label {
-        font-family: Northbrae, Georgia, serif;
+        font-family: var(--display);
         font-weight: 400;
     }
 

@@ -31,21 +31,21 @@ sets the size of the title.
         font-family: var(--display);
         font-weight: 700;
         color: var(--green);
-        letter-spacing: 0.06em;
+        letter-spacing: var(--tracking-lettering);
     }
 
     .kicker {
-        font-size: clamp(1rem, 3vw, 1.75rem);
+        font-size: var(--size-kicker);
     }
 
     .motto {
-        font-size: clamp(0.95rem, 2.6vw, 1.5rem);
+        font-size: var(--size-motto);
         line-height: 1.25;
     }
 
     h1 {
         margin: 0.14em 0 0.2em;
-        font: 700 var(--title-size, clamp(3.25rem, 15vw, 11rem))/0.78 var(--display);
+        font: 700 var(--title-size, var(--size-title-plate)) / 0.78 var(--display);
         color: var(--green);
         -webkit-text-stroke: 0.068em var(--khaki);
         paint-order: stroke fill;

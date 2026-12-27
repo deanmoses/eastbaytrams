@@ -14,14 +14,14 @@ The foot of a page: what the campaign is, and that its work is free to use.
 
 <style>
     footer {
-        margin-top: 2rem;
-        padding: 1rem 1.25rem 3rem;
+        margin-top: var(--space-xl);
+        padding: var(--space-m) var(--gutter) var(--space-2xl);
         text-align: center;
-        font-size: 1rem;
+        font-size: var(--size-small);
     }
 
     p {
         max-width: var(--measure);
-        margin: 0 auto 0.5em;
+        margin: 0 auto var(--space-xs);
     }
 </style>

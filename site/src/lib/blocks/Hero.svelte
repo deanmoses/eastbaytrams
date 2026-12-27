@@ -1,9 +1,10 @@
 <!--
 @component
-The hero: a poster. A picture fills the foot of a frame with the same double border as the masthead's plate, and the
-title sits above it and in its sky. The picture is 3 by 2, with sky across its top fifth or so.
+The hero: a poster. A picture fills the foot of the double-bordered frame, and the title sits above it and in its
+sky. The picture is 3 by 2, with sky across its top fifth or so.
 -->
 <script lang="ts">
+    import Frame from './Frame.svelte';
     import TitleLettering from './TitleLettering.svelte';
 
     interface Props {
@@ -24,36 +25,22 @@ title sits above it and in its sky. The picture is 3 by 2, with sky across its t
 </script>
 
 <header class="hero">
-    <img class="landscape" src={picture} width={pictureWidth} height={pictureHeight} {alt} />
-    <div class="title">
-        <TitleLettering {kicker} {title} {motto} />
-    </div>
+    <Frame>
+        <img class="landscape" src={picture} width={pictureWidth} height={pictureHeight} {alt} />
+        <div class="title">
+            <TitleLettering {kicker} {title} {motto} />
+        </div>
+    </Frame>
 </header>
 
 <style>
     .hero {
-        --band: clamp(8px, 1.6vw, 16px);
-        --title-size: clamp(3rem, 13vw, 6.5rem);
-        --squares-margin: 1rem;
+        --title-size: var(--size-title);
+        --squares-margin: var(--space-m);
+        --frame-max: var(--measure-wide);
 
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-        max-width: 72rem;
-        margin: clamp(0.75rem, 3vw, 2rem) auto;
-        width: calc(100% - 2 * clamp(0.75rem, 3vw, 2rem));
-        border: var(--band) solid var(--gold);
-        border-radius: 10px;
-    }
-
-    /* The thin green line inside the gold band. */
-    .hero::before {
-        content: '';
-        position: absolute;
-        inset: 6px;
-        z-index: 2;
-        border: 2px solid var(--green);
-        pointer-events: none;
+        /* The hero is laid out by its own width, below, not the window's. */
+        container-type: inline-size;
     }
 
     /* The picture is pinned to the foot of the frame at its own shape, 3 by 2. Its top edge fades into the paper, so
@@ -67,18 +54,19 @@ title sits above it and in its sky. The picture is 3 by 2, with sky across its t
         height: auto;
         aspect-ratio: 3 / 2;
         object-fit: cover;
+        /* stylelint-disable-next-line color-named -- a mask's black is not a color: it means "show the picture here" */
         mask-image: linear-gradient(to bottom, transparent, black 22%);
     }
 
     .title {
         /* The space under the lettering is the part of the picture below its sky. Padding in percent is measured
 		   from the frame's width, as the picture's height is, so the lettering always ends where the rooftops begin. */
-        padding: clamp(1.6rem, 4vw, 2.6rem) 1.25rem 45%;
+        padding: clamp(1.6rem, 4vw, 2.6rem) var(--gutter) 45%;
         text-align: center;
     }
 
-    /* On a phone the picture is square, cropped to its middle, so the tram stays large. */
-    @media (width <= 40rem) {
+    /* At a phone's width the picture is square, cropped to its middle, so the tram stays large. */
+    @container (width <= 40rem) {
         .landscape {
             aspect-ratio: 1;
         }

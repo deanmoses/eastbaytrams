@@ -16,10 +16,10 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
 - `src/app.html` — the frame every page is set in: the icons, the stylesheets and the font preload. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `static/style.css` makes the wrapper take no space.
-- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the hero poster, the masthead plate, the title lettering, the row of squares and the footer.
+- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
 - `static/` — files published as they are, at the same path: `static/style.css` is served at `/style.css`.
-- `static/style.css` — what every page shares: the typeface, short names for the palette, and how plain text is set. "Where styles go" below.
+- `static/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, and how plain text is set. "Where styles go" below.
 - `static/_headers` — the security headers Cloudflare adds to every file it serves. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt`, `static/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
 - `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
@@ -71,15 +71,20 @@ Run `python3 site/render.py` after changing a page in `art/`, a color, the font 
 
 - **Prettier** formats code, CSS, HTML, JSON and Markdown under `site/`: 4 spaces, single quotes, lines to 120. `npm run format` applies it. Never format by hand.
 - **ESLint** checks the TypeScript and the components' scripts with type information: the recommended rules of ESLint, typescript-eslint (strict), unicorn, regexp and the Svelte plugin, plus the rules `eslint.config.ts` names. A warning fails. A rule comes off only in that file's "turned off" block, with the reason. A comment that turns a rule off for one line names the rule and says why after `--`.
-- **Stylelint** checks CSS in `.css`, `.html` and `.svelte` files against stylelint-config-standard, and refuses a hex color, which is the first rule of "Rules" below.
+- **Stylelint** checks CSS in `.css`, `.html` and `.svelte` files against stylelint-config-standard. It refuses a color written out as hex, by name or by a function such as `rgb()`, which is the first rule of "Rules" below, and a length written into `font` or `font-size`, which "Where styles go" explains. A comment that turns a rule off for one line names the rule and says why after `--`.
 - **knip** fails on a file nothing imports, an export nothing uses and a package nothing needs.
 - **Not linted:** anything outside `site/`. The Python, the shell scripts, the workflows and the repo's other Markdown have no lint.
 
 ## Where styles go
 
-- **`static/style.css` names no class.** Its one rule that is not for a plain element is for `[data-page]`, the wrapper in `src/app.html`. It styles plain elements, such as `body`, `h2`, `p` and `a`, and defines the short color names, such as `--green`. Every page loads it, so a class there would apply to anything on any page that happened to share the name. That happened once: a `.plate` rule for the masthead drew a second outline on the map's title plate.
+- **`static/style.css` names no class.** Its one rule that is not for a plain element is for `[data-page]`, the wrapper in `src/app.html`. It styles plain elements, such as `body`, `h2`, `p`, `table` and `a`, and defines the short color names, such as `--green`, and the scales below. Every page loads it, so a class there would apply to anything on any page that happened to share the name. That happened once: a `.plate` rule for the masthead drew a second outline on the map's title plate.
 - **A block's styles go in its component's `<style>`,** where Svelte keeps them to that component. A style used by one page only goes in that page's `<style>`.
-- **A parent adjusts a block through a CSS variable,** not by reaching into it. The hero sets `--title-size` and `--squares-margin` for the lettering and squares inside it.
+- **A parent adjusts a block through a CSS variable,** not by reaching into it. The hero sets `--title-size` and `--squares-margin` for the lettering and squares inside it, and `--frame-max` for its frame.
+- **Type sizes come from the scale** at the top of `static/style.css`, by name: `--size-small`, `--size-body`, `--size-lead` and `--size-heading` for text, and four more for the title lettering. The lint refuses a length in `font` or `font-size`. A new size goes in the scale first, with a name. Line heights and letter spacing have names there too, `--leading-*` and `--tracking-*`.
+- **Spaces come from the scale too:** `--space-2xs` to `--space-2xl`, `--space-section` between sections, and `--gutter` at each side of the text. No lint enforces this. A space that belongs to one shape, such as the padding that leaves room for the hero's picture, stays a value in its component. Paragraph spacing is in `em`, so it follows the text's size.
+- **Sizes are fluid, not stepped.** A size that changes with the window is a `clamp()` between a phone's value and a desk's, so the site has no list of breakpoints. A block that must change shape at a width asks its own width with `@container`, as the hero does, not the window's with `@media`.
+- **A direct child of `main` is a column of text:** held to `--measure` wide and centered. One that should run wider, such as a map, sets `max-width` to `var(--measure-wide)` or `none` in its own component. A page whose text should all run wide sets `--measure` on its `main`, as `/dev/maps` does.
+- **The double border is `Frame.svelte`,** and nothing else draws it.
 - **Links start at the root.** `vite.config.ts` sets `paths.relative` to false, because `404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
 - **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
 
@@ -99,6 +104,7 @@ Dependabot proposes updates every Monday, as pull requests: the packages of `sit
 A page under `src/routes/dev/` shows work the owner has not approved for the live site. The dev server serves it. Every build renders it, which proves it still builds, and then `vite.config.ts` deletes it from `build/`, and `scripts/check.sh` fails if one is still there.
 
 - **Never link to a development page** from a page a visitor sees, and never list one in `sitemap.xml`.
+- **`/dev/type`** is a specimen of `static/style.css`: every type size and space, and each plain element a long page will use. Look at it after changing that file. The owner has not approved the look of the long-text elements it shows: headings below `h2`, lists, quotations, figures, tables and rules. They were added on 27 December 2026, before any page used them.
 - **`/dev/maps`** shows the network map component drawing both geometry files. In the dev server it also runs in the browser, with controls that change what is lit.
 - **JavaScript only reaches `build/` when a built page loads it.** SvelteKit writes its browser code whenever any page might run in the browser, and `/dev/maps` does in the dev server. `vite.config.ts` removes that code from a build in which no page loads it.
 

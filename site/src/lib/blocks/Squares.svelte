@@ -12,7 +12,7 @@ and below it.
         width: calc(var(--size) * 17);
         max-width: 100%;
         height: var(--size);
-        margin: var(--squares-margin, 1.5rem) auto;
+        margin: var(--squares-margin, var(--space-l)) auto;
         background: linear-gradient(90deg, var(--brick) 50%, transparent 50%) 0 0 / calc(var(--size) * 2) 100% repeat-x;
     }
 </style>
