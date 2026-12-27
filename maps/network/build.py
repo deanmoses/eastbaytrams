@@ -39,6 +39,9 @@ CLEAR = 45
 LIFT = 7
 # Two pieces of one street are joined across a gap up to this long, in metres.
 GAP = 420
+# A divided street: two stretches of one street that run side by side between these distances apart, in metres,
+# for at least this share of the shorter one's length, are the two roadways of it.
+TWIN_FROM, TWIN_TO, TWIN_SHARE = 5, 45, 0.6
 
 M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
@@ -60,6 +63,7 @@ COMBINED_ABOUT = (
     "street drawn once. A line's `kinds` say what ran there (tram, key for a Key Route train, sp for a Southern "
     "Pacific train). Its `evidence` lists every claim that something ran there: the kind, whether the street was "
     "read from a source, inferred from one or guessed, the source, and the date of the network that source shows. "
+    "Its `layers` say which layers of network.json claim it, and its `track` names the lines of the track layer on it. "
     "Its `routes` are the numbered routes that used it on the date given. "
     "A point is where a line of track or a route really ended: `end` is the cross street or place, `track` and `routes` "
     "say what ended there, and `last` is true where nothing drawn goes on from the point. "
@@ -108,13 +112,111 @@ def metres(a, b):
 # Tracing a run along the streets
 
 
+def xy_m(p):
+    return (p[0] * M_SQUASH * M_PER_DEG, p[1] * M_PER_DEG)
+
+
+def one_roadway(stretches, crossed):
+    """A street's stretches with the second roadway of any divided part left out.
+
+    The Census draws a street with a median as two roadways. Left alone, two lines on such a street can be
+    traced along different roadways and look like two streets. So where two stretches run side by side, one
+    is dropped: the roadways are told apart by following each straight on from block to block, and of each
+    pair of roadways the one that meets fewer other streets goes, or the shorter if they meet as many.
+    `crossed` is the set of junctions that some other street here also touches.
+    """
+    lines = [[xy_m(p) for p in points] for _, _, points in stretches]
+    # Every stretch cut into samples about 15 m apart: (x, y, heading), found again through a grid of 50 m cells.
+    samples, grid = [], {}
+    for i, line in enumerate(lines):
+        mine = []
+        for (ax, ay), (bx, by) in zip(line, line[1:]):
+            length = math.hypot(bx - ax, by - ay)
+            if not length:
+                continue
+            heading = math.atan2(by - ay, bx - ax)
+            for k in range(max(1, round(length / 15))):
+                f = (k + 0.5) / max(1, round(length / 15))
+                mine.append((ax + (bx - ax) * f, ay + (by - ay) * f, heading))
+        samples.append(mine)
+        for x, y, heading in mine:
+            grid.setdefault((int(x // 50), int(y // 50)), []).append((x, y, heading, i))
+    # The twins of each stretch: the stretches beside it for most of its length.
+    twins = {}
+    for i, mine in enumerate(samples):
+        beside = {}
+        for x, y, heading in mine:
+            seen = set()
+            for cx in (-1, 0, 1):
+                for cy in (-1, 0, 1):
+                    for ox, oy, other, j in grid.get((int(x // 50) + cx, int(y // 50) + cy), []):
+                        turn = abs((heading - other + math.pi / 2) % math.pi - math.pi / 2)
+                        if j != i and j not in seen and turn < 0.35:
+                            # Beside means off to the side, not further along the same roadway.
+                            dx, dy = ox - x, oy - y
+                            off = abs(dx * -math.sin(heading) + dy * math.cos(heading))
+                            on = abs(dx * math.cos(heading) + dy * math.sin(heading))
+                            if TWIN_FROM <= off <= TWIN_TO and on <= 20:
+                                seen.add(j)
+            for j in seen:
+                beside[j] = beside.get(j, 0) + 1
+        for j, count in beside.items():
+            if mine and count >= TWIN_SHARE * min(len(mine), len(samples[j])):
+                twins.setdefault(i, set()).add(j)
+                twins.setdefault(j, set()).add(i)
+    if not twins:
+        return stretches
+    # Which stretches carry straight on from which, at a junction they share.
+    at = {}
+    for i in twins:
+        a, b, _ = stretches[i]
+        at.setdefault(a, []).append((i, lines[i][0], lines[i][1]))
+        at.setdefault(b, []).append((i, lines[i][-1], lines[i][-2]))
+    onward = {}
+    for here in at.values():
+        for i, p, q in here:
+            for j, _, r in here:
+                if j != i and j not in twins[i]:
+                    turn = math.atan2(q[1] - p[1], q[0] - p[0]) - math.atan2(r[1] - p[1], r[0] - p[0])
+                    if abs(abs((turn + math.pi) % (2 * math.pi) - math.pi) - math.pi) < 0.6:
+                        onward.setdefault(i, set()).add(j)
+    # Give each stretch a side: the same as the one it carries on from, the other from its twin.
+    side = {}
+    for start in sorted(twins):
+        if start in side:
+            continue
+        side[start] = (start, 0)
+        stack = [start]
+        while stack:
+            i = stack.pop()
+            group, s = side[i]
+            for j, flip in [(j, 0) for j in onward.get(i, ())] + [(j, 1) for j in twins[i]]:
+                if j not in side:
+                    side[j] = (group, s ^ flip)
+                    stack.append(j)
+    worth = {}
+    for i, key in side.items():
+        met, length = worth.get(key, (set(), 0))
+        met |= {node for node in stretches[i][:2] if node in crossed}
+        worth[key] = (met, length + sum(math.dist(p, q) for p, q in zip(lines[i], lines[i][1:])))
+    score = {key: (len(met), length, -key[1]) for key, (met, length) in worth.items()}
+    dropped = {i for i, (group, s) in side.items() if score[(group, s)] < score.get((group, 1 - s), (-1,))}
+    return [stretch for i, stretch in enumerate(stretches) if i not in dropped]
+
+
 class Streets:
     def __init__(self, data):
         self.where = {}  # junction id -> (lon, lat)
         self.links = {}  # street -> junction -> [(other junction, metres, points from here to there)]
+        touched = {}
+        for name, stretches in data.items():
+            for a, b, _ in stretches:
+                touched.setdefault(a, set()).add(name)
+                touched.setdefault(b, set()).add(name)
+        crossed = {node for node, names in touched.items() if len(names) > 1}
         for name, stretches in data.items():
             links = self.links.setdefault(name, {})
-            for a, b, points in stretches:
+            for a, b, points in one_roadway(stretches, crossed):
                 self.where[a], self.where[b] = tuple(points[0]), tuple(points[-1])
                 length = sum(metres(p, q) for p, q in zip(points, points[1:]))
                 links.setdefault(a, []).append((b, length, points))
@@ -351,19 +453,24 @@ def combined(network, traced):
                             continue
                         key = (street, min(a, b), max(a, b))
                         found = stretches.setdefault(key, {"points": points if a < b else points[::-1],
-                                                           "kinds": set(), "evidence": set(), "routes": set()})
+                                                           "kinds": set(), "evidence": set(), "routes": set(),
+                                                           "track": set(), "layers": set()})
                         found["kinds"].add(kind)
+                        found["layers"].add(layer)
                         found["evidence"] |= evidence
                         if layer == "routes":
                             found["routes"].add((line["no"], line["name"]))
+                        else:
+                            found["track"].add(line["name"])
     # Group the stretches that carry the same claims, then walk each group into lines.
     groups = {}
     for key in sorted(stretches):
         found = stretches[key]
-        claims = (key[0], tuple(sorted(found["kinds"])), tuple(sorted(found["evidence"], key=str)), tuple(sorted(found["routes"])))
+        claims = (key[0], tuple(sorted(found["kinds"])), tuple(sorted(found["evidence"], key=str)), tuple(sorted(found["routes"])),
+                  tuple(sorted(found["track"])), tuple(layer for layer in LAYERS if layer in found["layers"]))
         groups.setdefault(claims, []).append(key)
     features, cited = [], set()
-    for (street, kinds, evidence, routes), keys in groups.items():
+    for (street, kinds, evidence, routes, track, layers), keys in groups.items():
         at = {}
         for key in keys:
             at.setdefault(key[1], []).append(key)
@@ -383,9 +490,11 @@ def combined(network, traced):
                 onward = [k for k in at[node] if k not in used]
                 key = onward[0] if len(at[node]) == 2 and onward else None
             cited.update(source for _, _, source in evidence if source)
-            properties = {"street": street, "kinds": list(kinds),
+            properties = {"street": street, "kinds": list(kinds), "layers": list(layers),
                           "evidence": [{"kind": k, "basis": b, **({"source": s, "shows": sources[s]["shows"]} if s else {})}
                                        for k, b, s in evidence]}
+            if track:
+                properties["track"] = list(track)
             if routes:
                 properties["routes"] = [{"route": no, "name": name, "date": network["routes"]["date"]} for no, name in routes]
             features.append({"type": "Feature", "properties": properties,
