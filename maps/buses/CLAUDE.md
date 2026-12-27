@@ -98,8 +98,11 @@ The old lines were then retraced so that a street the Census draws as two roadwa
 
 The Emery Go-Round was added the same day, and two Emeryville lines were drawn and looked at. Its Hollis route runs along Park Avenue from Hollis Street to San Pablo Avenue, which the 1932 Park Avenue route had to itself among AC Transit's buses, and both its routes run along 40th Street on the Key Route's Piedmont line. Both matches are right.
 
+After the old lines' junctions were redrawn, the 24th and Market streets line was drawn and looked at, because route 36 lost share on it and on 1932 route 12. A real match was lost: route 36 runs straight up Adeline Street from 24th Street to 40th Street, and the 210 m of it between San Pablo Avenue and Yerba Buena Avenue no longer match. The old line is drawn with a kink where Adeline Street crosses San Pablo Avenue: it doubles back a few metres and overlaps itself. The match breaks there, and what is left north of the kink is shorter than `SHORTEST`. The cure is in the drawing of the line, in `maps/network/`.
+
 ## Known weaknesses
 
+- **A kink in an old line breaks a match.** Where a line is drawn doubling back at a junction, a bus that runs straight through stops matching there, and a short stretch beyond the kink is dropped. Adeline Street at San Pablo Avenue is one, on the 24th and Market streets line and 1932 route 12.
 - **Two operators only.** The university's shuttles in Berkeley and WestCAT north of Richmond are not matched. A line with no bus here may have one of theirs. The old lines stop at Church Lane in San Pablo, south of WestCAT's area, so WestCAT matters little as they are drawn now.
 - **The Emery Go-Round's feed is old.** The file is dated January 2026, though its calendar runs into 2027. Its routes may have changed since.
 - **A share is of what is drawn.** The old lines are a first reading with ends not drawn and streets assumed, listed in `maps/network/CLAUDE.md`. A bus's share is of the drawn line, not of the line as it was.
