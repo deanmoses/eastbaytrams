@@ -178,15 +178,15 @@ test('what ran is told only for a route that ever ran anything but electric cars
 
 test('the head of a page tells the first opening and the last closing', () => {
     assert.deepEqual(page('24').span, [
-        { label: 'Opened', when: 'February 25, 1909' },
-        { label: 'Closed', when: 'February 1, 1938' },
+        { label: 'Opened', when: 'February 25, 1909', date: '1909-02-25' },
+        { label: 'Closed', when: 'February 1, 1938', date: '1938-02-01' },
     ]);
     assert.deepEqual(
         page('6').span.map((fact) => fact.label),
         ['First opened', 'Last part closed'],
     );
     // A horse line made electric opened once.
-    assert.deepEqual(page('25').span[0], { label: 'Opened', when: '1887' });
+    assert.deepEqual(page('25').span[0], { label: 'Opened', when: '1887', date: '1887' });
 });
 
 test('a note of the data is told with its dates month first', () => {

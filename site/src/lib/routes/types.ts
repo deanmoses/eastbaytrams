@@ -170,6 +170,8 @@ export interface Event {
     date: string;
     /** The date in words, such as `February 1, 1938` or `after October 11, 1937`. */
     when: string;
+    /** Whether it changed the cars on rails already there, which is not an opening. */
+    change: boolean;
     /**
      * What happened, in words: `Opened`, `Closed`, or for a route that ever ran anything but electric cars,
      * `Opened as a horse line` and then `Became an electric line` for the same part.
@@ -221,7 +223,7 @@ export interface RoutePage {
     /** Its openings and closings, earliest first. */
     events: Event[];
     /** The first opening and the last closing, for the facts at the head of the page. */
-    span: { label: string; when: string }[];
+    span: { label: string; when: string; date: string }[];
     /** Where it really ended, spelled out. An end it only carries on from is left out. */
     ends: string[];
     /** The length of what is drawn. */

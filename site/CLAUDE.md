@@ -17,7 +17,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
 - `src/app.html` — the frame every page is set in, with the icons. It names no stylesheet and no font: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
 - **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `src/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
-- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares and the footer.
+- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares, the head of a plain page (`PageTitle.svelte`, which the route pages use) and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
 - `src/lib/routes/` — joins the files a route page is made from. "Route pages" below.
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.

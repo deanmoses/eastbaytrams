@@ -7,7 +7,7 @@ it, under "Route pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
-    import Squares from '#lib/blocks/Squares.svelte';
+    import PageTitle from '#lib/blocks/PageTitle.svelte';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import { inMiles, inWords } from '#lib/routes/routes.ts';
     import type { BusNow, RouteMet } from '#lib/routes/types.ts';
@@ -50,10 +50,7 @@ it, under "Route pages".
 {/snippet}
 
 <main>
-    <header>
-        <p class="kicker"><a href={resolve('/dev/routes')}>The tram routes</a></p>
-        <h1>{route.heading}</h1>
-        <Squares />
+    <PageTitle title={route.heading} above={{ href: resolve('/dev/routes'), text: 'The tram routes' }}>
         <dl>
             {#if route.ends.length > 0}
                 <div>
@@ -92,7 +89,7 @@ it, under "Route pages".
                 </div>
             {/if}
         </dl>
-    </header>
+    </PageTitle>
 
     {#if route.frame}
         <figure class="map">
@@ -253,23 +250,6 @@ it, under "Route pages".
 </main>
 
 <style>
-    header {
-        --squares-margin: var(--space-m);
-
-        margin-top: var(--space-l);
-        text-align: center;
-    }
-
-    .kicker {
-        margin-bottom: var(--space-s);
-        font-family: var(--display);
-        font-weight: 700;
-        font-size: var(--size-small);
-        letter-spacing: var(--tracking-lettering);
-        text-transform: uppercase;
-        color: var(--brick);
-    }
-
     /* The facts at a glance: a ruled list, the name of each fact beside it. */
     dl {
         margin: var(--space-l) 0 0;

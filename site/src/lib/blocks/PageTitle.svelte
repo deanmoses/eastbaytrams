@@ -1,0 +1,46 @@
+<!--
+@component
+The head of a plain page: a small link to where the page belongs, its title, the row of squares, and whatever the
+page puts under them, such as a line of introduction or a list of facts.
+-->
+<script lang="ts">
+    import type { Snippet } from 'svelte';
+    import Squares from './Squares.svelte';
+
+    interface Props {
+        /** The page's title, as its one `h1`. */
+        title: string;
+        /** The link above the title: an address made with `resolve()`, and its words. */
+        above: { href: string; text: string };
+        /** What goes under the squares. */
+        children?: Snippet;
+    }
+
+    let { title, above, children }: Props = $props();
+</script>
+
+<header>
+    <p class="above"><a href={above.href}>{above.text}</a></p>
+    <h1>{title}</h1>
+    <Squares />
+    {@render children?.()}
+</header>
+
+<style>
+    header {
+        --squares-margin: var(--space-m);
+
+        margin-top: var(--space-l);
+        text-align: center;
+    }
+
+    .above {
+        margin-bottom: var(--space-s);
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: var(--size-small);
+        letter-spacing: var(--tracking-lettering);
+        text-transform: uppercase;
+        color: var(--brick);
+    }
+</style>

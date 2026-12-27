@@ -5,7 +5,7 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
-    import Squares from '#lib/blocks/Squares.svelte';
+    import PageTitle from '#lib/blocks/PageTitle.svelte';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import { inMiles, inWords } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
@@ -20,8 +20,7 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
     const named = (route: { route: string; title: string }): string =>
         /^\d+$/v.test(route.route) ? `${route.route} · ${route.title}` : route.title;
     /** The years a route ran: "1909 to 1938". */
-    const years = (span: { when: string }[]): string =>
-        span.map(({ when }) => /\d{4}/v.exec(when)?.[0] ?? '').join(' to ');
+    const years = (span: { date: string }[]): string => span.map(({ date }) => date.slice(0, 4)).join(' to ');
 </script>
 
 <svelte:head>
@@ -33,16 +32,13 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
 </svelte:head>
 
 <main>
-    <header>
-        <p class="kicker"><a href={resolve('/')}>East Bay Trams</a></p>
-        <h1>The tram routes</h1>
-        <Squares />
+    <PageTitle title="The tram routes" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
         {#if data.date !== undefined}
             <p>
                 On {inWords(data.date)}, the Key System ran {count} tram routes, from Richmond to Hayward. Each has a page.
             </p>
         {/if}
-    </header>
+    </PageTitle>
 
     <figure class="map">
         <NetworkMap
@@ -81,23 +77,6 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
 </main>
 
 <style>
-    header {
-        --squares-margin: var(--space-m);
-
-        margin-top: var(--space-l);
-        text-align: center;
-    }
-
-    .kicker {
-        margin-bottom: var(--space-s);
-        font-family: var(--display);
-        font-weight: 700;
-        font-size: var(--size-small);
-        letter-spacing: var(--tracking-lettering);
-        text-transform: uppercase;
-        color: var(--brick);
-    }
-
     /* The map runs wider than the text. */
     .map {
         max-width: var(--measure-wide);

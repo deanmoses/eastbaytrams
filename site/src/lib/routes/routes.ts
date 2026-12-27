@@ -6,7 +6,7 @@ import type { Frame, Label, Line, Network, Point } from '../map/types.ts';
 import type {
     BusNow,
     ListedRoute,
-    Dated as Recorded,
+    Dated,
     Event,
     Overlaps,
     RouteContents,
@@ -315,7 +315,7 @@ function streetsOf(
             // A street runs through several towns under one name today. Where the route's towns are known, only
             // their old names are told.
             formerly: (names.streets[street] ?? [])
-                .filter((old) => towns.length === 0 || towns.some((town) => old.town.includes(town)))
+                .filter((old) => towns.length === 0 || old.town.split(' and ').some((town) => towns.includes(town)))
                 .filter((old) => first === undefined || old.until === undefined || old.until.slice(0, 4) >= first)
                 .map((old) => ({
                     name: old.name
@@ -359,39 +359,48 @@ function busesOf(id: string, overlaps: Overlaps): { buses: BusNow[]; covered: nu
     return { buses, covered: line.covered['all-day'] };
 }
 
-/** A date of the route list, with whether its route ever ran anything but electric cars. */
-type Dated = Recorded & { mixed?: boolean };
-
 /**
  * What a date records, in words. What ran is told only for a route that ever ran anything but electric cars: an
  * electric line is what a reader takes a tram line to be. An opening with a `from` changed the cars on rails that
- * were already there, so it reads as the change.
+ * were already there, so it reads as the change. `mixed` says whether the route ever ran anything but electric cars.
  */
-function didOf(what: 'opened' | 'closed', entry: Dated): string {
+function didOf(what: 'opened' | 'closed', entry: Dated, mixed: boolean): string {
     if (what === 'closed') return 'Closed';
     if (entry.as === undefined) return 'Opened';
     const line = `${entry.as === 'electric' ? 'an' : 'a'} ${entry.as} line`;
     if (entry.from !== undefined) return `Became ${line}`;
-    return entry.mixed === true ? `Opened as ${line}` : 'Opened';
+    return mixed ? `Opened as ${line}` : 'Opened';
 }
 
 /**
  * The first opening and the last closing, for the head of the page. A date that holds for the whole route is told
  * plainly, and otherwise as the first or last of its parts.
  */
-function spanOf(events: Event[]): { label: string; when: string }[] {
+function spanOf(events: Event[]): RoutePage['span'] {
     // A change of what ran is not an opening.
-    const opened = events.filter((event) => event.what === 'opened' && !event.did.startsWith('Became'));
+    const opened = events.filter((event) => event.what === 'opened' && !event.change);
     const closed = events.filter((event) => event.what === 'closed');
     const first = opened[0];
     const last = closed.at(-1);
     return [
         ...(first === undefined
             ? []
-            : [{ label: opened.length === 1 && first.whole ? 'Opened' : 'First opened', when: first.when }]),
+            : [
+                  {
+                      label: opened.length === 1 && first.whole ? 'Opened' : 'First opened',
+                      when: first.when,
+                      date: first.date,
+                  },
+              ]),
         ...(last === undefined
             ? []
-            : [{ label: closed.length === 1 && last.whole ? 'Closed' : 'Last part closed', when: last.when }]),
+            : [
+                  {
+                      label: closed.length === 1 && last.whole ? 'Closed' : 'Last part closed',
+                      when: last.when,
+                      date: last.date,
+                  },
+              ]),
     ];
 }
 
@@ -461,7 +470,7 @@ export function routePages(
         const streets = streetsOf(listed, lines, numberOf, list.names, content.towns ?? []);
         const mixed = (listed.opened ?? []).some((entry) => entry.as !== undefined && entry.as !== 'electric');
         const dated = [
-            ...(listed.opened ?? []).map((entry) => ({ what: 'opened' as const, entry: { ...entry, mixed } })),
+            ...(listed.opened ?? []).map((entry) => ({ what: 'opened' as const, entry })),
             ...(listed.closed ?? []).map((entry) => ({ what: 'closed' as const, entry })),
         ];
         const frame = frameOf(lines);
@@ -473,7 +482,8 @@ export function routePages(
             .toSorted((a, b) => a.entry.date.localeCompare(b.entry.date))
             .map(({ what, entry }) => ({
                 what,
-                did: didOf(what, entry),
+                change: entry.from !== undefined,
+                did: didOf(what, entry, mixed),
                 part: entry.part,
                 whole: entry.part === WHOLE,
                 date: entry.date,
