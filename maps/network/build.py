@@ -807,6 +807,8 @@ def unsupported(routes):
         name = route.get("no") or route["name"]
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", route.get("id", "")):
             wrong.append(f"{name}: needs an id of lowercase words joined by hyphens")
+        if not route.get("company"):
+            wrong.append(f"{name}: needs a `company`")
         if re.search(
             r"docs/|\.md|\.json|`|\b(ot|key|sp|ess)-[a-z0-9]|\b\d{1,2} [A-Z][a-z]+ \d{4}", route.get("caveat", "")
         ):

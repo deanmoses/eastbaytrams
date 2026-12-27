@@ -89,7 +89,7 @@ CHECK = [
     "key-18",
     "key-sacramento",
     "key-24",
-    "ot-alameda",
+    "ot-santa-clara",
     "ess-san-pablo",
     "ess-23rd",
     "sp-dutton",
