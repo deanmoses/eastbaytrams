@@ -1,5 +1,5 @@
 {
-  "about": "The sources that routes.json and track-1916.json cite as evidence, by id. `shows` is the date of the network the source depicts, not the date it was made. docs/research/network-maps.md says more about each, and what other maps exist.",
+  "about": "The sources that network.json cites as evidence, by id. `shows` is the date of the network the source depicts, not the date it was made. docs/research/network-maps.md says more about each, and what other maps exist.",
   "sources": {
     "gibbs-hill-1911": {
       "title": "Map of Oakland and Vicinity, showing lines of Oakland Traction Co., San Francisco, Oakland and San Jose Consolidated Railway, East Shore & Sub. Ry. Co.",

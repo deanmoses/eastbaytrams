@@ -1,5 +1,5 @@
 {
-  "routes": "routes.json",
+  "layer": "routes",
   "out": "network.svg",
   "frame": [-122.400, 37.652, -122.062, 37.957],
   "width": 1200,

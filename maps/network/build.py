@@ -1,11 +1,12 @@
-"""Draw the map of the old tram network.
+"""Trace the old tram network along the streets, write it as geometry and draw the pictures.
 
     python build.py
 
-Reads routes.json (the routes, as lists of street names), labels.json (the
-lettering and the title plate), data/streets.json and data/water.json (the base data that
-fetch.py extracts) and the colors in style/colors.tokens.json. Writes
-network.svg, and prints any run it could not trace.
+Reads network.json (the lines, as lists of street names), sources.json, a
+labels file for each picture (its lettering, title plate and frame),
+data/streets.json and data/water.json (the base data that fetch.py extracts)
+and the colors in style/colors.tokens.json. Writes the GeoJSON files in data/
+and the SVG pictures, and prints any run it could not trace.
 
 Needs fonttools, to turn the lettering into outlines of the Northbrae
 typeface: an SVG shown as a picture cannot load the page's fonts. See
@@ -25,7 +26,7 @@ ROOT = HERE.parent.parent
 TOKENS = json.loads((ROOT / "style" / "colors.tokens.json").read_text())
 FONTS = ROOT / "fonts" / "northbrae" / "fonts"
 
-# The pictures to draw, each from its own file of lettering. That file also names the routes file
+# The pictures to draw, each from its own file of lettering. That file also names the layer of network.json
 # the picture is drawn from, the part of the world it shows and the file it is written to.
 PICTURES = ["labels.json", "labels-1916.json"]
 # Two streets with no junction in common still count as meeting if they come this close, in metres.
@@ -54,6 +55,16 @@ GEOMETRY_ABOUT = (
     "that it ran there: read from a source, inferred from one, or guessed. A point marks where a line ended. "
     "The street geometry is from the US Census Bureau's TIGER/Line files."
 )
+COMBINED_ABOUT = (
+    "Built by maps/network/build.py from network.json: do not edit. The whole old network, with each stretch of "
+    "street drawn once. A line's `kinds` say what ran there (tram, key for a Key Route train, sp for a Southern "
+    "Pacific train). Its `evidence` lists every claim that something ran there: the kind, whether the street was "
+    "read from a source, inferred from one or guessed, the source, and the date of the network that source shows. "
+    "Its `routes` are the numbered routes that used it on the date given. "
+    "The street geometry is from the US Census Bureau's TIGER/Line files."
+)
+# The layers of network.json, each a list of lines.
+LAYERS = ["track", "routes"]
 # Set for each picture by frame().
 FRAME = WIDTH = HEIGHT = SQUASH = SCALE = None
 
@@ -160,6 +171,16 @@ class Streets:
             legs.append(points)
         return [p for leg in reversed(legs) for p in leg]
 
+    def hops(self, street, start, end):
+        """The same way as path(), as the stretches between junctions: (from, to, points)."""
+        _, back = self.along(street, start)
+        hops, node = [], end
+        while node != start:
+            before, points = back[node]
+            hops.append((before, node, [tuple(p) for p in points]))
+            node = before
+        return hops[::-1]
+
     def meetings(self, a, b):
         """Where two streets meet: pairs of (junction on a, junction on b). The same junction twice if they share one."""
         shared = set(self.links[a]) & set(self.links[b])
@@ -178,11 +199,13 @@ class Streets:
 
 
 def trace(run, streets, places):
-    """Turn a run into its stretches: a list of (street, points), one for each street it rides, the points as (lon, lat).
+    """Turn a run into its stretches: a list of (street, points, hops), one for each street it rides.
+
+    The points are (lon, lat). The hops are the same stretch cut at every junction, each as (from, to, points).
 
     A run is a list of names. The tram runs along every name but the first
     and last, which only say where it starts and ends: each is a cross street
-    or a place from routes.json.
+    or a place from network.json.
     """
     ridden = run[1:-1]
     for name in ridden:
@@ -232,32 +255,35 @@ def trace(run, streets, places):
     legs = []
     for street, start, end in zip(ridden, chosen, chosen[1:]):
         leg = streets.path(street, start[1], end[0]) or [streets.where[start[1]]]
+        hops = streets.hops(street, start[1], end[0])
         if legs and legs[-1][1][-1] != tuple(leg[0]):
             # The two streets do not share a junction: carry the line across the short gap between them.
             leg = [legs[-1][1][-1]] + list(leg)
+            hops = [(left, start[1], [streets.where[left], streets.where[start[1]]])] + hops
+        left = end[0]
         leg = [tuple(p) for p in leg]
-        legs.append((street, [p for i, p in enumerate(leg) if i == 0 or p != leg[i - 1]]))
+        legs.append((street, [p for i, p in enumerate(leg) if i == 0 or p != leg[i - 1]], hops))
     return legs
 
 
 def joined(legs):
     """A run's stretches as one line."""
-    points = [p for _, leg in legs for p in leg]
+    points = [p for _, leg, _ in legs for p in leg]
     return [p for i, p in enumerate(points) if i == 0 or p != points[i - 1]]
 
 
-def geometry(file, streets):
-    """Trace every run of a routes file, and write the result beside the Census data as GeoJSON.
+def geometry(network, layer, streets):
+    """Trace every run of one layer of network.json, and write the result beside the Census data as GeoJSON.
 
-    Returns the routes with a "traced" list added to each, one list of stretches per run that could
+    Returns the layer with a "traced" list added to each line, one list of stretches per run that could
     be traced, and the list of what went wrong.
     """
-    routes = json.loads((HERE / file).read_text())
+    routes = network[layer]
     sources = json.loads((HERE / "sources.json").read_text())["sources"]
-    places = {name: tuple(point) for name, point in routes["places"].items()}
+    places = {name: tuple(point) for name, point in network["places"].items()}
     failed = unsupported(routes)
     features, cited = [], set()
-    for route in routes["routes"]:
+    for route in routes["lines"]:
         name = route.get("no") or route["name"]
         about = {"route": name, "name": route["name"], "kind": route.get("kind", "tram")}
         if "closed" in route:
@@ -271,7 +297,7 @@ def geometry(file, streets):
                 failed.append(f"{name}: {error}")
                 continue
             route["traced"].append((run, legs))
-            for street, points in legs:
+            for street, points, _ in legs:
                 if len(points) < 2:
                     continue
                 evidence = [{k: e[k] for k in ("basis", "source") if k in e}
@@ -289,8 +315,76 @@ def geometry(file, streets):
             "sources": {key: sources[key] for key in sorted(cited) if key in sources}}
     text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
     text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"
-    (HERE / "data" / (Path(file).stem + ".geojson")).write_text(text)
+    (HERE / "data" / routes["geometry"]).write_text(text)
     return routes, failed
+
+
+def combined(network, traced):
+    """Join the layers street by street, and write the result as data/network.geojson.
+
+    Each stretch of street between two junctions gathers every claim made about it: which kinds of line
+    ran there, on what evidence, and which numbered routes used it. Neighboring stretches with the same
+    claims are then joined into one line.
+    """
+    sources = json.loads((HERE / "sources.json").read_text())["sources"]
+    stretches = {}
+    for layer in LAYERS:
+        for line in traced[layer][0]["lines"]:
+            kind = line.get("kind", "tram")
+            for run, legs in line["traced"]:
+                for street, _, hops in legs:
+                    evidence = {(kind, e["basis"], e.get("source")) for e in run["evidence"] if street in e["streets"]}
+                    for a, b, points in hops:
+                        if a == b:
+                            continue
+                        key = (street, min(a, b), max(a, b))
+                        found = stretches.setdefault(key, {"points": points if a < b else points[::-1],
+                                                           "kinds": set(), "evidence": set(), "routes": set()})
+                        found["kinds"].add(kind)
+                        found["evidence"] |= evidence
+                        if layer == "routes":
+                            found["routes"].add((line["no"], line["name"]))
+    # Group the stretches that carry the same claims, then walk each group into lines.
+    groups = {}
+    for key in sorted(stretches):
+        found = stretches[key]
+        claims = (key[0], tuple(sorted(found["kinds"])), tuple(sorted(found["evidence"], key=str)), tuple(sorted(found["routes"])))
+        groups.setdefault(claims, []).append(key)
+    features, cited = [], set()
+    for (street, kinds, evidence, routes), keys in groups.items():
+        at = {}
+        for key in keys:
+            at.setdefault(key[1], []).append(key)
+            at.setdefault(key[2], []).append(key)
+        used = set()
+        # Start at the loose ends, so a chain is walked from one end to the other; what is left is a ring.
+        for first in sorted(keys, key=lambda k: (min(len(at[k[1]]), len(at[k[2]])) != 1, k)):
+            if first in used:
+                continue
+            node = first[1] if len(at[first[1]]) == 1 else first[2]
+            key, points = first, []
+            while key:
+                used.add(key)
+                leg = stretches[key]["points"] if node == key[1] else stretches[key]["points"][::-1]
+                points += leg if not points else leg[1:]
+                node = key[2] if node == key[1] else key[1]
+                onward = [k for k in at[node] if k not in used]
+                key = onward[0] if len(at[node]) == 2 and onward else None
+            cited.update(source for _, _, source in evidence if source)
+            properties = {"street": street, "kinds": list(kinds),
+                          "evidence": [{"kind": k, "basis": b, **({"source": s, "shows": sources[s]["shows"]} if s else {})}
+                                       for k, b, s in evidence]}
+            if routes:
+                properties["routes"] = [{"route": no, "name": name, "date": network["routes"]["date"]} for no, name in routes]
+            features.append({"type": "Feature", "properties": properties,
+                             "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]}})
+    head = {"type": "FeatureCollection", "about": COMBINED_ABOUT,
+            "layers": {layer: {"date": network[layer]["date"], "about": network[layer]["about"]} for layer in LAYERS},
+            "sources": {key: sources[key] for key in sorted(cited)}}
+    text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
+    text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"
+    (HERE / "data" / "network.geojson").write_text(text)
+    return len(features)
 
 
 # ---------------------------------------------------------------------------
@@ -366,7 +460,7 @@ def unsupported(routes):
     """
     sources = json.loads((HERE / "sources.json").read_text())["sources"]
     wrong = []
-    for route in routes["routes"]:
+    for route in routes["lines"]:
         name = route.get("no") or route["name"]
         for part in route.get("closed", []):
             if part["source"] not in sources:
@@ -418,13 +512,13 @@ def letter(label, lettering, streets, extra=""):
 
 def draw(picture, traced, streets):
     labels = json.loads((HERE / picture).read_text())
-    routes, failed = traced[labels["routes"]]
+    routes, failed = traced[labels["layer"]]
     frame(labels["frame"], labels["width"])
     water = json.loads((HERE / "data" / "water.json").read_text())
     lettering = Lettering()
 
     lines, ends, kinds = [], [], []
-    for route in routes["routes"]:
+    for route in routes["lines"]:
         for run, legs in route["traced"]:
             run = run["streets"]
             points = joined(legs)
@@ -498,7 +592,8 @@ def draw(picture, traced, streets):
 
 if __name__ == "__main__":
     streets = Streets(json.loads((HERE / "data" / "streets.json").read_text()))
-    files = sorted({json.loads((HERE / picture).read_text())["routes"] for picture in PICTURES})
-    traced = {file: geometry(file, streets) for file in files}
+    network = json.loads((HERE / "network.json").read_text())
+    traced = {layer: geometry(network, layer, streets) for layer in LAYERS}
+    print(f"data/network.geojson: {combined(network, traced)} lines")
     if not all([draw(picture, traced, streets) for picture in PICTURES]):
         raise SystemExit(1)

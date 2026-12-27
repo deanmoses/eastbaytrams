@@ -1,5 +1,5 @@
 {
-  "routes": "track-1916.json",
+  "layer": "track",
   "out": "berkeley-oakland-1916.svg",
   "frame": [-122.325, 37.794, -122.205, 37.912],
   "width": 1200,

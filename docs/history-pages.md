@@ -87,7 +87,7 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 ## Architecture
 
 - **A database of routes** with rich metadata: the dates each route existed, its stops on any given date, since some routes grew, and which bus routes overlap it now. A JSON file will do for now.
-- **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. `maps/network/` builds it and commits it. It is what the network map component draws, what street lookup measures against and what the year slider filters. The map build writes one for each of its routes files, in `maps/network/data/`, and `maps/network/CLAUDE.md` describes them. They do not yet carry opening dates or old street names.
+- **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. `maps/network/` builds it and commits it. It is what the network map component draws, what street lookup measures against and what the year slider filters. The map build writes it as `maps/network/data/network.geojson`, with each stretch of street once, and `maps/network/CLAUDE.md` describes it. It does not yet carry opening dates or old street names.
 - **A database of maps:** what the East Bay, and maybe Treasure Island and San Francisco, looked like on a given date.
 - **A database of remnants.** A JSON file will do.
 - **A database of neighborhoods.** A JSON file will do.

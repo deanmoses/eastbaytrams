@@ -6,13 +6,13 @@ Downloads the US Census Bureau's TIGER/Line files for Alameda and Contra Costa
 counties, and the water of the three counties across the bay, and keeps two
 small extracts in data/:
 
-  streets.json  every stretch of a street that routes.json names, with the
+  streets.json  every stretch of a street that network.json names, with the
                 ids of the junctions at its two ends. A street the Census
                 files under several names is gathered under the one name
-                routes.json uses, by its "also called" list
+                network.json uses, by its "also called" list
   water.json    the outlines of the bay, the harbor and the lakes
 
-Run it after adding a street name to routes.json, then run build.py. The
+Run it after adding a street name to network.json, then run build.py. The
 downloads are kept in .cache/, which git ignores. Uses only the Python
 standard library. TIGER/Line files are a work of the US government and are in
 the public domain.
@@ -24,8 +24,8 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
-# Every file of routes or track a picture is drawn from.
-ROUTE_FILES = ["routes.json", "track-1916.json"]
+# The layers of network.json, each a list of lines.
+LAYERS = ["track", "routes"]
 CACHE = HERE / ".cache"
 DATA = HERE / "data"
 YEAR = 2024
@@ -128,16 +128,16 @@ def rounded(points):
 
 
 def wanted_streets():
-    """Every street name in the route files, as a dict from each name the Census uses for it to the name the files use."""
+    """Every street name in network.json, as a dict from each name the Census uses for it to the name the files use."""
     names, places, also = set(), set(), {}
-    for file in ROUTE_FILES:
-        routes = json.loads((HERE / file).read_text())
-        for route in routes["routes"]:
-            for run in route["runs"]:
+    network = json.loads((HERE / "network.json").read_text())
+    for layer in LAYERS:
+        for line in network[layer]["lines"]:
+            for run in line["runs"]:
                 names.update(run["streets"])
-        places.update(routes["places"])
-        for name, others in routes["also called"].items():
-            also.setdefault(name, set()).update(others)
+    places.update(network["places"])
+    for name, others in network["also called"].items():
+        also.setdefault(name, set()).update(others)
     names -= places
     wanted = {name: name for name in names}
     # The Census files some stretches of a street without its last word, as "Telegraph" for "Telegraph Ave".
