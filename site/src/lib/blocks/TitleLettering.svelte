@@ -51,5 +51,8 @@ sets the size of the title.
         paint-order: stroke fill;
         stroke-linejoin: round;
         text-wrap: balance;
+
+        /* A printer would darken the pale outline to save ink. */
+        print-color-adjust: exact;
     }
 </style>

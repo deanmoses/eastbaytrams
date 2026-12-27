@@ -13,18 +13,19 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 
 ## What is here
 
-- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares.
+- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
-- `src/app.html` — the frame every page is set in: the icons, the stylesheets and the font preload. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `static/style.css` makes the wrapper take no space.
-- **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `static/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
+- `src/app.html` — the frame every page is set in: the icons and the font preload. It names no stylesheet: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
+- **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `src/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
 - `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
-- `static/` — files published as they are, at the same path: `static/style.css` is served at `/style.css`.
-- `static/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, and how plain text is set. `.claude/rules/svelte.md` says what goes in it.
-- `static/_headers` — the security headers Cloudflare adds to every file it serves. It is read by Cloudflare and never served. No local server sends them.
+- `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
+- `src/built/` — `colors.css`, made by `assets.ts`, below. Git ignores it. Never edit it by hand.
+- `static/` — files published as they are, at the same path: `static/robots.txt` is served at `/robots.txt`.
+- `static/_headers` — the headers Cloudflare adds to the files it serves: the security headers on every file, and a year's caching on the files under `/_app/immutable/`, which the build names after their contents. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt`, `static/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
 - `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
-- `assets.ts` — the part of the build that copies shared assets from the rest of the repo into `static/built/`.
+- `assets.ts` — the part of the build that copies shared assets from the rest of the repo into `static/built/` and `src/built/`.
 - `tsconfig.json`, `src/maps.d.ts` — what the type check reads, and which type each map data file has.
 - `svelte-options.ts` — the Svelte compiler's options, in a file of their own so that the build and the lint read the same ones.
 - `eslint.config.ts`, `prettier.config.ts`, `stylelint.config.ts`, `knip.jsonc` — the lint's config. "The lint" below.
@@ -52,7 +53,7 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 
 `scripts/check.sh` runs the lint, the type check, the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
 
-`assets.ts` runs at the start of every build and when the dev server starts. It writes into `static/built/`, and git ignores what it writes:
+`assets.ts` runs at the start of every build and when the dev server starts. Git ignores what it writes. It writes `colors.css` into `src/built/`, for the build to bundle, and the rest into `static/built/`, to be published as they are:
 
 - `colors.css` — every color in `style/colors.tokens.json` as a CSS variable. The token `{color.livery.bay-teal}` becomes `--color-livery-bay-teal`.
 - `Northbrae-*.woff2` — the campaign typeface, from `fonts/northbrae/fonts/`.
@@ -94,7 +95,7 @@ Dependabot proposes updates every Monday, as pull requests: the packages of `sit
 A page under `src/routes/dev/` shows work the owner has not approved for the live site. The dev server serves it. Every build renders it, which proves it still builds, and then `vite.config.ts` deletes it from `build/`, and `scripts/check.sh` fails if one is still there.
 
 - **Never link to a development page** from a page a visitor sees, and never list one in `sitemap.xml`.
-- **`/dev/type`** is a specimen of `static/style.css`: every type size and space, and each plain element a long page will use. Look at it after changing that file. The owner has not approved the look of the long-text elements it shows: headings below `h2`, lists, quotations, figures, tables and rules. They were added on 27 December 2026, before any page used them.
+- **`/dev/type`** is a specimen of `src/style.css`: every type size and space, and each plain element a long page will use. Look at it after changing that file. The owner has not approved the look of the long-text elements it shows: headings below `h2`, lists, quotations, figures, tables and rules. They were added on 27 December 2026, before any page used them.
 - **`/dev/maps`** shows the network map component drawing the combined geometry file in several ways: the whole network, the routes of 1932, the shared streets close up, a route lit up and what one source shows. In the dev server it also runs in the browser, with controls that change what is drawn and lit.
 - **JavaScript only reaches `build/` when a built page loads it.** SvelteKit writes its browser code whenever any page might run in the browser, and `/dev/maps` does in the dev server. `vite.config.ts` removes that code from a build in which no page loads it.
 
@@ -118,7 +119,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 ## Rules
 
-- **Colors.** Never write a color value in a page, a component or CSS. Use a variable from `built/colors.css`. A new color goes in `style/colors.tokens.json` first.
+- **Colors.** Never write a color value in a page, a component or CSS. Use a variable from `src/built/colors.css`, or one of the short names `src/style.css` gives them. A new color goes in `style/colors.tokens.json` first.
 - **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026 as the site's only analytics. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under a local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. Add no other analytics.
 - **The content security policy.** `static/_headers` lets a page load stylesheets, pictures and fonts from this site, and the Web Analytics script, and nothing else: no other script runs, no inline `<style>` or `style=` attribute applies, no form is sent, and nothing loads from another host. A Svelte component's `<style>` is safe: the build writes it to a stylesheet file under `_app/`. A `style=` attribute in a component is blocked, and so is the script SvelteKit puts in a page that runs in the browser. The browser blocks what the policy leaves out without any sign on the page, and no local server sends the policy, so a break shows only on the live site. Before a page uses something new, widen the policy in the same commit, and look at the live page and its console after the push.
 - **No contact details.** The domain has no mail service, and the repo is public.

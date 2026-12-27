@@ -1,6 +1,6 @@
 /* Shared by the pages in this folder, which render.py photographs to make the site's images.
    Sizes are in vmin, so a page looks the same at any square size. */
-@import url('../static/built/colors.css');
+@import url('../src/built/colors.css');
 
 @font-face {
     font-family: Northbrae;

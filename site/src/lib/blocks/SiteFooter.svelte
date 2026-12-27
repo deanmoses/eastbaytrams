@@ -18,6 +18,16 @@ The foot of a page: what the campaign is, and that its work is free to use.
         padding: var(--space-m) var(--gutter) var(--space-2xl);
         text-align: center;
         font-size: var(--size-small);
+        break-inside: avoid;
+    }
+
+    /* On paper nothing follows the footer, so it needs no space under it, and less above it keeps it off a sheet
+	   of its own. */
+    @media print {
+        footer {
+            margin-top: 0;
+            padding-bottom: 0;
+        }
     }
 
     p {

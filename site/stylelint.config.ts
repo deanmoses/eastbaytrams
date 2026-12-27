@@ -60,15 +60,15 @@ const config: Config = {
         'selector-no-deprecated': true,
         'function-url-no-scheme-relative': true,
 
-        // Colors are the campaign's, by the variables of static/built/colors.css. A color written out is not one.
+        // Colors are the campaign's, by the variables of src/built/colors.css. A color written out is not one.
         'color-no-hex': true,
         'color-named': 'never',
         'function-disallowed-list': ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color'],
 
-        // Type sizes are the scale's, by the --size- variables of static/style.css. A length written into `font` or
+        // Type sizes are the scale's, by the --size- variables of src/style.css. A length written into `font` or
         // `font-size` is a size off the scale. A new size goes in the scale first.
         'declaration-property-value-disallowed-list': {
-            '/^font(-size)?$/': [String.raw`/\d(px|rem|em|ch|vw|vh|vmin|vmax|cqw|cqi|%)/`],
+            '/^font(-size)?$/': [String.raw`/\d(px|pt|pc|cm|mm|in|rem|em|ex|ch|vw|vh|vmin|vmax|cqw|cqi|%)/`],
         },
 
         // Specificity.

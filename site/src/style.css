@@ -1,6 +1,6 @@
 /* What every page shares: the typeface, the reset, the scales every size and space is taken from, and how plain text
    is set. Nothing here names a class. The styles of a block, such as the hero or the footer, are in its component in
-   src/lib/blocks/, where they cannot reach anything else. Colors come from built/colors.css: name a variable such as
+   src/lib/blocks/, where they cannot reach anything else. Colors come from built/colors.css, beside this file: name a variable such as
    var(--color-lettering-paper), never a color value. */
 
 @font-face {
@@ -15,6 +15,21 @@
     src: url('/built/Northbrae-Bold.woff2') format('woff2');
     font-weight: 700;
     font-display: swap;
+}
+
+/* What shows in the display face's place for the moment before Northbrae arrives: Georgia Bold, which Apple's and
+   Microsoft's devices have, resized and reseated so that its lines are as wide as Northbrae's and sit at the same
+   height. The numbers come from measuring the front page in both faces at seventeen widths: at 94.5% the fewest
+   lines break differently. Where there is no Georgia this face is skipped and the next one named in --display shows,
+   at its own size. */
+@font-face {
+    font-family: 'Northbrae Fallback';
+    src: local('Georgia Bold'), local('Georgia-Bold');
+    font-weight: 700;
+    size-adjust: 94.5%;
+    ascent-override: 86.8%;
+    descent-override: 21.2%;
+    line-gap-override: 0%;
 }
 
 /* The scales. A component takes its sizes and spaces from here, by name. */
@@ -33,7 +48,7 @@
     --cream: var(--color-livery-car-cream);
 
     /* Typefaces. */
-    --display: 'Northbrae', georgia, serif;
+    --display: 'Northbrae', 'Northbrae Fallback', georgia, serif;
     --text: 'Iowan Old Style', 'Palatino Linotype', palatino, georgia, serif;
 
     /* Type sizes for text. The fluid ones grow with the window between a phone's size and a desk's. */
@@ -237,4 +252,39 @@ thead th {
     font-family: var(--display);
     letter-spacing: var(--tracking-display);
     color: var(--green);
+}
+
+/* Print. A printer leaves out every background unless the reader asks for them, and each block says for itself
+   what it must keep: the row of squares is one. */
+
+@media print {
+    /* The sheet is the paper. No ground is printed on it, even for a reader who asks for backgrounds. */
+    body {
+        background: none;
+        orphans: 3;
+        widows: 3;
+    }
+
+    /* A heading stays with the text under it, and nothing short is cut in two by the foot of a sheet. */
+    h1,
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    li,
+    tr,
+    figure,
+    blockquote,
+    img,
+    svg {
+        break-inside: avoid;
+    }
+
+    /* Paper has no links, so a link to another site is followed by its address. */
+    a[href^='http']::after {
+        content: ' (' attr(href) ')';
+        font-size: var(--size-small);
+        overflow-wrap: anywhere;
+    }
 }

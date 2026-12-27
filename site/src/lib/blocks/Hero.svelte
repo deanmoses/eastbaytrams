@@ -54,6 +54,10 @@ sky. The picture is 3 by 2, with sky across its top fifth or so.
         height: auto;
         aspect-ratio: 3 / 2;
         object-fit: cover;
+
+        /* A printer would leave the fade out, and the picture would end in a hard edge behind the title. */
+        print-color-adjust: exact;
+
         /* stylelint-disable-next-line color-named -- a mask's black is not a color: it means "show the picture here" */
         mask-image: linear-gradient(to bottom, transparent, black 22%);
     }

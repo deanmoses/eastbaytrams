@@ -31,6 +31,9 @@ widest it grows; with none it fills the page.
         margin: var(--gutter-outside) auto;
         border: var(--band) solid var(--gold);
         border-radius: 10px;
+
+        /* Printed, the frame is never cut in two by the foot of a sheet. */
+        break-inside: avoid;
     }
 
     /* The thin green line inside the gold band. */

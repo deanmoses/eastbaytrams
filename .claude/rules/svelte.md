@@ -1,7 +1,7 @@
 ---
 paths:
   - "site/src/**/*.svelte"
-  - "site/static/style.css"
+  - "site/src/style.css"
 ---
 
 # Svelte components and CSS
@@ -10,14 +10,17 @@ Rules for the site's components and its shared stylesheet. `site/CLAUDE.md` cove
 
 ## Where styles go
 
-- **`site/static/style.css` names no class.** Its one rule that is not for a plain element is for `[data-page]`, the wrapper in `site/src/app.html`. It styles plain elements, such as `body`, `h2`, `p`, `table` and `a`, and defines the short color names, such as `--green`, and the scales below. Every page loads it, so a class there would apply to anything on any page that happened to share the name. That happened once: a `.plate` rule for the masthead drew a second outline on the map's title plate.
+- **`site/src/style.css` names no class.** Its one rule that is not for a plain element is for `[data-page]`, the wrapper in `site/src/app.html`. It styles plain elements, such as `body`, `h2`, `p`, `table` and `a`, and defines the short color names, such as `--green`, and the scales below. Every page loads it, so a class there would apply to anything on any page that happened to share the name. That happened once: a `.plate` rule for the masthead drew a second outline on the map's title plate.
 - **A block's styles go in its component's `<style>`,** where Svelte keeps them to that component. A style used by one page only goes in that page's `<style>`.
 - **A parent adjusts a block through a CSS variable,** not by reaching into it. The hero sets `--title-size` and `--squares-margin` for the lettering and squares inside it, and `--frame-max` for its frame.
-- **Type sizes come from the scale** at the top of `site/static/style.css`, by name: `--size-small`, `--size-body`, `--size-lead` and `--size-heading` for text, and four more for the title lettering. The lint refuses a length in `font` or `font-size`. A new size goes in the scale first, with a name. Line heights and letter spacing have names there too, `--leading-*` and `--tracking-*`.
+- **Type sizes come from the scale** at the top of `site/src/style.css`, by name: `--size-small`, `--size-body`, `--size-lead` and `--size-heading` for text, and four more for the title lettering. The lint refuses a length in `font` or `font-size`. A new size goes in the scale first, with a name. Line heights and letter spacing have names there too, `--leading-*` and `--tracking-*`.
 - **Spaces come from the scale too:** `--space-2xs` to `--space-2xl`, `--space-section` between sections, and `--gutter` at each side of the text. No lint enforces this. A space that belongs to one shape, such as the padding that leaves room for the hero's picture, stays a value in its component. Paragraph spacing is in `em`, so it follows the text's size.
 - **Sizes are fluid, not stepped.** A size that changes with the window is a `clamp()` between a phone's value and a desk's, so the site has no list of breakpoints. A block that must change shape at a width asks its own width with `@container`, as the hero does, not the window's with `@media`.
 - **A direct child of `main` is a column of text:** held to `--measure` wide and centered. One that should run wider, such as a map, sets `max-width` to `var(--measure-wide)` or `none` in its own component. A page whose text should all run wide sets `--measure` on its `main`, as `/dev/maps` does.
 - **The double border is `Frame.svelte`,** and nothing else draws it.
+- **The build bundles the styles.** `site/src/routes/+layout.svelte` imports `built/colors.css` and `style.css`, and the build writes them as one minified file under `/_app/immutable/`, named after its contents, beside the files of the components' styles. A page links whichever of those it uses. Nothing serves `/style.css` any more. The pages in `site/art/` read `site/src/built/colors.css` directly.
+- **The stand-in for Northbrae** is the `Northbrae Fallback` face in `site/src/style.css`: Georgia Bold, resized so that a heading breaks into the same lines before and after the real font arrives. Its numbers were found by measuring the front page in both faces at seventeen widths, and 94.5% left the fewest lines breaking differently: 3 widths of 17, against 7 for plain Georgia. Measure again if Northbrae's letter widths change. A device with no Georgia, such as an Android phone, skips it.
+- **Print.** `site/src/style.css` ends with the rules for paper: no ground color, headings kept with their text, and the address written after a link to another site. A block that draws with a background, a mask or a pale color sets `print-color-adjust: exact` in its own styles, because a printer drops backgrounds and darkens pale colors unless told not to. The squares, the hero's picture and the title's outline do. To look at a printout, print the dev server's page to PDF from Chrome.
 - **Links start at the root.** `site/vite.config.ts` sets `paths.relative` to false, because `404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
 - **A hover's style goes in `@media (hover: hover)`,** which the lint checks: a touch screen leaves a hover on after the tap.
 - **No `:global` without asking the owner.** The site has none. What two places share is a component, never a rule that reaches into another component's markup.

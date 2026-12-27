@@ -1,6 +1,6 @@
 <!--
 @component
-A specimen of what static/style.css gives every page: the type sizes, the spaces, and each plain element a long page
+A specimen of what src/style.css gives every page: the type sizes, the spaces, and each plain element a long page
 of text will use. A development page: the build leaves it out. The words are filler.
 -->
 <script lang="ts">
@@ -15,8 +15,8 @@ of text will use. A development page: the build leaves it out. The words are fil
 <main>
     <h1>Type and space</h1>
     <p>
-        A development page. It shows what <code>static/style.css</code> gives every page, so a change to that file can be
-        looked at here. The owner has not approved the look of the elements under &ldquo;Long text&rdquo;.
+        A development page. It shows what <code>src/style.css</code> gives every page, so a change to that file can be looked
+        at here. The owner has not approved the look of the elements under &ldquo;Long text&rdquo;.
     </p>
 
     <section>

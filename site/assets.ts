@@ -1,7 +1,9 @@
-// The part of the site's build that borrows from the rest of the repo. It writes into static/built/, which git
-// ignores except for the pictures render.py makes:
+// The part of the site's build that borrows from the rest of the repo. Git ignores what it writes.
 //
+// Into src/built/, for the build to bundle:
 //   colors.css          every color in style/colors.tokens.json, as a CSS variable
+//
+// Into static/built/, to be published as they are, beside the pictures render.py makes:
 //   Northbrae-*.woff2   the campaign typeface, from fonts/northbrae/fonts/
 //   tram-*.svg          the tram drawings, from models/tram_car/drawings/
 //
@@ -15,6 +17,7 @@ import type { Plugin } from 'vite';
 const here = import.meta.dirname;
 const repo = path.dirname(here);
 const out = path.join(here, 'static', 'built');
+const bundled = path.join(here, 'src', 'built');
 
 /** Every color under a node of the tokens file, as [CSS variable name, hex]. A color is a node with a `$value`. */
 function colorVariables(node: unknown, names: string[]): [name: string, hex: string][] {
@@ -45,7 +48,8 @@ function colorsCss(): string {
 
 function writeSharedAssets(): void {
     mkdirSync(out, { recursive: true });
-    writeFileSync(path.join(out, 'colors.css'), colorsCss());
+    mkdirSync(bundled, { recursive: true });
+    writeFileSync(path.join(bundled, 'colors.css'), colorsCss());
     const copies = [
         { folder: path.join(repo, 'fonts', 'northbrae', 'fonts'), wanted: /\.woff2$/v },
         { folder: path.join(repo, 'models', 'tram_car', 'drawings'), wanted: /^tram-.*\.svg$/v },
@@ -57,12 +61,12 @@ function writeSharedAssets(): void {
     }
 }
 
-/** The Vite plugin: write the files before anything reads static/. */
+/** The Vite plugin: write the files before anything reads them. */
 export function sharedAssets(): Plugin {
     return { name: 'eastbaytrams-shared-assets', buildStart: writeSharedAssets, configureServer: writeSharedAssets };
 }
 
 if (process.argv[1] !== undefined && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     writeSharedAssets();
-    console.log('wrote static/built/');
+    console.log('wrote static/built/ and src/built/');
 }

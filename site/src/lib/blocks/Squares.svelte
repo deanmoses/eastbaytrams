@@ -13,6 +13,9 @@ and below it.
         max-width: 100%;
         height: var(--size);
         margin: var(--squares-margin, var(--space-l)) auto;
+
+        /* The squares are a background, which a printer would leave out. */
+        print-color-adjust: exact;
         background: linear-gradient(90deg, var(--brick) 50%, transparent 50%) 0 0 / calc(var(--size) * 2) 100% repeat-x;
     }
 </style>

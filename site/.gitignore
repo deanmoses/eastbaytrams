@@ -2,8 +2,8 @@ node_modules
 /.svelte-kit
 /build
 
-# Written by assets.js from the colors, the font and the tram drawings. The pictures render.py makes sit in the same
-# folder and are committed.
-/static/built/colors.css
+# Written by assets.ts from the colors, the font and the tram drawings. The pictures render.py makes sit in
+# static/built/ too and are committed.
+/src/built/
 /static/built/*.woff2
 /static/built/tram-*.svg
