@@ -1,6 +1,10 @@
-# Route page content
+# Page content
 
-`routes.json` holds what the website's route pages say that no build can work out. It is written by hand. `docs/history-pages.md` plans the pages, under "Route pages", and `site/CLAUDE.md` says how the site reads this file, under "Route pages".
+Three files hold what the website's history pages say that no build can work out: `routes.json` for the route pages, `cities.json` for the city pages and `remnants.json` for what is left to see. All are written by hand, from the research in `docs/research/`.
+
+## Routes
+
+`routes.json` is the route pages' file. `docs/history-pages.md` plans the pages, under "Route pages", and `site/CLAUDE.md` says how the site reads this file, under "Route pages".
 
 Everything else on a route's page comes from files other folders build: the streets, notes, dates and old street names from `maps/network/network.json`, the lines from `maps/network/data/network.geojson` and the buses from `maps/buses/overlaps.json`. Do not repeat here what those hold.
 
@@ -13,8 +17,31 @@ Everything else on a route's page comes from files other folders build: the stre
 - **`other names`** lists the names the route had at other times, each with the month it began, as `from`, where known. `docs/history-pages.md` plans a redirect from each.
 - **`history`** is the route's story, a paragraph to an entry. Left out where there is nothing sourced to say. The page shows the route's opening and closing dates in a table of its own, from `maps/network/network.json`, so the history does not list them again.
 
+## A city's entry
+
+`cities.json` holds what a city's page says that no build can work out. `docs/history-pages.md` plans the pages, under "City pages". The routes and lines that ran in a city, its streets and its length of track come from `maps/network/data/network.geojson`, where each line has its `town`. Do not repeat them here.
+
+- **`name`** is the city's name as `maps/network/data/towns.json` has it. Files join on it. Every city of that file has one entry here, in its order, north to south.
+- **`slug`** is the page's address: the name in lower case, with hyphens, as `san-pablo`.
+- **`first`** and **`last`** are the first and the last day a tram ran in the city. Each has a `date`, as `1892-05-07`, `1892-05` or `1892`; `when`, which is `by`, `after` or `about` where the source does not give the date outright; `what`, a sentence for a visitor on what happened that day; and `source`, a `title` and a `url`. Left out where no source gives one. A build cannot work them out: a line's dates in `maps/network/network.json` are for parts of it told in words, and Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram. A train of the Key Route or the Southern Pacific is not a tram: its dates go in `history`.
+- **`history`** is the city's story, a paragraph to an entry. Left out where there is nothing sourced to say.
+- **`sources`** lists what `history` rests on, each a `title` and a `url`.
+
+## A remnant's entry
+
+`remnants.json` holds what the trams and trains left that can still be seen. A city's page shows its own, and `docs/history-pages.md` plans a page for each, under "Remnants pages".
+
+- **`id`** is permanent, short and readable, as `key-route-boulevard`.
+- **`town`** is the city it belongs to, by its `name` in `cities.json`. A car in a museum belongs to the city it ran in or was built in.
+- **`name`** is what the page calls it.
+- **`where`** is the corner or address, where the name does not say. **`at`** is where it is kept, where that is not in the town: a museum.
+- **`text`** is what it is and what the trams had to do with it, a paragraph to an entry.
+- **`sources`** lists what the text rests on, each a `title` and a `url`.
+
+Only what can be seen today goes here. A place of which nothing is left, as Idora Park, goes in its city's `history`.
+
 ## Rules
 
-- **Only what a source says.** A paragraph of `history` states what the research in `docs/research/` or the evidence in `maps/network/` supports, and nothing else. A section of the page with no data is left off: never write to fill one.
+- **Only what a source says.** A paragraph of `history` or of a remnant's `text` states what the research in `docs/research/` or the evidence in `maps/network/` supports, and nothing else. A section of the page with no data is left off: never write to fill one.
 - **The campaign's terms apply,** as the root `CLAUDE.md` gives them: "tram", and never an argument for bringing back one line.
 - **Dates in prose** are written as the site writes them, month first: February 1, 1938.

@@ -74,7 +74,7 @@ A page for each city, which answers "were there trams in Berkeley?" and "what ha
 It needs these, in order:
 
 1. **City limits in the map data.** `maps/network/fetch.py` fetches today's limits from the Census, and `maps/network/build.py` cuts each line of the geometry file where it crosses a limit and writes on it the town it lies in. Done. That gives a page its frame, lines, streets and length of track. The towns of a route in `data/routes.json` could then be built and not written by hand.
-2. **The cities file and the remnants file,** with their description in `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`.
+2. **The cities file and the remnants file,** `data/cities.json` and `data/remnants.json`, with their description in `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`. Done.
 3. **The join, its test and the development pages:** an index of the cities and a page for each, and the links from the route pages.
 4. **Research for each city:** its first and last tram, and anything for San Pablo and San Leandro, which have nothing to see yet. `docs/research/tram-towns.md` has dates for Richmond, Alameda and Hayward only.
 

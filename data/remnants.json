@@ -1,0 +1,224 @@
+{
+    "about": "What the old trams and trains left that can still be seen, each in the town it belongs to. Written by hand. CLAUDE.md, beside this file, describes each field. The website's city pages show them, and docs/history-pages.md plans a page for each.",
+    "remnants": [
+        {
+            "id": "richmond-bus-yard",
+            "town": "Richmond",
+            "name": "The Richmond bus yard",
+            "text": [
+                "AC Transit's bus yard in Richmond was the trams' Northern Carhouse."
+            ],
+            "sources": [
+                {
+                    "title": "Wikipedia, Key System",
+                    "url": "https://en.wikipedia.org/wiki/Key_System"
+                }
+            ]
+        },
+        {
+            "id": "key-system-561",
+            "town": "Richmond",
+            "name": "Key System car 561",
+            "at": "Western Railway Museum",
+            "text": [
+                "Car 561 ran on the wartime Shipyard Railway between Oakland and the Kaiser shipyards, from January 1943 to September 1945. It was built in 1887 for an elevated line in Manhattan."
+            ],
+            "sources": [
+                {
+                    "title": "Western Railway Museum, Key System 561",
+                    "url": "https://www.wrm.org/visit/car-roster/passenger-cars/interurban/item/66-key-system-561"
+                }
+            ]
+        },
+        {
+            "id": "key-system-271",
+            "town": "Richmond",
+            "name": "Key System car 271",
+            "at": "Western Railway Museum",
+            "text": [
+                "Car 271, built in 1901, is of a class used on the line between Richmond and Oakland."
+            ],
+            "sources": [
+                {
+                    "title": "Western Railway Museum, Key System 271",
+                    "url": "https://www.wrm.org/visit/car-roster/passenger-cars/streetcars/item/65-key-system-271"
+                }
+            ]
+        },
+        {
+            "id": "key-route-boulevard",
+            "town": "Albany",
+            "name": "Key Route Boulevard",
+            "text": [
+                "Key Route Boulevard was built with a wide median for an extension of a Key System train line. The extension was never built, and the median is still there."
+            ],
+            "sources": [
+                {
+                    "title": "Wikipedia, Key System",
+                    "url": "https://en.wikipedia.org/wiki/Key_System"
+                },
+                {
+                    "title": "East Bay Express",
+                    "url": "https://eastbayexpress.com/?p=67447"
+                }
+            ]
+        },
+        {
+            "id": "northbrae-tunnel",
+            "town": "Berkeley",
+            "name": "The Northbrae Tunnel",
+            "text": [
+                "Southern Pacific's electric trains began running through the tunnel on January 1, 1912, and Key System trains used it from December 1942 until April 1958. Berkeley reopened it to cars on December 15, 1962, as an extension of Solano Avenue."
+            ],
+            "sources": [
+                {
+                    "title": "Gribblenation, Northbrae Tunnel",
+                    "url": "https://www.gribblenation.org/2023/12/northbrae-tunnel.html"
+                },
+                {
+                    "title": "Wikipedia, Northbrae Tunnel",
+                    "url": "https://en.wikipedia.org/wiki/Northbrae_Tunnel"
+                }
+            ]
+        },
+        {
+            "id": "key-route-lofts",
+            "town": "Emeryville",
+            "name": "Key Route Lofts",
+            "text": [
+                "The building at Adeline Street and Yerba Buena Avenue keeps the Key Route's name."
+            ],
+            "sources": [
+                {
+                    "title": "Emeryville Historical Society, Key System tower",
+                    "url": "https://emeryvillehistorical.org/locations/key-system-tower-3-moons-chinese-kitchen/"
+                }
+            ]
+        },
+        {
+            "id": "emeryville-tunnel",
+            "town": "Emeryville",
+            "name": "The tunnel under the Southern Pacific tracks",
+            "text": [
+                "A tunnel that the Key System's trains used under the Southern Pacific tracks is said to still exist."
+            ],
+            "sources": [
+                {
+                    "title": "Wikipedia, Key System",
+                    "url": "https://en.wikipedia.org/wiki/Key_System"
+                }
+            ]
+        },
+        {
+            "id": "key-system-987",
+            "town": "Emeryville",
+            "name": "Key System car 987",
+            "at": "Western Railway Museum",
+            "text": [
+                "Car 987 was built in the Key System's Emeryville shops in 1927. The museum has it complete, though not in regular service."
+            ],
+            "sources": [
+                {
+                    "title": "Western Railway Museum, Key System 987",
+                    "url": "https://www.wrm.org/visit/car-roster/passenger-cars/streetcars/item/68-key-system-987"
+                }
+            ]
+        },
+        {
+            "id": "key-route-plaza",
+            "town": "Oakland",
+            "name": "Key Route Plaza",
+            "where": "41st Street and Piedmont Avenue",
+            "text": [
+                "A plaque here marks the spot where the first Key Route electric train arrived on June 1, 1904. It says the last train left at 6:45 pm on Saturday, April 19, 1958.",
+                "The buildings are what is left of a stop on the C line."
+            ],
+            "sources": [
+                {
+                    "title": "Oakland LocalWiki, Key Route Plaza",
+                    "url": "https://localwiki.org/oakland/Key_Route_Plaza"
+                },
+                {
+                    "title": "East Bay Express",
+                    "url": "https://eastbayexpress.com/?p=67447"
+                }
+            ]
+        },
+        {
+            "id": "claremont-hotel",
+            "town": "Oakland",
+            "name": "The Claremont Hotel",
+            "text": [
+                "The hotel was built by the Realty Syndicate, a company allied to the Key System, and was the end of the E train line. The building is in Oakland, though most people think of it as Berkeley's."
+            ],
+            "sources": [
+                {
+                    "title": "Wikipedia, Key System",
+                    "url": "https://en.wikipedia.org/wiki/Key_System"
+                },
+                {
+                    "title": "East Bay Express",
+                    "url": "https://eastbayexpress.com/?p=67447"
+                }
+            ]
+        },
+        {
+            "id": "bay-place-powerhouse",
+            "town": "Oakland",
+            "name": "The powerhouse at Bay Place",
+            "where": "Bay Place and Harrison Street",
+            "text": [
+                "The building that is now a Whole Foods was built in 1890 as the powerhouse and car barn of the Piedmont cable car company."
+            ],
+            "sources": [
+                {
+                    "title": "Wikipedia, Key System",
+                    "url": "https://en.wikipedia.org/wiki/Key_System"
+                }
+            ]
+        },
+        {
+            "id": "oakland-stairs",
+            "town": "Oakland",
+            "name": "Stairs and paths",
+            "text": [
+                "Many of Oakland's stairways and paths are said to have been built to reach the Key System's lines."
+            ],
+            "sources": [
+                {
+                    "title": "Oakland LocalWiki, Key System",
+                    "url": "https://localwiki.org/oakland/Key_System"
+                }
+            ]
+        },
+        {
+            "id": "highland-avenue",
+            "town": "Piedmont",
+            "name": "Highland Avenue",
+            "text": [
+                "Highland Avenue was widened when the trams stopped. The trams' right of way in front of Piedmont Community Hall became its parking lot, and the planted triangle at Hampton Avenue and Indian Road is where the cars turned round."
+            ],
+            "sources": [
+                {
+                    "title": "History of Piedmont, the Key System",
+                    "url": "https://www.historyofpiedmont.com/keysystem"
+                }
+            ]
+        },
+        {
+            "id": "southern-pacific-602",
+            "town": "Alameda",
+            "name": "Southern Pacific car 602",
+            "at": "Western Railway Museum",
+            "text": [
+                "Car 602, built in 1911, ran from the ferry piers at Alameda and Oakland, south to San Leandro and north to Albany, until July 26, 1941. The museum has its body only."
+            ],
+            "sources": [
+                {
+                    "title": "Western Railway Museum, Southern Pacific 602",
+                    "url": "https://www.wrm.org/visit/car-roster/passenger-cars/interurban/item/115-southern-pacific-602"
+                }
+            ]
+        }
+    ]
+}
