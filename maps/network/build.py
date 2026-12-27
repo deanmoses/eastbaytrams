@@ -61,6 +61,8 @@ COMBINED_ABOUT = (
     "Pacific train). Its `evidence` lists every claim that something ran there: the kind, whether the street was "
     "read from a source, inferred from one or guessed, the source, and the date of the network that source shows. "
     "Its `routes` are the numbered routes that used it on the date given. "
+    "A point is where a line of track or a route really ended: `end` is the cross street or place, `track` and `routes` "
+    "say what ended there, and `last` is true where nothing drawn goes on from the point. "
     "The street geometry is from the US Census Bureau's TIGER/Line files."
 )
 # The layers of network.json, each a list of lines.
@@ -327,11 +329,21 @@ def combined(network, traced):
     claims are then joined into one line.
     """
     sources = json.loads((HERE / "sources.json").read_text())["sources"]
-    stretches = {}
+    stretches, ends = {}, {}
     for layer in LAYERS:
         for line in traced[layer][0]["lines"]:
             kind = line.get("kind", "tram")
             for run, legs in line["traced"]:
+                # The ends of the run where the line really ended, as in the layer's own file.
+                whole = joined(legs)
+                for point, at in ((whole[0], run["streets"][0]), (whole[-1], run["streets"][-1])):
+                    if at not in line.get("goes on at", []):
+                        end = ends.setdefault(point, {"at": at, "kinds": set(), "track": set(), "routes": set()})
+                        end["kinds"].add(kind)
+                        if layer == "routes":
+                            end["routes"].add((line["no"], line["name"]))
+                        else:
+                            end["track"].add(line["name"])
                 for street, _, hops in legs:
                     evidence = {(kind, e["basis"], e.get("source")) for e in run["evidence"] if street in e["streets"]}
                     for a, b, points in hops:
@@ -378,13 +390,29 @@ def combined(network, traced):
                 properties["routes"] = [{"route": no, "name": name, "date": network["routes"]["date"]} for no, name in routes]
             features.append({"type": "Feature", "properties": properties,
                              "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]}})
+    lines = len(features)
+    # How many stretches touch each point: one means nothing drawn goes on from there.
+    touching = {}
+    for found in stretches.values():
+        for point in (found["points"][0], found["points"][-1]):
+            touching[point] = touching.get(point, 0) + 1
+    for point in sorted(ends):
+        end = ends[point]
+        properties = {"end": end["at"], "kinds": sorted(end["kinds"]), "last": touching.get(point, 0) <= 1}
+        if end["track"]:
+            properties["track"] = sorted(end["track"])
+        if end["routes"]:
+            properties["routes"] = [{"route": no, "name": name, "date": network["routes"]["date"]}
+                                    for no, name in sorted(end["routes"])]
+        features.append({"type": "Feature", "properties": properties,
+                         "geometry": {"type": "Point", "coordinates": list(point)}})
     head = {"type": "FeatureCollection", "about": COMBINED_ABOUT,
             "layers": {layer: {"date": network[layer]["date"], "about": network[layer]["about"]} for layer in LAYERS},
             "sources": {key: sources[key] for key in sorted(cited)}}
     text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
     text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"
     (HERE / "data" / "network.geojson").write_text(text)
-    return len(features)
+    return lines, len(features) - lines
 
 
 # ---------------------------------------------------------------------------
@@ -594,6 +622,6 @@ if __name__ == "__main__":
     streets = Streets(json.loads((HERE / "data" / "streets.json").read_text()))
     network = json.loads((HERE / "network.json").read_text())
     traced = {layer: geometry(network, layer, streets) for layer in LAYERS}
-    print(f"data/network.geojson: {combined(network, traced)} lines")
+    print("data/network.geojson: {} lines, {} ends".format(*combined(network, traced)))
     if not all([draw(picture, traced, streets) for picture in PICTURES]):
         raise SystemExit(1)

@@ -43,7 +43,7 @@ Each is GeoJSON, with longitude and latitude from the Census street data.
 
 - **A line** is a stretch of one street on which the same things are known from end to end. Its properties are `street` (today's name), `kinds` (every kind of line that ran there), `evidence` (every claim that something ran there: the `kind`, the `basis`, and unless guessed the `source` and `shows`, the date of the network that source depicts) and `routes` (the numbered routes that used it, each with the `date` it is true for).
 - **To show a date,** filter on `shows` and on a route's `date`. That is as far as dates go today: no line has an opening date.
-- **It has no end points yet.**
+- **A point** is where a line of track or a route really ended, as in the layer files. `end` is the cross street or place, `kinds` what ended there, `track` the names of the track lines and `routes` the numbered routes that ended there. `last` is true where nothing drawn goes on from the point, and false where one line ends on a street that others still run along, as a route does at a downtown terminus. Draw a dot only where `last` is true to mark the ends of the rails.
 - **Its weak spot is a divided street.** Where the Census draws a street as two roadways, two claims about the same street can land on different roadways and come out as two lines side by side. Shattuck Avenue north of University does this.
 
 **The two layer files** came first and other work reads them: the website's map component draws them, and `maps/buses/` is planned to match bus routes against them. They repeat a street once for each line or route that ran along it.
