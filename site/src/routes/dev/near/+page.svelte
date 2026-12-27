@@ -91,6 +91,62 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     const met = $derived(fetched === undefined ? new Map<string, string[]>() : crossings(fetched.addresses));
     /** The street typed, as the file names it: a visitor need not match its capitals. */
     const chosen = $derived(names.find((name) => name.toLowerCase() === street.trim().toLowerCase()));
+
+    // The list under the street field shows this many streets at most.
+    const SUGGESTED = 8;
+    /** Whether the street field has the keyboard. */
+    let listening = $state(false);
+    /** Which street of the list the arrow keys are on. */
+    let active = $state(0);
+    /** The streets the letters typed could mean: those that start with them, then those with a word that does. */
+    const suggested = $derived.by(() => {
+        const letters = street.trim().toLowerCase();
+        if (letters === '') return [];
+        const starts = names.filter((name) => name.toLowerCase().startsWith(letters));
+        const holds = names.filter(
+            (name) => !name.toLowerCase().startsWith(letters) && name.toLowerCase().includes(` ${letters}`),
+        );
+        return [...starts, ...holds].slice(0, SUGGESTED);
+    });
+    /** The list shows while the field has the keyboard and what is typed is not yet one street and no other. */
+    const open = $derived(listening && suggested.length > 0 && !(suggested.length === 1 && suggested[0] === chosen));
+
+    function typed(): void {
+        cross = '';
+        active = 0;
+    }
+
+    function pick(name: string): void {
+        street = name;
+        cross = '';
+        active = 0;
+    }
+
+    /** The arrow keys move through the list, Enter takes the street they are on, and Escape closes it. */
+    function keyed(event: KeyboardEvent): void {
+        if (!open) return;
+        switch (event.key) {
+            case 'ArrowDown':
+            case 'ArrowUp': {
+                event.preventDefault();
+                const step = event.key === 'ArrowDown' ? 1 : suggested.length - 1;
+                active = (active + step) % suggested.length;
+                break;
+            }
+            case 'Enter': {
+                event.preventDefault();
+                const name = suggested[active];
+                if (name !== undefined) pick(name);
+                break;
+            }
+            case 'Escape': {
+                listening = false;
+                break;
+            }
+            default:
+        }
+    }
+
     const blocks = $derived(chosen === undefined ? [] : (streets[chosen] ?? []));
     const crossStreets = $derived(chosen === undefined ? [] : (met.get(chosen) ?? []));
 
@@ -184,23 +240,48 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                 {/each}
             </select>
         </label>
-        <label>
-            <span>Street</span>
+        <div class="field">
+            <label for="street">Street</label>
             <input
+                id="street"
                 type="text"
-                list="streets"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded={open}
+                aria-controls="street-list"
+                aria-activedescendant={open && suggested[active] !== undefined ? `street-${String(active)}` : undefined}
                 autocomplete="off"
+                autocapitalize="words"
+                spellcheck="false"
                 placeholder={fetched === undefined ? '' : 'Start typing, then pick'}
                 disabled={fetched === undefined}
                 bind:value={street}
-                oninput={() => (cross = '')}
+                oninput={typed}
+                onfocus={() => (listening = true)}
+                onblur={() => (listening = false)}
+                onkeydown={keyed}
             />
-            <datalist id="streets">
-                {#each names as name (name)}
-                    <option value={name}></option>
-                {/each}
-            </datalist>
-        </label>
+            {#if open}
+                <ul id="street-list" role="listbox" aria-label="Streets">
+                    {#each suggested as name, index (name)}
+                        <!-- The keyboard reaches an option through the field: the arrow keys and Enter, in `keyed`. -->
+                        <li
+                            id="street-{index}"
+                            role="option"
+                            aria-selected={index === active}
+                            class={{ active: index === active }}
+                            onpointerdown={(event) => {
+                                // Keeps the field from losing its place before the street is taken.
+                                event.preventDefault();
+                                pick(name);
+                            }}
+                        >
+                            {name}
+                        </li>
+                    {/each}
+                </ul>
+            {/if}
+        </div>
         <label>
             <span>House number</span>
             <input
@@ -229,9 +310,10 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
             <p>The streets of {place?.name ?? 'that place'} could not be loaded. Choose it again to retry.</p>
         {:else if file !== '' && fetched === undefined}
             <p>Loading the streets of {place?.name ?? 'that place'}…</p>
-        {:else if fetched !== undefined && street.trim() !== '' && chosen === undefined}
+        {:else if fetched !== undefined && street.trim() !== '' && chosen === undefined && suggested.length === 0}
             <p>
-                Pick a street from the list as you type: {street.trim()} is not a street of {place?.name} by that name.
+                No street of {place?.name} starts with “{street.trim()}”. Leave off “Street” or “Avenue” and try its
+                name alone.
             </p>
         {:else if chosen !== undefined && /^\d+$/v.test(number.trim()) && spot === undefined}
             <p>The Census gives no house numbers for {spelledOut(chosen)}. Try a cross street.</p>
@@ -327,11 +409,41 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         margin-top: var(--space-xl);
     }
 
-    label {
+    label:has(span),
+    .field {
         display: grid;
         gap: var(--space-2xs);
     }
 
+    .field {
+        position: relative;
+    }
+
+    ul {
+        position: absolute;
+        z-index: 1;
+        top: 100%;
+        right: 0;
+        left: 0;
+        margin: 0;
+        padding: 0;
+        border: 1px solid var(--green);
+        border-top: 0;
+        background: var(--paper);
+        list-style: none;
+    }
+
+    li {
+        padding: var(--space-xs);
+        cursor: pointer;
+    }
+
+    li.active {
+        background: var(--green);
+        color: var(--paper);
+    }
+
+    .field label,
     label span {
         font-family: var(--display);
         font-weight: 700;
