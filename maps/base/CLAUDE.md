@@ -10,7 +10,7 @@ The water is not here. Today's is in `maps/network/data/water.json` and the tram
 - `sources.json` — the sources, by id: title, maker, address and rights. Written by hand.
 - `build.py` — downloads the Census files and writes everything below. Needs `fonttools`, pinned in `requirements.txt`, for the pictures' lettering. It keeps its downloads in `.cache/`, which git ignores.
 - `data/streets.json` — built. A list of lines, each `{"class", "name", "points"}`: `class` is `freeway`, `major` or `minor`, `name` is the Census's name for the street, and `points` is longitude and latitude to five decimal places. Sorted by class, then name. One line of the file is one line on the map.
-- `data/landmarks.json` — built. A list of places, each with a `name`, a `kind` and a `source`, an id in `sources.json`. An `area` has a `ring` of points, a `line` has `points` and a `point` has `at`. A few have a `note`. Two more say where a map might letter the name, and are there where the plain place reads badly: an area's `label`, a point inside it, and a point's `place`, `below` or `left` of it. Without them the pictures letter an area at its middle and a point to its right.
+- `data/landmarks.json` — built. A list of places, each with a `name`, a `kind` and a `source`, an id in `sources.json`. An `area` has a `ring` of points, a `line` has `points` and a `point` has `at`. A few have a `note`. Three more say how a map might letter the name, and are there where the plain way reads badly: an area's `label`, a point inside it; a point's `place`, `below` it; and `lines`, the name broken over two lines. Without them the pictures letter an area on one line at its middle, and a point to its right, or broken at its first space when the name goes below.
 - `base.svg`, `base-berkeley-oakland.svg` — built. Two pictures of the streets and landmarks over today's water: the whole frame, and Berkeley, Emeryville and Oakland with each major street's name on it. The colors are the campaign's, from `style/colors.tokens.json`, as the maps in `maps/network/` use them: the same paper, water and ink. Brick is left for the tram lines, so the streets are the ink thinned out and the freeways khaki. The lettering is Northbrae, drawn as outlines as `maps/network/build.py` draws its own, because an SVG shown as a picture cannot load a font. They are for checking, not for the website.
 
 Never edit a built file by hand. To rebuild: `pip install -r requirements.txt`, then `python3 build.py`. It takes a few seconds once the downloads are cached, and prints the sizes below. No check rebuilds these files, so after changing `base.json` or `build.py`, rebuild, look at the pictures and commit everything. `qlmanage -t -s 1800 -o . file.svg` turns a picture into a PNG on a Mac, but crops it to a square.
@@ -47,21 +47,22 @@ A name in the list is matched without a compass letter before or after it, so `G
 
 `landmarks` in `base.json` picks them, and the build takes the shape from the Census.
 
-| Landmark                                                                   | Kind  | From                                                                                |
-| -------------------------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------- |
-| UC Berkeley                                                                | area  | The Census's area landmarks                                                         |
-| Tilden Regional Park, Claremont Canyon, Joaquin Miller Park, Knowland Park | area  | The same                                                                            |
-| Redwood Regional Park                                                      | area  | The same                                                                            |
-| Mountain View Cemetery, Mills College, Oakland Airport                     | area  | The same                                                                            |
-| Treasure Island, Yerba Buena Island                                        | area  | The same                                                                            |
-| Bay Bridge                                                                 | line  | Interstate 80 in the roads, from the tunnel on Yerba Buena Island to the toll plaza |
-| Downtown Oakland                                                           | point | Where Broadway meets 14th Street in the roads                                       |
-| Downtown Berkeley                                                          | point | Where Shattuck Avenue meets Center Street in the roads                              |
-| Grizzly Peak, Vollmer Peak, Round Top, Redwood Peak, Albany Hill           | point | The Census's point landmarks                                                        |
+| Landmark                                                          | Kind  | From                                                                                |
+| ----------------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------- |
+| UC Berkeley                                                       | area  | The Census's area landmarks                                                         |
+| Tilden Park, Claremont Canyon, Joaquin Miller Park, Knowland Park | area  | The same                                                                            |
+| Redwood Regional Park                                             | area  | The same                                                                            |
+| Mountain View Cemetery, Mills College, Oakland Airport            | area  | The same                                                                            |
+| Treasure Island, Yerba Buena Island                               | area  | The same                                                                            |
+| Bay Bridge                                                        | line  | Interstate 80 in the roads, from the tunnel on Yerba Buena Island to the toll plaza |
+| Downtown Oakland                                                  | point | Where Broadway meets 14th Street in the roads                                       |
+| Downtown Berkeley                                                 | point | Where Shattuck Avenue meets Center Street in the roads                              |
+| Grizzly Peak, Round Top, Redwood Peak, Albany Hill                | point | The Census's point landmarks                                                        |
 
 - **An area** is named in `base.json` by the Census's name for it, `census`, and a point inside it, `near`, because the Census files a campus as several pieces under one name. The build takes the piece that holds the point, and its outer ring only.
 - **A point where two streets meet** is the point both streets have that is nearest `near`. The build stops if none is within 150 m.
 - **The names are the campaign's,** not the Census's, which writes `Univ of California` and `Mtn View Cmtry`.
+- **Vollmer Peak was dropped** on the owner's word of 27 December 2026: it sits beside Grizzly Peak, which people know better.
 - **Lake Merritt and the bay are left out:** they are in the water files. The Census's Lakeside Park was tried and dropped, because its outline takes in the whole lake.
 
 ## Size

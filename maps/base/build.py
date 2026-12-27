@@ -422,7 +422,7 @@ def landmarks(roads, spec):
                 raise SystemExit(f"{want['name']}: no road named {want['road']} in its box")
             made["points"] = rounded(thin(max(joined(runs), key=length)))
             made["source"] = "census-roads"
-        for extra in ("label", "place"):  # where a map might letter the name: a point in an area, a side of a point
+        for extra in ("label", "place", "lines"):  # how a map might letter the name: where, and broken where
             if extra in want:
                 made[extra] = want[extra]
         if "note" in want:
@@ -530,7 +530,9 @@ def picture(path, frame, title, found, marks, water, names):
         if m["kind"] == "area" and touches(m["ring"], frame):
             xs, ys = [p[0] for p in m["ring"]], [p[1] for p in m["ring"]]
             middle = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
-            out.append(text(m.get("label", middle), m["name"], 13))
+            lines = m.get("lines", [m["name"]])
+            for i, words in enumerate(lines):
+                out.append(text(m.get("label", middle), words, 13, dy=14 * i - 7 * (len(lines) - 1)))
         elif m["kind"] == "line" and touches(m["points"], frame):
             out.append(f'<path fill="none" stroke="{INK}" stroke-width="3" d="{line_path(m["points"])}"/>')
             out.append(text(m["points"][len(m["points"]) // 2], m["name"], 13, dy=-8))
@@ -538,10 +540,8 @@ def picture(path, frame, title, found, marks, water, names):
             x, y = xy(m["at"])
             out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="4" fill="{INK}"/>')
             if m.get("place") == "below":  # under the point, on two lines
-                for i, words in enumerate(m["name"].split(" ", 1)):
+                for i, words in enumerate(m.get("lines", m["name"].split(" ", 1))):
                     out.append(text(m["at"], words, 13, dy=18 + 14 * i))
-            elif m.get("place") == "left":
-                out.append(text(m["at"], m["name"], 13, anchor="end", dy=-7, x=x - 4))
             else:
                 out.append(text(m["at"], m["name"], 13, anchor="start", dy=-7))
     out.append(text((w, n), title, 20, anchor="start", dy=30, x=16))

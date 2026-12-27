@@ -136,16 +136,22 @@
       "kind": "area",
       "census": "Univ of California",
       "near": [-122.259, 37.872],
-      "label": [-122.2585, 37.8722]
+      "label": [-122.2522, 37.8722]
     },
-    { "name": "Tilden Regional Park", "kind": "area", "census": "Tilden Regional Pk", "near": [-122.245, 37.895] },
+    { "name": "Tilden Park", "kind": "area", "census": "Tilden Regional Pk", "near": [-122.245, 37.895] },
     {
       "name": "Claremont Canyon",
       "kind": "area",
       "census": "Claremont Canyon Regional Preserve",
       "near": [-122.236, 37.866]
     },
-    { "name": "Mountain View Cemetery", "kind": "area", "census": "Mtn View Cmtry", "near": [-122.238, 37.835] },
+    {
+      "name": "Mountain View Cemetery",
+      "kind": "area",
+      "census": "Mtn View Cmtry",
+      "near": [-122.238, 37.835],
+      "lines": ["Mountain View", "Cemetery"]
+    },
     { "name": "Joaquin Miller Park", "kind": "area", "census": "Joaquin Miller Park", "near": [-122.186, 37.811] },
     { "name": "Redwood Regional Park", "kind": "area", "census": "Redwood Regional Pk", "near": [-122.16, 37.81] },
     { "name": "Mills College", "kind": "area", "census": "Mills Colg", "near": [-122.183, 37.78] },
@@ -179,8 +185,7 @@
       "near": [-122.2682, 37.8703],
       "place": "below"
     },
-    { "name": "Grizzly Peak", "kind": "point", "census": "Grizzly Peak", "place": "left" },
-    { "name": "Vollmer Peak", "kind": "point", "census": "Vollmer Peak" },
+    { "name": "Grizzly Peak", "kind": "point", "census": "Grizzly Peak" },
     { "name": "Round Top", "kind": "point", "census": "Round Top" },
     { "name": "Redwood Peak", "kind": "point", "census": "Redwood Peak" },
     { "name": "Albany Hill", "kind": "point", "census": "Albany Hl" }
