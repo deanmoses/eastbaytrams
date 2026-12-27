@@ -12,7 +12,7 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"build:dev-pages": "DEV_PAGES=1 vite build",
-		"test": "node --test src",
+		"test": "node --test \"src/**/*.test.js\"",
 		"prepare": "svelte-kit sync || echo ''"
 	},
 	"devDependencies": {
