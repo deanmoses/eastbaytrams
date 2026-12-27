@@ -1,0 +1,84 @@
+# The buses on the old lines
+
+Which of today's bus routes run along the streets of each old tram and train line. `docs/history-pages.md` plans a page for each old route that says which bus runs the same streets now, and asks the route database to record the overlap. `overlaps.json` is that record. Nothing on the website reads it yet.
+
+Keep the campaign's argument in mind when using it: the pitch is the whole network, so the data says what runs where today and never argues for bringing back one line.
+
+## Files
+
+- `fetch.py` — downloads AC Transit's GTFS feed and the Census street files into `.cache/`, which git ignores. Standard library only. Written by hand.
+- `build.py` — matches the buses to the old lines and writes `overlaps.json`. Standard library only. Written by hand.
+- `overlaps.json` — built by `build.py`. Never edit it by hand.
+
+The old lines come from `maps/network/data/routes.geojson` and `maps/network/data/track-1916.geojson`, which `maps/network/` builds. This folder only reads them. The two files overlap: most streets of the 1932 routes are also track in the 1916 file, so the same bus shows under both.
+
+## Rebuilding
+
+Rebuild after `maps/network/` changes a geometry file, or to pick up a new timetable:
+
+    python3 fetch.py            # add --refresh to download the feed again
+    python3 build.py --check    # writes overlaps.json, and draws the lines in CHECK into .cache/check/
+
+Then look at the pictures and commit `overlaps.json`. No check rebuilds it, because the build needs the downloaded feed. So a stale file is not caught: rebuilding is on whoever changes the old lines. With the same feed and the same geometry files, the build writes the same file.
+
+The pictures are SVG. `qlmanage -t -s 1800 -o . file.svg` turns one into a PNG on a Mac. Each shows the old line in yellow, the matched stretches in black down its middle, every path of the matched buses in color and all other buses as grey dashes. They are not committed: they hold AC Transit's route drawings.
+
+## The feed and its license
+
+- **Source:** AC Transit's GTFS schedule feed, linked from https://www.actransit.org/data-api-resource-center. `fetch.py` reads the link off that page each time, because the link carries a key AC Transit may change. Do not write the key into the repo.
+- **Terms:** https://www.actransit.org/data-terms-and-conditions/, read on 27 December 2026. They grant "non-exclusive, limited and revocable rights to use, reproduce, and redistribute" the data. The page ends with a Creative Commons Attribution 3.0 Unported notice.
+- **What the terms ask:** do not use AC Transit's trademarks or copyrighted materials with the data; AC Transit keeps ownership of the data; pass on its disclaimer, that the data comes as is, with no warranty and no liability. Credit AC Transit wherever the data is shown: "Bus route data: AC Transit."
+- **What is committed:** only `overlaps.json`, which holds facts worked out from the feed: route numbers, route names, kinds of service, trip counts, and street names and lengths that come from the Census. It holds none of the feed's own files or route drawings. Its `feed` block carries the credit, the disclaimer and the feed's dates. The owner has not ruled on whether such a file can sit under the repo's CC0 terms, which ask for no credit. Until then keep the credit with the data, and commit nothing that copies the feed itself: no shapes, stops or timetables.
+- **The feed's date** is in `overlaps.json` under `feed`: its version, the dates it is valid for and the date the server gives for the file. AC Transit puts out a new feed several times a year, at each change of timetable.
+- **Privacy:** the requests carry a generic client name and nothing else.
+
+The Census Bureau's TIGER/Line files are public domain. They are used only to name cross streets.
+
+## The result file
+
+- **`lines`** has one entry for each old line, one to a row of the file: `source` (`routes` or `track-1916`), `route`, `name` and `kind` as in the geometry file, and the line's length in `metres`.
+- **`buses`** lists the bus routes that follow the line, all-day routes first, then rush-hour, school and overnight, each group longest first. It is empty for a line no bus follows.
+- **A bus** has its `route`, its `service`, its `share` of the old line's length, the same in `metres`, and `stretches`.
+- **A stretch** is one street of the old line that the bus runs along: `street`, the cross streets it runs `from` and `to` in the order the line is drawn, its `metres`, and `ways`: `both`, or `one` where the bus uses the street in one direction only, as on Bancroft Way.
+- **`covered`** is the share of the line that at least one bus follows: `any` bus, and `all-day` buses only.
+- **`bus routes`**, at the top, describes each route that appears: name, service, whether it is a transbay route, weekday trips and whether it runs at weekends.
+- **`feed`** and **`thresholds`** record where the buses came from and the settings of the run.
+
+## How a bus is matched
+
+Each street of each old line is cut into pieces about 10 m long. A bus route follows a piece if one of its paths passes close to it, heading nearly the same way. The settings are constants at the top of `build.py`:
+
+- **`NEAR`, 30 m.** How close the bus's path must be. Measured over all the old lines, almost every piece with a bus running its way has the bus within 10 m. Between 15 m and 60 m there is almost nothing, and beyond that come the buses on the next street over. So anything from 20 m to 40 m gives nearly the same result. 20 m loses stretches of wide streets where the bus's path strays from the centerline, and 60 m starts to take in parallel streets.
+- **`TURN`, 30 degrees.** How far the bus's heading may differ from the line's. This is what keeps out a bus that only crosses. Buses on the line run within 15 degrees of it and crossing buses at 60 to 90, so 15 and 45 give almost the same result.
+- **`BREAK`, 40 m.** A shorter gap in a followed stretch is closed. Gaps this short are junctions, where the two drawings wobble.
+- **`SHORTEST`, 300 m.** A shorter stretch is dropped. A bus that turns onto the line's street for one block is not following it: at 200 m, route 6 counted as following the Dwight Way line for the one block it uses to turn around. Stretches that meet at a corner of the line count together, so a short street in the middle of a longer shared run is kept.
+- **`RARE`, 0.1.** One of a route's paths counts only if it carries a tenth of the trips of the route's busiest path, so an odd trip does not add streets.
+- **`BOTH_WAYS`, 0.5.** A stretch is `both` if the bus runs each way along half of it or more.
+
+## Kinds of service
+
+The feed has no field for the kind of service, so the build works it out from the timetable and the route number:
+
+- **`all-day`** — six or more weekday trips that start between 9:30 and 14:30.
+- **`overnight`** — otherwise, most weekday trips start before 5:00. These are the All Nighter routes, numbered in the 800s.
+- **`school`** — otherwise, a route numbered 600 to 699, which is how AC Transit numbers its school routes.
+- **`rush-hour`** — everything else: mostly the transbay routes that run only at the peaks.
+
+## Checked by eye
+
+On 27 December 2026 eight lines were drawn and looked at: Telegraph (1932 route 5), San Pablo (route 2), College (route 6), Park Boulevard and Lakeshore (route 18), Dwight Way (route 24), the Key Route's Sacramento Street line, and two with no bus, the Chestnut Street route and the Southern Pacific's Ellsworth Street line. Every match shown was a bus that does run along the line, and no bus on a line was missed. Two things to know when reading the result:
+
+- **A gap can be real.** Route 6 leaves Telegraph Avenue between 16th and 20th streets, and the San Pablo routes leave San Pablo Avenue at 20th Street for Broadway.
+- **A long line lists many buses.** A route that ran down Broadway through downtown Oakland shares it with twenty bus routes, each for a small share. Sort or filter by `share` to find the bus that is the line's successor.
+
+## Known weaknesses
+
+- **Only AC Transit.** Other operators' buses are not matched: the Emery Go-Round in Emeryville, the university's shuttles in Berkeley, WestCAT north of Richmond. A line with no bus here may have one of theirs. Park Avenue in Emeryville is the one to check first.
+- **A share is of what is drawn.** The old lines are a first reading with ends not drawn and streets assumed, listed in `maps/network/CLAUDE.md`. A bus's share is of the drawn line, not of the line as it was.
+- **Today's streets, not yesterday's.** Where a street was moved or cut since, as by a freeway, the old line is drawn on today's street and so is the bus.
+- **Running along is not stopping.** A transbay or limited route that runs down the street but stops rarely still counts in full.
+- **One direction counts.** A stretch a bus uses one way only counts toward its share. `ways` says so.
+- **Short stubs.** A stretch can be a few tens of metres long where it is the tail of a longer shared run round a corner. Its `from` and `to` may then be the same street.
+- **Cross streets are the nearest found.** They come from the Census files within 150 m along the line, so a stretch may start a short block before or after the street named. A few are `null`, and a few carry Census oddities such as `Virginia St Exd`.
+- **Trip counts ignore holidays.** They come from the feed's weekly calendar, not its list of exception dates.
+- **Not checked against AC Transit's printed maps.** The matches rest on the feed's route drawings alone.
