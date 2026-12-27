@@ -1,6 +1,6 @@
 # Design brief
 
-This project is a collection of assets around building public support in Berkeley for re-introducing trams.
+This project is a collection of assets around building public support for re-introducing trams to San Francisco's East Bay.
 
 The entire East Bay used to have trams, and in fact the trams were built before much of the population came — the trams made the land more valuable, and the tram owners sold the land for a profit to developers.  In fact, there were horse-drawn trams in the 1800s!
 
@@ -8,9 +8,9 @@ The entire East Bay used to have trams, and in fact the trams were built before 
 
 This is the right moment to start the campaign:
 
-* I feel there’s a growing pro-transit, pro-bike urbanist sensibility, with increasing bike boulevards and taking away parking for bike lanes like the long fight on Hopkins that was won this year in favor of bikes.
-* Some years back Berkeley City Council voted down a BRT line even though I believe votes show more than 70% of Berkeley’s residents wanted it?  My thesis is that on any one single project the motivated NIMBYs will out-shout the less-committed transit supporters, but a city-wide tram effort may change the calculus.
-* In November 2026, Berkeley approved building a ferry terminal in the Berkeley Marina.   I feel the time has come in particular to start with the line that used to go there for the exact same purpose, the historic University & Ferries line, though there are issues like how do you get a tram over the Amtrak tracks and I-80.
+* I feel there’s a growing pro-transit, pro-bike urbanist sensibility, with increasing bike boulevards and taking away parking for bike lanes like the long fight on Hopkins that the council approved this year (now held up in court).
+* In 2008 about 77% of Berkeley voters rejected a measure meant to block bus-only lanes.  Two years later the City Council would not back even studying them on Telegraph, and the BRT line was built without Berkeley.  My thesis is that on any one single project the motivated NIMBYs will out-shout the less-committed transit supporters, but a city-wide tram effort may change the calculus.
+* In November 2026, Berkeley's City Council approved the permit for a ferry terminal at the Berkeley Marina, though there's no construction money yet.   I feel the time has come in particular to start with the line that used to go there for the exact same purpose, the historic University & Ferries line, though there are issues like how do you get a tram over the Amtrak tracks and I-80.
 
 ## Philosophy
 
@@ -38,12 +38,12 @@ A series of posters that can be put on telephone poles and walls and social medi
 
 We need new thinking about what trams can be and do now, with modern technology.
 
-I’m inspired by a lightweight system now being tested in Coventry England called Coventry Very Light Rail.  It’s small and light: about 36 ft long, 8.7 ft wide, up to 56 passengers.  Battery-powered, no overhead wires.   Apparently Coventry plans to license or sell the system to other cities.  Maybe we do that or maybe we design our own or ?
+I’m inspired by a lightweight system developed in Coventry England called Coventry Very Light Rail.  It’s small and light: about 36 ft long, 8.7 ft wide, up to 56 passengers.  Battery-powered, no overhead wires.   It has carried passengers on a short demonstration track, in 2025.  Coventry says it can sell the vehicle to other cities.  Maybe we do that or maybe we design our own or ?
 
 The idea is that these smaller trams are cheaper and easier to roll out for multiple reasons:
 
-* Small trams can be built without digging as deep, meaning we don’t have to relocate the city infrastructure beneath them — sewage, power, utilities — making it much cheaper.  They can go over most existing bridges.
-   * It would be driverless, which changes the economics of having smaller, more frequent trams because we don't have to pay for drivers.  The pilot tram in Coventry has drivers now but is autonomous-ready, pending changes to British regulations.  Apparently Moscow already has driverless tram lines — if Russia can do it, so can the Bay Area, the birthplace of autonomous driving!  San Francisco may be all about the robo-cars, but Berkeley should be about the robo-trams.
+* Small, light trams can run on shallower track, which Coventry designed so that many of the utilities beneath — sewage, power, water — can stay in place, which should make it much cheaper.  That's a design goal shown on a short demonstration track, not yet proven on a full line.
+   * It would be driverless, which changes the economics of having smaller, more frequent trams because we don't have to pay for drivers.  The tram in Coventry has a driver, but Coventry says it was developed to allow autonomous operation in future.  Moscow says it already runs driverless trams with passengers — if Russia can do it, so can the Bay Area, the birthplace of autonomous driving!  San Francisco may be all about the robo-cars, but Berkeley should be about the robo-trams.
    * These smaller trams would fit better into the existing urban built landscape
 
 
@@ -85,7 +85,7 @@ The University & Ferries Railroad linked downtown and the west side from 1891 to
 
 
 #### PHASE TWO
-A branch from Fourth & University to the Berkeley Marina, on its own slim bridge over the railroad and freeway, meeting the planned ferry terminal. (City Council approved the ferry terminal proposal in November 2026.)
+A branch from Fourth & University to the Berkeley Marina, on its own slim bridge over the railroad and freeway, meeting the planned ferry terminal. (City Council approved the ferry terminal's permit in November 2026.)
 
 ### Poster design
 
@@ -101,7 +101,7 @@ Some initial thoughts.
    * "We Had It in 1891. Let's Have It Again."
    * "Campus to the Bay, by Tram"
    * “Berkeley Trams”
-* Main image: a small modern tram of the size now being tested in Coventry, England.  Look up reference images.  On grassy tracks, no overhead wires, people walking and sitting at cafes, biking nearby.  San Francisco bay, East Bay hills and Campanile in the background.  A destination placard “Fourth Street”.
+* Main image: a small modern tram the size of Coventry's.  Look up reference images.  On grassy tracks, no overhead wires, people walking and sitting at cafes, biking nearby.  San Francisco bay, East Bay hills and Campanile in the background.  A destination placard “Fourth Street”.
 
 
 ### Poster style
