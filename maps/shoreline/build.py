@@ -465,7 +465,8 @@ def build(shore, surveys, sources, today):
     wide = sum(1 for d in joined if d > 20)
     print(
         f"{date}: {len(bodies)} bodies of water, {len(pier_lines)} pier lines, "
-        f"{len(joined)} loose ends joined, {wide} of them across more than 20 m, the widest {max(joined, default=0):.0f} m"
+        f"{len(joined)} loose ends joined, {wide} of them across more than 20 m, "
+        f"the widest {max(joined, default=0):.0f} m"
     )
 
 

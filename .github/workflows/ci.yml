@@ -34,5 +34,7 @@ jobs:
                   cache-dependency-path: site/package-lock.json
             # The system tools the repo's lint needs beyond npm, pinned and checksummed.
             - run: scripts/install-lint-tools.sh
+            # uv runs ruff, the Python's lint, at the version uv.lock holds.
+            - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
             - name: Check
               run: scripts/check.sh

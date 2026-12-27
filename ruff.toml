@@ -1,5 +1,0 @@
-# Ruff lints and formats the Python: the build scripts of the font, the tram and the maps, and site/render.py.
-# scripts/lint.sh runs it, and hands it the files. The rules are ruff's defaults.
-
-# As Prettier has it for the rest of the repo.
-line-length = 120

@@ -1,0 +1,28 @@
+# The Python tools the repo's lint runs, at versions held in uv.lock, so a Mac and CI lint with the same ones.
+# scripts/lint.sh runs them with `uv run`. Dependabot raises them. This is not a package, and the build scripts'
+# own packages are not here: each folder's requirements.txt lists those.
+
+[project]
+name = "eastbaytrams"
+version = "0"
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = ["ruff>=0.17.8"]
+
+[tool.uv]
+package = false
+# No version under a week old, as site/.npmrc has npm wait: a package hijacked and pulled within days never lands here.
+exclude-newer = "1 week"
+
+# Ruff lints and formats the Python: the build scripts of the font, the tram and the maps, and site/render.py.
+# scripts/lint.sh hands it the files.
+[tool.ruff]
+# Ruff refuses to run if it is older than this config was written for.
+required-version = ">=0.17.8"
+# As Prettier has it for the rest of the repo.
+line-length = 120
+
+[tool.ruff.lint]
+# Ruff's default rules, and line length: the formatter wraps code, but not a comment, a docstring or a string.
+extend-select = ["E501"]

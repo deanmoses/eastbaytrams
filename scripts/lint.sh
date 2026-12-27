@@ -9,7 +9,8 @@
 # fixes it holds safe, and shfmt over the shell scripts.
 #
 # It needs Node and site/node_modules, which scripts/check.sh installs, and five system tools:
-# `brew install actionlint gitleaks ruff shellcheck shfmt`. CI gets the same from scripts/install-lint-tools.sh.
+# `brew install actionlint gitleaks shellcheck shfmt uv`. CI gets the first four from scripts/install-lint-tools.sh
+# and uv from an action. uv runs ruff at the version uv.lock holds, so a Mac and CI lint the Python with the same one.
 
 set -uo pipefail
 
@@ -113,6 +114,10 @@ DOCS=('*.md' '*.yml' ':!site')
 SHELL_SCRIPTS=('*.sh' .githooks/pre-push)
 # Ruff is always handed its files. Left to find them, it also formats the Python in a Markdown file's code blocks.
 PYTHON=('*.py')
+# uv runs the ruff that uv.lock holds, from .venv/, which it makes on the first run and git ignores. --locked fails
+# if the lockfile no longer matches pyproject.toml. Never run another ruff over these files: a different version has
+# different default rules and may format differently.
+RUFF=(uv run --locked --quiet ruff)
 # No cache, so that no .ruff_cache/ appears in the repo. The whole run takes a fraction of a second without one.
 RUFF_OPTIONS=(--quiet --no-cache)
 
@@ -120,11 +125,11 @@ if [ "$FIX" = "1" ]; then
     echo -n "Fix: Prettier (Markdown and YAML)... "
     over_files prettier_from_site --write -- "${DOCS[@]}"
     echo -n "Fix: Python (ruff)... "
-    if require ruff; then
-        over_files ruff format "${RUFF_OPTIONS[@]}" -- "${PYTHON[@]}"
+    if require uv; then
+        over_files "${RUFF[@]}" format "${RUFF_OPTIONS[@]}" -- "${PYTHON[@]}"
         echo -n "Fix: Python, what ruff can fix safely... "
         # What is left to fix by hand, the lint below reports.
-        over_files ruff check "${RUFF_OPTIONS[@]}" --fix-only -- "${PYTHON[@]}"
+        over_files "${RUFF[@]}" check "${RUFF_OPTIONS[@]}" --fix-only -- "${PYTHON[@]}"
     fi
     echo -n "Fix: shell scripts (shfmt)... "
     if require shfmt; then
@@ -172,13 +177,13 @@ echo -n "Workflows: actions pinned to a commit... "
 over_files pinned_actions -- '.github/workflows/*.yml'
 
 echo -n "Lint: Python (ruff)... "
-if require ruff; then
-    over_files ruff check "${RUFF_OPTIONS[@]}" -- "${PYTHON[@]}"
+if require uv; then
+    over_files "${RUFF[@]}" check "${RUFF_OPTIONS[@]}" -- "${PYTHON[@]}"
 fi
 
 echo -n "Format: Python (ruff)... "
-if require ruff; then
-    over_files ruff format "${RUFF_OPTIONS[@]}" --diff -- "${PYTHON[@]}"
+if require uv; then
+    over_files "${RUFF[@]}" format "${RUFF_OPTIONS[@]}" --diff -- "${PYTHON[@]}"
 fi
 
 echo -n "Lint: shell scripts (shellcheck)... "

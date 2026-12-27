@@ -34,7 +34,8 @@ FONTS = ROOT / "fonts" / "northbrae" / "fonts"
 PICTURES = ["labels.json", "labels-1916.json"]
 # Two streets with no junction in common still count as meeting if they come this close, in metres.
 NEAR = 170
-# Water with one of these in its name is left out: the reservoirs and lakes in the hills, which only clutter. "Lk Merritt" stays.
+# Water with one of these in its name is left out: the reservoirs and lakes in the hills, which only clutter.
+# "Lk Merritt" stays.
 INLAND = ("Reservoir", "Chabot", "Don Castro", "Crk")
 # The end of a line gets a dot only if no other line comes this close, in metres.
 CLEAR = 45
@@ -69,11 +70,12 @@ COMBINED_ABOUT = (
     "street drawn once. A line's `kinds` say what ran there (tram, key for a Key Route train, sp for a Southern "
     "Pacific train). Its `evidence` lists every claim that something ran there: the kind, whether the street was "
     "read from a source, inferred from one or guessed, the source, and the date of the network that source shows. "
-    "Its `layers` say which layers of network.json claim it, and its `track_lines` are the lines of the track layer on it, "
+    "Its `layers` say which layers of network.json claim it, "
+    "and its `track_lines` are the lines of the track layer on it, "
     "each with its permanent `id`, its name and its kind; `track` repeats the names alone and will go. "
     "Its `routes` are the numbered routes that used it on the date given. "
-    "A point is where a line of track or a route really ended: `end` is the cross street or place, `track` and `routes` "
-    "say what ended there, and `last` is true where nothing drawn goes on from the point. "
+    "A point is where a line of track or a route really ended: `end` is the cross street or place, "
+    "`track` and `routes` say what ended there, and `last` is true where nothing drawn goes on from the point. "
     "The street geometry is from the US Census Bureau's TIGER/Line files."
 )
 # The layers of network.json, each a list of lines.
@@ -261,7 +263,10 @@ class Streets:
         self.cache = {}
 
     def bridge(self, links):
-        """Join the pieces of one street across short gaps, such as a square or a freeway crossing, with a straight link."""
+        """Join the pieces of one street across short gaps, such as a square or a freeway crossing.
+
+        Each gap gets a straight link.
+        """
         piece = {}
         for start in links:
             if start in piece:
@@ -321,7 +326,10 @@ class Streets:
         return hops[::-1]
 
     def meetings(self, a, b):
-        """Where two streets meet: pairs of (junction on a, junction on b). The same junction twice if they share one."""
+        """Where two streets meet: pairs of (junction on a, junction on b).
+
+        The same junction twice if they share one.
+        """
         shared = set(self.links[a]) & set(self.links[b])
         if shared:
             return [(n, n) for n in shared]
@@ -350,7 +358,8 @@ def trace(run, streets, places):
     for name in ridden:
         if name not in streets.links:
             raise ValueError(f"no street named {name!r} in data/streets.json: run fetch.py")
-    # The choices at each change of street: (junction where the old street is left, junction where the new one is joined).
+    # The choices at each change of street:
+    # (junction where the old street is left, junction where the new one is joined).
     stages = []
     for before, after in itertools.pairwise(run):
         if before in places:
@@ -657,7 +666,10 @@ def off_line(point, points):
 
 
 def beside(street, point, streets):
-    """The slope of a street where it passes nearest a point, in degrees clockwise, kept between -90 and 90 so text reads upright."""
+    """The slope of a street where it passes nearest a point, in degrees clockwise.
+
+    Kept between -90 and 90 so text reads upright.
+    """
     best = (math.inf, 0)
     for links in streets.links[street].values():
         for _, _, points in links:
@@ -681,7 +693,8 @@ def line_data(points):
 def unsupported(routes):
     """What is wrong with the evidence in a routes file, as a list of messages.
 
-    Every street a run rides needs evidence: a source from sources.json that it was read or inferred from, or the plain admission that it was guessed.
+    Every street a run rides needs evidence: a source from sources.json that it was read or inferred from, or the plain
+    admission that it was guessed.
     """
     sources = json.loads((HERE / "sources.json").read_text())["sources"]
     wrong = []

@@ -102,7 +102,8 @@ ABOUT = (
     "on its 'id', the permanent id the geometry files give it. A bus's 'share' is the part "
     "of the old line's length it runs along, and 'stretches' are the streets they share, each from one cross "
     "street to another, in the order the old line is drawn; a cross street is null where none was found near. "
-    "'ways' is 'one' where the bus uses the street in one direction only. 'service' is all-day, rush-hour, school, weekend or overnight, worked out from the timetable. "
+    "'ways' is 'one' where the bus uses the street in one direction only. "
+    "'service' is all-day, rush-hour, school, weekend or overnight, worked out from the timetable. "
     "A line no bus follows has an empty 'buses' list. 'covered' is the part of the line that at least one "
     "bus runs along. The old lines are a first reading with known gaps, so a share is of what is drawn, "
     "not of the whole line as it was."
@@ -743,7 +744,8 @@ def draw(line, entry, routes, shapes, streets):
     for street in line["streets"]:
         x, y = street["points"][len(street["points"]) // 2]
         out.append(
-            f'<text x="{(x - west) * scale + 12:.0f}" y="{(north - y) * scale:.0f}" fill="#555">{street["street"]}</text>'
+            f'<text x="{(x - west) * scale + 12:.0f}" y="{(north - y) * scale:.0f}" fill="#555">'
+            f"{street['street']}</text>"
         )
     out.append("</g>")
     y = h + 22
@@ -754,7 +756,8 @@ def draw(line, entry, routes, shapes, streets):
     for bus in entry["buses"]:
         y += 22
         out.append(
-            f'<text x="8" y="{y:.0f}" fill="{color[bus["route"]]}">{bus["route"]} {escape(routes[bus["route"]]["name"])}: '
+            f'<text x="8" y="{y:.0f}" fill="{color[bus["route"]]}">{bus["route"]} '
+            f"{escape(routes[bus['route']]['name'])}: "
             f"{bus['service']}, {bus['share']:.0%}</text>"
         )
     out.append("</svg>")
