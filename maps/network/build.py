@@ -84,8 +84,9 @@ COMBINED_ABOUT = (
     "each with its permanent `id`, its name and its kind; `track` repeats the names alone and will go. "
     "Its `routes` are the numbered routes that used it on the date given. "
     "A track line or a route there has `opened` and `closed` where a date is known for the whole of that street: "
-    "each is a list, since horse, cable and electric cars began on different days, and `when` says if a date is "
-    "`by`, `after` or `about`. Most dates are for a part of a street and are only in network.json. "
+    "each is a list, since horse, cable and electric cars began on different days, `from` on an opening names "
+    "the kind of car it took over from, and `when` says if a date is `by`, `after` or `about`. "
+    "Most dates are for a part of a street and are only in network.json. "
     "`names`, at the top, gives what each street was called then, by today's name. "
     "A point is where a line of track or a route really ended: `end` is the cross street or place, "
     "`track` and `routes` say what ended there, and `last` is true where nothing drawn goes on from the point. "
@@ -814,6 +815,11 @@ def unsupported(routes):
                 wrong.append(f"{name}: {part['part']}: a date is a year, a year and month, or a day")
             if part.get("when", WHENS[0]) not in WHENS or part.get("as", POWERS[0]) not in POWERS:
                 wrong.append(f"{name}: {part['part']}: `when` is one of {WHENS} and `as` one of {POWERS}")
+            if "from" in part and not any(
+                earlier.get("as") == part["from"] != part.get("as") and earlier["date"][:4] <= part["date"][:4]
+                for earlier in route.get("opened", [])
+            ):
+                wrong.append(f"{name}: {part['part']}: `from` needs an earlier opening of this line as {part['from']}")
             if set(part.get("streets", [])) - ridden:
                 wrong.append(f"{name}: {part['part']}: its streets are not all streets the line rides")
         for run in route["runs"]:
