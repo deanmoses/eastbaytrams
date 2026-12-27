@@ -3,11 +3,12 @@
   "out": "berkeley-oakland-1916.svg",
   "frame": [-122.325, 37.794, -122.205, 37.912],
   "width": 1200,
-  "alt": "Map of the tram and Key Route train lines in Berkeley and Oakland about 1916.",
-  "plate": {"x": 830, "y": 40, "w": 330, "h": 250},
+  "alt": "Map of the tram lines, Key Route trains and Southern Pacific trains in Berkeley and Oakland about 1916.",
+  "plate": {"x": 830, "y": 40, "w": 330, "h": 286},
   "key": [
     {"kind": "tram", "px": [860, 216], "length": 50},
-    {"kind": "train", "px": [860, 252], "length": 50}
+    {"kind": "key", "px": [860, 252], "length": 50},
+    {"kind": "sp", "px": [860, 288], "length": 50}
   ],
   "labels": [
     {"text": "TRAM LINES", "style": "Bold", "size": 40, "spacing": 0.06, "px": [995, 96], "ink": "ink"},
@@ -15,6 +16,7 @@
     {"text": "Berkeley and Oakland", "size": 19, "px": [995, 176], "ink": "ink"},
     {"text": "Trams", "size": 18, "px": [926, 222], "anchor": "start"},
     {"text": "Key Route trains", "size": 18, "px": [926, 258], "anchor": "start"},
+    {"text": "Southern Pacific trains", "size": 18, "px": [926, 294], "anchor": "start"},
 
     {"text": "ALBANY", "style": "Bold", "size": 56, "spacing": 0.25, "at": [-122.2950, 37.8880], "under": true},
     {"text": "BERKELEY", "style": "Bold", "size": 56, "spacing": 0.25, "at": [-122.2720, 37.8660], "under": true},

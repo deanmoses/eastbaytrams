@@ -3,7 +3,7 @@
 Maps of the old East Bay tram network, drawn by a script from lists of routes. There are two pictures:
 
 - `network.svg` — all 23 of the Key System's tram routes of 1932, from Richmond to Hayward, seven of them only in part.
-- `berkeley-oakland-1916.svg` — a closer picture of Berkeley and Oakland about 1916, with the tram track and the Key Route's transbay trains. The owner wants a tight, dense picture of this kind for the website's front page. It is a first reading of the 1911 and 1916 maps.
+- `berkeley-oakland-1916.svg` — a closer picture of Berkeley and Oakland about 1916, with the tram track, the Key Route's transbay trains and the Southern Pacific's electric trains. The owner wants a tight, dense picture of this kind for the website's front page. It is a first reading of the 1911, 1916 and 1927 maps.
 
 Neither is on the website yet: the owner has not approved one for the site, and both rest on readings and assumptions that each file's notes list.
 
@@ -12,7 +12,7 @@ Neither is on the website yet: the owner has not approved one for the site, and 
 ## Files
 
 - `routes.json` — the routes of 1932. Written by hand.
-- `track-1916.json` — the streets with track about 1916, in the same form. It is track, not routes: its sources do not say which numbered route ran where. Each line has a `kind`, `tram` or `train`, and a `source`. Written by hand.
+- `track-1916.json` — the streets with track about 1916, in the same form. It is track, not routes: its sources do not say which numbered route ran where. Each line has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern Pacific train) and a `source`. Written by hand.
 - `labels.json`, `labels-1916.json` — one per picture: the lettering and title plate, and also which routes file the picture is drawn from, the `frame` of the world it shows, its `width` and the file it is written `out` to. Written by hand.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `data/streets.json`, `data/water.json` — built by `fetch.py`. Never edit them by hand.
@@ -38,8 +38,9 @@ The build stops and says which run failed when two streets do not meet or a stre
 - **How it was read.** The 1911 map colors trams and Key Route trains differently and is easy to follow, so the lines were read from it. The 1916 map names every cross street but is a soft blueprint with boundary lines drawn over it; it was used for the ends of track it marks and for lines built after 1911. A line seen only on the 1911 map is assumed to have still been there in 1916.
 - **Reading the 1916 map.** A street with track is drawn as a double line, with each cross street a named stub. Single thin lines marked `S.P.Co.` are the Southern Pacific. Heavy solid and dashed lines are town boundaries, added in 1917, not track. North is to the left.
 - **Not read yet:** East Oakland, which is carried over from the 1932 list, and everything outside Berkeley and Oakland. Each line's `note` says what else was not made out.
-- **No Southern Pacific trains.** Neither map shows them as lines of their own. The 1927 map in `docs/research/network-maps.md` does.
-- **Trains are drawn in the ink color,** under the trams, with a key in the title plate.
+- **The Southern Pacific trains are from the 1927 map,** the only one that draws them. They are assumed to have run on the same streets in 1916. Only their street running in Berkeley and west Oakland is drawn: not the main line along the shore, the piers, East Oakland or Alameda.
+- **Trains are drawn in the ink color,** under the trams, with a key in the title plate: the Southern Pacific's solid, the Key Route's dashed. `STROKES` in `build.py` sets this.
+- **A street shows only one line.** Where a tram and a train shared a street, as on Shattuck Avenue and Adeline Street, the tram covers the train, and the Southern Pacific covers the Key Route. So the picture shows fewer lines than there were.
 - **Town names lie under the lines,** all the same size, inked lightly. The owner asked for one weight for every town. Names under the lines was a question the owner raised and has not yet settled. A label with `"under": true` is drawn this way.
 
 ## Decisions so far

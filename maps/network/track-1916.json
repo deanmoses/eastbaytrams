@@ -1,5 +1,5 @@
 {
-  "about": "Streets with tram or Key Route train track in Berkeley and Oakland about 1916, as lists of today's street names. This is track, not routes: the sources do not say which numbered route ran where. Each line's `source` says where it was read: `1911` is the July 1911 Gibbs & Hill map, which colors trams and Key Route trains differently; `1916` is the April 1916 system map; `1932 list` means the line was carried over from routes.json and not yet found on either map. A line read only from the 1911 map is assumed to have still been there in 1916. See docs/research/network-maps.md.",
+  "about": "Streets with tram, Key Route train or Southern Pacific train track in Berkeley and Oakland about 1916, as lists of today's street names. This is track, not routes: the sources do not say which numbered route ran where. Each line's `source` says where it was read: `1911` is the July 1911 Gibbs & Hill map, which colors trams and Key Route trains differently; `1916` is the April 1916 system map; `1927` is the May 1927 bridge report map, the only one here that draws the Southern Pacific's electric trains, which are assumed to have run on the same streets in 1916; `1932 list` means the line was carried over from routes.json and not yet found on either map. A line read only from the 1911 map is assumed to have still been there in 1916. See docs/research/network-maps.md.",
   "date": "1916",
   "places": {
     "downtown Oakland": [-122.2713, 37.8050],
@@ -83,19 +83,38 @@
               ["E 18th St", "14th Ave", "E 21st St", "25th Ave", "26th Ave", "E 27th St", "Fruitvale Ave"],
               ["International Blvd", "23rd Ave", "E 27th St"]]},
 
-    {"no": "Key Route: Piedmont line", "kind": "train", "source": "1911", "goes on at": ["Yerba Buena Avenue at Hollis Street"],
+    {"no": "Key Route: Piedmont line", "kind": "key", "source": "1911", "goes on at": ["Yerba Buena Avenue at Hollis Street"],
      "note": "West of Hollis Street the trains ran out to the ferry pier in the bay, which is not drawn.",
      "runs": [["Yerba Buena Avenue at Hollis Street", "Yerba Buena Ave", "Adeline St", "40th St", "Piedmont Ave"]]},
-    {"no": "Key Route: Berkeley line", "kind": "train", "source": "1911",
+    {"no": "Key Route: Berkeley line", "kind": "key", "source": "1911",
      "runs": [["40th St", "Adeline St", "Shattuck Ave", "University Ave"]]},
-    {"no": "Key Route: Claremont line", "kind": "train", "source": "1911",
+    {"no": "Key Route: Claremont line", "kind": "key", "source": "1911",
      "note": "Between Telegraph Avenue and Claremont Avenue the trains had their own right of way; the streets nearest it are drawn.",
      "runs": [["Adeline St", "55th St", "Telegraph Ave", "Claremont Ave", "Ashby Ave"]]},
-    {"no": "Key Route: Sacramento Street line", "kind": "train", "source": "1911, 1916", "goes on at": ["Alcatraz Ave"],
+    {"no": "Key Route: Sacramento Street line", "kind": "key", "source": "1911, 1916", "goes on at": ["Alcatraz Ave"],
      "note": "South of Alcatraz Avenue the line cut across to Adeline Street; that part and the branch to Westbrae are not drawn.",
      "runs": [["Hopkins St", "Sacramento St", "Alcatraz Ave"]]},
-    {"no": "Key Route: 22nd Street line", "kind": "train", "source": "1911", "goes on at": ["Adeline St"],
+    {"no": "Key Route: 22nd Street line", "kind": "key", "source": "1911", "goes on at": ["Adeline St"],
      "note": "22nd Street is today's West Grand Avenue. The way from the main line to 22nd Street was not made out.",
-     "runs": [["Adeline St", "Grand Ave", "Broadway"]]}
+     "runs": [["Adeline St", "Grand Ave", "Broadway"]]},
+
+    {"no": "Southern Pacific: Shattuck Avenue line", "kind": "sp", "source": "1927", "goes on at": ["Hollis St"],
+     "note": "North of Rose Street the trains ran by Henry and Sutter streets and the Northbrae tunnel to Solano Avenue. West of Hollis Street they joined the main line along the shore, which is not drawn.",
+     "runs": [["Hollis St", "Stanford Ave", "Adeline St", "Shattuck Ave", "Henry St", "Sutter St", "Solano Ave", "The Alameda"]]},
+    {"no": "Southern Pacific: California Street line", "kind": "sp", "source": "1927", "goes on at": ["Stanford Ave"],
+     "note": "At its south end the line joined the Shattuck Avenue line near Stanford Avenue; the last few blocks are not drawn. The 1927 map brings the line round from California Street to Solano Avenue near Colusa Avenue; Monterey and Colusa avenues are the streets that fit and were not read off the map by name.",
+     "runs": [["Stanford Ave", "California St", "Monterey Ave", "Colusa Ave", "Solano Ave"]]},
+    {"no": "Southern Pacific: Ninth Street line", "kind": "sp", "source": "1927", "goes on at": ["Folger Ave", "San Pablo Ave", "Harrison St"],
+     "note": "The line ran from Solano Avenue round to Ninth Street through Albany, west of San Pablo Avenue; that street was not made out and is not drawn. South of Folger Avenue it cut across to the main line at Shellmound, also not drawn.",
+     "runs": [["The Alameda", "Solano Ave", "San Pablo Ave"], ["Harrison St", "9th St", "Folger Ave"]]},
+    {"no": "Southern Pacific: Ellsworth Street line", "kind": "sp", "source": "1927", "goes on at": ["Ashby Ave"],
+     "note": "The 1927 map draws this as a Key System line; Wikimedia Commons notes that as an error. South of Ashby Avenue, where Ellsworth Street ends today, the map carries the line on a few blocks and across to Adeline Street; that part is not drawn.",
+     "runs": [["Bancroft Way", "Ellsworth St", "Ashby Ave"]]},
+    {"no": "Southern Pacific: Seventh Street line", "kind": "sp", "source": "1927", "goes on at": ["Pine St", "Fallon St"],
+     "note": "West of Pine Street the trains ran out to the Oakland pier, and east of Fallon Street along the main line to East Oakland; neither is drawn.",
+     "runs": [["Pine St", "7th St", "Fallon St"]]},
+    {"no": "Southern Pacific: 18th Street line", "kind": "sp", "source": "1927", "goes on at": ["Wood St", "San Pablo Ave"],
+     "note": "East of San Pablo Avenue the 1927 map turns the line south through downtown to the harbor; the streets were not made out and that part is not drawn.",
+     "runs": [["Wood St", "18th St", "San Pablo Ave"]]}
   ]
 }

@@ -290,6 +290,14 @@ def line_data(points):
     return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in map(xy, points))
 
 
+# How each kind of line is drawn, in the order they are laid down.
+STROKES = {
+    "sp": f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
+    "key": f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-dasharray="9 5"',
+    "tram": f'stroke="{LINE}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
+}
+
+
 def letter(label, lettering, streets, extra=""):
     """One piece of lettering from a labels file, as an SVG path."""
     x, y = label["px"] if "px" in label else xy(label["at"])
@@ -317,7 +325,7 @@ def draw(picture):
     places = {name: tuple(point) for name, point in routes["places"].items()}
     lettering = Lettering()
 
-    lines, ends, failed, trains = [], [], [], set()
+    lines, ends, failed, kinds = [], [], [], []
     for route in routes["routes"]:
         for run in route["runs"]:
             try:
@@ -326,8 +334,7 @@ def draw(picture):
                 failed.append(f"{route['no']}: {error}")
                 continue
             lines.append(points)
-            if route.get("kind") == "train":
-                trains.add(len(lines) - 1)
+            kinds.append(route.get("kind", "tram"))
             # An end gets a dot unless the route goes on from there, off this map or along a part not yet drawn.
             ends += [(len(lines) - 1, point) for point, name in ((points[0], run[0]), (points[-1], run[-1]))
                      if name not in route.get("goes on at", [])]
@@ -357,13 +364,13 @@ def draw(picture):
             out.append(letter(label, lettering, streets, f' fill-opacity="{UNDER}"'))
 
     # The lines: a paper edge underneath, so a line stays clear where it runs beside the water.
-    # Trains go under the trams, in the ink color.
+    # Trains go under the trams, in the ink color: the Southern Pacific's solid, the Key Route's dashed.
     d = "".join(line_data(points) for points in lines)
     out.append(f'<path fill="none" stroke="{PAPER}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>')
-    for color_, kind in ((INK, True), (LINE, False)):
-        d = "".join(line_data(points) for i, points in enumerate(lines) if (i in trains) == kind)
+    for kind in STROKES:
+        d = "".join(line_data(points) for points, k in zip(lines, kinds) if k == kind)
         if d:
-            out.append(f'<path fill="none" stroke="{color_}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>')
+            out.append(f'<path fill="none" {STROKES[kind]} d="{d}"/>')
 
     # A dot at each end of a line, unless another line passes through the spot.
     dots = set()
@@ -378,8 +385,7 @@ def draw(picture):
                f'fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
     for key in labels.get("key", []):
         x, y = key["px"]
-        out.append(f'<path fill="none" stroke="{INK if key["kind"] == "train" else LINE}" stroke-width="4" '
-                   f'stroke-linecap="round" d="M{x} {y}h{key["length"]}"/>')
+        out.append(f'<path fill="none" {STROKES[key["kind"]]} d="M{x} {y}h{key["length"]}"/>')
     for label in labels["labels"]:
         if not label.get("under"):
             out.append(letter(label, lettering, streets))
