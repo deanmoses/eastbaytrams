@@ -9,6 +9,7 @@ Rules for `reference/`, the photos to look at while drawing or writing. Git igno
 
 - `reference/coventry-vlr/` — the modern vehicle the campaign's tram is sized after
 - `reference/east-bay-streetcars/` — the historic East Bay system
+- `reference/east-bay-maps/` — maps of the old network, for drawing the campaign's own
 
 Each folder has its own `CLAUDE.md` saying what its photos are for.
 
