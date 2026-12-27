@@ -14,6 +14,9 @@ locals {
     { name = "eastbaytrams.org", type = "TXT", content = "v=spf1 -all" },
     { name = "*._domainkey.eastbaytrams.org", type = "TXT", content = "v=DKIM1; p=" },
     { name = "_dmarc.eastbaytrams.org", type = "TXT", content = "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s" },
+    # The domain takes no mail either. A mail server with the single dot as its name is the standard way to say so,
+    # and has a sender's server give up at once in place of retrying for days.
+    { name = "eastbaytrams.org", type = "MX", content = ".", priority = 0 },
     # www has nothing behind it: the redirect below answers at Cloudflare's edge before any server is asked. 100:: is
     # the address that discards whatever is sent to it, there because a proxied name must have a record.
     { name = "www.eastbaytrams.org", type = "AAAA", content = "100::", proxied = true },
@@ -41,6 +44,32 @@ resource "cloudflare_zone_setting" "eastbaytrams_always_use_https" {
   zone_id    = local.eastbaytrams_zone_id
   setting_id = "always_use_https"
   value      = "on"
+}
+
+# TLS 1.0 and 1.1 are refused. Every browser the site could matter to has spoken 1.2 for a decade.
+resource "cloudflare_zone_setting" "eastbaytrams_min_tls_version" {
+  zone_id    = local.eastbaytrams_zone_id
+  setting_id = "min_tls_version"
+  value      = "1.2"
+}
+
+# Every answer tells the browser to use HTTPS for this domain and its subdomains for the next six months without
+# asking first, which covers the one plain request the redirect above cannot: the first. So for as long as this is on,
+# and six months after, every name under the domain must answer over HTTPS. Preload is off: it puts the domain on a list
+# shipped inside browsers, which takes months to leave. Each answer also tells the browser to trust the content type it
+# is given, never to guess one.
+resource "cloudflare_zone_setting" "eastbaytrams_security_header" {
+  zone_id    = local.eastbaytrams_zone_id
+  setting_id = "security_header"
+  value = {
+    strict_transport_security = {
+      enabled            = true
+      max_age            = 15552000
+      include_subdomains = true
+      preload            = false
+      nosniff            = true
+    }
+  }
 }
 
 # The site has one address, the bare domain, and www sends a browser there for good, keeping the path and the query.

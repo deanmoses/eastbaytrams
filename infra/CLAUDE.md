@@ -5,14 +5,14 @@ OpenTofu config for the campaign's Cloudflare account, EastBayTrams, which holds
 ## What it manages
 
 - The DNS records of `eastbaytrams.org`, in `eastbaytrams.tf`. Add a record to `local.eastbaytrams_records`.
-- The zone's setting that redirects plain HTTP to HTTPS, in the same file.
+- The zone's transport settings, in the same file: plain HTTP redirects to HTTPS, TLS below 1.2 is refused, and every answer carries a `Strict-Transport-Security` header, which has browsers use HTTPS for the domain and its subdomains for six months. So every name added under the domain must answer over HTTPS.
 - The redirect from `www.eastbaytrams.org` to the bare domain, in the same file: a proxied `www` record with nothing behind it, and a redirect rule that answers for it at Cloudflare's edge. The site has one address, and `site/wrangler.jsonc` attaches the Worker to the bare domain only.
 
 The domain is registered with Cloudflare Registrar, which made the zone and holds its nameservers. The config names the zone by its id and never creates or destroys it. The registration itself, its renewal and its contact details are not managed here.
 
 ## Email
 
-The domain sends no mail, and its SPF, DKIM and DMARC records say so, which has receiving servers reject mail that claims to come from it. When the campaign takes a service to send or receive mail, that service's own SPF and DKIM records replace the first two. Until then, mail sent as `@eastbaytrams.org` is rejected, the campaign's own included.
+The domain sends no mail, and its SPF, DKIM and DMARC records say so, which has receiving servers reject mail that claims to come from it. It takes no mail either, which its MX record says by naming a single dot as the mail server. When the campaign takes a service to send or receive mail, that service's own SPF and DKIM records replace the first two, and its MX records replace the dot. Until then, mail sent as `@eastbaytrams.org` is rejected, the campaign's own included.
 
 ## Running it
 
