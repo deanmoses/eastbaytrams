@@ -66,7 +66,7 @@ A route has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern
 The website's code has a finder of shape faults in `data/network.geojson`, in `site/src/lib/map/`, which the map-component session wrote and owns: a sharp turn inside a stretch, a step sideways and back, a street's run of one kind shorter than 40 m, and a line that ends with no point. The owner agreed on 27 December 2026 that the finder lives there and this folder holds the list of faults let stand.
 
 - **`suspects-accepted.json`** is that list: `fault` (`turn`, `step`, `short` or `end`), `at` as longitude and latitude to four places, `street` and `kinds` for a reader, and a `reason`, never empty. A suspect is matched by its `fault` and a place within 30 m.
-- **A test in `site/` is planned to hold the two together:** it fails on a suspect with no entry, and on an entry that matches no suspect. So after a change here that mends or moves a fault, take its entry out in the same commit.
+- **A test holds the two together:** `site/src/lib/map/suspects.test.ts`, which `scripts/check.sh` runs, fails on a suspect with no entry, on an entry that matches no suspect, and on an empty `reason`. So after a change here that mends or moves a fault, take its entry out in the same commit. To see the suspects before a push, run `npm --prefix site test`, or open `/dev/suspects` in the site's dev server.
 - **It began with ten steps,** three of them the divided-street fault this file describes under "A junction is one point", and six not yet looked at, as their reasons say. Mend a fault in preference to listing it.
 
 ## Old street names
