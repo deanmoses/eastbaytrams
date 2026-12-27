@@ -1,0 +1,28 @@
+{
+  "about": "The bus operators whose routes build.py matches to the old lines, written by hand. fetch.py downloads each one's GTFS feed. 'page' is the operator's own page that offers the feed. The feed's address is either 'url', or read off the page each time with the pattern 'link', where the link carries a key that must not be written into the repo. 'terms', 'license', 'credit' and 'disclaimer' record what the operator asks of anyone who uses the data. 'school' is the range of route numbers the operator keeps for school routes, if it has one.",
+  "operators": [
+    {
+      "key": "ac-transit",
+      "name": "AC Transit",
+      "publisher": "AC Transit (Alameda-Contra Costa Transit District)",
+      "page": "https://www.actransit.org/data-api-resource-center",
+      "link": "href=\"(https?://api\\.actransit\\.org/transit/gtfs/download[^\"]*)\"",
+      "terms": "https://www.actransit.org/data-terms-and-conditions/",
+      "license": "AC Transit's Data Terms and Conditions of Use grant the right to use, reproduce and redistribute the data. The page ends with a Creative Commons Attribution 3.0 Unported notice.",
+      "credit": "Bus route data: AC Transit.",
+      "disclaimer": "AC Transit provides its data as is, with no warranty, is not responsible for its accuracy, and is not liable for any use of it.",
+      "school": [600, 699]
+    },
+    {
+      "key": "emery-go-round",
+      "name": "Emery Go-Round",
+      "publisher": "Emery Go-Round (Emeryville Transportation Management Association)",
+      "page": "https://emerygoround.com/developers/",
+      "url": "https://emerygoround.com/data/emerygoround-ca-us.zip",
+      "terms": null,
+      "license": "None stated. The Developers page offers the feed for download and gives no terms of use. The site's footer reserves all rights.",
+      "credit": "Bus route data: Emery Go-Round.",
+      "disclaimer": null
+    }
+  ]
+}

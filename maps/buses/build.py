@@ -4,7 +4,7 @@
     python3 build.py --check    also draw a picture of each line in CHECK, with its buses, into .cache/check/
 
 Reads the geometry files maps/network/ builds (the old lines, street by street) and what fetch.py keeps in
-.cache/ (AC Transit's GTFS feed and the Census street files). Run fetch.py first. Writes overlaps.json:
+.cache/ (each bus operator's GTFS feed and the Census street files). Run fetch.py first. Writes overlaps.json:
 for every old line, the bus routes that follow it, each with its share of the line's length, the
 stretches of street they share and what kind of service it is. A line no bus follows is there too,
 with an empty list.
@@ -17,6 +17,7 @@ Uses only the Python standard library.
 """
 
 import csv
+import datetime
 import itertools
 import json
 import math
@@ -28,7 +29,9 @@ from xml.sax.saxutils import escape
 
 HERE = Path(__file__).parent
 CACHE = HERE / ".cache"
-GTFS = CACHE / "gtfs"
+FEEDS = CACHE / "feeds"
+# The bus operators to match, written by hand.
+OPERATORS = json.loads((HERE / "operators.json").read_text())["operators"]
 NETWORK = HERE.parent / "network" / "data"
 # The geometry files to match, and the short name each gets in the result.
 SOURCES = {"routes": "routes.geojson", "track-1916": "track-1916.geojson"}
@@ -60,8 +63,6 @@ ALL_DAY_TRIPS = 6
 MIDDAY = (570, 870)
 # A route is overnight if most of its weekday trips start before this, in minutes after midnight: 5:00.
 NIGHT_ENDS = 300
-# AC Transit numbers its school routes in the 600s. The feed has no field that says so.
-SCHOOL = range(600, 700)
 # A cross street is named for the end of a stretch if a junction with it lies this close to the line ...
 AT_LINE = 20
 # ... and no further than this along the line from the end of the stretch, in metres.
@@ -75,10 +76,11 @@ STREET_KINDS = ("S1200", "S1400")
 M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, anywhere in the East Bay.
 M_SQUASH = math.cos(math.radians(37.8))
-WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday"]
 
 # The lines to draw for --check, by id.
 CHECK = [
+    "key-25",
+    "key-piedmont",
     "key-5",
     "key-2",
     "key-6",
@@ -95,11 +97,12 @@ CHECK = [
 
 ABOUT = (
     "Built by maps/buses/build.py: do not edit. For each old tram or train line in the geometry files of "
-    "maps/network/, the AC Transit bus routes that run along its streets today. Join a line to other files "
+    "maps/network/, the bus routes that run along its streets today, from the feeds of the operators in 'feeds'. "
+    "Show 'credit' wherever this data is shown. Join a line to other files "
     "on its 'id', the permanent id the geometry files give it. A bus's 'share' is the part "
     "of the old line's length it runs along, and 'stretches' are the streets they share, each from one cross "
     "street to another, in the order the old line is drawn; a cross street is null where none was found near. "
-    "'ways' is 'one' where the bus uses the street in one direction only. 'service' is all-day, rush-hour, school or overnight, worked out from the timetable. "
+    "'ways' is 'one' where the bus uses the street in one direction only. 'service' is all-day, rush-hour, school, weekend or overnight, worked out from the timetable. "
     "A line no bus follows has an empty 'buses' list. 'covered' is the part of the line that at least one "
     "bus runs along. The old lines are a first reading with known gaps, so a share is of what is drawn, "
     "not of the whole line as it was."
@@ -134,9 +137,14 @@ def to_segment(px, py, ax, ay, bx, by):
     return math.hypot(px - ax - t * dx, py - ay - t * dy)
 
 
-def table(name):
-    with open(GTFS / f"{name}.txt", encoding="utf-8-sig", newline="") as f:
+def table(operator, name):
+    """The rows of one table of an operator's feed."""
+    with open(FEEDS / operator["key"] / f"{name}.txt", encoding="utf-8-sig", newline="") as f:
         yield from csv.DictReader(f)
+
+
+def day(text):
+    return datetime.date(int(text[:4]), int(text[4:6]), int(text[6:]))
 
 
 def minutes(clock):
@@ -206,61 +214,123 @@ def old_lines():
 # ---------------------------------------------------------------- the buses
 
 
-def bus_routes():
-    """Every route in the feed with weekday trips: its name, its kind of service and the paths it uses."""
-    weekdays = {row["service_id"]: sum(int(row[d]) for d in WEEKDAYS) / 5 for row in table("calendar")}
-    weekend = {row["service_id"] for row in table("calendar") if row["saturday"] == "1" or row["sunday"] == "1"}
+def calendar(operator):
+    """The services of a feed that run on each date it covers, holidays and school breaks included."""
+    rows = list(table(operator, "calendar"))
+    changes = defaultdict(dict)
+    if (FEEDS / operator["key"] / "calendar_dates.txt").exists():
+        for row in table(operator, "calendar_dates"):
+            changes[day(row["date"])][row["service_id"]] = row["exception_type"] == "1"
+    first = min(day(row["start_date"]) for row in rows)
+    last = max(day(row["end_date"]) for row in rows)
+    names = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    dates = {}
+    for n in range((last - first).days + 1):
+        date = first + datetime.timedelta(days=n)
+        running = {
+            row["service_id"]
+            for row in rows
+            if row[names[date.weekday()]] == "1" and day(row["start_date"]) <= date <= day(row["end_date"])
+        }
+        for service, added in changes[date].items():
+            (running.add if added else running.discard)(service)
+        if running:
+            dates[date] = running
+    return dates
+
+
+def middle(numbers):
+    """The median of a list of numbers, taking the lower of the two middle ones."""
+    return sorted(numbers)[(len(numbers) - 1) // 2] if numbers else 0
+
+
+def bus_routes(operator):
+    """Every route of an operator that runs in a usual week: its name, its kind of service and its paths.
+
+    A route's trips are counted on every date the feed covers, and the middle count is kept: the median
+    over the Mondays to Fridays, over the Saturdays and over the Sundays. So a holiday timetable, or a service
+    that runs only some weeks, does not count for more than it is.
+    """
+    dates = calendar(operator)
     starts = {}
-    for row in table("stop_times"):
+    for row in table(operator, "stop_times"):
         t = minutes(row["departure_time"])
         if row["trip_id"] not in starts or t < starts[row["trip_id"]]:
             starts[row["trip_id"]] = t
     routes = {
         row["route_id"]: {
+            "operator": operator["name"],
             "route": row["route_short_name"],
             "name": " ".join(row["route_long_name"].split()),
-            "trips": 0.0,
-            "midday": 0.0,
-            "night": 0.0,
-            "weekend": False,
             "paths": Counter(),
         }
-        for row in table("routes")
+        for row in table(operator, "routes")
     }
-    for trip in table("trips"):
-        route, service = routes[trip["route_id"]], trip["service_id"]
-        share = weekdays.get(service, 0)
+    # For each service, each route's trips: all of them, those starting at midday and those starting at night.
+    counts = defaultdict(lambda: defaultdict(lambda: [0, 0, 0]))
+    shapes = defaultdict(Counter)
+    for trip in table(operator, "trips"):
         start = starts[trip["trip_id"]] % 1440
-        route["trips"] += share
-        route["midday"] += share * (MIDDAY[0] <= start < MIDDAY[1])
-        route["night"] += share * (start < NIGHT_ENDS)
-        route["weekend"] |= service in weekend
-        # A weekend trip counts toward its path as much as a trip that runs one weekday.
-        route["paths"][trip["shape_id"]] += share or 0.2
-    for route in routes.values():
+        count = counts[trip["service_id"]][trip["route_id"]]
+        count[0] += 1
+        count[1] += MIDDAY[0] <= start < MIDDAY[1]
+        count[2] += start < NIGHT_ENDS
+        shapes[trip["service_id"]][trip["route_id"], trip["shape_id"]] += 1
+    weekdays = [services for date, services in dates.items() if date.weekday() < 5]
+    saturdays = [services for date, services in dates.items() if date.weekday() == 5]
+    sundays = [services for date, services in dates.items() if date.weekday() == 6]
+    for services in dates.values():
+        for service in services:
+            for (route, shape), n in shapes[service].items():
+                routes[route]["paths"][operator["key"], shape] += n
+    school = range(operator["school"][0], operator["school"][1] + 1) if operator.get("school") else ()
+    for key, route in routes.items():
+
+        def usual(days, which, key=key):
+            return middle([sum(counts[service][key][which] for service in services) for services in days])
+
+        route["trips"], route["midday"], route["night"] = (usual(weekdays, which) for which in (0, 1, 2))
+        route["weekend"] = usual(saturdays, 0) > 0 or usual(sundays, 0) > 0
         number = route["route"]
         if route["midday"] >= ALL_DAY_TRIPS:
             route["service"] = "all-day"
+        elif not route["trips"]:
+            route["service"] = "weekend"
         elif route["night"] > route["trips"] / 2:
             route["service"] = "overnight"
-        elif number.isdigit() and int(number) in SCHOOL:
+        elif number.isdigit() and int(number) in school:
             route["service"] = "school"
         else:
             route["service"] = "rush-hour"
         route["transbay"] = "Transbay" in route["name"]
+        # A path counts by all the trips that use it over the dates the feed covers.
         busiest = max(route["paths"].values(), default=0)
         route["paths"] = sorted(s for s, n in route["paths"].items() if n >= RARE * busiest)
-    return {r["route"]: r for r in routes.values() if r["paths"]}
+    # A route that runs only on holidays runs on neither the usual weekday nor the usual weekend, and is left out.
+    return {r["route"]: r for r in routes.values() if r["paths"] and (r["trips"] or r["weekend"])}
+
+
+def all_bus_routes():
+    """Every operator's routes, by the name the operator gives each."""
+    routes = {}
+    for operator in OPERATORS:
+        found = bus_routes(operator)
+        if set(found) & set(routes):
+            sys.exit(f"build: two operators share a route name: {sorted(set(found) & set(routes))}")
+        routes.update(found)
+    return routes
 
 
 def paths(wanted):
-    """The points of each path in the feed that some route uses, in metres."""
+    """The points of each path that some route uses, in metres. A path is (operator's key, the feed's shape id)."""
     rows = defaultdict(list)
-    for row in table("shapes"):
-        if row["shape_id"] in wanted:
-            rows[row["shape_id"]].append(
-                (int(row["shape_pt_sequence"]), float(row["shape_pt_lon"]), float(row["shape_pt_lat"]))
-            )
+    for operator in OPERATORS:
+        for row in table(operator, "shapes"):
+            shape = (operator["key"], row["shape_id"])
+            if shape in wanted:
+                rows[shape].append(
+                    (int(row["shape_pt_sequence"]), float(row["shape_pt_lon"]), float(row["shape_pt_lat"]))
+                )
     return {shape: [metres(lon, lat) for _, lon, lat in sorted(points)] for shape, points in rows.items()}
 
 
@@ -490,7 +560,7 @@ def cross_street(street, at):
 
 def result(lines, routes):
     out = []
-    order = {"all-day": 0, "rush-hour": 1, "school": 2, "overnight": 3}
+    order = {"all-day": 0, "rush-hour": 1, "school": 2, "weekend": 3, "overnight": 4}
     for line in lines:
         length = sum(p.length for street in line["streets"] for p in street["pieces"])
         buses = []
@@ -521,6 +591,7 @@ def result(lines, routes):
             buses.append(
                 {
                     "route": number,
+                    "operator": routes[number]["operator"],
                     "service": routes[number]["service"],
                     "share": round(run / length, 3),
                     "metres": round(run),
@@ -546,28 +617,45 @@ def result(lines, routes):
     return out
 
 
+def feed_block(operator):
+    """What the result records about one operator's feed: where it came from, its terms and its dates."""
+    fetched = json.loads((FEEDS / f"{operator['key']}.json").read_text())
+    dates = calendar(operator)
+    first, last = min(dates), max(dates)
+    block = {
+        "operator": operator["name"],
+        "publisher": operator["publisher"],
+        "what": "General Transit Feed Specification (GTFS) schedule feed",
+        "page": operator["page"],
+        "terms": operator["terms"],
+        "license": operator["license"],
+        "credit": operator["credit"],
+        "disclaimer": operator["disclaimer"],
+        "version": None,
+        "valid from": first.isoformat(),
+        "valid to": last.isoformat(),
+        "file dated": fetched["file dated"],
+        "fetched": fetched["fetched"],
+    }
+    if (FEEDS / operator["key"] / "feed_info.txt").exists():
+        info = next(table(operator, "feed_info"))
+        block["version"] = info["feed_version"]
+        block["valid from"], block["valid to"] = (
+            day(info["feed_start_date"]).isoformat(),
+            day(info["feed_end_date"]).isoformat(),
+        )
+    return block
+
+
 def write(lines, routes):
-    info = next(table("feed_info"))
-    fetched = json.loads((CACHE / "gtfs.json").read_text())
     used = {bus["route"] for line in lines for bus in line["buses"]}
+    feeds = [feed_block(operator) for operator in OPERATORS]
     doc_head = {
         "about": ABOUT,
-        "feed": {
-            "publisher": "AC Transit (Alameda-Contra Costa Transit District)",
-            "what": "General Transit Feed Specification (GTFS) schedule feed",
-            "page": fetched["page"],
-            "terms": fetched["terms"],
-            "license": "AC Transit's Data Terms and Conditions of Use grant the right to use, reproduce and "
-            "redistribute the data. The page ends with a Creative Commons Attribution 3.0 Unported notice.",
-            "credit": "Bus route data: AC Transit.",
-            "disclaimer": "AC Transit provides its data as is, with no warranty, is not responsible for its "
-            "accuracy, and is not liable for any use of it.",
-            "version": info["feed_version"],
-            "valid from": f"{info['feed_start_date'][:4]}-{info['feed_start_date'][4:6]}-{info['feed_start_date'][6:]}",
-            "valid to": f"{info['feed_end_date'][:4]}-{info['feed_end_date'][4:6]}-{info['feed_end_date'][6:]}",
-            "file dated": fetched["file dated"],
-            "fetched": fetched["fetched"],
-        },
+        "credit": "Bus route data: " + " and ".join(o["name"] for o in OPERATORS) + ".",
+        # The first operator's block under its old name, for readers written when there was one operator.
+        "feed": feeds[0],
+        "feeds": feeds,
         "thresholds": {
             "near, metres": NEAR,
             "turn, degrees": TURN,
@@ -578,10 +666,11 @@ def write(lines, routes):
         },
         "bus routes": {
             n: {
+                "operator": routes[n]["operator"],
                 "name": routes[n]["name"],
                 "service": routes[n]["service"],
                 "transbay": routes[n]["transbay"],
-                "weekday trips": round(routes[n]["trips"]),
+                "weekday trips": routes[n]["trips"],
                 "weekends": routes[n]["weekend"],
             }
             for n in sorted(used)
@@ -673,10 +762,11 @@ def draw(line, entry, routes, shapes, streets):
 
 
 def main():
-    if not (GTFS / "shapes.txt").exists():
-        sys.exit("build: no feed in .cache/. Run fetch.py first.")
+    for operator in OPERATORS:
+        if not (FEEDS / operator["key"] / "shapes.txt").exists():
+            sys.exit(f"build: no feed for {operator['name']} in .cache/. Run fetch.py first.")
     lines = old_lines()
-    routes = bus_routes()
+    routes = all_bus_routes()
     shapes = paths({shape for route in routes.values() for shape in route["paths"]})
     follow(lines, routes, shapes)
     streets = census_streets(lines)
