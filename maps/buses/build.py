@@ -77,25 +77,26 @@ M_PER_DEG = 111_320
 M_SQUASH = math.cos(math.radians(37.8))
 WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday"]
 
-# The lines to draw for --check: (source, route).
+# The lines to draw for --check, by id.
 CHECK = [
-    ("routes", "5"),
-    ("routes", "2"),
-    ("routes", "6"),
-    ("routes", "CS"),
-    ("track-1916", "Southern Pacific: Ellsworth Street line"),
-    ("routes", "18"),
-    ("track-1916", "Key Route: Sacramento Street line"),
-    ("routes", "24"),
-    ("track-1916", "Alameda"),
-    ("track-1916", "East Shore and Suburban: San Pablo Avenue"),
-    ("track-1916", "East Shore and Suburban: 23rd Street"),
-    ("track-1916", "Dutton Avenue line"),
+    "key-5",
+    "key-2",
+    "key-6",
+    "key-chestnut",
+    "sp-ellsworth",
+    "key-18",
+    "key-sacramento",
+    "key-24",
+    "ot-alameda",
+    "ess-san-pablo",
+    "ess-23rd",
+    "sp-dutton",
 ]
 
 ABOUT = (
     "Built by maps/buses/build.py: do not edit. For each old tram or train line in the geometry files of "
-    "maps/network/, the AC Transit bus routes that run along its streets today. A bus's 'share' is the part "
+    "maps/network/, the AC Transit bus routes that run along its streets today. Join a line to other files "
+    "on its 'id', the permanent id the geometry files give it. A bus's 'share' is the part "
     "of the old line's length it runs along, and 'stretches' are the streets they share, each from one cross "
     "street to another, in the order the old line is drawn; a cross street is null where none was found near. "
     "'ways' is 'one' where the bus uses the street in one direction only. 'service' is all-day, rush-hour, school or overnight, worked out from the timetable. "
@@ -173,8 +174,8 @@ def cut(points):
 
 
 def old_lines():
-    """Every old line: its source, route, name, kind and streets, each street cut into pieces."""
-    lines = []
+    """Every old line: its id, source, route, name, kind and streets, each street cut into pieces."""
+    lines, ids = [], set()
     for source, file in SOURCES.items():
         geometry = json.loads((NETWORK / file).read_text())
         found = {}
@@ -183,10 +184,21 @@ def old_lines():
                 continue
             p = feature["properties"]
             line = found.setdefault(
-                p["route"], {"source": source, "route": p["route"], "name": p["name"], "kind": p["kind"], "streets": []}
+                p["id"],
+                {
+                    "id": p["id"],
+                    "source": source,
+                    "route": p["route"],
+                    "name": p["name"],
+                    "kind": p["kind"],
+                    "streets": [],
+                },
             )
             points = [metres(lon, lat) for lon, lat in feature["geometry"]["coordinates"]]
             line["streets"].append({"street": p["street"], "points": points, "pieces": cut(points)})
+        if ids & set(found):
+            sys.exit(f"build: {file} repeats an id of another geometry file: {sorted(ids & set(found))}")
+        ids |= set(found)
         lines += found.values()
     return lines
 
@@ -518,6 +530,7 @@ def result(lines, routes):
         buses.sort(key=lambda b: (order[b["service"]], -b["metres"], b["route"]))
         out.append(
             {
+                "id": line["id"],
                 "source": line["source"],
                 "route": line["route"],
                 "name": line["name"],
@@ -675,9 +688,9 @@ def main():
     print(f"{len(entries)} old lines: {most} with all-day buses along most of their length, {none} with no bus")
     if "--check" in sys.argv:
         (CACHE / "check").mkdir(exist_ok=True)
-        for k, (source, number) in enumerate(CHECK):
-            line, entry = next((l, e) for l, e in zip(lines, entries) if (l["source"], l["route"]) == (source, number))
-            file = CACHE / "check" / f"{k + 1}-{source}-{'-'.join(number.replace(':', '').split())}.svg"
+        for k, wanted in enumerate(CHECK):
+            line, entry = next((l, e) for l, e in zip(lines, entries) if l["id"] == wanted)
+            file = CACHE / "check" / f"{k + 1}-{wanted}.svg"
             file.write_text(draw(line, entry, routes, shapes, streets))
             print("drew", file.relative_to(HERE))
 

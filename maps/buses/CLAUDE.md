@@ -36,7 +36,8 @@ The Census Bureau's TIGER/Line files are public domain. They are used only to na
 
 ## The result file
 
-- **`lines`** has one entry for each old line, one to a row of the file: `source` (`routes` or `track-1916`), `route`, `name` and `kind` as in the geometry file, and the line's length in `metres`.
+- **`lines`** is a list with one entry for each old line, one to a row of the file, in the order of the geometry files. Each has an `id`, the line's permanent id from the geometry files, such as `key-6` or `sp-ellsworth`: join on it and on nothing else. `maps/network/CLAUDE.md` explains the ids. `source` (`routes` or `track-1916`), `route`, `name` and `kind` are copied from the geometry file to read, and may be reworded. `metres` is the line's length.
+- **It is a list, not an object keyed by id,** so that the order is kept and each line stays one row of the file. An id appears once: the build stops if two lines share one.
 - **`buses`** lists the bus routes that follow the line, all-day routes first, then rush-hour, school and overnight, each group longest first. It is empty for a line no bus follows.
 - **A bus** has its `route`, its `service`, its `share` of the old line's length, the same in `metres`, and `stretches`.
 - **A stretch** is one street of the old line that the bus runs along: `street`, the cross streets it runs `from` and `to` in the order the line is drawn, its `metres`, and `ways`: `both`, or `one` where the bus uses the street in one direction only, as on Bancroft Way.
