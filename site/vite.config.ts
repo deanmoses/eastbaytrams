@@ -60,16 +60,18 @@ export default defineConfig({
     ],
     resolve: {
         // What the site reads from the rest of the repo and never writes: the map data that maps/network/ builds
-        // and commits, the buses that maps/buses/ matches to the old lines, and the route pages' content.
+        // and commits, the buses that maps/buses/ matches to the old lines, the bay shore of the tram era that
+        // maps/shoreline/ builds, and the route pages' content.
         alias: {
             '#maps': path.resolve('../maps/network'),
             '#buses': path.resolve('../maps/buses'),
+            '#shore': path.resolve('../maps/shoreline'),
             '#data': path.resolve('../data'),
         },
     },
     server: {
         port: givenPort ?? 5183,
         strictPort: givenPort !== undefined,
-        fs: { allow: ['../maps/network', '../maps/buses', '../data'] },
+        fs: { allow: ['../maps/network', '../maps/buses', '../maps/shoreline', '../data'] },
     },
 });
