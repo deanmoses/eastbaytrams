@@ -64,3 +64,35 @@ Town by town, north to south: what the old trams left behind that a resident can
 The only one found is the 1991 plaque at Key Route Plaza in Oakland. None was found in the other towns.
 
 San Pablo, San Leandro and Alameda have no visible example yet.
+
+## First and last tram, city by city
+
+For the website's city pages, which take them from `data/cities.json`. A city is today's city limits. Each date is one already in `line-dates.md` or `line-dates-evidence.md`, which give the source for it, unless a source is named here. A tram here is any car on street rails: horse, cable or electric. The Key Route's and the Southern Pacific's trains are not counted.
+
+| City        | First                                                                                          | Last                                                                                          |
+| ----------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Richmond    | 28 July 1904, Macdonald Avenue                                                                 | November 1933, with San Pablo Avenue north of Ashby Avenue                                    |
+| San Pablo   | February 1906, the line by 23rd Street and Market Avenue to Church Lane                        | 1 August 1932, the same line                                                                  |
+| El Cerrito  | 1905, the line from Richmond to the county line: 29 April or October                           | November 1933                                                                                 |
+| Albany      | By about 1906, when cars from Oakland ended at the county line. First day not found            | November 1933                                                                                 |
+| Berkeley    | 1873, the Telegraph Avenue horse cars reach the university                                     | November 1948                                                                                 |
+| Emeryville  | By 19 November 1886, the San Pablo Avenue cable line. Horse cars came before it; day not found | November 1948                                                                                 |
+| Oakland     | 1869, horse cars on Telegraph Avenue and Broadway                                              | November 1948                                                                                 |
+| Piedmont    | August 1890, the cable line up Oakland Avenue: 1, 17 or 20 August                              | June 1948                                                                                     |
+| Alameda     | 1875, horse cars on Santa Clara Avenue, from one web page. Electric 7 May 1893                 | 2 May 1933, when the Park Street bridge closed to heavy vehicles                              |
+| San Leandro | 7 May 1892                                                                                     | 1936, cut back to Durant Avenue, from Hanson alone. San Leandro to Hayward went 10 March 1935 |
+| Hayward     | 7 May 1892                                                                                     | 10 March 1935                                                                                 |
+
+What these rest on, and where they are weak:
+
+- **The closings of 1933 in the north** are one event: buses on San Pablo Avenue north of Ashby Avenue. It is taken as the last tram in Richmond, El Cerrito and Albany. The closing days of Richmond's Ohio Street, Stege and Pullman lines were not found, so a Richmond line could have run later. Wikipedia says the East Shore and Suburban's last line went to buses in November 1933.
+- **San Pablo's dates** are of the one line known to have entered the town, from the El Cerrito chronology. The Grand Canyon Park line ran north on San Pablo Avenue from Macdonald Avenue from June 1909 and was cut back on 1 February 1928. Whether it lay inside today's San Pablo was not checked.
+- **Albany's first tram** was not found. The city's own history page says nothing of trams. The El Cerrito Historical Society has cars from Oakland ending at the county line about 1906, and electric cars ran from San Pablo Avenue along University Avenue by 7 May 1903, so the track north of University Avenue was laid between those.
+- **Piedmont's first** assumes the upper end of Oakland Avenue, where the cable line ran in 1890, is inside today's Piedmont. The source says the line ran "to Piedmont".
+- **Berkeley's first** assumes the university's campus of 1873 is inside today's Berkeley, as it is.
+- **Looked for in December 2026 and not found:** anything left to see in San Pablo or San Leandro. The Hayward line's shops and powerhouse were at Elmhurst, in Oakland.
+
+## More to see, found later
+
+- **Oakland: a car barn.** "An old streetcar barn that dates to the 1890s", "a single story of brick", stands "near the intersection of Adeline Avenue and Martin Luther King Jr. Way in Oakland". Source: [UC Berkeley Graduate School of Journalism](https://projects.journalism.berkeley.edu/actransit/conis_feature.html). It does not say what the building is now. The same article says steel streetcar poles "still line parts of Telegraph and San Pablo Avenues", without saying where; it is undated, so check before repeating either.
+- **El Cerrito: a marker.** The Historical Marker Database lists one titled "Streetcars in El Cerrito" at San Pablo and Potrero avenues, as [marker 94194](https://www.hmdb.org/m.asp?m=94194). The page refused to load, so its words and whether it still stands are not known. Not in `data/remnants.json` until read.

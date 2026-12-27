@@ -178,6 +178,21 @@
             ]
         },
         {
+            "id": "adeline-car-barn",
+            "town": "Oakland",
+            "name": "The car barn off Martin Luther King Jr. Way",
+            "where": "Near Adeline Street and Martin Luther King Jr. Way",
+            "text": [
+                "A single story of brick among the houses is a tram barn that dates to the 1890s."
+            ],
+            "sources": [
+                {
+                    "title": "UC Berkeley Graduate School of Journalism, From Horses to Hybrid",
+                    "url": "https://projects.journalism.berkeley.edu/actransit/conis_feature.html"
+                }
+            ]
+        },
+        {
             "id": "oakland-stairs",
             "town": "Oakland",
             "name": "Stairs and paths",

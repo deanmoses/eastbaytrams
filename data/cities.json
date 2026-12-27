@@ -4,21 +4,58 @@
         {
             "name": "Richmond",
             "slug": "richmond",
+            "first": {
+                "date": "1904-07-28",
+                "what": "The East Shore and Suburban Railway opened along Macdonald Avenue, joining the old town of Richmond and the new.",
+                "source": {
+                    "title": "Oakland Tribune, July 29, 1904",
+                    "url": "https://archive.org/details/oakland-tribune-1904-07-29"
+                }
+            },
+            "last": {
+                "date": "1933-11",
+                "what": "Buses replaced the trams on San Pablo Avenue north of Ashby Avenue, all the way to Richmond.",
+                "source": {
+                    "title": "Richmond Record-Herald, November 7, 1933",
+                    "url": "https://archive.org/details/cric_006542"
+                }
+            },
             "history": [
-                "The East Shore and Suburban Railway began running trams on July 28, 1904. Its last line went over to buses in November 1933."
+                "The East Shore and Suburban Railway began running trams on July 28, 1904. Its last line went over to buses in November 1933.",
+                "From January 1943 to September 1945 the Key System's Shipyard Railway carried workers between Oakland and the Kaiser shipyards in Richmond."
             ],
             "sources": [
                 {
                     "title": "Wikipedia, East Shore and Suburban Railway",
                     "url": "https://en.wikipedia.org/wiki/East_Shore_and_Suburban_Railway"
+                },
+                {
+                    "title": "Western Railway Museum, Key System 561",
+                    "url": "https://www.wrm.org/visit/car-roster/passenger-cars/interurban/item/66-key-system-561"
                 }
             ]
         },
         {
             "name": "San Pablo",
             "slug": "san-pablo",
+            "first": {
+                "date": "1906-02",
+                "what": "The East Shore and Suburban Railway opened a line to San Pablo, north from Macdonald Avenue on 23rd Street and east on Market Avenue to Church Lane.",
+                "source": {
+                    "title": "El Cerrito Historical Society, East Shore and Suburban Railway chronology",
+                    "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+                }
+            },
+            "last": {
+                "date": "1932-08-01",
+                "what": "The line to San Pablo by 23rd Street closed.",
+                "source": {
+                    "title": "El Cerrito Historical Society, East Shore and Suburban Railway chronology",
+                    "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+                }
+            },
             "history": [
-                "The East Shore and Suburban Railway ran its trams in Richmond, San Pablo and El Cerrito."
+                "The East Shore and Suburban Railway ran trams in Richmond, San Pablo and El Cerrito."
             ],
             "sources": [
                 {
@@ -30,6 +67,22 @@
         {
             "name": "El Cerrito",
             "slug": "el-cerrito",
+            "first": {
+                "date": "1905",
+                "what": "The East Shore and Suburban Railway's line from Richmond reached the county line at Cerrito Creek. One source gives April 29 and another October.",
+                "source": {
+                    "title": "El Cerrito Historical Society, East Shore and Suburban Railway chronology",
+                    "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+                }
+            },
+            "last": {
+                "date": "1933-11",
+                "what": "Buses replaced the trams on San Pablo Avenue north of Ashby Avenue, all the way to Richmond.",
+                "source": {
+                    "title": "Richmond Record-Herald, November 7, 1933",
+                    "url": "https://archive.org/details/cric_006542"
+                }
+            },
             "history": [
                 "About 1906 the trams from Oakland stopped at a small building at County Line, on San Pablo Avenue at Cerrito Creek, where the track ended. Riders walked to the far side of it, where another car waited to take them on to Richmond. The creek is still the county line.",
                 "Stege Junction, at San Pablo and Potrero avenues, is where the line to Stege left the main line."
@@ -47,11 +100,44 @@
         },
         {
             "name": "Albany",
-            "slug": "albany"
+            "slug": "albany",
+            "first": {
+                "date": "1906",
+                "when": "by",
+                "what": "Trams from Oakland were running up San Pablo Avenue to the end of their track at the county line, Albany's northern edge. The day they first ran was not found.",
+                "source": {
+                    "title": "El Cerrito Historical Society, County Line",
+                    "url": "https://www.elcerritohistoricalsociety.org/countyline"
+                }
+            },
+            "last": {
+                "date": "1933-11",
+                "what": "Buses replaced the trams on San Pablo Avenue north of Ashby Avenue, all the way to Richmond.",
+                "source": {
+                    "title": "Richmond Record-Herald, November 7, 1933",
+                    "url": "https://archive.org/details/cric_006542"
+                }
+            }
         },
         {
             "name": "Berkeley",
             "slug": "berkeley",
+            "first": {
+                "date": "1873",
+                "what": "The horse car line on Telegraph Avenue from Oakland was extended to the university campus.",
+                "source": {
+                    "title": "Wikipedia, Oakland Railroad Company",
+                    "url": "https://en.wikipedia.org/wiki/Oakland_Railroad_Company"
+                }
+            },
+            "last": {
+                "date": "1948-11",
+                "what": "The last trams of the East Bay ran on the evening of Saturday, November 27, and buses took over the next day.",
+                "source": {
+                    "title": "The Western Railroader, November 1948",
+                    "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1"
+                }
+            },
             "history": [
                 "The Claremont, University and Ferries Railroad, a narrow-gauge horse car line, opened in May 1891. It ran from Center Street and Shattuck Avenue to Fourth and Delaware streets, by way of Addison Street, Sacramento Street and University Avenue.",
                 "The electric line from Oakland up Grove Street, now Martin Luther King Jr. Way, began running to Berkeley on May 12, 1891."
@@ -70,6 +156,23 @@
         {
             "name": "Emeryville",
             "slug": "emeryville",
+            "first": {
+                "date": "1886-11-19",
+                "when": "by",
+                "what": "A cable car line opened along San Pablo Avenue from Oakland to Emeryville.",
+                "source": {
+                    "title": "Wikipedia, Oakland Cable Railway",
+                    "url": "https://en.wikipedia.org/wiki/Oakland_Cable_Railway"
+                }
+            },
+            "last": {
+                "date": "1948-11",
+                "what": "The last trams of the East Bay ran on the evening of Saturday, November 27, and buses took over the next day.",
+                "source": {
+                    "title": "The Western Railroader, November 1948",
+                    "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1"
+                }
+            },
             "history": [
                 "The Key System's main shops were built in 1905 on land bounded by Yerba Buena Avenue, Watts Street and Hollis Street, about two thirds of it in Emeryville and a third in Oakland. The shops built the company's own cars. They have been demolished."
             ],
@@ -83,6 +186,22 @@
         {
             "name": "Oakland",
             "slug": "oakland",
+            "first": {
+                "date": "1869",
+                "what": "A horse car began carrying passengers along Telegraph Avenue and Broadway.",
+                "source": {
+                    "title": "Wikipedia, Oakland Railroad Company",
+                    "url": "https://en.wikipedia.org/wiki/Oakland_Railroad_Company"
+                }
+            },
+            "last": {
+                "date": "1948-11",
+                "what": "The last trams of the East Bay ran on the evening of Saturday, November 27, and buses took over the next day.",
+                "source": {
+                    "title": "The Western Railroader, November 1948",
+                    "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1"
+                }
+            },
             "history": [
                 "Public transit in the East Bay began here in 1869, when a horse-drawn rail car began carrying passengers along Telegraph Avenue and Broadway.",
                 "The electric line up Grove Street, now Martin Luther King Jr. Way, to Berkeley began running on May 12, 1891.",
@@ -111,6 +230,22 @@
         {
             "name": "Piedmont",
             "slug": "piedmont",
+            "first": {
+                "date": "1890-08",
+                "what": "The Piedmont Cable Company's cable cars began running up Oakland Avenue to Piedmont. Sources give August 1, 17 and 20.",
+                "source": {
+                    "title": "Oakland LocalWiki, Piedmont Consolidated Cable Company",
+                    "url": "https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company"
+                }
+            },
+            "last": {
+                "date": "1948-06",
+                "what": "Buses replaced the tram lines to Piedmont. They were announced for June 20, and other sources give later days that month.",
+                "source": {
+                    "title": "The Western Railroader, June 1948",
+                    "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8"
+                }
+            },
             "history": [
                 "A city document says that Piedmont began as a streetcar suburb. Buses replaced its tram lines in June 1948."
             ],
@@ -124,6 +259,22 @@
         {
             "name": "Alameda",
             "slug": "alameda",
+            "first": {
+                "date": "1875",
+                "what": "Horse cars began running on Santa Clara Avenue, by the one source found. Electric trams followed on May 7, 1893.",
+                "source": {
+                    "title": "chicagorailfan.com, Oakland Transit Routes",
+                    "url": "https://chicagorailfan.com/bcoakrte.html"
+                }
+            },
+            "last": {
+                "date": "1933-05-02",
+                "what": "The Park Street bridge was closed to heavy vehicles, and the trams across it to Alameda stopped.",
+                "source": {
+                    "title": "California Railroad Commission, decision 26059 of June 12, 1933",
+                    "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D25901_to_D40599/D26059_19330612_A18915.pdf"
+                }
+            },
             "history": [
                 "On May 6, 1893 the Alameda, Oakland and Piedmont Electric Railway began running an electric tram line between Oakland and Alameda. It ran on Park Street, Santa Clara Avenue and Webster Street.",
                 "From 1911 the Southern Pacific's red electric trains ran on Encinal, Central and Lincoln avenues and Fernside Boulevard."
@@ -142,13 +293,34 @@
         {
             "name": "San Leandro",
             "slug": "san-leandro",
+            "first": {
+                "date": "1892-05-07",
+                "what": "The Oakland, San Leandro and Haywards Electric Railway opened, from Hayward through San Leandro to East Oakland.",
+                "source": {
+                    "title": "Erle C. Hanson, History of the Oakland, San Leandro and Haywards Electric Railway, The Western Railroader, May 1958",
+                    "url": "https://archive.org/details/wr-1958-05"
+                }
+            },
+            "last": {
+                "date": "1936",
+                "what": "The line was cut back to Durant Avenue, on the Oakland side of the city line. Only one history gives this, and it gives no day.",
+                "source": {
+                    "title": "Erle C. Hanson, History of the Oakland, San Leandro and Haywards Electric Railway, The Western Railroader, May 1958",
+                    "url": "https://archive.org/details/wr-1958-05"
+                }
+            },
             "history": [
-                "The electric line of 1892 from Oakland to Hayward ran through San Leandro, and stopped at the Estudillo Hotel."
+                "The electric line of 1892 from Oakland to Hayward ran through San Leandro, and stopped at the Estudillo Hotel.",
+                "Trams stopped running between San Leandro and Hayward on March 10, 1935, when buses began. For a time after that they still came from Oakland as far as Dutton Avenue."
             ],
             "sources": [
                 {
                     "title": "Hayward Area Historical Society, History of the Electric Railway",
                     "url": "https://www.haywardareahistory.org/history-of-the-electric-railway"
+                },
+                {
+                    "title": "East Bay Labor Journal, March 8, 1935",
+                    "url": "https://archive.org/details/csfst_000789"
                 }
             ]
         },
