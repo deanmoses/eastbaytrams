@@ -136,7 +136,7 @@
       "kind": "area",
       "census": "Univ of California",
       "near": [-122.259, 37.872],
-      "label": [-122.2522, 37.8722]
+      "label": [-122.2538, 37.8722]
     },
     { "name": "Tilden Park", "kind": "area", "census": "Tilden Regional Pk", "near": [-122.245, 37.895] },
     {
@@ -170,6 +170,13 @@
       "road": "I- 80",
       "box": [-122.3595, 37.805, -122.318, 37.83],
       "note": "The east span and its landing: Interstate 80 from the tunnel on Yerba Buena Island to the toll plaza in Oakland, one roadway of the two"
+    },
+    {
+      "name": "Downtown Richmond",
+      "kind": "point",
+      "where": ["Macdonald Ave", "Harbour Way"],
+      "near": [-122.3601, 37.9357],
+      "place": "below"
     },
     {
       "name": "Downtown Oakland",

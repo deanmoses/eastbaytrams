@@ -55,6 +55,7 @@ A name in the list is matched without a compass letter before or after it, so `G
 | Mountain View Cemetery, Mills College, Oakland Airport            | area  | The same                                                                            |
 | Treasure Island, Yerba Buena Island                               | area  | The same                                                                            |
 | Bay Bridge                                                        | line  | Interstate 80 in the roads, from the tunnel on Yerba Buena Island to the toll plaza |
+| Downtown Richmond                                                 | point | Where Macdonald Avenue meets Harbour Way in the roads                               |
 | Downtown Oakland                                                  | point | Where Broadway meets 14th Street in the roads                                       |
 | Downtown Berkeley                                                 | point | Where Shattuck Avenue meets Center Street in the roads                              |
 | Grizzly Peak, Round Top, Redwood Peak, Albany Hill                | point | The Census's point landmarks                                                        |

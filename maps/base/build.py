@@ -147,6 +147,18 @@ def length(points):
     return sum(distance(a, b) for a, b in pairwise(points))
 
 
+def halfway(points):
+    """The point half way along a line."""
+    left = length(points) / 2
+    for a, b in pairwise(points):
+        step = distance(a, b)
+        if step >= left:
+            t = left / step
+            return a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])
+        left -= step
+    return points[-1]
+
+
 def within(p, box):
     return box[0] <= p[0] <= box[2] and box[1] <= p[1] <= box[3]
 
@@ -535,7 +547,7 @@ def picture(path, frame, title, found, marks, water, names):
                 out.append(text(m.get("label", middle), words, 13, dy=14 * i - 7 * (len(lines) - 1)))
         elif m["kind"] == "line" and touches(m["points"], frame):
             out.append(f'<path fill="none" stroke="{INK}" stroke-width="3" d="{line_path(m["points"])}"/>')
-            out.append(text(m["points"][len(m["points"]) // 2], m["name"], 13, dy=-8))
+            out.append(text(halfway(m["points"]), m["name"], 13, dy=-8))
         elif m["kind"] == "point" and within(m["at"], frame):
             x, y = xy(m["at"])
             out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="4" fill="{INK}"/>')
