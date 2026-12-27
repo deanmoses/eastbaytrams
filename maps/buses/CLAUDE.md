@@ -71,13 +71,16 @@ On 27 December 2026 eight lines were drawn and looked at: Telegraph (1932 route 
 - **A gap can be real.** Route 6 leaves Telegraph Avenue between 16th and 20th streets, and the San Pablo routes leave San Pablo Avenue at 20th Street for Broadway.
 - **A long line lists many buses.** A route that ran down Broadway through downtown Oakland shares it with twenty bus routes, each for a small share. Sort or filter by `share` to find the bus that is the line's successor.
 
+After the track layer grew to take in Richmond, Alameda and the Hayward line, three of the new lines were drawn and looked at the same day: Alameda, and the East Shore and Suburban's San Pablo Avenue and 23rd Street lines. They matched as they should: on the Alameda line the buses follow Webster Street and Santa Clara Avenue, none runs on San Jose Avenue, and only a short stretch of High Street is shared.
+
 ## Known weaknesses
 
-- **Only AC Transit.** Other operators' buses are not matched: the Emery Go-Round in Emeryville, the university's shuttles in Berkeley, WestCAT north of Richmond. A line with no bus here may have one of theirs. Park Avenue in Emeryville is the one to check first.
+- **Only AC Transit.** Other operators' buses are not matched: the Emery Go-Round in Emeryville, the university's shuttles in Berkeley, WestCAT north of Richmond. A line with no bus here may have one of theirs. Park Avenue in Emeryville is the one to check first. The old lines stop at Church Lane in San Pablo, south of WestCAT's area, so WestCAT matters little as they are drawn now.
 - **A share is of what is drawn.** The old lines are a first reading with ends not drawn and streets assumed, listed in `maps/network/CLAUDE.md`. A bus's share is of the drawn line, not of the line as it was.
 - **Today's streets, not yesterday's.** Where a street was moved or cut since, as by a freeway, the old line is drawn on today's street and so is the bus.
 - **Running along is not stopping.** A transbay or limited route that runs down the street but stops rarely still counts in full.
 - **One direction counts.** A stretch a bus uses one way only counts toward its share. `ways` says so.
+- **`both` can hide a split.** A stretch is `both` when the bus runs each way along half of it. On 23rd Street in Richmond route 74 runs one way on a parallel street for the southern part, and the stretch still reads `both`.
 - **Short stubs.** A stretch can be a few tens of metres long where it is the tail of a longer shared run round a corner. Its `from` and `to` may then be the same street.
 - **Cross streets are the nearest found.** They come from the Census files within 150 m along the line, so a stretch may start a short block before or after the street named. A few are `null`, and a few carry Census oddities such as `Virginia St Exd`.
 - **Trip counts ignore holidays.** They come from the feed's weekly calendar, not its list of exception dates.

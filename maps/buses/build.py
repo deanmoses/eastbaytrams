@@ -80,6 +80,8 @@ CHECK = [
     ("routes", "5"), ("routes", "2"), ("routes", "6"), ("routes", "CS"),
     ("track-1916", "Southern Pacific: Ellsworth Street line"), ("routes", "18"),
     ("track-1916", "Key Route: Sacramento Street line"), ("routes", "24"),
+    ("track-1916", "Alameda"), ("track-1916", "East Shore and Suburban: San Pablo Avenue"),
+    ("track-1916", "East Shore and Suburban: 23rd Street"), ("track-1916", "Dutton Avenue line"),
 ]
 
 ABOUT = (
