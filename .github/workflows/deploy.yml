@@ -52,6 +52,9 @@ jobs:
               working-directory: site
               env:
                   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  # site/.npmrc has npm pick no version under 7 days old, which would refuse a Wrangler pinned sooner
+                  # than that. The pin above is the choice here, so the wait is off for this one command.
+                  NPM_CONFIG_MIN_RELEASE_AGE: '0'
                   WRANGLER_SEND_METRICS: 'false'
                   WRANGLER_HIDE_BANNER: 'true'
                   TARGET: ${{ github.sha }}
