@@ -15,20 +15,16 @@ The overall goal is to build interest in and support for East Bay Trams.  Method
 
 ## Feature ideas
 
-### Street lookup
+Roughly in implementation order, at least the first ones.
 
-**"Were there any trams near my street?"** An address lookup against the route data.  Shows you close routes.  Maybe it shows a map of the area around your address within walking distance.
+### Network map
 
-- **Streets and intersections work too.** Allow inputting streets without numbers and intersections, such as "Dwight and College".
-- **No address in the URL.** A shareable link containing someone's home address is a privacy problem.  So we obfuscate addresses or translate to GPS coords or something.  I don't see GPS coords as a privacy issue, you are sharing a map that obviously has a centerpoint; you're calling attention to that specific location.
+A Svelte component that draws the old network from the route data. It is not a page of its own. Every page uses it to show its own part, such as a route or a city, lit up within the whole network.
 
-### Network over time
-
-Grab a year slider and watch the routes grow and shrink, in Berkeley, in Oakland or over the whole East Bay.
-
-### City pages
-
-A page for each city.  Berkeley, Oakland, San Leandro and the rest.
+- **It takes what to light up and what area to frame.**
+- **It draws SVG.** Pages are built ahead of time, so the finished map is in the HTML and shows without JavaScript.
+- **The same component draws in the browser** for the features that need it, such as street lookup and the year slider.
+- **The whole network with nothing lit up** goes on an existing page, such as the front page or the Key System's page.
 
 ### Route pages
 
@@ -40,6 +36,10 @@ A page for each old streetcar route, with historical photos and generated maps.
 - **Which bus runs the same streets now.** "The bus you ride is this tram's ghost".
 - **To answer:** routes changed over time: the 31 on Alcatraz became the G, then the K. Is a page "route 6 as of 1932", or the College Avenue line across its whole life?
 
+### City pages
+
+A page for each city.  Berkeley, Oakland, San Leandro and the rest.
+
 ### System pages
 
 A page for each old train system, such as:
@@ -48,6 +48,21 @@ A page for each old train system, such as:
 - Southern Pacific's red trains
 - Richmond's East Shore and Suburban
 
+### Street lookup
+
+**"Were there any trams near my street?"** An address lookup against the route data.  Shows you close routes.  Maybe it shows a map of the area around your address within walking distance.
+
+- **Streets and intersections work too.** Allow inputting streets without numbers and intersections, such as "Dwight and College".
+- **No address in the URL.** A shareable link containing someone's home address is a privacy problem.  So we obfuscate addresses or translate to GPS coords or something.  I don't see GPS coords as a privacy issue, you are sharing a map that obviously has a centerpoint; you're calling attention to that specific location.
+
+### Network over time
+
+Grab a year slider and watch the routes grow and shrink, in Berkeley, in Oakland or over the whole East Bay.
+
+### Remnants pages
+
+Pages explaining interesting remnants, such as why a street is oddly wide, or why a median exists. One page per remnant. Then-and-now pairs are very shareable.
+
 ### Neighborhood pages
 
 Pages for neighborhoods that the trams built: Elmwood, Rockridge, Temescal, etc.
@@ -55,10 +70,6 @@ Pages for neighborhoods that the trams built: Elmwood, Rockridge, Temescal, etc.
 ### Berkeley ferry terminal page
 
 A page on Berkeley's proposed ferry terminal. For someone searching for news of it: the old ferry and the trams that served it.
-
-### Remnants pages
-
-Pages explaining interesting remnants, such as why a street is oddly wide, or why a median exists. One page per remnant. Then-and-now pairs are very shareable.
 
 ## Principles
 
@@ -79,3 +90,21 @@ Pages explaining interesting remnants, such as why a street is oddly wide, or wh
 - **Version 1 needs one date,** not many.
 - **The data set is public,** and goes on sites that host public data sets.
 - If we're using Svelte for this, which I'd like to if it makes sense, then we'd generate these as static pages.  Except how does search work?  Or should we look at SSR?  Not sure how that works on Cloudflare.
+
+## Build strategy
+
+The repo's builds are in Python today. The builds that feed the website move to JavaScript, so the build and the browser share one set of code. The rest stay in Python. Built files are committed, so the website's build never has to run a Python build.
+
+| Build | Now | Plan | Why |
+|---|---|---|---|
+| Website pages, `site/` | Hand-written HTML | SvelteKit, every page built to a plain file | The pages are driven by data, and the Worker stays without code |
+| Map geometry, `maps/network/build.py` and `fetch.py` | Python, standard library | Move to JavaScript | Street lookup and the year slider need the same geometry code in the browser |
+| Map drawing, `maps/network/build.py` | Python and `fonttools`, writes `network.svg` | Becomes the network map component | One drawing for every page and for the browser |
+| Site assets, `site/build.py` | Python, standard library | Fold into the SvelteKit build | It only copies the colors, fonts and tram drawings into the site |
+| Site pictures, `site/render.py` | Python, drives Chrome on a Mac | Move to JavaScript | It could then run in CI, and each page could get its own link-preview picture |
+| Tram, `models/tram_car/build.py` | Python, standard library | Not decided | The tram's shape is defined twice, in this build and in the 3D viewer's JavaScript. A move could leave one definition |
+| Font, `fonts/northbrae/` | Python with `fonttools`, `shapely` and `numpy` | Stays in Python. The owner decided this on 27 December 2026 | `fonttools` is the standard tool for building a font, a rewrite risks changing every letter, and the font is no part of the website's build |
+
+- **Move one build at a time,** as the feature that needs it comes up.
+- **The committed output is the test.** A build moved to JavaScript must first write the same files the Python build wrote.
+- **Each folder's `CLAUDE.md` says how its build runs.** Update it in the same change that moves the build.
