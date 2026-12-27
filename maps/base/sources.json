@@ -1,0 +1,23 @@
+{
+  "census-roads": {
+    "title": "TIGER/Line 2024, all roads, for Alameda, Contra Costa, San Francisco and San Mateo counties",
+    "maker": "US Census Bureau",
+    "shows": "Today's streets, as the Census held them at the start of 2024",
+    "address": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/",
+    "rights": "Public domain: a work of the US government"
+  },
+  "census-arealm": {
+    "title": "TIGER/Line 2024, area landmarks, for California",
+    "maker": "US Census Bureau",
+    "shows": "The outlines of campuses, parks, cemeteries, airports and islands",
+    "address": "https://www2.census.gov/geo/tiger/TIGER2024/AREALM/",
+    "rights": "Public domain: a work of the US government"
+  },
+  "census-pointlm": {
+    "title": "TIGER/Line 2024, point landmarks, for California",
+    "maker": "US Census Bureau",
+    "shows": "Named points, among them the summits of the hills",
+    "address": "https://www2.census.gov/geo/tiger/TIGER2024/POINTLM/",
+    "rights": "Public domain: a work of the US government"
+  }
+}

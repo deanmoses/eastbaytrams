@@ -1,0 +1,111 @@
+# The base map
+
+Today's East Bay as data, for the website's map to draw faintly under the old tram lines: the streets, and a few places a local knows at a glance. Bare lines on blank paper do not look like the East Bay; the grid and the landmarks are what make a map of it recognizable. This folder makes the data only. Drawing it is the work of the map component in `site/src/lib/map/`, which does not read it yet.
+
+The water is not here. Today's is in `maps/network/data/water.json` and the tram era's in `maps/shoreline/`.
+
+## Files
+
+- `base.json` — which streets are major, and which landmarks are kept. Written by hand.
+- `sources.json` — the sources, by id: title, maker, address and rights. Written by hand.
+- `build.py` — downloads the Census files and writes everything below. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
+- `data/streets.json` — built. A list of lines, each `{"class", "name", "points"}`: `class` is `freeway`, `major` or `minor`, `name` is the Census's name for the street, and `points` is longitude and latitude to five decimal places. Sorted by class, then name. One line of the file is one line on the map.
+- `data/landmarks.json` — built. A list of places, each with a `name`, a `kind` and a `source`, an id in `sources.json`. An `area` has a `ring` of points, a `line` has `points` and a `point` has `at`. A few have a `note`.
+- `base.svg`, `base-berkeley-oakland.svg` — built. Two pictures of the streets and landmarks over today's water: the whole frame, and Berkeley, Emeryville and Oakland with each major street's name on it. They are for checking, not for the website.
+
+Never edit a built file by hand. To rebuild: `python3 build.py`. It takes a few seconds once the downloads are cached, and prints the sizes below. No check rebuilds these files, so after changing `base.json` or `build.py`, rebuild, look at the pictures and commit everything. `qlmanage -t -s 1800 -o . file.svg` turns a picture into a PNG on a Mac, but crops it to a square.
+
+## The frame
+
+Everything is cut to the frame of the network map, `FRAME` in `build.py`: 122.4 to 122.062 west, 37.652 to 37.957 north. A street that crosses the edge is cut there. A landmark's ring is not cut. The part the website shows closest is `CLOSE`, Berkeley, Emeryville and Oakland, and the build reports sizes for it too.
+
+## The source
+
+All of it is the US Census Bureau's TIGER/Line files of 2024, the same source `maps/network/fetch.py` traces the old lines along, so a tram line lies on the street under it. They are a work of the US government, so in the public domain, and the data here is covered by the repo's CC0 like the other map data. `sources.json` has the addresses.
+
+The streets come from the roads layer, which has one line for each name of each road, where `maps/network/` uses the edges layer, which has one for each block. The roads of San Francisco and San Mateo counties are read too, because the frame's west edge takes in a strip of their shore, Treasure Island and the west half of the Bay Bridge.
+
+## How the streets are made
+
+1. **Three kinds of road are kept:** the Census's primary roads, secondary roads, and local streets. Ramps, alleys, private roads, service drives, paths and carpool lanes are left out, and so is a road with no name.
+2. **Each stretch is kept once.** The Census files a road once under each of its names, so the same line comes as Interstate 580 and as the Macarthur Freeway, as San Pablo Avenue and as State Route 123. A freeway keeps its number, and a street keeps its own name over a highway number. Where a street has two names of its own, the one first in the alphabet wins: Ralph Appezzato Memorial Parkway in Alameda comes out as `W Atlantic Ave`.
+3. **A highway's number is written as a local says it:** `I-80` and `Highway 13`, where the Census has `I- 80` and `State Rte 13`. Every other name is the Census's own, with its short forms: `Ave`, `Blvd`, `Martin Luther King Jr Way`.
+4. **The class is set,** as the next section says.
+5. **Pieces of one name and class that meet end to end are joined,** the straightest first, so a street is a few long lines and not one for each block.
+6. **A minor street shorter than 300 m is left out,** measured after joining. That drops courts, stubs and short links and keeps the grid. It is what brings the file to size: see "Size".
+7. **Each line is thinned to 10 m** and rounded to five decimal places, about a metre.
+
+## How the streets are classed
+
+- **`freeway`** is every primary road of the Census: the Interstates, Highways 13, 24 and 101, and the Richmond Parkway.
+- **`major`** is every secondary road of the Census, which here is the state highways on city streets: San Pablo Avenue, Ashby Avenue, Doolittle Drive, the tubes to Alameda and a few more. The Census does not tell the other main streets from side streets: Shattuck, Telegraph, University and Broadway are plain local streets to it. So `major` in `base.json` lists those by name, about 115 of them, from Richmond to Hayward and over the hills. **The list is a judgment, made by hand:** the streets a local knows by name.
+- **`minor`** is everything else.
+
+A name in the list is matched without a compass letter before or after it, so `Grand Ave` takes in `W Grand Ave`, and `14th St` takes in `E 14th St`. A common name has `in`, a list of `regions`, rough boxes named at the top of the file: `Broadway` is major in Oakland and Alameda only, and `Central Ave` in El Cerrito and Alameda only. A piece counts as in a region when its middle point is. The build prints a listed name that matches nothing.
+
+## The landmarks
+
+`landmarks` in `base.json` picks them, and the build takes the shape from the Census.
+
+| Landmark                                                                   | Kind  | From                                                                                |
+| -------------------------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------- |
+| UC Berkeley                                                                | area  | The Census's area landmarks                                                         |
+| Tilden Regional Park, Claremont Canyon, Joaquin Miller Park, Knowland Park | area  | The same                                                                            |
+| Redwood Regional Park                                                      | area  | The same                                                                            |
+| Mountain View Cemetery, Mills College, Oakland Airport                     | area  | The same                                                                            |
+| Treasure Island, Yerba Buena Island                                        | area  | The same                                                                            |
+| Bay Bridge                                                                 | line  | Interstate 80 in the roads, from the tunnel on Yerba Buena Island to the toll plaza |
+| Downtown Oakland                                                           | point | Where Broadway meets 14th Street in the roads                                       |
+| Downtown Berkeley                                                          | point | Where Shattuck Avenue meets Center Street in the roads                              |
+| Grizzly Peak, Vollmer Peak, Round Top, Redwood Peak, Albany Hill           | point | The Census's point landmarks                                                        |
+
+- **An area** is named in `base.json` by the Census's name for it, `census`, and a point inside it, `near`, because the Census files a campus as several pieces under one name. The build takes the piece that holds the point, and its outer ring only.
+- **A point where two streets meet** is the point both streets have that is nearest `near`. The build stops if none is within 150 m.
+- **The names are the campaign's,** not the Census's, which writes `Univ of California` and `Mtn View Cmtry`.
+- **Lake Merritt and the bay are left out:** they are in the water files. The Census's Lakeside Park was tried and dropped, because its outline takes in the whole lake.
+
+## Size
+
+The map component writes this into a page as SVG, so size matters. The build prints this table, in thousands of bytes of JSON:
+
+| Class             | Whole frame, lines | Whole frame, kB | Berkeley and Oakland, lines | Berkeley and Oakland, kB |
+| ----------------- | ------------------ | --------------- | --------------------------- | ------------------------ |
+| freeway           | 28                 | 18              | 13                          | 5                        |
+| major             | 460                | 100             | 187                         | 29                       |
+| minor             | 4,473              | 723             | 843                         | 117                      |
+| all               | 4,961              | 841             | 1,043                       | 151                      |
+| freeway and major | 488                | 118             | 200                         | 34                       |
+
+The aim was about 150 kB for Berkeley and Oakland. What the minor streets cost there, by the shortest kept and the thinning:
+
+| Shortest minor street | Thinned to 10 m | 15 m   | 20 m   |
+| --------------------- | --------------- | ------ | ------ |
+| 60 m                  | 234 kB          | 218 kB | 209 kB |
+| 150 m                 | 198 kB          | 183 kB | 175 kB |
+| 300 m                 | 151 kB          | 138 kB | 131 kB |
+
+Thinning saves little, because a street of the grid is already two points. Nearly half of a minor line's bytes are its class and name, which an SVG path does not carry: as path data the Berkeley and Oakland frame is about 4,600 points, some 55 kB.
+
+## How accurate it is
+
+- **The Census's lines are good to about 10 m** in the cities, by the Bureau's own aim for these files, and the thinning adds up to 10 m more. Not measured here.
+- **Checked by eye** in the two pictures, and in closer ones of the north and south of the frame, against what the towns look like on a map: the grid, the freeways, the shore and each landmark are where they belong. Nothing was measured against another map.
+- **The major streets were checked by their names in the pictures.** No list of arterials was compared.
+
+## Known weaknesses
+
+- **A divided street is two lines,** one for each roadway: University Avenue, Sacramento Street, Shattuck Avenue downtown, and every freeway. `maps/network/build.py` keeps one roadway for a tram line; nothing here does.
+- **The major list is one reading.** It is fullest in Berkeley, Emeryville and Oakland. A region is a rough box, so a listed name can catch a side street of the same name inside it, and a main street's far end can fall outside. `7th St` is major in south Berkeley as well as Oakland for that reason.
+- **Dropping streets under 300 m leaves holes** where the streets are short: the hills, and courts off a main street. A long street the Census breaks at a jog can lose a piece.
+- **A street that changes name is two lines,** and one the Census files without its last word, as `San Pablo` for `San Pablo Ave`, is a line of its own. A few such stubs of a major street are classed minor.
+- **The UC Berkeley area is all the university's land,** as the Census has it: the campus, and the hill land east of it up to Grizzly Peak Boulevard. It is far bigger than the campus a visitor thinks of.
+- **Oakland Airport's outline is the Census's,** and takes in land beside the airport.
+- **Redwood Regional Park keeps the Census's name.** The park district now calls it Reinhardt Redwood Regional Park.
+- **The parks of the hills are not all here.** The Census has Wildcat Canyon and Sibley as points only and Anthony Chabot as a sliver, so they were left out.
+- **The Bay Bridge line is one roadway of two,** and only the east span. The west span and the tunnel are freeway lines in `data/streets.json`.
+- **The files show early 2024.**
+
+## Sources looked at and not used
+
+- **The Federal Highway Administration's Highway Performance Monitoring System** classes every arterial by function, and as a federal work would be public domain. Its California layers of 2022 to 2024, on the map server at `geo.dot.gov`, answered every query with "The connection attempt failed" on 27 December 2026. It would replace the hand list of major streets: try it again.
+- **OpenStreetMap** classes streets well, but its license asks for credit and for the same license on what is made from it. `README.md` puts map data under CC0, which cannot carry that, so it was not used.
