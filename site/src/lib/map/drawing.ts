@@ -22,6 +22,9 @@ const EASE = 12;
 const STEP = 2;
 // Which way a line goes on from a junction is judged this many metres out, past any jog at the corner.
 const SIGHT = 60;
+// How much of its neighbors' leaning a shared stretch takes on, and how many times that is passed along a street.
+const CARRY = 0.9;
+const PASSES = 12;
 
 /** The part of the world a map shows, and where each place in it falls on the drawing. */
 export interface View {
@@ -117,8 +120,13 @@ function pathData(points: Point[], xy: View['xy']): string {
 }
 
 /** Whether a kind of line on a stretch of street is among those chosen. */
-function chosen(line: Line, kind: Kind, { kinds, routes, date }: Selection = {}): boolean {
+function chosen(line: Line, kind: Kind, { kinds, layers, track, routes, date }: Selection = {}): boolean {
     if (kinds && !kinds.includes(kind)) return false;
+    // The routes layer holds tram routes alone. The file does not say which kinds the track layer claims on a
+    // stretch, so every kind there is taken as track.
+    const claimed = new Set(line.properties.layers.filter((layer) => layer === 'track' || kind === 'tram'));
+    if (layers?.every((layer) => !claimed.has(layer)) === true) return false;
+    if (track?.every((name) => line.properties.track?.includes(name) !== true) === true) return false;
     // The routes layer holds the Key System's tram routes, so a route says nothing of a train on the same street.
     const used = kind === 'tram' ? (line.properties.routes ?? []) : [];
     if (routes !== undefined && used.every((use) => routes !== 'all' && !routes.includes(use.route))) return false;
@@ -155,10 +163,10 @@ function heading(points: Point[]): [east: number, north: number] {
 
 /**
  * How far to the left of a stretch of street, seen the way the file draws it, a kind of line goes on from the
- * stretch's two ends: positive to the left, negative to the right, nothing where it goes straight on or ends.
- * The lines of a shared stretch are laid side by side in this order, so that none crosses another to leave.
+ * stretch's two ends, as an angle: positive to the left, negative to the right, nothing where it goes straight on
+ * or ends.
  */
-function leaning(line: Line, kind: Kind, others: Line[]): number {
+function leaning(line: Line, others: Line[]): number {
     const points = line.geometry.coordinates;
     let lean = 0;
     // At the far end the street is left the way it is drawn, and at the near end against it.
@@ -167,7 +175,7 @@ function leaning(line: Line, kind: Kind, others: Line[]): number {
         [points[0], heading(points), -1],
     ] as const) {
         for (const other of others) {
-            if (other === line || !other.properties.kinds.includes(kind)) continue;
+            if (other === line) continue;
             const [first, last] = tips(other);
             const coordinates = other.geometry.coordinates;
             let on: [east: number, north: number] | undefined;
@@ -175,10 +183,68 @@ function leaning(line: Line, kind: Kind, others: Line[]): number {
             else if (same(last, tip)) on = heading(coordinates.toReversed());
             if (!on) continue;
             // `out` points back along the stretch, so the way out of it is its opposite.
-            lean += sign * (-out[0] * on[1] + out[1] * on[0]);
+            // The turn is measured as an angle, so that a line doubling back counts as a sharp turn to one side
+            // and not as going straight on.
+            const away = [-out[0], -out[1]] as const;
+            lean += sign * Math.atan2(away[0] * on[1] - away[1] * on[0], away[0] * on[0] + away[1] * on[1]);
         }
     }
     return lean;
+}
+
+/**
+ * For each shared stretch, its kinds in the order they lie across the street, leftmost first as the file draws it.
+ *
+ * A kind goes on the side it leaves the stretch by, so that no line crosses another to leave. Where shared stretches
+ * follow one another along a street, a line leaves the first of them straight on, which says nothing: so each
+ * stretch also takes on, a little weakened, the leaning of its neighbors, and a line keeps its side all the way
+ * to where it does turn off.
+ */
+function orders(shared: Map<Line, Kind[]>, drawn: (kind: Kind) => Line[]): Map<Line, Kind[]> {
+    const name = (line: Line, kind: Kind): string => `${kind} ${tips(line).flat().join(',')} ${line.properties.street}`;
+    const own = new Map<string, number>();
+    // The shared stretches a line of one kind goes straight on to, and whether each is drawn the same way round.
+    const next = new Map<string, { to: string; turned: number }[]>();
+    for (const [line, kinds] of shared) {
+        const [first, last] = tips(line);
+        for (const kind of kinds) {
+            own.set(name(line, kind), leaning(line, drawn(kind)));
+            const others: { to: string; turned: number }[] = [];
+            for (const [other, otherKinds] of shared) {
+                if (other === line || !otherKinds.includes(kind)) continue;
+                const [otherFirst, otherLast] = tips(other);
+                // Head to tail is the same way round. Head to head, or tail to tail, is not.
+                if (same(last, otherFirst) || same(first, otherLast)) others.push({ to: name(other, kind), turned: 1 });
+                else if (same(last, otherLast) || same(first, otherFirst))
+                    others.push({ to: name(other, kind), turned: -1 });
+            }
+            next.set(name(line, kind), others);
+        }
+    }
+    let lean = new Map(own);
+    for (let pass = 0; pass < PASSES; pass++) {
+        const before = lean;
+        lean = new Map(
+            own
+                .entries()
+                .map(([which, start]) => [
+                    which,
+                    start +
+                        CARRY *
+                            (next.get(which) ?? []).reduce(
+                                (sum, { to, turned }) => sum + turned * (before.get(to) ?? 0),
+                                0,
+                            ),
+                ]),
+        );
+    }
+    return new Map(
+        shared.entries().map(([line, kinds]) => [
+            line,
+            // Kinds that lean alike keep the order of KINDS.
+            kinds.toSorted((a, b) => (lean.get(name(line, b)) ?? 0) - (lean.get(name(line, a)) ?? 0)),
+        ]),
+    );
 }
 
 /**
@@ -188,16 +254,19 @@ function leaning(line: Line, kind: Kind, others: Line[]): number {
 export function strands(network: Network, show?: Selection, lit?: Selection): Strand[] {
     const out: Strand[] = [];
     const lines = network.features.filter((feature) => isLine(feature));
+    const shown = new Map(
+        lines.map((line) => [
+            line,
+            KINDS.filter((kind) => line.properties.kinds.includes(kind) && chosen(line, kind, show)),
+        ]),
+    );
+    const across = orders(new Map(shown.entries().filter(([, kinds]) => kinds.length > 1)), (kind) =>
+        lines.filter((line) => shown.get(line)?.includes(kind) === true),
+    );
     for (const line of lines) {
-        const shown = KINDS.filter((kind) => line.properties.kinds.includes(kind) && chosen(line, kind, show));
-        if (shown.length > 1) {
-            const drawn = (kind: Kind): Line[] => lines.filter((other) => chosen(other, kind, show));
-            const lean = new Map(shown.map((kind) => [kind, leaning(line, kind, drawn(kind))]));
-            // Leftmost first. Kinds that lean alike keep the order of KINDS.
-            shown.sort((a, b) => (lean.get(b) ?? 0) - (lean.get(a) ?? 0));
-        }
-        for (const [place, kind] of shown.entries()) {
-            const offset = ((shown.length - 1) / 2 - place) * APART;
+        const kinds = across.get(line) ?? shown.get(line) ?? [];
+        for (const [place, kind] of kinds.entries()) {
+            const offset = ((kinds.length - 1) / 2 - place) * APART;
             out.push({ line, kind, lit: chosen(line, kind, lit), offset });
         }
     }
@@ -422,23 +491,21 @@ export function drawing(
         const first = points[0];
         const last = points.at(-1);
         if (kind === undefined || !first || !last) continue;
-        let line: Pixel[];
-        if (offsets.some(Boolean)) {
-            const result = moved(pixels, offsets);
-            line = result.line;
+        /** How far a line of this kind that is already drawn lies from a spot, at a point where they meet. */
+        const off = (point: Point, spot: Pixel | undefined): Pixel => {
+            const there = beside.get(key(kind, point));
+            return there && spot ? [there[0] - spot[0], there[1] - spot[1]] : [0, 0];
+        };
+        const { line: aside, own } = offsets.some(Boolean) ? moved(pixels, offsets) : { line: pixels, own: pixels };
+        // The ends bend to meet lines of the kind already drawn there.
+        const start = off(first, aside[0]);
+        const end = off(last, aside.at(-1));
+        const line = start.some(Boolean) || end.some(Boolean) ? pulled(aside, start, end) : aside;
+        if (aside !== pixels) {
             for (const [index, point] of points.entries()) {
-                const spot = result.own[index];
-                if (spot) beside.set(key(kind, point), spot);
+                const spot = own[index];
+                if (spot && !beside.has(key(kind, point))) beside.set(key(kind, point), spot);
             }
-        } else {
-            /** How far the line of this kind is drawn from the middle of the street at a point. */
-            const off = (point: Point, [x, y]: Pixel): Pixel => {
-                const spot = beside.get(key(kind, point));
-                return spot ? [spot[0] - x, spot[1] - y] : [0, 0];
-            };
-            const start = off(first, pixels[0] ?? [0, 0]);
-            const end = off(last, pixels.at(-1) ?? [0, 0]);
-            line = start.some(Boolean) || end.some(Boolean) ? pulled(pixels, start, end) : pixels;
         }
         const isLit = chain.every(({ strand }) => strand.lit);
         const name = `${kind} ${isLit ? 'lit' : 'unlit'}`;

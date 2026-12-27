@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { chains, drawing, isLine, projection, strands, waterPath } from './drawing.ts';
-import type { End, Network, Picture, Water } from './types.ts';
+import type { End, Network, Picture, Selection, Water } from './types.ts';
 
 const data = new URL('../../../../maps/network/', import.meta.url);
 /** A file of maps/network/. src/lib/map/types.ts says which file has which type. */
@@ -65,12 +65,34 @@ test('the whole network draws every kind, with a dot at each end the file calls 
 });
 
 test('the routes of 1932 are tram lines alone, and no more of them than have a route', () => {
-    const show = { routes: 'all' } as const;
-    const all = strands(network, show);
-    assert.ok(all.length > 0);
-    assert.ok(all.every((strand) => strand.kind === 'tram' && strand.offset === 0));
-    assert.equal(all.length, lines.filter((line) => line.properties.routes).length);
-    assert.ok(drawing(network, view, show).dots.length > 0);
+    const both: Selection[] = [{ routes: 'all' }, { layers: ['routes'] }];
+    for (const show of both) {
+        const all = strands(network, show);
+        assert.ok(all.length > 0);
+        assert.ok(all.every((strand) => strand.kind === 'tram' && strand.offset === 0));
+        assert.equal(all.length, lines.filter((line) => line.properties.routes).length);
+        assert.ok(drawing(network, view, show).dots.length > 0);
+    }
+});
+
+test('the track of about 1916 is every kind on every stretch of the track layer', () => {
+    const all = strands(network, { layers: ['track'] });
+    const track = lines.filter((line) => line.properties.layers.includes('track'));
+    assert.ok(track.length > 0 && track.length < lines.length);
+    assert.equal(
+        all.length,
+        track.reduce((count, line) => count + line.properties.kinds.length, 0),
+    );
+    assert.ok(all.some((strand) => strand.offset !== 0));
+});
+
+test('a track line is found by its name, and by its kind where it shares a street', () => {
+    const name = 'Key Route: Berkeley line';
+    const on = lines.filter((line) => line.properties.track?.includes(name) === true);
+    assert.ok(on.length > 0, `no stretch is on the ${name}`);
+    const found = strands(network, { track: [name], kinds: ['key'] });
+    assert.equal(found.length, on.length);
+    assert.ok(found.every((strand) => strand.kind === 'key'));
 });
 
 test('lighting a route leaves every line drawn, some of them faint', () => {

@@ -26,8 +26,15 @@ The network map component, drawing the combined geometry file in several ways. A
         ),
     );
 
-    // Shattuck Avenue from University Avenue to Adeline Street, which carried all three kinds of line.
-    const shattuck: Frame = [-122.279, 37.856, -122.257, 37.876];
+    const trackNames = $derived(
+        [...new Set(lines.flatMap((line) => line.properties.track ?? []))].toSorted((a, b) => a.localeCompare(b)),
+    );
+
+    // Shattuck Avenue from Rose Street down to where Adeline Street leaves it, and Adeline Street beyond: trams,
+    // Key Route trains and Southern Pacific trains in turn share the street.
+    const shattuck: Frame = [-122.283, 37.846, -122.255, 37.884];
+    // Telegraph Avenue near 55th Street, where a Key Route train ran a short way along the tram line.
+    const telegraph: Frame = [-122.272, 37.832, -122.254, 37.846];
     // Yerba Buena Avenue in Emeryville, which carried a tram line and a Key Route train.
     const yerbaBuena: Frame = [-122.288, 37.824, -122.27, 37.836];
     const berkeley: Frame = [-122.31, 37.845, -122.235, 37.895];
@@ -35,13 +42,18 @@ The network map component, drawing the combined geometry file in several ways. A
     // The controls below work only in the browser.
     let kinds = $state([...KINDS]);
     let route = $state('');
-    let date = $state('');
-    let only1932 = $state(false);
+    let trackLine = $state('');
+    let drawn = $state('');
     const show: Selection | undefined = $derived.by(() => {
-        if (only1932) return { routes: 'all' };
-        return date ? { date } : undefined;
+        if (drawn === 'track') return { layers: ['track'] };
+        if (drawn === 'routes') return { layers: ['routes'] };
+        return drawn ? { date: drawn } : undefined;
     });
-    const lit: Selection = $derived(route ? { routes: [route], kinds } : { kinds });
+    const lit: Selection = $derived({
+        kinds,
+        ...(route ? { routes: [route] } : {}),
+        ...(trackLine ? { track: [trackLine] } : {}),
+    });
 </script>
 
 <svelte:head>
@@ -54,51 +66,69 @@ The network map component, drawing the combined geometry file in several ways. A
     <p>
         Every map is drawn from maps/network/data/network.geojson: {lines.length} stretches of street and
         {data.network.features.length - lines.length} ends, {shared.length} of the stretches carrying more than one kind of
-        line ({shared.map((line) => line.properties.street).join(', ')}).
+        line ({[...new Set(shared.map((line) => line.properties.street))].join(', ')}).
     </p>
 
-    <h2>The whole network</h2>
+    <h2>The track of about 1916</h2>
     <p>
-        Nothing left out and nothing lit, in the frame and lettering of the Python build's 1916 picture. The file cannot
-        yet say which lines are the track of 1916, so this is that track and the routes of 1932 together. A dot marks
-        each end the file calls <code>last</code>.
+        <code>show={`{{ layers: ['track'] }}`}</code>, framed and lettered as the Python build's picture. Where a street
+        carried more than one kind of line, they run side by side.
     </p>
     <NetworkMap
         network={data.network}
         water={data.water}
         frame={data.labels1916.frame}
         width={data.labels1916.width}
-        alt="Map of every tram line, Key Route train and Southern Pacific train in the file, in Berkeley and Oakland."
-        labels={data.labels1916.labels.filter((label) => label.under === true)}
+        show={{ layers: ['track'] }}
+        alt={data.labels1916.alt}
+        labels={data.labels1916.labels}
+        plate={data.labels1916.plate}
+        plateKey={data.labels1916.key}
     />
 
     <h2>The tram routes of 1932</h2>
-    <p><code>show={`{{ routes: 'all' }}`}</code>, framed and lettered as the Python build's picture.</p>
+    <p><code>show={`{{ layers: ['routes'] }}`}</code>, framed and lettered as the Python build's picture.</p>
     <NetworkMap
         network={data.network}
         water={data.water}
         frame={data.labels1932.frame}
         width={data.labels1932.width}
-        show={{ routes: 'all' }}
+        show={{ layers: ['routes'] }}
         alt={data.labels1932.alt}
         labels={data.labels1932.labels}
         plate={data.labels1932.plate}
         plateKey={data.labels1932.key}
     />
 
-    <h2>A shared street: Shattuck Avenue</h2>
-    <p>From University Avenue to Adeline Street it carried all three kinds, drawn side by side.</p>
+    <h2>Shared streets: Shattuck Avenue and Adeline Street</h2>
+    <p>
+        The track of about 1916. North of University Avenue a tram line and the Southern Pacific share Shattuck Avenue.
+        From University Avenue the Key Route joins them, and the two trains go on down Adeline Street.
+    </p>
     <NetworkMap
         network={data.network}
         water={data.water}
         frame={shattuck}
         width={900}
+        show={{ layers: ['track'] }}
         border={false}
-        alt="Shattuck Avenue in Berkeley, with its tram line, Key Route train and Southern Pacific train side by side."
+        alt="Shattuck Avenue and Adeline Street in Berkeley, with tram, Key Route and Southern Pacific lines side by side."
     />
 
-    <h2>A shared street: Yerba Buena Avenue</h2>
-    <p>A tram line and a Key Route train.</p>
+    <h2>Shared streets: Telegraph Avenue</h2>
+    <p>The track of about 1916 near 55th Street: a tram line and a Key Route train.</p>
+    <NetworkMap
+        network={data.network}
+        water={data.water}
+        frame={telegraph}
+        width={900}
+        show={{ layers: ['track'] }}
+        border={false}
+        alt="Telegraph Avenue near 55th Street in Oakland, with its tram line and a Key Route train side by side."
+    />
+
+    <h2>Shared streets: Yerba Buena Avenue</h2>
+    <p>The whole network: a tram line and a Key Route train.</p>
     <NetworkMap
         network={data.network}
         water={data.water}
@@ -119,6 +149,21 @@ The network map component, drawing the combined geometry file in several ways. A
         alt="Route 6 lit up within the whole network."
     />
 
+    <h2>One track line lit up</h2>
+    <p>
+        <code>lit={`{{ track: ['Key Route: Berkeley line'], kinds: ['key'] }}`}</code>, with the track of about 1916
+        drawn.
+    </p>
+    <NetworkMap
+        network={data.network}
+        water={data.water}
+        frame={berkeley}
+        width={900}
+        show={{ layers: ['track'] }}
+        lit={{ track: ['Key Route: Berkeley line'], kinds: ['key'] }}
+        alt="The Key Route's Berkeley line lit up within the track of about 1916."
+    />
+
     <h2>What one source shows</h2>
     <p><code>show={`{{ date: '1911' }}`}</code>: the lines the 1911 map is evidence for.</p>
     <NetworkMap
@@ -135,19 +180,27 @@ The network map component, drawing the combined geometry file in several ways. A
         <form>
             <label>
                 Draw
-                <select bind:value={date} disabled={only1932}>
+                <select bind:value={drawn}>
                     <option value="">everything</option>
+                    <option value="track">the track of about 1916</option>
+                    <option value="routes">the routes of 1932</option>
                     {#each dates as option (option)}<option value={option}>
                             what the source of {option} shows
                         </option>{/each}
                 </select>
             </label>
-            <label><input type="checkbox" bind:checked={only1932} /> Only the routes of 1932</label>
             <label>
                 Light up route
                 <select bind:value={route}>
                     <option value="">every route</option>
                     {#each routeNames as name (name)}<option value={name}>{name}</option>{/each}
+                </select>
+            </label>
+            <label>
+                Light up track line
+                <select bind:value={trackLine}>
+                    <option value="">every line</option>
+                    {#each trackNames as name (name)}<option value={name}>{name}</option>{/each}
                 </select>
             </label>
             {#each KINDS as kind (kind)}

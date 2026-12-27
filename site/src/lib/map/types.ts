@@ -33,6 +33,9 @@ interface RouteUse {
     date: string;
 }
 
+/** A layer of `maps/network/network.json`: the track of about 1916, or the numbered tram routes of 1932. */
+export type Layer = 'track' | 'routes';
+
 /** A stretch of one street on which the same things are known from end to end. */
 export interface Line {
     geometry: { type: 'LineString'; coordinates: Point[] };
@@ -41,6 +44,10 @@ export interface Line {
         street: string;
         /** Every kind of line that ran there. */
         kinds: Kind[];
+        /** Which layers claim it. */
+        layers: Layer[];
+        /** The names of the track layer's lines on it, of whatever kind. */
+        track?: string[];
         evidence: Claim[];
         /** The numbered routes that used it. The routes layer holds tram routes only. */
         routes?: RouteUse[];
@@ -131,6 +138,17 @@ export interface Picture {
 export interface Selection {
     /** Lines of these kinds. */
     kinds?: Kind[];
+    /**
+     * Lines of these layers: `['track']` is the track of about 1916, trams and trains, and `['routes']` the tram
+     * lines of the routes of 1932.
+     */
+    layers?: Layer[];
+    /**
+     * Lines on a stretch that one of these track lines ran along, by the track layer's names. The file names the
+     * track lines of a stretch but not the kind of each, so on a shared street this chooses every kind: give `kinds`
+     * too to choose one.
+     */
+    track?: string[];
     /** Tram lines these numbered routes used, or `'all'` for any numbered route: the network of 1932. */
     routes?: string[] | 'all';
     /**
