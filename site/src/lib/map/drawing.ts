@@ -174,10 +174,21 @@ export interface PlaceName {
 
 // The size of a landmark's name, and the gap between its lines, in px.
 export const PLACE_SIZE = 17;
-const PLACE_LEAD = 18;
+export const PLACE_LEAD = 18;
+// A letter of Northbrae is about this share of its size wide, before any space between letters.
+export const LETTER_WIDE = 0.62;
 
-/** Where a landmark's name goes, as maps/base/build.py letters its checking pictures. */
-function placeName(landmark: Landmark, view: View): PlaceName {
+/** A point landmark's name broken over two lines, as it is set above or below its point. */
+function broken(landmark: Landmark): string[] {
+    const [first = landmark.name, ...rest] = landmark.name.split(' ');
+    return landmark.lines ?? (rest.length > 0 ? [first, rest.join(' ')] : [first]);
+}
+
+/**
+ * Where a landmark's name may go, the best place first: that is where maps/base/build.py letters it in its checking
+ * pictures. A point's name has other places to fall back on, round its dot.
+ */
+function placeNames(landmark: Landmark, view: View): PlaceName[] {
     const { name } = landmark;
     if (landmark.kind === 'area') {
         const pixels = landmark.ring.map((point) => view.xy(point));
@@ -185,25 +196,27 @@ function placeName(landmark: Landmark, view: View): PlaceName {
         const ys = pixels.map(([, y]) => y);
         const middle: Pixel = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
         const lines = landmark.lines ?? [name];
-        return {
-            name,
-            lines,
-            at: landmark.label ? view.xy(landmark.label) : middle,
-            anchor: 'middle',
-            down: PLACE_SIZE / 3 - (PLACE_LEAD * (lines.length - 1)) / 2,
-        };
+        return [
+            {
+                name,
+                lines,
+                at: landmark.label ? view.xy(landmark.label) : middle,
+                anchor: 'middle',
+                down: PLACE_SIZE / 3 - (PLACE_LEAD * (lines.length - 1)) / 2,
+            },
+        ];
     }
     if (landmark.kind === 'line') {
         const half = landmark.points[Math.floor(landmark.points.length / 2)] ?? [0, 0];
-        return { name, lines: [name], at: view.xy(half), anchor: 'middle', down: -9 };
-    }
-    if (landmark.place === 'below') {
-        const [first = name, ...rest] = name.split(' ');
-        const broken = rest.length > 0 ? [first, rest.join(' ')] : [first];
-        return { name, lines: landmark.lines ?? broken, at: view.xy(landmark.at), anchor: 'middle', down: 22 };
+        return [{ name, lines: [name], at: view.xy(half), anchor: 'middle', down: -9 }];
     }
     const [x, y] = view.xy(landmark.at);
-    return { name, lines: [name], at: [x + 9, y], anchor: 'start', down: PLACE_SIZE / 3 };
+    const stacked = broken(landmark);
+    const below: PlaceName = { name, lines: stacked, at: [x, y], anchor: 'middle', down: 22 };
+    const above: PlaceName = { ...below, down: -10 - PLACE_LEAD * (stacked.length - 1) };
+    const right: PlaceName = { name, lines: [name], at: [x + 9, y], anchor: 'start', down: PLACE_SIZE / 3 };
+    const left: PlaceName = { ...right, at: [x - 9, y], anchor: 'end' };
+    return landmark.place === 'below' ? [below, right, left, above] : [right, left, below, above];
 }
 
 /**
@@ -212,21 +225,77 @@ function placeName(landmark: Landmark, view: View): PlaceName {
  */
 function fitted(name: PlaceName, width: number): PlaceName {
     const edge = 14;
-    const wide = Math.max(...name.lines.map((line) => line.length)) * PLACE_SIZE * 0.62;
+    const wide = Math.max(...name.lines.map((line) => line.length)) * PLACE_SIZE * LETTER_WIDE;
     const [x, y] = name.at;
     if (name.anchor === 'middle') {
         return { ...name, at: [Math.min(Math.max(x, edge + wide / 2), width - edge - wide / 2), y] };
     }
-    return x + wide > width - edge ? { ...name, anchor: 'end', at: [x - 18, y] } : name;
+    return name.anchor === 'start' && x + wide > width - edge ? { ...name, anchor: 'end', at: [x - 18, y] } : name;
+}
+
+/** The ground a name covers on the drawing: left, top, right, bottom, by a guess at how wide its lettering is. */
+type Box = [left: number, top: number, right: number, bottom: number];
+
+function boxOf(name: PlaceName): Box {
+    const wide = Math.max(...name.lines.map((line) => line.length)) * PLACE_SIZE * LETTER_WIDE;
+    const [x, y] = name.at;
+    const left = x - { start: 0, middle: wide / 2, end: wide }[name.anchor];
+    const top = y + name.down - PLACE_SIZE * 0.8;
+    return [left, top, left + wide, top + PLACE_SIZE + PLACE_LEAD * (name.lines.length - 1)];
+}
+
+/** Spots a few px apart along a line on the drawing, its corners among them. */
+export function spotsAlong(pixels: Pixel[], step = 5): Pixel[] {
+    const spots: Pixel[] = [];
+    for (const [[fromX, fromY], [toX, toY]] of stretches(pixels)) {
+        const count = Math.max(1, Math.ceil(Math.hypot(toX - fromX, toY - fromY) / step));
+        for (let index = 0; index < count; index += 1) {
+            spots.push([fromX + ((toX - fromX) * index) / count, fromY + ((toY - fromY) * index) / count]);
+        }
+    }
+    const last = pixels.at(-1);
+    if (last) spots.push(last);
+    return spots;
 }
 
 /**
+ * Spots over the ground a piece of lettering covers, set at a spot and turned by an angle in degrees: enough of
+ * them that a name's box that overlaps the lettering holds one.
+ */
+export function spotsOfLettering(
+    [x, y]: Pixel,
+    angle: number,
+    wide: number,
+    size: number,
+    anchor: 'start' | 'middle' | 'end',
+): Pixel[] {
+    const turn = (angle * Math.PI) / 180;
+    const from = { start: 0, middle: -wide / 2, end: -wide }[anchor];
+    const spots: Pixel[] = [];
+    for (let along = from; along <= from + wide; along += size / 2) {
+        for (const up of [0, size * 0.4, size * 0.8]) {
+            spots.push([
+                x + along * Math.cos(turn) + up * Math.sin(turn),
+                y + along * Math.sin(turn) - up * Math.cos(turn),
+            ]);
+        }
+    }
+    return spots;
+}
+
+// A name keeps this far, in px, from a line, from other lettering and from another name.
+const NAME_CLEAR = 5;
+
+/**
  * Today's streets and landmarks as shapes: one path for each class of street, the areas, the landmarks that are
- * lines, a dot for each that is a point, and each one's name.
+ * lines, a dot for each that is a point, and each one's name. `taken` is spots on the drawing that a name must keep
+ * off, such as the lit lines and the page's own lettering: a point's name goes to another side of its dot to keep
+ * clear of them and of the names before it, and a name with no clear place is left out, with its dot.
  */
 export function baseDrawing(
     base: Base,
     view: View,
+    taken: Pixel[] = [],
 ): {
     streets: { class: Street['class']; d: string }[];
     areas: string;
@@ -236,8 +305,30 @@ export function baseDrawing(
 } {
     // Freeways lie under the main streets.
     const classes: Street['class'][] = ['minor', 'freeway', 'major'];
-    const onDrawing = ([x, y]: Pixel, side: number): boolean =>
-        x > side && x < view.width - side && y > 20 && y < view.height - 20;
+    const onDrawing = ([x, y]: Pixel): boolean => x > 0 && x < view.width && y > 20 && y < view.height - 20;
+    const boxes: Box[] = [];
+    const clear = (name: PlaceName): boolean => {
+        const [left, top, right, bottom] = boxOf(name).map(
+            (value, index) => value + (index < 2 ? -NAME_CLEAR : NAME_CLEAR),
+        );
+        if (left === undefined || top === undefined || right === undefined || bottom === undefined) return false;
+        if (left < 0 || right > view.width || top < 20 || bottom > view.height - 20) return false;
+        if (taken.some(([x, y]) => x > left && x < right && y > top && y < bottom)) return false;
+        return boxes.every((box) => box[0] >= right || box[2] <= left || box[1] >= bottom || box[3] <= top);
+    };
+    const names: PlaceName[] = [];
+    const spots: Pixel[] = [];
+    for (const landmark of base.landmarks) {
+        // A name whose place is off the drawing, as a park's that the frame shows a corner of, is left out.
+        const name = placeNames(landmark, view)
+            .filter((place) => onDrawing(place.at))
+            .map((place) => fitted(place, view.width))
+            .find((place) => clear(place));
+        if (name === undefined) continue;
+        names.push(name);
+        boxes.push(boxOf(name));
+        if (landmark.kind === 'point') spots.push(view.xy(landmark.at));
+    }
     return {
         streets: classes.map((name) => ({
             class: name,
@@ -252,14 +343,8 @@ export function baseDrawing(
         spans: base.landmarks
             .flatMap((landmark) => (landmark.kind === 'line' ? [pathData(landmark.points, view.xy)] : []))
             .join(''),
-        dots: base.landmarks
-            .flatMap((landmark) => (landmark.kind === 'point' ? [view.xy(landmark.at)] : []))
-            .filter((at) => onDrawing(at, 0)),
-        names: base.landmarks
-            .map((landmark) => placeName(landmark, view))
-            // A name whose place is off the drawing, as a park's that the frame shows a corner of, is left out.
-            .filter((name) => onDrawing(name.at, 0))
-            .map((name) => fitted(name, view.width)),
+        dots: spots,
+        names,
     };
 }
 
@@ -270,38 +355,39 @@ export type Corner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 const CORNERS: Corner[] = ['top-left', 'bottom-left', 'top-right', 'bottom-right'];
 
 /**
- * The corner of a frame that a route or line of track keeps most clear of, for a card laid over the map there.
- * `box` is the card's width and height as parts of the frame's.
+ * The corner of a frame that a route or line of track keeps farthest from, for a card laid over the map there.
+ * `box` is the card's width and height as parts of the frame's. A corner is as clear as the line's nearest point is
+ * far from the card's box in it. `keep` chooses more lines for the card to keep off, such as a page's own route.
  */
-export function clearCorner(network: Network, id: string, frame: Frame, [wide, tall]: [number, number]): Corner {
+export function clearCorner(
+    network: Network,
+    id: string,
+    frame: Frame,
+    [wide, tall]: [number, number],
+    keep?: Selection,
+): Corner {
     const view = projection(frame, 1000);
-    const hits = new Map<Corner, number>(CORNERS.map((corner) => [corner, 0]));
-    const count = ([x, y]: Pixel): void => {
-        if (x < 0 || x > view.width || y < 0 || y > view.height) return;
-        const isLeft = x < wide * view.width;
-        if (!isLeft && x <= (1 - wide) * view.width) return;
-        const isTop = y < tall * view.height;
-        if (!isTop && y <= (1 - tall) * view.height) return;
-        const across = isLeft ? 'left' : 'right';
-        const down = isTop ? 'top' : 'bottom';
-        const corner: Corner = `${down}-${across}`;
-        hits.set(corner, (hits.get(corner) ?? 0) + 1);
+    const clear = new Map<Corner, number>(CORNERS.map((corner) => [corner, Infinity]));
+    /** How far a spot is from the box in a corner. Inside the box it is below zero, by how deep the spot is in. */
+    const away = ([x, y]: Pixel, corner: Corner): number => {
+        const across = corner.endsWith('left') ? x - wide * view.width : (1 - wide) * view.width - x;
+        const down = corner.startsWith('top') ? y - tall * view.height : (1 - tall) * view.height - y;
+        return across < 0 && down < 0 ? Math.max(across, down) : Math.hypot(Math.max(across, 0), Math.max(down, 0));
     };
     for (const line of network.features) {
         if (!isLine(line)) continue;
         const { routes = [], track_lines: trackLines = [] } = line.properties;
-        if ([...routes, ...trackLines].every((use) => use.id !== id)) continue;
+        const isKept = keep !== undefined && line.properties.kinds.some((kind) => chosen(line, kind, keep));
+        if (!isKept && [...routes, ...trackLines].every((use) => use.id !== id)) continue;
+        // A spot every 10 px along the way, so that a long straight street is not only its two ends.
         const pixels = line.geometry.coordinates.map((point) => view.xy(point));
-        for (const [index, to] of pixels.entries()) {
-            const from = pixels[index - 1] ?? to;
-            // A point every 10 px along the way, so that a long straight street counts for its length.
-            const steps = Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 10));
-            for (let step = 1; step <= steps; step++) {
-                count([from[0] + ((to[0] - from[0]) * step) / steps, from[1] + ((to[1] - from[1]) * step) / steps]);
-            }
+        for (const spot of spotsAlong(pixels, 10)) {
+            if (spot[0] < 0 || spot[0] > view.width || spot[1] < 0 || spot[1] > view.height) continue;
+            for (const corner of CORNERS) clear.set(corner, Math.min(clear.get(corner) ?? 0, away(spot, corner)));
         }
     }
-    return CORNERS.reduce((best, corner) => ((hits.get(corner) ?? 0) < (hits.get(best) ?? 0) ? corner : best));
+    // A corner has to be clearly better to be taken over one more wanted.
+    return CORNERS.reduce((best, corner) => ((clear.get(corner) ?? 0) > (clear.get(best) ?? 0) + 20 ? corner : best));
 }
 
 // The bases of evidence, best first.
@@ -676,8 +762,9 @@ export function drawing(
     view: View,
     show?: Selection,
     lit?: Selection,
-): { lines: Drawn[]; ways: Way[]; dots: Dot[] } {
+): { lines: Drawn[]; ways: Way[]; dots: Dot[]; lit: Pixel[][] } {
     const all = strands(network, show, lit);
+    const bright: Pixel[][] = [];
     const parts = new Map<string, { kind: Kind; pieces: Pixel[][] }>();
 
     // Chains with a stretch off the middle of its street come first, so that the others can end on them.
@@ -724,6 +811,7 @@ export function drawing(
             }
         }
         const isLit = chain.every(({ strand }) => strand.lit);
+        if (isLit) bright.push(line);
         const name = `${kind} ${isLit ? 'lit' : 'unlit'}`;
         const drawn = lines.get(name) ?? { kind, lit: isLit, d: '' };
         drawn.d += pixelPath(line);
@@ -731,6 +819,7 @@ export function drawing(
     }
 
     return {
+        lit: bright,
         lines: KINDS.flatMap((kind) => [...lines.values()].filter((drawn) => drawn.kind === kind)),
         ways: [...parts].map(([id, { kind, pieces }]) => ({
             id,

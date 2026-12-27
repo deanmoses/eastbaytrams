@@ -7,7 +7,7 @@ with a link to its page. The trains are a set of their own, last, split by compa
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
-    import NetworkMap from '#lib/map/NetworkMap.svelte';
+    import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
 
@@ -96,10 +96,12 @@ with a link to its page. The trains are a set of their own, last, split by compa
     <MapFigure
         caption="Trams in red. Trains in dark green: the Key Route’s dashed and the Southern Pacific’s solid, each as far as its track along streets is drawn."
     >
-        <NetworkMap
+        <PickMap
             network={data.network}
             water={data.water}
             frame={data.frame}
+            base={data.base}
+            cards={data.cards}
             labels={data.names}
             alt="Map of the East Bay's tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
         />

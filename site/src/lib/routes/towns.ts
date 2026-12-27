@@ -1,50 +1,94 @@
-// The towns' names for a map that shows the whole network, set as the close maps set theirs: all one size, pale,
-// under the lines. maps/network/labels-1916.json has the same for the close picture of Berkeley and Oakland; its
-// names are too large for a map this wide, and stop at Oakland. The towns are the campaign's eleven, from
-// docs/research/bay-area-history.md, each placed on its tram lines, off to the side of where they are thickest so that the name can still be read.
-import type { Frame, Label } from '#lib/map/types.ts';
-import close from '#maps/labels-1916.json';
+// The towns' names for a map: all one size, dark on a paper edge, each set beside its tram lines and never on them,
+// as on the front page's candidate map. The towns are the campaign's eleven, from
+// docs/research/bay-area-history.md. Each has places for a close map, among its own lines, and one for a map of the whole
+// network, where the lines are too thick to set a name among and it goes out to the side.
+import type { Frame, Label, Point } from '#lib/map/types.ts';
 
-const PLACES: [name: string, longitude: number, latitude: number][] = [
-    ['San Pablo', -122.345, 37.962],
-    ['Richmond', -122.345, 37.94],
-    ['El Cerrito', -122.3, 37.916],
-    ['Albany', -122.297, 37.889],
-    ['Berkeley', -122.252, 37.873],
-    ['Emeryville', -122.283, 37.844],
-    ['Piedmont', -122.226, 37.826],
-    ['Oakland', -122.208, 37.806],
-    ['Alameda', -122.262, 37.767],
-    ['San Leandro', -122.152, 37.723],
-    ['Hayward', -122.112, 37.677],
+interface Town {
+    name: string;
+    /** Its places on a close map, the best first: the first that is clear of the lines and the street names is used. */
+    near: Point[];
+    far: Point;
+    /** On a map of the whole network: set on the bay, in the lettering's color for water. */
+    onWater?: boolean;
+    /** On such a map: set to end at its place, not about it. */
+    ends?: boolean;
+}
+
+const TOWNS: Town[] = [
+    { name: 'San Pablo', near: [[-122.3315, 37.957]], far: [-122.345, 37.962] },
+    { name: 'Richmond', near: [[-122.337, 37.944]], far: [-122.37, 37.923] },
+    { name: 'El Cerrito', near: [[-122.298, 37.922]], far: [-122.283, 37.92] },
+    { name: 'Albany', near: [[-122.2925, 37.8875]], far: [-122.325, 37.893], onWater: true, ends: true },
+    {
+        name: 'Berkeley',
+        near: [
+            [-122.2861, 37.8654],
+            [-122.2885, 37.877],
+        ],
+        far: [-122.206, 37.869],
+    },
+    {
+        name: 'Emeryville',
+        near: [
+            [-122.2845, 37.8417],
+            [-122.2885, 37.8345],
+        ],
+        far: [-122.306, 37.849],
+        onWater: true,
+        ends: true,
+    },
+    { name: 'Piedmont', near: [[-122.2405, 37.8275]], far: [-122.2, 37.828] },
+    {
+        name: 'Oakland',
+        near: [
+            [-122.267, 37.8141],
+            [-122.212, 37.82],
+        ],
+        far: [-122.1307, 37.77],
+    },
+    { name: 'Alameda', near: [[-122.27, 37.769]], far: [-122.31, 37.762], onWater: true },
+    { name: 'San Leandro', near: [[-122.16, 37.717]], far: [-122.112, 37.73] },
+    { name: 'Hayward', near: [[-122.0835, 37.68]], far: [-122.125, 37.668] },
 ];
 
-/** The town names of a map of the whole network, for the map component's `labels`. */
-export const towns: Label[] = PLACES.map(([name, longitude, latitude]) => ({
-    text: name.toUpperCase(),
-    style: 'Bold',
-    size: 30,
-    spacing: 0.25,
-    at: [longitude, latitude],
-    under: true,
-}));
-
-// A map wider than this, in degrees of longitude, shows more ground than the close picture's lettering suits.
-const WIDE = 0.2;
+// A map wider than this, in degrees of longitude, shows the whole network or most of it.
+const WIDE = 0.25;
+// The size of a town's name in px of the drawing, and the space between its letters as a share of that.
+const SIZE = 22;
+const SPACING = 0.12;
 
 /**
- * The town names that lie under the lines of a map, all one size. A close map
- * borrows those of the Python build's close picture of Berkeley and Oakland, and a map that shows more ground than
- * that takes those above, as the index of the route pages does.
+ * The town names of a map, for the map component's `labels`. A name gives way to a street's name where the two
+ * would meet.
  */
 export function townNames([west, south, east, north]: Frame): Label[] {
     const wide = east - west > WIDE;
-    return (wide ? towns : close.labels.filter((label) => label.under === true)).filter(
-        (label) =>
-            label.at !== undefined &&
-            west < label.at[0] &&
-            label.at[0] < east &&
-            south < label.at[1] &&
-            label.at[1] < north,
-    );
+    // A name is set no nearer the map's edge than this share of its width and height, by a guess at how wide its
+    // lettering is on a map drawn 1200 px wide.
+    const lon = (east - west) * 0.03;
+    const lat = (north - south) * 0.04;
+    const half = (name: string): number => ((name.length * SIZE * (0.62 + SPACING)) / 2400) * (east - west);
+    return TOWNS.flatMap((town) =>
+        (wide ? [town.far] : town.near).map((at) => ({ ...town, at, ends: wide && town.ends === true })),
+    )
+        .filter(({ name, at, ends }) => {
+            const middle = at[0] - (ends ? half(name) : 0);
+            return (
+                west + lon < middle - half(name) &&
+                middle + half(name) < east - lon &&
+                south + lat < at[1] &&
+                at[1] < north - lat
+            );
+        })
+        .map(({ name, at, onWater, ends }) => ({
+            text: name.toUpperCase(),
+            style: 'Bold',
+            size: SIZE,
+            spacing: SPACING,
+            at,
+            yields: true,
+            ...(wide && onWater === true ? { ink: 'water' } : { halo: true }),
+            ...(ends ? { anchor: 'end' } : {}),
+        }));
 }

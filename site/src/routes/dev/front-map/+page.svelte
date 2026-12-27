@@ -7,7 +7,6 @@ but for the town names. A development page: the build leaves it out.
     import { resolve } from '$app/paths';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import RouteShow from '#lib/map/RouteShow.svelte';
-    import { inMiles } from '#lib/routes/routes.ts';
     import type { Label, MapLink, Point } from '#lib/map/types.ts';
     import type { PageProps } from './$types';
 
@@ -53,24 +52,8 @@ but for the town names. A development page: the build leaves it out.
     // The lines the show stops at: stand-ins until the owner picks.
     const SHOWN = ['key-5', 'key-6', 'key-4', 'key-1', 'key-24'];
 
-    const address = (slug: string): string => resolve('/dev/routes/[slug]', { slug });
-    const links: MapLink[] = $derived(
-        data.pages.map((page) => ({ id: page.id, href: address(page.slug), label: page.heading })),
-    );
-    // A card of facts for every line that has a page.
-    const cards = $derived(
-        data.pages.map((page) => ({
-            id: page.id,
-            href: address(page.slug),
-            heading: page.heading,
-            facts: [
-                { label: 'Ran through', text: page.towns.join(', ') },
-                ...page.span.map((event) => ({ label: event.label, text: event.when })),
-                { label: 'Length', text: `${inMiles(page.metres)} miles` },
-                ...(page.buses.length > 0 ? [{ label: 'Today', text: `Bus ${page.buses.join(', ')}` }] : []),
-            ],
-        })),
-    );
+    const cards = $derived(data.cards);
+    const links: MapLink[] = $derived(cards.map(({ id, href, heading }) => ({ id, href, label: heading })));
     const stops = $derived(SHOWN.flatMap((id) => cards.filter((card) => card.id === id)));
     const others = $derived(cards.filter((card) => !SHOWN.includes(card.id)));
     // The town names of the show lead to each town's page.

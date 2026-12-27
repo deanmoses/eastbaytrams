@@ -13,7 +13,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import type { RouteHere } from '#lib/cities/types.ts';
-    import NetworkMap from '#lib/map/NetworkMap.svelte';
+    import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles, wasCalled } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
 
@@ -72,10 +72,12 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         <MapFigure
             caption="The lines inside {city.name}’s limits of today: trams in red and trains in green. The paler lines are the rest of the East Bay’s network."
         >
-            <NetworkMap
+            <PickMap
                 network={data.network}
                 water={data.water}
                 frame={city.frame}
+                base={data.base}
+                cards={data.cards}
                 lit={city.lit}
                 labels={[...data.towns, ...city.labels]}
                 alt="The old tram and train lines of {city.name}, lit up on a map of the lines around them."

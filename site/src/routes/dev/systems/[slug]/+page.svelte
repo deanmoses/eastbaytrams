@@ -12,7 +12,7 @@ docs/history-pages.md plans it, under "System pages".
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
-    import NetworkMap from '#lib/map/NetworkMap.svelte';
+    import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
 
@@ -107,10 +107,12 @@ docs/history-pages.md plans it, under "System pages".
 
     {#if system.frame}
         <MapFigure {caption}>
-            <NetworkMap
+            <PickMap
                 network={data.network}
                 water={data.water}
                 frame={system.frame}
+                base={data.base}
+                cards={data.cards}
                 lit={system.lit}
                 labels={[...data.towns, ...system.labels]}
                 alt="The lines of the {system.name}, lit up on a map of the East Bay's old tram and train lines."

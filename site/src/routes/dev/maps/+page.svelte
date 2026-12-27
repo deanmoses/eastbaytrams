@@ -6,7 +6,7 @@ The network map component, drawing the combined geometry file in several ways. A
     import { browser } from '$app/env';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import { KINDS, isLine } from '#lib/map/drawing.ts';
-    import type { Frame, Kind, Selection } from '#lib/map/types.ts';
+    import type { Kind, Selection } from '#lib/map/types.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -38,15 +38,6 @@ The network map component, drawing the combined geometry file in several ways. A
             ).values(),
         ].toSorted((a, b) => a.name.localeCompare(b.name)),
     );
-
-    // Shattuck Avenue from Rose Street down to where Adeline Street leaves it, and Adeline Street beyond: trams,
-    // Key Route trains and Southern Pacific trains in turn share the street.
-    const shattuck: Frame = [-122.283, 37.846, -122.255, 37.884];
-    // Telegraph Avenue near 55th Street, where a Key Route train ran a short way along the tram line.
-    const telegraph: Frame = [-122.272, 37.832, -122.254, 37.846];
-    // Yerba Buena Avenue in Emeryville, which carried a tram line and a Key Route train.
-    const yerbaBuena: Frame = [-122.288, 37.824, -122.27, 37.836];
-    const berkeley: Frame = [-122.31, 37.845, -122.235, 37.895];
 
     // The controls below work only in the browser.
     let kinds = $state([...KINDS]);
@@ -87,6 +78,7 @@ The network map component, drawing the combined geometry file in several ways. A
         network={data.network}
         water={data.water}
         frame={data.labels1916.frame}
+        base={data.bases.track1916}
         width={data.labels1916.width}
         show={{ layers: ['track'] }}
         alt={data.labels1916.alt}
@@ -101,6 +93,7 @@ The network map component, drawing the combined geometry file in several ways. A
         network={data.network}
         water={data.water}
         frame={data.labels1932.frame}
+        base={data.bases.routes1932}
         width={data.labels1932.width}
         show={{ layers: ['routes'] }}
         alt={data.labels1932.alt}
@@ -117,7 +110,8 @@ The network map component, drawing the combined geometry file in several ways. A
     <NetworkMap
         network={data.network}
         water={data.water}
-        frame={shattuck}
+        frame={data.frames.shattuck}
+        base={data.bases.shattuck}
         width={900}
         show={{ layers: ['track'] }}
         border={false}
@@ -129,7 +123,8 @@ The network map component, drawing the combined geometry file in several ways. A
     <NetworkMap
         network={data.network}
         water={data.water}
-        frame={telegraph}
+        frame={data.frames.telegraph}
+        base={data.bases.telegraph}
         width={900}
         show={{ layers: ['track'] }}
         border={false}
@@ -141,7 +136,8 @@ The network map component, drawing the combined geometry file in several ways. A
     <NetworkMap
         network={data.network}
         water={data.water}
-        frame={yerbaBuena}
+        frame={data.frames.yerbaBuena}
+        base={data.bases.yerbaBuena}
         width={900}
         border={false}
         alt="Yerba Buena Avenue in Emeryville, with its tram line and Key Route train side by side."
@@ -152,7 +148,8 @@ The network map component, drawing the combined geometry file in several ways. A
     <NetworkMap
         network={data.network}
         water={data.water}
-        frame={[-122.33, 37.78, -122.19, 37.9]}
+        frame={data.frames.route6}
+        base={data.bases.route6}
         width={900}
         lit={{ routes: ['key-6'] }}
         alt="Route 6 lit up within the whole network."
@@ -166,7 +163,8 @@ The network map component, drawing the combined geometry file in several ways. A
     <NetworkMap
         network={data.network}
         water={data.water}
-        frame={berkeley}
+        frame={data.frames.berkeley}
+        base={data.bases.berkeley}
         width={900}
         show={{ layers: ['track'] }}
         lit={{ track: ['key-berkeley'] }}
@@ -178,7 +176,8 @@ The network map component, drawing the combined geometry file in several ways. A
     <NetworkMap
         network={data.network}
         water={data.water}
-        frame={berkeley}
+        frame={data.frames.berkeley}
+        base={data.bases.berkeley}
         width={900}
         show={{ date: '1911' }}
         alt="The lines in Berkeley that the 1911 map shows."
@@ -223,6 +222,7 @@ The network map component, drawing the combined geometry file in several ways. A
             network={data.network}
             water={data.water}
             frame={data.labels1916.frame}
+            base={data.bases.track1916}
             width={data.labels1916.width}
             {show}
             {lit}

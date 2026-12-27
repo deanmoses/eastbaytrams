@@ -9,8 +9,31 @@ kind of line, they are drawn side by side. Lettering is text in the Northbrae we
 stylesheet loads. Colors are the campaign's, by their CSS variables.
 -->
 <script lang="ts">
-    import { PLACE_SIZE, baseDrawing, drawing, projection, slopeBeside, waterPath } from './drawing.ts';
-    import type { Base, Frame, KeySample, Label, MapLink, Network, Plate, Point, Selection, Water } from './types.ts';
+    import {
+        LETTER_WIDE,
+        PLACE_LEAD,
+        PLACE_SIZE,
+        baseDrawing,
+        drawing,
+        projection,
+        slopeBeside,
+        spotsAlong,
+        spotsOfLettering,
+        waterPath,
+    } from './drawing.ts';
+    import type {
+        Base,
+        Frame,
+        KeySample,
+        Label,
+        MapLink,
+        Network,
+        Pixel,
+        Plate,
+        Point,
+        Selection,
+        Water,
+    } from './types.ts';
 
     // A street's name is set this far off its line, in px. A negative `lift` on a label sets it on the other side.
     const LIFT = 7;
@@ -57,6 +80,10 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
          * strength over them, drawn in from one end where the reader allows motion.
          */
         solo?: string | undefined;
+        /** The lit lines are the page's subject, as one route on its own page: they are drawn heavier. */
+        strong?: boolean;
+        /** The id of a linked line the reader has picked: it keeps its highlight and is drawn in at full strength. */
+        picked?: string | undefined;
         /** Places to ring, for a page that points something out. */
 
         marks?: Point[];
@@ -86,6 +113,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         onpoint,
         onpick,
         solo,
+        strong = false,
+        picked,
         plate,
         plateKey = [],
         border = true,
@@ -103,6 +132,9 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const faint = $derived(drawn.lines.filter((line) => solo !== undefined || !line.lit));
     const bright = $derived(drawn.lines.filter((line) => solo === undefined && line.lit));
     const alone = $derived(drawn.ways.find((way) => way.id === solo));
+    // A picked line is drawn in as one shown alone is, on a band, under the lines at full strength: the page's own
+    // lines stay whole where the two share a street.
+    const chosen = $derived(solo === undefined ? drawn.ways.find((way) => way.id === picked) : undefined);
     const linked = $derived(
         links.flatMap((link) => {
             const way = drawn.ways.find((candidate) => candidate.id === link.id);
@@ -115,7 +147,6 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     );
     const rings = $derived(marks.map((mark) => view.xy(mark).map((value) => round(value))));
     const sea = $derived(waterPath(water, view));
-    const ground = $derived(base ? baseDrawing(base, view) : undefined);
 
     /** Where a label is set on the drawing, before any lift off its street. */
     function spot(label: Label) {
@@ -144,12 +175,48 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
             anchor,
             shift: round(shift),
             spacing: round(spacing),
+            /** Spots over the ground the lettering covers, by a guess at its width. */
+            spots: spotsOfLettering(
+                [x, y],
+                angle,
+                label.text.length * (label.size * LETTER_WIDE + spacing),
+                label.size,
+                anchor,
+            ),
             transform: `translate(${round(x)} ${round(y)})${angle ? ` rotate(${round(angle)})` : ''}`,
         };
     }
 
-    const under = $derived(labels.filter((label) => label.under === true).map((label) => placed(label)));
-    const over = $derived(labels.filter((label) => label.under !== true).map((label) => placed(label)));
+    // The lines at full strength, as spots along them. With one line shown alone every line is faint.
+    const litSpots = $derived(solo === undefined ? drawn.lit.flatMap((line) => spotsAlong(line)) : []);
+    // Lettering that yields is left out where it would lie on lettering already set: all that does not yield, and
+    // what yields and comes before it. A name that is not set along a street yields to a line at full strength too,
+    // and where it is given more than one place it takes the first that is clear.
+    const lettered = $derived.by(() => {
+        const all = labels.map((label) => placed(label));
+        const kept = all.filter((label) => label.yields !== true);
+        const taken = kept.flatMap((label) => label.spots);
+        const within = (spots: Pixel[], others: Pixel[], reach: number): boolean =>
+            spots.some((a) => others.some((b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < reach));
+        for (const label of all) {
+            if (label.yields !== true) continue;
+            if (label.beside === undefined) {
+                if (kept.some((other) => other.yields === true && other.text === label.text)) continue;
+                if (within(label.spots, litSpots, 8)) continue;
+            }
+            if (within(label.spots, taken, 12)) continue;
+            kept.push(label);
+            taken.push(...label.spots);
+        }
+        return kept;
+    });
+    const under = $derived(lettered.filter((label) => label.under === true));
+    const over = $derived(lettered.filter((label) => label.under !== true));
+    // A landmark's name keeps off the lettering and off the lines at full strength.
+    const ground = $derived.by(() => {
+        if (!base) return undefined;
+        return baseDrawing(base, view, [...litSpots, ...lettered.flatMap((label) => label.spots)]);
+    });
 </script>
 
 {#snippet lettering(label: ReturnType<typeof placed>)}
@@ -210,7 +277,17 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
                 {#each faint as path (path.kind)}<path class={['line', path.kind]} d={path.d} />{/each}
             </g>
         {/if}
-        {#each bright as path (path.kind)}<path class={['line', path.kind]} d={path.d} />{/each}
+        {#if chosen}
+            {#key chosen.id}
+                <path class="glow" d={chosen.d} />
+                <path class={['line', 'alone', chosen.kind]} d={chosen.d} pathLength="1" />
+            {/key}
+        {/if}
+        {#if strong}
+            <!-- A wider edge under the lines that are the page's subject. -->
+            {#each bright as path (path.kind)}<path class="casing strong" d={path.d} />{/each}
+        {/if}
+        {#each bright as path (path.kind)}<path class={['line', path.kind, { strong }]} d={path.d} />{/each}
 
         <!-- eslint-disable-next-line svelte/require-each-key -- two ends may fall on the same spot -->
         {#each dots as dot}<circle class={['end', { faint: !dot.lit }]} cx={dot.at[0]} cy={dot.at[1]} r="5" />{/each}
@@ -220,7 +297,9 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
             {#each ground.names as place (place.name)}
                 <text class="place" font-size={PLACE_SIZE} text-anchor={place.anchor}>
                     {#each place.lines as words, index (index)}
-                        <tspan x={round(place.at[0])} y={round(place.at[1] + place.down + index * 18)}>{words}</tspan>
+                        <tspan x={round(place.at[0])} y={round(place.at[1] + place.down + index * PLACE_LEAD)}>
+                            {words}
+                        </tspan>
                     {/each}
                 </text>
             {/each}
@@ -329,6 +408,25 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         stroke: var(--map-ink);
         stroke-linecap: butt;
         stroke-dasharray: 9 5;
+    }
+
+    /* The lines that are a page's subject. */
+    .line.strong {
+        stroke-width: 10;
+    }
+
+    .casing.strong {
+        stroke-width: 15;
+    }
+
+    /* The band under a line the reader has picked. */
+    .glow {
+        fill: none;
+        stroke: var(--map-band);
+        stroke-width: 18;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        stroke-opacity: 0.7;
     }
 
     /* The lines a page has not lit up. */
@@ -494,7 +592,13 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         }
     }
 
-    a:focus-visible {
+    /* A linked line shows the pointer or the keyboard by its band, not by a box round the whole of it. */
+    a {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus {
         outline: none;
     }
 

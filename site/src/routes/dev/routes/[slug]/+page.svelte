@@ -12,7 +12,7 @@ it, under "Route pages".
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
-    import NetworkMap from '#lib/map/NetworkMap.svelte';
+    import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles, inWords, wasCalled } from '#lib/routes/routes.ts';
     import type { BusNow, RouteMet } from '#lib/routes/types.ts';
     import type { PageProps } from './$types';
@@ -132,10 +132,13 @@ it, under "Route pages".
 
     {#if route.frame}
         <MapFigure {caption}>
-            <NetworkMap
+            <PickMap
                 network={data.network}
                 water={data.water}
                 frame={route.frame}
+                base={data.base}
+                cards={data.cards}
+                strong
                 lit={route.lit}
                 labels={[...data.towns, ...route.labels]}
                 alt="{route.heading}, lit up on a map of the old tram and train lines around it."

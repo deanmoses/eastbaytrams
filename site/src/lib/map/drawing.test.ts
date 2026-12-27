@@ -157,7 +157,6 @@ test("today's streets and landmarks are cut to a frame and drawn by class", () =
         streets: [
             {
                 class: 'major',
-                name: 'Shattuck Ave',
                 points: [
                     [-122.268, 37.86],
                     [-122.268, 37.88],
@@ -165,7 +164,6 @@ test("today's streets and landmarks are cut to a frame and drawn by class", () =
             },
             {
                 class: 'minor',
-                name: 'Far St',
                 points: [
                     [-121.9, 37.6],
                     [-121.9, 37.61],
@@ -177,8 +175,8 @@ test("today's streets and landmarks are cut to a frame and drawn by class", () =
     const frame: Frame = [-122.3, 37.85, -122.24, 37.89];
     const cut = baseIn(base, frame);
     assert.deepEqual(
-        cut.streets.map((street) => street.name),
-        ['Shattuck Ave'],
+        cut.streets.map((street) => street.class),
+        ['major'],
     );
     const drawn = baseDrawing(cut, projection(frame, 800));
     assert.match(drawn.streets.find((street) => street.class === 'major')?.d ?? '', /^M[\d. ]+L[\d. ]+$/v);

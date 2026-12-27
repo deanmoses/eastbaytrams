@@ -1,11 +1,12 @@
 // Every route's page, made once at build time from the files that hold the old network: the route list and its lines
 // from maps/network/, the buses from maps/buses/ and each page's own words from data/. The route pages and their
 // index both read it. site/CLAUDE.md says more, under "Route pages".
+import { resolve } from '$app/paths';
 import overlaps from '#buses/overlaps.json';
 import contents from '#data/routes.json';
 import { isNetwork } from '#lib/map/drawing.ts';
-import type { Network } from '#lib/map/types.ts';
-import { routePages } from '#lib/routes/routes.ts';
+import type { Card, Network } from '#lib/map/types.ts';
+import { inMiles, routePages } from '#lib/routes/routes.ts';
 import network from '#maps/data/network.geojson?raw';
 import list from '#maps/network.json';
 import sources from '#maps/sources.json';
@@ -25,3 +26,18 @@ export const pages = routePages(contents, list, lines, overlaps, sources);
 
 /** The credit the bus operators ask for wherever their data is shown. */
 export const { credit } = overlaps;
+
+/** A card of facts for every line that has a page, for a map that shows one when its line is clicked. */
+export const cards: Card[] = pages.map((page) => ({
+    id: page.id,
+    href: resolve('/dev/routes/[slug]', { slug: page.slug }),
+    heading: page.heading,
+    facts: [
+        { label: 'Ran through', text: page.towns.join(', ') },
+        ...page.span.map((event) => ({ label: event.label, text: event.when })),
+        { label: 'Length', text: `${inMiles(page.metres)} miles` },
+        ...(page.buses.length > 0
+            ? [{ label: 'Today', text: `Bus ${page.buses.map((bus) => bus.route).join(', ')}` }]
+            : []),
+    ],
+}));

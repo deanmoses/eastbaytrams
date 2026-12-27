@@ -119,6 +119,12 @@ interface Lettering {
     halo?: boolean;
     /** Beneath the lines, inked lightly. */
     under?: boolean;
+    /**
+     * Left out where it would lie on lettering that does not give way, or that gives way and comes before it in
+     * the list. One not set along a street also keeps off the lines at full strength, and of several that read the
+     * same the first with a clear place is set: a town's name, given more than one place.
+     */
+    yields?: boolean;
     /** Where the lettering leads when clicked, such as a town's page. */
     href?: string;
 }
@@ -215,6 +221,18 @@ export interface MapLink {
     label: string;
 }
 
+/** What a card laid on the map says of one route or line of track. */
+export interface Card {
+    /** The id of the route or line of track, such as `key-6`. */
+    id: string;
+    /** Its page's address. */
+    href: string;
+    /** What it is called: "Route 6, the College line". */
+    heading: string;
+    /** A few short facts about it, each a label and what it holds. */
+    facts: { label: string; text: string }[];
+}
+
 /** A street of today, from maps/base/data/streets.json. */
 export interface Street {
     class: 'freeway' | 'major' | 'minor';
@@ -234,6 +252,7 @@ export type Landmark = { name: string; source: string; note?: string; lines?: st
 
 /** Today's East Bay, drawn faintly under the old lines so that a reader knows the place. */
 export interface Base {
-    streets: Street[];
+    /** A street's name is left behind: the drawing has no use for it, and it is nearly half of the file. */
+    streets: Pick<Street, 'class' | 'points'>[];
     landmarks: Landmark[];
 }

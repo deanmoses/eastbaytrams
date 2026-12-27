@@ -4,7 +4,8 @@ import { slugs } from '#lib/cities/built.ts';
 import { townNames } from '#lib/routes/towns.ts';
 import { pages as systems } from '#lib/systems/built.ts';
 import { systemOf } from '#lib/systems/systems.ts';
-import { credit, lines, pages } from '#lib/routes/built.ts';
+import { cards, credit, lines, pages } from '#lib/routes/built.ts';
+import { baseFor } from '#lib/map/base.ts';
 import water from '#maps/data/water.json';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -17,6 +18,10 @@ export const load: PageServerLoad = ({ params }) => {
         page,
         network: lines,
         water,
+        /** A card for every other line that has a page, shown when its line is clicked. */
+        cards: cards.filter((card) => card.id !== page.id),
+        /** Today's streets and landmarks, under the lines. */
+        base: baseFor(page.frame),
         /** The town names under the map's lines. */
         towns: page.frame === undefined ? [] : townNames(page.frame),
         /** Each city's page address, by the city's name, for the towns the page names. */

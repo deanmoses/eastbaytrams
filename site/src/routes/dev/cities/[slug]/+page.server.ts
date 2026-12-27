@@ -2,7 +2,8 @@
 import { error } from '@sveltejs/kit';
 import { pages } from '#lib/cities/built.ts';
 import { townNames } from '#lib/routes/towns.ts';
-import { lines } from '#lib/routes/built.ts';
+import { cards, lines } from '#lib/routes/built.ts';
+import { baseFor } from '#lib/map/base.ts';
 import water from '#maps/data/water.json';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -15,6 +16,10 @@ export const load: PageServerLoad = ({ params }) => {
         page,
         network: lines,
         water,
+        /** A card for every line that has a page, shown when its line is clicked. */
+        cards,
+        /** Today's streets and landmarks, under the lines. */
+        base: baseFor(page.frame),
         towns: page.frame === undefined ? [] : townNames(page.frame),
     };
 };

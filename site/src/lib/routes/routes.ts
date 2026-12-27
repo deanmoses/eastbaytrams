@@ -254,6 +254,7 @@ function namingSpots(lines: Line[], [west, south, east, north]: Frame): { line: 
  * the longer of the other streets that carried a line, set smaller where they do not crowd a name already there.
  */
 export function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
+    // A street the route did not run on gives way to a town's name: the map component leaves it out where they meet.
     const lettering = (line: Line, at: Point, size: number): Label => ({
         text: spelledOut(line.properties.street),
         size,
@@ -261,6 +262,7 @@ export function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
         at,
         beside: line.properties.street,
         halo: true,
+        ...(size === LETTERING ? {} : { yields: true }),
     });
     // The ground a name covers, as a straight piece along its street, in metres.
     const metresPerPx = ((frame[2] - frame[0]) * SQUASH * METRES_PER_DEGREE) / DRAWN_WIDE;

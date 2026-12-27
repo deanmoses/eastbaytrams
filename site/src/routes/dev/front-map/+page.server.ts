@@ -3,12 +3,10 @@
 import network from '#maps/data/network.geojson?raw';
 import shore from '#shore/data/water-1920.json';
 import water from '#maps/data/water.json';
-import streets from '#base/data/streets.json';
-import landmarks from '#base/data/landmarks.json';
-import { baseIn } from '#lib/map/drawing.ts';
+import { baseFor } from '#lib/map/base.ts';
 import type { Frame } from '#lib/map/types.ts';
 import { slugs } from '#lib/cities/built.ts';
-import { pages } from '#lib/routes/built.ts';
+import { cards } from '#lib/routes/built.ts';
 import { isNetwork } from '#lib/map/drawing.ts';
 import type { Network } from '#lib/map/types.ts';
 import type { PageServerLoad } from './$types';
@@ -35,17 +33,9 @@ export const load: PageServerLoad = () => ({
     showFrame: SHOW_FRAME,
     network: parsed(network),
     /** Today's streets and landmarks, as much as the frame shows. */
-    base: baseIn({ streets, landmarks }, SHOW_FRAME),
-    /** What the show and the links need of each line's page. */
-    pages: pages.map(({ id, slug, heading, towns, span, metres, buses }) => ({
-        id,
-        slug,
-        heading,
-        towns,
-        span,
-        metres,
-        buses: buses.map((bus) => bus.route),
-    })),
+    base: baseFor(SHOW_FRAME),
+    /** A card of facts for every line that has a page. */
+    cards,
     /** Each city's page address, by the city's name. */
     cities: slugs,
 });

@@ -7,7 +7,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
-    import NetworkMap from '#lib/map/NetworkMap.svelte';
+    import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
 
@@ -38,10 +38,12 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
     </PageTitle>
 
     <MapFigure>
-        <NetworkMap
+        <PickMap
             network={data.network}
             water={data.water}
             frame={data.frame}
+            base={data.base}
+            cards={data.cards}
             labels={data.towns}
             alt="Map of the East Bay's old tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
         />
