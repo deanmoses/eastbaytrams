@@ -53,12 +53,6 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                     <dd>{city.last.when}</dd>
                 </div>
             {/if}
-            {#if numbered.length > 0}
-                <div>
-                    <dt>Routes in 1932</dt>
-                    <dd>{numbered.length}</dd>
-                </div>
-            {/if}
             {#if city.metres.tram > 0}
                 <div>
                     <dt>Tram streets</dt>
@@ -119,7 +113,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         <section>
             <h2>The lines that ran here</h2>
             {#if numbered.length > 0}
-                <h3>Tram routes of 1932</h3>
+                <h3>Numbered tram routes</h3>
                 <table>
                     <thead>
                         <tr><th>Route</th><th>Miles in {city.name}</th></tr>
