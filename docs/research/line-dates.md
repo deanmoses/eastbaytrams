@@ -183,7 +183,7 @@ A Commission decision allows the closing a few weeks before the list's day, but 
 ### Open questions about the list
 
 - **Route 3's north end.** The list ends it at Hearst Avenue and Arch Street. Two Commission decisions that could not be opened, of December 1931 and December 1932, are indexed as letting the company stop route 3 north of Hearst Avenue. The track there may have gone just before or just after the list's date.
-- **Route 2 in 1932.** Wikipedia says route 2 was "cut back to Ashby in 1933", which would mean it ran further in 1932. Not resolved.
+- **Route 2 in 1932.** Wikipedia says route 2 was "cut back to Ashby in 1933", which would mean it ran further in 1932. Not resolved. Nor is whether route 2 ran along Ashby Avenue at all, or only as far as it on San Pablo Avenue: the list's "San Pablo Av., Ashby Av." reads either way, and the table above puts Ashby Avenue under route 2 on the list alone. `maps/network/network.json` draws route 2 on San Pablo Avenue only until a source says.
 - **Routes the list lacks.** Wikipedia's table has 26 Ninetieth Avenue, 32 40th Street and 33 Sacramento Street numbered in 1929. chicagorailfan closes 90th Avenue on 15 January 1932 and the 40th Street line in 1931, before the list's date; route 33 was not traced.
 - **Route 31 becoming G and then K in November 1934.** Only tundria and the East Bay Hills Project. The line was K by March 1939.
 

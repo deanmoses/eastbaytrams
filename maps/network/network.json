@@ -1190,16 +1190,14 @@
         "no": "2",
         "name": "San Pablo - Ashby",
         "kind": "tram",
-        "drawn": "all",
-        "note": "The part on Broadway is drawn with routes 4, 5 and 6.",
+        "drawn": "part",
+        "note": "The part on Broadway is drawn with routes 4, 5 and 6. Ashby Avenue is not drawn, because it is not settled whether the route ran along it. The 1932 list ends the route with 'San Pablo Av., Ashby Av.', and it ends other routes sometimes with the last street ridden and sometimes with the cross street where they stop. The research in docs/research/line-dates.md took Ashby Avenue as part of the route, on the list alone, and gave it the route's last day, 27 November 1948; no source seen says which route's cars ran on Ashby Avenue. The track there is in the track layer as ot-ashby, opened about March 1909.",
         "opened": [
           {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1886-11-19", "as": "cable", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Cable_Railway"},
-          {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1899", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled."},
-          {"part": "Ashby Avenue", "date": "1909-03", "when": "about", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1909-03-14", "note": "Between 28 February, when it was 'soon to begin operation', and 13 March 1909. Nothing was found on the part east of College Avenue."}
+          {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1899", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled."}
         ],
         "closed": [
-          {"part": "San Pablo Avenue south of Ashby Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."},
-          {"part": "Ashby Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
+          {"part": "San Pablo Avenue south of Ashby Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
         ],
         "goes on at": ["downtown Oakland"],
         "runs": [
