@@ -1,0 +1,362 @@
+<!--
+@component
+Street lookup: a visitor chooses a place and a street, gives a house number or a cross street, and is told which old
+lines ran within a walk of it, with a map of the spot. Everything after the place is chosen happens in the browser:
+the place's streets are fetched as a file, and what is typed goes nowhere. A development page for now: the build
+leaves it out. docs/history-pages.md plans it, under "Street lookup".
+-->
+<script lang="ts">
+    import { resolve } from '$app/paths';
+    import CellNote from '#lib/blocks/CellNote.svelte';
+    import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import PageTitle from '#lib/blocks/PageTitle.svelte';
+    import { corners, crossings, house, isAddresses } from '#lib/lookup/address.ts';
+    import type { Addresses } from '#lib/lookup/address.ts';
+    import { WALK, linesNear, told, within } from '#lib/lookup/near.ts';
+    import type { Near } from '#lib/lookup/near.ts';
+    import NetworkMap from '#lib/map/NetworkMap.svelte';
+    import { baseIn, isLine } from '#lib/map/drawing.ts';
+    import type { Base, Frame, Point } from '#lib/map/types.ts';
+    import { labelsOf, spelledOut } from '#lib/routes/routes.ts';
+    import type { PageProps } from './$types';
+
+    let { data }: PageProps = $props();
+
+    const M_PER_DEG = 111_320;
+    const M_SQUASH = Math.cos((37.8 * Math.PI) / 180);
+    // The map shows this far from the spot to each side and up and down, in metres: the walk, and a little more.
+    const ACROSS = 1300;
+    const UP = 1000;
+    // A walker covers this many metres in a minute.
+    const PACE = 80;
+
+    const ran = { tram: 'Tram', key: 'Key Route train', sp: 'Southern Pacific train' };
+
+    /** What a place's files hold, once fetched. */
+    interface Fetched {
+        file: string;
+        addresses: Addresses;
+        base: Base;
+    }
+
+    /** Whether a value fetched is today's streets and landmarks, as far as having the two lists. */
+    function isBase(value: unknown): value is Base {
+        if (typeof value !== 'object' || value === null) return false;
+        return (
+            'streets' in value && Array.isArray(value.streets) && 'landmarks' in value && Array.isArray(value.landmarks)
+        );
+    }
+
+    let file = $state('');
+    let street = $state('');
+    let number = $state('');
+    let cross = $state('');
+    let fetched: Fetched | undefined = $state();
+    let failed = $state(false);
+
+    /** What an address of the site answers, read as JSON. */
+    async function read(address: string): Promise<unknown> {
+        const response = await fetch(address);
+        if (!response.ok) throw new Error(`${address} answered ${String(response.status)}`);
+        const value: unknown = await response.json();
+        return value;
+    }
+
+    async function fetchPlace(wanted: string): Promise<void> {
+        failed = false;
+        try {
+            const [addresses, base] = await Promise.all([
+                read(resolve('/dev/near/places/[file]', { file: wanted })),
+                read(resolve('/dev/near/base/[file]', { file: wanted })),
+            ]);
+            if (!isAddresses(addresses) || !isBase(base)) throw new Error('The files are not of the shape expected.');
+            // A visitor may have chosen another place while this one was on its way.
+            if (file === wanted) fetched = { file: wanted, addresses, base };
+        } catch {
+            if (file === wanted) failed = true;
+        }
+    }
+
+    function choosePlace(): void {
+        street = '';
+        number = '';
+        cross = '';
+        fetched = undefined;
+        if (file !== '') void fetchPlace(file);
+    }
+
+    const place = $derived(data.places.find((candidate) => candidate.file === file));
+    const streets = $derived(fetched === undefined ? {} : fetched.addresses.streets);
+    const names = $derived(Object.keys(streets).toSorted((a, b) => a.localeCompare(b, 'en', { numeric: true })));
+    const met = $derived(fetched === undefined ? new Map<string, string[]>() : crossings(fetched.addresses));
+    /** The street typed, as the file names it: a visitor need not match its capitals. */
+    const chosen = $derived(names.find((name) => name.toLowerCase() === street.trim().toLowerCase()));
+    const blocks = $derived(chosen === undefined ? [] : (streets[chosen] ?? []));
+    const crossStreets = $derived(chosen === undefined ? [] : (met.get(chosen) ?? []));
+
+    /** The spot asked about: a house where a number is given, and otherwise a corner. */
+    const spot: { at: Point; exact: boolean; words: string } | undefined = $derived.by(() => {
+        if (chosen === undefined || place === undefined) return undefined;
+        const digits = number.trim();
+        if (/^\d+$/v.test(digits)) {
+            const found = house(blocks, Number(digits));
+            return found && { ...found, words: `${digits} ${spelledOut(chosen)}, ${place.name}` };
+        }
+        const [corner] = cross === '' ? [] : corners(blocks, streets[cross] ?? []);
+        return (
+            corner && { at: corner, exact: true, words: `${spelledOut(chosen)} at ${spelledOut(cross)}, ${place.name}` }
+        );
+    });
+
+    const found = $derived(spot === undefined ? [] : told(linesNear(data.network, spot.at)));
+    const near = $derived(within(found));
+    const inWalk = $derived(near.filter((line) => line.metres <= WALK));
+    const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
+
+    /** A distance as a visitor would say it: feet up to a tenth of a mile, then miles. */
+    function far(metres: number): string {
+        const feet = metres * 3.28084;
+        if (feet < 75) return 'on the street itself';
+        if (feet < 528) return `${String(Math.round(feet / 50) * 50)} feet`;
+        return `${(metres / 1609.344).toFixed(1)} miles`;
+    }
+    const minutes = (metres: number): number => Math.max(1, Math.round(metres / PACE));
+
+    /** How many lines of each kind, in words: "2 tram lines and 1 Southern Pacific train line". */
+    function counted(lines: Near[]): string {
+        const kinds = [
+            { kind: 'tram', one: 'tram line', many: 'tram lines' },
+            { kind: 'key', one: 'Key Route train line', many: 'Key Route train lines' },
+            { kind: 'sp', one: 'Southern Pacific train line', many: 'Southern Pacific train lines' },
+        ];
+        return list.format(
+            kinds.flatMap(({ kind, one, many }) => {
+                const count = lines.filter((line) => line.kind === kind).length;
+                return count === 0 ? [] : [`${String(count)} ${count === 1 ? one : many}`];
+            }),
+        );
+    }
+
+    const pageOf = (line: Near) => data.pages.find((page) => page.id === line.id);
+    /** A row of the answer: a line with its page, where it has one. */
+    const rows = $derived(near.map((line) => ({ line, page: pageOf(line) })));
+    const nameOf = (line: Near): string =>
+        pageOf(line)?.heading ?? (line.route === undefined ? line.name : `Route ${line.route}, ${line.name}`);
+
+    /** The part of the world the map shows: round the spot, and as far as the nearest line where that is farther. */
+    const frame: Frame | undefined = $derived.by(() => {
+        if (spot === undefined) return undefined;
+        const [lon, lat] = spot.at;
+        const [first] = near;
+        const reach = first === undefined ? 1 : Math.max(1, (first.metres * 1.25) / UP);
+        const across = (ACROSS * reach) / (M_PER_DEG * M_SQUASH);
+        const up = (UP * reach) / M_PER_DEG;
+        return [lon - across, lat - up, lon + across, lat + up];
+    });
+    const lines = $derived(data.network.features.filter((feature) => isLine(feature)));
+    const labels = $derived(frame === undefined ? [] : labelsOf([], lines, frame));
+    const base = $derived(frame === undefined || fetched === undefined ? undefined : baseIn(fetched.base, frame));
+</script>
+
+<svelte:head>
+    <title>Were there trams near you? · East Bay Trams</title>
+</svelte:head>
+
+<main>
+    <PageTitle title="Were there trams near you?" above={{ href: resolve('/dev'), text: 'Development pages' }}>
+        <p>
+            Give a street and a house number or a cross street, and see which of the East Bay’s old tram and train lines
+            ran within a ten-minute walk. What you type stays on your device.
+        </p>
+    </PageTitle>
+
+    <form
+        onsubmit={(event) => {
+            event.preventDefault();
+        }}
+    >
+        <label>
+            <span>City or place</span>
+            <select bind:value={file} onchange={choosePlace}>
+                <option value="">Choose one</option>
+                {#each data.places as option (option.file)}
+                    <option value={option.file}>{option.name}</option>
+                {/each}
+            </select>
+        </label>
+        <label>
+            <span>Street</span>
+            <input
+                type="text"
+                list="streets"
+                autocomplete="off"
+                placeholder={fetched === undefined ? '' : 'Start typing, then pick'}
+                disabled={fetched === undefined}
+                bind:value={street}
+                oninput={() => (cross = '')}
+            />
+            <datalist id="streets">
+                {#each names as name (name)}
+                    <option value={name}></option>
+                {/each}
+            </datalist>
+        </label>
+        <label>
+            <span>House number</span>
+            <input
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                disabled={chosen === undefined}
+                bind:value={number}
+            />
+        </label>
+        <label>
+            <span>or cross street</span>
+            <select disabled={chosen === undefined || number.trim() !== ''} bind:value={cross}>
+                <option value="">Choose one</option>
+                {#each crossStreets as name (name)}
+                    <option value={name}>{name}</option>
+                {/each}
+            </select>
+        </label>
+    </form>
+
+    <noscript><p>This page needs JavaScript: it works the answer out in your browser.</p></noscript>
+
+    <section aria-live="polite">
+        {#if failed}
+            <p>The streets of {place?.name ?? 'that place'} could not be loaded. Choose it again to retry.</p>
+        {:else if file !== '' && fetched === undefined}
+            <p>Loading the streets of {place?.name ?? 'that place'}…</p>
+        {:else if fetched !== undefined && street.trim() !== '' && chosen === undefined}
+            <p>
+                Pick a street from the list as you type: {street.trim()} is not a street of {place?.name} by that name.
+            </p>
+        {:else if chosen !== undefined && /^\d+$/v.test(number.trim()) && spot === undefined}
+            <p>The Census gives no house numbers for {spelledOut(chosen)}. Try a cross street.</p>
+        {:else if spot !== undefined}
+            <h2>{spot.words}</h2>
+            {#if inWalk.length > 0}
+                <p class="answer">
+                    Yes. {counted(inWalk)} ran within a ten-minute walk.
+                </p>
+            {:else}
+                <p class="answer">
+                    No line on our map so far ran within a ten-minute walk.
+                    {#if near[0]}
+                        The nearest drawn is {nameOf(near[0])}, {far(near[0].metres)} away.
+                    {/if}
+                </p>
+                <p>Some lines are not drawn yet, so this is not proof that none ran nearer.</p>
+            {/if}
+            {#if !spot.exact}
+                <p>
+                    The Census has no block with that house number, so the spot is the nearest block of {spelledOut(
+                        chosen ?? '',
+                    )} it does have numbers for.
+                </p>
+            {/if}
+            {#if near.length > 0}
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Line</th>
+                            <th scope="col">What ran</th>
+                            <th scope="col">Nearest on</th>
+                            <th scope="col">How far</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {#each rows as { line, page } (`${line.layer} ${line.id}`)}
+                            <tr>
+                                <th scope="row">
+                                    {#if page}
+                                        <a href={resolve('/dev/routes/[slug]', { slug: page.slug })}>{page.heading}</a>
+                                    {:else}
+                                        {nameOf(line)}
+                                    {/if}
+                                </th>
+                                <td>
+                                    {ran[line.kind]}
+                                    {#if page && page.span.length > 0}
+                                        <CellNote>
+                                            {page.span.map((event) => `${event.label} ${event.when}`).join(', ')}
+                                        </CellNote>
+                                    {/if}
+                                </td>
+                                <td>{spelledOut(line.street)}{line.town === undefined ? '' : `, ${line.town}`}</td>
+                                <td>
+                                    {far(line.metres)}
+                                    {#if line.metres >= 25}
+                                        <CellNote>
+                                            about {minutes(line.metres)} min on foot, in a straight line
+                                        </CellNote>
+                                    {/if}
+                                </td>
+                            </tr>
+                        {/each}
+                    </tbody>
+                </table>
+            {/if}
+        {/if}
+    </section>
+
+    {#if spot !== undefined && frame !== undefined}
+        <MapFigure
+            caption="The ring marks the spot. Trams are in red and trains in green, over today’s streets. Distances are in a straight line, not along the streets."
+        >
+            <NetworkMap
+                network={data.network}
+                water={data.water}
+                {frame}
+                {base}
+                {labels}
+                marks={[spot.at]}
+                alt="The old tram and train lines round {spot.words}."
+            />
+        </MapFigure>
+    {/if}
+</main>
+
+<style>
+    form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+        gap: var(--space-m);
+        margin-top: var(--space-xl);
+    }
+
+    label {
+        display: grid;
+        gap: var(--space-2xs);
+    }
+
+    label span {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: var(--size-small);
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: var(--space-xs);
+        border: 1px solid var(--green);
+        border-radius: 0;
+        background: var(--paper);
+    }
+
+    input:disabled,
+    select:disabled {
+        opacity: 0.5;
+    }
+
+    section {
+        margin-top: var(--space-xl);
+    }
+
+    .answer {
+        font-size: var(--size-lead);
+    }
+</style>

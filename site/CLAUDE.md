@@ -21,7 +21,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/lib/routes/` — joins the files a route page is made from. "Route pages" below.
 - `src/lib/cities/` — the same for a city page. "City pages" below.
 - `src/lib/systems/` — the same for a system page. "System pages" below.
-- `src/lib/lookup/` — street lookup's code, which `docs/history-pages.md` plans under "Street lookup". Nothing but its tests uses it yet. `near.ts` measures: `linesNear()` gives every route and track line of the geometry file with how far it is from a point and the nearest place on it, and `within()` keeps those inside a walk of 800 m, or the nearest alone. It measures for itself, since `offLine()` of `src/lib/map/drawing.ts` does not give the nearest place. `address.ts` finds the point: `house()` places a house number on a street and `corners()` finds where two streets meet, each from the blocks of a place's address file in `maps/addresses/data/`, which the tests read by its path. No alias reaches that folder yet, and no page serves a file from it.
+- `src/lib/lookup/` — street lookup's code. "Street lookup" below.
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
 - `src/built/` — `colors.css` and the font files, made by `assets.ts`, below. Git ignores it. Never edit it by hand.
 - `src/lib/pictures/` — the pictures pages show. The build writes each at several widths and in newer formats, as `.claude/rules/svelte.md` says.
@@ -113,6 +113,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 - **`/dev/front-map`** is the candidate for the front page, for the owner to judge. First the show: one line at a time over today's shore and streets, with a card of its facts, every line and town name a link. Its five lines are stand-ins, named in the page. Under it are two earlier still pictures over the shore of 1920, from `maps/shoreline/data/water-1920.json` through the `#shore` alias. The site only reads `maps/shoreline/`.
 - **`/dev/suspects`** shows where the old network's data needs a second look. `src/lib/map/suspects.ts` finds the places whose shape looks wrong: a hook or spike, a step sideways, a stub, and a kind of line that stops where the file marks no end. The page rings and lists them, then lights the lines whose best evidence is a guess or an inference. A suspect is fixed in `maps/network/`, never here, and not every suspect is a fault: a hill street winds. The thresholds are at the top of that file. `suspects.test.ts` tests it on made-up lines, then holds the real file to `maps/network/suspects-accepted.json`, the faults that folder has let stand: a suspect with no entry there fails the test, and so does an entry that matches no suspect. So a push of map data with a new shape fault is refused. The fix is in `maps/network/`: mend the fault, or list it with a reason.
 - **`/dev/maps`** shows the network map component drawing the combined geometry file in several ways: the track of about 1916, the routes of 1932, the shared streets close up, a route and a track line lit up, and what one source shows. Its controls change what is drawn and lit.
+- **`/dev/near`** is street lookup: a visitor gives a place, a street and a house number or cross street, and is told which old lines ran within a walk. "Street lookup" below.
 
 ## The network map
 
@@ -210,6 +211,22 @@ A page for each old system, a company's trams or trains with the companies it gr
 - **The index** draws the whole network and a row for each system: the years its lines ran, how many cities it ran in, and its miles of tram and train streets. The years are worked out, as the first opening and the last closing of any of its lines in the network file, and not read from the dates in `data/systems.json`.
 - **The test** is `src/lib/systems/systems.test.ts`: every route and line of the network file is in one system, by its company; a company left out stops the build; every system has dates, lines, cities and a map that lights all of its lines, and names any other system it lights too; a line is linked where it has a page; and the three systems come out as the files have them.
 - **To go live,** a system page needs what a route page does, and an address, which is not decided: `docs/history-pages.md` says so.
+
+## Street lookup
+
+"Were there trams near you?", which `docs/history-pages.md` plans under "Street lookup". It is a development page, `/dev/near`. **It is not live,** for the reason no route page is: it holds a map.
+
+- **The answer is worked out in the browser.** The page is built with its form and nothing else. When a visitor chooses a place, it fetches that place's two files, and from then on what is typed goes nowhere. Never send an address to a server, this site's or another's.
+- **Two addresses hand over a place's files,** each built ahead of time to a plain file for each place: `/dev/near/places/berkeley.json` is the address file as `maps/addresses/` built it, and `/dev/near/base/berkeley.json` today's streets and landmarks in and about a mile round the place, cut from `maps/base/` for the map. `src/lib/lookup/built.ts` reads both, through the `#addresses` and `#base` aliases. The site only reads those folders.
+- **`src/lib/lookup/address.ts` finds the spot.** `house()` places a house number on a street and says whether a block's own numbers hold it, `corners()` finds where two streets meet, and `crossings()` lists the streets each street meets, for the cross street list. `maps/addresses/CLAUDE.md` says what the files hold and where they are weak.
+- **`src/lib/lookup/near.ts` measures.** `linesNear()` gives every route and track line of the geometry file with how far it is from a point and the nearest place on it, `told()` leaves out a tram line of the track layer where a numbered route ran on the same rails, and `within()` keeps those inside a walk of 800 m, or the nearest alone. It measures for itself, since `offLine()` of `src/lib/map/drawing.ts` does not give the nearest place.
+- **The street is picked from the place's own list,** a plain `<datalist>`, and matched to it whatever its capitals. Free text is never parsed. The cross street is a list of the streets the chosen one meets. A house number, where given, is used and the cross street is not.
+- **A street alone gives no answer yet.** The plan has it; the page asks for a number or a cross street.
+- **Two streets that meet twice** give the first corner found. The page does not ask which.
+- **The answer is a sentence, then a table:** each line with its page linked, what ran and its first and last dates from the route pages, the street it was nearest on, and how far in feet or miles with the minutes on foot. Distances are straight lines, not along the streets, and the page says so.
+- **A "no" never says no tram ran there.** It says no line on the map so far, names the nearest drawn, and says some lines are not drawn yet. The map data has known gaps, which `maps/network/CLAUDE.md` lists.
+- **The map** shows 1,300 m to each side of the spot and 1,000 m up and down, or as far as the nearest line where that is farther, with today's streets under the whole network and the spot ringed by the component's `marks`. No line is lit: a filter of the component cannot choose a route or a track line, only both.
+- **Not done:** an address of its own for each answer, which the plan's next step is; a narrow phone squeezes the table's four columns; and nothing tests the page itself, only the code under it, in `src/lib/lookup/near.test.ts` and `src/lib/lookup/address.test.ts`. Look at `/dev/near` after a change.
 
 ## Rules
 

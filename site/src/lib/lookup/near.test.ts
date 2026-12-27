@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { isLine, isNetwork } from '../map/drawing.ts';
 import type { Line, Network, Point } from '../map/types.ts';
-import { linesNear, WALK, within } from './near.ts';
+import { linesNear, told, WALK, within } from './near.ts';
 
 // About 10 m of longitude and of latitude in the East Bay.
 const EAST = 0.0001137;
@@ -86,6 +86,28 @@ test('a walk takes the lines within it, and the nearest alone where none is', ()
     assert.deepEqual(ids(far), ['key-1']);
     assert.ok((far[0]?.metres ?? 0) > WALK);
     assert.deepEqual(within([]), []);
+});
+
+test('a tram line of the track layer is not told beside a route on the same rails, and a train line is', () => {
+    const shared: Network = {
+        layers: {},
+        features: [
+            street('Shared St', 10, {
+                routes: [route('key-1', '1')],
+                // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the geometry file gives it
+                track_lines: [
+                    { id: 'ot-shared', name: 'Shared Street', kind: 'tram' },
+                    { id: 'sp-shared', name: 'Southern Pacific: Shared line', kind: 'sp' },
+                ],
+            }),
+            // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the geometry file gives it
+            street('Other St', 30, { track_lines: [{ id: 'ot-other', name: 'Other Street', kind: 'tram' }] }),
+        ],
+    };
+    assert.deepEqual(
+        told(linesNear(shared, place(30, 0))).map((line) => line.id),
+        ['key-1', 'sp-shared', 'ot-other'],
+    );
 });
 
 const read: unknown = JSON.parse(

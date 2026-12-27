@@ -1,6 +1,6 @@
 // Street lookup's addresses: where a house number or a corner is, from a place's address file. maps/addresses/
 // builds the files and its CLAUDE.md describes them. It runs in the browser, so what a visitor types goes nowhere.
-import type { Point } from '../map/types.ts';
+import type { Frame, Point } from '../map/types.ts';
 
 const M_PER_DEG = 111_320;
 // A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
@@ -21,6 +21,15 @@ export type Block =
 export interface Addresses {
     place: string;
     streets: Record<string, Block[]>;
+}
+
+/** A place with an address file, as `places.json` of maps/addresses/data/ lists it. */
+export interface Place {
+    name: string;
+    /** The file's name, such as `berkeley.json`. */
+    file: string;
+    streets: number;
+    blocks: number;
 }
 
 /** Whether a value read from a file is an address file, as far as having a place and its streets. */
@@ -112,4 +121,40 @@ export function corners(first: Block[], second: Block[]): Point[] {
         }
     }
     return best ? [best.at] : [];
+}
+
+/** The part of the world a place's streets lie in, with a margin of so many degrees: west, south, east, north. */
+export function reach({ streets }: Addresses, margin: number): Frame {
+    const blocks = Object.values(streets).flat();
+    const lons = blocks.flatMap((block) => [block[0], block[2]]);
+    const lats = blocks.flatMap((block) => [block[1], block[3]]);
+    // Math.min takes its numbers as arguments, and a place has more blocks than a call can take.
+    const least = (values: number[]): number => values.reduce((low, value) => Math.min(low, value), Infinity);
+    const most = (values: number[]): number => values.reduce((high, value) => Math.max(high, value), -Infinity);
+    return [least(lons) - margin, least(lats) - margin, most(lons) + margin, most(lats) + margin];
+}
+
+/** Each street of a place with the streets it meets: those whose blocks share an end with one of its own. */
+export function crossings({ streets }: Addresses): Map<string, string[]> {
+    const at = new Map<string, Set<string>>();
+    for (const [street, blocks] of Object.entries(streets)) {
+        for (const point of blocks.flatMap((block) => ends(block))) {
+            const key = `${String(point[0])},${String(point[1])}`;
+            at.set(key, (at.get(key) ?? new Set()).add(street));
+        }
+    }
+    const met = new Map<string, Set<string>>();
+    for (const together of at.values()) {
+        for (const street of together) {
+            const others = met.get(street) ?? new Set();
+            for (const other of together) if (other !== street) others.add(other);
+            met.set(street, others);
+        }
+    }
+    return new Map(
+        [...met].map(([street, others]) => [
+            street,
+            [...others].toSorted((a, b) => a.localeCompare(b, 'en', { numeric: true })),
+        ]),
+    );
 }

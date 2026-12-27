@@ -119,7 +119,7 @@ It is built in this order:
 
 1. **The measuring code.** Done: `site/src/lib/lookup/near.ts`, with a test. Given a point, it returns every line with how far off it is and the nearest place on it.
 2. **The address files.** Done: `maps/addresses/` builds and commits one for each place, and `site/src/lib/lookup/address.ts` turns a house number or a corner into a point from one, with a test. The files hold nothing about the old lines. Not done: serving a file to the browser, which the page does.
-3. **The page,** as a development page. It needs the map component to frame a point and mark it.
+3. **The page.** Done as a development page, `/dev/near`: `site/CLAUDE.md` describes it, under "Street lookup". A visitor picks a place and a street, then gives a house number or picks a cross street. Not done: an answer for a street alone.
 4. **The shareable link.**
 5. **Street pages,** if wanted.
 

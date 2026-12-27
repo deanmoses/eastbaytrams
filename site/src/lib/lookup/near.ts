@@ -102,3 +102,21 @@ export function within(lines: Near[], walk: number = WALK): Near[] {
     const near = lines.filter((line) => line.metres <= walk);
     return near.length > 0 ? near : lines.slice(0, 1);
 }
+
+// A tram line of the track layer is the same rails as a route where both come this near the same distance off, in
+// metres, on one street.
+const SAME_RAILS = 30;
+
+/**
+ * The lines to tell a visitor of, from those found: a tram line of the track layer is left out where a numbered route
+ * ran on the same rails, since the two are one line under two names. Train lines are no route's, and stay.
+ */
+export function told(lines: Near[]): Near[] {
+    const routes = lines.filter((line) => line.layer === 'routes');
+    return lines.filter(
+        (line) =>
+            line.layer === 'routes' ||
+            line.kind !== 'tram' ||
+            routes.every((route) => route.street !== line.street || Math.abs(route.metres - line.metres) > SAME_RAILS),
+    );
+}

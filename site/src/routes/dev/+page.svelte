@@ -27,6 +27,11 @@ shows. A development page itself: the build leaves it out.
                     name: 'Systems',
                     shows: 'A page for each company\u{2019}s system: the Key System, the Southern Pacific\u{2019}s red trains and the East Shore and Suburban, each with its lines, cities and dates.',
                 },
+                {
+                    href: resolve('/dev/near'),
+                    name: 'Street lookup',
+                    shows: 'Were there trams near you? Give a place, a street and a house number or cross street, and see which old lines ran within a walk, with a map of the spot.',
+                },
             ],
         },
         {
