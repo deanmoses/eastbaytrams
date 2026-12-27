@@ -1,13 +1,15 @@
 <!--
 @component
-The front page, the campaign's front door: the hero poster and three short sections. Its head holds what
-a search engine and a link preview read, which "Search engines and shared links" in site/CLAUDE.md explains.
+The front page, the campaign's front door: the hero poster and three short sections. Its head also tells search
+engines the site's name and whose it is, which "Search engines and shared links" in site/CLAUDE.md explains.
 -->
 <script lang="ts">
     import Hero from '#lib/blocks/Hero.svelte';
-    import { structuredDataTag } from '#lib/structured-data.ts';
+    import PageHead from '#lib/blocks/PageHead.svelte';
     // The widths the build writes the picture at, in px. The file itself is 1536 wide.
     import tramOnStreet from '#lib/pictures/tram-on-street.webp?w=1536;1152;768;540&enhanced';
+    import { ORIGIN, SITE_FULL_NAME, SITE_NAME } from '#lib/site.ts';
+    import { structuredDataTag } from '#lib/structured-data.ts';
 
     // Tells search engines the site's name and whose it is. It names no person.
     const structuredData = {
@@ -15,52 +17,34 @@ a search engine and a link preview read, which "Search engines and shared links"
         '@graph': [
             {
                 '@type': 'WebSite',
-                '@id': 'https://eastbaytrams.org/#website',
-                url: 'https://eastbaytrams.org/',
-                name: 'East Bay Trams',
-                alternateName: 'San Francisco East Bay Trams',
+                '@id': `${ORIGIN}/#website`,
+                url: `${ORIGIN}/`,
+                name: SITE_NAME,
+                alternateName: SITE_FULL_NAME,
                 inLanguage: 'en-US',
-                publisher: { '@id': 'https://eastbaytrams.org/#organization' },
+                publisher: { '@id': `${ORIGIN}/#organization` },
             },
             {
                 '@type': 'Organization',
-                '@id': 'https://eastbaytrams.org/#organization',
-                name: 'East Bay Trams',
-                alternateName: 'San Francisco East Bay Trams',
-                url: 'https://eastbaytrams.org/',
-                logo: 'https://eastbaytrams.org/built/icon-192.png',
+                '@id': `${ORIGIN}/#organization`,
+                name: SITE_NAME,
+                alternateName: SITE_FULL_NAME,
+                url: `${ORIGIN}/`,
+                logo: `${ORIGIN}/built/icon-192.png`,
                 description: "A public campaign to bring trams back to San Francisco's East Bay.",
             },
         ],
     };
 </script>
 
+<PageHead
+    title="East Bay Trams: bring trams back to the East Bay"
+    description="Trams built the East Bay. A campaign to bring them back to eleven towns, from Richmond to Hayward."
+    shareTitle="East Bay Trams"
+    shareDescription="Trams built this place. Bring them back to eleven towns, from Richmond to Hayward."
+/>
+
 <svelte:head>
-    <title>East Bay Trams: bring trams back to the East Bay</title>
-    <meta
-        name="description"
-        content="Trams built the East Bay. A campaign to bring them back to eleven towns, from Richmond to Hayward."
-    />
-    <link rel="canonical" href="https://eastbaytrams.org/" />
-
-    <!-- What a shared link shows. These addresses must be whole, with the domain. -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="East Bay Trams" />
-    <meta property="og:url" content="https://eastbaytrams.org/" />
-    <meta property="og:title" content="East Bay Trams" />
-    <meta
-        property="og:description"
-        content="Trams built this place. Bring them back to eleven towns, from Richmond to Hayward."
-    />
-    <meta property="og:image" content="https://eastbaytrams.org/built/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-        property="og:image:alt"
-        content="East Bay Trams, in green poster lettering, above a small teal and cream tram on grassy track."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-
     <!-- eslint-disable-next-line svelte/no-at-html-tags -- the data is written above, in this file, and structuredDataTag() escapes its "<" -->
     {@html structuredDataTag(structuredData)}
 </svelte:head>

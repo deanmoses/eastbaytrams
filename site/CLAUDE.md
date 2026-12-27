@@ -26,7 +26,9 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/pictures.d.ts` — the type of a picture imported with its widths.
 - `static/` — files published as they are, at the same path: `static/robots.txt` is served at `/robots.txt`.
 - `static/_headers` — the headers Cloudflare adds to the files it serves: the security headers on every file, and a year's caching on the files under `/_app/immutable/`, which the build names after their contents. It is read by Cloudflare and never served. No local server sends them.
-- `static/robots.txt`, `static/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
+- `static/robots.txt` — what search engines read first: everyone may index the site, and where its sitemap is.
+- `src/routes/sitemap.xml/+server.ts` — writes `sitemap.xml`, the list of the site's pages, from the pages under `src/routes/`.
+- `src/lib/site.ts` — the site's address and names, for the places that must give a whole address.
 - `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
 - `assets.ts` — the part of the build that copies shared assets from the rest of the repo into `static/built/` and `src/built/`.
 - `check-docs.ts` — a check of the whole repo's docs, not of the site: every file and npm script a doc names is there. It is here because `site/` is the repo's one Node project. `scripts/lint.sh` runs it.
@@ -98,7 +100,7 @@ Dependabot proposes updates every Monday, as pull requests: the packages of `sit
 
 A page under `src/routes/dev/` shows work the owner has not approved for the live site. The dev server serves it. Every build renders it, which proves it still builds, and then `vite.config.ts` deletes it from `build/`, and `scripts/check.sh` fails if one is still there.
 
-- **Never link to a development page** from a page a visitor sees, and never list one in `sitemap.xml`.
+- **Never link to a development page** from a page a visitor sees. The sitemap leaves out everything under `/dev`.
 - **`/dev/type`** is a specimen of `src/style.css`: every type size and space, and each plain element a long page will use. Look at it after changing that file.
 - **`/dev/maps`** shows the network map component drawing the combined geometry file in several ways: the whole network, the routes of 1932, the shared streets close up, a route lit up and what one source shows. In the dev server it also runs in the browser, with controls that change what is drawn and lit.
 - **JavaScript only reaches `build/` when a built page loads it.** SvelteKit writes its browser code whenever any page might run in the browser, and `/dev/maps` does in the dev server. `vite.config.ts` removes that code from a build in which no page loads it.
@@ -136,14 +138,16 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 ## Search engines and shared links
 
-The `<svelte:head>` of `src/routes/+page.svelte`, with the icons in `src/app.html`, holds what a search engine or a link preview reads. It is all static.
+`src/lib/blocks/PageHead.svelte` writes what a search engine or a link preview reads of a page, with the icons in `src/app.html`. The front page adds the structured data in a `<svelte:head>` of its own. It is all static.
 
 - **Title and description** are what a search result shows. Keep the title under about 60 characters and the description under about 160.
 - **Whole addresses.** The canonical link, the `og:` tags and the structured data need addresses with the domain, `https://eastbaytrams.org/...`. Everything else in the page stays relative.
 - **Structured data** is written into the head by `structuredDataTag()` of `src/lib/structured-data.ts`, which a new page with data of its own uses too. It names the site and the campaign as "East Bay Trams", with "San Francisco East Bay Trams" as the other name. It names no person.
 - **The icon is the tram's front view.** At 192 px and on a phone's home screen it is the drawing in `built/`, cropped. In a browser tab that drawing turns to mush, so 32 and 48 px use a simplified drawing of the same car: same outline and colors, a shorter windscreen, a taller teal band, a larger bow-tie and headlight, and no roll sign, corner lamps or wheels. At 16 px even that is too much, so the icon is the bow-tie alone, with the headlight where its points meet, on the livery's teal. The owner chose both on 26 December 2026. A browser picks the size, so an ordinary screen shows the bow-tie and a high-density one the small tram. If the tram's front or the Bow-tie livery changes, redraw `art/icon-small.html` and `art/icon-tiny.html` to match.
 - **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
-- **A new page** needs its own title, description, canonical link and `og:` tags, and a line in `static/sitemap.xml`.
+- **A new page** puts `<PageHead>` from `src/lib/blocks/PageHead.svelte` at its top, with its own title and description. The component writes the canonical link and the `og:` tags, working the page's address out from where it is, and the sitemap lists the page by itself.
+- **A page that should not be listed** does not use `PageHead`: it writes its `<title>` and `<meta name="robots" content="noindex" />` itself, as the 404 page does, and its path goes in `UNLISTED` in `src/routes/sitemap.xml/+server.ts`.
+- **A page whose address is filled in from data,** in a folder named like `[slug]`, stops the build at the sitemap until that file is taught the page's real addresses.
 - **Not done:** the site is not registered with Google Search Console or Bing Webmaster Tools. That is the owner's to do, and proving ownership takes a DNS record in `infra/`.
 
 ## Publishing
