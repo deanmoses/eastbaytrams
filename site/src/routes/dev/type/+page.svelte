@@ -16,7 +16,7 @@ of text will use. A development page: the build leaves it out. The words are fil
     <h1>Type and space</h1>
     <p>
         A development page. It shows what <code>src/style.css</code> gives every page, so a change to that file can be looked
-        at here. The owner has not approved the look of the elements under &ldquo;Long text&rdquo;.
+        at here.
     </p>
 
     <section>

@@ -96,7 +96,7 @@ Dependabot proposes updates every Monday, as pull requests: the packages of `sit
 A page under `src/routes/dev/` shows work the owner has not approved for the live site. The dev server serves it. Every build renders it, which proves it still builds, and then `vite.config.ts` deletes it from `build/`, and `scripts/check.sh` fails if one is still there.
 
 - **Never link to a development page** from a page a visitor sees, and never list one in `sitemap.xml`.
-- **`/dev/type`** is a specimen of `src/style.css`: every type size and space, and each plain element a long page will use. Look at it after changing that file. The owner has not approved the look of the long-text elements it shows: headings below `h2`, lists, quotations, figures, tables and rules. They were added on 27 December 2026, before any page used them.
+- **`/dev/type`** is a specimen of `src/style.css`: every type size and space, and each plain element a long page will use. Look at it after changing that file. The owner approved the look of the long-text elements it shows on 27 December 2026, from this page, before any page used them: headings below `h2`, lists, quotations, figures, tables and rules.
 - **`/dev/maps`** shows the network map component drawing the combined geometry file in several ways: the whole network, the routes of 1932, the shared streets close up, a route lit up and what one source shows. In the dev server it also runs in the browser, with controls that change what is drawn and lit.
 - **JavaScript only reaches `build/` when a built page loads it.** SvelteKit writes its browser code whenever any page might run in the browser, and `/dev/maps` does in the dev server. `vite.config.ts` removes that code from a build in which no page loads it.
 
