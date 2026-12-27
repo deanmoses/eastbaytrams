@@ -1,5 +1,5 @@
-// The map data that pages read from maps/network/ through the #maps alias, which vite.config.ts sets. The type
-// checker does not follow that alias, so the files' types are named here. A geometry file is read as text, with
+// The data that pages read from the rest of the repo through the #maps, #buses and #data aliases, which
+// vite.config.ts sets. The type checker does not follow those aliases, so the files' types are named here. A geometry file is read as text, with
 // `?raw`, which Vite's own types cover.
 declare module '#maps/data/water.json' {
     import type { Water } from '#lib/map/types.ts';
@@ -12,5 +12,33 @@ declare module '#maps/labels*.json' {
     import type { Picture } from '#lib/map/types.ts';
 
     const value: Picture;
+    export default value;
+}
+
+declare module '#maps/network.json' {
+    import type { RouteList } from '#lib/routes/types.ts';
+
+    const value: RouteList;
+    export default value;
+}
+
+declare module '#maps/sources.json' {
+    import type { Sources } from '#lib/routes/types.ts';
+
+    const value: Sources;
+    export default value;
+}
+
+declare module '#buses/overlaps.json' {
+    import type { Overlaps } from '#lib/routes/types.ts';
+
+    const value: Overlaps;
+    export default value;
+}
+
+declare module '#data/routes.json' {
+    import type { RouteContents } from '#lib/routes/types.ts';
+
+    const value: RouteContents;
     export default value;
 }

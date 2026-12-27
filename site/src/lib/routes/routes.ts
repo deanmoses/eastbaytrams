@@ -1,0 +1,336 @@
+// Joins the files a route page is made from into the facts each page shows. It reads no file itself: a page's
+// +page.server.ts hands it their contents, and routes.test.ts does the same from disk. site/CLAUDE.md says more,
+// under "Route pages".
+import { isLine } from '../map/drawing.ts';
+import type { Frame, Label, Line, Network, Point } from '../map/types.ts';
+import type {
+    BusNow,
+    ListedRoute,
+    Overlaps,
+    RouteContent,
+    RouteContents,
+    RouteList,
+    RouteMet,
+    RoutePage,
+    Source,
+    Sources,
+    StreetRidden,
+} from './types.ts';
+
+// Two routes met where their lines come this close, in metres. A street the Census draws as two roadways can set a
+// line up to 20 m off the middle, and the next street over is 60 m away or more.
+const MEETS = 25;
+// A bus is named on the page when it runs all day along this share of the route or more. A long route through
+// downtown Oakland shares Broadway with twenty bus routes, each for a few blocks.
+const FOLLOWS = 0.1;
+// The map of a route shows this much more than the route itself, and never less than this many metres from its
+// middle to an edge, so that a route of two blocks still sits in a piece of the network.
+const MARGIN = 1.35;
+const LEAST = 900;
+// The narrowest and widest shapes of that map, as width over height.
+const SHAPES: [narrowest: number, widest: number] = [0.8, 1.5];
+// The size of a street's name on that map, in px of the drawing.
+const LETTERING = 15;
+
+const METRES_PER_DEGREE = 111_320;
+// How much shorter a degree of longitude is than one of latitude, at the middle of the East Bay. One value for the
+// whole network keeps a straight street straight, and is out by under 1% from Richmond to Hayward.
+const SQUASH = Math.cos((37.8 * Math.PI) / 180);
+
+const WORDS = new Map([
+    ['St', 'Street'],
+    ['Ave', 'Avenue'],
+    ['Blvd', 'Boulevard'],
+    ['Rd', 'Road'],
+    ['Dr', 'Drive'],
+    ['Pl', 'Place'],
+    ['Ter', 'Terrace'],
+    ['E', 'East'],
+    ['W', 'West'],
+    ['N', 'North'],
+    ['S', 'South'],
+]);
+
+/** A street's name with every word spelled out: the Census writes `E 14th St` and `6th St`. */
+export function spelledOut(street: string): string {
+    return street
+        .split(' ')
+        .map((word, index, words) => {
+            const isEdge = index === 0 || index === words.length - 1;
+            return isEdge && words.length > 1 ? (WORDS.get(word) ?? word) : word;
+        })
+        .join(' ');
+}
+
+const MONTHS = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+];
+
+/** A date of the data in words: `1938-02-01` is February 1, 1938, `1911-07` July 1911 and `1916` 1916. */
+export function inWords(date: string): string {
+    const [year = '', month, day] = date.split('-', 3);
+    const named = month === undefined ? undefined : MONTHS[Number(month) - 1];
+    if (named === undefined) return year;
+    return day === undefined ? `${named} ${year}` : `${named} ${String(Number(day))}, ${year}`;
+}
+
+/** A length in miles, to a tenth. */
+export const inMiles = (metres: number): string => (metres / 1609.344).toFixed(1);
+
+/** A place in metres east and north of the equator and the prime meridian, true enough across the East Bay. */
+function flat([longitude, latitude]: Point): [x: number, y: number] {
+    return [longitude * SQUASH * METRES_PER_DEGREE, latitude * METRES_PER_DEGREE];
+}
+
+type Flat = ReturnType<typeof flat>;
+type Segment = [from: Flat, to: Flat];
+
+const span = (a: Flat, b: Flat): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+/** How far a place is from a straight piece of line. */
+function fromSegment(point: Flat, [from, to]: Segment): number {
+    const along = [to[0] - from[0], to[1] - from[1]] as const;
+    const squared = along[0] ** 2 + along[1] ** 2;
+    if (squared === 0) return span(point, from);
+    const share = ((point[0] - from[0]) * along[0] + (point[1] - from[1]) * along[1]) / squared;
+    const held = Math.min(1, Math.max(0, share));
+    return span(point, [from[0] + along[0] * held, from[1] + along[1] * held]);
+}
+
+/** Which side of a straight piece of line a place is on: positive, negative, or 0 on it. */
+function side([from, to]: Segment, point: Flat): number {
+    return Math.sign((to[0] - from[0]) * (point[1] - from[1]) - (to[1] - from[1]) * (point[0] - from[0]));
+}
+
+/** How far apart two straight pieces of line are: nothing where they cross. */
+function between(a: Segment, b: Segment): number {
+    const crosses = side(a, b[0]) !== side(a, b[1]) && side(b, a[0]) !== side(b, a[1]);
+    if (crosses) return 0;
+    return Math.min(fromSegment(a[0], b), fromSegment(a[1], b), fromSegment(b[0], a), fromSegment(b[1], a));
+}
+
+/** A stretch of street as straight pieces. */
+function segments(line: Line): Segment[] {
+    const points = line.geometry.coordinates.map((point) => flat(point));
+    return points.flatMap((point, index): Segment[] => {
+        const next = points[index + 1];
+        return next === undefined ? [] : [[point, next]];
+    });
+}
+
+const lengthOf = (line: Line): number => segments(line).reduce((sum, [from, to]) => sum + span(from, to), 0);
+
+/** The place halfway along a stretch of street. */
+function middleOf(line: Line): Point | undefined {
+    const points = line.geometry.coordinates;
+    let left = lengthOf(line) / 2;
+    for (const [index, point] of points.entries()) {
+        const next = points[index + 1];
+        if (next === undefined) break;
+        const piece = span(flat(point), flat(next));
+        if (piece >= left && piece > 0) {
+            const share = left / piece;
+            return [point[0] + (next[0] - point[0]) * share, point[1] + (next[1] - point[1]) * share];
+        }
+        left -= piece;
+    }
+    return points[0];
+}
+
+/** The routes that used a stretch of street, by number. */
+const routesOn = (line: Line): string[] => (line.properties.routes ?? []).map((use) => use.route);
+
+/** In the order route numbers are read: 2 before 10, and a route with letters for a number last. */
+const byNumber = (a: string, b: string): number => a.localeCompare(b, 'en', { numeric: true });
+
+/** The page's heading. A route with no number of its own, such as the Chestnut Street cars, is named alone. */
+function headingOf(content: RouteContent): string {
+    return /^\d+$/v.test(content.route)
+        ? `Route ${content.route}, the ${content.title} line`
+        : `The ${content.title} line`;
+}
+
+/** The part of the world a map of these stretches shows: the stretches, a margin, and a shape that suits a page. */
+function frameOf(lines: Line[]): Frame | undefined {
+    const points = lines.flatMap((line) => line.geometry.coordinates);
+    if (points.length === 0) return undefined;
+    const west = Math.min(...points.map((point) => point[0]));
+    const east = Math.max(...points.map((point) => point[0]));
+    const south = Math.min(...points.map((point) => point[1]));
+    const north = Math.max(...points.map((point) => point[1]));
+    const middle: Point = [(west + east) / 2, (south + north) / 2];
+
+    let across = Math.max(((east - west) / 2) * SQUASH * METRES_PER_DEGREE * MARGIN, LEAST);
+    let up = Math.max(((north - south) / 2) * METRES_PER_DEGREE * MARGIN, LEAST);
+    const shape = Math.min(SHAPES[1], Math.max(SHAPES[0], across / up));
+    if (across / up < shape) across = up * shape;
+    else up = across / shape;
+
+    const lon = across / (SQUASH * METRES_PER_DEGREE);
+    const lat = up / METRES_PER_DEGREE;
+    const round = (value: number): number => Math.round(value * 1e5) / 1e5;
+    return [round(middle[0] - lon), round(middle[1] - lat), round(middle[0] + lon), round(middle[1] + lat)];
+}
+
+/** Each street's name, set along the longest stretch of it that the route used. */
+function labelsOf(lines: Line[]): Label[] {
+    const longest = new Map<string, Line>();
+    for (const line of lines) {
+        const held = longest.get(line.properties.street);
+        if (held === undefined || lengthOf(line) > lengthOf(held)) longest.set(line.properties.street, line);
+    }
+    return [...longest.values()].flatMap((line): Label[] => {
+        const at = middleOf(line);
+        if (at === undefined) return [];
+        const street = line.properties.street;
+        return [{ text: spelledOut(street), size: LETTERING, at, beside: street, halo: true }];
+    });
+}
+
+/** The streets a route ran along, in the order it ran, each with the other routes on the same rails. */
+function streetsOf(listed: ListedRoute, lines: Line[]): StreetRidden[] {
+    const drawn = new Set(lines.map((line) => line.properties.street));
+    const ridden = listed.runs.flatMap((run) => run.streets.slice(1, -1));
+    // A street the list names twice is told once, and one the list does not name is told last.
+    const inOrder = [...new Set([...ridden.filter((street) => drawn.has(street)), ...drawn])];
+    return inOrder.map((street) => {
+        const stretches = lines.filter((line) => line.properties.street === street);
+        const others = stretches.flatMap((line) => routesOn(line)).filter((route) => route !== listed.no);
+        return {
+            name: spelledOut(street),
+            metres: Math.round(stretches.reduce((sum, line) => sum + lengthOf(line), 0)),
+            shared: [...new Set(others)].toSorted(byNumber),
+        };
+    });
+}
+
+/** Where a route really ended: the first and last name of each run, apart from the ends it carries on from. */
+function endsOf(listed: ListedRoute): string[] {
+    const goesOn = new Set(listed['goes on at']);
+    const named = listed.runs.flatMap((run) => [run.streets[0], run.streets.at(-1)]);
+    return [...new Set(named.flatMap((name) => (name === undefined || goesOn.has(name) ? [] : [spelledOut(name)])))];
+}
+
+/** The all-day buses that follow the route, longest first. */
+function busesOf(route: string, overlaps: Overlaps): { buses: BusNow[]; covered: number | undefined } {
+    const line = overlaps.lines.find((entry) => entry.source === 'routes' && entry.route === route);
+    if (line === undefined) return { buses: [], covered: undefined };
+    const buses = line.buses
+        .filter((bus) => bus.service === 'all-day' && bus.share >= FOLLOWS)
+        .toSorted((a, b) => b.share - a.share || byNumber(a.route, b.route))
+        .map((bus) => ({
+            route: bus.route,
+            name: overlaps['bus routes'][bus.route]?.name ?? '',
+            share: bus.share,
+            stretches: bus.stretches.map((stretch) => ({
+                street: spelledOut(stretch.street),
+                from: stretch.from === null ? undefined : spelledOut(stretch.from),
+                to: stretch.to === null ? undefined : spelledOut(stretch.to),
+            })),
+        }));
+    return { buses, covered: line.covered['all-day'] };
+}
+
+/** Fails when the content file and the route list do not hold the same routes, or two pages share an address. */
+function checked(contents: RouteContents, list: RouteList): void {
+    const listed = new Set(list.routes.lines.map((route) => route.no));
+    const written = contents.routes.map((content) => content.route);
+    const missing = [...listed].filter((route) => !written.includes(route));
+    if (missing.length > 0) throw new Error(`data/routes.json has no entry for route ${missing.join(', ')}.`);
+    const extra = written.filter((route, index) => !listed.has(route) || written.indexOf(route) !== index);
+    if (extra.length > 0) throw new Error(`data/routes.json has an entry too many for route ${extra.join(', ')}.`);
+    const slugs = contents.routes.map((content) => content.slug);
+    const twice = slugs.find((slug, index) => slugs.indexOf(slug) !== index);
+    if (twice !== undefined) throw new Error(`data/routes.json gives two routes the address ${twice}.`);
+    const odd = slugs.find((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/v.test(slug));
+    if (odd !== undefined) throw new Error(`data/routes.json has an address that is not plain: ${odd}.`);
+}
+
+/**
+ * Every route's page, in the order of the route list. It fails when the content file and the route list disagree
+ * about which routes there are.
+ */
+export function routePages(
+    contents: RouteContents,
+    list: RouteList,
+    network: Network,
+    overlaps: Overlaps,
+    sources: Sources,
+): RoutePage[] {
+    checked(contents, list);
+    const stretches = network.features.filter((feature) => isLine(feature));
+    const linesOf = new Map<string, Line[]>();
+    for (const line of stretches) {
+        for (const route of routesOn(line)) linesOf.set(route, [...(linesOf.get(route) ?? []), line]);
+    }
+    const pieces = new Map([...linesOf].map(([route, lines]) => [route, lines.flatMap((line) => segments(line))]));
+    const contentOf = new Map(contents.routes.map((content) => [content.route, content]));
+
+    /** The routes another one met: first those it shared a street with, then those it only crossed or touched. */
+    function met(route: string, streets: StreetRidden[]): RouteMet[] {
+        const shared = new Set(streets.flatMap((street) => street.shared));
+        const mine = pieces.get(route) ?? [];
+        const near = [...pieces]
+            .filter(([other]) => other !== route && !shared.has(other))
+            .filter(([, theirs]) => mine.some((a) => theirs.some((b) => between(a, b) <= MEETS)))
+            .map(([other]) => other);
+        const named = (other: string, how: RouteMet['how']): RouteMet[] => {
+            const content = contentOf.get(other);
+            return content === undefined
+                ? []
+                : [{ route: other, slug: content.slug, heading: headingOf(content), how }];
+        };
+        return [
+            ...[...shared].toSorted(byNumber).flatMap((other) => named(other, 'shared')),
+            ...near.toSorted(byNumber).flatMap((other) => named(other, 'crossed')),
+        ];
+    }
+
+    return list.routes.lines.flatMap((listed): RoutePage[] => {
+        const content = contentOf.get(listed.no);
+        if (content === undefined) return [];
+        const lines = linesOf.get(listed.no) ?? [];
+        const streets = streetsOf(listed, lines);
+        const cited = new Set([
+            ...lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])),
+            ...(listed.closed ?? []).map((closing) => closing.source),
+        ]);
+        return [
+            {
+                route: listed.no,
+                slug: content.slug,
+                heading: headingOf(content),
+                title: content.title,
+                towns: content.towns ?? [],
+                otherNames: content['other names'] ?? [],
+                history: content.history ?? [],
+                date: list.routes.date,
+                drawn: listed.drawn,
+                note: listed.note,
+                closed: listed.closed ?? [],
+                ends: endsOf(listed),
+                metres: Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0)),
+                streets,
+                met: met(listed.no, streets),
+                ...busesOf(listed.no, overlaps),
+                frame: frameOf(lines),
+                labels: labelsOf(lines),
+                sources: Object.entries(sources.sources)
+                    .filter(([id]) => cited.has(id))
+                    .map(([, source]): Source => source)
+                    .toSorted((a, b) => a.shows.localeCompare(b.shows)),
+            },
+        ];
+    });
+}

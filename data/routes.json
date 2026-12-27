@@ -1,0 +1,43 @@
+{
+    "about": "What the website's route pages say that no build can work out: each route's page address and spelled-out name, its towns, its other names and its history. Written by hand. CLAUDE.md, beside this file, describes each field. A route is found by `route`, its number in the `routes` layer of maps/network/network.json.",
+    "routes": [
+        { "route": "1", "slug": "1-hayward-richmond", "title": "Hayward to Richmond" },
+        { "route": "2", "slug": "2-san-pablo-ashby", "title": "San Pablo and Ashby" },
+        { "route": "3", "slug": "3-grove-and-west-8th", "title": "Grove and West 8th" },
+        { "route": "4", "slug": "4-shattuck", "title": "Shattuck" },
+        { "route": "5", "slug": "5-telegraph", "title": "Telegraph" },
+        { "route": "6", "slug": "6-college", "title": "College" },
+        { "route": "7", "slug": "7-east-16th", "title": "East 16th" },
+        { "route": "8", "slug": "8-arlington", "title": "Arlington" },
+        { "route": "9", "slug": "9-east-alameda", "title": "East Alameda" },
+        { "route": "10", "slug": "10-piedmont-and-hopkins", "title": "Piedmont and Hopkins" },
+        { "route": "11", "slug": "11-oakland-and-38th", "title": "Oakland and 38th" },
+        { "route": "12", "slug": "12-grand-and-hollis", "title": "Grand and Hollis" },
+        { "route": "14", "slug": "14-east-18th-and-west-16th", "title": "East 18th and West 16th" },
+        { "route": "16", "slug": "16-leona-heights", "title": "Leona Heights" },
+        { "route": "17", "slug": "17-8th-avenue", "title": "8th Avenue" },
+        { "route": "18", "slug": "18-park-boulevard-and-lakeshore", "title": "Park Boulevard and Lakeshore" },
+        { "route": "22", "slug": "22-fruitvale-avenue", "title": "Fruitvale Avenue" },
+        { "route": "23", "slug": "23-23rd-avenue", "title": "23rd Avenue" },
+        {
+            "route": "24",
+            "slug": "24-dwight-way",
+            "title": "Dwight Way",
+            "towns": ["Berkeley"],
+            "history": [
+                "Route 24 crossed Berkeley from west to east: along 6th Street from University Avenue, then along Dwight Way to College Avenue.",
+                "A map of the East Bay’s lines drawn in 1911 already shows a tram line on these streets.",
+                "The route closed on February 1, 1938."
+            ]
+        },
+        { "route": "25", "slug": "25-park-avenue-emeryville", "title": "Park Avenue" },
+        { "route": "27", "slug": "27-cemetery", "title": "Cemetery" },
+        {
+            "route": "31",
+            "slug": "31-alcatraz-avenue",
+            "title": "Alcatraz Avenue",
+            "other names": [{ "name": "G", "from": "1934-11" }, { "name": "K" }]
+        },
+        { "route": "CS", "slug": "chestnut-street", "title": "Chestnut Street" }
+    ]
+}

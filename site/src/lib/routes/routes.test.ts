@@ -1,0 +1,124 @@
+// The route pages' test: the files they are made from still join, and one route comes out as it should.
+// Run with `npm test` in site/.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import type { Network } from '../map/types.ts';
+import { inMiles, inWords, routePages, spelledOut } from './routes.ts';
+import type { Overlaps, RouteContents, RouteList, Sources } from './types.ts';
+
+const repo = new URL('../../../../', import.meta.url);
+/** A file of the repo. src/lib/routes/types.ts says which file has which type. */
+const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, repo), 'utf8'));
+
+const contents = read('data/routes.json') as RouteContents;
+const list = read('maps/network/network.json') as RouteList;
+const network = read('maps/network/data/network.geojson') as Network;
+const overlaps = read('maps/buses/overlaps.json') as Overlaps;
+const sources = read('maps/network/sources.json') as Sources;
+
+const pages = routePages(contents, list, network, overlaps, sources);
+const page = (route: string) => {
+    const found = pages.find((candidate) => candidate.route === route);
+    assert.ok(found, `no page for route ${route}`);
+    return found;
+};
+
+// Routes the list names but gives no streets for, so nothing of them is drawn. Take a route out when
+// maps/network/ draws it.
+const NOT_DRAWN = ['8'];
+
+test('every route of the list has one page, at an address of its own', () => {
+    assert.deepEqual(
+        pages.map((candidate) => candidate.route),
+        list.routes.lines.map((listed) => listed.no),
+    );
+    assert.equal(new Set(pages.map((candidate) => candidate.slug)).size, pages.length);
+});
+
+test('every route is drawn and has a map, but for the ones known not to be', () => {
+    const empty = pages.filter((candidate) => candidate.frame === undefined).map((candidate) => candidate.route);
+    assert.deepEqual(empty, NOT_DRAWN);
+    for (const candidate of pages.filter((each) => each.frame !== undefined)) {
+        assert.ok(candidate.metres > 0, candidate.route);
+        assert.ok(candidate.streets.length > 0, candidate.route);
+        assert.equal(candidate.labels.length, candidate.streets.length, candidate.route);
+        assert.ok(candidate.sources.length > 0, candidate.route);
+    }
+});
+
+test('every street the list has a route ride is a street it is drawn on', () => {
+    for (const listed of list.routes.lines) {
+        const told = new Set(page(listed.no).streets.map((street) => street.name));
+        for (const run of listed.runs) {
+            for (const street of run.streets.slice(1, -1)) {
+                assert.ok(told.has(spelledOut(street)), `route ${listed.no}, ${street}`);
+            }
+        }
+    }
+});
+
+test('every drawn route has its buses worked out', () => {
+    for (const candidate of pages.filter((each) => each.frame !== undefined)) {
+        assert.notEqual(candidate.covered, undefined, candidate.route);
+    }
+});
+
+test('a map holds the whole route, with room round it', () => {
+    for (const candidate of pages) {
+        if (candidate.frame === undefined) continue;
+        const [west, south, east, north] = candidate.frame;
+        for (const label of candidate.labels) {
+            assert.ok(label.at !== undefined, candidate.route);
+            const [longitude, latitude] = label.at;
+            assert.ok(west < longitude && longitude < east && south < latitude && latitude < north, candidate.route);
+        }
+    }
+});
+
+test('route 24 comes out as the list, the map and the timetable have it', () => {
+    const dwight = page('24');
+    assert.equal(dwight.slug, '24-dwight-way');
+    assert.equal(dwight.heading, 'Route 24, the Dwight Way line');
+    assert.deepEqual(dwight.ends, ['University Avenue', 'College Avenue']);
+    assert.deepEqual(
+        dwight.streets.map((street) => street.name),
+        ['6th Street', 'Dwight Way'],
+    );
+    assert.deepEqual(dwight.closed, [{ part: 'the whole route', date: '1938-02-01', source: 'tundria-1932' }]);
+    // About 4.6 km: a kilometre of 6th Street and the rest on Dwight Way.
+    assert.ok(dwight.metres > 4400 && dwight.metres < 4800, String(dwight.metres));
+    // It shared rails with no other route, and met the routes on the streets it crossed and ended at.
+    assert.ok(dwight.met.every((other) => other.how === 'crossed'));
+    for (const other of ['1', '4', '5', '6']) {
+        assert.ok(
+            dwight.met.some((each) => each.route === other),
+            `route ${other}`,
+        );
+    }
+    assert.ok(dwight.met.every((each) => each.route !== '18'));
+    assert.deepEqual(
+        dwight.buses.map((bus) => bus.route),
+        ['36'],
+    );
+});
+
+test('a route that shared a street says so', () => {
+    const college = page('6').streets.find((street) => street.name === 'College Avenue');
+    assert.equal(college?.shared.includes('31'), true);
+    assert.ok(page('6').met.some((other) => other.route === '31' && other.how === 'shared'));
+});
+
+test('a street name is spelled out, and a place is left as it is', () => {
+    assert.equal(spelledOut('E 14th St'), 'East 14th Street');
+    assert.equal(spelledOut('Martin Luther King Jr Way'), 'Martin Luther King Jr Way');
+    assert.equal(spelledOut('Broadway'), 'Broadway');
+    assert.equal(spelledOut('downtown Oakland'), 'downtown Oakland');
+});
+
+test('a date and a length are put in words', () => {
+    assert.equal(inWords('1938-02-01'), 'February 1, 1938');
+    assert.equal(inWords('1911-07'), 'July 1911');
+    assert.equal(inWords('1916'), '1916');
+    assert.equal(inMiles(4616), '2.9');
+});

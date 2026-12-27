@@ -19,6 +19,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `src/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
 - `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
+- `src/lib/routes/` — joins the files a route page is made from. "Route pages" below.
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
 - `src/built/` — `colors.css` and the font files, made by `assets.ts`, below. Git ignores it. Never edit it by hand.
 - `src/lib/pictures/` — the pictures pages show. The build writes each at several widths and in newer formats, as `.claude/rules/svelte.md` says.
@@ -102,6 +103,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 - **Never link to a development page** from a page a visitor sees. The sitemap leaves out everything under `/dev`.
 - **`/dev/type`** is a specimen of `src/style.css`: every type size and space, and each plain element a long page will use. Look at it after changing that file.
+- **`/dev/routes/24-dwight-way`** is the one sample route page, for the owner to judge the layout. "Route pages" below.
 - **`/dev/maps`** shows the network map component drawing the combined geometry file in several ways: the track of about 1916, the routes of 1932, the shared streets close up, a route and a track line lit up, and what one source shows. In the dev server it also runs in the browser, with controls that change what is drawn and lit.
 - **JavaScript only reaches `build/` when a built page loads it.** SvelteKit writes its browser code whenever any page might run in the browser, and `/dev/maps` does in the dev server. `vite.config.ts` removes that code from a build in which no page loads it.
 
@@ -122,6 +124,22 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 - **Its test** is `drawing.test.ts`: every kind of line on every stretch of the file is drawn, in one unbroken chain, shared stretches apart and the rest down the middle, and the layer and track-line filters find what the file holds. Nothing tests the SVG the component writes: look at `/dev/maps` after a change.
 - **Two lines of one kind side by side on a street are a fault in the data,** not something to work around here. `maps/network/CLAUDE.md` says where to look, under "A divided street is traced along one roadway".
 - **The frames and lettering** of the Python build's two pictures are in `maps/network/labels*.json`, which the development page borrows.
+
+## Route pages
+
+A page for each old tram route, which `docs/history-pages.md` plans under "Route pages". One sample is built, route 24, as a development page at `/dev/routes/24-dwight-way`. **No route page is live:** the owner has not yet judged the sample, and a route page holds a map, which "The network map" above says is not approved for the live site.
+
+- **A page is made from four places,** and holds no fact of its own. `data/routes.json` has the page's address, name, towns and history, written by hand. `maps/network/network.json` has the route's streets, ends, notes and closing dates, and `maps/network/data/network.geojson` its lines. `maps/buses/overlaps.json` has the buses. The site only reads them, through the `#data`, `#maps` and `#buses` aliases.
+- **`src/lib/routes/routes.ts` joins them.** `routePages()` returns every route's facts: its heading, ends, length, the streets it ran along with the other routes on the same rails, the routes it met, the buses that follow it, the frame and street lettering of its map, and its sources. It reads no file, so the page and the test both hand it the files' contents. `types.ts` beside it holds the files' shapes.
+- **Files join on the route number of 1932,** such as `24`. `docs/history-pages.md` plans a permanent id for every line, under "Architecture". The session that owns `maps/network/` was asked for it on 27 December 2026. Move the join to the id when the files carry it.
+- **The build stops** when `data/routes.json` and the route list do not hold the same routes, or two routes share an address.
+- **A section with no data is left off the page.** Never fill one in.
+- **Two routes met** where their lines come within 25 m: they shared a street where the geometry file puts both on one stretch, and otherwise they crossed or touched. A bus is named when it runs all day along a tenth of the route or more. Both settings are at the top of `routes.ts`.
+- **The map frames itself:** the route, a margin, and a shape between upright and wide. Its street names are set along the longest stretch of each street. The town names are borrowed from `maps/network/labels-1916.json`, which covers Albany to Oakland only: a route outside that area has none yet.
+- **Route 8 has no map.** The route list gives it no streets, saying only that it ran as route 1 did from Jefferson Street to Hayward, so nothing of it is drawn. `NOT_DRAWN` in the test names it.
+- **`BUILT` in the page's `+page.server.ts`** names the routes that have a page. A route not in it is named on other pages without a link. The page is data driven, so building the rest is adding to that list and looking at each one.
+- **The test** is `src/lib/routes/routes.test.ts`: every route has one page and an address of its own, every drawn route has a map, streets, buses and sources, and route 24 comes out as the files have it.
+- **To go live,** a page needs these, none done yet: the owner's approval of a map; a move out of `dev/`; `PageHead` for its head, in place of the title and description it writes itself; its addresses taught to `src/routes/sitemap.xml/+server.ts`; `data/**`, `maps/network/**` and `maps/buses/**` added to the paths that start the deploy in `.github/workflows/deploy.yml`; and the AC Transit credit kept wherever the buses show.
 
 ## Rules
 

@@ -59,12 +59,17 @@ export default defineConfig({
         }),
     ],
     resolve: {
-        // The map data, built and committed by maps/network/. The site only reads it.
-        alias: { '#maps': path.resolve('../maps/network') },
+        // What the site reads from the rest of the repo and never writes: the map data that maps/network/ builds
+        // and commits, the buses that maps/buses/ matches to the old lines, and the route pages' content.
+        alias: {
+            '#maps': path.resolve('../maps/network'),
+            '#buses': path.resolve('../maps/buses'),
+            '#data': path.resolve('../data'),
+        },
     },
     server: {
         port: givenPort ?? 5183,
         strictPort: givenPort !== undefined,
-        fs: { allow: ['../maps/network'] },
+        fs: { allow: ['../maps/network', '../maps/buses', '../data'] },
     },
 });
