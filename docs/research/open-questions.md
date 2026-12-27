@@ -44,6 +44,14 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the 1927 map; the second reading.
 - **Would settle it:** drawing the line as Wikipedia's words give it and checking that against both maps.
 
+### What ran on each side of the block in the middle of Shattuck Avenue, south of University Avenue?
+
+- **Bears on:** `ot-shattuck-south`, `ot-oxford-bancroft`, `sp-shattuck`, `key-berkeley`, `key-3`, `key-4`, and the shape fault listed for Shattuck Avenue at 37.8706 north.
+- **Known:** Shattuck Avenue divides south of University Avenue round a block in its middle. The build draws the east roadway alone, with trams, Key Route trains and Southern Pacific trains all on it. Three rows of `line-dates-evidence.md` bear on it: a franchise of April 1900 routes the Telegraph Avenue trams by "Bancroft to Shattuck, Stanford Place, University", which reads as though Stanford Place was a street of its own beside Shattuck Avenue; and Hanson has that line ending at "Berkeley Station at Center St" and the Spruce Street line starting from Berkeley Station.
+- **A hypothesis, not checked:** the block held a station or depot, and cars going out passed it on one side and cars coming in on the other. If so, the two roadways are two lines, and each kind may belong on a different one.
+- **Looked:** nothing yet. The 1911 and 1916 scans were not read here for this.
+- **Would settle it:** the 1916 map at Shattuck Avenue between University Avenue and Center Street; a Sanborn fire insurance map of downtown Berkeley; a photograph of the station.
+
 ### Which cross street joined the track on Oxford Street and Spruce Street?
 
 - **Bears on:** `ot-spruce`, `key-3`.
