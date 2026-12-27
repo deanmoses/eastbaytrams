@@ -52,7 +52,7 @@ MERGE, WIDEST = 35, 45
 # A stretch's own points within this many metres of a junction that was moved are left out.
 SETTLE = 25
 # Two pieces of one street whose ends come this close, in metres, are one street: the ends are one junction.
-TOUCH = 20
+TOUCH = 25
 # A roadway left out for no more than this many metres is put back, and its twin left out instead, when leaving
 # it out cuts the street in two: it was the way through, and the twin a slip beside it.
 SLIP = 200
