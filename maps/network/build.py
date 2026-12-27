@@ -56,6 +56,10 @@ TOUCH = 25
 # A roadway left out for no more than this many metres is put back, and its twin left out instead, when leaving
 # it out cuts the street in two: it was the way through, and the twin a slip beside it.
 SLIP = 200
+# A stray point of the Census's: one where a stretch turns by KINK degrees or more, and which lies within JOG
+# metres of the straight line between the points before and after it. It is left out. A real corner drawn with
+# points this close together loses at most that much of its shape.
+KINK, JOG = 40, 10
 
 M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
@@ -381,9 +385,23 @@ def crossings(streets, one, at):
     return where
 
 
+def unkinked(points):
+    """A stretch's points without the Census's stray ones: a point between two junctions where the line turns
+    by KINK degrees or more, and which lies within JOG of the straight line between its neighbors."""
+    kept = [points[0]]
+    for here, after in itertools.pairwise(points[1:]):
+        (ax, ay), (bx, by), (cx, cy) = xy_m(kept[-1]), xy_m(here), xy_m(after)
+        turn = math.atan2((bx - ax) * (cy - by) - (by - ay) * (cx - bx), (bx - ax) * (cx - bx) + (by - ay) * (cy - by))
+        off = abs((cx - ax) * (by - ay) - (cy - ay) * (bx - ax)) / (math.hypot(cx - ax, cy - ay) or 1)
+        if abs(math.degrees(turn)) < KINK or off > JOG:
+            kept.append(here)
+    return kept + [points[-1]]
+
+
 class Streets:
     def __init__(self, data):
         self.links = {}  # street -> junction -> [(other junction, metres, points from here to there)]
+        data = {name: [(a, b, unkinked(points)) for a, b, points in stretches] for name, stretches in data.items()}
         touched = {}
         for name, stretches in data.items():
             for a, b, _ in stretches:
