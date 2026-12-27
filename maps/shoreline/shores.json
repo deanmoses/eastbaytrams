@@ -1,0 +1,205 @@
+{
+ "shores": [
+  {
+   "date": "1931",
+   "title": "1931",
+   "about": "The shore of San Francisco Bay as surveyed in 1931 and 1932, for maps of the tram network of 1932. East shore, Richmond to Hayward, with Alameda and the Oakland estuary: US Coast and Geodetic Survey sheets of April 1931 to June 1932. San Francisco, Marin, Yerba Buena Island and Point San Pablo: the survey of January 1920. North of 37.949 degrees: today's shore. Lake Merritt: today's. Treasure Island and the Bay Bridge were not yet begun.",
+   "layers": [
+    {
+     "survey": "CA1931A",
+     "sources": [
+      "noaa-ca1931a"
+     ],
+     "piers are": [
+      "Pier",
+      "Breakwater.Bare"
+     ],
+     "zone": [[-122.47, 37.6], [-122.03, 37.6], [-122.03, 37.9285], [-122.41, 37.9285], [-122.4, 37.88], [-122.352, 37.84], [-122.352, 37.79], [-122.345, 37.735], [-122.47, 37.735]]
+    },
+    {
+     "survey": "WC37E01",
+     "sources": [
+      "noaa-wc37e01"
+     ],
+     "piers are": [
+      "Undetermined Alongshore Feature"
+     ],
+     "zone": [[-122.47, 37.717], [-122.2515, 37.717], [-122.2515, 37.949], [-122.47, 37.949]]
+    }
+   ],
+   "seeds": [[-122.33, 37.86], [-122.3, 37.7]],
+   "land": [[-122.2713, 37.8043], [-122.2727, 37.8716], [-122.36, 37.936], [-122.085, 37.672], [-122.42, 37.775], [-122.26, 37.77], [-122.16, 37.725], [-122.296, 37.806], [-122.3, 37.9], [-122.24, 37.74]],
+   "joins": [
+    {
+     "line": [[-122.4222, 37.94908], [-122.4206, 37.94908]],
+     "why": "Point San Pablo, where the 1920 survey gives way to today's shore: the two shores do not meet"
+    }
+   ],
+   "carried": {
+    "Lk Merritt": "No survey used here draws the lake whole. Its shore was walled in the 1920s and has moved little"
+   },
+   "parts": [
+    [[-122.3316, 37.801], [-122.3316, 37.796]],
+    [[-122.2275, 37.762], [-122.2215, 37.762]],
+    [[-122.2368, 37.7515], [-122.2362, 37.7465]]
+   ],
+   "names": {
+    "Lake Merritt": [[-122.257, 37.805]],
+    "Oakland Estuary": [[-122.32, 37.796]],
+    "San Leandro Bay": [[-122.22, 37.75]],
+    "San Francisco Bay": [[-122.33, 37.86]]
+   },
+   "extra piers": [
+    {
+     "survey": "CA1941A",
+     "sources": [
+      "noaa-ca1941a"
+     ],
+     "piers are": [
+      "Pier"
+     ],
+     "box": [-122.352, 37.85, -122.3302, 37.859],
+     "why": "The Berkeley pier ran on past the edge of the 1931 sheet. Its outer end is from the survey of September 1941"
+    }
+   ],
+   "piers": [
+    {
+     "name": "Key Route pier",
+     "owner": "Key System",
+     "box": [-122.35, 37.8155, -122.329, 37.8215],
+     "track": [[-122.3035, 37.8256], [-122.31, 37.8243], [-122.32, 37.8226], [-122.3303, 37.8207], [-122.3345, 37.8201], [-122.3375, 37.8196], [-122.3393, 37.8186], [-122.3407, 37.8177], [-122.344, 37.8173], [-122.347, 37.8172]],
+     "evidence": [
+      {
+       "basis": "inferred",
+       "source": "noaa-ca1931a"
+      },
+      {
+       "basis": "read",
+       "source": "usgs-1915-san-francisco"
+      }
+     ],
+     "note": "The track is the middle of the pier as the 1931 survey draws it: solid fill from the Emeryville shore, then a trestle to the ferry slips. The survey's lines do not draw the rails. That trains ran its length is read from the 1915 sheet, which letters it Key Route Pier and draws a railroad along it."
+    },
+    {
+     "name": "Southern Pacific Oakland pier",
+     "owner": "Southern Pacific",
+     "box": [-122.334, 37.8065, -122.3299, 37.811],
+     "track": [[-122.318, 37.8085], [-122.325, 37.8087], [-122.3305, 37.8088]],
+     "evidence": [
+      {
+       "basis": "inferred",
+       "source": "noaa-ca1931a"
+      },
+      {
+       "basis": "read",
+       "source": "usgs-1915-san-francisco"
+      }
+     ],
+     "note": "The Oakland Mole: solid fill, so it is land in the water file. The track is one line down its middle, good to about 50 m; the mole carried many tracks side by side. That trains ran to its end is read from the 1915 sheet, which letters it Oakland Mole and draws the railroad."
+    },
+    {
+     "name": "Southern Pacific Alameda pier",
+     "owner": "Southern Pacific",
+     "box": [-122.3345, 37.7955, -122.33, 37.7975],
+     "track": [[-122.3125, 37.792], [-122.317, 37.7934], [-122.324, 37.7953], [-122.3295, 37.7965], [-122.3318, 37.7966]],
+     "evidence": [
+      {
+       "basis": "inferred",
+       "source": "noaa-ca1931a"
+      }
+     ],
+     "note": "The Alameda Mole, along the south side of the estuary's mouth: solid fill, so it is land in the water file. The track is one line down the middle of the strip of land, good to about 50 m. Not checked against a map that draws the rails."
+    },
+    {
+     "name": "Western Pacific pier",
+     "owner": "Western Pacific",
+     "box": [-122.333, 37.7995, -122.329, 37.8015],
+     "at": [-122.3305, 37.8005],
+     "evidence": [
+      {
+       "basis": "inferred",
+       "source": "noaa-ca1931a"
+      }
+     ],
+     "note": "The Western Pacific's ferry mole, on the north side of the estuary's mouth. Named from its place; no track is given."
+    },
+    {
+     "name": "Berkeley pier",
+     "owner": "City of Berkeley",
+     "box": [-122.352, 37.85, -122.303, 37.866],
+     "at": [-122.3118, 37.8649],
+     "evidence": [
+      {
+       "basis": "read",
+       "source": "noaa-ca1931a"
+      },
+      {
+       "basis": "read",
+       "source": "noaa-ca1941a"
+      }
+     ],
+     "note": "The municipal pier of 1926 to 1929, for the automobile ferry. It carried a road, not track. The 1931 sheet cuts it off at 122.3304 degrees west; the rest, to its end at 122.3511 west, is from the survey of 1941."
+    }
+   ]
+  },
+  {
+   "date": "1920",
+   "title": "1920",
+   "about": "The shore of San Francisco Bay as surveyed in January 1920, the nearest survey to 1916, for maps of the tram network about 1916. The middle of the bay, from Point San Pablo to Alameda and west of 122.2515 degrees: US Coast and Geodetic Survey sheet T-3789, January 1920, at 1:40,000. East and south of that, which is East Oakland, the east end of Alameda, San Leandro Bay, the shore to Hayward and the west shore south of Hunters Point: the surveys of 1931 and 1932, so that part is eleven years too new. North of 37.949 degrees: today's shore. Lake Merritt: today's.",
+   "layers": [
+    {
+     "survey": "WC37E01",
+     "sources": [
+      "noaa-wc37e01"
+     ],
+     "piers are": [
+      "Undetermined Alongshore Feature"
+     ],
+     "zone": [[-122.47, 37.735], [-122.345, 37.735], [-122.345, 37.717], [-122.2515, 37.717], [-122.2515, 37.949], [-122.47, 37.949]]
+    },
+    {
+     "survey": "CA1931A",
+     "sources": [
+      "noaa-ca1931a"
+     ],
+     "piers are": [
+      "Pier",
+      "Breakwater.Bare"
+     ],
+     "zone": [[-122.47, 37.6], [-122.03, 37.6], [-122.03, 37.9285], [-122.41, 37.9285], [-122.4, 37.88], [-122.352, 37.84], [-122.352, 37.79], [-122.345, 37.735], [-122.47, 37.735]]
+    }
+   ],
+   "seeds": [[-122.33, 37.86], [-122.3, 37.7]],
+   "land": [[-122.2713, 37.8043], [-122.2727, 37.8716], [-122.36, 37.936], [-122.085, 37.672], [-122.42, 37.775], [-122.26, 37.77], [-122.16, 37.725], [-122.296, 37.806], [-122.3, 37.9], [-122.24, 37.74]],
+   "joins": [
+    {
+     "line": [[-122.4222, 37.94908], [-122.4206, 37.94908]],
+     "why": "Point San Pablo, where the 1920 survey gives way to today's shore: the two shores do not meet"
+    },
+    {
+     "line": [[-122.251, 37.7887], [-122.2517, 37.7875]],
+     "why": "The north bank of the estuary at the edge of the 1920 sheet: its line and the 1931 line lie about 80 m apart"
+    },
+    {
+     "line": [[-122.251, 37.8098], [-122.251, 37.8058]],
+     "why": "The 1920 sheet stops part way across Lake Merritt and leaves its outline open"
+    }
+   ],
+   "carried": {
+    "Lk Merritt": "The 1920 sheet stops part way across the lake. Its shore has moved little"
+   },
+   "parts": [
+    [[-122.3316, 37.801], [-122.3316, 37.796]],
+    [[-122.2275, 37.762], [-122.2215, 37.762]],
+    [[-122.2368, 37.7515], [-122.2362, 37.7465]]
+   ],
+   "names": {
+    "Lake Merritt": [[-122.257, 37.805]],
+    "Oakland Estuary": [[-122.32, 37.796]],
+    "San Leandro Bay": [[-122.22, 37.75]],
+    "San Francisco Bay": [[-122.33, 37.86]]
+   },
+   "piers": []
+  }
+ ]
+}

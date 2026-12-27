@@ -1,0 +1,40 @@
+{
+  "noaa-ca1931a": {
+    "title": "Historical shoreline, project CA1931A: topographic survey sheets T-4640 to T-4672 of the US Coast and Geodetic Survey, scale 1:10,000",
+    "maker": "US Coast and Geodetic Survey; drawn off as lines by the National Geodetic Survey, NOAA",
+    "shows": "April 1931 to June 1932. The east shore: Richmond (T-4672) April 1931, Berkeley (T-4671) December 1931, Emeryville to San Leandro Bay (T-4670) May 1931, San Leandro Bay to Alameda Creek (T-4650, T-4649) May 1931",
+    "address": "https://nsde.ngs.noaa.gov/downloads/CA1931A.zip",
+    "found at": "https://nsde.ngs.noaa.gov/tsheet.html",
+    "rights": "Public domain: a work of the US government. NOAA asks to be credited, and says the data is not for navigation or for use in litigation"
+  },
+  "noaa-wc37e01": {
+    "title": "Historical shoreline, project WC37E01: topographic survey sheet T-3789 of the US Coast and Geodetic Survey, scale 1:40,000",
+    "maker": "US Coast and Geodetic Survey; drawn off as lines by the National Geodetic Survey, NOAA",
+    "shows": "January 1920. The middle of the bay: San Francisco's waterfront, Marin, Yerba Buena Island, and the east shore from Point San Pablo to Alameda, as far east as Lake Merritt",
+    "address": "https://nsde.ngs.noaa.gov/downloads/WC37E01.zip",
+    "found at": "https://nsde.ngs.noaa.gov/tsheet.html",
+    "rights": "Public domain: a work of the US government. NOAA asks to be credited, and says the data is not for navigation or for use in litigation"
+  },
+  "noaa-ca1941a": {
+    "title": "Historical shoreline, project CA1941A: topographic survey sheet T-5925 of the US Coast and Geodetic Survey, Berkeley",
+    "maker": "US Coast and Geodetic Survey; drawn off as lines by the National Geodetic Survey, NOAA",
+    "shows": "September 1941. Used only for the outer two miles of the Berkeley pier, which the 1931 sheet cuts off",
+    "address": "https://nsde.ngs.noaa.gov/downloads/CA1941A.zip",
+    "found at": "https://nsde.ngs.noaa.gov/tsheet.html",
+    "rights": "Public domain: a work of the US government. NOAA asks to be credited, and says the data is not for navigation or for use in litigation"
+  },
+  "census-2024": {
+    "title": "TIGER/Line 2024, area water, as kept in maps/network/data/water.json",
+    "maker": "US Census Bureau",
+    "shows": "Today. Stands in where no survey of the time reaches, and is the shore the pictures compare against",
+    "address": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/",
+    "rights": "Public domain: a work of the US government"
+  },
+  "usgs-1915-san-francisco": {
+    "title": "San Francisco quadrangle, California, 1:62,500, edition of June 1915. Surveyed 1892-94, culture revised 1914",
+    "maker": "US Geological Survey",
+    "shows": "1914 for piers, railroads and streets; the shore itself may be older. Not traced: looked at to see which piers carried track",
+    "address": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco_466302_1915_62500_geo.tif",
+    "rights": "Public domain: a work of the US government"
+  }
+}
