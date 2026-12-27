@@ -147,6 +147,16 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         }
     }
 
+    /** What the empty street field says: what to do first while it cannot be used, and then what to do in it. */
+    const streetHint = $derived.by(() => {
+        if (file === '') return 'Choose a city first';
+        return fetched === undefined ? 'Loading\u{2026}' : 'Start typing, then pick';
+    });
+    /** What the cross street list says before one is chosen. */
+    const crossHint = $derived.by(() => {
+        if (chosen === undefined) return 'Choose a street first';
+        return number.trim() === '' ? 'Choose one' : 'Using the house number';
+    });
     const blocks = $derived(chosen === undefined ? [] : (streets[chosen] ?? []));
     const crossStreets = $derived(chosen === undefined ? [] : (met.get(chosen) ?? []));
 
@@ -261,7 +271,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                 autocomplete="off"
                 autocapitalize="words"
                 spellcheck="false"
-                placeholder={fetched === undefined ? '' : 'Start typing, then pick'}
+                placeholder={streetHint}
                 disabled={fetched === undefined}
                 bind:value={street}
                 oninput={typed}
@@ -296,6 +306,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                 type="text"
                 inputmode="numeric"
                 autocomplete="off"
+                placeholder={chosen === undefined ? 'Choose a street first' : ''}
                 disabled={chosen === undefined}
                 bind:value={number}
             />
@@ -304,7 +315,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
             <span class="name">or cross street</span>
             <span class="pick">
                 <select disabled={chosen === undefined || number.trim() !== ''} bind:value={cross}>
-                    <option value="">Choose one</option>
+                    <option value="">{crossHint}</option>
                     {#each crossStreets as name (name)}
                         <option value={name}>{name}</option>
                     {/each}
@@ -494,10 +505,29 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         print-color-adjust: exact;
     }
 
+    /* A field that cannot be used yet stays in its place, so the form does not jump, but looks set aside: a dashed
+       border, its name and arrow faded, and a hint in it that says what to do first. */
     input:disabled,
-    select:disabled,
+    select:disabled {
+        border-style: dashed;
+        opacity: 0.65;
+        cursor: not-allowed;
+    }
+
+    input:disabled::placeholder {
+        opacity: 1;
+        color: inherit;
+        font-style: italic;
+    }
+
+    select:disabled {
+        font-style: italic;
+    }
+
+    label:has(:disabled) .name,
+    .field:has(:disabled) label,
     .pick:has(select:disabled)::after {
-        opacity: 0.5;
+        opacity: 0.45;
     }
 
     section {
