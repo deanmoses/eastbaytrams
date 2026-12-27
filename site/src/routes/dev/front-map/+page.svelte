@@ -57,25 +57,22 @@ but for the town names. A development page: the build leaves it out.
     const links: MapLink[] = $derived(
         data.pages.map((page) => ({ id: page.id, href: address(page.slug), label: page.heading })),
     );
-    const stops = $derived(
-        SHOWN.flatMap((id) => {
-            const page = data.pages.find((candidate) => candidate.id === id);
-            if (!page) return [];
-            return [
-                {
-                    id,
-                    href: address(page.slug),
-                    heading: page.heading,
-                    facts: [
-                        { label: 'Ran through', text: page.towns.join(', ') },
-                        ...page.span.map((event) => ({ label: event.label, text: event.when })),
-                        { label: 'Length', text: `${inMiles(page.metres)} miles` },
-                        ...(page.buses.length > 0 ? [{ label: 'Today', text: `Bus ${page.buses.join(', ')}` }] : []),
-                    ],
-                },
-            ];
-        }),
+    // A card of facts for every line that has a page.
+    const cards = $derived(
+        data.pages.map((page) => ({
+            id: page.id,
+            href: address(page.slug),
+            heading: page.heading,
+            facts: [
+                { label: 'Ran through', text: page.towns.join(', ') },
+                ...page.span.map((event) => ({ label: event.label, text: event.when })),
+                { label: 'Length', text: `${inMiles(page.metres)} miles` },
+                ...(page.buses.length > 0 ? [{ label: 'Today', text: `Bus ${page.buses.join(', ')}` }] : []),
+            ],
+        })),
     );
+    const stops = $derived(SHOWN.flatMap((id) => cards.filter((card) => card.id === id)));
+    const others = $derived(cards.filter((card) => !SHOWN.includes(card.id)));
     // The town names of the show lead to each town's page.
     const linkedTowns: Label[] = $derived(
         namesBeside.map((town) => {
@@ -118,6 +115,7 @@ but for the town names. A development page: the build leaves it out.
         base={data.base}
         labels={linkedTowns}
         {stops}
+        {others}
         {links}
     />
 

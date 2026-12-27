@@ -48,6 +48,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         /** Told which linked line the pointer or the keyboard is on, and told nothing when it leaves. */
         onpoint?: (link: MapLink | undefined) => void;
         /**
+         * Told which linked line was clicked. With this given a plain click no longer follows the link: the page
+         * does something of its own, such as showing the line's card. Without scripts the link still leads.
+         */
+        onpick?: (link: MapLink) => void;
+        /**
          * The id of one route or line of track to show alone: every line is drawn faint, and this one at full
          * strength over them, drawn in from one end where the reader allows motion.
          */
@@ -79,6 +84,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         base,
         links = [],
         onpoint,
+        onpick,
         solo,
         plate,
         plateKey = [],
@@ -237,6 +243,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
                 onpointerleave={() => onpoint?.(undefined)}
                 onfocus={() => onpoint?.(link)}
                 onblur={() => onpoint?.(undefined)}
+                onclick={(event) => {
+                    // A click that asks for a new tab or window is left to the browser.
+                    if (!onpick || event.metaKey || event.ctrlKey || event.shiftKey) return;
+                    event.preventDefault();
+                    onpick(link);
+                }}
             >
                 <title>{link.label}</title><path class="way" d={link.d} />
             </a>

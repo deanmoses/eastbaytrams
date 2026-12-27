@@ -35,6 +35,8 @@ nothing is lost.
         alt: string;
         /** The lines to stop at, in order. */
         stops: Stop[];
+        /** The other lines of the map, whose card shows when a reader clicks one. */
+        others?: Stop[];
         /** Every line of the map that has a page, to make a link of. */
         links?: MapLink[];
         /** How long each line stays, in seconds. */
@@ -51,6 +53,7 @@ nothing is lost.
         base,
         alt,
         stops,
+        others = [],
         links = [],
         seconds = 7,
     }: Props = $props();
@@ -59,12 +62,15 @@ nothing is lost.
     let at = $state<number | undefined>();
     let isPlaying = $state(true);
     let isHeld = $state(false);
-    const stop = $derived(at === undefined ? undefined : stops[at]);
+    // A line the reader clicked on the map, shown in place of the show's own until the reader steps on.
+    let picked = $state<Stop | undefined>();
+    const stop = $derived(picked ?? (at === undefined ? undefined : stops[at]));
     // The card lies on the map in the corner the line keeps most clear of. It takes this much of the map each way.
     const corner = $derived(stop ? clearCorner(network, stop.id, frame, [0.36, 0.36]) : undefined);
     let pointed = $state<MapLink | undefined>();
 
     const step = (by: number): void => {
+        picked = undefined;
         at = ((at ?? -1) + by + stops.length) % stops.length;
     };
 
@@ -113,6 +119,10 @@ nothing is lost.
                     onpoint={(link: MapLink | undefined) => {
                         pointed = link;
                     }}
+                    onpick={(link: MapLink) => {
+                        picked = [...stops, ...others].find((each) => each.id === link.id);
+                        isPlaying = false;
+                    }}
                 />
                 {#if stop}
                     <!-- Read out only when the reader steps it: a show that plays would never stop talking. -->
@@ -124,12 +134,13 @@ nothing is lost.
                                 <dd>{fact.text}</dd>
                             {/each}
                         </dl>
-                        <p><a href={stop.href}>The whole story of this line</a></p>
+                        <!-- The heading's link covers the whole card, so a click anywhere on it leads to the page. -->
+                        <p class="more">The whole story of this line</p>
                     </div>
                 {/if}
             </div>
             {#if stop}
-                <p class="pointed">{pointed ? pointed.label : 'Every line on the map is a link to its story.'}</p>
+                <p class="pointed">{pointed ? pointed.label : 'Click any line to see its story.'}</p>
             {/if}
         </div>
 
@@ -144,7 +155,13 @@ nothing is lost.
                     >
                         Back
                     </button>
-                    <button type="button" onclick={() => (isPlaying = !isPlaying)}>
+                    <button
+                        type="button"
+                        onclick={() => {
+                            isPlaying = !isPlaying;
+                            if (isPlaying) picked = undefined;
+                        }}
+                    >
                         {isPlaying ? 'Pause' : 'Play'}
                     </button>
                     <button
@@ -163,9 +180,10 @@ nothing is lost.
                         {#if stop}
                             <button
                                 type="button"
-                                aria-current={index === at ? 'true' : undefined}
+                                aria-current={!picked && index === at ? 'true' : undefined}
                                 onclick={() => {
                                     at = index;
+                                    picked = undefined;
                                     isPlaying = false;
                                 }}
                             >
@@ -244,13 +262,28 @@ nothing is lost.
         right: 3.5%;
     }
 
-    .card p {
+    .card h3 a::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+    }
+
+    .more {
         margin: 0;
+        color: var(--brick);
+        text-decoration: underline;
+    }
+
+    @media (hover: hover) {
+        .card:hover {
+            border-color: var(--brick);
+        }
     }
 
     @container (width <= 44rem) {
-        .card {
-            position: static;
+        .card[data-corner] {
+            position: relative;
+            inset: auto;
             width: auto;
             margin-top: var(--space-s);
         }
