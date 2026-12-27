@@ -21,8 +21,10 @@ it, under "Route pages".
 
     /** "Route 24" at the head of a sentence, and "This line" for a route with no number. */
     const named = $derived(/^\d+$/v.test(route.route) ? `Route ${route.route}` : 'This line');
-    const wholeClosing = $derived(route.closed.find((closing) => closing.part === 'the whole route'));
-    const partClosings = $derived(route.closed.filter((closing) => closing !== wholeClosing));
+    // The dates that hold for the whole route go among the facts at the top. Every date is in the table below.
+    const whole = $derived(route.events.filter((event) => event.whole));
+    const kinds = { period: 'A record of the time.', secondary: 'A later history.', web: 'A website.' };
+
     const shared = $derived(route.met.filter((other) => other.how === 'shared'));
     const crossed = $derived(route.met.filter((other) => other.how === 'crossed'));
     const description = $derived(
@@ -77,16 +79,10 @@ it, under "Route pages".
                     <dd>{inMiles(route.metres)} miles{route.drawn === 'part' ? ', as far as it is drawn' : ''}</dd>
                 </div>
             {/if}
-            {#if wholeClosing}
+            {#each whole as event (event.what + event.date)}
                 <div>
-                    <dt>Closed</dt>
-                    <dd>{inWords(wholeClosing.date)}</dd>
-                </div>
-            {/if}
-            {#each partClosings as closing (closing.part)}
-                <div>
-                    <dt>Closed {closing.part}</dt>
-                    <dd>{inWords(closing.date)}</dd>
+                    <dt>{event.did}</dt>
+                    <dd>{event.when}</dd>
                 </div>
             {/each}
             {#if route.otherNames.length > 0}
@@ -130,7 +126,14 @@ it, under "Route pages".
                 <tbody>
                     {#each route.streets as street (street.name)}
                         <tr>
-                            <th scope="row">{street.name}</th>
+                            <th scope="row">
+                                {street.name}
+                                {#each street.formerly as old (old.name + old.town + old.where)}
+                                    <small>
+                                        Was {old.name}{old.until === undefined ? '' : ` until ${old.until}`}: {old.where}.
+                                    </small>
+                                {/each}
+                            </th>
                             <td>{inMiles(street.metres)}</td>
                             <td>
                                 {street.shared.length > 0
@@ -142,6 +145,31 @@ it, under "Route pages".
                 </tbody>
             </table>
             <p><small>Streets are given their names of today.</small></p>
+        </section>
+    {/if}
+
+    {#if route.events.length > 0}
+        <section>
+            <h2>Opened and closed</h2>
+            <table>
+                <thead>
+                    <tr><th>Date</th><th>What</th><th>Where</th></tr>
+                </thead>
+                <tbody>
+                    {#each route.events as event (event.what + event.date + event.part)}
+                        <tr>
+                            <th scope="row">{event.when}</th>
+                            <td>{event.did}</td>
+                            <td>
+                                {event.part.charAt(0).toUpperCase() + event.part.slice(1)}
+                                {#if event.cited !== undefined && event.link !== undefined}
+                                    <small><a href={event.link}>{event.cited}</a></small>
+                                {/if}
+                            </td>
+                        </tr>
+                    {/each}
+                </tbody>
+            </table>
         </section>
     {/if}
 
@@ -219,11 +247,11 @@ it, under "Route pages".
                 {#each route.sources as source (source.url)}
                     <li>
                         <a href={source.url}>{source.title}</a>, {source.maker}.
+                        {kinds[source.strength]}
                         {#if source.shows !== undefined}Shows the lines of {inWords(source.shows)}.{/if}
                     </li>
                 {/each}
             </ul>
-            <p><small>Nothing here has yet been checked against a printed record of the time.</small></p>
         </section>
     {/if}
 </main>
@@ -283,6 +311,13 @@ it, under "Route pages".
     .map figcaption {
         max-width: var(--measure);
         margin-inline: auto;
+    }
+
+    /* A note under a table cell's own words: an old street name, or where a date was read. */
+    td small,
+    th small {
+        display: block;
+        font-weight: 400;
     }
 
     .buses {

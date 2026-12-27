@@ -14,9 +14,9 @@ import list from '#maps/network.json';
 import sources from '#maps/sources.json';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
-// The routes that have a page so far. One sample, for the owner to judge the layout: docs/history-pages.md plans a
+// The routes that have a page so far, by id. Two samples, for the owner to judge the layout: docs/history-pages.md plans a
 // page for every route. A route not named here is told on other pages without a link.
-const BUILT = new Set(['24']);
+const BUILT = new Set(['key-24', 'key-6']);
 
 /** The geometry file's contents. */
 function parsed(text: string): Network {
@@ -27,7 +27,7 @@ function parsed(text: string): Network {
 
 const lines = parsed(network);
 const pages = routePages(contents, list, lines, overlaps, sources);
-const built = pages.filter((page) => BUILT.has(page.route));
+const built = pages.filter((page) => BUILT.has(page.id));
 
 export const entries: EntryGenerator = () => built.map((page) => ({ slug: page.slug }));
 

@@ -8,7 +8,7 @@
         { "id": "key-5", "slug": "5-telegraph", "title": "Telegraph" },
         { "id": "key-6", "slug": "6-college", "title": "College" },
         { "id": "key-7", "slug": "7-east-16th", "title": "East 16th" },
-        { "id": "key-8", "slug": "8-arlington", "title": "Arlington" },
+        { "id": "key-8", "slug": "8-elmhurst", "title": "Elmhurst" },
         { "id": "key-9", "slug": "9-east-alameda", "title": "East Alameda" },
         { "id": "key-10", "slug": "10-piedmont-and-hopkins", "title": "Piedmont and Hopkins" },
         { "id": "key-11", "slug": "11-oakland-and-38th", "title": "Oakland and 38th" },
@@ -26,8 +26,7 @@
             "towns": ["Berkeley"],
             "history": [
                 "Route 24 crossed Berkeley from west to east: along 6th Street from University Avenue, then along Dwight Way to College Avenue.",
-                "A map of the East Bay’s lines drawn in 1911 already shows a tram line on these streets.",
-                "The route closed on February 1, 1938."
+                "The line opened in February 1909, and the Oakland Tribune called it new that March. It ran for almost 29 years."
             ]
         },
         { "id": "key-25", "slug": "25-park-avenue-emeryville", "title": "Park Avenue" },

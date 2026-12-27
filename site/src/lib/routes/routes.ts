@@ -6,6 +6,7 @@ import type { Frame, Label, Line, Network, Point } from '../map/types.ts';
 import type {
     BusNow,
     ListedRoute,
+    Dated as Recorded,
     Overlaps,
     RouteContents,
     RouteList,
@@ -22,6 +23,8 @@ const MEETS = 25;
 // A bus is named on the page when it runs all day along this share of the route or more. A long route through
 // downtown Oakland shares Broadway with twenty bus routes, each for a few blocks.
 const FOLLOWS = 0.1;
+// At most this many buses are named, longest first.
+const BUSES_AT_MOST = 4;
 // The map of a route shows this much more than the route itself, and never less than this many metres from its
 // middle to an edge, so that a route of two blocks still sits in a piece of the network.
 const MARGIN = 1.35;
@@ -31,13 +34,22 @@ const SHAPES: [narrowest: number, widest: number] = [0.8, 1.5];
 // The sizes of street names on that map, in px of the drawing: the route's own streets, and the others.
 const LETTERING = 20;
 const LETTERING_OTHERS = 15;
-// Another street is named when a stretch of it this long, in metres, lies on the map, and no name already set is
-// within this many metres. At most this many are named, longest first.
+// Another street is named when a stretch of it this long, in metres, lies on the map. At most this many are named,
+// longest first.
 const NAMED_FROM = 300;
-const NAMES_APART = 450;
 const NAMES_AT_MOST = 14;
+// The map is drawn this many px wide, which sets how much ground a name covers: the map component's own default.
+const DRAWN_WIDE = 1200;
+// A letter is about this share of its size wide, and names keep this share of the larger one's size clear of each
+// other. One of the route's own streets may come closer to another name than a street that is only named.
+const LETTER_WIDE = 0.62;
+const OWN_CLEAR = 1;
+const OTHERS_CLEAR = 2.2;
 // A name is set no nearer the map's edge than this share of its width and height.
 const EDGE = 0.06;
+
+// What the route list calls a date's part when the date holds for all of the route.
+const WHOLE = 'the whole route';
 
 const METRES_PER_DEGREE = 111_320;
 // How much shorter a degree of longitude is than one of latitude, at the middle of the East Bay. One value for the
@@ -84,12 +96,17 @@ const MONTHS = [
     'December',
 ];
 
-/** A date of the data in words: `1938-02-01` is February 1, 1938, `1911-07` July 1911 and `1916` 1916. */
-export function inWords(date: string): string {
+/**
+ * A date of the data in words: `1938-02-01` is February 1, 1938, `1911-07` July 1911 and `1916` 1916. A date the
+ * source does not give outright says so: `by`, `after` or `about` goes before it.
+ */
+export function inWords(date: string, when?: 'by' | 'after' | 'about'): string {
     const [year = '', month, day] = date.split('-', 3);
     const named = month === undefined ? undefined : MONTHS[Number(month) - 1];
-    if (named === undefined) return year;
-    return day === undefined ? `${named} ${year}` : `${named} ${String(Number(day))}, ${year}`;
+    let words = year;
+    if (named !== undefined)
+        words = day === undefined ? `${named} ${year}` : `${named} ${String(Number(day))}, ${year}`;
+    return when === undefined ? words : `${when} ${words}`;
 }
 
 /** A length in miles, to a tenth. */
@@ -217,8 +234,34 @@ function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
         beside: line.properties.street,
         halo: true,
     });
+    // The ground a name covers, as a straight piece along its street, in metres.
+    const metresPerPx = ((frame[2] - frame[0]) * SQUASH * METRES_PER_DEGREE) / DRAWN_WIDE;
+    const covers = (line: Line, at: Point, size: number): Segment => {
+        const points = line.geometry.coordinates;
+        const [fromX, fromY] = flat(points[0] ?? at);
+        const [toX, toY] = flat(points.at(-1) ?? at);
+        const length = Math.hypot(toX - fromX, toY - fromY) || 1;
+        const half = (spelledOut(line.properties.street).length * size * LETTER_WIDE * metresPerPx) / 2;
+        const [x, y] = flat(at);
+        const along = [((toX - fromX) / length) * half, ((toY - fromY) / length) * half] as const;
+        return [
+            [x - along[0], y - along[1]],
+            [x + along[0], y + along[1]],
+        ];
+    };
     const ridden = new Set(own.map((line) => line.properties.street));
-    const set = namingSpots(own, frame).map(({ line, at }) => ({ at, label: lettering(line, at, LETTERING) }));
+    const set: { covered: Segment; label: Label }[] = [];
+    /** Sets a name unless it would come too near one already set. */
+    const place = (line: Line, at: Point, size: number, clear: number): boolean => {
+        const covered = covers(line, at, size);
+        if (set.some((placed) => between(placed.covered, covered) < size * clear * metresPerPx)) return false;
+        set.push({ covered, label: lettering(line, at, size) });
+        return true;
+    };
+    // The route's longer streets first, so that a short one gives way where two would run into each other.
+    for (const { line, at } of namingSpots(own, frame).toSorted((a, b) => b.metres - a.metres)) {
+        place(line, at, LETTERING, OWN_CLEAR);
+    }
     const others = namingSpots(
         all.filter((line) => !ridden.has(line.properties.street)),
         frame,
@@ -228,15 +271,21 @@ function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
     let named = 0;
     for (const { line, at } of others) {
         if (named === NAMES_AT_MOST) break;
-        if (set.some((placed) => span(flat(placed.at), flat(at)) < NAMES_APART)) continue;
-        set.push({ at, label: lettering(line, at, LETTERING_OTHERS) });
-        named += 1;
+        if (place(line, at, LETTERING_OTHERS, OTHERS_CLEAR)) named += 1;
     }
     return set.map((placed) => placed.label);
 }
 
 /** The streets a route ran along, in the order it ran, each with the other routes on the same rails. */
-function streetsOf(listed: ListedRoute, lines: Line[], numberOf: Map<string, string>): StreetRidden[] {
+function streetsOf(
+    listed: ListedRoute,
+    lines: Line[],
+    numberOf: Map<string, string>,
+    names: RouteList['names'],
+    towns: string[],
+): StreetRidden[] {
+    // A name that went before the route's first rails is not one its trams ran under.
+    const first = (listed.opened ?? []).map((opening) => opening.date.slice(0, 4)).toSorted()[0];
     const drawn = new Set(lines.map((line) => line.properties.street));
     const ridden = listed.runs.flatMap((run) => run.streets.slice(1, -1));
     // A street the list names twice is told once, and one the list does not name is told last.
@@ -250,6 +299,20 @@ function streetsOf(listed: ListedRoute, lines: Line[], numberOf: Map<string, str
             name: spelledOut(street),
             metres: Math.round(stretches.reduce((sum, line) => sum + lengthOf(line), 0)),
             shared: [...new Set(others)].toSorted(byNumber),
+            // A street runs through several towns under one name today. Where the route's towns are known, only
+            // their old names are told.
+            formerly: (names.streets[street] ?? [])
+                .filter((old) => towns.length === 0 || towns.includes(old.town))
+                .filter((old) => first === undefined || old.until === undefined || old.until.slice(0, 4) >= first)
+                .map((old) => ({
+                    name: old.name
+                        .split(';')
+                        .map((name) => spelledOut(name.trim()))
+                        .join(' or '),
+                    town: old.town,
+                    where: old.where,
+                    until: old.until === undefined ? undefined : inWords(old.until, old.when),
+                })),
         };
     });
 }
@@ -268,6 +331,7 @@ function busesOf(id: string, overlaps: Overlaps): { buses: BusNow[]; covered: nu
     const buses = line.buses
         .filter((bus) => bus.service === 'all-day' && bus.share >= FOLLOWS)
         .toSorted((a, b) => b.share - a.share || byNumber(a.route, b.route))
+        .slice(0, BUSES_AT_MOST)
         .map((bus) => ({
             route: bus.route,
             name: overlaps['bus routes'][bus.route]?.name ?? '',
@@ -279,6 +343,23 @@ function busesOf(id: string, overlaps: Overlaps): { buses: BusNow[]; covered: nu
             })),
         }));
     return { buses, covered: line.covered['all-day'] };
+}
+
+/** A date of the route list, with whether its route ever ran anything but electric cars. */
+type Dated = Recorded & { mixed?: boolean };
+
+/**
+ * What a date records, in words. What ran is told only for a route that ever ran anything but electric cars: an
+ * electric line is what a reader takes a tram line to be. A second opening of the same part is the change to what
+ * ran next, since the route list writes a horse line that was later electrified as two openings.
+ */
+function didOf(what: 'opened' | 'closed', entry: Dated, earlier: { what: string; entry: Dated }[]): string {
+    if (what === 'closed') return 'Closed';
+    const openings = earlier.filter((before) => before.what === 'opened').map((before) => before.entry);
+    const line = entry.as === undefined ? undefined : `${entry.as === 'electric' ? 'an' : 'a'} ${entry.as} line`;
+    if (line === undefined) return 'Opened';
+    if (openings.some((before) => before.part === entry.part)) return `Became ${line}`;
+    return entry.mixed === true ? `Opened as ${line}` : 'Opened';
 }
 
 /** Fails when the content file and the route list do not hold the same routes, or two pages share an address. */
@@ -344,11 +425,16 @@ export function routePages(
         const content = contentOf.get(listed.id);
         if (content === undefined) return [];
         const lines = linesOf.get(listed.id) ?? [];
-        const streets = streetsOf(listed, lines, numberOf);
+        const streets = streetsOf(listed, lines, numberOf, list.names, content.towns ?? []);
+        const mixed = (listed.opened ?? []).some((entry) => entry.as !== undefined && entry.as !== 'electric');
+        const dated = [
+            ...(listed.opened ?? []).map((entry) => ({ what: 'opened' as const, entry: { ...entry, mixed } })),
+            ...(listed.closed ?? []).map((entry) => ({ what: 'closed' as const, entry })),
+        ];
         const frame = frameOf(lines);
         const cited = new Set([
             ...lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])),
-            ...(listed.closed ?? []).map((closing) => closing.source),
+            ...dated.map(({ entry }) => entry.source),
         ]);
         return [
             {
@@ -363,7 +449,18 @@ export function routePages(
                 date: list.routes.date,
                 drawn: listed.drawn,
                 note: listed.note,
-                closed: listed.closed ?? [],
+                events: dated
+                    .toSorted((a, b) => a.entry.date.localeCompare(b.entry.date))
+                    .map(({ what, entry }, index, all) => ({
+                        what,
+                        did: didOf(what, entry, all.slice(0, index)),
+                        part: entry.part,
+                        whole: entry.part === WHOLE,
+                        date: entry.date,
+                        when: inWords(entry.date, entry.when),
+                        cited: sources.sources[entry.source]?.title,
+                        link: entry.url ?? sources.sources[entry.source]?.url,
+                    })),
                 ends: endsOf(listed),
                 metres: Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0)),
                 streets,

@@ -29,12 +29,37 @@ export interface RouteContents {
     routes: RouteContent[];
 }
 
-/** When a route, or a part of it, closed. */
-export interface Closing {
+/** How a date is to be read where the source does not give it outright: no later than, no earlier than, or about. */
+type When = 'by' | 'after' | 'about';
+
+/** What ran when a line opened. A street that had horse cars and then electric ones has a date for each. */
+type Power = 'horse' | 'cable' | 'steam' | 'electric';
+
+/** When a route, or a part of it, opened or closed, as `maps/network/network.json` records it. */
+export interface Dated {
+    /** The part of the route the date holds for, in words. `the whole route` where it is all of it. */
     part: string;
-    /** As `1938-02-01`. */
+    /** A year, a year and month, or a day: `1905`, `1909-03`, `1891-05-12`. */
     date: string;
+    when?: When;
+    /** On an opening only. */
+    as?: Power;
+    /** An id of `maps/network/sources.json`. */
     source: string;
+    /** The issue or page the date was read in, where the source is a run of them. */
+    url?: string;
+}
+
+/** What a street was called while trams ran on it: an entry of `names` in `maps/network/network.json`. */
+export interface OldName {
+    /** As the Census would write it, such as `Grove St`. More than one name is parted by a semicolon. */
+    name: string;
+    town: string;
+    /** The stretch that had the name, in words. Nothing ties an old name to a stretch of the geometry. */
+    where: string;
+    /** When the name went, read with `when`. Left out where the date was not found. */
+    until?: string;
+    when?: When;
 }
 
 /** A route as `maps/network/network.json` lists it. */
@@ -49,7 +74,8 @@ export interface ListedRoute {
     drawn: 'all' | 'part';
     /** What is missing or assumed. */
     note?: string;
-    closed?: Closing[];
+    opened?: Dated[];
+    closed?: Dated[];
     /** The ends that are not real ends, because the route carries on along a part not drawn. */
     'goes on at'?: string[];
     /** Each run rides every street named but the first and last, which say where it starts and ends. */
@@ -60,6 +86,8 @@ export interface ListedRoute {
 export interface RouteList {
     /** Points that a run may start or end at, by name. */
     places: Record<string, Point>;
+    /** Old street names, by today's name as the Census spells it. */
+    names: { streets: Record<string, OldName[]> };
     routes: {
         /** The date the routes are true for, as `1932-12-05`. */
         date: string;
@@ -74,6 +102,8 @@ export interface Source {
     /** The date of the network it shows. A source cited only for a date of opening or closing has none. */
     shows?: string;
     url: string;
+    /** Whether it is of the time, a later history, or a website. */
+    strength: 'period' | 'secondary' | 'web';
 }
 
 /** `maps/network/sources.json`. */
@@ -117,6 +147,38 @@ export interface StreetRidden {
     metres: number;
     /** The other routes that used the same rails, by number. */
     shared: string[];
+    /** What it was called in the trams' time, in the route's towns where those are known. */
+    formerly: FormerName[];
+}
+
+/** An old name of a street, in words for a page. */
+export interface FormerName {
+    /** Spelled out, such as `Grove Street`. */
+    name: string;
+    town: string;
+    where: string;
+    /** When the name went, in words, such as `about 1911`. Nothing where the date was not found. */
+    until: string | undefined;
+}
+
+/** An opening or closing, in words for a page. */
+export interface Event {
+    what: 'opened' | 'closed';
+    part: string;
+    /** Whether it holds for the whole route. */
+    whole: boolean;
+    /** The date as the data has it, to put events in order. */
+    date: string;
+    /** The date in words, such as `February 1, 1938` or `after October 11, 1937`. */
+    when: string;
+    /**
+     * What happened, in words: `Opened`, `Closed`, or for a route that ever ran anything but electric cars,
+     * `Opened as a horse line` and then `Became an electric line` for the same part.
+     */
+    did: string;
+    /** The title of the source, and the page of it the date was read in where that is known. */
+    cited: string | undefined;
+    link: string | undefined;
 }
 
 /** Another route that this one met. */
@@ -155,14 +217,15 @@ export interface RoutePage {
     date: string;
     drawn: 'all' | 'part';
     note: string | undefined;
-    closed: Closing[];
+    /** Its openings and closings, earliest first. */
+    events: Event[];
     /** Where it really ended, spelled out. An end it only carries on from is left out. */
     ends: string[];
     /** The length of what is drawn. */
     metres: number;
     streets: StreetRidden[];
     met: RouteMet[];
-    /** The all-day buses that follow a tenth of it or more, longest first. */
+    /** The four all-day buses that follow most of it, each a tenth of it or more, longest first. */
     buses: BusNow[];
     /** The part of it that at least one all-day bus runs along, from 0 to 1. Nothing where no bus was matched. */
     covered: number | undefined;

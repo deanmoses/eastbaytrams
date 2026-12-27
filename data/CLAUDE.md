@@ -2,7 +2,7 @@
 
 `routes.json` holds what the website's route pages say that no build can work out. It is written by hand. `docs/history-pages.md` plans the pages, under "Route pages", and `site/CLAUDE.md` says how the site reads this file, under "Route pages".
 
-Everything else on a route's page comes from files other folders build: the streets, notes and closing dates from `maps/network/network.json`, the lines from `maps/network/data/network.geojson` and the buses from `maps/buses/overlaps.json`. Do not repeat here what those hold.
+Everything else on a route's page comes from files other folders build: the streets, notes, dates and old street names from `maps/network/network.json`, the lines from `maps/network/data/network.geojson` and the buses from `maps/buses/overlaps.json`. Do not repeat here what those hold.
 
 ## A route's entry
 
@@ -11,7 +11,7 @@ Everything else on a route's page comes from files other folders build: the stre
 - **`title`** is the Key System's name for the route with every word spelled out: `East 18th and West 16th` for "E 18th & W 16th". The page's heading is built from it.
 - **`towns`** lists the towns the route ran through, in the order it ran. Left out where nobody has worked it out.
 - **`other names`** lists the names the route had at other times, each with the month it began, as `from`, where known. `docs/history-pages.md` plans a redirect from each.
-- **`history`** is the route's story, a paragraph to an entry. Left out where there is nothing sourced to say.
+- **`history`** is the route's story, a paragraph to an entry. Left out where there is nothing sourced to say. The page shows the route's opening and closing dates in a table of its own, from `maps/network/network.json`, so the history does not list them again.
 
 ## Rules
 

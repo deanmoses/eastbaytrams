@@ -44,6 +44,7 @@ test('every route is drawn and has a map, but for the ones known not to be', () 
         assert.ok(candidate.metres > 0, candidate.route);
         assert.ok(candidate.streets.length > 0, candidate.route);
         assert.ok(candidate.labels.length > 0, candidate.route);
+        assert.ok(candidate.buses.length <= 4, candidate.route);
         assert.ok(candidate.sources.length > 0, candidate.route);
     }
 });
@@ -87,8 +88,11 @@ test('route 24 comes out as the list, the map and the timetable have it', () => 
         ['6th Street', 'Dwight Way'],
     );
     assert.deepEqual(
-        dwight.closed.map(({ part, date, source }) => ({ part, date, source })),
-        [{ part: 'the whole route', date: '1938-02-01', source: 'tundria-1932' }],
+        dwight.events.map((event) => [event.did, event.when, event.whole]),
+        [
+            ['Opened', 'February 25, 1909', true],
+            ['Closed', 'February 1, 1938', true],
+        ],
     );
     // About 4.6 km: a kilometre of 6th Street and the rest on Dwight Way.
     assert.ok(dwight.metres > 4400 && dwight.metres < 4800, String(dwight.metres));
@@ -124,6 +128,8 @@ test('a date and a length are put in words', () => {
     assert.equal(inWords('1938-02-01'), 'February 1, 1938');
     assert.equal(inWords('1911-07'), 'July 1911');
     assert.equal(inWords('1916'), '1916');
+    assert.equal(inWords('1937-10-11', 'after'), 'after October 11, 1937');
+    assert.equal(inWords('1912-06', 'about'), 'about June 1912');
     assert.equal(inMiles(4616), '2.9');
 });
 
@@ -136,4 +142,31 @@ test('the map lights up every drawn route by the id its page gives', () => {
             candidate.id,
         );
     }
+});
+
+test('a date the source does not give outright says so', () => {
+    const cemetery = page('27').events.find((event) => event.what === 'closed');
+    assert.equal(cemetery?.when, 'after October 11, 1937');
+});
+
+test('a street tells its old name, in the towns of the route where those are known', () => {
+    const grove = page('6').streets.find((street) => street.name === 'Martin Luther King Jr Way');
+    assert.equal(
+        grove?.formerly.some((old) => old.name === 'Grove Street'),
+        true,
+    );
+});
+
+test('every date names a source the page can cite', () => {
+    for (const candidate of pages) {
+        for (const event of candidate.events) assert.notEqual(event.cited, undefined, candidate.route);
+    }
+});
+
+test('what ran is told only for a route that ever ran anything but electric cars', () => {
+    assert.deepEqual(
+        page('27').events.map((event) => event.did),
+        ['Opened as a horse line', 'Became a cable line', 'Became an electric line', 'Closed'],
+    );
+    assert.ok(page('6').events.every((event) => event.did === 'Opened' || event.did === 'Closed'));
 });
