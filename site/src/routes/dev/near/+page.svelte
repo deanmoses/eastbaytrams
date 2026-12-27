@@ -6,7 +6,10 @@ the place's streets are fetched as a file, and what is typed goes nowhere. A dev
 leaves it out. docs/history-pages.md plans it, under "Street lookup".
 -->
 <script lang="ts">
+    import { goto } from '$app/navigation';
     import { resolve } from '$app/paths';
+    import { page as here } from '$app/state';
+    import { onMount } from 'svelte';
     import CellNote from '#lib/blocks/CellNote.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
@@ -14,9 +17,9 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     import type { Addresses } from '#lib/lookup/address.ts';
     import { WALK, linesNear, told, within } from '#lib/lookup/near.ts';
     import type { Near } from '#lib/lookup/near.ts';
-    import NetworkMap from '#lib/map/NetworkMap.svelte';
+    import PickMap from '#lib/map/PickMap.svelte';
     import { baseIn, isLine } from '#lib/map/drawing.ts';
-    import type { Base, Frame, MapLink, Point } from '#lib/map/types.ts';
+    import type { Base, Frame, MapData, Point } from '#lib/map/types.ts';
     import { labelsOf, spelledOut } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
 
@@ -147,13 +150,13 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         }
     }
 
-    /** What the empty street field says: what to do first while it cannot be used, and then what to do in it. */
+    /** What the empty street field says once it can be used. Before that it says nothing. */
     const streetHint = $derived.by(() => {
-        if (file === '') return 'Choose a city first';
+        if (file === '') return '';
         return fetched === undefined ? 'Loading\u{2026}' : 'Start typing, then pick';
     });
-    /** What the cross street list says before one is chosen. */
-    const crossHint = $derived(chosen === undefined || number.trim() === '' ? 'Choose one' : 'Using the house number');
+    /** What the cross street list says before one is chosen. While it cannot be used it says nothing. */
+    const crossHint = $derived(chosen === undefined || number.trim() !== '' ? '' : 'Choose one');
     const blocks = $derived(chosen === undefined ? [] : (streets[chosen] ?? []));
     const crossStreets = $derived(chosen === undefined ? [] : (met.get(chosen) ?? []));
 
@@ -223,16 +226,74 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         return [lon - across, lat - up, lon + across, lat + up];
     });
     const lines = $derived(data.network.features.filter((feature) => isLine(feature)));
-    /** Every line with a page is a link on the map: it is highlighted under the pointer and leads to its page. */
-    const links: MapLink[] = $derived(
-        data.pages.map(({ id, slug, heading }) => ({
-            id,
-            href: resolve('/dev/routes/[slug]', { slug }),
-            label: heading,
-        })),
-    );
     const labels = $derived(frame === undefined ? [] : labelsOf([], lines, frame));
-    const base = $derived(frame === undefined || fetched === undefined ? undefined : baseIn(fetched.base, frame));
+    /** The map of the spot: the whole network over today's streets, each line a link with a card. */
+    const map: MapData | undefined = $derived(
+        frame === undefined || fetched === undefined
+            ? undefined
+            : {
+                  network: data.network,
+                  water: data.water,
+                  frame,
+                  base: baseIn(fetched.base, frame),
+                  labels,
+                  cards: data.cards,
+              },
+    );
+
+    // The answer's own address. It holds the place, the street and a cross street, so that a reload or a link
+    // comes back to the same answer. It never holds a house number: a link would then point at someone's home.
+    // With a number given, it holds the cross street nearest the house in its place.
+    const SUFFIX = '.json';
+    /** The cross street nearest the spot, of those the chosen street meets. */
+    const nearestCross = $derived.by(() => {
+        if (spot === undefined) return '';
+        const [lon, lat] = spot.at;
+        let best = { name: '', off: Infinity };
+        for (const name of crossStreets) {
+            for (const corner of corners(blocks, streets[name] ?? [])) {
+                const off = Math.hypot((corner[0] - lon) * M_SQUASH, corner[1] - lat);
+                if (off < best.off) best = { name, off };
+            }
+        }
+        return best.name;
+    });
+    /** The address of the answer on show, or of the form as far as it is filled in. */
+    const address = $derived.by(() => {
+        const shared = /^\d+$/v.test(number.trim()) ? nearestCross : cross;
+        const query = [
+            ...(place === undefined ? [] : [['place', place.file.slice(0, -SUFFIX.length)]]),
+            ...(chosen === undefined ? [] : [['street', chosen]]),
+            ...(chosen === undefined || shared === '' ? [] : [['cross', shared]]),
+        ];
+        const text = query.map(([name = '', value = '']) => `${name}=${encodeURIComponent(value)}`).join('&');
+        return text === '' ? resolve('/dev/near') : `${resolve('/dev/near')}?${text}`;
+    });
+    /** True once the address has been read, so that the empty form does not wipe it first. */
+    let restored = $state(false);
+
+    onMount(async () => {
+        const asked = here.url.searchParams;
+        const wanted = data.places.find((candidate) => candidate.file === `${asked.get('place') ?? ''}${SUFFIX}`);
+        if (wanted !== undefined) {
+            file = wanted.file;
+            await fetchPlace(wanted.file);
+            const named = asked.get('street') ?? '';
+            if (fetched !== undefined && Object.hasOwn(fetched.addresses.streets, named)) {
+                street = named;
+                const crossed = asked.get('cross') ?? '';
+                if (crossings(fetched.addresses).get(named)?.includes(crossed) === true) cross = crossed;
+            }
+        }
+        restored = true;
+    });
+
+    $effect(() => {
+        if (!restored) return;
+        const { pathname, search } = here.url;
+        // The address changes in place: no page is loaded and nothing is added to the browser's history.
+        if (address !== `${pathname}${search}`) void goto(address, { shallow: true, replace: true, state: {} });
+    });
 </script>
 
 <svelte:head>
@@ -274,6 +335,10 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                 aria-controls="street-list"
                 aria-activedescendant={open && suggested[active] !== undefined ? `street-${String(active)}` : undefined}
                 autocomplete="off"
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore
+                data-form-type="other"
                 autocapitalize="words"
                 spellcheck="false"
                 placeholder={streetHint}
@@ -311,6 +376,10 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                 type="text"
                 inputmode="numeric"
                 autocomplete="off"
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore
+                data-form-type="other"
                 disabled={chosen === undefined}
                 bind:value={number}
             />
@@ -408,20 +477,11 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         {/if}
     </section>
 
-    {#if spot !== undefined && frame !== undefined}
+    {#if spot !== undefined && map !== undefined}
         <MapFigure
-            caption="Trams are in red and trains in green, over today’s streets, and each line leads to its page. Distances are in a straight line, not along the streets."
+            caption="Trams are in red and trains in green, over today’s streets, and a click on a line shows its facts. Distances are in a straight line, not along the streets."
         >
-            <NetworkMap
-                network={data.network}
-                water={data.water}
-                {frame}
-                {base}
-                {labels}
-                {links}
-                marks={[spot.at]}
-                alt="The old tram and train lines round {spot.words}."
-            />
+            <PickMap {map} marks={[spot.at]} alt="The old tram and train lines round {spot.words}." />
         </MapFigure>
     {/if}
 </main>

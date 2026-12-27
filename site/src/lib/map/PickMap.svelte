@@ -7,7 +7,7 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
     import { clearCorner } from './drawing.ts';
     import LineCard from './LineCard.svelte';
     import NetworkMap from './NetworkMap.svelte';
-    import type { Card, MapData, MapLink, Selection } from './types.ts';
+    import type { Card, MapData, MapLink, Point, Selection } from './types.ts';
 
     interface Props {
         map: MapData;
@@ -15,9 +15,11 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
         /** The lit lines are the page's subject, drawn heavier. */
         strong?: boolean;
         alt: string;
+        /** Places to ring, for a page that points something out. */
+        marks?: Point[];
     }
 
-    let { map, lit, strong = false, alt }: Props = $props();
+    let { map, lit, strong = false, alt, marks = [] }: Props = $props();
     const { network, water, frame, base, labels, cards } = $derived(map);
 
     const links = $derived(cards.map(({ id, href, heading }) => ({ id, href, label: heading })));
@@ -57,6 +59,7 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
             {base}
             {alt}
             {links}
+            {marks}
             picked={picked?.id}
             onpick={(link: MapLink) => {
                 // A second click on a line puts its card away.
