@@ -135,7 +135,7 @@ nothing is lost.
                             {/each}
                         </dl>
                         <!-- The heading's link covers the whole card, so a click anywhere on it leads to the page. -->
-                        <p class="more">The whole story of this line</p>
+                        <p class="more">The story of this line</p>
                     </div>
                 {/if}
             </div>
