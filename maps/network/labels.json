@@ -1,4 +1,8 @@
 {
+  "routes": "routes.json",
+  "out": "network.svg",
+  "frame": [-122.400, 37.652, -122.062, 37.957],
+  "width": 1200,
   "alt": "Map of the Key System's tram lines in 1932, from Richmond through Berkeley and Oakland to Hayward.",
   "plate": {"x": 812, "y": 40, "w": 348, "h": 170},
   "labels": [

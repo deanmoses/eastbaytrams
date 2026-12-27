@@ -1,19 +1,25 @@
 # The network map
 
-A map of the old East Bay tram network, drawn by a script from a list of routes. It shows all 23 of the Key System's tram routes of 1932, from Richmond to Hayward, seven of them only in part. It is not on the website yet: nothing on it has been checked against a printed source, and the owner has not approved it for the site.
+Maps of the old East Bay tram network, drawn by a script from lists of routes. There are two pictures:
+
+- `network.svg` — all 23 of the Key System's tram routes of 1932, from Richmond to Hayward, seven of them only in part.
+- `berkeley-oakland-1916.svg` — a closer picture of Berkeley and Oakland about 1916, with the tram track and the Key Route's transbay trains. The owner wants a tight, dense picture of this kind for the website's front page. It is a first reading of the 1911 and 1916 maps.
+
+Neither is on the website yet: the owner has not approved one for the site, and both rest on readings and assumptions that each file's notes list.
 
 `docs/research/network-maps.md` has the source maps, the full 1932 route list and how a source may be used. Read it before adding a route.
 
 ## Files
 
-- `routes.json` — the routes. Written by hand.
-- `labels.json` — the lettering and the title plate. Written by hand.
+- `routes.json` — the routes of 1932. Written by hand.
+- `track-1916.json` — the streets with track about 1916, in the same form. It is track, not routes: its sources do not say which numbered route ran where. Each line has a `kind`, `tram` or `train`, and a `source`. Written by hand.
+- `labels.json`, `labels-1916.json` — one per picture: the lettering and title plate, and also which routes file the picture is drawn from, the `frame` of the world it shows, its `width` and the file it is written `out` to. Written by hand.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `data/streets.json`, `data/water.json` — built by `fetch.py`. Never edit them by hand.
 - `build.py` — draws the map. Needs `fonttools`, pinned in `requirements.txt`.
-- `network.svg` — built by `build.py`. Never edit it by hand.
+- `network.svg`, `berkeley-oakland-1916.svg` — built by `build.py`, which draws every picture listed in its `PICTURES`. Never edit them by hand.
 
-After changing `routes.json`, run `python3 fetch.py` if a run names a street it did not name before, then `build.py`, then look at the picture and commit everything. No check rebuilds the map, because the build needs `fonttools`. So a stale `network.svg` is not caught: rebuilding is on whoever makes the change.
+After changing a routes file, run `python3 fetch.py` if a run names a street it did not name before, then `build.py`, then look at the picture and commit everything. No check rebuilds the map, because the build needs `fonttools`. So a stale picture is not caught: rebuilding is on whoever makes the change.
 
 ## How a route is written
 
@@ -27,9 +33,18 @@ A route has one or more runs. A run is a list of names: the tram rides along eve
 
 The build stops and says which run failed when two streets do not meet or a street's pieces do not join. The usual causes are a street the Census files under a second name, or a square or a freeway crossing where the street has no name. Two settings at the top of `build.py` bridge short gaps.
 
+## The 1916 picture
+
+- **How it was read.** The 1911 map colors trams and Key Route trains differently and is easy to follow, so the lines were read from it. The 1916 map names every cross street but is a soft blueprint with boundary lines drawn over it; it was used for the ends of track it marks and for lines built after 1911. A line seen only on the 1911 map is assumed to have still been there in 1916.
+- **Reading the 1916 map.** A street with track is drawn as a double line, with each cross street a named stub. Single thin lines marked `S.P.Co.` are the Southern Pacific. Heavy solid and dashed lines are town boundaries, added in 1917, not track. North is to the left.
+- **Not read yet:** East Oakland, which is carried over from the 1932 list, and everything outside Berkeley and Oakland. Each line's `note` says what else was not made out.
+- **No Southern Pacific trains.** Neither map shows them as lines of their own. The 1927 map in `docs/research/network-maps.md` does.
+- **Trains are drawn in the ink color,** under the trams, with a key in the title plate.
+- **Town names lie under the lines,** all the same size, inked lightly. The owner asked for one weight for every town. Names under the lines was a question the owner raised and has not yet settled. A label with `"under": true` is drawn this way.
+
 ## Decisions so far
 
-Each of these is a working choice by the session that built the first cut, not something the owner has confirmed.
+Each of these is a working choice by the session that built the first cut, not something the owner has confirmed. They describe `network.svg`.
 
 - **The date is 5 December 1932,** the date of the route list.
 - **Trams only.** The Key System's transbay trains and the Southern Pacific's trains are left off.

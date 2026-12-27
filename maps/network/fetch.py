@@ -24,6 +24,8 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
+# Every file of routes or track a picture is drawn from.
+ROUTE_FILES = ["routes.json", "track-1916.json"]
 CACHE = HERE / ".cache"
 DATA = HERE / "data"
 YEAR = 2024
@@ -126,13 +128,17 @@ def rounded(points):
 
 
 def wanted_streets():
-    """Every street name in routes.json, as a dict from each name the Census uses for it to the name routes.json uses."""
-    routes = json.loads((HERE / "routes.json").read_text())
-    names = set()
-    for route in routes["routes"]:
-        for run in route["runs"]:
-            names.update(run)
-    names -= set(routes["places"])
+    """Every street name in the route files, as a dict from each name the Census uses for it to the name the files use."""
+    names, places, also = set(), set(), {}
+    for file in ROUTE_FILES:
+        routes = json.loads((HERE / file).read_text())
+        for route in routes["routes"]:
+            for run in route["runs"]:
+                names.update(run)
+        places.update(routes["places"])
+        for name, others in routes["also called"].items():
+            also.setdefault(name, set()).update(others)
+    names -= places
     wanted = {name: name for name in names}
     # The Census files some stretches of a street without its last word, as "Telegraph" for "Telegraph Ave".
     # Take those too, unless two streets here would share the short name.
@@ -142,7 +148,7 @@ def wanted_streets():
     for stem, full in short.items():
         if len(full) == 1 and stem != full[0] and stem not in names:
             wanted[stem] = full[0]
-    for name, others in routes["also called"].items():
+    for name, others in also.items():
         if name in names:
             wanted.update({other: name for other in others})
     return wanted
