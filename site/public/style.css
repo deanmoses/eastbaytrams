@@ -82,21 +82,91 @@ h1 {
   background: linear-gradient(90deg, var(--brick) 50%, transparent 50%) 0 0 / calc(var(--size) * 2) 100% repeat-x;
 }
 
-/* The tram, standing on a strip of grassy track. */
+/* The hero: a poster. The landscape fills a frame with the same double border as the plate, the lettering sits
+   in its sky, and the tram stands on grassy track at the foot. */
 
-.scene {
-  background: linear-gradient(var(--grass), var(--grass)) bottom / 100% clamp(1.25rem, 4vw, 3rem) no-repeat;
-  padding: 0 1rem clamp(1.1rem, 3.6vw, 2.7rem);
+.hero {
+  --band: clamp(8px, 1.6vw, 16px);
+  --foot: clamp(1.9rem, 4.4vw, 3.4rem);
+  /* The tram's width. The landscape and the gap under the lettering are sized from it, so the tram covers the
+     same part of the picture at every screen width. */
+  --tram: min(42rem, 74vw);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* No wider than this: on a wider frame the landscape would outgrow the tram and rise into the lettering. */
+  max-width: 72rem;
+  margin: clamp(0.75rem, 3vw, 2rem) auto;
+  width: calc(100% - 2 * clamp(0.75rem, 3vw, 2rem));
+  border: var(--band) solid var(--gold);
+  border-radius: 10px;
+}
+/* The thin green line inside the gold band. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 2;
+  border: 2px solid var(--green);
+  pointer-events: none;
+}
+/* The rails, drawn here and not in the landscape so they stay under the wheels at every width. */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--foot);
+  height: clamp(2px, 0.4vw, 4px);
+  background: var(--ink);
+}
+
+.landscape {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: max(100%, calc(var(--tram) * 1.75));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  transform: translateX(-50%);
+}
+.landscape .gold { fill: var(--gold); }
+.landscape .ochre { fill: var(--color-landscape-poppy-ochre); }
+.landscape .violet { fill: var(--color-landscape-hill-violet); }
+.landscape .ridge-far { fill: color-mix(in srgb, var(--color-landscape-hill-violet) 50%, var(--paper)); }
+.landscape .cream { fill: var(--color-livery-car-cream); }
+.landscape .tile { fill: var(--color-landscape-tile-red); }
+.landscape .green { fill: var(--green); }
+.landscape .bay { fill: var(--color-landscape-bay-blue); }
+.landscape .meadow { fill: var(--grass); }
+.landscape .ripple { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
+.landscape .haze-far { opacity: 0.3; }
+.landscape .haze-near { opacity: 0.6; }
+.landscape .sun-ring { opacity: 0.3; }
+
+.title {
+  padding: clamp(1.9rem, 4.5vw, 3rem) 1.25rem 0;
+  /* The gap below the lettering is where the hills and the Campanile show. */
+  margin-bottom: calc(var(--tram) * 0.29);
   text-align: center;
 }
-.scene img {
+.hero h1 { font-size: clamp(3rem, 13vw, 7.5rem); }
+.hero .squares { margin: 1.1rem auto; }
+
+.tram {
+  position: relative;
+  z-index: 1;
   display: block;
-  width: min(100%, 56rem);
+  width: var(--tram);
   height: auto;
   /* The file holds a front and a side view. The src crops to the side view,
      and this ratio must match that crop, or the front view shows at the edge. */
   aspect-ratio: 1100 / 326;
-  margin: 0 auto;
+  margin: auto 0 var(--foot);
 }
 
 /* Text */
