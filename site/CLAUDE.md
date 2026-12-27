@@ -15,7 +15,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 
 - `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
-- `src/app.html` — the frame every page is set in: the icons, the stylesheets and the font preload.
+- `src/app.html` — the frame every page is set in: the icons, the stylesheets and the font preload. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `static/style.css` makes the wrapper take no space.
 - `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the hero poster, the masthead plate, the title lettering, the row of squares and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
 - `static/` — files published as they are, at the same path: `static/style.css` is served at `/style.css`.
@@ -77,7 +77,7 @@ Run `python3 site/render.py` after changing a page in `art/`, a color, the font 
 
 ## Where styles go
 
-- **`static/style.css` names no class.** It styles plain elements, such as `body`, `h2`, `p` and `a`, and defines the short color names, such as `--green`. Every page loads it, so a class there would apply to anything on any page that happened to share the name. That happened once: a `.plate` rule for the masthead drew a second outline on the map's title plate.
+- **`static/style.css` names no class.** Its one rule that is not for a plain element is for `[data-page]`, the wrapper in `src/app.html`. It styles plain elements, such as `body`, `h2`, `p` and `a`, and defines the short color names, such as `--green`. Every page loads it, so a class there would apply to anything on any page that happened to share the name. That happened once: a `.plate` rule for the masthead drew a second outline on the map's title plate.
 - **A block's styles go in its component's `<style>`,** where Svelte keeps them to that component. A style used by one page only goes in that page's `<style>`.
 - **A parent adjusts a block through a CSS variable,** not by reaching into it. The hero sets `--title-size` and `--squares-margin` for the lettering and squares inside it.
 - **Links start at the root.** `vite.config.ts` sets `paths.relative` to false, because `404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.

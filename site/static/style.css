@@ -35,6 +35,12 @@
     box-sizing: border-box;
 }
 
+/* The element in src/app.html that holds every page. It draws nothing and takes no space: its children are laid out
+   as if they were the body's own. */
+[data-page] {
+    display: contents;
+}
+
 body {
     margin: 0;
     background: var(--paper);
