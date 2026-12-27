@@ -1,4 +1,4 @@
-// The data that pages read from the rest of the repo through the #maps, #buses, #shore and #data aliases, which
+// The data that pages read from the rest of the repo through the #maps, #buses, #shore, #base and #data aliases, which
 // vite.config.ts sets. The type checker does not follow those aliases, so the files' types are named here. A geometry file is read as text, with
 // `?raw`, which Vite's own types cover.
 declare module '#maps/data/water.json' {
@@ -75,5 +75,19 @@ declare module '#data/systems.json' {
     import type { SystemContents } from '#lib/systems/types.ts';
 
     const value: SystemContents;
+    export default value;
+}
+
+declare module '#base/data/streets.json' {
+    import type { Street } from '#lib/map/types.ts';
+
+    const value: Street[];
+    export default value;
+}
+
+declare module '#base/data/landmarks.json' {
+    import type { Landmark } from '#lib/map/types.ts';
+
+    const value: Landmark[];
     export default value;
 }

@@ -214,3 +214,21 @@ export interface MapLink {
     /** What the link is called, for a screen reader and under the pointer. */
     label: string;
 }
+
+/** A street of today, from maps/base/data/streets.json. */
+export interface Street {
+    class: 'freeway' | 'major' | 'minor';
+    name: string;
+    points: Point[];
+}
+
+/** A place a local knows at a glance, from maps/base/data/landmarks.json. */
+export type Landmark = { name: string; source: string; note?: string } & (
+    { kind: 'area'; ring: Point[] } | { kind: 'line'; points: Point[] } | { kind: 'point'; at: Point }
+);
+
+/** Today's East Bay, drawn faintly under the old lines so that a reader knows the place. */
+export interface Base {
+    streets: Street[];
+    landmarks: Landmark[];
+}

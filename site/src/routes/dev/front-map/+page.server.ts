@@ -3,6 +3,10 @@
 import network from '#maps/data/network.geojson?raw';
 import shore from '#shore/data/water-1920.json';
 import water from '#maps/data/water.json';
+import streets from '#base/data/streets.json';
+import landmarks from '#base/data/landmarks.json';
+import { baseIn } from '#lib/map/drawing.ts';
+import type { Frame } from '#lib/map/types.ts';
 import { slugs } from '#lib/cities/built.ts';
 import { pages } from '#lib/routes/built.ts';
 import { isNetwork } from '#lib/map/drawing.ts';
@@ -16,12 +20,18 @@ function parsed(text: string): Network {
     return value;
 }
 
+// Berkeley, Emeryville and Oakland, cropped tight.
+const FRAME: Frame = [-122.307, 37.793, -122.23, 37.898];
+
 export const load: PageServerLoad = () => ({
     /** Today's shore, which a reader recognizes. */
     water,
     /** The shore of 1920, for the two still pictures. */
     shore,
+    frame: FRAME,
     network: parsed(network),
+    /** Today's streets and landmarks, as much as the frame shows. The two downtowns are left to the town names. */
+    base: baseIn({ streets, landmarks: landmarks.filter((landmark) => !landmark.name.startsWith('Downtown')) }, FRAME),
     /** What the show and the links need of each line's page. */
     pages: pages.map(({ id, slug, heading, towns, span, metres, buses }) => ({
         id,

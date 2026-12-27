@@ -8,14 +8,14 @@ but for the town names. A development page: the build leaves it out.
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import RouteShow from '#lib/map/RouteShow.svelte';
     import { inMiles } from '#lib/routes/routes.ts';
-    import type { Frame, Label, MapLink, Point } from '#lib/map/types.ts';
+    import type { Label, MapLink, Point } from '#lib/map/types.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
 
     // Berkeley from Solano Avenue down, Emeryville, and Oakland as far as the foot of Broadway and the east side of
     // Lake Merritt. The hills and all but a strip of the bay are left out, so the lines fill the picture.
-    const frame: Frame = [-122.307, 37.793, -122.23, 37.898];
+    const frame = $derived(data.frame);
     // Drawn narrow, so the lines stay heavy when a phone shrinks the picture to half.
     const width = 800;
     const alt =
@@ -109,7 +109,17 @@ but for the town names. A development page: the build leaves it out.
         The whole network faint, over today's shore, and one line at a time drawn in with its facts. Every line and
         every town name is a link. The five lines are stand-ins.
     </p>
-    <RouteShow network={data.network} water={data.water} {frame} {width} {alt} labels={linkedTowns} {stops} {links} />
+    <RouteShow
+        network={data.network}
+        water={data.water}
+        {frame}
+        {width}
+        {alt}
+        base={data.base}
+        labels={linkedTowns}
+        {stops}
+        {links}
+    />
 
     <h2>Town names under the lines</h2>
     <figure>

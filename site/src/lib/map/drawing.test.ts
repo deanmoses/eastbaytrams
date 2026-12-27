@@ -3,8 +3,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { chains, drawing, isLine, projection, strands, waterPath } from './drawing.ts';
-import type { End, Network, Picture, Selection, Water } from './types.ts';
+import { baseDrawing, baseIn, chains, drawing, isLine, projection, strands, waterPath } from './drawing.ts';
+import type { Base, End, Frame, Network, Picture, Selection, Water } from './types.ts';
 
 const data = new URL('../../../../maps/network/', import.meta.url);
 /** A file of maps/network/. src/lib/map/types.ts says which file has which type. */
@@ -150,4 +150,41 @@ test('every route and every line of track is a shape of its own, for a link or t
     for (const way of ways) assert.match(way.d, /^(M[\-\d. ]+(L[\-\d. ]+)+)+$/v, way.id);
     // The Telegraph line has no branch, so its stretches join into one unbroken line.
     assert.equal(ways.find((way) => way.id === 'key-5')?.d.split('M').length, 2);
+});
+
+test("today's streets and landmarks are cut to a frame and drawn by class", () => {
+    const base: Base = {
+        streets: [
+            {
+                class: 'major',
+                name: 'Shattuck Ave',
+                points: [
+                    [-122.268, 37.86],
+                    [-122.268, 37.88],
+                ],
+            },
+            {
+                class: 'minor',
+                name: 'Far St',
+                points: [
+                    [-121.9, 37.6],
+                    [-121.9, 37.61],
+                ],
+            },
+        ],
+        landmarks: [{ name: 'Campus', kind: 'point', at: [-122.26, 37.87], source: 'made-up' }],
+    };
+    const frame: Frame = [-122.3, 37.85, -122.24, 37.89];
+    const cut = baseIn(base, frame);
+    assert.deepEqual(
+        cut.streets.map((street) => street.name),
+        ['Shattuck Ave'],
+    );
+    const drawn = baseDrawing(cut, projection(frame, 800));
+    assert.match(drawn.streets.find((street) => street.class === 'major')?.d ?? '', /^M[\d. ]+L[\d. ]+$/v);
+    assert.equal(drawn.streets.find((street) => street.class === 'minor')?.d, '');
+    assert.deepEqual(
+        drawn.names.map((name) => name.text),
+        ['Campus'],
+    );
 });

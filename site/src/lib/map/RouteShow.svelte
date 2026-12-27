@@ -8,7 +8,7 @@ nothing is lost.
 -->
 <script lang="ts">
     import NetworkMap from './NetworkMap.svelte';
-    import type { Frame, Label, MapLink, Network, Selection, Water } from './types.ts';
+    import type { Base, Frame, Label, MapLink, Network, Selection, Water } from './types.ts';
 
     /** A line the show stops at. */
     interface Stop {
@@ -29,6 +29,8 @@ nothing is lost.
         width?: number;
         show?: Selection | undefined;
         labels?: Label[];
+        /** Today's streets and landmarks, to draw under the lines. */
+        base?: Base | undefined;
         alt: string;
         /** The lines to stop at, in order. */
         stops: Stop[];
@@ -45,6 +47,7 @@ nothing is lost.
         width = 800,
         show,
         labels = [],
+        base,
         alt,
         stops,
         links = [],
@@ -98,6 +101,7 @@ nothing is lost.
                 {width}
                 {show}
                 {labels}
+                {base}
                 {alt}
                 {links}
                 solo={stop?.id}

@@ -9,8 +9,8 @@ kind of line, they are drawn side by side. Lettering is text in the Northbrae we
 stylesheet loads. Colors are the campaign's, by their CSS variables.
 -->
 <script lang="ts">
-    import { drawing, projection, slopeBeside, waterPath } from './drawing.ts';
-    import type { Frame, KeySample, Label, MapLink, Network, Plate, Point, Selection, Water } from './types.ts';
+    import { baseDrawing, drawing, projection, slopeBeside, waterPath } from './drawing.ts';
+    import type { Base, Frame, KeySample, Label, MapLink, Network, Plate, Point, Selection, Water } from './types.ts';
 
     // A street's name is set this far off its line, in px. A negative `lift` on a label sets it on the other side.
     const LIFT = 7;
@@ -38,6 +38,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         alt: string;
         /** Lettering, in the form of the `labels` of maps/network/labels.json. */
         labels?: Label[];
+        /** Today's streets and landmarks, drawn faintly under the lines so that a reader knows the place. */
+        base?: Base | undefined;
         /**
          * Routes and lines of track to make links of. Each is a link along the whole of its line, and is
          * highlighted under the pointer or when a keyboard reaches it.
@@ -74,6 +76,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         alt,
         labels = [],
         marks = [],
+        base,
         links = [],
         onpoint,
         solo,
@@ -106,6 +109,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     );
     const rings = $derived(marks.map((mark) => view.xy(mark).map((value) => round(value))));
     const sea = $derived(waterPath(water, view));
+    const ground = $derived(base ? baseDrawing(base, view) : undefined);
 
     /** Where a label is set on the drawing, before any lift off its street. */
     function spot(label: Label) {
@@ -181,6 +185,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         <!-- The thin edge in the same color closes the hairline seams between neighboring bodies of water. -->
         <path class="water" fill-rule="evenodd" d={sea} />
 
+        {#if ground}
+            <path class="area" d={ground.areas} />
+            {#each ground.streets as street (street.class)}<path class={['street', street.class]} d={street.d} />{/each}
+        {/if}
+
         <!-- Lettering marked "under" lies beneath the lines, inked lightly: the town names of a close picture. -->
         <!-- eslint-disable-next-line svelte/require-each-key -- lettering has nothing that names it, and two labels may read the same -->
         {#each under as label}{@render lettering(label)}{/each}
@@ -196,6 +205,13 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
         <!-- eslint-disable-next-line svelte/require-each-key -- two ends may fall on the same spot -->
         {#each dots as dot}<circle class={['end', { faint: !dot.lit }]} cx={dot.at[0]} cy={dot.at[1]} r="5" />{/each}
+
+        <!-- The names of today's places lie over the faint lines, on a paper edge, and under a line shown alone. -->
+        {#if ground}
+            {#each ground.names as name (name.text)}
+                <text class="place" font-size="17" x={round(name.at[0])} y={round(name.at[1])}>{name.text}</text>
+            {/each}
+        {/if}
 
         {#if alone}
             <!-- Keyed, so that a new line is a new element and is drawn in afresh. -->
@@ -385,6 +401,45 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
     .label.under {
         fill-opacity: 0.2;
+    }
+
+    /* Today's East Bay, in the ink but faint, so that the old lines stay the subject. */
+    .area {
+        fill: var(--map-ink);
+        fill-opacity: 0.1;
+    }
+
+    .street {
+        fill: none;
+        stroke: var(--map-ink);
+        stroke-linejoin: round;
+        stroke-linecap: round;
+    }
+
+    .street.minor {
+        stroke-width: 1;
+        stroke-opacity: 0.13;
+    }
+
+    .street.major {
+        stroke-width: 2;
+        stroke-opacity: 0.22;
+    }
+
+    .street.freeway {
+        stroke-width: 3.5;
+        stroke-opacity: 0.22;
+    }
+
+    .place {
+        font-family: var(--text);
+        font-style: italic;
+        text-anchor: middle;
+        paint-order: stroke;
+        fill: var(--map-ink);
+        stroke: var(--map-paper);
+        stroke-width: 4;
+        stroke-linejoin: round;
     }
 
     .way {

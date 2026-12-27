@@ -1,6 +1,6 @@
 # The base map
 
-Today's East Bay as data, for the website's map to draw faintly under the old tram lines: the streets, and a few places a local knows at a glance. Bare lines on blank paper do not look like the East Bay; the grid and the landmarks are what make a map of it recognizable. This folder makes the data only. Drawing it is the work of the map component in `site/src/lib/map/`, which does not read it yet.
+Today's East Bay as data, for the website's map to draw faintly under the old tram lines: the streets, and a few places a local knows at a glance. Bare lines on blank paper do not look like the East Bay; the grid and the landmarks are what make a map of it recognizable. This folder makes the data only. Drawing it is the work of the map component in `site/src/lib/map/`, which reads it for a development page.
 
 The water is not here. Today's is in `maps/network/data/water.json` and the tram era's in `maps/shoreline/`.
 

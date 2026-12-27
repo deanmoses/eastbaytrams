@@ -2,7 +2,21 @@
 // what NetworkMap.svelte draws. It has no part in tracing streets, which maps/network/build.py does. Nothing here touches the page, so it
 // runs the same at build time and in the browser.
 
-import type { Basis, End, Frame, Kind, Line, Network, Pixel, Point, Selection, Water } from './types.ts';
+import type {
+    Base,
+    Basis,
+    End,
+    Frame,
+    Kind,
+    Landmark,
+    Line,
+    Network,
+    Pixel,
+    Point,
+    Selection,
+    Street,
+    Water,
+} from './types.ts';
 
 const M_PER_DEG = 111_320;
 // A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
@@ -125,6 +139,57 @@ function pixelPath(pixels: Pixel[]): string {
 /** SVG path data for a line. */
 function pathData(points: Point[], xy: View['xy']): string {
     return pixelPath(points.map((point) => xy(point)));
+}
+
+/** Whether any of the points is inside the frame, with a little room round it. */
+function inFrame(points: Point[], [west, south, east, north]: Frame): boolean {
+    const room = 0.002;
+    return points.some(
+        ([lon, lat]) => lon > west - room && lon < east + room && lat > south - room && lat < north + room,
+    );
+}
+
+/** The part of today's streets and landmarks that a frame shows. A page cuts the files to its frame with this. */
+export function baseIn(base: Base, frame: Frame): Base {
+    return {
+        streets: base.streets.filter((street) => inFrame(street.points, frame)),
+        landmarks: base.landmarks.filter((landmark) => inFrame(landmarkPoints(landmark), frame)),
+    };
+}
+
+function landmarkPoints(landmark: Landmark): Point[] {
+    if (landmark.kind === 'area') return landmark.ring;
+    return landmark.kind === 'line' ? landmark.points : [landmark.at];
+}
+
+/** Today's streets and landmarks as shapes: one path for each class of street, the areas, and where each name goes. */
+export function baseDrawing(
+    base: Base,
+    view: View,
+): { streets: { class: Street['class']; d: string }[]; areas: string; names: { text: string; at: Pixel }[] } {
+    const classes: Street['class'][] = ['minor', 'major', 'freeway'];
+    const middle = (points: Point[]): Pixel => {
+        const pixels = points.map((point) => view.xy(point));
+        const xs = pixels.map(([x]) => x);
+        const ys = pixels.map(([, y]) => y);
+        return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+    };
+    return {
+        streets: classes.map((name) => ({
+            class: name,
+            d: base.streets
+                .filter((street) => street.class === name)
+                .map((street) => pathData(street.points, view.xy))
+                .join(''),
+        })),
+        areas: base.landmarks
+            .flatMap((landmark) => (landmark.kind === 'area' ? [`${pathData(landmark.ring, view.xy)}Z`] : []))
+            .join(''),
+        names: base.landmarks
+            .map((landmark) => ({ text: landmark.name, at: middle(landmarkPoints(landmark)) }))
+            // A name whose place is off the drawing, as a park's that the frame shows a corner of, or too near its side to fit, is left out.
+            .filter(({ at }) => at[0] > 90 && at[0] < view.width - 90 && at[1] > 20 && at[1] < view.height - 20),
+    };
 }
 
 // The bases of evidence, best first.
