@@ -35,6 +35,14 @@ resource "cloudflare_dns_record" "eastbaytrams" {
   ttl = lookup(each.value, "proxied", false) ? 1 : 3600
 }
 
+# A request over plain HTTP is answered with a redirect to the same address over HTTPS, on every proxied name in the
+# zone, which the site is.
+resource "cloudflare_zone_setting" "eastbaytrams_always_use_https" {
+  zone_id    = local.eastbaytrams_zone_id
+  setting_id = "always_use_https"
+  value      = "on"
+}
+
 # The site has one address, the bare domain, and www sends a browser there for good, keeping the path and the query.
 # A request over plain HTTP is sent straight to HTTPS in the same step.
 resource "cloudflare_ruleset" "eastbaytrams_redirects" {
