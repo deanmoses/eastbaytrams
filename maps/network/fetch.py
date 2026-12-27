@@ -1,0 +1,173 @@
+"""Fetch the public-domain base data for the network map.
+
+    python fetch.py
+
+Downloads the US Census Bureau's TIGER/Line files for Alameda and Contra Costa
+counties and keeps two small extracts in data/:
+
+  streets.json  every stretch of a street that routes.json names, with the
+                ids of the junctions at its two ends. A street the Census
+                files under several names is gathered under the one name
+                routes.json uses, by its "also called" list
+  water.json    the outlines of the bay, the harbor and the lakes
+
+Run it after adding a street name to routes.json, then run build.py. The
+downloads are kept in .cache/, which git ignores. Uses only the Python
+standard library. TIGER/Line files are a work of the US government and are in
+the public domain.
+"""
+import json
+import struct
+import urllib.request
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).parent
+CACHE = HERE / ".cache"
+DATA = HERE / "data"
+YEAR = 2024
+COUNTIES = ["06001", "06013"]  # Alameda, Contra Costa
+URL = "https://www2.census.gov/geo/tiger/TIGER{year}/{kind}/tl_{year}_{county}_{name}.zip"
+# West, south, east, north: Richmond to Hayward, with room for the bay.
+BOX = (-122.45, 37.60, -122.03, 37.99)
+# Water smaller than this many square metres is left out.
+SMALLEST_WATER = 60_000
+# Water outlines are thinned until no point is more than this many degrees off. About 8 m.
+THIN = 0.00008
+
+
+def read_dbf(path):
+    """Yield each row of a dBase table as a dict of strings."""
+    with open(path, "rb") as f:
+        count, head_len, rec_len = struct.unpack("<xxxxIHH", f.read(32)[:12])
+        fields = []
+        while True:
+            d = f.read(32)
+            if d[0] == 0x0D:
+                break
+            fields.append((d[:11].split(b"\0")[0].decode(), d[16]))
+        f.seek(head_len)
+        for _ in range(count):
+            rec = f.read(rec_len)
+            pos, row = 1, {}
+            for name, size in fields:
+                row[name] = rec[pos:pos + size].decode("latin-1").strip()
+                pos += size
+            yield row
+
+
+def read_shp(path):
+    """Yield each shape as a list of parts, each part a list of (lon, lat)."""
+    data = Path(path).read_bytes()
+    pos = 100
+    while pos < len(data):
+        (length,) = struct.unpack(">I", data[pos + 4:pos + 8])
+        rec = data[pos + 8:pos + 8 + 2 * length]
+        pos += 8 + 2 * length
+        if struct.unpack("<i", rec[:4])[0] == 0:
+            yield []
+            continue
+        nparts, npoints = struct.unpack("<ii", rec[36:44])
+        starts = list(struct.unpack(f"<{nparts}i", rec[44:44 + 4 * nparts])) + [npoints]
+        base = 44 + 4 * nparts
+        pts = struct.unpack(f"<{2 * npoints}d", rec[base:base + 16 * npoints])
+        yield [[(pts[2 * i], pts[2 * i + 1]) for i in range(starts[p], starts[p + 1])] for p in range(nparts)]
+
+
+def layer(kind, county, name):
+    """Download and unpack one TIGER layer if it is not cached. Return the path without its extension."""
+    stem = f"tl_{YEAR}_{county}_{name}"
+    folder = CACHE / stem
+    if not (folder / f"{stem}.shp").exists():
+        CACHE.mkdir(exist_ok=True)
+        url = URL.format(year=YEAR, kind=kind, county=county, name=name)
+        print("fetching", url)
+        request = urllib.request.Request(url, headers={"User-Agent": "network-map-build"})
+        with urllib.request.urlopen(request) as response:
+            (CACHE / f"{stem}.zip").write_bytes(response.read())
+        with zipfile.ZipFile(CACHE / f"{stem}.zip") as z:
+            z.extractall(folder)
+    return folder / stem
+
+
+def in_box(points):
+    return any(BOX[0] <= x <= BOX[2] and BOX[1] <= y <= BOX[3] for x, y in points)
+
+
+def thin(points, tolerance):
+    """Douglas-Peucker: drop points that sit within the tolerance of the line through their neighbors."""
+    keep = [False] * len(points)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(points) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (ax, ay), (bx, by) = points[a], points[b]
+        dx, dy = bx - ax, by - ay
+        length = (dx * dx + dy * dy) ** 0.5
+        worst, at = 0, None
+        for i in range(a + 1, b):
+            if length:
+                d = abs((points[i][0] - ax) * dy - (points[i][1] - ay) * dx) / length
+            else:  # a closed ring starts and ends at one point
+                d = ((points[i][0] - ax) ** 2 + (points[i][1] - ay) ** 2) ** 0.5
+            if d > worst:
+                worst, at = d, i
+        if at is not None and worst > tolerance:
+            keep[at] = True
+            stack += [(a, at), (at, b)]
+    return [p for p, k in zip(points, keep) if k]
+
+
+def rounded(points):
+    return [[round(x, 6), round(y, 6)] for x, y in points]
+
+
+def wanted_streets():
+    """Every street name in routes.json, as a dict from each name the Census uses for it to the name routes.json uses."""
+    routes = json.loads((HERE / "routes.json").read_text())
+    names = set()
+    for route in routes["routes"]:
+        for run in route["runs"]:
+            names.update(run)
+    names -= set(routes["places"])
+    wanted = {name: name for name in names}
+    for name, others in routes["also called"].items():
+        if name in names:
+            wanted.update({other: name for other in others})
+    return wanted
+
+
+def main():
+    DATA.mkdir(exist_ok=True)
+    names = wanted_streets()
+    streets, seen = {}, set()
+    for county in COUNTIES:
+        stem = layer("EDGES", county, "edges")
+        for row, parts in zip(read_dbf(f"{stem}.dbf"), read_shp(f"{stem}.shp")):
+            if row["ROADFLG"] != "Y" or row["FULLNAME"] not in names or row["TLID"] in seen:
+                continue
+            if not parts or not in_box(parts[0]):
+                continue
+            seen.add(row["TLID"])
+            streets.setdefault(names[row["FULLNAME"]], []).append(
+                [int(row["TNIDF"]), int(row["TNIDT"]), rounded(parts[0])])
+    for name in sorted(set(names.values()) - set(streets)):
+        print("no street named", repr(name))
+    streets = {name: sorted(streets[name]) for name in sorted(streets)}
+    (DATA / "streets.json").write_text(json.dumps(streets, separators=(",", ":")) + "\n")
+
+    water = []
+    for county in COUNTIES:
+        stem = layer("AREAWATER", county, "areawater")
+        for row, parts in zip(read_dbf(f"{stem}.dbf"), read_shp(f"{stem}.shp")):
+            if int(row["AWATER"]) < SMALLEST_WATER or not parts or not any(in_box(p) for p in parts):
+                continue
+            rings = [rounded(thin(p, THIN)) for p in parts]
+            water.append({"name": row["FULLNAME"], "rings": [r for r in rings if len(r) >= 4]})
+    water.sort(key=lambda w: (w["name"], w["rings"]))
+    (DATA / "water.json").write_text(json.dumps(water, separators=(",", ":")) + "\n")
+    print(f"{len(streets)} streets, {sum(len(v) for v in streets.values())} stretches, {len(water)} bodies of water")
+
+
+if __name__ == "__main__":
+    main()

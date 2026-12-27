@@ -1,6 +1,6 @@
 # Maps of the old network
 
-Sources for drawing the campaign's own map of the old East Bay tram network, and the route list to draw it from. Collected on 26 December 2026. The map itself is not drawn yet.
+Sources for drawing the campaign's own map of the old East Bay tram network, and the route list to draw it from. Collected on 26 December 2026. The map is in `maps/network/`, whose `CLAUDE.md` says how far it has got.
 
 The scans are in `reference/east-bay-maps/`, which git ignores, so they may be missing. Each entry below has the address to fetch it again.
 

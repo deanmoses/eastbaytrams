@@ -12,6 +12,7 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 - `style/` — the campaign colors as design tokens
 - `fonts/northbrae/` — the campaign typeface, Northbrae
 - `models/tram_car/` — the tram: paint definitions, front and side drawings and a 3D viewer. Draw the tram from these everywhere, so the car is the same in every piece
+- `maps/network/` — a map of the old tram network, drawn by a script from a list of routes. A first cut, not yet on the website
 - `site/` — the website: one hand-written page of plain HTML and CSS, and the config of the Cloudflare Worker that serves it
 - `infra/` — OpenTofu config for the campaign's Cloudflare account: the DNS records of eastbaytrams.org
 - `scripts/` — the checks every change must pass, the GitHub repository's settings, and the cleanup of finished worktrees

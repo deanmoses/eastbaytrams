@@ -1,0 +1,366 @@
+"""Draw the map of the old tram network.
+
+    python build.py
+
+Reads routes.json (the routes, as lists of street names), labels.json (the
+lettering and the title plate), data/streets.json and data/water.json (the base data that
+fetch.py extracts) and the colors in style/colors.tokens.json. Writes
+network.svg, and prints any run it could not trace.
+
+Needs fonttools, to turn the lettering into outlines of the Northbrae
+typeface: an SVG shown as a picture cannot load the page's fonts. See
+requirements.txt.
+"""
+import heapq
+import json
+import math
+from pathlib import Path
+
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+
+HERE = Path(__file__).parent
+ROOT = HERE.parent.parent
+TOKENS = json.loads((ROOT / "style" / "colors.tokens.json").read_text())
+FONTS = ROOT / "fonts" / "northbrae" / "fonts"
+
+# The part of the world the picture shows: west, south, east, north.
+FRAME = (-122.338, 37.793, -122.226, 37.912)
+WIDTH = 1200  # px
+# Two streets with no junction in common still count as meeting if they come this close, in metres.
+NEAR = 130
+# The end of a line gets a dot only if no other line comes this close, in metres.
+CLEAR = 45
+# A street's name is set this far off its line, in px. A negative lift in labels.json sets it on the other side.
+LIFT = 7
+# Two pieces of one street are joined across a gap up to this long, in metres.
+GAP = 420
+
+MID_LAT = (FRAME[1] + FRAME[3]) / 2
+SQUASH = math.cos(math.radians(MID_LAT))  # a degree of longitude is shorter than one of latitude
+SCALE = WIDTH / ((FRAME[2] - FRAME[0]) * SQUASH)  # px per degree of latitude
+HEIGHT = round((FRAME[3] - FRAME[1]) * SCALE)
+M_PER_DEG = 111_320
+
+
+def color(path):
+    node = TOKENS
+    for key in path.split("."):
+        node = node[key]
+    return node["$value"]["hex"]
+
+
+PAPER = color("color.lettering.paper")
+WATER = color("color.livery.bay-teal")
+LINE = color("color.lettering.brick-square")
+INK = color("color.lettering.letter-green")
+ON_WATER = color("color.livery.car-cream")
+BAND = color("color.lettering.border-gold")
+
+
+def xy(point):
+    lon, lat = point
+    return ((lon - FRAME[0]) * SQUASH * SCALE, (FRAME[3] - lat) * SCALE)
+
+
+def metres(a, b):
+    return math.hypot((a[0] - b[0]) * SQUASH, a[1] - b[1]) * M_PER_DEG
+
+
+# ---------------------------------------------------------------------------
+# Tracing a run along the streets
+
+
+class Streets:
+    def __init__(self, data):
+        self.where = {}  # junction id -> (lon, lat)
+        self.links = {}  # street -> junction -> [(other junction, metres, points from here to there)]
+        for name, stretches in data.items():
+            links = self.links.setdefault(name, {})
+            for a, b, points in stretches:
+                self.where[a], self.where[b] = tuple(points[0]), tuple(points[-1])
+                length = sum(metres(p, q) for p, q in zip(points, points[1:]))
+                links.setdefault(a, []).append((b, length, points))
+                links.setdefault(b, []).append((a, length, points[::-1]))
+        for links in self.links.values():
+            self.bridge(links)
+        self.cache = {}
+
+    def bridge(self, links):
+        """Join the pieces of one street across short gaps, such as a square or a freeway crossing, with a straight link."""
+        piece = {}
+        for start in links:
+            if start in piece:
+                continue
+            stack = [start]
+            while stack:
+                node = stack.pop()
+                if node not in piece:
+                    piece[node] = start
+                    stack += [other for other, _, _ in links[node]]
+        closest = {}
+        nodes = sorted(links)
+        for i, a in enumerate(nodes):
+            for b in nodes[i + 1:]:
+                if piece[a] != piece[b]:
+                    d = metres(self.where[a], self.where[b])
+                    key = tuple(sorted((piece[a], piece[b])))
+                    if d <= GAP and d < closest.get(key, (math.inf,))[0]:
+                        closest[key] = (d, a, b)
+        for d, a, b in closest.values():
+            links[a].append((b, d, [list(self.where[a]), list(self.where[b])]))
+            links[b].append((a, d, [list(self.where[b]), list(self.where[a])]))
+
+    def along(self, street, start):
+        """Shortest way from one junction to every other, staying on one street."""
+        key = (street, start)
+        if key not in self.cache:
+            best, back, heap = {start: 0.0}, {}, [(0.0, start)]
+            while heap:
+                d, node = heapq.heappop(heap)
+                if d > best[node]:
+                    continue
+                for other, length, points in self.links[street][node]:
+                    if d + length < best.get(other, math.inf):
+                        best[other] = d + length
+                        back[other] = (node, points)
+                        heapq.heappush(heap, (d + length, other))
+            self.cache[key] = (best, back)
+        return self.cache[key]
+
+    def path(self, street, start, end):
+        _, back = self.along(street, start)
+        legs, node = [], end
+        while node != start:
+            node, points = back[node]
+            legs.append(points)
+        return [p for leg in reversed(legs) for p in leg]
+
+    def meetings(self, a, b):
+        """Where two streets meet: pairs of (junction on a, junction on b). The same junction twice if they share one."""
+        shared = set(self.links[a]) & set(self.links[b])
+        if shared:
+            return [(n, n) for n in shared]
+        pairs = []
+        for n in self.links[a]:
+            for m in self.links[b]:
+                d = metres(self.where[n], self.where[m])
+                if d <= NEAR:
+                    pairs.append((d, n, m))
+        return [(n, m) for _, n, m in sorted(pairs)[:4]]
+
+    def nearest(self, street, point):
+        return min(self.links[street], key=lambda n: metres(self.where[n], point))
+
+
+def trace(run, streets, places):
+    """Turn a run into one line of (lon, lat) points.
+
+    A run is a list of names. The tram runs along every name but the first
+    and last, which only say where it starts and ends: each is a cross street
+    or a place from routes.json.
+    """
+    ridden = run[1:-1]
+    for name in ridden:
+        if name not in streets.links:
+            raise ValueError(f"no street named {name!r} in data/streets.json: run fetch.py")
+    # The choices at each change of street: (junction where the old street is left, junction where the new one is joined).
+    stages = []
+    for before, after in zip(run, run[1:]):
+        if before in places:
+            n = streets.nearest(after, places[before])
+            stages.append([(n, n)])
+        elif after in places:
+            n = streets.nearest(before, places[after])
+            stages.append([(n, n)])
+        else:
+            if before not in streets.links or after not in streets.links:
+                missing = before if before not in streets.links else after
+                raise ValueError(f"no street named {missing!r} in data/streets.json: run fetch.py")
+            found = streets.meetings(before, after)
+            if not found:
+                raise ValueError(f"{before} and {after} do not meet")
+            stages.append(found)
+    # Pick the choices that make the whole run shortest.
+    best = {choice: (0.0, None) for choice in stages[0]}
+    history = [best]
+    for street, stage in zip(ridden, stages[1:]):
+        new = {}
+        for choice in stage:
+            for prev, (cost, _) in best.items():
+                reach, _ = streets.along(street, prev[1])
+                if choice[0] not in reach:
+                    continue
+                hop = metres(streets.where[choice[0]], streets.where[choice[1]])
+                total = cost + reach[choice[0]] + hop
+                if total < new.get(choice, (math.inf,))[0]:
+                    new[choice] = (total, prev)
+        if not new:
+            raise ValueError(f"cannot get along {street}: its pieces do not join up")
+        best = new
+        history.append(best)
+    choice = min(best, key=lambda c: best[c][0])
+    chosen = []
+    for stage in reversed(history):
+        chosen.append(choice)
+        choice = stage[choice][1]
+    chosen.reverse()
+    points = []
+    for street, start, end in zip(ridden, chosen, chosen[1:]):
+        leg = streets.path(street, start[1], end[0]) or [streets.where[start[1]]]
+        points += [tuple(p) for p in leg]
+    return [p for i, p in enumerate(points) if i == 0 or p != points[i - 1]]
+
+
+# ---------------------------------------------------------------------------
+# Lettering
+
+
+class Lettering:
+    def __init__(self):
+        self.fonts = {}
+
+    def path(self, text, style, size, x, y, angle=0, spacing=0, anchor="middle"):
+        """The outlines of a line of text as SVG path data. Spacing is extra space between letters, in em."""
+        if style not in self.fonts:
+            font = TTFont(FONTS / f"Northbrae-{style}.otf")
+            self.fonts[style] = (font.getGlyphSet(), font.getBestCmap(), font["head"].unitsPerEm)
+        glyphs, cmap, em = self.fonts[style]
+        names = [cmap[ord(ch)] for ch in text]
+        k = size / em
+        width = sum(glyphs[n].width for n in names) * k + spacing * size * (len(names) - 1)
+        start = {"start": 0, "middle": -width / 2, "end": -width}[anchor]
+        cos, sin = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        pen = SVGPathPen(glyphs, lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
+        for name in names:
+            # Font units have y up and SVG has y down. Turn by the angle, then move to the place.
+            glyphs[name].draw(TransformPen(pen, (k * cos, k * sin, k * sin, -k * cos, x + start * cos, y + start * sin)))
+            start += glyphs[name].width * k + spacing * size
+        return pen.getCommands()
+
+
+# ---------------------------------------------------------------------------
+# The drawing
+
+
+def off_line(point, points):
+    """How far a point is from a line, in metres."""
+    px, py = point[0] * SQUASH, point[1]
+    best = math.inf
+    for (ax, ay), (bx, by) in zip(points, points[1:]):
+        ax, bx = ax * SQUASH, bx * SQUASH
+        dx, dy = bx - ax, by - ay
+        along = ((px - ax) * dx + (py - ay) * dy) / ((dx * dx + dy * dy) or 1e-18)
+        along = min(1, max(0, along))
+        best = min(best, math.hypot(px - ax - along * dx, py - ay - along * dy))
+    return best * M_PER_DEG
+
+
+def beside(street, point, streets):
+    """The slope of a street where it passes nearest a point, in degrees clockwise, kept between -90 and 90 so text reads upright."""
+    best = (math.inf, 0)
+    for node, links in streets.links[street].items():
+        for _, _, points in links:
+            for a, b in zip(points, points[1:]):
+                d = off_line(point, [a, b])
+                if d < best[0]:
+                    (ax, ay), (bx, by) = xy(a), xy(b)
+                    best = (d, math.degrees(math.atan2(by - ay, bx - ax)))
+    angle = best[1]
+    if angle > 90:
+        angle -= 180
+    if angle <= -90:
+        angle += 180
+    return angle
+
+
+def line_data(points):
+    return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in map(xy, points))
+
+
+def main():
+    routes = json.loads((HERE / "routes.json").read_text())
+    labels = json.loads((HERE / "labels.json").read_text())
+    streets = Streets(json.loads((HERE / "data" / "streets.json").read_text()))
+    water = json.loads((HERE / "data" / "water.json").read_text())
+    places = {name: tuple(point) for name, point in routes["places"].items()}
+    lettering = Lettering()
+
+    lines, ends, failed = [], [], []
+    for route in routes["routes"]:
+        for run in route["runs"]:
+            try:
+                points = trace(run, streets, places)
+            except ValueError as error:
+                failed.append(f"route {route['no']}: {error}")
+                continue
+            lines.append(points)
+            # An end gets a dot unless the route goes on from there, off this map or along a part not yet drawn.
+            ends += [(len(lines) - 1, point) for point, name in ((points[0], run[0]), (points[-1], run[-1]))
+                     if name not in route.get("goes on at", [])]
+
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" '
+        f'role="img" aria-label="{labels["alt"]}">',
+        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="{PAPER}"/>',
+    ]
+    shapes = []
+    for body in water:
+        rings = [r for r in body["rings"]]
+        box = [xy(p) for r in rings for p in r]
+        if max(x for x, _ in box) < 0 or min(x for x, _ in box) > WIDTH:
+            continue
+        if max(y for _, y in box) < 0 or min(y for _, y in box) > HEIGHT:
+            continue
+        shapes.append("".join(line_data(r) + "Z" for r in rings))
+    # The thin edge in the same color closes the hairline seams between neighboring bodies of water.
+    out.append(f'<path fill="{WATER}" stroke="{WATER}" stroke-width="1.5" fill-rule="evenodd" d="{"".join(shapes)}"/>')
+
+    # The lines: a paper edge underneath, so a line stays clear where it runs beside the water.
+    d = "".join(line_data(points) for points in lines)
+    out.append(f'<path fill="none" stroke="{PAPER}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>')
+    out.append(f'<path fill="none" stroke="{LINE}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>')
+
+    # A dot at each end of a line, unless another line passes through the spot.
+    dots = set()
+    for own, p in ends:
+        if all(i == own or off_line(p, points) > CLEAR for i, points in enumerate(lines)):
+            dots.add(tuple(round(v, 1) for v in xy(p)))
+    for x, y in sorted(dots):
+        out.append(f'<circle cx="{x}" cy="{y}" r="6.5" fill="{PAPER}" stroke="{LINE}" stroke-width="3.5"/>')
+
+    plate = labels["plate"]
+    out.append(f'<rect x="{plate["x"]}" y="{plate["y"]}" width="{plate["w"]}" height="{plate["h"]}" rx="4" '
+               f'fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
+    inks = {"ink": INK, "water": ON_WATER, "line": LINE}
+    for label in labels["labels"]:
+        x, y = label["px"] if "px" in label else xy(label["at"])
+        angle = label.get("angle", 0)
+        if "beside" in label:
+            # Set along the street, with the foot of the letters a little clear of the line.
+            angle = beside(label["beside"], label["at"], streets)
+            lift = label.get("lift", LIFT)
+            x += lift * math.sin(math.radians(angle))
+            y -= lift * math.cos(math.radians(angle))
+        d = lettering.path(label["text"], label.get("style", "Regular"), label["size"], x, y,
+                           angle, label.get("spacing", 0), label.get("anchor", "middle"))
+        halo = ""
+        if label.get("halo"):
+            halo = f' stroke="{PAPER}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"'
+        out.append(f'<path fill="{inks[label.get("ink", "ink")]}"{halo} d="{d}"/>')
+
+    out.append(f'<rect x="6" y="6" width="{WIDTH - 12}" height="{HEIGHT - 12}" fill="none" stroke="{BAND}" stroke-width="12"/>')
+    out.append(f'<rect x="16" y="16" width="{WIDTH - 32}" height="{HEIGHT - 32}" fill="none" stroke="{INK}" stroke-width="2"/>')
+    out.append("</svg>")
+    (HERE / "network.svg").write_text("\n".join(out) + "\n")
+
+    for message in failed:
+        print("NOT DRAWN:", message)
+    print(f"network.svg: {len(lines)} runs drawn, {len(failed)} not drawn, {WIDTH} x {HEIGHT}")
+    if failed:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

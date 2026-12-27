@@ -1,0 +1,36 @@
+{
+  "alt": "Map of the Key System's tram lines in Berkeley and north Oakland in 1932.",
+  "plate": {"x": 36, "y": 36, "w": 308, "h": 146},
+  "labels": [
+    {"text": "TRAM LINES", "style": "Bold", "size": 40, "spacing": 0.06, "px": [190, 88], "ink": "ink"},
+    {"text": "OF 1932", "style": "Bold", "size": 40, "spacing": 0.06, "px": [190, 132], "ink": "line"},
+    {"text": "Berkeley and north Oakland", "size": 17, "px": [190, 162], "ink": "ink"},
+
+    {"text": "BERKELEY", "style": "Bold", "size": 38, "spacing": 0.12, "at": [-122.2850, 37.8765], "halo": true},
+    {"text": "OAKLAND", "style": "Bold", "size": 38, "spacing": 0.12, "at": [-122.2440, 37.8150], "halo": true},
+    {"text": "ALBANY", "style": "Bold", "size": 22, "spacing": 0.12, "at": [-122.2890, 37.8930], "halo": true},
+    {"text": "EMERYVILLE", "style": "Bold", "size": 22, "spacing": 0.12, "at": [-122.3010, 37.8440], "halo": true},
+    {"text": "KENSINGTON", "style": "Bold", "size": 22, "spacing": 0.12, "at": [-122.2640, 37.9060], "halo": true},
+    {"text": "PIEDMONT", "style": "Bold", "size": 22, "spacing": 0.12, "at": [-122.2360, 37.8260], "halo": true},
+    {"text": "San Francisco Bay", "size": 30, "at": [-122.3180, 37.8500], "angle": -62, "ink": "water"},
+    {"text": "Lake Merritt", "size": 15, "at": [-122.2575, 37.8040], "angle": -35, "ink": "water"},
+    {"text": "University", "size": 16, "at": [-122.2565, 37.8735], "ink": "ink"},
+    {"text": "of California", "size": 16, "at": [-122.2565, 37.8718], "ink": "ink"},
+
+    {"text": "San Pablo Av.", "size": 17, "beside": "San Pablo Ave", "at": [-122.2880, 37.8440], "halo": true},
+    {"text": "University Av.", "size": 17, "beside": "University Ave", "at": [-122.2830, 37.8706], "halo": true},
+    {"text": "Dwight Way", "size": 17, "beside": "Dwight Way", "at": [-122.2830, 37.8618], "halo": true},
+    {"text": "Sixth St.", "size": 15, "beside": "6th St", "at": [-122.2985, 37.8650], "lift": -19, "halo": true},
+    {"text": "M. L. King Jr. Way", "size": 15, "beside": "Martin Luther King Jr Way", "at": [-122.2737, 37.8570], "halo": true},
+    {"text": "Shattuck Av.", "size": 17, "beside": "Shattuck Ave", "at": [-122.2672, 37.8585], "halo": true},
+    {"text": "Telegraph Av.", "size": 17, "beside": "Telegraph Ave", "at": [-122.2590, 37.8590], "halo": true},
+    {"text": "College Av.", "size": 17, "beside": "College Ave", "at": [-122.2520, 37.8440], "lift": -20, "halo": true},
+    {"text": "Alcatraz Av.", "size": 15, "beside": "Alcatraz Ave", "at": [-122.2555, 37.8518], "halo": true},
+    {"text": "Broadway", "size": 17, "beside": "Broadway", "at": [-122.2580, 37.8275], "halo": true},
+    {"text": "Piedmont Av.", "size": 15, "beside": "Piedmont Ave", "at": [-122.2540, 37.8262], "halo": true},
+    {"text": "The Alameda", "size": 15, "beside": "The Alameda", "at": [-122.2770, 37.8875], "halo": true},
+    {"text": "Arlington Av.", "size": 15, "beside": "Arlington Ave", "at": [-122.2795, 37.8990], "halo": true},
+    {"text": "Euclid Av.", "size": 15, "beside": "Euclid Ave", "at": [-122.2615, 37.8830], "halo": true},
+    {"text": "Park Av.", "size": 15, "beside": "Park Ave", "at": [-122.2880, 37.8318], "halo": true}
+  ]
+}

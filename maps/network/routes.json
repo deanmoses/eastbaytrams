@@ -1,0 +1,92 @@
+{
+  "about": "The Key System's local tram routes on 5 December 1932, as far as they are drawn. See CLAUDE.md for how a run is written.",
+  "date": "1932-12-05",
+  "places": {
+    "downtown Oakland": [-122.2713, 37.8050],
+    "Piedmont Avenue's north end": [-122.2463, 37.8318],
+    "University Avenue at Third Street": [-122.3012, 37.8668]
+  },
+  "also called": {
+    "Martin Luther King Jr Way": ["Martin Luther King Jr", "Martin Luther King"],
+    "San Pablo Ave": ["San Pablo"],
+    "Shattuck Ave": ["Shattuck"]
+  },
+  "routes": [
+    {
+      "no": "1",
+      "name": "Hayward - Richmond",
+      "drawn": "part",
+      "note": "Drawn from El Cerrito to downtown Oakland only.",
+      "goes on at": ["Potrero Ave", "downtown Oakland"],
+      "runs": [["Potrero Ave", "San Pablo Ave", "downtown Oakland"]]
+    },
+    {
+      "no": "2",
+      "name": "San Pablo - Ashby",
+      "drawn": "part",
+      "note": "The part on Broadway is drawn with routes 4, 5 and 6.",
+      "goes on at": ["downtown Oakland"],
+      "runs": [["downtown Oakland", "San Pablo Ave", "Ashby Ave"]]
+    },
+    {
+      "no": "3",
+      "name": "Grove & W 8th",
+      "drawn": "part",
+      "note": "Not drawn: West Oakland, and the end north of Hearst Avenue. The source puts it on Arch Street; the 1916 map shows track on Spruce Street, ending near Arch Street.",
+      "goes on at": ["downtown Oakland", "Arch St"],
+      "runs": [["downtown Oakland", "San Pablo Ave", "Martin Luther King Jr Way", "University Ave", "Oxford St", "Hearst Ave", "Arch St"]]
+    },
+    {
+      "no": "4",
+      "name": "Shattuck",
+      "drawn": "all",
+      "note": "The source gives Oxford then Euclid, which do not meet. The 1916 map shows the track on Hearst between them.",
+      "runs": [["2nd St", "Broadway", "Telegraph Ave", "Shattuck Ave", "University Ave", "Oxford St", "Hearst Ave", "Euclid Ave", "Regal Rd"]]
+    },
+    {
+      "no": "5",
+      "name": "Telegraph",
+      "drawn": "all",
+      "runs": [["2nd St", "Broadway", "Telegraph Ave", "Bancroft Way", "Fulton St", "Oxford St", "University Ave", "University Avenue at Third Street"]]
+    },
+    {
+      "no": "6",
+      "name": "College",
+      "drawn": "part",
+      "note": "Not drawn: the Thousand Oaks branch. The Kensington end at Amherst Avenue is read from the 1916 map.",
+      "runs": [["8th St", "Broadway", "College Ave", "Bancroft Way", "Fulton St", "Oxford St", "University Ave", "Martin Luther King Jr Way", "The Alameda", "Marin Ave", "Arlington Ave", "Amherst Ave"]]
+    },
+    {
+      "no": "10",
+      "name": "Piedmont & Hopkins",
+      "drawn": "part",
+      "note": "Drawn on Piedmont Avenue only.",
+      "goes on at": ["Broadway", "Pleasant Valley Ave"],
+      "runs": [["Broadway", "Piedmont Ave", "Pleasant Valley Ave"]]
+    },
+    {
+      "no": "24",
+      "name": "Dwight Way",
+      "drawn": "all",
+      "runs": [["University Ave", "6th St", "Dwight Way", "College Ave"]]
+    },
+    {
+      "no": "25",
+      "name": "Park Av. - Emeryville",
+      "drawn": "all",
+      "runs": [["Halleck St", "Park Ave", "San Pablo Ave"]]
+    },
+    {
+      "no": "27",
+      "name": "Cemetery",
+      "drawn": "all",
+      "runs": [["Pleasant Valley Ave", "Piedmont Ave", "Piedmont Avenue's north end"]]
+    },
+    {
+      "no": "31",
+      "name": "Alcatraz Av.",
+      "drawn": "all",
+      "runs": [["Adeline St", "Alcatraz Ave", "College Ave", "Bancroft Way", "Telegraph Ave"]]
+    }
+  ]
+}
