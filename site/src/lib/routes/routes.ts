@@ -333,7 +333,7 @@ export function routePages(
                 sources: Object.entries(sources.sources)
                     .filter(([id]) => cited.has(id))
                     .map(([, source]): Source => source)
-                    .toSorted((a, b) => a.shows.localeCompare(b.shows)),
+                    .toSorted((a, b) => (a.shows ?? '').localeCompare(b.shows ?? '')),
             },
         ];
     });

@@ -86,7 +86,10 @@ test('route 24 comes out as the list, the map and the timetable have it', () => 
         dwight.streets.map((street) => street.name),
         ['6th Street', 'Dwight Way'],
     );
-    assert.deepEqual(dwight.closed, [{ part: 'the whole route', date: '1938-02-01', source: 'tundria-1932' }]);
+    assert.deepEqual(
+        dwight.closed.map(({ part, date, source }) => ({ part, date, source })),
+        [{ part: 'the whole route', date: '1938-02-01', source: 'tundria-1932' }],
+    );
     // About 4.6 km: a kilometre of 6th Street and the rest on Dwight Way.
     assert.ok(dwight.metres > 4400 && dwight.metres < 4800, String(dwight.metres));
     // It shared rails with no other route, and met the routes on the streets it crossed and ended at.

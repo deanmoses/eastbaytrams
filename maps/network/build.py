@@ -58,11 +58,16 @@ UNDER = 0.2
 # How a street in a run is known: read off a source, inferred from a source that shows a line there
 # without naming the street, or guessed to join two known stretches.
 BASES = ("read", "inferred", "guessed")
+# What a date of opening or closing may say beside the date: how sure it is, and what kind of cars began.
+WHENS = ("by", "after", "about")
+POWERS = ("horse", "cable", "steam", "electric")
+DATES = ("opened", "closed")
 GEOMETRY_ABOUT = (
     "Built by maps/network/build.py from the routes file of the same name: do not edit. "
     "Each line is one street a route or line ran along, as longitude and latitude, with today's street name, "
     "the kind of line (tram, key for a Key Route train, sp for a Southern Pacific train) and the evidence "
-    "that it ran there: read from a source, inferred from one, or guessed. A point marks where a line ended. "
+    "that it ran there: read from a source, inferred from one, or guessed. `opened` and `closed` are the dates "
+    "known for the whole route or line, part by part. A point marks where a line ended. "
     "The street geometry is from the US Census Bureau's TIGER/Line files."
 )
 COMBINED_ABOUT = (
@@ -74,6 +79,10 @@ COMBINED_ABOUT = (
     "and its `track_lines` are the lines of the track layer on it, "
     "each with its permanent `id`, its name and its kind; `track` repeats the names alone and will go. "
     "Its `routes` are the numbered routes that used it on the date given. "
+    "A track line or a route there has `opened` and `closed` where a date is known for the whole of that street: "
+    "each is a list, since horse, cable and electric cars began on different days, and `when` says if a date is "
+    "`by`, `after` or `about`. Most dates are for a part of a street and are only in network.json. "
+    "`names`, at the top, gives what each street was called then, by today's name. "
     "A point is where a line of track or a route really ended: `end` is the cross street or place, "
     "`track` and `routes` say what ended there, and `last` is true where nothing drawn goes on from the point. "
     "The street geometry is from the US Census Bureau's TIGER/Line files."
@@ -435,9 +444,10 @@ def geometry(network, layer, streets):
     for route in routes["lines"]:
         name = route.get("no") or route["name"]
         about = {"id": route["id"], "route": name, "name": route["name"], "kind": route.get("kind", "tram")}
-        if "closed" in route:
-            about["closed"] = route["closed"]
-            cited.update(part["source"] for part in route["closed"])
+        for which in DATES:
+            if which in route:
+                about[which] = route[which]
+                cited.update(part["source"] for part in route[which])
         route["traced"] = []
         for run in route["runs"]:
             try:
@@ -492,9 +502,15 @@ def combined(network, traced):
     """
     sources = json.loads((HERE / "sources.json").read_text())["sources"]
     stretches, ends = {}, {}
+    dated = {}  # (line id, street) -> its dates of opening and closing that hold for the whole street
     for layer in LAYERS:
         for line in traced[layer][0]["lines"]:
             kind = line.get("kind", "tram")
+            for which in DATES:
+                for part in line.get(which, []):
+                    for street in part.get("streets", []):
+                        entry = {key: value for key, value in part.items() if key not in ("streets", "note", "url")}
+                        dated.setdefault((line["id"], street), {}).setdefault(which, []).append(entry)
             for run, legs in line["traced"]:
                 # The ends of the run where the line really ended, as in the layer's own file.
                 whole = joined(legs)
@@ -544,6 +560,12 @@ def combined(network, traced):
         )
         groups.setdefault(claims, []).append(key)
     features, cited = [], set()
+
+    def dates(line, street):
+        found = dated.get((line, street), {})
+        cited.update(part["source"] for parts in found.values() for part in parts)
+        return found
+
     for (street, kinds, evidence, routes, track, layers), keys in groups.items():
         at = {}
         for key in keys:
@@ -575,10 +597,13 @@ def combined(network, traced):
             }
             if track:
                 properties["track"] = [name for _, name, _ in track]
-                properties["track_lines"] = [{"id": i, "name": name, "kind": k} for i, name, k in track]
+                properties["track_lines"] = [
+                    {"id": i, "name": name, "kind": k, **dates(i, street)} for i, name, k in track
+                ]
             if routes:
                 properties["routes"] = [
-                    {"id": i, "route": no, "name": name, "date": network["routes"]["date"]} for i, no, name in routes
+                    {"id": i, "route": no, "name": name, "date": network["routes"]["date"], **dates(i, street)}
+                    for i, no, name in routes
                 ]
             features.append(
                 {
@@ -607,11 +632,16 @@ def combined(network, traced):
         features.append(
             {"type": "Feature", "properties": properties, "geometry": {"type": "Point", "coordinates": list(point)}}
         )
+    drawn = {feature["properties"]["street"] for feature in features[:lines]}
+    stray = sorted(set(network["names"]["streets"]) - drawn)
+    if stray:
+        raise SystemExit(f"names: no line is drawn on {', '.join(stray)}")
     head = {
         "type": "FeatureCollection",
         "about": COMBINED_ABOUT,
         "layers": {layer: {"date": network[layer]["date"], "about": network[layer]["about"]} for layer in LAYERS},
         "sources": {key: sources[key] for key in sorted(cited)},
+        "names": {street: names for street, names in network["names"]["streets"].items() if street in drawn},
     }
     text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
     text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"
@@ -702,9 +732,16 @@ def unsupported(routes):
         name = route.get("no") or route["name"]
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", route.get("id", "")):
             wrong.append(f"{name}: needs an id of lowercase words joined by hyphens")
-        for part in route.get("closed", []):
+        ridden = {street for run in route["runs"] for street in run["streets"][1:-1]}
+        for part in [part for which in DATES for part in route.get(which, [])]:
             if part["source"] not in sources:
                 wrong.append(f"{name}: no source {part['source']!r} in sources.json")
+            if not re.fullmatch(r"\d{4}(-\d\d(-\d\d)?)?", part.get("date", "")):
+                wrong.append(f"{name}: {part['part']}: a date is a year, a year and month, or a day")
+            if part.get("when", WHENS[0]) not in WHENS or part.get("as", POWERS[0]) not in POWERS:
+                wrong.append(f"{name}: {part['part']}: `when` is one of {WHENS} and `as` one of {POWERS}")
+            if set(part.get("streets", [])) - ridden:
+                wrong.append(f"{name}: {part['part']}: its streets are not all streets the line rides")
         for run in route["runs"]:
             covered = set()
             for entry in run["evidence"]:

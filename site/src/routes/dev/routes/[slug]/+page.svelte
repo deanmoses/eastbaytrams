@@ -218,9 +218,8 @@ it, under "Route pages".
             <ul>
                 {#each route.sources as source (source.url)}
                     <li>
-                        <a href={source.url}>{source.title}</a>, {source.maker}. Shows the lines of {inWords(
-                            source.shows,
-                        )}.
+                        <a href={source.url}>{source.title}</a>, {source.maker}.
+                        {#if source.shows !== undefined}Shows the lines of {inWords(source.shows)}.{/if}
                     </li>
                 {/each}
             </ul>

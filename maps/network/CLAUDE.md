@@ -14,7 +14,7 @@ Neither is on the website yet: the owner has not approved one for the site, and 
 - `network.json` — the network, in two layers of lines written the same way. Written by hand.
     - `track` is streets that had rails, by kind, with every source that shows them. It does not say which numbered route ran where. Today it holds track about 1916 from Richmond to Hayward: Berkeley and Oakland read closely, and Richmond, East Oakland, Alameda and the line to Hayward from the small 1911 map.
     - `routes` is the numbered services of one date, each as the streets it ran along. Today it holds the Key System's tram routes of 5 December 1932.
-- `sources.json` — the sources `network.json` cites, by id: title, maker, the date of the network each shows, address and rights. Written by hand.
+- `sources.json` — the sources `network.json` cites, by id: title, maker, address, rights and `strength` (`period`, `secondary` or `web`). A map or route list also has `shows`, the date of the network it depicts, and is what a run's evidence cites. The rest are cited for dates. Written by hand.
 - `labels.json`, `labels-1916.json` — one per picture: the lettering and title plate, and also which `layer` of `network.json` the picture is drawn from, the `frame` of the world it shows, its `width` and the file it is written `out` to. Written by hand.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `data/streets.json`, `data/water.json` — built by `fetch.py`. Never edit them by hand.
@@ -31,12 +31,28 @@ A route has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern
 - **`id`** is the line's permanent handle, which other files join on: `maps/buses/`, the website's pages. The route pages session asked for it on 27 December 2026 and reported the owner's agreement. Once given, an id never changes and is never given to another line, whatever happens to the name or number. The build refuses a line without one, or two with the same.
     - **Its form** is an operator and the line's earliest known name or number, in lowercase words joined by hyphens: `key-6` for a Key System route of 1932 (`key-chestnut` for the one with letters), `key-claremont` for a Key Route train, `sp-ellsworth` for a Southern Pacific train, `ess-macdonald` for the East Shore and Suburban, and `ot-telegraph` for tram track, after the Oakland Traction Company that the 1911 map names as its owner.
     - **A track line's id is weaker than a route's.** A tram line in the `track` layer is a grouping of streets made for reading the maps, such as `ot-east-oakland`, not a service. When one is split or merged, retire its id and give the new lines new ones.
-- **Names are today's, as the Census spells them:** `Martin Luther King Jr Way`, not the Grove Street of 1932. The build finds where two streets meet, and when two street names meet in more than one place it takes the shortest run.
+- **Names are today's, as the Census spells them:** `Martin Luther King Jr Way`, not the Grove Street of 1932. What a street was called then is in `names`, below. The build finds where two streets meet, and when two street names meet in more than one place it takes the shortest run.
 - **A first or last name may be a place** from `places`, a point given as longitude and latitude, where no cross street marks the spot.
 - **`also called`** gathers a street the Census files under several names. The Census files some stretches without the last word, as `Grand` for `Grand Ave`. `fetch.py` takes those by itself only while no other street here shares the short name, so when you add `Grand St`, list `Grand` under `Grand Ave` here. If a picture or `data/routes.geojson` changes after a fetch though you did not touch its lines, this is the likely cause.
 - **`goes on at`** lists the ends of a route that are not real ends, because the route carries on off the map or along a part not yet drawn. Those ends get no dot.
 - **`drawn`** is `all` or `part`, in the `routes` layer only, and `note` says what is missing or could not be made out.
-- **`closed`** lists when a route, or a named `part` of it, closed, each with its `source`. No opening dates are recorded yet: no source seen gives them.
+- **`opened` and `closed`** list the dates known for a line, one entry for each `part` of it and each source worth keeping. They came from `docs/research/line-dates.md` on 27 December 2026; `docs/research/line-dates-evidence.md` has every source's row, and is where to look before changing one.
+    - **`date`** is a year, a year and month, or a day: `1905`, `1909-03`, `1891-05-12`. **`when`** qualifies it: `by` for no later than, `after` for no earlier than, `about`. Without `when` the source gives that date outright.
+    - **`as`**, on an opening, is `horse`, `cable`, `steam` or `electric`. A street that had horse cars and then electric ones has an entry for each.
+    - **`source`** is an id from `sources.json`, **`url`** the issue or page it was read in where the source is a run of them, and **`note`** what else the research found: the other dates sources give, or that a paper was read only as a snippet.
+    - **`streets`** lists the streets the date holds for from end to end, as this line rides them. The build copies an entry onto those stretches in `data/network.geojson`. Leave it out when the date covers only part of a street, as most do: then the entry says so in `part` and stays in `network.json`.
+    - **A closing in the 1930s mostly rests on the 1932 list alone.** The research found the Railroad Commission's leave for most, a few weeks before, but the last day in a source of the time for only four. The notes say which.
+- **The 1932 list was checked and three things changed.** Route 8 is named Elmhurst and ends at 96th Avenue, after a history of 1958, where the list has Arlington and Hayward. Route 14 closed in 1948, not 1943, and route 27 after October 1937, not that March. Smaller differences are in each route's `note`.
+
+## Old street names
+
+`names` in `network.json` gives, for a street written here under today's name, what it was called while trams or trains ran on it. It came from `docs/research/street-names.md` on 27 December 2026.
+
+- **One entry for each old name on each stretch:** `name`, `town`, `where` in words, `until`, `source` and `strength`. `until` is read with `when`, as a line's dates are. An entry without `until` means the date was not found.
+- **`where` is words, not geometry.** Grove Street was the whole of today's Martin Luther King Jr Way, but Main Street was only Albany's part of Solano Avenue. Nothing ties an old name to a stretch of the geometry, so a page that shows one has to show `where` with it.
+- **Only names a tram or train could have run under.** Names that went before any rails, spellings, and streets that are only cross streets here are left in the research file. So are its nine streets not researched.
+- **`source` is in the research file's short names,** such as `D1926` for a city directory, not ids from `sources.json`.
+- **The build copies the entries into `data/network.geojson`,** under `names` at the top, and stops if one is for a street no line is drawn on.
 
 ## The geometry files
 
@@ -45,7 +61,8 @@ Each is GeoJSON, with longitude and latitude from the Census street data.
 **`data/network.geojson` is the one to build on.** It joins the layers street by street, so each stretch of street appears once however many lines and routes ran along it.
 
 - **A line** is a stretch of one street on which the same things are known from end to end. Its properties are `street` (today's name), `kinds` (every kind of line that ran there), `layers` (which layers of `network.json` claim it: `track`, `routes` or both), `track_lines` (the track layer's lines on it, each with its `id`, `name` and `kind`; `track` repeats the names alone, for the website's component, and goes when that has moved), `evidence` (every claim that something ran there: the `kind`, the `basis`, and unless guessed the `source` and `shows`, the date of the network that source depicts) and `routes` (the numbered routes that used it, each with its `id` and the `date` it is true for).
-- **To show a date,** filter on `shows` and on a route's `date`. That is as far as dates go today: no line has an opening date.
+- **To show a date,** filter on `shows` and on a route's `date`: those say when a source shows something there. A track line or a route on a stretch also has `opened` and `closed` where a date is known for the whole street, as about half the lines do. The rest of the dates are for parts of streets and are only in `network.json`, so the file cannot yet draw the network of a given year.
+- **`names`,** at the top, is the old street names, by today's name.
 - **A point** is where a line of track or a route really ended, as in the layer files. `end` is the cross street or place, `kinds` what ended there, `track` the names of the track lines and `routes` the numbered routes that ended there. `last` is true where nothing drawn goes on from the point, and false where one line ends on a street that others still run along, as a route does at a downtown terminus. Draw a dot only where `last` is true to mark the ends of the rails.
 - **A divided street is traced along one roadway.** The Census draws a street with a median as two roadways, and two lines on it used to land on different roadways and come out as two lines side by side: about 35 km of the file was doubled this way. `one_roadway` in `build.py` now leaves the second roadway out before anything is traced. Of each pair it keeps the roadway that meets more of the other streets named here, or the longer. `TWIN_FROM`, `TWIN_TO` and `TWIN_SHARE` at the top of `build.py` say what counts as a pair. About 170 m of Adeline Street is still doubled. If a line comes out twice on a street, or a run that used to trace stops with two streets that do not meet, look here first.
 - **A junction is one point.** The Census draws a big junction as several points joined by short links: one for each roadway, and the slips between them. Left alone, two lines through one junction used different points, which left stretches a few metres long and, where Adeline Street leaves Shattuck Avenue, a line that ran past the corner and doubled back. `one_junction` in `build.py` now counts two points joined by a link of 35 m or less as one junction, so long as no junction grows wider than 45 m: `MERGE` and `WIDEST`. The lengths of the links give no natural place to draw that line, since short links are common all along a street, so the figures are a judgment: large enough to take in the 30 m slip at Adeline and Shattuck, and well under the shortest block.
@@ -53,7 +70,7 @@ Each is GeoJSON, with longitude and latitude from the Census street data.
 
 **The two layer files** came first and other work reads them: the website's map component draws them, and `maps/buses/` is planned to match bus routes against them. They repeat a street once for each line or route that ran along it.
 
-- **A line** in a layer file is one street that one route or line ran along. Its properties are `id`, `route` (the number, or the name where there is none), `name`, `kind`, `street` (today's name), `evidence` (the entries that cover this street, each a `basis` and, unless guessed, a `source`) and `closed` where the route has closing dates.
+- **A line** in a layer file is one street that one route or line ran along. Its properties are `id`, `route` (the number, or the name where there is none), `name`, `kind`, `street` (today's name), `evidence` (the entries that cover this street, each a `basis` and, unless guessed, a `source`) and the line's `opened` and `closed` lists, whole.
 - **A point** marks an end of a run where the line really ended. Its `end` property is the cross street or place. An end listed in `goes on at` gets no point.
 - **At the top,** beside `features`: `about`, the `date` of the routes file, and `sources`, a copy of the entries in `sources.json` that the file cites, so the file can be read on its own.
 
@@ -89,7 +106,7 @@ Each of these is a working choice by the session that built the first cut, not s
 
 - **The date is 5 December 1932,** the date of the route list.
 - **Trams only.** The Key System's transbay trains and the Southern Pacific's trains are left off.
-- **Street names are today's,** so a reader can find their own street.
+- **Street names are today's,** so a reader can find their own street. The old names are in the data but not on the picture.
 - **The shoreline is today's,** from the Census. The 1932 shore lay further east: the Berkeley Marina, the Emeryville peninsula, Treasure Island, the Oakland airport and much of the Oakland and Alameda waterfront are later fill.
 - **No street grid,** only the lines, the water and names.
 - **North is up,** in a frame a little taller than wide. The hills to the east are empty, and hold the title.
@@ -103,5 +120,5 @@ Each route's `note` in `network.json` says what is missing or assumed. In short:
 - **Route 3's north end** is in doubt. The 1932 list puts it on Arch Street. The 1916 map shows the track on Spruce Street, ending near Arch Street.
 - **Assumed streets,** where the 1932 list names two streets that do not meet or gives only a place: Macdonald Avenue through Richmond, the way from 12th Street to East 14th Street, 14th Avenue up to Foothill, 23rd and 29th avenues to the Park Street bridge, Pleasant Valley and Moraga avenues into Piedmont, and the end at A Street in Hayward.
 - **Downtown Oakland is simplified.** The list gives cars going out on one street and back on the next; one street is drawn.
-- **Nothing drawn has been checked against a printed source.** The 1916 map agrees with the list on two points looked at: track on Hearst Avenue between Oxford and Euclid, and an end of track on Arlington Avenue near Amherst.
+- **The 1932 list has been checked against sources of the time,** in `docs/research/line-dates.md`. Most of what could be checked held. The streets of routes 2, 5, 6, 10, 11 and 18 as of 1932 could not be checked. The 1916 map agrees with the list on two points looked at: track on Hearst Avenue between Oxford and Euclid, and an end of track on Arlington Avenue near Amherst.
 - **The East Shore and Suburban lines in Richmond and San Pablo,** which `docs/research/tram-towns.md` says ran until November 1933, are not in the 1932 list beyond route 1, so San Pablo has no line on `network.svg`. Three of them are in the `track` layer, from the 1911 map.

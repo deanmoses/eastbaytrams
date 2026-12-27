@@ -71,8 +71,8 @@ export interface RouteList {
 export interface Source {
     title: string;
     maker: string;
-    /** The date of the network it shows. */
-    shows: string;
+    /** The date of the network it shows. A source cited only for a date of opening or closing has none. */
+    shows?: string;
     url: string;
 }
 

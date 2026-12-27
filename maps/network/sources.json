@@ -1,5 +1,5 @@
 {
-  "about": "The sources that network.json cites as evidence, by id. `shows` is the date of the network the source depicts, not the date it was made. docs/research/network-maps.md says more about each, and what other maps exist.",
+  "about": "The sources that network.json cites, by id. A map or a route list has `shows`, the date of the network it depicts, not the date it was made; network.json cites those as evidence that a line ran on a street. The others are cited for the dates lines opened and closed. `strength` is `period` for a document of the time, `secondary` for a later history and `web` for a wiki or an enthusiast's page. docs/research/network-maps.md says more about the maps, and docs/research/line-dates.md about the rest.",
   "sources": {
     "gibbs-hill-1911": {
       "title": "Map of Oakland and Vicinity, showing lines of Oakland Traction Co., San Francisco, Oakland and San Jose Consolidated Railway, East Shore & Sub. Ry. Co.",
@@ -7,7 +7,8 @@
       "shows": "1911-07",
       "url": "https://commons.wikimedia.org/wiki/File:1911_Key_System_map.jpg",
       "rights": "Public domain, per Wikimedia Commons",
-      "note": "Colors each company's lines differently, so trams and Key Route trains can be told apart. Names only the main streets, and the scan is small, so many streets are inferred from where a line lies."
+      "note": "Colors each company's lines differently, so trams and Key Route trains can be told apart. Names only the main streets, and the scan is small, so many streets are inferred from where a line lies.",
+      "strength": "period"
     },
     "terminal-railways-1916": {
       "title": "San Francisco-Oakland Terminal Railways system map showing lines and cross streets",
@@ -15,7 +16,8 @@
       "shows": "1916-04-06",
       "url": "https://purl.stanford.edu/qt187pd3309",
       "rights": "Public domain, per Stanford University Libraries",
-      "note": "Names every cross street and marks ends of track. Does not tell trams from trains. Seen as the base of a 1917 map of town boundaries, which are drawn over it."
+      "note": "Names every cross street and marks ends of track. Does not tell trams from trains. Seen as the base of a 1917 map of town boundaries, which are drawn over it.",
+      "strength": "period"
     },
     "bridge-report-1927": {
       "title": "Suburban Lines of the Southern Pacific Co. and Key System Transit Co., to Accompany Report on Transbay Bridge",
@@ -23,7 +25,8 @@
       "shows": "1927-05",
       "url": "https://commons.wikimedia.org/wiki/File:1927_East_Bay_Electric_Lines_and_Key_System_map.jpg",
       "rights": "Public domain, per Wikimedia Commons",
-      "note": "Trains only, over a full street grid. Draws the Ellsworth Street line as Key System; it was Southern Pacific."
+      "note": "Trains only, over a full street grid. Draws the Ellsworth Street line as Key System; it was Southern Pacific.",
+      "strength": "period"
     },
     "tundria-1932": {
       "title": "San Francisco 1932: written list of Key System routes",
@@ -31,7 +34,142 @@
       "shows": "1932-12-05",
       "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml",
       "rights": "In copyright; used only for the facts in its route list",
-      "note": "One enthusiast's compilation that names no sources. Not checked against a period source. Gives each route as a list of streets, and closing dates up to 1944."
+      "note": "One enthusiast's compilation that names no sources. Gives each route as a list of streets, and closing dates up to 1944. docs/research/line-dates.md checks it against sources of the time: most of what could be checked held, and the closing dates of routes 14 and 27, the name and end of route 8 and a few streets did not.",
+      "strength": "web"
+    },
+    "oakland-tribune": {
+      "title": "Oakland Tribune",
+      "maker": "Oakland Tribune",
+      "strength": "period",
+      "url": "https://archive.org/details/oakland-tribune-1904-06-01",
+      "rights": "Public domain where printed before 1929; used only for facts",
+      "note": "Read as the OCR text the Internet Archive serves, which has it for 1874-77 and 1889-1924 only. A digit of a date can be wrong. An entry's own address is the issue it was read in."
+    },
+    "western-railroader-news": {
+      "title": "The Western Railroader: news items",
+      "maker": "The Western Railroader, a railfan monthly",
+      "strength": "period",
+      "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6",
+      "rights": "In copyright; used only for facts",
+      "note": "News printed as it happened, 1938 to 1950. Many of the 1948 items are announcements printed before the day."
+    },
+    "hanson-1954": {
+      "title": "The Leona Heights RR Chronological History",
+      "maker": "Erle C. Hanson, in The Western Railroader, January 1954",
+      "strength": "secondary",
+      "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1954-01_17_3",
+      "rights": "In copyright; used only for facts",
+      "note": "The OCR separates dates from entries, so a date is best checked against the page image."
+    },
+    "hanson-1958": {
+      "title": "History of the Oakland, San Leandro and Haywards Electric Railway",
+      "maker": "Erle C. Hanson, in The Western Railroader, May 1958",
+      "strength": "secondary",
+      "url": "https://archive.org/details/wr-1958-05",
+      "rights": "In copyright; used only for facts",
+      "note": "Gives exact days and names no sources."
+    },
+    "hanson-1959-02": {
+      "title": "In Grandpa's Day: Early Day Trolleys of the East Bay, part one",
+      "maker": "Erle C. Hanson, in The Western Railroader, February 1959",
+      "strength": "secondary",
+      "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1959-02_22_4",
+      "rights": "In copyright; used only for facts",
+      "note": "Gives exact days for the 1890s and names no sources."
+    },
+    "hanson-1959-03": {
+      "title": "In Grandpa's Day: Early Day Trolleys of the East Bay, part two",
+      "maker": "Erle C. Hanson, in The Western Railroader, March 1959",
+      "strength": "secondary",
+      "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1959-03_22_5",
+      "rights": "In copyright; used only for facts",
+      "note": "Gives exact days for the 1890s and names no sources."
+    },
+    "railroad-commission": {
+      "title": "Decisions of the Railroad Commission of the State of California",
+      "maker": "California Railroad Commission; from 1946 the Public Utilities Commission",
+      "strength": "period",
+      "url": "https://archive.org/details/california-railroad-commission-decisions_31",
+      "rights": "Public record",
+      "note": "A decision gives the day a closing was allowed, not the last day a car ran. An entry with an address was read in full from the Wayback Machine; one without was read only as a search engine's snippet."
+    },
+    "east-bay-labor-journal": {
+      "title": "East Bay Labor Journal",
+      "maker": "East Bay Labor Journal",
+      "strength": "period",
+      "url": "https://archive.org/details/csfst_000789",
+      "rights": "In copyright; used only for facts",
+      "note": "Read only as full-text search snippets."
+    },
+    "sp-bulletin": {
+      "title": "Southern Pacific Bulletin",
+      "maker": "Southern Pacific Company, its staff magazine",
+      "strength": "period",
+      "url": "https://archive.org/details/cscrm_002153",
+      "rights": "In copyright; used only for facts"
+    },
+    "richmond-record-herald": {
+      "title": "Richmond Record-Herald, 7 November 1933",
+      "maker": "Richmond Record-Herald",
+      "strength": "period",
+      "url": "https://archive.org/details/cric_006542",
+      "rights": "In copyright; used only for facts",
+      "note": "Read only as a full-text search snippet."
+    },
+    "el-cerrito-chronology": {
+      "title": "East Shore & Suburban Railway & other El Cerrito Railroad Chronology",
+      "maker": "El Cerrito Historical Society, 2012",
+      "strength": "secondary",
+      "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf",
+      "rights": "In copyright; used only for facts",
+      "note": "Says it rests on Erle C. Hanson's 1961 book and 1957 article, which were not seen."
+    },
+    "east-bay-hills-project": {
+      "title": "East Bay Hills Project",
+      "maker": "eastbayhillsproject.org",
+      "strength": "secondary",
+      "url": "https://eastbayhillsproject.org/",
+      "rights": "In copyright; used only for facts",
+      "note": "Credits its dates to the books of Demoro, Ford and Sappers, none of which was seen."
+    },
+    "mshhig": {
+      "title": "Transportation, a history page of the McGee-Spaulding district",
+      "maker": "mshhig.com",
+      "strength": "secondary",
+      "url": "https://mshhig.com/transportation.php",
+      "rights": "In copyright; used only for facts"
+    },
+    "history-of-piedmont": {
+      "title": "History of Piedmont: Key System",
+      "maker": "historyofpiedmont.com",
+      "strength": "web",
+      "url": "https://www.historyofpiedmont.com/keysystem",
+      "rights": "In copyright; used only for facts",
+      "note": "Quotes Vernon Sappers's Key System Streetcars at length. The book itself was not seen."
+    },
+    "chicagorailfan": {
+      "title": "Oakland Transit Routes",
+      "maker": "chicagorailfan.com",
+      "strength": "web",
+      "url": "https://chicagorailfan.com/bcoakrte.html",
+      "rights": "In copyright; used only for facts",
+      "note": "A table of opening years and closing days that says it rests on published information. It gives the same 1930s closing days as the 1932 list and may share a source with it, so one does not confirm the other."
+    },
+    "wikipedia": {
+      "title": "Wikipedia",
+      "maker": "Wikipedia's editors",
+      "strength": "web",
+      "url": "https://en.wikipedia.org/wiki/Key_System",
+      "rights": "CC BY-SA; used only for facts",
+      "note": "An entry's own address is the article. The newspapers and books an article cites were not seen."
+    },
+    "localwiki": {
+      "title": "Oakland LocalWiki",
+      "maker": "Oakland LocalWiki's editors",
+      "strength": "web",
+      "url": "https://localwiki.org/oakland/",
+      "rights": "CC BY; used only for facts",
+      "note": "An entry's own address is the page. The clippings a page cites were not seen."
     }
   }
 }

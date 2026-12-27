@@ -1,6 +1,6 @@
 # When each line opened and closed
 
-Dates for the old East Bay network: the Key System's tram routes of 1932, the track of 1916, the Key System's transbay trains, the Southern Pacific's electric trains and the East Shore and Suburban in Richmond. Also the checks made on the 1932 route list in `network-maps.md`. Researched on 27 December 2026, online only. `maps/network/` does not carry these dates yet; a later change is to move them in.
+Dates for the old East Bay network: the Key System's tram routes of 1932, the track of 1916, the Key System's transbay trains, the Southern Pacific's electric trains and the East Shore and Suburban in Richmond. Also the checks made on the 1932 route list in `network-maps.md`. Researched on 27 December 2026, online only. `maps/network/network.json` now carries the best date of each row, as its `opened` and `closed` lists.
 
 ## How to read it
 
