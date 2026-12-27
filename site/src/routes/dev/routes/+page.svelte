@@ -73,7 +73,13 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
             <p>{group.about}</p>
             <table>
                 <thead>
-                    <tr><th>{group.column}</th><th>Through</th><th>Miles</th><th>Ran</th></tr>
+                    <tr>
+                        <th scope="col">{group.column}</th><th scope="col">Through</th><th scope="col">Miles</th><th
+                            scope="col"
+                        >
+                            Ran
+                        </th>
+                    </tr>
                 </thead>
                 <tbody>
                     {#each group.routes as route (route.slug)}

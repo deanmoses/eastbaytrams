@@ -59,7 +59,7 @@ of text will use. A development page: the build leaves it out. The words are fil
         </figure>
         <table>
             <thead>
-                <tr><th>Column</th><th>Another</th><th>Number</th></tr>
+                <tr><th scope="col">Column</th><th scope="col">Another</th><th scope="col">Number</th></tr>
             </thead>
             <tbody>
                 <tr><td>A cell</td><td>Its neighbor</td><td>1,234</td></tr>

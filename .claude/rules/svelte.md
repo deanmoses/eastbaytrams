@@ -36,4 +36,5 @@ Rules for the site's components and its shared stylesheet. `site/CLAUDE.md` cove
 - **Props are an `interface Props`,** read with `$props()`. Content goes in as a `Snippet`, as `Frame.svelte` takes its `children`. Data goes down as props.
 - **Every component is in runes mode,** which `site/svelte-options.ts` sets: `export let` and `$:` are errors.
 - **Import a component from its own file,** through `#lib/` from a page and by a relative path from a neighbor. No index file that re-exports.
+- **A table's column header is `<th scope="col">` and its row header `<th scope="row">`,** holding the name alone. A date shown from the data goes through `DateInWords.svelte`.
 - **A component draws at build time.** Pages ship no JavaScript, so what a component shows must be in the HTML it renders. Code that needs the browser is behind `browser` from `$app/env`, and reaches a visitor only on a page that turns `csr` on, which `site/CLAUDE.md` covers.

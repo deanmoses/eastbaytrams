@@ -8,6 +8,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
 <script lang="ts">
     import { resolve } from '$app/paths';
     import CellNote from '#lib/blocks/CellNote.svelte';
+    import DateInWords from '#lib/blocks/DateInWords.svelte';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
@@ -38,7 +39,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     ]);
     /** The facts at the head of the page. One with nothing to say is left out. */
     const facts: Fact[] = $derived([
-        ...events.map((event) => ({ label: event.label, text: event.when })),
+        ...events.map((event) => ({ label: event.label, text: event.when, date: event.date })),
         ...(city.routes.length > 0 ? [{ label: 'Tram lines', text: String(city.routes.length) }] : []),
         ...(city.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(city.metres.tram)} miles` }] : []),
         ...(city.metres.train > 0 ? [{ label: 'Train streets', text: `${inMiles(city.metres.train)} miles` }] : []),
@@ -87,12 +88,12 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
             <h2>First and last</h2>
             <table>
                 <thead>
-                    <tr><th>Date</th><th>What</th></tr>
+                    <tr><th scope="col">Date</th><th scope="col">What</th></tr>
                 </thead>
                 <tbody>
                     {#each events as event (event.label)}
                         <tr>
-                            <th scope="row">{event.when.charAt(0).toUpperCase() + event.when.slice(1)}</th>
+                            <th scope="row"><DateInWords date={event.date} words={event.when} capital /></th>
                             <td>
                                 {event.what}
                                 <CellNote><a href={event.source.url}>{event.source.title}</a></CellNote>
@@ -111,7 +112,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                 <h3>Numbered tram routes</h3>
                 <table>
                     <thead>
-                        <tr><th>Route</th><th>Miles in {city.name}</th></tr>
+                        <tr><th scope="col">Route</th><th scope="col">Miles in {city.name}</th></tr>
                     </thead>
                     <tbody>
                         {#each numbered as route (route.heading)}
@@ -129,7 +130,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                 <h3>{numbered.length > 0 ? 'Other tram lines' : 'Tram lines'}</h3>
                 <table>
                     <thead>
-                        <tr><th>Line</th><th>Miles in {city.name}</th></tr>
+                        <tr><th scope="col">Line</th><th scope="col">Miles in {city.name}</th></tr>
                     </thead>
                     <tbody>
                         {#each others as route (route.heading)}
@@ -147,7 +148,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                 <h3>Trains</h3>
                 <table>
                     <thead>
-                        <tr><th>Line</th><th>Miles in {city.name}</th></tr>
+                        <tr><th scope="col">Line</th><th scope="col">Miles in {city.name}</th></tr>
                     </thead>
                     <tbody>
                         {#each city.trains as train (train.name)}
@@ -167,20 +168,20 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
             <h2>The streets that carried rails</h2>
             <table>
                 <thead>
-                    <tr><th>Street</th><th>Miles</th><th>What ran</th></tr>
+                    <tr><th scope="col">Street</th><th scope="col">Miles</th><th scope="col">What ran</th></tr>
                 </thead>
                 <tbody>
                     {#each city.streets as street (street.name)}
                         <tr>
-                            <th scope="row">
-                                {street.name}
-                                {#each street.formerly as old (old.name + old.where)}
-                                    <CellNote>{wasCalled(old)}</CellNote>
-                                {/each}
-                            </th>
+                            <th scope="row">{street.name}</th>
                             <td>{miles(street.metres)}</td>
                             <td>{list.format(street.kinds.map((kind) => ran[kind]))}</td>
                         </tr>
+                        {#each street.formerly as old (old.name + old.where)}
+                            <tr class="formerly">
+                                <td colspan="3">{wasCalled(old)}</td>
+                            </tr>
+                        {/each}
                     {/each}
                 </tbody>
             </table>
@@ -241,3 +242,17 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         </section>
     {/if}
 </main>
+
+<style>
+    /* A street's old name has a row of its own under the street's, so that it is no part of the street's name as a
+       screen reader says it with each cell. No rule is drawn between the two rows, and the note sits close under the
+       street. */
+    tr:has(+ .formerly) > * {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .formerly td {
+        padding-top: 0;
+    }
+</style>

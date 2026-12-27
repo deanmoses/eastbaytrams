@@ -1,6 +1,6 @@
 <!--
 @component
-The head of a plain page: a small link to where the page belongs, its title, the row of squares, and whatever the
+The head of a plain page: a small link to where the page belongs, marked up as its breadcrumb trail, its title, the row of squares, and whatever the
 page puts under them, such as a line of introduction or a list of facts.
 -->
 <script lang="ts">
@@ -20,7 +20,7 @@ page puts under them, such as a line of introduction or a list of facts.
 </script>
 
 <header>
-    <p class="above"><a href={above.href}>{above.text}</a></p>
+    <nav class="above" aria-label="Breadcrumb"><a href={above.href}>{above.text}</a></nav>
     <h1>{title}</h1>
     <Squares />
     {@render children?.()}

@@ -8,12 +8,16 @@ words, or a row of names of which some are links.
     export interface Fact {
         label: string;
         text?: string;
+        /** The date the words are of, as the data has it, such as `1938-02-01`: the words are then marked up as a date. */
+        date?: string;
         /** Names set in a row with commas between. An address is made with `resolve()`, and a name with none is not a link. */
         links?: { text: string; href: string | undefined }[];
     }
 </script>
 
 <script lang="ts">
+    import DateInWords from './DateInWords.svelte';
+
     interface Props {
         facts: Fact[];
     }
@@ -26,7 +30,7 @@ words, or a row of names of which some are links.
         <div>
             <dt>{fact.label}</dt>
             <dd>
-                {fact.text}
+                {#if fact.date === undefined}{fact.text}{:else}<DateInWords date={fact.date} words={fact.text} />{/if}
                 {#each fact.links ?? [] as link, index (link.text)}
                     {index === 0 ? '' : ', '}
                     {#if link.href === undefined}{link.text}{:else}<a href={link.href}>{link.text}</a>{/if}

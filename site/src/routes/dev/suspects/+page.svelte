@@ -85,7 +85,11 @@ lines that rest on an inference or a guess. A development page: the build leaves
 
     <table>
         <thead>
-            <tr><th>No.</th><th>What</th><th>Street</th><th>Lines</th><th>Measure</th><th>Where</th></tr>
+            <tr>
+                <th scope="col">No.</th><th scope="col">What</th><th scope="col">Street</th><th scope="col">
+                    Lines
+                </th><th scope="col">Measure</th><th scope="col">Where</th>
+            </tr>
         </thead>
         <tbody>
             {#each listed as suspect, index (index)}
@@ -109,7 +113,7 @@ lines that rest on an inference or a guess. A development page: the build leaves
     <table>
         <thead>
             <tr>
-                <th>Stretches</th>{#each bases as basis (basis)}<th>{basis}</th>{/each}
+                <th scope="col">Stretches</th>{#each bases as basis (basis)}<th scope="col">{basis}</th>{/each}
             </tr>
         </thead>
         <tbody>

@@ -51,7 +51,11 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
         <h2>The cities</h2>
         <table>
             <thead>
-                <tr><th>City</th><th>Tram lines</th><th>Miles of tram streets</th><th>Trams ran</th></tr>
+                <tr>
+                    <th scope="col">City</th><th scope="col">Tram lines</th><th scope="col">
+                        Miles of tram streets
+                    </th><th scope="col">Trams ran</th>
+                </tr>
             </thead>
             <tbody>
                 {#each data.cities as city (city.slug)}

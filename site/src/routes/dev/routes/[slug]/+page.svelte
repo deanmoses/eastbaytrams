@@ -8,6 +8,7 @@ it, under "Route pages".
 <script lang="ts">
     import { resolve } from '$app/paths';
     import CellNote from '#lib/blocks/CellNote.svelte';
+    import DateInWords from '#lib/blocks/DateInWords.svelte';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
@@ -63,7 +64,7 @@ it, under "Route pages".
               ]
             : []),
         { label: 'Run by', text: route.company },
-        ...route.span.map((fact) => ({ label: fact.label, text: fact.when })),
+        ...route.span.map((fact) => ({ label: fact.label, text: fact.when, date: fact.date })),
         ...(route.otherNames.length > 0
             ? [
                   {
@@ -120,17 +121,12 @@ it, under "Route pages".
             <h2>Along the line</h2>
             <table>
                 <thead>
-                    <tr><th>Street</th><th>Miles</th><th>Shared with</th></tr>
+                    <tr><th scope="col">Street</th><th scope="col">Miles</th><th scope="col">Shared with</th></tr>
                 </thead>
                 <tbody>
                     {#each route.streets as street (street.name)}
                         <tr>
-                            <th scope="row">
-                                {street.name}
-                                {#each street.formerly as old (old.name + old.town + old.where)}
-                                    <CellNote>{wasCalled(old)}</CellNote>
-                                {/each}
-                            </th>
+                            <th scope="row">{street.name}</th>
                             <td>{inMiles(street.metres)}</td>
                             <td>
                                 {street.shared.length > 0
@@ -138,6 +134,11 @@ it, under "Route pages".
                                     : 'No other route'}
                             </td>
                         </tr>
+                        {#each street.formerly as old (old.name + old.town + old.where)}
+                            <tr class="formerly">
+                                <td colspan="3">{wasCalled(old)}</td>
+                            </tr>
+                        {/each}
                     {/each}
                 </tbody>
             </table>
@@ -150,12 +151,12 @@ it, under "Route pages".
             <h2>Opened and closed</h2>
             <table>
                 <thead>
-                    <tr><th>Date</th><th>What</th><th>Where</th></tr>
+                    <tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Where</th></tr>
                 </thead>
                 <tbody>
                     {#each route.events as event (event.what + event.date + event.part)}
                         <tr>
-                            <th scope="row">{event.when}</th>
+                            <th scope="row"><DateInWords date={event.date} words={event.when} /></th>
                             <td>{event.did}</td>
                             <td>
                                 {event.part.charAt(0).toUpperCase() + event.part.slice(1)}
@@ -181,7 +182,7 @@ it, under "Route pages".
         <section>
             <h2>The bus on these streets now</h2>
             {#if route.buses.length > 0}
-                <ul class="buses">
+                <ul class="buses" role="list">
                     {#each route.buses as bus (bus.route)}
                         <li>
                             <b>{bus.operator} {bus.route}</b>{bus.name === '' || bus.name === bus.route
@@ -244,7 +245,7 @@ it, under "Route pages".
                     <li>
                         <a href={source.url}>{source.title}</a>, {source.maker}.
                         {kinds[source.strength]}
-                        {#if source.shows !== undefined}Shows the lines of {inWords(source.shows)}.{/if}
+                        {#if source.shows !== undefined}Shows the lines of <DateInWords date={source.shows} />.{/if}
                     </li>
                 {/each}
             </ul>
@@ -253,6 +254,18 @@ it, under "Route pages".
 </main>
 
 <style>
+    /* A street's old name has a row of its own under the street's, so that it is no part of the street's name as a
+       screen reader says it with each cell. No rule is drawn between the two rows, and the note sits close under the
+       street. */
+    tr:has(+ .formerly) > * {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .formerly td {
+        padding-top: 0;
+    }
+
     .buses {
         padding: 0;
         list-style: none;
