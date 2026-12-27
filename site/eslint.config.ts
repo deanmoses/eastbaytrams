@@ -330,9 +330,6 @@ export default defineConfig(
             // Prefers the element's tag over its class in a selector. A class says what the element is for; the tag
             // says what it happens to be.
             'svelte/consistent-selector-style': 'off',
-            // A style attribute is how a component hands a value from data to its CSS, and Svelte's `style:`
-            // writes one. The content security policy allows it.
-            'svelte/no-inline-styles': 'off',
         },
     },
     {
