@@ -22,7 +22,6 @@
   --khaki: var(--color-lettering-outline-khaki);
   --brick: var(--color-lettering-brick-square);
   --gold: var(--color-lettering-border-gold);
-  --grass: var(--color-landscape-meadow-green);
   --display: "Northbrae", Georgia, serif;
   --text: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --measure: 34rem;
@@ -82,22 +81,14 @@ h1 {
   background: linear-gradient(90deg, var(--brick) 50%, transparent 50%) 0 0 / calc(var(--size) * 2) 100% repeat-x;
 }
 
-/* The hero: a poster. The landscape fills a frame with the same double border as the plate, the lettering sits
-   in its sky, and the tram stands on grassy track at the foot. */
+/* The hero: a poster. The picture fills the foot of a frame with the same double border as the plate, and the
+   lettering sits above it and in its sky. */
 
 .hero {
   --band: clamp(8px, 1.6vw, 16px);
-  --foot: clamp(1.9rem, 4.4vw, 3.4rem);
-  /* The tram's width. The landscape and the gap under the lettering are sized from it, so the tram covers the
-     same part of the picture at every screen width. */
-  --tram: min(42rem, 74vw);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* No wider than this: on a wider frame the landscape would outgrow the tram and rise into the lettering. */
   max-width: 72rem;
   margin: clamp(0.75rem, 3vw, 2rem) auto;
   width: calc(100% - 2 * clamp(0.75rem, 3vw, 2rem));
@@ -113,60 +104,34 @@ h1 {
   border: 2px solid var(--green);
   pointer-events: none;
 }
-/* The rails, drawn here and not in the landscape so they stay under the wheels at every width. */
-.hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: var(--foot);
-  height: clamp(2px, 0.4vw, 4px);
-  background: var(--ink);
-}
 
+/* The picture is pinned to the foot of the frame at its own shape, 3 by 2. Its top edge fades into the paper, so
+   the sky carries on up behind the lettering. */
 .landscape {
   position: absolute;
   bottom: 0;
-  left: 50%;
+  left: 0;
   z-index: -1;
-  width: max(100%, calc(var(--tram) * 1.75));
+  width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  transform: translateX(-50%);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  mask-image: linear-gradient(to bottom, transparent, black 22%);
 }
-.landscape .gold { fill: var(--gold); }
-.landscape .ochre { fill: var(--color-landscape-poppy-ochre); }
-.landscape .violet { fill: var(--color-landscape-hill-violet); }
-.landscape .ridge-far { fill: color-mix(in srgb, var(--color-landscape-hill-violet) 50%, var(--paper)); }
-.landscape .cream { fill: var(--color-livery-car-cream); }
-.landscape .tile { fill: var(--color-landscape-tile-red); }
-.landscape .green { fill: var(--green); }
-.landscape .bay { fill: var(--color-landscape-bay-blue); }
-.landscape .meadow { fill: var(--grass); }
-.landscape .ripple { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
-.landscape .haze-far { opacity: 0.3; }
-.landscape .haze-near { opacity: 0.6; }
-.landscape .sun-ring { opacity: 0.3; }
 
 .title {
-  padding: clamp(1.9rem, 4.5vw, 3rem) 1.25rem 0;
-  /* The gap below the lettering is where the hills and the Campanile show. */
-  margin-bottom: calc(var(--tram) * 0.29);
+  /* The space under the lettering is the part of the picture below its sky. Padding in percent is measured from
+     the frame's width, as the picture's height is, so the lettering always ends where the rooftops begin. */
+  padding: clamp(1.6rem, 4vw, 2.6rem) 1.25rem 45%;
   text-align: center;
 }
-.hero h1 { font-size: clamp(3rem, 13vw, 7.5rem); }
-.hero .squares { margin: 1.1rem auto; }
+.hero h1 { font-size: clamp(3rem, 13vw, 6.5rem); }
+.hero .squares { margin: 1rem auto; }
 
-.tram {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: var(--tram);
-  height: auto;
-  /* The file holds a front and a side view. The src crops to the side view,
-     and this ratio must match that crop, or the front view shows at the edge. */
-  aspect-ratio: 1100 / 326;
-  margin: auto 0 var(--foot);
+/* On a phone the picture is square, cropped to its middle, so the tram stays large. */
+@media (max-width: 40rem) {
+  .landscape { aspect-ratio: 1; }
+  .title { padding-bottom: 62%; }
 }
 
 /* Text */
