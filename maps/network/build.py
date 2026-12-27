@@ -53,6 +53,9 @@ MERGE, WIDEST = 35, 45
 SETTLE = 25
 # Two pieces of one street whose ends come this close, in metres, are one street: the ends are one junction.
 TOUCH = 20
+# A roadway left out for no more than this many metres is put back, and its twin left out instead, when leaving
+# it out cuts the street in two: it was the way through, and the twin a slip beside it.
+SLIP = 200
 
 M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
@@ -162,6 +165,9 @@ def one_roadway(stretches, crossed):
     is dropped: the roadways are told apart by following each straight on from block to block, and of each
     pair of roadways the one that meets fewer other streets goes, or the shorter if they meet as many.
     `crossed` is the set of junctions that some other street here also touches.
+
+    Returns the stretches kept, and what the roadway left out leaves hanging: a dict from each of its junctions
+    that a kept stretch still comes to, to the junctions of the roadway kept beside it. one_junction() joins them.
     """
     lines = [[xy_m(p) for p in points] for _, _, points in stretches]
     # Every stretch cut into samples about 15 m apart: (x, y, heading), found again through a grid of 50 m cells.
@@ -203,7 +209,7 @@ def one_roadway(stretches, crossed):
                 twins.setdefault(i, set()).add(j)
                 twins.setdefault(j, set()).add(i)
     if not twins:
-        return stretches
+        return stretches, {}
     # Which stretches carry straight on from which, at a junction they share.
     at = {}
     for i in twins:
@@ -239,10 +245,54 @@ def one_roadway(stretches, crossed):
         worth[key] = (met, length + sum(math.dist(p, q) for p, q in zip(lines[i], lines[i][1:])))
     score = {key: (len(met), length, -key[1]) for key, (met, length) in worth.items()}
     dropped = {i for i, (group, s) in side.items() if score[(group, s)] < score.get((group, 1 - s), (-1,))}
-    return [stretch for i, stretch in enumerate(stretches) if i not in dropped]
+
+    def pieces(out):
+        """How many pieces the street is in without the stretches in `out`."""
+        piece = {}
+        for i, (a, b, _) in enumerate(stretches):
+            if i not in out:
+                piece.setdefault(a, [a])
+                piece.setdefault(b, [b])
+                if piece[a] is not piece[b]:
+                    piece[a] += piece[b]
+                    for node in piece[a]:
+                        piece[node] = piece[a]
+        return len({id(nodes) for nodes in piece.values()})
+
+    # Where leaving a short run of roadway out cut the street in two, its twin goes instead: the twin was a slip
+    # beside the street, or the short roadway of a wide junction, and not the way through. A run is the stretches
+    # left out that join end to end at junctions nothing kept comes to.
+    stays = {node for i, (a, b, _) in enumerate(stretches) if i not in dropped for node in (a, b)}
+    run = {i: [i] for i in dropped}
+    ends = {}
+    for i in sorted(dropped):
+        for node in stretches[i][:2]:
+            j = ends.setdefault(node, i)
+            if node not in stays and run[i] is not run[j]:
+                run[i] += run[j]
+                for k in run[i]:
+                    run[k] = run[i]
+    for i in sorted(dropped):
+        back = set(run[i])
+        if run[i][0] != i or not back <= dropped:
+            continue  # counted with another stretch of its run, or put back since
+        if sum(math.dist(p, q) for k in back for p, q in zip(lines[k], lines[k][1:])) > SLIP:
+            continue
+        swapped = (dropped - back) | {j for k in back for j in twins[k] if j not in dropped}
+        if pieces(swapped) < pieces(dropped):
+            dropped = swapped
+    kept = [stretch for i, stretch in enumerate(stretches) if i not in dropped]
+    stays = {node for a, b, _ in kept for node in (a, b)}
+    hanging = {}
+    for i in sorted(dropped):
+        beside = {node for j in twins[i] if j not in dropped for node in stretches[j][:2]}
+        for node in stretches[i][:2]:
+            if node in stays and node not in beside:
+                hanging.setdefault(node, set()).update(beside)
+    return kept, hanging
 
 
-def one_junction(streets, touched):
+def one_junction(streets, touched, hanging):
     """Which junction each of the Census's points belongs to: a dict from every point's id to its junction's,
     and a dict from every point's id to where it is.
 
@@ -250,7 +300,7 @@ def one_junction(streets, touched):
     wider than WIDEST. A junction takes the id and the place of its point that the most streets here touch.
     """
     at, short = {}, []
-    for stretches in streets.values():
+    for name, stretches in streets.items():
         for a, b, points in stretches:
             at[a], at[b] = tuple(points[0]), tuple(points[-1])
             length = sum(metres(p, q) for p, q in itertools.pairwise(points))
@@ -271,6 +321,12 @@ def one_junction(streets, touched):
             for b in nodes[i + 1 :]:
                 if piece[a] is not piece[b] and metres(at[a], at[b]) <= TOUCH:
                     short.append((metres(at[a], at[b]), a, b))
+        # So is a junction that a left-out roadway leaves hanging, to the nearest junction of the roadway kept
+        # in its place, which lies up to a roadway's width away.
+        for a, kept in sorted(hanging[name].items()):
+            reach = min(((metres(at[a], at[b]), a, b) for b in kept if b in piece), default=(math.inf,))
+            if reach[0] <= TWIN_TO and piece[a] is not piece[reach[2]]:
+                short.append(reach)
     group = {node: [node] for node in at}
     for _, a, b in sorted(short):
         if group[a] is not group[b] and all(metres(at[p], at[q]) <= WIDEST for p in group[a] for q in group[b]):
@@ -334,8 +390,9 @@ class Streets:
                 touched.setdefault(a, set()).add(name)
                 touched.setdefault(b, set()).add(name)
         crossed = {node for node, names in touched.items() if len(names) > 1}
-        kept = {name: one_roadway(stretches, crossed) for name, stretches in data.items()}
-        one, at = one_junction(kept, touched)
+        roadways = {name: one_roadway(stretches, crossed) for name, stretches in data.items()}
+        kept = {name: stretches for name, (stretches, _) in roadways.items()}
+        one, at = one_junction(kept, touched, {name: hanging for name, (_, hanging) in roadways.items()})
         self.where = crossings(kept, one, at)
         for name, stretches in kept.items():
             links = self.links.setdefault(name, {})
@@ -386,8 +443,10 @@ class Streets:
                     if d <= GAP and d < closest.get(key, (math.inf,))[0]:
                         closest[key] = (d, a, b)
         for d, a, b in closest.values():
-            links[a].append((b, d, [list(self.where[a]), list(self.where[b])]))
-            links[b].append((a, d, [list(self.where[b]), list(self.where[a])]))
+            # A gap counts as a little longer than it is, so that a run which could as well go by a street
+            # that is drawn there takes the street.
+            links[a].append((b, d * 1.1, [list(self.where[a]), list(self.where[b])]))
+            links[b].append((a, d * 1.1, [list(self.where[b]), list(self.where[a])]))
 
     def along(self, street, start):
         """Shortest way from one junction to every other, staying on one street."""
