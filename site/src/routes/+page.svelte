@@ -5,6 +5,7 @@ a search engine and a link preview read, which "Search engines and shared links"
 -->
 <script lang="ts">
     import Hero from '#lib/blocks/Hero.svelte';
+    import { structuredDataTag } from '#lib/structured-data.ts';
     // The widths the build writes the picture at, in px. The file itself is 1536 wide.
     import tramOnStreet from '#lib/pictures/tram-on-street.webp?w=1536;1152;768;540&enhanced';
 
@@ -32,9 +33,6 @@ a search engine and a link preview read, which "Search engines and shared links"
             },
         ],
     };
-    // A "<" inside the data must not be able to end the script element.
-    // eslint-disable-next-line no-useless-escape -- written whole, the closing tag would end this script block
-    const structuredDataTag = `<script type="application/ld+json">${JSON.stringify(structuredData).replaceAll('<', '\\u003c')}<\/script>`;
 </script>
 
 <svelte:head>
@@ -63,8 +61,8 @@ a search engine and a link preview read, which "Search engines and shared links"
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -- the data is written above, in this file, and its "<" are escaped -->
-    {@html structuredDataTag}
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -- the data is written above, in this file, and structuredDataTag() escapes its "<" -->
+    {@html structuredDataTag(structuredData)}
 </svelte:head>
 
 <Hero
@@ -114,11 +112,7 @@ a search engine and a link preview read, which "Search engines and shared links"
         font-family: var(--display);
         font-weight: 700;
         line-height: var(--leading-display);
-
-        /* The letters shrink on the narrowest phones, so the lines break as they do
-		   at 375px. At a fixed size, a two-word name was left alone on a line. */
-        /* stylelint-disable-next-line declaration-property-value-disallowed-list -- the scale's size, capped by the window's width */
-        font-size: min(var(--size-lead), 5.2vw);
+        font-size: var(--size-roll);
         letter-spacing: var(--tracking-display);
         color: var(--brick);
         text-wrap: balance;

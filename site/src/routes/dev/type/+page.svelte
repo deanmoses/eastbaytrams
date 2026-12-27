@@ -4,7 +4,7 @@ A specimen of what src/style.css gives every page: the type sizes, the spaces, a
 of text will use. A development page: the build leaves it out. The words are filler.
 -->
 <script lang="ts">
-    const sizes = ['small', 'body', 'lead', 'heading', 'kicker', 'motto', 'title', 'title-plate'];
+    const sizes = ['small', 'body', 'lead', 'heading', 'roll', 'kicker', 'motto', 'title', 'title-plate'];
     const spaces = ['2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', 'section'];
 </script>
 
@@ -98,6 +98,10 @@ of text will use. A development page: the build leaves it out. The words are fil
         font-size: var(--size-heading);
     }
 
+    .roll {
+        font-size: var(--size-roll);
+    }
+
     .kicker {
         font-size: var(--size-kicker);
     }
@@ -116,6 +120,7 @@ of text will use. A development page: the build leaves it out. The words are fil
 
     .lead,
     .heading,
+    .roll,
     .kicker,
     .motto,
     .title,

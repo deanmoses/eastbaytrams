@@ -57,6 +57,10 @@
     --size-lead: clamp(1.25rem, 4vw, 1.6rem);
     --size-heading: clamp(1.6rem, 5.2vw, 2.4rem);
 
+    /* The front page's roll of towns: the lead size, with letters that shrink on the narrowest phones, so the lines
+       break as they do at 375px. At a fixed size, a two-word name was left alone on a line. */
+    --size-roll: min(var(--size-lead), 5.2vw);
+
     /* Type sizes for the title lettering, which is sized to its frame, not to the text. */
     --size-kicker: clamp(1rem, 3vw, 1.75rem);
     --size-motto: clamp(0.95rem, 2.6vw, 1.5rem);
