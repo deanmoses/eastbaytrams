@@ -1,0 +1,1679 @@
+{
+  "about": {
+    "what": "A second, independent reading of two old maps: every street in Albany, Berkeley, Emeryville, Piedmont and Oakland as far east as Fruitvale Avenue on which they show rails. It exists to be compared, street by street, with the track list in maps/network/, which another session read from the same two maps.",
+    "blind": "Read without sight of maps/network/, maps/buses/, site/, data/, the research notes on the old network, or their git history. Nothing here was filled in from knowledge of the Key System: streets were named from the maps' lettering and from where today's streets lie, and where a line's kind could not be seen on a map the note says it is assumed.",
+    "read": "2026-12-27, by one Claude session, from tiles cut at full size and enlarged two to three and a half times.",
+    "maps": {
+      "1916": "San Francisco-Oakland Terminal Railways system map, April 6th 1916, as a 1917 blueprint with municipal boundaries drawn over it. It has no legend. A street with company track is drawn through as a double line broken at each cross street, and each cross street is a short lettered stub: a ladder. Trams and Key Route trains are drawn alike. A plain single line is another company's railroad, some lettered S.P.Co, W.P.Co or O.A.&E. Dotted double lines I took for planned or lifted track and left out. Heavy dash-dot lines, heavy solid lines and the large lettering are the 1917 boundaries.",
+      "1911": "Map of Oakland and Vicinity, Gibbs & Hill, July 1911. Its legend: red is Oakland Traction Company (trams), orange is the San Francisco, Oakland & San Jose Consolidated Railway (Key Route trains), dashed is proposed, green is East Shore & Suburban. Southern Pacific and Santa Fe lines are thin black. It is small and schematic and letters few streets, so a stretch is marked 1911 when a line of the right color lies in that place, which is a coarser test than the 1916 ladder."
+    },
+    "fields": {
+      "street": "Today's name. null for a stretch I could not put on a named street, with the place in 'where'.",
+      "lettered": "What the map calls the street, where that differs from today's name or is the only name read.",
+      "kind": "tram, key (Key Route train) or sp (Southern Pacific). Key is given only where the 1911 map colors the line orange. The 1916 map cannot tell a tram from a Key train, and neither map tells a Southern Pacific electric line from a steam one, so every sp stretch is a single line that runs in a street and may be steam.",
+      "map": "The maps I saw the stretch on, each read for itself.",
+      "confidence": "read: the line and the street's name are both legible. inferred: the line is clear and the street was worked out from its cross streets or neighbors. guessed: hard to make out."
+    },
+    "limits": [
+      "Stretch ends are junctions and named cross streets, not surveyed points. Where two lines meet under a boundary line or large lettering the meeting street is approximate.",
+      "Downtown Oakland, West Oakland and the grid east of Lake Merritt are drawn so close on the 1916 map that ladders on neighboring streets merge into a grid; there the list is by whole street and mostly guessed, and some cross links are surely missing.",
+      "South of the university a boundary line was drawn along Ellsworth Street and a block south of Dwight Way, hiding what lies under it.",
+      "The junctions of Adeline Street with Grove, Alcatraz, the Sacramento Street line and Stanford Avenue, and of Shattuck with Telegraph, could not be untangled.",
+      "On the 1911 map minor street names are not legible, and several red lines in Berkeley and Piedmont could not be put on a street."
+    ],
+    "left_out": [
+      "Richmond, Alameda, the ferry piers, and everything east of Fruitvale Avenue.",
+      "Steam railroads: the Southern Pacific main line along the shore and through East Oakland, the Santa Fe line through Albany, Berkeley and Emeryville, and the Western Pacific.",
+      "The single line lettered O.A.&E. that comes over the hills, down Shafter Avenue and on toward 40th Street: an electric railroad that is none of the three kinds.",
+      "Dotted lines on the 1916 map: from Hopkins and McGee to the Sacramento Street line; a double line a block north of 40th Street from Adeline toward Telegraph; a curve from Broadway to Pleasant Valley; a line across Piedmont from Pleasant Valley by Jerome Avenue and Carlston Avenue eastward.",
+      "Dashed, proposed lines on the 1911 map.",
+      "A heavy solid line with ticks through Emeryville, lettered with street numbers 63rd to 45th and Stanford, which I took for the town boundary; it could be track."
+    ]
+  },
+  "stretches": [
+    {
+      "street": "Arlington Avenue",
+      "from": "end of track near Boynton Avenue",
+      "to": "The Circle (Marin Avenue)",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "'END OF TRACK' is lettered at a knot of streets by Boynton Avenue and Coventry Road. Cross stubs Nottingham, San Luis Road, Mendocino Avenue. The street's own name is lettered upside down at the circle and I could not be sure of it. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Marin Avenue",
+      "from": "The Circle",
+      "to": "The Alameda",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "A short double line down from the circle to the line on The Alameda; Monterey Avenue is lettered beyond it. Could be a street drawn through, not track. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "The Alameda",
+      "from": "end of track near San Rafael Avenue",
+      "to": "Solano Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "'END OF TRACK' lettered at the north end. Cross stubs Tacoma, San Pedro, Catalina. The line's own street is not lettered; I took it for The Alameda because south of Solano it crosses Los Angeles and Marin. North of Solano it may be another street. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "The Alameda",
+      "from": "Solano Avenue",
+      "to": "Hopkins Street",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Cross stubs Los Angeles, Marin, then El Dorado and Napa. Ends at the junction with Hopkins, Sutter and Grove. A heavy 1917 boundary line runs beside it. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Sutter Street",
+      "from": "The Circle",
+      "to": "Hopkins Street",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "A double line south-east from the circle to the Hopkins junction, half hidden under the lettering '1908'. A single line (another railroad, see the Shattuck Avenue sp stretch) leaves it near Milvia Street, so this may be that railroad's track and not the company's. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Hopkins Street",
+      "from": "Sutter Street and The Alameda",
+      "to": "McGee Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "read",
+      "note": "Lettered. Cross stubs Josephine, Grant. Beyond McGee dotted lines run on to the Sacramento Street line and to the California Street single line; I read dotted as planned or lifted track and left it out. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Euclid Avenue",
+      "from": "end of track near Regal Road",
+      "to": "Rose Street",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "A thin winding double line north of Rose, with stubs Martinez? and Keith Avenue and a loop near Spruce. 'END' is lettered at Regal Road. The name Euclid is lettered only south of Rose. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Euclid Avenue",
+      "from": "Rose Street",
+      "to": "Hearst Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "read",
+      "note": "Lettered. Cross stubs Rose, Vine, Buena Vista Way, Cedar, Hilgard, Virginia, Le Conte, Ridge Road, Hearst. The 1911 map has a red line in about this place but no name. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Hearst Avenue",
+      "from": "Euclid Avenue",
+      "to": "Oxford Street",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Cross stubs Scenic, Le Conte, Arch, Bushnell Place. Name taken from the Euclid stub. It may run one block further to Shattuck. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Spruce Street",
+      "from": "end of track near Arch Street",
+      "to": "Rose Street",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "read",
+      "note": "Lettered. 'END OF TRACK' is lettered beside a heavy boundary line at the north end, about Arch or Keith. Cross stubs Summer, Glen?. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Oxford Street",
+      "from": "Rose Street",
+      "to": "Hearst Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "read",
+      "note": "Lettered OXFORD; the Spruce Street line runs straight into it. Where Spruce becomes Oxford is my guess. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Martin Luther King Jr. Way",
+      "from": "Hopkins Street",
+      "to": "University Avenue",
+      "lettered": "GROVE ST",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Cross stubs Berryman, Rose, Vine, Cedar, Virginia, Francisco, Delaware, Hearst, Berkeley Way. Red and lettered GROVE on 1911."
+    },
+    {
+      "street": "Martin Luther King Jr. Way",
+      "from": "University Avenue",
+      "to": "Dwight Way",
+      "lettered": "GROVE ST",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "The ladder runs on; no name on this part on the 1916 map."
+    },
+    {
+      "street": "Martin Luther King Jr. Way",
+      "from": "Dwight Way",
+      "to": "Adeline Street",
+      "lettered": "GROVE ST",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Cross stubs Derby, Stuart. Reaches the Adeline line about Alcatraz or Woolsey; the junction is under boundary lines."
+    },
+    {
+      "street": "Martin Luther King Jr. Way",
+      "from": "Adeline Street",
+      "to": "40th Street",
+      "lettered": "GROVE ST",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "A long ladder with stubs 59th, 58th, Aileen, then 47th down to 41st. I took it for Grove from its place between Adeline and Telegraph; no name read on 1916. Lettered GROVE ST on 1911."
+    },
+    {
+      "street": "Martin Luther King Jr. Way",
+      "from": "40th Street",
+      "to": "San Pablo Avenue",
+      "lettered": "GROVE ST",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs 38th down to 22nd. Meets San Pablo Avenue downtown about 17th Street."
+    },
+    {
+      "street": "Sacramento Street",
+      "from": "Hopkins Street",
+      "to": "University Avenue",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered. The north end is unclear: the ladder starts about Rose or Ada Street and only dotted lines reach Hopkins and McGee. Orange (Key) on 1911, which carries it further north."
+    },
+    {
+      "street": "Sacramento Street",
+      "from": "University Avenue",
+      "to": "Dwight Way",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered. Orange on 1911."
+    },
+    {
+      "street": "Sacramento Street",
+      "from": "Dwight Way",
+      "to": "Adeline Street",
+      "lettered": "LOWELL",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "South of Dwight the ladder is lettered LOWELL, with stubs Julia and Tyler; it then runs as a heavy line with close ticks to meet the Adeline line just north of Stanford Avenue. Part of this may be a right of way beside Sacramento or along Lowell Street, not Sacramento Street itself."
+    },
+    {
+      "street": "San Pablo Avenue",
+      "from": "north edge of Albany",
+      "to": "Solano Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered on both maps. Stubs Portland, Washington. The line runs on north to Richmond, outside the area."
+    },
+    {
+      "street": "San Pablo Avenue",
+      "from": "Solano Avenue",
+      "to": "University Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs Marin, Dartmouth, Harrison, Gilman, Camelia, Page, Jones, Cedar, Virginia, Delaware, Francisco. The map letters MAIN where the Solano single line crosses."
+    },
+    {
+      "street": "San Pablo Avenue",
+      "from": "University Avenue",
+      "to": "Dwight Way",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs Addison, Allston, Bancroft, Chaucer?, Channing."
+    },
+    {
+      "street": "San Pablo Avenue",
+      "from": "Dwight Way",
+      "to": "Alcatraz Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs Blake, Parker, Carlton, Pelton?, Ward, Oregon, Russell, then a stain, Carrison, Haskell, Prince, Irving."
+    },
+    {
+      "street": "San Pablo Avenue",
+      "from": "Alcatraz Avenue",
+      "to": "40th Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs 67th down to 53rd, Stanford, 45th, 43rd, 41st."
+    },
+    {
+      "street": "San Pablo Avenue",
+      "from": "40th Street",
+      "to": "Broadway",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs 33rd, Brockhurst, 32nd down to 22nd. Ends at Broadway and 14th."
+    },
+    {
+      "street": "University Avenue",
+      "from": "end of track at Third Street",
+      "to": "San Pablo Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "'END OF TRACK' lettered at 3rd. Numbered stubs 3 to 8 and 10; a single line crosses at 9th. Lettered UNIVERSITY on 1911."
+    },
+    {
+      "street": "University Avenue",
+      "from": "San Pablo Avenue",
+      "to": "Sacramento Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered. Stubs Curtis, Bonar, West, Franklin, Acton, Short."
+    },
+    {
+      "street": "University Avenue",
+      "from": "Sacramento Street",
+      "to": "Shattuck Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "The ladder runs on north-east past California, McGee and Grant to Grove and Shattuck; its end at Shattuck is crowded and I could not see it cleanly."
+    },
+    {
+      "street": "Sixth Street",
+      "from": "University Avenue",
+      "to": "Dwight Way",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Addison, Allston, Bancroft, Chaucer, Channing. The street number is hard to read on 1916; 1911 letters '6 ST' on a red line here."
+    },
+    {
+      "street": "Dwight Way",
+      "from": "Sixth Street",
+      "to": "San Pablo Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Numbered stubs 7 to 10. DWIGHT is lettered on the ladder near San Pablo. On 1911 a red line climbs from 6th Street in this place, unnamed."
+    },
+    {
+      "street": "Dwight Way",
+      "from": "San Pablo Avenue",
+      "to": "Sacramento Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Browning, Bonar, West, Valley, Acton, Edwards, Spaulding."
+    },
+    {
+      "street": "Dwight Way",
+      "from": "Sacramento Street",
+      "to": "Shattuck Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs California (single line), Jefferson, McGee, Roosevelt, Grant, McKinley, Grove, Milvia."
+    },
+    {
+      "street": "Dwight Way",
+      "from": "Shattuck Avenue",
+      "to": "Telegraph Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "A heavy 1917 boundary line runs a block south and joins it in places, so the ladder is hard to follow here."
+    },
+    {
+      "street": "Dwight Way",
+      "from": "Telegraph Avenue",
+      "to": "College Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Regent, Hillegass, Benvenue are lettered across the boundary line. It could be Parker Street, a block south, under the boundary."
+    },
+    {
+      "street": "Bancroft Way",
+      "from": "Shattuck Avenue",
+      "to": "Telegraph Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Fulton, Atherton, Ellsworth, Chapel?, Dana. Name taken from the Shattuck and College stubs. 1911 letters BANCROFT WAY beside a short red line near here."
+    },
+    {
+      "street": "Bancroft Way",
+      "from": "Telegraph Avenue",
+      "to": "College Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Union, Barrow, Bowditch."
+    },
+    {
+      "street": "College Avenue",
+      "from": "Bancroft Way",
+      "to": "Dwight Way",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered. Stubs Durant, Channing, Haste. A red line on 1911, unnamed."
+    },
+    {
+      "street": "College Avenue",
+      "from": "Dwight Way",
+      "to": "Russell Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs Parker, Derby, Forest, Garber, Stuart. Boundary dashes lie on it between Dwight and Derby."
+    },
+    {
+      "street": "College Avenue",
+      "from": "Russell Street",
+      "to": "Alcatraz Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs Webster, Prince, Woolsey. No Ashby stub read."
+    },
+    {
+      "street": "College Avenue",
+      "from": "Alcatraz Avenue",
+      "to": "Broadway",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Under boundary dashes. Stubs Florio, Harwood, Chabot, Birch Court, Shafter, Keith, Ocean View Drive, Lawton, Taft, Kales, Manila, Bryant."
+    },
+    {
+      "street": "Telegraph Avenue",
+      "from": "Bancroft Way",
+      "to": "Dwight Way",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Durant, Channing, Haste. The name is lettered further south."
+    },
+    {
+      "street": "Telegraph Avenue",
+      "from": "Dwight Way",
+      "to": "Alcatraz Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered TELEG.. Stubs Ward, Oregon and others not read."
+    },
+    {
+      "street": "Telegraph Avenue",
+      "from": "Alcatraz Avenue",
+      "to": "Claremont Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs 62nd?, 61st, 60th, Rose, 59th, 58th."
+    },
+    {
+      "street": "Telegraph Avenue",
+      "from": "Claremont Avenue",
+      "to": "40th Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "The Shattuck ladder closes on it about 47th to 45th. Stubs 49th, 48th, 45th."
+    },
+    {
+      "street": "Telegraph Avenue",
+      "from": "40th Street",
+      "to": "Broadway",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered TELEGRAPH AVE on 1911. Ends at Broadway about 16th."
+    },
+    {
+      "street": "Shattuck Avenue",
+      "from": "University Avenue",
+      "to": "Dwight Way",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs Center, Allston, Kittredge, Bancroft, Durant, Channing, Haste. Orange on 1911. The north end may be Hearst, not University."
+    },
+    {
+      "street": "Shattuck Avenue",
+      "from": "Dwight Way",
+      "to": "Adeline Street",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "The Adeline curve leaves Shattuck a block or two south of Dwight; I could not fix the street."
+    },
+    {
+      "street": "Shattuck Avenue",
+      "from": "Adeline Street",
+      "to": "Ashby Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "The ladder keeps straight on after Adeline leaves. Stubs Parker, Carlton, Derby. Lettered SHATTUCK. Kind assumed."
+    },
+    {
+      "street": "Shattuck Avenue",
+      "from": "Ashby Avenue",
+      "to": "Alcatraz Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "read",
+      "note": "Stubs Essex, Prince, Woolsey, 66th, Fairview, 65th. Kind assumed."
+    },
+    {
+      "street": "Shattuck Avenue",
+      "from": "Alcatraz Avenue",
+      "to": "Telegraph Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs 63rd, 61st, 59th, 58th. Where it meets Telegraph (about 47th to 45th) is crowded. Kind assumed."
+    },
+    {
+      "street": "Adeline Street",
+      "from": "Shattuck Avenue",
+      "to": "Ashby Avenue",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "A double curve south from Shattuck. Orange on 1911, unnamed."
+    },
+    {
+      "street": "Adeline Street",
+      "from": "Ashby Avenue",
+      "to": "Alcatraz Avenue",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Junctions with Grove and Alcatraz lie under boundary lines."
+    },
+    {
+      "street": "Adeline Street",
+      "from": "Alcatraz Avenue",
+      "to": "Stanford Avenue",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "The Sacramento Street line and a single line (see Stanford Avenue) meet it at the south end."
+    },
+    {
+      "street": "Adeline Street",
+      "from": "Stanford Avenue",
+      "to": "San Pablo Avenue",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "A heavy line with close ticks, stubs 57th, Aileen, 56th down to 41st. Could be a right of way beside the street."
+    },
+    {
+      "street": "40th Street",
+      "from": "San Pablo Avenue",
+      "to": "the bay shore",
+      "lettered": "YERBA BUENA AVE",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "The main line to the Key pier. The pier itself is left out."
+    },
+    {
+      "street": "40th Street",
+      "from": "San Pablo Avenue",
+      "to": "Telegraph Avenue",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Ladder north-east from the San Pablo junction. Orange and lettered KEY ROUTE on 1911."
+    },
+    {
+      "street": "40th Street",
+      "from": "Telegraph Avenue",
+      "to": "Broadway",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Clarke, Ruby, Webster, Opal."
+    },
+    {
+      "street": "41st Street",
+      "from": "Broadway",
+      "to": "Piedmont Avenue",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "A short ladder lettered 41st St. On 1911 the orange line ends about Piedmont Avenue and goes on dashed, as planned."
+    },
+    {
+      "street": "Ashby Avenue",
+      "from": "Adeline Street",
+      "to": "Shattuck Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "ASHBY lettered beside the ladder on 1916; 1911 letters ASHBY beside a red line near here. "
+    },
+    {
+      "street": "Ashby Avenue",
+      "from": "Shattuck Avenue",
+      "to": "Ellsworth Street",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Wheeler, Fulton. The ladder seems to stop at the single line on Ellsworth. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Ashby Avenue",
+      "from": "Martin Luther King Jr. Way",
+      "to": "Adeline Street",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "Labels Otis, Harper, Ellis, King lie west of Adeline as if they were stubs of this line; the ladder itself is not clear. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Alcatraz Avenue",
+      "from": "College Avenue",
+      "to": "Telegraph Avenue",
+      "kind": "tram",
+      "map": [
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Red and lettered ALCATRAZ AVE on 1911. I did not find this part on 1916."
+    },
+    {
+      "street": "Alcatraz Avenue",
+      "from": "Telegraph Avenue",
+      "to": "Shattuck Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "ALCATRAZ lettered beside the ladder on 1916; stub Racine."
+    },
+    {
+      "street": "Alcatraz Avenue",
+      "from": "Shattuck Avenue",
+      "to": "Adeline Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Its west end at Adeline is under boundary lines; it may go on toward San Pablo, where there is an Alcatraz stub."
+    },
+    {
+      "street": "Russell Street",
+      "from": "College Avenue",
+      "to": "Claremont Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "A ladder east from College with stubs Cherry, Piedmont?, Kelsey, Pine. RUSSELL is lettered beside it as a College stub; it could be Ashby. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Claremont Avenue",
+      "from": "Russell Street",
+      "to": "Telegraph Avenue",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered. Stubs Ashby, Forest, Martin, Hudson, Hardy, Miranda, Clifton. Orange on 1911, which starts it at the Claremont Hotel, north of Russell."
+    },
+    {
+      "street": "55th Street",
+      "from": "Telegraph Avenue",
+      "to": "Adeline Street",
+      "kind": "key",
+      "map": [
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Orange and lettered '55 ST' on 1911. On 1916 there is a faint double curve about here that I could not follow."
+    },
+    {
+      "street": "Broadway Terrace",
+      "from": "end of track just past Bellevue Avenue",
+      "to": "Broadway",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "'END OF TRACK' lettered. A thin winding double line; stubs Bellevue, Edith, McAdam?, Prospect Drive. Red on 1911, which letters GRAND AVE beside it."
+    },
+    {
+      "street": "Broadway",
+      "from": "Broadway Terrace",
+      "to": "College Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered BROADWAY. Where Terrace ends and Broadway begins is my guess."
+    },
+    {
+      "street": "Broadway",
+      "from": "College Avenue",
+      "to": "40th Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs 49th, 45th, McAdam, Whitmore, Mather, John, Garnet, Ridgeway, 41st. A dotted double curve leaves it about Whitmore toward Pleasant Valley."
+    },
+    {
+      "street": "Broadway",
+      "from": "40th Street",
+      "to": "14th Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs Moss, 38th, 34th and numbered streets. Lettered on 1911."
+    },
+    {
+      "street": "Broadway",
+      "from": "14th Street",
+      "to": "First Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Downtown the map is a tight grid under the lettering OAKLAND; the foot of Broadway is lettered."
+    },
+    {
+      "street": "Piedmont Avenue",
+      "from": "Pleasant Valley Avenue",
+      "to": "41st Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered PIEDMONT. Stubs Echo, Entrada, Linda, Eleth?, Glen, Monte Vista."
+    },
+    {
+      "street": "Piedmont Avenue",
+      "from": "41st Street",
+      "to": "Broadway",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs Rio Vista, Laurel, Moss, Warren, Westall, Napier, Pearl, Croxton, Randwick, Brook."
+    },
+    {
+      "street": "Pleasant Valley Avenue",
+      "from": "Broadway",
+      "to": "Piedmont Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "A ladder under a heavy boundary line; a dotted curve joins it to Broadway. I could not tell how much is solid. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Moraga Avenue",
+      "from": "Piedmont Avenue",
+      "to": "Highland Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered. Stubs Monticello, Estrella, Ramona, Blair, Bonita, Hillside, Dracena, Park Way, Ricardo, York Drive, Manor Drive. A red line on 1911, unnamed."
+    },
+    {
+      "street": "Highland Avenue",
+      "from": "Moraga Avenue",
+      "to": "Oakland Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered. Stubs Park Way, Pala, Dorchester?."
+    },
+    {
+      "street": "Highland Avenue",
+      "from": "Oakland Avenue",
+      "to": "end of track near Crocker Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Craig, Sierra, Sheridan, Lincoln. 'END OF TRACK' is lettered between Wildwood and Crocker; the last bends may be on Sheridan or Wildwood."
+    },
+    {
+      "street": "Linda Avenue",
+      "from": "Piedmont Avenue",
+      "to": "Oakland Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "A double line east from Piedmont Avenue; stubs Kingston, Lake. A red line on 1911 in about this place."
+    },
+    {
+      "street": "Oakland Avenue",
+      "from": "Jerome Avenue",
+      "to": "Linda Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered OAKLAND AVE. A dotted line (planned) crosses at Jerome. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Oakland Avenue",
+      "from": "Linda Avenue",
+      "to": "Harrison Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Santa Rosa, Moss, Santa Clara, Perry. Red on 1911, unnamed."
+    },
+    {
+      "street": "Harrison Street",
+      "from": "Oakland Avenue",
+      "to": "20th Street",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "A heavy block of line and boundary beside the lake's west arm."
+    },
+    {
+      "street": null,
+      "where": "curving street from Oakland Avenue at Jerome Avenue, past Dale Avenue and Arbor Drive, down to Grand Avenue at Wildwood Avenue",
+      "from": "Oakland Avenue at Jerome Avenue",
+      "to": "Grand Avenue at Wildwood Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "A curving double line with stubs Jerome, Dale, Arbor Drive. I do not know the street. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Grand Avenue",
+      "from": "Wildwood Avenue",
+      "to": "Lake Park Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Grafton?, Weldon, Prince, Cottage, Sunnyslope, Mariposa, Santa Rosa, Elwood."
+    },
+    {
+      "street": "Grand Avenue",
+      "from": "Lake Park Avenue",
+      "to": "Harrison Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered GRAND on both maps. Stubs Euclid, Bellevue, Staten, Perkins, Lee, Lenox, Park View Terrace, Montecito."
+    },
+    {
+      "street": "Grand Avenue",
+      "from": "Harrison Street",
+      "to": "Broadway",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Crowded with boundary lines."
+    },
+    {
+      "street": "Lakeshore Avenue",
+      "from": "Lake Park Avenue",
+      "to": "Mandana Boulevard",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Cottage, Prince, Weldon, Kenmore, Rosal. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Lakeshore Avenue",
+      "from": "Mandana Boulevard",
+      "to": "Carlston Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "The ladder winds on past Walla Vista and Arimo to about Carlston, where a dotted (planned) line crosses. No end of track lettered. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Park Boulevard",
+      "from": "end of track north of El Centro Avenue",
+      "to": "MacArthur Boulevard",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered PARK BLVD; 'END OF TRACK' lettered near Dolores?. Stubs El Centro, Everett, Wellington. A red line on 1911."
+    },
+    {
+      "street": "Park Boulevard",
+      "from": "MacArthur Boulevard",
+      "to": "East 18th Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Stubs Prospect, Cleveland, Brooklyn, Van Dyke, Portland, Haddon Road, Newton, E 24th?, E 22nd, E 21st, E 20th."
+    },
+    {
+      "street": "MacArthur Boulevard",
+      "from": "14th Avenue",
+      "to": "Fruitvale Avenue",
+      "lettered": "HOPKINS",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Lincoln, Rhoda, Peralta. The west end curves down by E 37th Street to the 14th Avenue ladder. It runs on east to 'END OF TRACK' at 35th Avenue, outside the area. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "14th Avenue",
+      "from": "East 12th Street",
+      "to": "East 21st Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "A ladder up the avenue with numbered stubs; I took the avenue number from 1911, which letters 13 and 14 AVE beside a red line."
+    },
+    {
+      "street": "14th Avenue",
+      "from": "East 21st Street",
+      "to": "MacArthur Boulevard",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs E 24th, E 27th, Wallace, E 29th to E 34th."
+    },
+    {
+      "street": "11th Avenue",
+      "from": "East 16th Street",
+      "to": "East 28th Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "A ladder lettered 11th Ave up to about E 28th. 1911 letters '11 AV'."
+    },
+    {
+      "street": "Eighth Avenue",
+      "from": "East 16th Street",
+      "to": "East 20th Street",
+      "kind": "tram",
+      "map": [
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Red and lettered '8 AVE' on 1911; on 1916 this part is a blur of grid."
+    },
+    {
+      "street": "Fifth Avenue",
+      "from": "East Eighth Street",
+      "to": "East 16th Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "On 1916 a ladder with stubs 9th to 12th; 1911 letters '5 AVE'."
+    },
+    {
+      "street": "East 12th Street",
+      "from": "First Avenue",
+      "to": "Fifth Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "From the 12th Street dam. Lettered E 12 ST on 1911."
+    },
+    {
+      "street": "East 12th Street",
+      "from": "Fifth Avenue",
+      "to": "23rd Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered E 12 ST on 1916. Single lines of other railroads run beside it."
+    },
+    {
+      "street": "East 12th Street",
+      "from": "23rd Avenue",
+      "to": "Fruitvale Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "Hard to part from the railroads alongside."
+    },
+    {
+      "street": "International Boulevard",
+      "from": "First Avenue",
+      "to": "14th Avenue",
+      "lettered": "E 14TH ST",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered on both maps."
+    },
+    {
+      "street": "International Boulevard",
+      "from": "14th Avenue",
+      "to": "23rd Avenue",
+      "lettered": "E 14TH ST",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Avenue stubs 15 to 22."
+    },
+    {
+      "street": "International Boulevard",
+      "from": "23rd Avenue",
+      "to": "Fruitvale Avenue",
+      "lettered": "E 14TH ST",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Avenue stubs 25 to 31. Runs on east, outside the area."
+    },
+    {
+      "street": "East 16th Street",
+      "from": "First Avenue",
+      "to": "11th Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "Lettered E 16 ST on 1911. On 1916 there is a ladder between E 14th and E 18th that I took for it."
+    },
+    {
+      "street": "East 18th Street",
+      "from": "Park Boulevard",
+      "to": "14th Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "A ladder east from the foot of Park Boulevard; the street number is not clear. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "East 21st Street",
+      "from": "14th Avenue",
+      "to": "23rd Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered E 21 ST on 1911; on 1916 it could be E 22nd."
+    },
+    {
+      "street": "23rd Avenue",
+      "from": "East 21st Street",
+      "to": "International Boulevard",
+      "lettered": "PARK AVE",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs E 15th to E 22nd. 1911 letters PARK AVE."
+    },
+    {
+      "street": "23rd Avenue",
+      "from": "International Boulevard",
+      "to": "the estuary bridge to Alameda",
+      "lettered": "PARK AVE",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs Dennison, Frederick, Ford, Chapman, Valdez, Glascock. Goes on to Alameda, outside the area."
+    },
+    {
+      "street": "23rd Avenue",
+      "from": "East 21st Street",
+      "to": "end of track about East 27th Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "'END O..' lettered at the top of a short ladder; 1911 has a red stub north of E 21st here."
+    },
+    {
+      "street": "25th Avenue",
+      "from": "East 21st Street",
+      "to": "end of track about East 29th Street",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "'END OF TRACK' lettered. The avenue number is hard to read. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Foothill Boulevard",
+      "from": "23rd Avenue",
+      "to": "Fruitvale Avenue",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered FOOTHILL BLV. A diagonal joins it to 23rd Avenue about E 16th. 1911 has only a dashed (planned) line here. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Fruitvale Avenue",
+      "from": "MacArthur Boulevard",
+      "to": "Foothill Boulevard",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs School, Nicol, Bona, Palm, Lynde, E 27th, Davis, Blossom, Hyde. Lettered FRUITVALE AVE on 1911."
+    },
+    {
+      "street": "Fruitvale Avenue",
+      "from": "Foothill Boulevard",
+      "to": "International Boulevard",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Stubs E 23rd, E 22nd, Tallant?, E 17th, E 16th, E 15th."
+    },
+    {
+      "street": "Fruitvale Avenue",
+      "from": "International Boulevard",
+      "to": "East 12th Street",
+      "kind": "tram",
+      "map": [
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "On 1911 the red line runs on below East 14th to a line lettered CAL RY. Not made out on 1916."
+    },
+    {
+      "street": null,
+      "where": "streets between East 21st Street and Fruitvale Avenue, ending along East 27th Street",
+      "from": "East 21st Street near 23rd Avenue",
+      "to": "Fruitvale Avenue at 27th Street",
+      "kind": "tram",
+      "map": [
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "A red line on 1911 that runs north from E 21st and turns east to Fruitvale; '27 ST' lettered."
+    },
+    {
+      "street": "Eighth Street",
+      "from": "Broadway",
+      "to": "west end about Pine Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "A long ladder on 1916; the lettering on 1911 reads W 8 ST or W 9 ST."
+    },
+    {
+      "street": "12th Street",
+      "from": "Broadway",
+      "to": "west end about Pine Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered W 12 ST on 1911."
+    },
+    {
+      "street": "12th Street",
+      "from": "Broadway",
+      "to": "First Avenue",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Across the dam at the foot of the lake. Lettered E 12 ST on 1911."
+    },
+    {
+      "street": "13th Street",
+      "from": "Broadway",
+      "to": "the 12th Street dam",
+      "kind": "tram",
+      "map": [
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered 13 ST on 1911. Not made out on 1916."
+    },
+    {
+      "street": "14th Street",
+      "from": "Broadway",
+      "to": "west end about Pine Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered W 14 ST on 1911."
+    },
+    {
+      "street": "16th Street",
+      "from": "San Pablo Avenue",
+      "to": "west end about Pine Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered W 16 ST on 1911."
+    },
+    {
+      "street": "Pine Street",
+      "from": "16th Street",
+      "to": "12th Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "A ladder at the far west end with numbers 16, 14, 13, 12 beside it; the street name is not read. 1911 joins the west ends of the 16th, 14th and 12th Street lines."
+    },
+    {
+      "street": "Peralta Street",
+      "from": "14th Street",
+      "to": "Eighth Street",
+      "kind": "tram",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "A cross ladder with a kink at 14th; the name is hard to read. Kind assumed: the 1916 map draws trams and Key trains alike and the 1911 map does not show this line."
+    },
+    {
+      "street": "Washington Street",
+      "from": "14th Street",
+      "to": "First Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered on both maps at the foot."
+    },
+    {
+      "street": "Webster Street",
+      "from": "Eighth Street",
+      "to": "the estuary bridge to Alameda",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "read",
+      "note": "Lettered WEBSTER ST on both maps. Goes on to Alameda, outside the area. Its north end downtown is not clear."
+    },
+    {
+      "street": "22nd Street",
+      "from": "Poplar Street",
+      "to": "Broadway",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "inferred",
+      "note": "Under a boundary line on 1916, lettered 22 ST. Orange on 1911."
+    },
+    {
+      "street": "Poplar Street",
+      "from": "26th Street",
+      "to": "12th Street",
+      "kind": "key",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "A north-south ladder in West Oakland with stubs 24th, 22nd, 21st, 18th; orange on 1911. The street name is not lettered and Poplar is my guess."
+    },
+    {
+      "street": "24th Street",
+      "from": "San Pablo Avenue",
+      "to": "Market Street",
+      "kind": "tram",
+      "map": [
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "A short red line lettered 24 ST on 1911, reached from the shops at Emeryville; its ends are my guess."
+    },
+    {
+      "street": "Park Avenue",
+      "from": "San Pablo Avenue",
+      "to": "Hollis Street",
+      "kind": "tram",
+      "map": [
+        "1916",
+        "1911"
+      ],
+      "confidence": "guessed",
+      "note": "Red and lettered PARK AVE on 1911, in Emeryville. On 1916 a short ladder there with stubs Haven, Holden, Hollis, Horton, Hubbard, Halleck; how far it runs I could not tell."
+    },
+    {
+      "street": "Shattuck Avenue",
+      "from": "Sutter Street",
+      "to": "University Avenue",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Leaves the Sutter Street line near Milvia, crosses Berryman and runs south-east between Grove and Oxford. A single line with no stubs, which is how the 1916 map draws other companies' track. Nothing on either map says whether it is electric or steam."
+    },
+    {
+      "street": "Solano Avenue",
+      "from": "The Alameda",
+      "to": "San Pablo Avenue",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered S.P.Co. How it reaches Solano from the east is not drawn. A single line with no stubs, which is how the 1916 map draws other companies' track. Nothing on either map says whether it is electric or steam."
+    },
+    {
+      "street": "Ninth Street",
+      "from": "Solano Avenue",
+      "to": "University Avenue",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Curves off Solano at San Pablo (lettered MAIN) and runs parallel below San Pablo, past Buchanan, Harrison, Gilman, Camelia. Crosses University at the 9th Street stub."
+    },
+    {
+      "street": "Ninth Street",
+      "from": "University Avenue",
+      "to": "67th Street",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "A thin line with ticks and dots; stubs Carlton, Pardee, Grayson, Snyder, Anthony. It seems to end about Anthony Street; a heavy line with ticks goes on through Emeryville, which I took for the town boundary."
+    },
+    {
+      "street": "California Street",
+      "from": "Hopkins Street",
+      "to": "University Avenue",
+      "lettered": "CALIFORNIA AVE",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered CALIFORNIA AVE. Starts at Hopkins and McGee. A single line with no stubs, which is how the 1916 map draws other companies' track. Nothing on either map says whether it is electric or steam."
+    },
+    {
+      "street": "California Street",
+      "from": "University Avenue",
+      "to": "Dwight Way",
+      "lettered": "CALIFORNIA AVE",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "A single line with no stubs, which is how the 1916 map draws other companies' track. Nothing on either map says whether it is electric or steam."
+    },
+    {
+      "street": "California Street",
+      "from": "Dwight Way",
+      "to": "Adeline Street",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "South of Dwight the line closes on the Sacramento Street ladder and runs with it to the Adeline junction."
+    },
+    {
+      "street": "Stanford Avenue",
+      "from": "Adeline Street",
+      "to": "the Southern Pacific main line at Emeryville",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "Lettered S.P.Co and STANFORD."
+    },
+    {
+      "street": "Ellsworth Street",
+      "from": "Bancroft Way",
+      "to": "Dwight Way",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "Heavy dashes lie on Ellsworth here; I think they are a 1917 boundary drawn over the track, but cannot see the track."
+    },
+    {
+      "street": "Ellsworth Street",
+      "from": "Dwight Way",
+      "to": "Ashby Avenue",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "inferred",
+      "note": "A thin single line south-east to Ashby, then a curve toward Woolsey and the Adeline junction that I could not follow. A single line with no stubs, which is how the 1916 map draws other companies' track. Nothing on either map says whether it is electric or steam."
+    },
+    {
+      "street": "20th Street",
+      "from": "the bay shore",
+      "to": "San Pablo Avenue",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "Lettered S.P.Co. Comes off the shore line and runs north-east between the 21st and 18th Street stubs; Hobart Street is lettered beside it."
+    },
+    {
+      "street": "Seventh Street",
+      "from": "west end of West Oakland",
+      "to": "Webster Street",
+      "kind": "sp",
+      "map": [
+        "1916"
+      ],
+      "confidence": "guessed",
+      "note": "A single line with dots along the south edge of the West Oakland grid; a heavy line runs up from it about Franklin or Webster to 14th."
+    }
+  ]
+}
