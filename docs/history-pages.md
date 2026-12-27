@@ -112,7 +112,7 @@ A page for each old system: a company's trams or trains, with the companies it g
 - **Walking distance is 800 m,** about ten minutes. The nearest line is always shown, even when it is farther.
 - **A "no" is worded with care.** Some lines are not drawn yet, as `maps/network/CLAUDE.md` lists, so the page says none was found on the map so far, never that no tram ran there.
 - **The answer comes first,** as a sentence, then each line with its distance and a link to its route page, then the map framed on the spot with the near lines lit.
-- **No address in the URL.** A shareable link holding someone's home address is a privacy problem. The link carries a coordinate, moved to the nearest corner, so it points at a place and not a house.
+- **No house number in the URL.** A shareable link holding someone's home address is a privacy problem. The link carries the place, the street and a cross street: with a house number given, the cross street nearest it, so the link points at a corner and not a house.
 - **The lookup will not rank in a search,** since its answer is made in the browser. A built page for each street that carried rails would: "were there trams on College Avenue?".
 
 It is built in this order:
@@ -120,7 +120,7 @@ It is built in this order:
 1. **The measuring code.** Done: `site/src/lib/lookup/near.ts`, with a test. Given a point, it returns every line with how far off it is and the nearest place on it.
 2. **The address files.** Done: `maps/addresses/` builds and commits one for each place, and `site/src/lib/lookup/address.ts` turns a house number or a corner into a point from one, with a test. The files hold nothing about the old lines. Not done: serving a file to the browser, which the page does.
 3. **The page.** Done as a development page, `/dev/near`: `site/CLAUDE.md` describes it, under "Street lookup". A visitor picks a place and a street, then gives a house number or picks a cross street. Not done: an answer for a street alone.
-4. **The shareable link.**
+4. **The shareable link.** Done: the page's address holds the place, the street and a cross street, and with a house number given the cross street nearest it. `site/CLAUDE.md` says how.
 5. **Street pages,** if wanted.
 
 - **To answer:** whether the street pages are part of this feature or wait.
