@@ -1217,6 +1217,7 @@
         "kind": "tram",
         "drawn": "part",
         "note": "Not drawn: the end at the San Rafael ferry, west of Garrard Boulevard. Assumed: Macdonald Avenue through Richmond, the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. East 14th Street is now International Boulevard in Oakland and Mission Boulevard in Hayward. The two halves were joined into one route on 1 October 1932, nine weeks before the list's date.",
+        "caveat": "The end at the San Rafael ferry, west of Garrard Boulevard in Richmond, is not drawn. The sources do not name the streets through Richmond, past Lake Merritt or at the Hayward end: those are drawn on a best reading.",
         "opened": [
           {"part": "East 14th Street, from Hayward to 13th Avenue in East Oakland", "date": "1892-05-07", "as": "electric", "source": "hanson-1958", "streets": ["Mission Blvd"]},
           {"part": "East 14th Street, from 13th Avenue into central Oakland", "date": "1893-03-29", "as": "electric", "source": "hanson-1958"},
@@ -1257,6 +1258,7 @@
         "kind": "tram",
         "drawn": "part",
         "note": "The part on Broadway is drawn with routes 4, 5 and 6. Ashby Avenue is not drawn, because it is not settled whether the route ran along it. The 1932 list ends the route with 'San Pablo Av., Ashby Av.', and it ends other routes sometimes with the last street ridden and sometimes with the cross street where they stop. The research in docs/research/line-dates.md took Ashby Avenue as part of the route, on the list alone, and gave it the route's last day, 27 November 1948; no source seen says which route's cars ran on Ashby Avenue. The track there is in the track layer as ot-ashby, opened about March 1909.",
+        "caveat": "Whether this route ran along Ashby Avenue is not settled, so it is drawn on San Pablo Avenue only. Its part on Broadway in downtown Oakland is not drawn.",
         "opened": [
           {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1886-11-19", "as": "cable", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Cable_Railway"},
           {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1899", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled."}
@@ -1281,6 +1283,7 @@
         "kind": "tram",
         "drawn": "part",
         "note": "Not drawn: the end north of Hearst Avenue. The source puts it on Arch Street; the 1916 map shows track on Spruce Street, ending near Arch Street. Assumed: 14th Street between Washington Street and San Pablo Avenue. Two Railroad Commission decisions of December 1931 and December 1932, which could not be opened, are indexed as letting the company stop route 3 north of Hearst Avenue, so that end may have gone just before or just after the list's date.",
+        "caveat": "The north end, beyond Hearst Avenue, is not drawn. A route list of December 1932 puts it on Arch Street, and a map of 1916 shows the track on Spruce Street, the next street over. That end may already have closed by then.",
         "opened": [
           {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."},
           {"part": "West 8th Street", "date": "1893-03-11", "as": "electric", "source": "hanson-1959-02", "note": "1892 by chicagorailfan. On to Pine and 7th streets in March 1898."},
@@ -1361,6 +1364,7 @@
         "kind": "tram",
         "drawn": "part",
         "note": "Not drawn: the Thousand Oaks branch. The Kensington end at Amherst Avenue is read from the 1916 map.",
+        "caveat": "The Thousand Oaks branch is not drawn.",
         "opened": [
           {"part": "College Avenue", "date": "1905-11-11", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1905-11-11", "note": "The first mention of a College Avenue car. The franchise was sold in May 1905."},
           {"part": "Grove Street north of University Avenue, and The Alameda", "date": "1908-03-15", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1908-03-15"},
@@ -1390,6 +1394,7 @@
         "kind": "tram",
         "drawn": "all",
         "note": "Runs with route 14 from downtown to 14th Avenue. East 16th Street is now Foothill Boulevard. Assumed: 14th Avenue between East 18th Street and Foothill. The list ends it downtown at Jefferson Street; a Railroad Commission decision of May 1935 has it looping in West Oakland on 12th and 13th streets, and in July 1938 it reached the 16th Street station.",
+        "caveat": "The downtown end is drawn as a route list of December 1932 gives it. By May 1935 the route looped through West Oakland.",
         "opened": [
           {"part": "East 16th Street, now Foothill Boulevard, to 55th Avenue", "date": "1912-12-27", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-27", "note": "Complete and running on the 27th, with a celebration on the 29th. On to Fleming Avenue by December 1926."}
         ],
@@ -1413,6 +1418,7 @@
         "kind": "tram",
         "drawn": "all",
         "note": "The 1932 list calls it Arlington and runs it to Hayward on the streets of route 1. A history of 1958 has route 8 cut back to 96th Avenue on 11 October 1932 as the Elmhurst line, eight weeks before the list's date, and ended on 10 January 1935; Arlington was a Berkeley line. The history is followed here: the name, and the end at 96th Avenue. Assumed, as for route 1: the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street.",
+        "caveat": "A route list of December 1932 calls this route Arlington and runs it to Hayward. A history written in 1958 says it was cut back to 96th Avenue on October 11, 1932, as the Elmhurst line, and that is what is drawn.",
         "opened": [
           {"part": "East 14th Street, from Hayward to 13th Avenue in East Oakland", "date": "1892-05-07", "as": "electric", "source": "hanson-1958"},
           {"part": "East 14th Street, from 13th Avenue into central Oakland", "date": "1893-03-29", "as": "electric", "source": "hanson-1958"}
@@ -1437,6 +1443,7 @@
         "kind": "tram",
         "drawn": "part",
         "note": "Runs with route 1 from downtown to 23rd Avenue. Assumed: 23rd Avenue and 29th Avenue to the Park Street bridge. Downtown the list has Clay Street where a Railroad Commission decision of June 1933 has 8th and Washington streets.",
+        "caveat": "The sources do not name the streets from East 14th Street, now International Boulevard, to the Park Street bridge. It is drawn on 23rd and 29th avenues, on a best reading.",
         "opened": [
           {"part": "Park Street", "date": "1893-05-07", "as": "electric", "source": "hanson-1959-03", "streets": ["Park St"], "note": "A trial ran the day before."}
         ],
@@ -1460,6 +1467,7 @@
         "kind": "tram",
         "drawn": "all",
         "note": "Runs with route 14 between downtown and 14th Avenue. Hopkins Street is now MacArthur Boulevard. Assumed: Pleasant Valley and Moraga avenues between Piedmont Avenue and Highland Avenue.",
+        "caveat": "The sources do not name the streets between Piedmont Avenue and Highland Avenue. It is drawn on Pleasant Valley and Moraga avenues, on a best reading.",
         "opened": [
           {"part": "Piedmont Avenue", "date": "1876", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "1879 by other sources."},
           {"part": "Piedmont Avenue", "date": "1892-08-03", "as": "cable", "from": "horse", "source": "hanson-1959-02"},
@@ -1495,6 +1503,7 @@
         "kind": "tram",
         "drawn": "part",
         "note": "Not drawn: the end from Oakland Avenue to Piedmont Avenue at Rio Vista, whose streets are not known.",
+        "caveat": "The end from Oakland Avenue to Piedmont Avenue at Rio Vista is not drawn, because its streets are not known.",
         "opened": [
           {"part": "Oakland Avenue", "date": "1890-08-01", "as": "cable", "source": "localwiki", "url": "https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company", "note": "17 or 20 August 1890 by other sources."},
           {"part": "Oakland Avenue", "date": "1896-06-11", "as": "electric", "from": "cable", "source": "hanson-1959-03"},
@@ -1528,6 +1537,7 @@
         "kind": "tram",
         "drawn": "part",
         "note": "Not drawn: the end on Oakland Avenue, with route 11.",
+        "caveat": "The end on Oakland Avenue is not drawn.",
         "opened": [
           {"part": "Grand Avenue", "date": "1905", "as": "electric", "source": "chicagorailfan", "note": "The only source found. It began as a shuttle from Wildwood Avenue."},
           {"part": "Market Street, 24th Street, Adeline Street and Hollis Street", "date": "1881", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "On to Park Avenue in Emeryville in 1886."},
@@ -1579,6 +1589,7 @@
         "kind": "tram",
         "drawn": "part",
         "note": "Not drawn: from MacArthur Boulevard up to Leona Heights, whose streets are not known. Runs with route 14 from 12th and Poplar to 14th Avenue.",
+        "caveat": "The climb from MacArthur Boulevard to Leona Heights is not drawn, because its streets are not known.",
         "opened": [
           {"part": "the whole route", "date": "1888", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Leona_Line", "note": "19 May 1888 by this source; August 1888 by Oakland LocalWiki."},
           {"part": "the whole route", "date": "1896-06-06", "as": "electric", "from": "steam", "source": "localwiki", "url": "https://localwiki.org/oakland/Laundry_Farm_Railroad", "note": "Cars ran through to downtown from 10 January 1910."}
@@ -1626,6 +1637,7 @@
         "kind": "tram",
         "drawn": "part",
         "note": "Not drawn: the end at Oakmore Road, beyond the Leimert bridge.",
+        "caveat": "The end at Oakmore Road, beyond the Leimert bridge, is not drawn.",
         "opened": [
           {"part": "Park Boulevard", "date": "1896-07-04", "as": "electric", "source": "hanson-1959-03", "note": "1893 by Oakland LocalWiki and 1895 by chicagorailfan. The outer end closed in 1898."},
           {"part": "Lakeshore Avenue", "date": "1904", "as": "electric", "source": "chicagorailfan", "note": "The only source found."}

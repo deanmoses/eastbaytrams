@@ -807,6 +807,10 @@ def unsupported(routes):
         name = route.get("no") or route["name"]
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", route.get("id", "")):
             wrong.append(f"{name}: needs an id of lowercase words joined by hyphens")
+        if re.search(
+            r"docs/|\.md|\.json|`|\b(ot|key|sp|ess)-[a-z0-9]|\b\d{1,2} [A-Z][a-z]+ \d{4}", route.get("caveat", "")
+        ):
+            wrong.append(f"{name}: `caveat` is for a visitor: no file, id or code, and dates month first")
         ridden = {street for run in route["runs"] for street in run["streets"][1:-1]}
         for part in [part for which in DATES for part in route.get(which, [])]:
             if part["source"] not in sources:
