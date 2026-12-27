@@ -16,7 +16,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     import type { Near } from '#lib/lookup/near.ts';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import { baseIn, isLine } from '#lib/map/drawing.ts';
-    import type { Base, Frame, Point } from '#lib/map/types.ts';
+    import type { Base, Frame, MapLink, Point } from '#lib/map/types.ts';
     import { labelsOf, spelledOut } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
 
@@ -153,10 +153,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         return fetched === undefined ? 'Loading\u{2026}' : 'Start typing, then pick';
     });
     /** What the cross street list says before one is chosen. */
-    const crossHint = $derived.by(() => {
-        if (chosen === undefined) return 'Choose a street first';
-        return number.trim() === '' ? 'Choose one' : 'Using the house number';
-    });
+    const crossHint = $derived(chosen === undefined || number.trim() === '' ? 'Choose one' : 'Using the house number');
     const blocks = $derived(chosen === undefined ? [] : (streets[chosen] ?? []));
     const crossStreets = $derived(chosen === undefined ? [] : (met.get(chosen) ?? []));
 
@@ -226,6 +223,14 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         return [lon - across, lat - up, lon + across, lat + up];
     });
     const lines = $derived(data.network.features.filter((feature) => isLine(feature)));
+    /** Every line with a page is a link on the map: it is highlighted under the pointer and leads to its page. */
+    const links: MapLink[] = $derived(
+        data.pages.map(({ id, slug, heading }) => ({
+            id,
+            href: resolve('/dev/routes/[slug]', { slug }),
+            label: heading,
+        })),
+    );
     const labels = $derived(frame === undefined ? [] : labelsOf([], lines, frame));
     const base = $derived(frame === undefined || fetched === undefined ? undefined : baseIn(fetched.base, frame));
 </script>
@@ -306,7 +311,6 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                 type="text"
                 inputmode="numeric"
                 autocomplete="off"
-                placeholder={chosen === undefined ? 'Choose a street first' : ''}
                 disabled={chosen === undefined}
                 bind:value={number}
             />
@@ -406,7 +410,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
 
     {#if spot !== undefined && frame !== undefined}
         <MapFigure
-            caption="The ring marks the spot. Trams are in red and trains in green, over today’s streets. Distances are in a straight line, not along the streets."
+            caption="The ring marks the spot. Trams are in red and trains in green, over today’s streets, and each line leads to its page. Distances are in a straight line, not along the streets."
         >
             <NetworkMap
                 network={data.network}
@@ -414,6 +418,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                 {frame}
                 {base}
                 {labels}
+                {links}
                 marks={[spot.at]}
                 alt="The old tram and train lines round {spot.words}."
             />
