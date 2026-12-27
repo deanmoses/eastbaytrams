@@ -209,6 +209,7 @@ test('a line of track that no route of 1932 ran on has a page of its own', () =>
     assert.equal(terrace.slug, 'broadway-terrace');
     assert.equal(terrace.company, 'Oakland Traction, in 1911');
     assert.equal(page('24').company, 'The Key System');
+    assert.equal(pages.find((candidate) => candidate.id === 'key-40th')?.company, 'The Key System');
     assert.ok((terrace.caveat ?? '') !== '');
     assert.deepEqual(
         terrace.span.map((fact) => fact.when),

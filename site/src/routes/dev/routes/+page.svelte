@@ -61,7 +61,7 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
             water={data.water}
             frame={data.frame}
             show={{ kinds: ['tram'] }}
-            labels={data.towns}
+            labels={data.names}
             alt="Map of the East Bay's tram lines, from Richmond through Berkeley and Oakland to Hayward."
         />
     </figure>

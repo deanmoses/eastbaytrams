@@ -48,6 +48,12 @@
         { "id": "ot-shattuck-north", "slug": "north-shattuck", "title": "North Shattuck", "towns": ["Berkeley"] },
         { "id": "ot-spruce", "slug": "spruce-street", "title": "Spruce Street", "towns": ["Berkeley"] },
         { "id": "ot-washington", "slug": "washington-street", "title": "Washington Street", "towns": ["Oakland"] },
-        { "id": "ess-23rd", "slug": "richmond-23rd-street", "title": "Richmond 23rd Street", "towns": ["Richmond"] }
+        { "id": "ess-23rd", "slug": "richmond-23rd-street", "title": "Richmond 23rd Street", "towns": ["Richmond"] },
+        { "id": "ess-sixth", "slug": "richmond-sixth-street", "title": "Richmond Sixth Street", "towns": ["Richmond"] },
+        { "id": "ess-ohio", "slug": "ohio-street", "title": "Ohio Street", "towns": ["Richmond"] },
+        { "id": "ess-pullman", "slug": "pullman", "title": "Pullman", "towns": ["Richmond", "El Cerrito"] },
+        { "id": "ess-stege", "slug": "east-shore-park", "title": "East Shore Park", "towns": ["Richmond", "El Cerrito"] },
+        { "id": "ess-grand-canyon", "slug": "grand-canyon-park", "title": "Grand Canyon Park", "towns": ["Richmond"] },
+        { "id": "key-40th", "slug": "40th-street", "title": "40th Street", "towns": ["Emeryville", "Oakland"] }
     ]
 }
