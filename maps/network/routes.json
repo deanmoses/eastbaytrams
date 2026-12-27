@@ -1,92 +1,229 @@
 {
-  "about": "The Key System's local tram routes on 5 December 1932, as far as they are drawn. See CLAUDE.md for how a run is written.",
+  "about": "The Key System's local tram routes on 5 December 1932. See CLAUDE.md for how a run is written.",
   "date": "1932-12-05",
   "places": {
-    "downtown Oakland": [-122.2713, 37.8050],
+    "downtown Oakland": [-122.2713, 37.805],
     "Piedmont Avenue's north end": [-122.2463, 37.8318],
-    "University Avenue at Third Street": [-122.3012, 37.8668]
+    "University Avenue at Third Street": [-122.3012, 37.8668],
+    "the Leimert bridge": [-122.212, 37.8112],
+    "Highland Avenue near Crocker Avenue": [-122.2295, 37.8213],
+    "Yerba Buena Avenue at Hollis Street": [-122.285, 37.8288]
   },
   "also called": {
+    "International Blvd": ["E 14th St", "E 14th"],
+    "Macdonald Ave": ["W Macdonald Ave"],
     "Martin Luther King Jr Way": ["Martin Luther King Jr", "Martin Luther King"],
-    "San Pablo Ave": ["San Pablo"],
-    "Shattuck Ave": ["Shattuck"]
+    "Grand Ave": ["W Grand Ave", "W Grand"]
   },
   "routes": [
     {
       "no": "1",
       "name": "Hayward - Richmond",
       "drawn": "part",
-      "note": "Drawn from El Cerrito to downtown Oakland only.",
-      "goes on at": ["Potrero Ave", "downtown Oakland"],
-      "runs": [["Potrero Ave", "San Pablo Ave", "downtown Oakland"]]
+      "note": "Not drawn: the end at the San Rafael ferry, west of Garrard Boulevard. Assumed: Macdonald Avenue through Richmond, the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. East 14th Street is now International Boulevard in Oakland and Mission Boulevard in Hayward.",
+      "goes on at": ["Garrard Blvd", "downtown Oakland"],
+      "runs": [
+        ["Garrard Blvd", "Macdonald Ave", "San Pablo Ave", "downtown Oakland"],
+        ["Jefferson St", "12th St", "Lake Merritt Blvd", "1st Ave", "International Blvd", "Mission Blvd", "A St"]
+      ]
     },
     {
       "no": "2",
       "name": "San Pablo - Ashby",
-      "drawn": "part",
+      "drawn": "all",
       "note": "The part on Broadway is drawn with routes 4, 5 and 6.",
       "goes on at": ["downtown Oakland"],
-      "runs": [["downtown Oakland", "San Pablo Ave", "Ashby Ave"]]
+      "runs": [
+        ["downtown Oakland", "San Pablo Ave", "Ashby Ave"]
+      ]
     },
     {
       "no": "3",
       "name": "Grove & W 8th",
       "drawn": "part",
-      "note": "Not drawn: West Oakland, and the end north of Hearst Avenue. The source puts it on Arch Street; the 1916 map shows track on Spruce Street, ending near Arch Street.",
-      "goes on at": ["downtown Oakland", "Arch St"],
-      "runs": [["downtown Oakland", "San Pablo Ave", "Martin Luther King Jr Way", "University Ave", "Oxford St", "Hearst Ave", "Arch St"]]
+      "note": "Not drawn: the end north of Hearst Avenue. The source puts it on Arch Street; the 1916 map shows track on Spruce Street, ending near Arch Street. Assumed: 14th Street between Washington Street and San Pablo Avenue.",
+      "goes on at": ["Arch St"],
+      "runs": [
+        ["7th St", "Pine St", "8th St", "Washington St", "14th St", "San Pablo Ave", "Martin Luther King Jr Way", "University Ave", "Oxford St", "Hearst Ave", "Arch St"]
+      ]
     },
     {
       "no": "4",
       "name": "Shattuck",
       "drawn": "all",
       "note": "The source gives Oxford then Euclid, which do not meet. The 1916 map shows the track on Hearst between them.",
-      "runs": [["2nd St", "Broadway", "Telegraph Ave", "Shattuck Ave", "University Ave", "Oxford St", "Hearst Ave", "Euclid Ave", "Regal Rd"]]
+      "runs": [
+        ["2nd St", "Broadway", "Telegraph Ave", "Shattuck Ave", "University Ave", "Oxford St", "Hearst Ave", "Euclid Ave", "Regal Rd"]
+      ]
     },
     {
       "no": "5",
       "name": "Telegraph",
       "drawn": "all",
-      "runs": [["2nd St", "Broadway", "Telegraph Ave", "Bancroft Way", "Fulton St", "Oxford St", "University Ave", "University Avenue at Third Street"]]
+      "runs": [
+        ["2nd St", "Broadway", "Telegraph Ave", "Bancroft Way", "Fulton St", "Oxford St", "University Ave", "University Avenue at Third Street"]
+      ]
     },
     {
       "no": "6",
       "name": "College",
       "drawn": "part",
       "note": "Not drawn: the Thousand Oaks branch. The Kensington end at Amherst Avenue is read from the 1916 map.",
-      "runs": [["8th St", "Broadway", "College Ave", "Bancroft Way", "Fulton St", "Oxford St", "University Ave", "Martin Luther King Jr Way", "The Alameda", "Marin Ave", "Arlington Ave", "Amherst Ave"]]
+      "runs": [
+        ["8th St", "Broadway", "College Ave", "Bancroft Way", "Fulton St", "Oxford St", "University Ave", "Martin Luther King Jr Way", "The Alameda", "Marin Ave", "Arlington Ave", "Amherst Ave"]
+      ]
+    },
+    {
+      "no": "7",
+      "name": "E 16th",
+      "drawn": "all",
+      "note": "Runs with route 14 from downtown to 14th Avenue. East 16th Street is now Foothill Boulevard. Assumed: 14th Avenue between East 18th Street and Foothill.",
+      "runs": [
+        ["E 18th St", "14th Ave", "Foothill Blvd", "Ygnacio Ave", "55th Ave", "Fleming Ave"]
+      ]
+    },
+    {
+      "no": "8",
+      "name": "Arlington",
+      "drawn": "all",
+      "note": "The same streets as route 1 from Jefferson Street to Hayward.",
+      "runs": []
+    },
+    {
+      "no": "9",
+      "name": "East Alameda",
+      "drawn": "part",
+      "note": "Runs with route 1 from downtown to 23rd Avenue. Assumed: 23rd Avenue and 29th Avenue to the Park Street bridge.",
+      "runs": [
+        ["International Blvd", "23rd Ave", "29th Ave", "Park St", "San Jose Ave"]
+      ]
     },
     {
       "no": "10",
       "name": "Piedmont & Hopkins",
+      "drawn": "all",
+      "note": "Runs with route 14 between downtown and 14th Avenue. Hopkins Street is now MacArthur Boulevard. Assumed: Pleasant Valley and Moraga avenues between Piedmont Avenue and Highland Avenue.",
+      "runs": [
+        ["12th St", "Broadway", "Piedmont Ave", "Pleasant Valley Ave", "Moraga Ave", "Highland Ave", "Highland Avenue near Crocker Avenue"],
+        ["E 18th St", "14th Ave", "Macarthur Blvd", "35th Ave"]
+      ]
+    },
+    {
+      "no": "11",
+      "name": "Oakland & 38th",
       "drawn": "part",
-      "note": "Drawn on Piedmont Avenue only.",
-      "goes on at": ["Broadway", "Pleasant Valley Ave"],
-      "runs": [["Broadway", "Piedmont Ave", "Pleasant Valley Ave"]]
+      "note": "Not drawn: the end from Oakland Avenue to Piedmont Avenue at Rio Vista, whose streets are not known.",
+      "goes on at": ["Monte Vista Ave"],
+      "runs": [
+        ["Broadway", "24th St", "Harrison St", "Oakland Ave", "Monte Vista Ave"],
+        ["Macarthur Blvd", "38th Ave", "International Blvd"]
+      ]
+    },
+    {
+      "no": "12",
+      "name": "Grand & Hollis",
+      "drawn": "part",
+      "note": "Not drawn: the end on Oakland Avenue, with route 11.",
+      "goes on at": ["Harrison St"],
+      "runs": [
+        ["Yerba Buena Avenue at Hollis Street", "Yerba Buena Ave", "Adeline St", "24th St", "Market St", "14th St", "Webster St", "Grand Ave", "Harrison St"]
+      ]
+    },
+    {
+      "no": "14",
+      "name": "E 18th & W 16th",
+      "drawn": "all",
+      "runs": [
+        ["16th St", "Wood St", "12th St", "Lake Merritt Blvd", "1st Ave", "E 18th St", "14th Ave", "E 21st St", "25th Ave", "26th Ave", "E 27th St", "Fruitvale Ave"]
+      ]
+    },
+    {
+      "no": "16",
+      "name": "Leona Heights",
+      "drawn": "part",
+      "note": "Not drawn: from MacArthur Boulevard up to Leona Heights, whose streets are not known. Runs with route 14 from 12th and Poplar to 14th Avenue.",
+      "goes on at": ["Macarthur Blvd"],
+      "runs": [
+        ["E 18th St", "14th Ave", "International Blvd", "High St", "Macarthur Blvd"]
+      ]
+    },
+    {
+      "no": "17",
+      "name": "8th Av.",
+      "drawn": "all",
+      "note": "Runs with route 14 from downtown to 8th Avenue.",
+      "runs": [
+        ["E 18th St", "8th Ave", "E 28th St", "13th Ave"]
+      ]
+    },
+    {
+      "no": "18",
+      "name": "Park Blvd. & Lakeshore",
+      "drawn": "part",
+      "note": "Not drawn: the end at Oakmore Road, beyond the Leimert bridge.",
+      "goes on at": ["the Leimert bridge"],
+      "runs": [
+        ["the Leimert bridge", "Park Blvd", "E 18th St"],
+        ["12th St", "Broadway", "Grand Ave", "Lakeshore Ave", "Walavista Ave"]
+      ]
+    },
+    {
+      "no": "22",
+      "name": "Fruitvale Av.",
+      "drawn": "all",
+      "note": "The source starts it at East 11th Street.",
+      "runs": [
+        ["E 12th St", "Fruitvale Ave", "Macarthur Blvd"]
+      ]
+    },
+    {
+      "no": "23",
+      "name": "23rd Av.",
+      "drawn": "all",
+      "runs": [
+        ["International Blvd", "23rd Ave", "E 27th St"]
+      ]
     },
     {
       "no": "24",
       "name": "Dwight Way",
       "drawn": "all",
-      "runs": [["University Ave", "6th St", "Dwight Way", "College Ave"]]
+      "runs": [
+        ["University Ave", "6th St", "Dwight Way", "College Ave"]
+      ]
     },
     {
       "no": "25",
       "name": "Park Av. - Emeryville",
       "drawn": "all",
-      "runs": [["Halleck St", "Park Ave", "San Pablo Ave"]]
+      "runs": [
+        ["Halleck St", "Park Ave", "San Pablo Ave"]
+      ]
     },
     {
       "no": "27",
       "name": "Cemetery",
       "drawn": "all",
-      "runs": [["Pleasant Valley Ave", "Piedmont Ave", "Piedmont Avenue's north end"]]
+      "runs": [
+        ["Pleasant Valley Ave", "Piedmont Ave", "Piedmont Avenue's north end"]
+      ]
     },
     {
       "no": "31",
       "name": "Alcatraz Av.",
       "drawn": "all",
-      "runs": [["Adeline St", "Alcatraz Ave", "College Ave", "Bancroft Way", "Telegraph Ave"]]
+      "runs": [
+        ["Adeline St", "Alcatraz Ave", "College Ave", "Bancroft Way", "Telegraph Ave"]
+      ]
+    },
+    {
+      "no": "CS",
+      "name": "Chestnut St.",
+      "drawn": "all",
+      "note": "The source ends it at First Street, by the shipyards.",
+      "runs": [
+        ["8th St", "Chestnut St", "3rd St"]
+      ]
     }
   ]
 }

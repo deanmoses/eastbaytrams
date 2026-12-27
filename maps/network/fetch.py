@@ -3,7 +3,8 @@
     python fetch.py
 
 Downloads the US Census Bureau's TIGER/Line files for Alameda and Contra Costa
-counties and keeps two small extracts in data/:
+counties, and the water of the three counties across the bay, and keeps two
+small extracts in data/:
 
   streets.json  every stretch of a street that routes.json names, with the
                 ids of the junctions at its two ends. A street the Census
@@ -27,9 +28,11 @@ CACHE = HERE / ".cache"
 DATA = HERE / "data"
 YEAR = 2024
 COUNTIES = ["06001", "06013"]  # Alameda, Contra Costa
+# The bay is split between counties down its middle, so its far side comes from these: Marin, San Francisco, San Mateo.
+ACROSS_THE_BAY = ["06041", "06075", "06081"]
 URL = "https://www2.census.gov/geo/tiger/TIGER{year}/{kind}/tl_{year}_{county}_{name}.zip"
 # West, south, east, north: Richmond to Hayward, with room for the bay.
-BOX = (-122.45, 37.60, -122.03, 37.99)
+BOX = (-122.47, 37.60, -122.03, 37.99)
 # Water smaller than this many square metres is left out.
 SMALLEST_WATER = 60_000
 # Water outlines are thinned until no point is more than this many degrees off. About 8 m.
@@ -131,6 +134,14 @@ def wanted_streets():
             names.update(run)
     names -= set(routes["places"])
     wanted = {name: name for name in names}
+    # The Census files some stretches of a street without its last word, as "Telegraph" for "Telegraph Ave".
+    # Take those too, unless two streets here would share the short name.
+    short = {}
+    for name in names:
+        short.setdefault(name.rsplit(" ", 1)[0], []).append(name)
+    for stem, full in short.items():
+        if len(full) == 1 and stem != full[0] and stem not in names:
+            wanted[stem] = full[0]
     for name, others in routes["also called"].items():
         if name in names:
             wanted.update({other: name for other in others})
@@ -157,7 +168,7 @@ def main():
     (DATA / "streets.json").write_text(json.dumps(streets, separators=(",", ":")) + "\n")
 
     water = []
-    for county in COUNTIES:
+    for county in COUNTIES + ACROSS_THE_BAY:
         stem = layer("AREAWATER", county, "areawater")
         for row, parts in zip(read_dbf(f"{stem}.dbf"), read_shp(f"{stem}.shp")):
             if int(row["AWATER"]) < SMALLEST_WATER or not parts or not any(in_box(p) for p in parts):

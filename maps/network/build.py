@@ -26,10 +26,12 @@ TOKENS = json.loads((ROOT / "style" / "colors.tokens.json").read_text())
 FONTS = ROOT / "fonts" / "northbrae" / "fonts"
 
 # The part of the world the picture shows: west, south, east, north.
-FRAME = (-122.338, 37.793, -122.226, 37.912)
+FRAME = (-122.400, 37.652, -122.062, 37.957)
 WIDTH = 1200  # px
 # Two streets with no junction in common still count as meeting if they come this close, in metres.
-NEAR = 130
+NEAR = 170
+# Water with one of these in its name is left out: the reservoirs and lakes in the hills, which only clutter. "Lk Merritt" stays.
+INLAND = ("Reservoir", "Chabot", "Don Castro", "Crk")
 # The end of a line gets a dot only if no other line comes this close, in metres.
 CLEAR = 45
 # A street's name is set this far off its line, in px. A negative lift in labels.json sets it on the other side.
@@ -307,6 +309,8 @@ def main():
     ]
     shapes = []
     for body in water:
+        if any(word in body["name"] for word in INLAND):
+            continue
         rings = [r for r in body["rings"]]
         box = [xy(p) for r in rings for p in r]
         if max(x for x, _ in box) < 0 or min(x for x, _ in box) > WIDTH:
@@ -319,8 +323,8 @@ def main():
 
     # The lines: a paper edge underneath, so a line stays clear where it runs beside the water.
     d = "".join(line_data(points) for points in lines)
-    out.append(f'<path fill="none" stroke="{PAPER}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>')
-    out.append(f'<path fill="none" stroke="{LINE}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>')
+    out.append(f'<path fill="none" stroke="{PAPER}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>')
+    out.append(f'<path fill="none" stroke="{LINE}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>')
 
     # A dot at each end of a line, unless another line passes through the spot.
     dots = set()
@@ -328,7 +332,7 @@ def main():
         if all(i == own or off_line(p, points) > CLEAR for i, points in enumerate(lines)):
             dots.add(tuple(round(v, 1) for v in xy(p)))
     for x, y in sorted(dots):
-        out.append(f'<circle cx="{x}" cy="{y}" r="6.5" fill="{PAPER}" stroke="{LINE}" stroke-width="3.5"/>')
+        out.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{PAPER}" stroke="{LINE}" stroke-width="3"/>')
 
     plate = labels["plate"]
     out.append(f'<rect x="{plate["x"]}" y="{plate["y"]}" width="{plate["w"]}" height="{plate["h"]}" rx="4" '

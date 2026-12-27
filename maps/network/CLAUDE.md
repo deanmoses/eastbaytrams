@@ -1,6 +1,6 @@
 # The network map
 
-A map of the old East Bay tram network, drawn by a script from a list of routes. It is a first cut: Berkeley and north Oakland only, with eleven of the 23 routes, some in part. It is not on the website yet, and should not go there until it reaches from Richmond to Hayward, because a map of Berkeley alone undercuts "the East Bay is tram territory".
+A map of the old East Bay tram network, drawn by a script from a list of routes. It shows all 23 of the Key System's tram routes of 1932, from Richmond to Hayward, seven of them only in part. It is not on the website yet: nothing on it has been checked against a printed source, and the owner has not approved it for the site.
 
 `docs/research/network-maps.md` has the source maps, the full 1932 route list and how a source may be used. Read it before adding a route.
 
@@ -34,13 +34,18 @@ Each of these is a working choice by the session that built the first cut, not s
 - **The date is 5 December 1932,** the date of the route list.
 - **Trams only.** The Key System's transbay trains and the Southern Pacific's trains are left off.
 - **Street names are today's,** so a reader can find their own street.
-- **The shoreline is today's,** from the Census. The 1932 shore lay further east: the Berkeley Marina, the Emeryville peninsula and much of the Oakland waterfront are later fill.
+- **The shoreline is today's,** from the Census. The 1932 shore lay further east: the Berkeley Marina, the Emeryville peninsula, Treasure Island, the Oakland airport and much of the Oakland and Alameda waterfront are later fill.
 - **No street grid,** only the lines, the water and names.
-- **North is up.** The whole network runs from north-west to south-east, so the full map may need turning to fit a wide space.
+- **North is up,** in a frame a little taller than wide. The hills to the east are empty, and hold the title.
+- **The reservoirs and lakes in the hills are left off.** Lake Merritt stays.
 
 ## Known gaps in what is drawn
 
-- Route 3's north end. The 1932 list puts it on Arch Street. The 1916 map shows the track on Spruce Street, ending near Arch Street. It is drawn only as far as Hearst and Arch.
-- Route 6's Thousand Oaks branch.
-- Everything in West Oakland, East Oakland, Piedmont, Alameda and Richmond.
-- Nothing drawn has been checked against a printed source. The 1916 map agrees with the list on two points looked at: track on Hearst Avenue between Oxford and Euclid, and an end of track on Arlington Avenue near Amherst.
+Each route's `note` in `routes.json` says what is missing or assumed. In short:
+
+- **Ends not drawn,** because the streets are not known: route 1 west of Garrard Boulevard to the San Rafael ferry, route 3 north of Hearst Avenue, route 6's Thousand Oaks branch, route 11 from Oakland Avenue to Rio Vista, route 12 on Oakland Avenue, route 16 from MacArthur Boulevard to Leona Heights, and route 18 beyond the Leimert bridge to Oakmore Road.
+- **Route 3's north end** is in doubt. The 1932 list puts it on Arch Street. The 1916 map shows the track on Spruce Street, ending near Arch Street.
+- **Assumed streets,** where the 1932 list names two streets that do not meet or gives only a place: Macdonald Avenue through Richmond, the way from 12th Street to East 14th Street, 14th Avenue up to Foothill, 23rd and 29th avenues to the Park Street bridge, Pleasant Valley and Moraga avenues into Piedmont, and the end at A Street in Hayward.
+- **Downtown Oakland is simplified.** The list gives cars going out on one street and back on the next; one street is drawn.
+- **Nothing drawn has been checked against a printed source.** The 1916 map agrees with the list on two points looked at: track on Hearst Avenue between Oxford and Euclid, and an end of track on Arlington Avenue near Amherst.
+- **The East Shore and Suburban lines in Richmond and San Pablo,** which `docs/research/tram-towns.md` says ran until November 1933, are not in the 1932 list beyond route 1, so San Pablo has no line on the map.
