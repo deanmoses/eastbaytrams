@@ -1,13 +1,11 @@
 # Facts
 
-What the campaign knows, with a source for every claim. Checked on 26 December 2026.
+What the campaign knows, with a source for every claim.
 
 - `comparables.md` — other cities' systems: Coventry and Moscow
 - `bay-area-history.md` — the old East Bay tram and ferry systems: the towns they served, their dates and size, and the land they opened
 - `tram-towns.md` — town by town, what the trams left behind that a resident can still see
 - `bay-area-today.md` — current politics, plans and rules in Berkeley, the East Bay and California
-
-`../brief.md` is the owner's founding brief. It says what the campaign wants. It is not a source of facts, and where it disagrees with these files, these files are right.
 
 ## Status words
 
@@ -28,4 +26,4 @@ Each claim ends with its status and links to the pages that state it.
 - Link every claim to the page that states it, next to the claim.
 - State what the source says, with its hedges. Keep "designed to", "target" and "reports".
 - Give a date for anything that can change, and convert money on the day it is quoted.
-- When a claim turns out wrong, correct it here and say what not to say.
+- When a claim turns out wrong, correct it and say what not to say.
