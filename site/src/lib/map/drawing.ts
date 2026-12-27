@@ -2,7 +2,7 @@
 // what NetworkMap.svelte draws. It has no part in tracing streets, which maps/network/build.py does. Nothing here touches the page, so it
 // runs the same at build time and in the browser.
 
-import type { End, Frame, Kind, Line, Network, Pixel, Point, Selection, Water } from './types.ts';
+import type { Basis, End, Frame, Kind, Line, Network, Pixel, Point, Selection, Water } from './types.ts';
 
 const M_PER_DEG = 111_320;
 // A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
@@ -119,9 +119,22 @@ function pathData(points: Point[], xy: View['xy']): string {
     return pixelPath(points.map((point) => xy(point)));
 }
 
+// The bases of evidence, best first.
+const BASES: Basis[] = ['read', 'inferred', 'guessed'];
+
+/** The best basis any evidence gives a kind of line on a stretch of street. */
+export function bestBasis(line: Line, kind: Kind): Basis | undefined {
+    const given = new Set(line.properties.evidence.filter((claim) => claim.kind === kind).map((claim) => claim.basis));
+    return BASES.find((basis) => given.has(basis));
+}
+
 /** Whether a kind of line on a stretch of street is among those chosen. */
-function chosen(line: Line, kind: Kind, { kinds, layers, track, routes, date }: Selection = {}): boolean {
+function chosen(line: Line, kind: Kind, { kinds, layers, track, routes, date, basis }: Selection = {}): boolean {
     if (kinds && !kinds.includes(kind)) return false;
+    if (basis) {
+        const best = bestBasis(line, kind);
+        if (!best || !basis.includes(best)) return false;
+    }
     // The track layer's lines of this kind on the stretch.
     const onTrack = (line.properties.track_lines ?? []).filter((trackLine) => trackLine.kind === kind);
     // The routes layer holds the Key System's tram routes, so a route says nothing of a train on the same street.

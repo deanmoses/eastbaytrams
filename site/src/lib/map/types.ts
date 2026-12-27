@@ -14,7 +14,7 @@ export type Frame = [west: number, south: number, east: number, north: number];
 export type Kind = 'tram' | 'key' | 'sp';
 
 /** How a claim that something ran along a street was come by: `maps/network/CLAUDE.md`, under "Evidence". */
-type Basis = 'read' | 'inferred' | 'guessed';
+export type Basis = 'read' | 'inferred' | 'guessed';
 
 /** One claim that a kind of line ran along a street. */
 interface Claim {
@@ -188,4 +188,9 @@ export interface Selection {
      * finds `1911-07`.
      */
     date?: string;
+    /**
+     * Lines whose best evidence has one of these bases, where `read` is better than `inferred` and that better than
+     * `guessed`. So `['guessed']` is the lines that no source shows or implies.
+     */
+    basis?: Basis[];
 }

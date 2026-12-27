@@ -10,7 +10,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 -->
 <script lang="ts">
     import { drawing, projection, slopeBeside, waterPath } from './drawing.ts';
-    import type { Frame, KeySample, Label, Network, Plate, Selection, Water } from './types.ts';
+    import type { Frame, KeySample, Label, Network, Plate, Point, Selection, Water } from './types.ts';
 
     // A street's name is set this far off its line, in px. A negative `lift` on a label sets it on the other side.
     const LIFT = 7;
@@ -38,6 +38,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         alt: string;
         /** Lettering, in the form of the `labels` of maps/network/labels.json. */
         labels?: Label[];
+        /** Places to ring, for a page that points something out. */
+        marks?: Point[];
         /** The title plate's box, in px, or nothing for no plate. */
         plate?: Plate | undefined;
         /** The key inside the plate: a sample of each kind of line. */
@@ -58,6 +60,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         lit,
         alt,
         labels = [],
+        marks = [],
         plate,
         plateKey = [],
         border = true,
@@ -75,6 +78,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const bright = $derived(drawn.lines.filter((line) => line.lit));
     // A dot is faint with the line it ends.
     const dots = $derived(drawn.dots.map((dot) => ({ lit: dot.lit, at: dot.at.map((value) => round(value)) })));
+    const rings = $derived(marks.map((mark) => view.xy(mark).map((value) => round(value))));
     const sea = $derived(waterPath(water, view));
 
     /** Where a label is set on the drawing, before any lift off its street. */
@@ -159,6 +163,9 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         <!-- eslint-disable-next-line svelte/require-each-key -- two ends may fall on the same spot -->
         {#each dots as dot}<circle class={['end', { faint: !dot.lit }]} cx={dot.at[0]} cy={dot.at[1]} r="5" />{/each}
 
+        <!-- eslint-disable-next-line svelte/require-each-key -- two marks may fall on the same spot -->
+        {#each rings as ring}<circle class="mark" cx={ring[0]} cy={ring[1]} r="13" />{/each}
+
         {#if plate}
             <rect class="title-plate" x={plate.x} y={plate.y} width={plate.w} height={plate.h} rx="4" />
             {#each plateKey as sample (sample.kind)}
@@ -236,6 +243,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         fill: var(--map-paper);
         stroke: var(--map-tram);
         stroke-width: 3;
+    }
+
+    .mark {
+        fill: none;
+        stroke: var(--map-ink);
+        stroke-width: 2.5;
     }
 
     .title-plate {
