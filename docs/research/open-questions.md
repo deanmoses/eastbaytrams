@@ -48,9 +48,13 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Bears on:** `ot-shattuck-south`, `ot-oxford-bancroft`, `sp-shattuck`, `key-berkeley`, `key-3`, `key-4`, and the shape fault listed for Shattuck Avenue at 37.8706 north.
 - **Known:** Shattuck Avenue divides south of University Avenue round a block in its middle. The build draws the east roadway alone, with trams, Key Route trains and Southern Pacific trains all on it. Three rows of `line-dates-evidence.md` bear on it: a franchise of April 1900 routes the Telegraph Avenue trams by "Bancroft to Shattuck, Stanford Place, University", which reads as though Stanford Place was a street of its own beside Shattuck Avenue; and Hanson has that line ending at "Berkeley Station at Center St" and the Spruce Street line starting from Berkeley Station.
-- **A hypothesis, not checked:** the block held a station or depot, and cars going out passed it on one side and cars coming in on the other. If so, the two roadways are two lines, and each kind may belong on a different one.
-- **Looked:** nothing yet. The 1911 and 1916 scans were not read here for this.
-- **Would settle it:** the 1916 map at Shattuck Avenue between University Avenue and Center Street; a Sanborn fire insurance map of downtown Berkeley; a photograph of the station.
+- **A hypothesis, half borne out:** the block held a station or depot, and cars going out passed it on one side and cars coming in on the other. If so, the two roadways are two lines, and each kind may belong on a different one.
+- **Looked,** on 27 December 2026:
+    - **The 1916 scan** at that place. It draws track on Shattuck Avenue as one heavy line passing the block, and is too soft there to show a second roadway or which side the line is on.
+    - **The 1911 map,** which is far too small there.
+    - **Wikipedia's article on the Southern Pacific's Berkeley station,** as a search engine's summary and not opened: the station stood on Shattuck Avenue between University Avenue and Center Street, on the land that is now Shattuck Square and Berkeley Square. So the block held a train station, the Southern Pacific's. A search found nothing on Stanford Place.
+- **Still open:** which roadway each company's rails were on.
+- **Would settle it:** the 1916 map at Shattuck Avenue between University Avenue and Center Street; a Sanborn fire insurance map of downtown Berkeley; a photograph of the station, such as the one of 1900 with trams in it that the Berkeley Historical Society's online catalog lists.
 
 ### Which cross street joined the track on Oxford Street and Spruce Street?
 
