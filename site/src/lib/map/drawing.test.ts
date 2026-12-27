@@ -1,60 +1,86 @@
-// The map drawing's test, as docs/history-pages.md sets it: every line in each geometry file is drawn.
+// The map drawing's test, as docs/history-pages.md sets it: every line in the geometry file is drawn.
 // Run with `npm test` in site/.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { ends, isLine, isLit, pathData, projection, runs, stretches, waterPath } from './drawing.ts';
-import type { Geometry, Kind, Lit, Picture, Point, Water } from './types.ts';
+import { chains, drawing, isLine, projection, strands, waterPath } from './drawing.ts';
+import type { End, Network, Picture, Water } from './types.ts';
 
 const data = new URL('../../../../maps/network/', import.meta.url);
 /** A file of maps/network/. src/lib/map/types.ts says which file has which type. */
 const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, data), 'utf8'));
-const pictures = [
-    ['data/routes.geojson', 'labels.json'],
-    ['data/track-1916.geojson', 'labels-1916.json'],
-] as const;
 
-const stretch = (kind: Kind, from: Point, to: Point): string => `${kind} ${from.join(',')} ${to.join(',')}`;
+const network = read('data/network.geojson') as Network;
+const lines = network.features.filter((feature) => isLine(feature));
+const ends = network.features.filter((feature): feature is End => !isLine(feature));
+const view = projection((read('labels.json') as Picture).frame, 1200);
 
-for (const [file, labelsFile] of pictures) {
-    const geometry = read(file) as Geometry;
-    const lines = runs(geometry);
-    const view = projection((read(labelsFile) as Picture).frame, 1200);
+test('every kind of line on every stretch of street is a strand, and each strand is in one chain', () => {
+    const all = strands(network);
+    assert.equal(
+        all.length,
+        lines.reduce((count, line) => count + line.properties.kinds.length, 0),
+    );
+    const chained = chains(all).flat();
+    assert.equal(chained.length, all.length);
+    assert.equal(new Set(chained.map(({ strand }) => strand)).size, all.length);
+});
 
-    test(`${file}: every stretch of every line is in a run`, () => {
-        const drawn = new Set<string>();
-        for (const line of lines) {
-            for (const [from, to] of stretches(line.points)) drawn.add(stretch(line.kind, from, to));
+test('a chain runs unbroken from strand to strand', () => {
+    for (const chain of chains(strands(network))) {
+        let reached: string | undefined;
+        for (const { strand, reversed } of chain) {
+            const points = reversed ? strand.line.geometry.coordinates.toReversed() : strand.line.geometry.coordinates;
+            if (reached !== undefined) assert.equal(points[0]?.join(','), reached, strand.line.properties.street);
+            reached = points.at(-1)?.join(',');
         }
-        let count = 0;
-        for (const feature of geometry.features) {
-            if (!isLine(feature)) continue;
-            const { kind, route, street } = feature.properties;
-            for (const [from, to] of stretches(feature.geometry.coordinates)) {
-                assert.ok(drawn.has(stretch(kind, from, to)), `${route}, ${street}`);
-                count++;
-            }
-        }
-        assert.ok(count > 0);
-    });
+    }
+});
 
-    test(`${file}: every run makes path data, and lit and unlit lines are all of them`, () => {
-        for (const line of lines) assert.match(pathData(line.points, view.xy), /^M[-\d. ]+L/);
-        const lit: Lit = { kinds: ['tram'] };
-        assert.equal(
-            lines.filter((line) => isLit(line, lit)).length + lines.filter((line) => !isLit(line, lit)).length,
-            lines.length,
-        );
-    });
+test('the lines of a shared stretch are drawn apart, and those of any other down the middle', () => {
+    const all = strands(network);
+    for (const line of lines) {
+        const offsets = all.filter((strand) => strand.line === line).map((strand) => strand.offset);
+        assert.equal(new Set(offsets).size, line.properties.kinds.length, line.properties.street);
+        if (offsets.length === 1) assert.deepEqual(offsets, [0], line.properties.street);
+    }
+    const shared = lines.find((line) => line.properties.kinds.length === 3);
+    assert.ok(shared, 'no stretch carries all three kinds');
+    const offsets = all.filter((strand) => strand.line === shared).map((strand) => strand.offset);
+    assert.equal(new Set(offsets).size, 3);
+    assert.equal(
+        offsets.reduce((sum, offset) => sum + offset, 0),
+        0,
+    );
+});
 
-    test(`${file}: a dot only at an end the file marks`, () => {
-        const marked = geometry.features.filter((feature) => !isLine(feature)).length;
-        const dots = ends(geometry, lines);
-        assert.ok(dots.length > 0 && dots.length <= marked);
-    });
-}
+test('the whole network draws every kind, with a dot at each end the file calls last', () => {
+    const { lines: drawn, dots } = drawing(network, view);
+    assert.deepEqual(
+        drawn.map((line) => line.kind),
+        ['sp', 'key', 'tram'],
+    );
+    for (const line of drawn) assert.match(line.d, /^(M[-\d. ]+(L[-\d. ]+)+)+$/);
+    assert.equal(dots.length, ends.filter((end) => end.properties.last).length);
+});
+
+test('the routes of 1932 are tram lines alone, and no more of them than have a route', () => {
+    const show = { routes: 'all' } as const;
+    const all = strands(network, show);
+    assert.ok(all.length > 0);
+    assert.ok(all.every((strand) => strand.kind === 'tram' && strand.offset === 0));
+    assert.equal(all.length, lines.filter((line) => line.properties.routes).length);
+    assert.ok(drawing(network, view, show).dots.length > 0);
+});
+
+test('lighting a route leaves every line drawn, some of them faint', () => {
+    const lit = { routes: ['6'] };
+    const all = strands(network, undefined, lit);
+    assert.equal(all.length, strands(network).length);
+    assert.ok(all.some((strand) => strand.lit));
+    assert.ok(all.some((strand) => !strand.lit));
+});
 
 test('the water inside a frame is drawn', () => {
-    const view = projection((read('labels.json') as Picture).frame, 1200);
     assert.match(waterPath(read('data/water.json') as Water[], view), /^M.*Z$/);
 });

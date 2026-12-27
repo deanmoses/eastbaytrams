@@ -1,22 +1,23 @@
 <!--
 @component
-The old network, drawn as SVG from a geometry file of maps/network/data/. It draws the same at build time, so the
-map is in the page's HTML and shows without JavaScript, and in the browser.
+The old network, drawn as SVG from the combined geometry file, maps/network/data/network.geojson. It draws the same
+at build time, so the map is in the page's HTML and shows without JavaScript, and in the browser.
 
-It does not trace streets and holds no route data: a page hands it the geometry and the water, says what area to
-frame and, if it wants, which lines to light up. Lettering is text in the Northbrae web font, which the page's
+It does not trace streets and holds no route data: a page hands it the network and the water, says what area to
+frame and, if it wants, which lines to draw and which of those to light up. Where a street carried more than one
+kind of line, they are drawn side by side. Lettering is text in the Northbrae web font, which the page's
 stylesheet loads. Colors are the campaign's, by their CSS variables.
 -->
 <script lang="ts">
-    import { KINDS, ends, isLit, pathData, projection, runs, slopeBeside, waterPath, type Run } from './drawing.ts';
-    import type { Frame, Geometry, KeySample, Label, Lit, Plate, Water } from './types.ts';
+    import { drawing, projection, slopeBeside, waterPath } from './drawing.ts';
+    import type { Frame, KeySample, Label, Network, Plate, Selection, Water } from './types.ts';
 
     // A street's name is set this far off its line, in px. A negative `lift` on a label sets it on the other side.
     const LIFT = 7;
 
     interface Props {
-        /** The contents of a geometry file: maps/network/data/routes.geojson or track-1916.geojson. */
-        geometry: Geometry;
+        /** The contents of maps/network/data/network.geojson. */
+        network: Network;
         /** The contents of maps/network/data/water.json. */
         water: Water[];
         /** The part of the world to show: west, south, east, north. */
@@ -24,10 +25,15 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         /** The drawing's width in px. Its height follows from the frame. On a page it shrinks to fit. */
         width?: number;
         /**
-         * Which lines to light up: `{ routes: ['6'], kinds: ['tram'] }`, either or both. The rest are drawn faint.
-         * Left out, every line is drawn at full strength.
+         * Which lines to draw: `{ routes: 'all' }` is the tram routes of 1932, `{ date: '1911' }` what the 1911 map
+         * shows. Left out, the whole network is drawn.
          */
-        lit?: Lit | undefined;
+        show?: Selection | undefined;
+        /**
+         * Which of the lines drawn to light up: `{ routes: ['6'] }`, `{ kinds: ['tram'] }`. The rest are drawn
+         * faint. Left out, every line is drawn at full strength.
+         */
+        lit?: Selection | undefined;
         /** What a screen reader says in place of the map. */
         alt: string;
         /** Lettering, in the form of the `labels` of maps/network/labels.json. */
@@ -41,10 +47,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     }
 
     let {
-        geometry,
+        network,
         water,
         frame,
         width = 1200,
+        show,
         lit,
         alt,
         labels = [],
@@ -58,28 +65,13 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const id = $props.id();
 
     const view = $derived(projection(frame, width));
-    const lines = $derived(runs(geometry));
     const round = (value: number): number => Math.round(value * 10) / 10;
-    const dots = $derived(
-        ends(geometry, lines)
-            .filter((end) => isLit(end, lit))
-            .map((end) => view.xy(end.at).map((value) => round(value))),
-    );
-
-    /** One path for each kind among some lines, in the order the kinds are laid down. */
-    function byKind(some: Run[]) {
-        return KINDS.map((kind) => ({
-            kind,
-            d: some
-                .filter((line) => line.kind === kind)
-                .map((line) => pathData(line.points, view.xy))
-                .join(''),
-        })).filter((path) => path.d);
-    }
-
-    const casing = $derived(lines.map((line) => pathData(line.points, view.xy)).join(''));
-    const faint = $derived(byKind(lines.filter((line) => !isLit(line, lit))));
-    const bright = $derived(byKind(lines.filter((line) => isLit(line, lit))));
+    const drawn = $derived(drawing(network, view, show, lit));
+    const casing = $derived(drawn.lines.map((line) => line.d).join(''));
+    const faint = $derived(drawn.lines.filter((line) => !line.lit));
+    const bright = $derived(drawn.lines.filter((line) => line.lit));
+    // A dot is faint with the line it ends.
+    const dots = $derived(drawn.dots.map((dot) => ({ lit: dot.lit, at: dot.at.map((value) => round(value)) })));
     const sea = $derived(waterPath(water, view));
 
     /** Where a label is set on the drawing, before any lift off its street. A label has `px` or `at`. */
@@ -95,7 +87,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         let angle = label.angle ?? 0;
         if (label.beside !== undefined && label.at) {
             // Set along the street, with the foot of the letters a little clear of the line.
-            angle = slopeBeside(label.beside, label.at, geometry, view);
+            angle = slopeBeside(label.beside, label.at, network, view);
             const lift = label.lift ?? LIFT;
             x += lift * Math.sin((angle * Math.PI) / 180);
             y -= lift * Math.cos((angle * Math.PI) / 180);
@@ -163,7 +155,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         {#each bright as path (path.kind)}<path class={['line', path.kind]} d={path.d} />{/each}
 
         <!-- eslint-disable-next-line svelte/require-each-key -- two ends may fall on the same spot -->
-        {#each dots as [x, y]}<circle class="end" cx={x} cy={y} r="5" />{/each}
+        {#each dots as dot}<circle class={['end', { faint: !dot.lit }]} cx={dot.at[0]} cy={dot.at[1]} r="5" />{/each}
 
         {#if plate}
             <rect class="title-plate" x={plate.x} y={plate.y} width={plate.w} height={plate.h} rx="4" />

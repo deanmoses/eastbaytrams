@@ -117,4 +117,4 @@ For the map, the line between the two is the geometry file. Python fetches the C
 - **The committed output is the test,** where a build writes data. A build moved to JavaScript must first write the same files the Python build wrote. The map drawing is the exception: its lettering changes from outlines to text, so the picture cannot match. Its test is that it draws every line in the geometry file.
 - **The geometry file comes before the component.** It is the one thing the Python and JavaScript sides share, so its shape is settled first.
 - **Each folder's `CLAUDE.md` says how its build runs.** Update it in the same change that moves the build.
-- **The component needs one thing the geometry file lacks:** which run each line belongs to. It joins lines by their order in the file, as `site/CLAUDE.md` says. A run id on each line would settle it.
+- **The component draws the combined file,** `maps/network/data/network.geojson`, since 27 December 2026. What that file still lacks for it: which layer each line came from, without which the track of about 1916 cannot be drawn apart from the routes of 1932. `site/CLAUDE.md` says more under "The network map".

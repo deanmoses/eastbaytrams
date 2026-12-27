@@ -1,8 +1,8 @@
-// The arithmetic of the network map: turning a geometry file from maps/network/data/ into what NetworkMap.svelte
-// draws. It has no part in tracing streets, which maps/network/build.py does. Nothing here touches the page, so it
+// The arithmetic of the network map: turning the combined geometry file, maps/network/data/network.geojson, into
+// what NetworkMap.svelte draws. It has no part in tracing streets, which maps/network/build.py does. Nothing here touches the page, so it
 // runs the same at build time and in the browser.
 
-import type { End, Frame, Geometry, Kind, Line, Lit, Pixel, Point, Water } from './types.ts';
+import type { End, Frame, Kind, Line, Network, Pixel, Point, Selection, Water } from './types.ts';
 
 const M_PER_DEG = 111_320;
 // A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
@@ -12,7 +12,16 @@ const CLEAR = 45;
 // Water with one of these in its name is left out: the reservoirs and lakes in the hills. "Lk Merritt" stays.
 const INLAND = ['Reservoir', 'Chabot', 'Don Castro', 'Crk'];
 // The kinds of line, in the order they are laid down: trains under trams, the Southern Pacific under the Key Route.
+// Where kinds share a street they lie side by side in this order, from the left of the way the file draws the street.
 export const KINDS: Kind[] = ['sp', 'key', 'tram'];
+// How far apart the lines of a shared street are drawn, centre to centre, in px. A line is 4 px wide.
+const APART = 6;
+// A line moves between the middle of a street and its place beside the others over this many px each way.
+const EASE = 12;
+// Along that move, a point is added at least this often, in px, so the line curves.
+const STEP = 2;
+// Which way a line goes on from a junction is judged this many metres out, past any jog at the corner.
+const SIGHT = 60;
 
 /** The part of the world a map shows, and where each place in it falls on the drawing. */
 export interface View {
@@ -21,19 +30,30 @@ export interface View {
     xy: (point: Point) => Pixel;
 }
 
-/** A whole run of a route or line: its streets joined end to end. */
-export interface Run {
-    route: string;
-    name: string;
+/** One kind of line on one stretch of street: a tram line and a train on the same street are two strands. */
+export interface Strand {
+    line: Line;
     kind: Kind;
-    points: Point[];
+    lit: boolean;
+    /** How far off the middle of the street it is drawn, in px to the left of the way the file draws the street. */
+    offset: number;
 }
 
-/** An end of a run that gets a dot. */
-export interface Dot {
-    route: string;
+/** Strands of one kind joined end to end, so that dashes and corners carry on from street to street. */
+export type Chain = { strand: Strand; reversed: boolean }[];
+
+/** Everything drawn of one kind at one strength. */
+export interface Drawn {
     kind: Kind;
-    at: Point;
+    lit: boolean;
+    d: string;
+}
+
+/** An end of the rails that gets a dot. */
+export interface Dot {
+    /** Where it is on the drawing. */
+    at: Pixel;
+    lit: boolean;
 }
 
 /** The view of a frame on a drawing `width` px wide. */
@@ -49,7 +69,7 @@ export function projection([west, south, east, north]: Frame, width: number): Vi
 
 const fixed = (value: number): string => String(Math.round(value * 10) / 10);
 
-/** Whether a feature of a geometry file is a street of a run, and not an end of one. */
+/** Whether a feature of the geometry file is a stretch of street, and not an end. */
 export const isLine = (feature: Line | End): feature is Line => feature.geometry.type === 'LineString';
 
 /** Whether two points are the same place. A point that is missing is no place. */
@@ -59,20 +79,19 @@ function same(a: Point | undefined, b: Point | undefined): boolean {
 }
 
 /** Each stretch of a line: a point and the one after it. */
-export function* stretches(points: Point[]): Generator<[from: Point, to: Point]> {
-    let from: Point | undefined;
+function* stretches<Spot>(points: Spot[]): Generator<[from: Spot, to: Spot]> {
+    let from: Spot | undefined;
     for (const to of points) {
         if (from) yield [from, to];
         from = to;
     }
 }
 
-/** SVG path data for a line. */
-export function pathData(points: Point[], xy: View['xy']): string {
+/** SVG path data for a line through spots on the drawing. */
+function pixelPath(pixels: Pixel[]): string {
     const out = [];
     let last = '';
-    for (const point of points) {
-        const [x, y] = xy(point);
+    for (const [x, y] of pixels) {
         const text = `${fixed(x)} ${fixed(y)}`;
         // Points that land on the same tenth of a pixel add nothing.
         if (text !== last) out.push(text);
@@ -81,30 +100,350 @@ export function pathData(points: Point[], xy: View['xy']): string {
     return `M${out.join('L')}`;
 }
 
+/** SVG path data for a line. */
+function pathData(points: Point[], xy: View['xy']): string {
+    return pixelPath(points.map((point) => xy(point)));
+}
+
+/** Whether a kind of line on a stretch of street is among those chosen. */
+function chosen(line: Line, kind: Kind, { kinds, routes, date }: Selection = {}): boolean {
+    if (kinds && !kinds.includes(kind)) return false;
+    // The routes layer holds the Key System's tram routes, so a route says nothing of a train on the same street.
+    const used = kind === 'tram' ? (line.properties.routes ?? []) : [];
+    if (routes && used.every((use) => routes !== 'all' && !routes.includes(use.route))) return false;
+    if (date === undefined) return true;
+    return (
+        line.properties.evidence.some((claim) => claim.kind === kind && claim.shows?.startsWith(date)) ||
+        used.some((use) => use.date.startsWith(date))
+    );
+}
+
+/** The first and last points of a line. Every line of the file has at least two. */
+function tips(line: Line): [first: Point, last: Point] {
+    const points = line.geometry.coordinates;
+    const first = points[0];
+    const last = points.at(-1);
+    if (!first || !last) throw new Error(`A line on ${line.properties.street} has no points.`);
+    return [first, last];
+}
+
+/** The way a line heads from its first point, as a step of length one in metres east and north, SIGHT metres out. */
+function heading(points: Point[]): [east: number, north: number] {
+    const [from] = points;
+    if (!from) return [0, 0];
+    let east = 0;
+    let north = 0;
+    for (const to of points.slice(1)) {
+        east = (to[0] - from[0]) * M_SQUASH * M_PER_DEG;
+        north = (to[1] - from[1]) * M_PER_DEG;
+        if (Math.hypot(east, north) >= SIGHT) break;
+    }
+    const length = Math.hypot(east, north) || 1;
+    return [east / length, north / length];
+}
+
 /**
- * The lines of a geometry file, joined back into whole runs.
- *
- * The file holds one line for each street of a run, in the order the run rides them, and then a point for each of
- * the run's real ends. A line that starts where the one before it ended, on the same route, is the same run.
+ * How far to the left of a stretch of street, seen the way the file draws it, a kind of line goes on from the
+ * stretch's two ends: positive to the left, negative to the right, nothing where it goes straight on or ends.
+ * The lines of a shared stretch are laid side by side in this order, so that none crosses another to leave.
  */
-export function runs(geometry: Geometry): Run[] {
-    const out: Run[] = [];
-    let open: Run | undefined;
-    for (const feature of geometry.features) {
-        if (!isLine(feature)) {
-            open = undefined;
-            continue;
+function leaning(line: Line, kind: Kind, others: Line[]): number {
+    const points = line.geometry.coordinates;
+    let lean = 0;
+    // At the far end the street is left the way it is drawn, and at the near end against it.
+    for (const [tip, out, sign] of [
+        [points.at(-1), heading(points.toReversed()), 1],
+        [points[0], heading(points), -1],
+    ] as const) {
+        for (const other of others) {
+            if (other === line || !other.properties.kinds.includes(kind)) continue;
+            const [first, last] = tips(other);
+            const coordinates = other.geometry.coordinates;
+            let on: [east: number, north: number] | undefined;
+            if (same(first, tip)) on = heading(coordinates);
+            else if (same(last, tip)) on = heading(coordinates.toReversed());
+            if (!on) continue;
+            // `out` points back along the stretch, so the way out of it is its opposite.
+            lean += sign * (-out[0] * on[1] + out[1] * on[0]);
         }
-        const { route, name, kind } = feature.properties;
-        const points = feature.geometry.coordinates;
-        if (open?.route === route && open.kind === kind && same(open.points.at(-1), points[0])) {
-            open.points.push(...points.slice(1));
-        } else {
-            open = { route, name, kind, points: [...points] };
-            out.push(open);
+    }
+    return lean;
+}
+
+/**
+ * The strands to draw: each kind of line on each stretch of street that `show` chooses. A strand is lit if `lit`
+ * chooses it too. Where several kinds are drawn on one stretch, each gets a place beside the others.
+ */
+export function strands(network: Network, show?: Selection, lit?: Selection): Strand[] {
+    const out: Strand[] = [];
+    const lines = network.features.filter((feature) => isLine(feature));
+    for (const line of lines) {
+        const shown = KINDS.filter((kind) => line.properties.kinds.includes(kind) && chosen(line, kind, show));
+        if (shown.length > 1) {
+            const drawn = (kind: Kind): Line[] => lines.filter((other) => chosen(other, kind, show));
+            const lean = new Map(shown.map((kind) => [kind, leaning(line, kind, drawn(kind))]));
+            // Leftmost first. Kinds that lean alike keep the order of KINDS.
+            shown.sort((a, b) => (lean.get(b) ?? 0) - (lean.get(a) ?? 0));
+        }
+        for (const [place, kind] of shown.entries()) {
+            const offset = ((shown.length - 1) / 2 - place) * APART;
+            out.push({ line, kind, lit: chosen(line, kind, lit), offset });
         }
     }
     return out;
+}
+
+const key = (kind: Kind, [lon, lat]: Point): string => `${kind} ${lon},${lat}`;
+
+/**
+ * The strands joined into chains. Two strands join where they are of one kind and one strength and meet end to end
+ * with no third such strand at the spot: a junction of three or more ends every chain that reaches it.
+ */
+export function chains(all: Strand[]): Chain[] {
+    const meeting = new Map<string, Strand[]>();
+    const spot = (strand: Strand, point: Point): string => `${strand.lit ? 'lit' : 'unlit'} ${key(strand.kind, point)}`;
+    for (const strand of all) {
+        for (const tip of tips(strand.line)) {
+            const here = meeting.get(spot(strand, tip)) ?? [];
+            here.push(strand);
+            meeting.set(spot(strand, tip), here);
+        }
+    }
+    const used = new Set<Strand>();
+    /** The strand that carries a chain on from a point, and whether it runs backwards from there. */
+    const next = (from: Strand, point: Point): Chain[number] | undefined => {
+        const here = meeting.get(spot(from, point)) ?? [];
+        const other = here.find((strand) => strand !== from);
+        if (here.length !== 2 || !other || used.has(other)) return undefined;
+        return { strand: other, reversed: same(tips(other.line)[1], point) };
+    };
+    const out: Chain[] = [];
+    for (const start of all) {
+        if (used.has(start)) continue;
+        used.add(start);
+        const chain: Chain = [{ strand: start, reversed: false }];
+        for (;;) {
+            const tail = chain.at(-1);
+            if (!tail) break;
+            const [first, last] = tips(tail.strand.line);
+            const more = next(tail.strand, tail.reversed ? first : last);
+            if (!more) break;
+            used.add(more.strand);
+            chain.push(more);
+        }
+        for (;;) {
+            const head = chain[0];
+            if (!head) break;
+            const [first, last] = tips(head.strand.line);
+            const more = next(head.strand, head.reversed ? last : first);
+            if (!more) break;
+            used.add(more.strand);
+            // Going backwards from the head, a strand that ends at the spot runs the way the chain does.
+            chain.unshift({ strand: more.strand, reversed: !more.reversed });
+        }
+        out.push(chain);
+    }
+    return out;
+}
+
+/** A chain as spots on the drawing, with how far off the street each stretch between two spots is drawn. */
+function laid(chain: Chain, view: View) {
+    const points: Point[] = [];
+    const pixels: Pixel[] = [];
+    const offsets: number[] = [];
+    for (const { strand, reversed } of chain) {
+        const coordinates = reversed ? strand.line.geometry.coordinates.toReversed() : strand.line.geometry.coordinates;
+        for (const [index, point] of coordinates.entries()) {
+            // A strand starts where the one before it ended.
+            if (index === 0 && points.length > 0) continue;
+            if (points.length > 0) offsets.push(reversed ? -strand.offset : strand.offset);
+            points.push(point);
+            pixels.push(view.xy(point));
+        }
+    }
+    return { points, pixels, offsets };
+}
+
+/**
+ * A line moved off the middle of its street. `offsets` gives how far each stretch is moved, to the left of the way
+ * the line runs. Where the distance changes, the line eases from one to the other over EASE px each way. At its two
+ * ends the line keeps the distance it has there.
+ *
+ * Returns the moved line, and where each of the first line's own spots ended up.
+ */
+function moved(pixels: Pixel[], offsets: number[]) {
+    const before = offsets[0] ?? 0;
+    const after = offsets.at(-1) ?? 0;
+    // How far along the line each spot is.
+    const along: number[] = [0];
+    let total = 0;
+    for (const [[ax, ay], [bx, by]] of stretches(pixels)) {
+        total += Math.hypot(bx - ax, by - ay);
+        along.push(total);
+    }
+    // The places where the distance off the street changes.
+    const changes: number[] = [];
+    let earlier = before;
+    for (const [index, offset] of offsets.entries()) {
+        if (offset !== earlier) changes.push(along[index] ?? 0);
+        earlier = offset;
+    }
+    if (after !== earlier) changes.push(total);
+
+    /** The distance off the street at a place along the line, were it to change at a stroke. */
+    const sudden = (place: number): number => {
+        if (place < 0) return before;
+        if (place >= total) return after;
+        const index = along.findLastIndex((start) => start <= place);
+        return offsets[index] ?? after;
+    };
+    /** The same, eased: the average of the sudden distance over EASE px each way. */
+    const eased = (place: number): number => {
+        if (changes.every((change) => Math.abs(change - place) >= EASE)) return sudden(place);
+        const cuts = [place - EASE, ...changes.filter((change) => Math.abs(change - place) < EASE), place + EASE];
+        let sum = 0;
+        for (const [from, to] of stretches(cuts)) sum += sudden((from + to) / 2) * (to - from);
+        return sum / (2 * EASE);
+    };
+
+    // The line with points added where it eases, each with the way the line runs there.
+    const fine: { at: Pixel; place: number; own: boolean; run: Pixel }[] = [];
+    for (const [index, [from, to]] of [...stretches(pixels)].entries()) {
+        const start = along[index] ?? 0;
+        const length = (along[index + 1] ?? start) - start;
+        const run: Pixel = length ? [(to[0] - from[0]) / length, (to[1] - from[1]) / length] : [0, 0];
+        if (index === 0) fine.push({ at: from, place: 0, own: true, run });
+        const added = new Set<number>();
+        for (const change of changes) {
+            const first = Math.max(start, change - EASE);
+            const last = Math.min(start + length, change + EASE);
+            for (let place = first; place <= last; place += STEP) {
+                if (place > start && place < start + length) added.add(place);
+            }
+        }
+        for (const place of [...added].toSorted((a, b) => a - b)) {
+            const share = (place - start) / length;
+            const at: Pixel = [from[0] + (to[0] - from[0]) * share, from[1] + (to[1] - from[1]) * share];
+            fine.push({ at, place, own: false, run });
+        }
+        fine.push({ at: to, place: start + length, own: true, run });
+    }
+
+    const line: Pixel[] = [];
+    const own: Pixel[] = [];
+    let arriving: Pixel | undefined;
+    for (const [index, { at, place, own: isOwn, run }] of fine.entries()) {
+        // At a corner, the way the line runs is taken as halfway between the stretch arriving and the one leaving.
+        const leaving = fine[index + 1]?.run ?? run;
+        const from = arriving ?? leaving;
+        const length = Math.hypot(from[0] + leaving[0], from[1] + leaving[1]) || 1;
+        const way: Pixel = [(from[0] + leaving[0]) / length, (from[1] + leaving[1]) / length];
+        const offset = eased(place);
+        // Left of the way the line runs, on a drawing whose y grows downwards.
+        const spot: Pixel = [at[0] + way[1] * offset, at[1] - way[0] * offset];
+        line.push(spot);
+        if (isOwn) own.push(spot);
+        arriving = fine[index + 1]?.run;
+    }
+    return { line, own };
+}
+
+/**
+ * A line with its two ends moved by `start` and `end`, to meet lines that are drawn off the middle of their street.
+ * The move fades out over twice EASE px along the line, so the line bends to its new end and does not kink.
+ */
+function pulled(pixels: Pixel[], start: Pixel, end: Pixel): Pixel[] {
+    const reach = 2 * EASE;
+    let total = 0;
+    for (const [[ax, ay], [bx, by]] of stretches(pixels)) total += Math.hypot(bx - ax, by - ay);
+    /** How much of an end's move a spot takes, by how far along the line it is from that end. */
+    const share = (distance: number): number => {
+        const u = Math.min(1, distance / reach);
+        return (1 - u) ** 2 * (1 + 2 * u);
+    };
+    const at = ([x, y]: Pixel, place: number): Pixel => {
+        const near = share(place);
+        const far = share(total - place);
+        return [x + start[0] * near + end[0] * far, y + start[1] * near + end[1] * far];
+    };
+    const [first] = pixels;
+    if (!first) return [];
+    const out: Pixel[] = [at(first, 0)];
+    let place = 0;
+    for (const [from, to] of stretches(pixels)) {
+        const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+        // Points are added where the line bends: within reach of either end.
+        for (let step = STEP; step < length; step += STEP) {
+            const here = place + step;
+            if (here > reach && total - here > reach) continue;
+            const part = step / length;
+            out.push(at([from[0] + (to[0] - from[0]) * part, from[1] + (to[1] - from[1]) * part], here));
+        }
+        place += length;
+        out.push(at(to, place));
+    }
+    return out;
+}
+
+/**
+ * What to draw of the network: path data for each kind at each strength, and the dots at the ends of the rails.
+ *
+ * Where a stretch of street carries more than one kind, each is drawn beside the others. Each eases back to the
+ * middle of the street where it carries on alone, and a line that meets a shared stretch bends to meet its own
+ * kind's line there, not the middle of the street.
+ */
+export function drawing(
+    network: Network,
+    view: View,
+    show?: Selection,
+    lit?: Selection,
+): { lines: Drawn[]; dots: Dot[] } {
+    const all = strands(network, show, lit);
+
+    // Chains with a stretch off the middle of its street come first, so that the others can end on them.
+    const made = chains(all)
+        .map((chain) => ({ chain, ...laid(chain, view) }))
+        .toSorted((a, b) => Number(b.offsets.some(Boolean)) - Number(a.offsets.some(Boolean)));
+    const beside = new Map<string, Pixel>();
+    const lines = new Map<string, Drawn>();
+    for (const { chain, points, pixels, offsets } of made) {
+        const kind = chain[0]?.strand.kind;
+        const first = points[0];
+        const last = points.at(-1);
+        if (kind === undefined || !first || !last) continue;
+        let line: Pixel[];
+        if (offsets.some(Boolean)) {
+            const result = moved(pixels, offsets);
+            line = result.line;
+            for (const [index, point] of points.entries()) {
+                const spot = result.own[index];
+                if (spot) beside.set(key(kind, point), spot);
+            }
+        } else {
+            /** How far the line of this kind is drawn from the middle of the street at a point. */
+            const off = (point: Point, [x, y]: Pixel): Pixel => {
+                const spot = beside.get(key(kind, point));
+                return spot ? [spot[0] - x, spot[1] - y] : [0, 0];
+            };
+            const start = off(first, pixels[0] ?? [0, 0]);
+            const end = off(last, pixels.at(-1) ?? [0, 0]);
+            line = start.some(Boolean) || end.some(Boolean) ? pulled(pixels, start, end) : pixels;
+        }
+        const isLit = chain.every(({ strand }) => strand.lit);
+        const name = `${kind} ${isLit ? 'lit' : 'unlit'}`;
+        const drawn = lines.get(name) ?? { kind, lit: isLit, d: '' };
+        drawn.d += pixelPath(line);
+        lines.set(name, drawn);
+    }
+
+    return {
+        lines: KINDS.flatMap((kind) => [...lines.values()].filter((drawn) => drawn.kind === kind)),
+        dots: dots(network, all, show === undefined).map(({ at, kind, lit: isLit }) => ({
+            // A dot sits on the line it ends, wherever that is drawn.
+            at: beside.get(key(kind, at)) ?? view.xy(at),
+            lit: isLit,
+        })),
+    };
 }
 
 /** How far a point is from a line, in metres. */
@@ -124,26 +463,37 @@ function offLine(point: Point, points: Point[]): number {
 }
 
 /**
- * The ends of lines that get a dot: each point of the geometry file, unless another line passes through the spot.
- * A point's own run is the one of its route that starts or ends exactly there.
+ * The ends of the rails that get a dot.
+ *
+ * With the whole network drawn, they are the points the file marks `last`: nothing goes on from them. With only
+ * some of it drawn, `last` no longer answers, because a line may end where one that is not drawn went on. Then a
+ * dot goes at each point of the file where just one drawn stretch of street ends and no other comes within CLEAR
+ * metres.
  */
-export function ends(geometry: Geometry, lines: Run[]): Dot[] {
-    const out: Dot[] = [];
-    for (const feature of geometry.features) {
-        if (isLine(feature)) continue;
-        const at = feature.geometry.coordinates;
-        const { route, kind } = feature.properties;
-        const own = lines.find(
-            (line) => line.route === route && (same(line.points[0], at) || same(line.points.at(-1), at)),
-        );
-        if (lines.every((line) => line === own || offLine(at, line.points) > CLEAR)) out.push({ route, kind, at });
+function dots(network: Network, all: Strand[], whole: boolean): { at: Point; kind: Kind; lit: boolean }[] {
+    const drawn = new Map<Line, Strand[]>();
+    for (const strand of all) drawn.set(strand.line, [...(drawn.get(strand.line) ?? []), strand]);
+    const out: { at: Point; kind: Kind; lit: boolean }[] = [];
+    for (const end of network.features) {
+        if (isLine(end)) continue;
+        const at = end.geometry.coordinates;
+        const ending = [...drawn.keys()].filter((line) => tips(line).some((tip) => same(tip, at)));
+        if (whole) {
+            if (!end.properties.last) continue;
+        } else {
+            const [only] = ending;
+            if (!only || ending.length !== 1) continue;
+            const passing = drawn
+                .keys()
+                .some((line) => line !== only && offLine(at, line.geometry.coordinates) <= CLEAR);
+            if (passing) continue;
+        }
+        const here = ending.flatMap((line) => drawn.get(line) ?? []);
+        const [one] = here;
+        if (!one) continue;
+        out.push({ at, kind: one.kind, lit: here.some((strand) => strand.lit) });
     }
     return out;
-}
-
-/** Whether a line is lit. With nothing asked for, every line is. */
-export function isLit(line: { route: string; kind: Kind }, { routes, kinds }: Lit = {}): boolean {
-    return (!routes || routes.includes(line.route)) && (!kinds || kinds.includes(line.kind));
 }
 
 /** The water inside the frame, as one piece of SVG path data. */
@@ -163,12 +513,12 @@ export function waterPath(water: Water[], view: View): string {
 
 /**
  * The slope of a street where it passes nearest a point, in degrees clockwise, kept between -90 and 90 so that
- * text set along it reads upright. The street is found among the lines of the geometry file, by today's name.
+ * text set along it reads upright. The street is found among the lines of the network, by today's name.
  */
-export function slopeBeside(street: string, point: Point, geometry: Geometry, view: View): number {
+export function slopeBeside(street: string, point: Point, network: Network, view: View): number {
     let nearest = Infinity;
     let angle = 0;
-    for (const feature of geometry.features) {
+    for (const feature of network.features) {
         if (!isLine(feature) || feature.properties.street !== street) continue;
         for (const [from, to] of stretches(feature.geometry.coordinates)) {
             const d = offLine(point, [from, to]);

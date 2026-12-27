@@ -13,30 +13,59 @@ export type Frame = [west: number, south: number, east: number, north: number];
 /** A tram line, a Key Route train or a Southern Pacific train. */
 export type Kind = 'tram' | 'key' | 'sp';
 
-interface LineProperties {
+/** How a claim that something ran along a street was come by: `maps/network/CLAUDE.md`, under "Evidence". */
+type Basis = 'read' | 'inferred' | 'guessed';
+
+/** One claim that a kind of line ran along a street. */
+interface Claim {
+    kind: Kind;
+    basis: Basis;
+    /** The id of the source, among the file's `sources`. A guess has none. */
+    source?: string;
+    /** The date of the network that source shows, such as `1911-07` or `1932-12-05`. A guess has none. */
+    shows?: string;
+}
+
+/** A numbered route that used a street, on the date given. */
+interface RouteUse {
     route: string;
     name: string;
-    kind: Kind;
-    /** Today's name of the street the line runs along. */
-    street: string;
+    date: string;
 }
 
-/** One street of a run. */
+/** A stretch of one street on which the same things are known from end to end. */
 export interface Line {
     geometry: { type: 'LineString'; coordinates: Point[] };
-    properties: LineProperties;
+    properties: {
+        /** Today's name of the street. */
+        street: string;
+        /** Every kind of line that ran there. */
+        kinds: Kind[];
+        evidence: Claim[];
+        /** The numbered routes that used it. The routes layer holds tram routes only. */
+        routes?: RouteUse[];
+    };
 }
 
-/** A real end of a run. */
+/** Where a line of track or a route really ended. */
 export interface End {
     geometry: { type: 'Point'; coordinates: Point };
-    properties: Omit<LineProperties, 'street'>;
+    properties: {
+        /** The cross street or place. */
+        end: string;
+        kinds: Kind[];
+        /** True where nothing in the whole file goes on from the point. */
+        last: boolean;
+        /** The names of the track lines that ended there. */
+        track?: string[];
+        routes?: RouteUse[];
+    };
 }
 
-/** A geometry file: `data/routes.geojson` or `data/track-1916.geojson`. */
-export interface Geometry {
-    /** The day the file shows the network on. */
-    date: string;
+/** The combined geometry file, `data/network.geojson`: the whole old network, each stretch of street once. */
+export interface Network {
+    /** The layers the file joins, each with the date it shows. */
+    layers: Record<string, { date: string; about: string }>;
     features: (Line | End)[];
 }
 
@@ -95,8 +124,18 @@ export interface Picture {
     key?: KeySample[];
 }
 
-/** Which lines to light up, by route, by kind or both. */
-export interface Lit {
-    routes?: string[];
+/**
+ * A choice of lines: which to draw, or which to light up. A line of one kind on one stretch of street is chosen when
+ * it meets every condition given, and with none given every line is chosen.
+ */
+export interface Selection {
+    /** Lines of these kinds. */
     kinds?: Kind[];
+    /** Tram lines these numbered routes used, or `'all'` for any numbered route: the network of 1932. */
+    routes?: string[] | 'all';
+    /**
+     * Lines that a source of this date shows, or that a route used on it. A date matches by how it starts, so `1911`
+     * finds `1911-07`.
+     */
+    date?: string;
 }
