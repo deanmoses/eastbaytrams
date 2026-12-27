@@ -6,6 +6,7 @@ OpenTofu config for the campaign's Cloudflare account, EastBayTrams, which holds
 
 - The DNS records of `eastbaytrams.org`, in `eastbaytrams.tf`. Add a record to `local.eastbaytrams_records`.
 - The zone's transport settings, in the same file: plain HTTP redirects to HTTPS, TLS below 1.2 is refused, and every answer carries a `Strict-Transport-Security` header, which has browsers use HTTPS for the domain and its subdomains for six months. So every name added under the domain must answer over HTTPS.
+- DNSSEC, in the same file: the zone's answers are signed, and Cloudflare Registrar gives the registry the key. Never turn it off casually: while the registry still publishes the key, an unsigned zone fails to resolve.
 - The redirect from `www.eastbaytrams.org` to the bare domain, in the same file: a proxied `www` record with nothing behind it, and a redirect rule that answers for it at Cloudflare's edge. The site has one address, and `site/wrangler.jsonc` attaches the Worker to the bare domain only.
 
 The domain is registered with Cloudflare Registrar, which made the zone and holds its nameservers. The config names the zone by its id and never creates or destroys it. The registration itself, its renewal and its contact details are not managed here.

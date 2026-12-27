@@ -96,3 +96,12 @@ resource "cloudflare_ruleset" "eastbaytrams_redirects" {
     },
   ]
 }
+
+# The zone's answers are signed, and the registry publishes the key that checks them, so a resolver can tell a forged
+# answer from a real one. Cloudflare Registrar hands the key to the registry by itself. Never set this to anything but
+# active without a plan for the registry's copy of the key: turning signing off while the registry still publishes it
+# makes the whole domain fail to resolve for every checking resolver.
+resource "cloudflare_zone_dnssec" "eastbaytrams" {
+  zone_id = local.eastbaytrams_zone_id
+  status  = "active"
+}
