@@ -74,8 +74,10 @@ export interface ListedRoute {
     kind: Kind;
     /** Whether the whole route is drawn. */
     drawn: 'all' | 'part';
-    /** What is missing or assumed. */
+    /** What is missing or assumed, written for a researcher. The pages do not show it. */
     note?: string;
+    /** The same for a visitor, in one to three plain sentences: what is not drawn, and what is not certain. */
+    caveat?: string;
     opened?: Dated[];
     closed?: Dated[];
     /** The ends that are not real ends, because the route carries on along a part not drawn. */
@@ -219,7 +221,8 @@ export interface RoutePage {
     /** The date the route is drawn for, as `1932-12-05`. */
     date: string;
     drawn: 'all' | 'part';
-    note: string | undefined;
+    /** What of the route is not drawn or not certain, in the data's words for a visitor. */
+    caveat: string | undefined;
     /** Its openings and closings, earliest first. */
     events: Event[];
     /** The first opening and the last closing, for the facts at the head of the page. */

@@ -199,10 +199,10 @@ it, under "Route pages".
         </section>
     {/if}
 
-    {#if route.note !== undefined}
+    {#if route.caveat !== undefined}
         <section>
-            <h2>Notes on the record</h2>
-            <p>{route.note}</p>
+            <h2>What is not certain</h2>
+            <p>{route.caveat}</p>
         </section>
     {/if}
 

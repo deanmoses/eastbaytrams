@@ -189,8 +189,11 @@ test('the head of a page tells the first opening and the last closing', () => {
     assert.deepEqual(page('25').span[0], { label: 'Opened', when: '1887', date: '1887' });
 });
 
-test('a note of the data is told with its dates month first', () => {
-    assert.match(page('1').note ?? '', /on October 1, 1932/v);
+test('a route drawn in part says so in words for a visitor', () => {
+    for (const candidate of pages) {
+        if (candidate.drawn === 'part') assert.ok((candidate.caveat ?? '') !== '', candidate.route);
+    }
+    assert.equal(page('24').caveat, undefined);
 });
 
 test('an old street name of a town the route did not reach is left out', () => {

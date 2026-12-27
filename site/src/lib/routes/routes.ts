@@ -117,11 +117,6 @@ function untilOf(date: string, when?: 'by' | 'after' | 'about'): string {
     return `until ${inWords(date, when)}`;
 }
 
-/** A sentence of the data's notes with its dates as the site writes them: `1 October 1932` is October 1, 1932. */
-function monthFirst(text: string): string {
-    return text.replaceAll(new RegExp(String.raw`\b(\d{1,2}) (${MONTHS.join('|')}) (\d{4})\b`, 'gv'), '$2 $1, $3');
-}
-
 /** A length in miles, to a tenth. */
 export const inMiles = (metres: number): string => (metres / 1609.344).toFixed(1);
 
@@ -503,7 +498,7 @@ export function routePages(
                 history: content.history ?? [],
                 date: list.routes.date,
                 drawn: listed.drawn,
-                note: listed.note === undefined ? undefined : monthFirst(listed.note),
+                caveat: listed.caveat,
                 events,
                 span: spanOf(events),
                 ends: endsOf(listed),
