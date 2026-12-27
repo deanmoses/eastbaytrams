@@ -137,3 +137,17 @@ test('every label of a labels file is set by px or by at, never both, and follow
         }
     }
 });
+
+test('every route and every line of track is a shape of its own, for a link or to show alone', () => {
+    const { ways } = drawing(network, view);
+    const ids = new Set(
+        lines.flatMap((line) => [
+            ...(line.properties.routes ?? []).map((use) => use.id),
+            ...(line.properties.track_lines ?? []).map((trackLine) => trackLine.id),
+        ]),
+    );
+    assert.deepEqual(new Set(ways.map((way) => way.id)), ids);
+    for (const way of ways) assert.match(way.d, /^(M[\-\d. ]+(L[\-\d. ]+)+)+$/v, way.id);
+    // The Telegraph line has no branch, so its stretches join into one unbroken line.
+    assert.equal(ways.find((way) => way.id === 'key-5')?.d.split('M').length, 2);
+});

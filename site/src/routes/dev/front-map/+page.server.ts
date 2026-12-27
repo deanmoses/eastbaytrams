@@ -1,7 +1,10 @@
-// The track of about 1916 and the bay shore of the time, read at build time. maps/network/ builds the first and
-// maps/shoreline/ the second, whose water file has the shape of maps/network/data/water.json and stands in for it.
+// The old network, today's shore and the shore of 1920, and what each line's page says of it, read at build time.
+// maps/shoreline/'s water file has the shape of maps/network/data/water.json and stands in for it.
 import network from '#maps/data/network.geojson?raw';
-import water from '#shore/data/water-1920.json';
+import shore from '#shore/data/water-1920.json';
+import water from '#maps/data/water.json';
+import { slugs } from '#lib/cities/built.ts';
+import { pages } from '#lib/routes/built.ts';
 import { isNetwork } from '#lib/map/drawing.ts';
 import type { Network } from '#lib/map/types.ts';
 import type { PageServerLoad } from './$types';
@@ -13,4 +16,22 @@ function parsed(text: string): Network {
     return value;
 }
 
-export const load: PageServerLoad = () => ({ water, network: parsed(network) });
+export const load: PageServerLoad = () => ({
+    /** Today's shore, which a reader recognizes. */
+    water,
+    /** The shore of 1920, for the two still pictures. */
+    shore,
+    network: parsed(network),
+    /** What the show and the links need of each line's page. */
+    pages: pages.map(({ id, slug, heading, towns, span, metres, buses }) => ({
+        id,
+        slug,
+        heading,
+        towns,
+        span,
+        metres,
+        buses: buses.map((bus) => bus.route),
+    })),
+    /** Each city's page address, by the city's name. */
+    cities: slugs,
+});

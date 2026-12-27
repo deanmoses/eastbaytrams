@@ -4,8 +4,11 @@ The candidate picture for the front page: a tight map of the track of Berkeley a
 but for the town names. A development page: the build leaves it out.
 -->
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
-    import type { Frame, Label, Point } from '#lib/map/types.ts';
+    import RouteShow from '#lib/map/RouteShow.svelte';
+    import { inMiles } from '#lib/routes/routes.ts';
+    import type { Frame, Label, MapLink, Point } from '#lib/map/types.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -46,6 +49,48 @@ but for the town names. A development page: the build leaves it out.
         spacing: 0.12,
         halo: true,
     }));
+
+    // The lines the show stops at: stand-ins until the owner picks.
+    const SHOWN = ['key-5', 'key-6', 'key-4', 'key-1', 'key-24'];
+
+    const address = (slug: string): string => resolve('/dev/routes/[slug]', { slug });
+    const links: MapLink[] = $derived(
+        data.pages.map((page) => ({ id: page.id, href: address(page.slug), label: page.heading })),
+    );
+    const stops = $derived(
+        SHOWN.flatMap((id) => {
+            const page = data.pages.find((candidate) => candidate.id === id);
+            if (!page) return [];
+            return [
+                {
+                    id,
+                    href: address(page.slug),
+                    heading: page.heading,
+                    facts: [
+                        { label: 'Ran through', text: page.towns.join(', ') },
+                        ...page.span.map((event) => ({ label: event.label, text: event.when })),
+                        { label: 'Length', text: `${inMiles(page.metres)} miles` },
+                        ...(page.buses.length > 0 ? [{ label: 'Today', text: `Bus ${page.buses.join(', ')}` }] : []),
+                    ],
+                },
+            ];
+        }),
+    );
+    // The town names of the show lead to each town's page.
+    const linkedTowns: Label[] = $derived(
+        namesBeside.map((town) => {
+            const name = town.text.charAt(0) + town.text.slice(1).toLowerCase();
+            const slug = data.cities[name];
+            return {
+                ...town,
+                size: 23,
+                style: 'Bold',
+                spacing: 0.12,
+                halo: true,
+                ...(slug === undefined ? {} : { href: resolve('/dev/cities/[slug]', { slug }) }),
+            };
+        }),
+    );
 </script>
 
 <svelte:head>
@@ -59,11 +104,18 @@ but for the town names. A development page: the build leaves it out.
         two pictures differ only in the town names.
     </p>
 
+    <h2>One line at a time</h2>
+    <p>
+        The whole network faint, over today's shore, and one line at a time drawn in with its facts. Every line and
+        every town name is a link. The five lines are stand-ins.
+    </p>
+    <RouteShow network={data.network} water={data.water} {frame} {width} {alt} labels={linkedTowns} {stops} {links} />
+
     <h2>Town names under the lines</h2>
     <figure>
         <NetworkMap
             network={data.network}
-            water={data.water}
+            water={data.shore}
             {frame}
             {width}
             show={{ layers: ['track'] }}
@@ -77,7 +129,7 @@ but for the town names. A development page: the build leaves it out.
     <figure>
         <NetworkMap
             network={data.network}
-            water={data.water}
+            water={data.shore}
             {frame}
             {width}
             show={{ layers: ['track'] }}

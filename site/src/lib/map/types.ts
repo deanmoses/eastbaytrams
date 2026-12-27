@@ -119,6 +119,8 @@ interface Lettering {
     halo?: boolean;
     /** Beneath the lines, inked lightly. */
     under?: boolean;
+    /** Where the lettering leads when clicked, such as a town's page. */
+    href?: string;
 }
 
 /** Lettering set at a spot on the drawing. It cannot follow a street, which is found in the world. */
@@ -202,4 +204,13 @@ export interface Selection {
      * `guessed`. So `['guessed']` is the lines that no source shows or implies.
      */
     basis?: Basis[];
+}
+
+/** A route or a line of track that the map makes a link of. */
+export interface MapLink {
+    /** The id of the route, such as `key-6`, or of the line of track. */
+    id: string;
+    href: string;
+    /** What the link is called, for a screen reader and under the pointer. */
+    label: string;
 }

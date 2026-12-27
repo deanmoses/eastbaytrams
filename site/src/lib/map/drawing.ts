@@ -52,6 +52,14 @@ export interface Drawn {
     d: string;
 }
 
+/** One route or one line of track, as a shape of its own: what a page links, or shows alone. */
+export interface Way {
+    /** The id of the route, such as `key-6`, or of the line of track, such as `key-berkeley`. */
+    id: string;
+    kind: Kind;
+    d: string;
+}
+
 /** An end of the rails that gets a dot. */
 export interface Dot {
     /** Where it is on the drawing. */
@@ -491,8 +499,9 @@ export function drawing(
     view: View,
     show?: Selection,
     lit?: Selection,
-): { lines: Drawn[]; dots: Dot[] } {
+): { lines: Drawn[]; ways: Way[]; dots: Dot[] } {
     const all = strands(network, show, lit);
+    const parts = new Map<string, { kind: Kind; pieces: Pixel[][] }>();
 
     // Chains with a stretch off the middle of its street come first, so that the others can end on them.
     const made = chains(all)
@@ -521,6 +530,22 @@ export function drawing(
                 if (spot && !beside.has(key(kind, point))) beside.set(key(kind, point), spot);
             }
         }
+        // Each route and line of track on the chain takes the part of it that it ran on, where the chain is drawn.
+        let reached = 0;
+        for (const { strand } of chain) {
+            const from = reached;
+            reached += strand.line.geometry.coordinates.length - 1;
+            const { routes = [], track_lines: trackLines = [] } = strand.line.properties;
+            const ids = [
+                ...(kind === 'tram' ? routes.map((use) => use.id) : []),
+                ...trackLines.filter((trackLine) => trackLine.kind === kind).map((trackLine) => trackLine.id),
+            ];
+            for (const id of new Set(ids)) {
+                const part = parts.get(id) ?? { kind, pieces: [] };
+                part.pieces.push(own.slice(from, reached + 1));
+                parts.set(id, part);
+            }
+        }
         const isLit = chain.every(({ strand }) => strand.lit);
         const name = `${kind} ${isLit ? 'lit' : 'unlit'}`;
         const drawn = lines.get(name) ?? { kind, lit: isLit, d: '' };
@@ -530,6 +555,13 @@ export function drawing(
 
     return {
         lines: KINDS.flatMap((kind) => [...lines.values()].filter((drawn) => drawn.kind === kind)),
+        ways: [...parts].map(([id, { kind, pieces }]) => ({
+            id,
+            kind,
+            d: joined(pieces)
+                .map((piece) => pixelPath(piece))
+                .join(''),
+        })),
         dots: dots(network, all, show === undefined).map(({ at, kind, lit: isLit }) => ({
             // A dot sits on the line it ends, wherever that is drawn.
             at: beside.get(key(kind, at)) ?? view.xy(at),
@@ -552,6 +584,42 @@ function offLine(point: Point, points: Point[]): number {
         best = Math.min(best, Math.hypot(px - ax - along * dx, py - ay - along * dy));
     }
     return best * M_PER_DEG;
+}
+
+/**
+ * Pieces of a line joined end to end wherever one starts or stops where another does, longest first. A route comes
+ * out as one unbroken line with its branches, so it can be drawn in from one end.
+ */
+function joined(pieces: Pixel[][]): Pixel[][] {
+    const meets = (a: Pixel | undefined, b: Pixel | undefined): boolean =>
+        a !== undefined && b !== undefined && Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.5;
+    const out: Pixel[][] = [];
+    const left = [...pieces];
+    for (let first = left.shift(); first; first = left.shift()) {
+        let run: Pixel[] = first;
+        for (;;) {
+            const start = run[0];
+            const end = run.at(-1);
+            const index = left.findIndex(
+                (piece) =>
+                    meets(piece[0], start) ||
+                    meets(piece.at(-1), start) ||
+                    meets(piece[0], end) ||
+                    meets(piece.at(-1), end),
+            );
+            const piece = left[index];
+            if (piece === undefined) break;
+            left.splice(index, 1);
+            // Put before the run or after it, and turned round where it meets the run by the wrong end.
+            if (meets(piece.at(-1), start)) run = [...piece, ...run.slice(1)];
+            else if (meets(piece[0], start)) run = [...piece.toReversed(), ...run.slice(1)];
+            else if (meets(piece[0], end)) run = [...run, ...piece.slice(1)];
+            else run = [...run, ...piece.toReversed().slice(1)];
+        }
+        out.push(run);
+    }
+    const length = (run: Pixel[]): number => run.length;
+    return out.toSorted((a, b) => length(b) - length(a));
 }
 
 /**

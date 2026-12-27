@@ -10,7 +10,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 -->
 <script lang="ts">
     import { drawing, projection, slopeBeside, waterPath } from './drawing.ts';
-    import type { Frame, KeySample, Label, Network, Plate, Point, Selection, Water } from './types.ts';
+    import type { Frame, KeySample, Label, MapLink, Network, Plate, Point, Selection, Water } from './types.ts';
 
     // A street's name is set this far off its line, in px. A negative `lift` on a label sets it on the other side.
     const LIFT = 7;
@@ -38,7 +38,20 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         alt: string;
         /** Lettering, in the form of the `labels` of maps/network/labels.json. */
         labels?: Label[];
+        /**
+         * Routes and lines of track to make links of. Each is a link along the whole of its line, and is
+         * highlighted under the pointer or when a keyboard reaches it.
+         */
+        links?: MapLink[];
+        /** Told which linked line the pointer or the keyboard is on, and told nothing when it leaves. */
+        onpoint?: (link: MapLink | undefined) => void;
+        /**
+         * The id of one route or line of track to show alone: every line is drawn faint, and this one at full
+         * strength over them, drawn in from one end where the reader allows motion.
+         */
+        solo?: string | undefined;
         /** Places to ring, for a page that points something out. */
+
         marks?: Point[];
         /** The title plate's box, in px, or nothing for no plate. */
         plate?: Plate | undefined;
@@ -61,6 +74,9 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         alt,
         labels = [],
         marks = [],
+        links = [],
+        onpoint,
+        solo,
         plate,
         plateKey = [],
         border = true,
@@ -74,10 +90,20 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const round = (value: number): number => Math.round(value * 10) / 10;
     const drawn = $derived(drawing(network, view, show, lit));
     const casing = $derived(drawn.lines.map((line) => line.d).join(''));
-    const faint = $derived(drawn.lines.filter((line) => !line.lit));
-    const bright = $derived(drawn.lines.filter((line) => line.lit));
+    // With one line shown alone, every line is faint.
+    const faint = $derived(drawn.lines.filter((line) => solo !== undefined || !line.lit));
+    const bright = $derived(drawn.lines.filter((line) => solo === undefined && line.lit));
+    const alone = $derived(drawn.ways.find((way) => way.id === solo));
+    const linked = $derived(
+        links.flatMap((link) => {
+            const way = drawn.ways.find((candidate) => candidate.id === link.id);
+            return way ? [{ ...link, d: way.d }] : [];
+        }),
+    );
     // A dot is faint with the line it ends.
-    const dots = $derived(drawn.dots.map((dot) => ({ lit: dot.lit, at: dot.at.map((value) => round(value)) })));
+    const dots = $derived(
+        drawn.dots.map((dot) => ({ lit: solo === undefined && dot.lit, at: dot.at.map((value) => round(value)) })),
+    );
     const rings = $derived(marks.map((mark) => view.xy(mark).map((value) => round(value))));
     const sea = $derived(waterPath(water, view));
 
@@ -117,6 +143,14 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 </script>
 
 {#snippet lettering(label: ReturnType<typeof placed>)}
+    {#if label.href === undefined}
+        {@render letters(label)}
+    {:else}
+        <a href={label.href}>{@render letters(label)}</a>
+    {/if}
+{/snippet}
+
+{#snippet letters(label: ReturnType<typeof placed>)}
     <text
         class={[
             'label',
@@ -163,6 +197,28 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         <!-- eslint-disable-next-line svelte/require-each-key -- two ends may fall on the same spot -->
         {#each dots as dot}<circle class={['end', { faint: !dot.lit }]} cx={dot.at[0]} cy={dot.at[1]} r="5" />{/each}
 
+        {#if alone}
+            <!-- Keyed, so that a new line is a new element and is drawn in afresh. -->
+            {#key alone.id}
+                <path class="casing" d={alone.d} />
+                <path class={['line', 'alone', alone.kind]} d={alone.d} pathLength="1" />
+            {/key}
+        {/if}
+
+        <!-- A wide, unseen line along each linked route takes the pointer, over everything but the lettering. -->
+        {#each linked as link (link.id)}
+            <a
+                href={link.href}
+                aria-label={link.label}
+                onpointerenter={() => onpoint?.(link)}
+                onpointerleave={() => onpoint?.(undefined)}
+                onfocus={() => onpoint?.(link)}
+                onblur={() => onpoint?.(undefined)}
+            >
+                <title>{link.label}</title><path class="way" d={link.d} />
+            </a>
+        {/each}
+
         <!-- eslint-disable-next-line svelte/require-each-key -- two marks may fall on the same spot -->
         {#each rings as ring}<circle class="mark" cx={ring[0]} cy={ring[1]} r="13" />{/each}
 
@@ -185,8 +241,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 <style>
     .network-map {
         display: block;
+        width: auto;
         max-width: 100%;
         height: auto;
+
+        /* A page may hold the map to a height, such as that of the window, and it keeps its shape. */
+        max-height: var(--map-max-height, none);
 
         --map-paper: var(--paper);
         --map-water: var(--teal);
@@ -237,6 +297,32 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     /* The lines a page has not lit up. */
     .faint {
         opacity: 0.28;
+    }
+
+    /* One line shown alone is drawn in from its first end. A dashed line is left as it is: its dashes are its look. */
+    .alone {
+        stroke-width: 6;
+    }
+
+    .alone:not(.key) {
+        stroke-dasharray: 1;
+        animation: draw-in 1.8s ease-out both;
+    }
+
+    @keyframes draw-in {
+        from {
+            stroke-dashoffset: 1;
+        }
+
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .alone:not(.key) {
+            animation: none;
+        }
     }
 
     .end {
@@ -299,5 +385,36 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
     .label.under {
         fill-opacity: 0.2;
+    }
+
+    .way {
+        fill: none;
+        stroke: var(--map-band);
+        stroke-width: 14;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        stroke-opacity: 0;
+    }
+
+    a:focus-visible .way {
+        stroke-opacity: 0.6;
+    }
+
+    @media (hover: hover) {
+        a:hover .way {
+            stroke-opacity: 0.6;
+        }
+
+        a:hover .label {
+            text-decoration: underline;
+        }
+    }
+
+    a:focus-visible {
+        outline: none;
+    }
+
+    a:focus-visible .label {
+        text-decoration: underline;
     }
 </style>

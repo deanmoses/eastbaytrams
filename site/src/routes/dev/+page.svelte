@@ -40,7 +40,7 @@ shows. A development page itself: the build leaves it out.
                 {
                     href: resolve('/dev/front-map'),
                     name: 'Front map',
-                    shows: 'The candidate picture for the front page: Berkeley and Oakland about 1916, over the bay shore of 1920, drawn twice.',
+                    shows: 'The candidate for the front page: the map showing one line at a time with a card of its facts, every line and town a link. Under it, two earlier still pictures.',
                 },
                 {
                     href: resolve('/dev/suspects'),
