@@ -7,6 +7,7 @@ Before the browser starts it, and with scripts off, it is the whole network with
 nothing is lost.
 -->
 <script lang="ts">
+    import { clearCorner } from './drawing.ts';
     import NetworkMap from './NetworkMap.svelte';
     import type { Base, Frame, Label, MapLink, Network, Selection, Water } from './types.ts';
 
@@ -58,8 +59,10 @@ nothing is lost.
     let at = $state<number | undefined>();
     let isPlaying = $state(true);
     let isHeld = $state(false);
-    let pointed = $state<MapLink | undefined>();
     const stop = $derived(at === undefined ? undefined : stops[at]);
+    // The card lies on the map in the corner the line keeps most clear of. It takes this much of the map each way.
+    const corner = $derived(stop ? clearCorner(network, stop.id, frame, [0.36, 0.36]) : undefined);
+    let pointed = $state<MapLink | undefined>();
 
     const step = (by: number): void => {
         at = ((at ?? -1) + by + stops.length) % stops.length;
@@ -94,21 +97,37 @@ nothing is lost.
             onpointerenter={() => (isHeld = true)}
             onpointerleave={() => (isHeld = false)}
         >
-            <NetworkMap
-                {network}
-                {water}
-                {frame}
-                {width}
-                {show}
-                {labels}
-                {base}
-                {alt}
-                {links}
-                solo={stop?.id}
-                onpoint={(link: MapLink | undefined) => {
-                    pointed = link;
-                }}
-            />
+            <!-- The card of facts lies over the map where there is room for it, and under the map where there is not. -->
+            <div class="over">
+                <NetworkMap
+                    {network}
+                    {water}
+                    {frame}
+                    {width}
+                    {show}
+                    {labels}
+                    {base}
+                    {alt}
+                    {links}
+                    solo={stop?.id}
+                    onpoint={(link: MapLink | undefined) => {
+                        pointed = link;
+                    }}
+                />
+                {#if stop}
+                    <!-- Read out only when the reader steps it: a show that plays would never stop talking. -->
+                    <div class="card" data-corner={corner} aria-live={isPlaying ? 'off' : 'polite'}>
+                        <h3><a href={stop.href}>{stop.heading}</a></h3>
+                        <dl>
+                            {#each stop.facts as fact (fact.label)}
+                                <dt>{fact.label}</dt>
+                                <dd>{fact.text}</dd>
+                            {/each}
+                        </dl>
+                        <p><a href={stop.href}>The whole story of this line</a></p>
+                    </div>
+                {/if}
+            </div>
             {#if stop}
                 <p class="pointed">{pointed ? pointed.label : 'Every line on the map is a link to its story.'}</p>
             {/if}
@@ -116,17 +135,6 @@ nothing is lost.
 
         <div>
             {#if stop}
-                <!-- Read out only when the reader steps it: a show that plays would never stop talking. -->
-                <div aria-live={isPlaying ? 'off' : 'polite'}>
-                    <h3><a href={stop.href}>{stop.heading}</a></h3>
-                    <dl>
-                        {#each stop.facts as fact (fact.label)}
-                            <dt>{fact.label}</dt>
-                            <dd>{fact.text}</dd>
-                        {/each}
-                    </dl>
-                    <p><a href={stop.href}>The whole story of this line</a></p>
-                </div>
                 <div class="controls">
                     <button
                         type="button"
@@ -204,15 +212,60 @@ nothing is lost.
         }
     }
 
+    .over {
+        position: relative;
+        width: fit-content;
+    }
+
+    .card {
+        position: absolute;
+        box-sizing: border-box;
+        width: 30%;
+        padding: var(--space-xs) var(--space-s);
+        font-size: var(--size-small);
+        background: var(--paper);
+        border: 2px solid var(--green);
+        border-radius: 4px;
+    }
+
+    .card[data-corner^='top'] {
+        top: 3.5%;
+    }
+
+    .card[data-corner^='bottom'] {
+        bottom: 3.5%;
+    }
+
+    .card[data-corner$='left'] {
+        left: 3.5%;
+    }
+
+    .card[data-corner$='right'] {
+        right: 3.5%;
+    }
+
+    .card p {
+        margin: 0;
+    }
+
+    @container (width <= 44rem) {
+        .card {
+            position: static;
+            width: auto;
+            margin-top: var(--space-s);
+        }
+    }
+
     h3 {
-        margin-top: 0;
+        margin: 0 0 var(--space-xs);
+        font-size: var(--size-body);
     }
 
     dl {
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: var(--space-2xs) var(--space-m);
-        margin: 0 0 var(--space-m);
+        gap: 0 var(--space-s);
+        margin: 0 0 var(--space-xs);
     }
 
     dt {

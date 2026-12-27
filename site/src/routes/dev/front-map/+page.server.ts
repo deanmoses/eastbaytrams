@@ -23,15 +23,19 @@ function parsed(text: string): Network {
 // Berkeley, Emeryville and Oakland, cropped tight.
 const FRAME: Frame = [-122.307, 37.793, -122.23, 37.898];
 
+// The same, with more of the bay to the west: open water for the show's card of facts to lie on.
+const SHOW_FRAME: Frame = [-122.35, 37.793, -122.23, 37.898];
+
 export const load: PageServerLoad = () => ({
     /** Today's shore, which a reader recognizes. */
     water,
     /** The shore of 1920, for the two still pictures. */
     shore,
     frame: FRAME,
+    showFrame: SHOW_FRAME,
     network: parsed(network),
     /** Today's streets and landmarks, as much as the frame shows. */
-    base: baseIn({ streets, landmarks }, FRAME),
+    base: baseIn({ streets, landmarks }, SHOW_FRAME),
     /** What the show and the links need of each line's page. */
     pages: pages.map(({ id, slug, heading, towns, span, metres, buses }) => ({
         id,

@@ -263,6 +263,47 @@ export function baseDrawing(
     };
 }
 
+/** A corner of the drawing. */
+export type Corner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+
+// The corners, the most wanted first where two are as clear as each other: the bay is on the left.
+const CORNERS: Corner[] = ['top-left', 'bottom-left', 'top-right', 'bottom-right'];
+
+/**
+ * The corner of a frame that a route or line of track keeps most clear of, for a card laid over the map there.
+ * `box` is the card's width and height as parts of the frame's.
+ */
+export function clearCorner(network: Network, id: string, frame: Frame, [wide, tall]: [number, number]): Corner {
+    const view = projection(frame, 1000);
+    const hits = new Map<Corner, number>(CORNERS.map((corner) => [corner, 0]));
+    const count = ([x, y]: Pixel): void => {
+        if (x < 0 || x > view.width || y < 0 || y > view.height) return;
+        const isLeft = x < wide * view.width;
+        if (!isLeft && x <= (1 - wide) * view.width) return;
+        const isTop = y < tall * view.height;
+        if (!isTop && y <= (1 - tall) * view.height) return;
+        const across = isLeft ? 'left' : 'right';
+        const down = isTop ? 'top' : 'bottom';
+        const corner: Corner = `${down}-${across}`;
+        hits.set(corner, (hits.get(corner) ?? 0) + 1);
+    };
+    for (const line of network.features) {
+        if (!isLine(line)) continue;
+        const { routes = [], track_lines: trackLines = [] } = line.properties;
+        if ([...routes, ...trackLines].every((use) => use.id !== id)) continue;
+        const pixels = line.geometry.coordinates.map((point) => view.xy(point));
+        for (const [index, to] of pixels.entries()) {
+            const from = pixels[index - 1] ?? to;
+            // A point every 10 px along the way, so that a long straight street counts for its length.
+            const steps = Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 10));
+            for (let step = 1; step <= steps; step++) {
+                count([from[0] + ((to[0] - from[0]) * step) / steps, from[1] + ((to[1] - from[1]) * step) / steps]);
+            }
+        }
+    }
+    return CORNERS.reduce((best, corner) => ((hits.get(corner) ?? 0) < (hits.get(best) ?? 0) ? corner : best));
+}
+
 // The bases of evidence, best first.
 const BASES: Basis[] = ['read', 'inferred', 'guessed'];
 

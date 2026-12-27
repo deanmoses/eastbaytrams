@@ -112,8 +112,8 @@ but for the town names. A development page: the build leaves it out.
     <RouteShow
         network={data.network}
         water={data.water}
-        {frame}
-        {width}
+        frame={data.showFrame}
+        width={1250}
         {alt}
         base={data.base}
         labels={linkedTowns}
