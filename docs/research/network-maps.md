@@ -38,7 +38,7 @@ Draw the network as of 5 December 1932, the date of the route list below. The li
 
 ## Key System tram routes, 5 December 1932
 
-From tundria.com, one enthusiast's compilation that names no sources. **Not yet checked against a period source.** One point agrees with `bay-area-history.md`: the University Avenue section of route 5 closed in 1937, as the University & Ferries line did. Street names are those of 1932; Grove Street is now Martin Luther King Jr. Way, and Hopkins Street in Oakland is now MacArthur Boulevard.
+From tundria.com, one enthusiast's compilation that names no sources. **Checked in part against sources of the time:** `line-dates.md` says which entries they confirm and which they contradict, among them the closing dates of routes 14 and 27 and the name of route 8. The table below is still the list as tundria.com gives it. One point agrees with `bay-area-history.md`: the University Avenue section of route 5 closed in 1937, as the University & Ferries line did. Street names are those of 1932; Grove Street is now Martin Luther King Jr. Way, and Hopkins Street in Oakland is now MacArthur Boulevard. `street-names.md` has every street's old and new name.
 
 | No. | Name                   | Route                                                                                                                                               | Closed                                                              |
 | --- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
