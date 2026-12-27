@@ -7,6 +7,8 @@
     "Highland Avenue near Crocker Avenue": [-122.2295, 37.8213],
     "Yerba Buena Avenue at Hollis Street": [-122.285, 37.8288],
     "Piedmont Avenue's north end": [-122.2463, 37.8318],
+    "Alvarado Park": [-122.3180, 37.9518],
+    "Ohio Avenue's west end": [-122.3690, 37.93085],
     "the Webster Street bridge": [-122.2741, 37.7943]
   },
   "also called": {
@@ -15,6 +17,10 @@
     "Martin Luther King Jr Way": ["Martin Luther King Jr", "Martin Luther King"],
     "Grand Ave": ["W Grand Ave", "W Grand", "Grand"],
     "23rd Ave": ["23rd"],
+    "23rd St": ["S 23rd St"],
+    "6th St": ["S 6th St"],
+    "McBryde Ave": ["Mc Bryde Ave"],
+    "49th St": ["S 49th St"],
     "Bancroft Way": ["Bancroft"],
     "Broadway Ter": ["Broadway Terrace"]
   },
@@ -915,7 +921,7 @@
         "name": "East Shore and Suburban: Macdonald Avenue",
         "kind": "tram",
         "company": "East Shore and Suburban",
-        "note": "The 1911 map names Macdonald Avenue on the line. West of the Santa Fe tracks it draws the line on to Point Richmond and round to a ferry or quarry it names San Pablo, and it draws shorter lines on Ohio Street, Sixth Street, B Street and Fourth Street, and one from the car barn by way of Pullman Avenue to San Pablo Avenue. Their streets were not made out and they are not drawn.",
+        "note": "The 1911 map names Macdonald Avenue on the line. West of the Santa Fe tracks it draws the line on to Point Richmond and round to a ferry or quarry it names San Pablo, and it draws shorter lines on Ohio Street, Sixth Street, B Street and Fourth Street, and one from the car barn by way of Pullman Avenue to San Pablo Avenue. Their streets were not made out on the map. The Sixth Street, Ohio Street and Pullman lines are drawn as lines of their own, from a chronology that gives their streets in words; B Street, Fourth Street and the line to Point Richmond are not drawn.",
         "opened": [
           {"part": "Macdonald Avenue, from the refinery to the Southern Pacific depot", "date": "1904-07-28", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1904-07-29"},
           {"part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line", "date": "1905", "as": "electric", "source": "el-cerrito-chronology", "note": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."}
@@ -952,6 +958,133 @@
             "streets": ["Macdonald Ave", "23rd St", "Rheem Ave"],
             "evidence": [
               {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["23rd St"]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ess-sixth",
+        "name": "East Shore and Suburban: Sixth Street",
+        "kind": "tram",
+        "company": "East Shore and Suburban",
+        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in January 1905 from 6th and Macdonald by 6th Street, Barrett Avenue and 8th Street to about Lincoln Avenue, in North Richmond, and extended in December 1905 south of Macdonald Avenue to meet the Ohio Street line. The 1911 map draws a short line it names Sixth Street.",
+        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. It ends the line at about Lincoln Avenue, so the north end is approximate.",
+        "opened": [
+          {"part": "6th Street, Barrett Avenue and 8th Street", "date": "1905-01", "as": "electric", "source": "el-cerrito-chronology"}
+        ],
+        "closed": [
+          {"part": "the whole line", "date": "1932-07-03", "source": "el-cerrito-chronology", "note": "Changed to buses."}
+        ],
+        "runs": [
+          {
+            "streets": ["Macdonald Ave", "6th St", "Barrett Ave", "8th St", "Lincoln Ave"],
+            "evidence": [
+              {"basis": "read", "source": "el-cerrito-chronology", "streets": ["6th St", "Barrett Ave", "8th St"]},
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["6th St"]}
+            ]
+          },
+          {
+            "streets": ["Macdonald Ave", "6th St", "Ohio Ave"],
+            "evidence": [
+              {"basis": "read", "source": "el-cerrito-chronology", "streets": ["6th St"]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ess-ohio",
+        "name": "East Shore and Suburban: Ohio Street",
+        "kind": "tram",
+        "company": "East Shore and Suburban",
+        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in January 1905 from 3rd and Ohio west to the main line on Ashland Avenue, now Garrard Boulevard, and extended in December 1905 east to 14th Street and south to Potrero Avenue. Only Ohio Avenue is drawn, from where it ends today at the railroad to Marina Way, which is taken to be the old 14th Street: the link west to Garrard Boulevard and the line south to Potrero Avenue were not placed on today's streets. Its closing was not found. The 1911 map draws a short line it names Ohio Street.",
+        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. The line went on from the east end of Ohio Avenue south to Potrero Avenue, and at the west end met the main line, and neither is drawn.",
+        "opened": [
+          {"part": "Ohio Street", "date": "1905-01", "as": "electric", "source": "el-cerrito-chronology"}
+        ],
+        "goes on at": ["Marina Way S", "Ohio Avenue's west end"],
+        "runs": [
+          {
+            "streets": ["Ohio Avenue's west end", "Ohio Ave", "Marina Way S"],
+            "evidence": [
+              {"basis": "read", "source": "el-cerrito-chronology", "streets": ["Ohio Ave"]},
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Ohio Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ess-pullman",
+        "name": "East Shore and Suburban: Pullman",
+        "kind": "tram",
+        "company": "East Shore and Suburban",
+        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened on 10 April 1909 south from Macdonald Avenue on 23rd Street and Railroad Avenue, later Pullman Avenue and now Carlson Boulevard, to Potrero Avenue and Stege Junction, which it puts at San Pablo Avenue and Potrero Avenue. Its closing was not found. The 1911 map draws a line from the car barn by way of Pullman Avenue to San Pablo Avenue.",
+        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. Carlson Boulevard was Railroad Avenue and then Pullman Avenue.",
+        "opened": [
+          {"part": "the Pullman line by 23rd Street", "date": "1909-04-10", "as": "electric", "source": "el-cerrito-chronology"}
+        ],
+        "runs": [
+          {
+            "streets": ["Macdonald Ave", "23rd St", "Carlson Blvd", "Potrero Ave", "San Pablo Ave"],
+            "evidence": [
+              {"basis": "read", "source": "el-cerrito-chronology", "streets": ["23rd St", "Carlson Blvd", "Potrero Ave"]},
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Carlson Blvd"]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ess-stege",
+        "name": "East Shore and Suburban: East Shore Park",
+        "kind": "tram",
+        "company": "East Shore and Suburban",
+        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has a line opened on 1 April 1906 from San Pablo Avenue at Potrero Avenue west on Potrero Avenue to about 49th Street, a shuttle that ended when the Pullman line opened in 1909, and a spur built in spring 1916 south from Potrero Avenue beside 49th Street to East Shore Park, which is not drawn. The Oakland Tribune of 17 July 1905 has service on a Stege branch already; how the two relate was not found. Its closing was not found.",
+        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. A spur of 1916 south to East Shore Park is not drawn.",
+        "opened": [
+          {"part": "Potrero Avenue to East Shore Park (Stege)", "date": "1906-04-01", "as": "electric", "source": "el-cerrito-chronology"}
+        ],
+        "runs": [
+          {
+            "streets": ["San Pablo Ave", "Potrero Ave", "49th St"],
+            "evidence": [
+              {"basis": "read", "source": "el-cerrito-chronology", "streets": ["Potrero Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ess-grand-canyon",
+        "name": "East Shore and Suburban: Grand Canyon Park",
+        "kind": "tram",
+        "company": "East Shore and Suburban",
+        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in June 1909 north on San Pablo Avenue from Macdonald Avenue and east on Park Avenue, now McBryde Avenue, to Grand Canyon Park, now Alvarado Park. The research has it cut back on 1 February 1928. The park end is a point put there by hand.",
+        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. Grand Canyon Park is today's Alvarado Park, and McBryde Avenue was Park Avenue. Where the line ended at the park is approximate.",
+        "opened": [
+          {"part": "Grand Canyon Park", "date": "1909-06", "as": "electric", "source": "el-cerrito-chronology"}
+        ],
+        "runs": [
+          {
+            "streets": ["Macdonald Ave", "San Pablo Ave", "McBryde Ave", "Alvarado Park"],
+            "evidence": [
+              {"basis": "read", "source": "el-cerrito-chronology", "streets": ["San Pablo Ave", "McBryde Ave"]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "key-40th",
+        "name": "40th Street trams",
+        "kind": "tram",
+        "company": "Key System",
+        "note": "Added on 27 December 2026. Trams ran on the Key Route's Piedmont line track on 40th Street: the Electric Railway Journal of 1931 has the Railroad Commission letting the company stop streetcars on 40th Street and the right of way from 41st and Piedmont to 40th and San Pablo, with a bus in their place. A table on Wikipedia has it numbered 32 in 1929. When trams began there was not found, so that they ran about 1916 is an assumption.",
+        "caveat": "When trams began running on 40th Street is not known. They shared the track of the Key Route's Piedmont trains.",
+        "closed": [
+          {"part": "40th Street", "date": "1931-05-27", "source": "chicagorailfan", "streets": ["40th St"], "note": "The Electric Railway Journal of 1931 has the Railroad Commission's leave, without a day."}
+        ],
+        "runs": [
+          {
+            "streets": ["San Pablo Ave", "40th St", "Piedmont Ave"],
+            "evidence": [
+              {"basis": "read", "source": "electric-railway-journal-1931", "streets": ["40th St"]}
             ]
           }
         ]

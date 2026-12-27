@@ -105,6 +105,14 @@ SLIVER = 100
 FRAME = WIDTH = HEIGHT = SQUASH = SCALE = None
 
 
+def cited_as(source, sources):
+    """What a claim says of its source: the id, and the date of the network it shows if it is a map or a list."""
+    if not source:
+        return {}
+    shows = sources[source].get("shows")
+    return {"source": source, **({"shows": shows} if shows else {})}
+
+
 def frame(box, width):
     """Set the part of the world a picture shows, as west, south, east, north, and its width in px."""
     global FRAME, WIDTH, HEIGHT, SQUASH, SCALE
@@ -743,10 +751,7 @@ def combined(network, traced):
                 "street": street,
                 "kinds": list(kinds),
                 "layers": list(layers),
-                "evidence": [
-                    {"kind": k, "basis": b, **({"source": s, "shows": sources[s]["shows"]} if s else {})}
-                    for k, b, s in evidence
-                ],
+                "evidence": [{"kind": k, "basis": b, **cited_as(s, sources)} for k, b, s in evidence],
             }
             if track:
                 properties["track"] = [name for _, name, _ in track]
