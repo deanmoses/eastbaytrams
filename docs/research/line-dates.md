@@ -4,7 +4,7 @@ Dates for the old East Bay network: the Key System's tram routes of 1932, the tr
 
 ## How to read it
 
-- **This file is the summary; `line-dates-evidence.md` is the evidence.** Each row here gives the best date found and how strong it is. The evidence file has one row for each event in each source, with its address, and is long: read the section you need. Take a date into the data from the evidence row, not from the summary.
+- **This file is the summary; `line-dates-evidence.md` is the evidence.** Each row here gives the best date found and how strong it is. The evidence file has one row for each event in each source, with its address, and is long: read the section you need. For each row that a date in the data rests on, it also has the source's own words that give the date and how the source was seen, as OCR text, a scan, a web page or a search snippet; its section "The source's own words" explains both columns. Take a date into the data from the evidence row, not from the summary.
 - **Strength.** `period` is a document of the time: a newspaper, a decision of the state Railroad Commission, a company magazine, a news item in a railfan monthly. `secondary` is a later history, book, museum or historical society. `web` is a wiki or an enthusiast's page. "(not seen)" marks a source that a page cites and that was not itself read. "Snippet" means only a search engine's or a full-text search's extract was read.
 - **A Commission decision gives the day a closing was allowed, not the last day a car ran.** Where a decision is dated a few weeks before the day the 1932 list gives, the row says "consistent", not "confirmed".
 - **A news item printed before the day is an announcement.** Most 1948 dates are of that kind.
