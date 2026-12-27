@@ -174,8 +174,7 @@
       "name": "Yerba Buena Island",
       "kind": "area",
       "census": "Yerba Buena Is",
-      "near": [-122.365, 37.81],
-      "label": [-122.3668, 37.8082]
+      "near": [-122.365, 37.81]
     },
     {
       "name": "Bay Bridge",
@@ -203,6 +202,21 @@
       "kind": "point",
       "where": ["Park St", "Santa Clara Ave"],
       "near": [-122.2419, 37.7653],
+      "place": "below"
+    },
+    {
+      "name": "Downtown San Leandro",
+      "kind": "point",
+      "where": ["E 14th St", "Davis St"],
+      "near": [-122.1568, 37.7258],
+      "place": "below",
+      "lines": ["Downtown", "San Leandro"]
+    },
+    {
+      "name": "Downtown Hayward",
+      "kind": "point",
+      "where": ["B St", "Main St"],
+      "near": [-122.0827, 37.6729],
       "place": "below"
     },
     {

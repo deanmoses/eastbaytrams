@@ -545,7 +545,8 @@ def picture(path, frame, title, found, marks, water, names):
             middle = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
             lines = m.get("lines", [m["name"]])
             for i, words in enumerate(lines):
-                out.append(text(m.get("label", middle), words, 13, dy=14 * i - 7 * (len(lines) - 1)))
+                # The 4.5 is half the height of a capital, so the lettering's middle is on the point, not its foot.
+                out.append(text(m.get("label", middle), words, 13, dy=14 * i - 7 * (len(lines) - 1) + 4.5))
         elif m["kind"] == "line" and touches(m["points"], frame):
             out.append(f'<path fill="none" stroke="{INK}" stroke-width="3" d="{line_path(m["points"])}"/>')
             out.append(text(halfway(m["points"]), m["name"], 13, dy=-8))

@@ -59,6 +59,8 @@ A name in the list is matched without a compass letter before or after it, so `G
 | Downtown Oakland                                                  | point | Where Broadway meets 14th Street in the roads                                       |
 | Downtown Berkeley                                                 | point | Where Shattuck Avenue meets Center Street in the roads                              |
 | Downtown Alameda                                                  | point | Where Park Street meets Santa Clara Avenue in the roads                             |
+| Downtown San Leandro                                              | point | Where East 14th Street meets Davis Street in the roads                              |
+| Downtown Hayward                                                  | point | Where B Street meets Main Street in the roads                                       |
 | Grizzly Peak, Round Top, Redwood Peak, Albany Hill                | point | The Census's point landmarks                                                        |
 
 - **An area** is named in `base.json` by the Census's name for it, `census`, and a point inside it, `near`, because the Census files a campus as several pieces under one name. The build takes the piece that holds the point, and its outer ring only.
