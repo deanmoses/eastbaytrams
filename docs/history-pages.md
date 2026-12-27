@@ -103,12 +103,12 @@ For the map, the line between the two is the geometry file. Python fetches the C
 
 | Build | Now | Plan | Why |
 |---|---|---|---|
-| Website pages, `site/` | Hand-written HTML | SvelteKit, every page built to a plain file | The pages are driven by data, and the Worker stays without code |
+| Website pages, `site/` | SvelteKit, every page built to a plain file. Moved on 27 December 2026 | Done | The pages are driven by data, and the Worker stays without code |
 | Map data, `maps/network/fetch.py` | Python, standard library | Stays in Python | It downloads large Census files and reads shapefiles. The browser never does that, and its output is committed |
 | Map tracing, `maps/network/build.py` | Python, standard library, traces each route and writes the geometry files | Stays in Python | Street lookup and the year slider need the traced lines, not the code that traces them |
-| Map drawing, `maps/network/build.py` | Python and `fonttools`, writes SVG pictures | Becomes the network map component, reading the geometry file | One drawing for every page and for the browser |
+| Map drawing | Twice: `maps/network/build.py`, in Python with `fonttools`, still writes the SVG pictures, and the network map component in `site/src/lib/map/` draws the same from the geometry file. The component is on a development page only | The component alone, once the owner approves a map for the site. Then the Python drawing goes | One drawing for every page and for the browser |
 | Map measuring: how far a point is from a line, which lines a date has | Not written | JavaScript | Street lookup and the year slider run it in the browser |
-| Site assets, `site/build.py` | Python, standard library | Fold into the SvelteKit build | It only copies the colors, fonts and tram drawings into the site |
+| Site assets, `site/assets.js` | JavaScript, part of the SvelteKit build. Moved on 27 December 2026 | Done | It only copies the colors, fonts and tram drawings into the site |
 | Site pictures, `site/render.py` | Python, drives Chrome on a Mac | Move to JavaScript | It could then run in CI, and each page could get its own link-preview picture |
 | Tram, `models/tram_car/build.py` | Python, standard library | Not decided | The tram's shape is defined twice, in this build and in the 3D viewer's JavaScript. A move could leave one definition |
 | Font, `fonts/northbrae/` | Python with `fonttools`, `shapely` and `numpy` | Stays in Python. The owner decided this on 27 December 2026 | `fonttools` is the standard tool for building a font, a rewrite risks changing every letter, and the font is no part of the website's build |
@@ -117,3 +117,4 @@ For the map, the line between the two is the geometry file. Python fetches the C
 - **The committed output is the test,** where a build writes data. A build moved to JavaScript must first write the same files the Python build wrote. The map drawing is the exception: its lettering changes from outlines to text, so the picture cannot match. Its test is that it draws every line in the geometry file.
 - **The geometry file comes before the component.** It is the one thing the Python and JavaScript sides share, so its shape is settled first.
 - **Each folder's `CLAUDE.md` says how its build runs.** Update it in the same change that moves the build.
+- **The component needs one thing the geometry file lacks:** which run each line belongs to. It joins lines by their order in the file, as `site/CLAUDE.md` says. A run id on each line would settle it.

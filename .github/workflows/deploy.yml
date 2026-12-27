@@ -2,11 +2,18 @@ name: Deploy
 
 # Every push to main that changes the site publishes it to eastbaytrams.org, the only environment. Admins push to main
 # directly; anyone else's change arrives by a pull request whose merge is that push. A push that touches nothing under
-# site/ deploys nothing. A run can also be started by hand on main, to publish it again.
+# site/, and nothing the site's build borrows from the rest of the repo, deploys nothing. A run can also be started by hand on main, to publish it again.
 on:
     push:
         branches: [main]
-        paths: ['site/**', 'scripts/check.sh', '.github/workflows/deploy.yml']
+        paths:
+            - 'site/**'
+            # What site/assets.js copies into the build.
+            - 'style/colors.tokens.json'
+            - 'fonts/northbrae/fonts/*.woff2'
+            - 'models/tram_car/drawings/tram-*.svg'
+            - 'scripts/check.sh'
+            - '.github/workflows/deploy.yml'
     workflow_dispatch:
 
 permissions:
@@ -30,10 +37,16 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
               with:
                   persist-credentials: false
-            # Never publish copies of the colors, font or drawings that are behind their sources.
+            # The site's build needs Node. The version is pinned so that a build never changes by itself.
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+                  cache: npm
+                  cache-dependency-path: site/package-lock.json
+            # The check builds the site into site/build, and fails if a development page is in it.
             - name: Check
               run: scripts/check.sh
-            # Uploads site/public as the Worker's files. The account and the domain are named in site/wrangler.jsonc,
+            # Uploads site/build, which the check just wrote, as the Worker's files. The account and the domain are named in site/wrangler.jsonc,
             # so the token is all Wrangler needs. The version is pinned so that a deploy never changes by itself.
             - name: Deploy
               working-directory: site

@@ -1,7 +1,7 @@
 """Make the site's pictures: the tab icon, the phone icon and the link-preview picture.
 
 Each picture is a small page in art/, drawn with the campaign's colors, font and tram drawing. This script opens each
-page in Chrome, with no window, and saves what it shows into public/built/:
+page in Chrome, with no window, and saves what it shows into static/built/:
 
   favicon.ico           the tab icon: 16 px                      from art/icon-tiny.html
                                       32 and 48 px               from art/icon-small.html
@@ -9,9 +9,9 @@ page in Chrome, with no window, and saves what it shows into public/built/:
   apple-touch-icon.png  the icon on a phone's home screen        from art/touch-icon.html
   og.png                the picture in a shared link's preview   from art/og.html
 
-Run it by hand after changing a page in art/, the colors, the font or the tram, then commit what it writes. Unlike
-build.py, no check runs it: it needs a Mac with Google Chrome, and two runs do not give the same bytes. Run build.py
-first, since the pages use the copies in public/built/.
+Run it by hand after changing a page in art/, the colors, the font or the tram, then commit what it writes. No check
+runs it: it needs a Mac with Google Chrome, and two runs do not give the same bytes. The pages use the copies of the
+colors, the font and the tram in static/built/, so it first has assets.js refresh them, which needs Node.
 
 Usage: python3 site/render.py
 """
@@ -25,7 +25,7 @@ import threading
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "public" / "built"
+OUT = HERE / "static" / "built"
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 
@@ -65,6 +65,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def main():
+    subprocess.run(["node", "assets.js"], cwd=HERE, check=True, capture_output=True)
     # The pages are read over http, because Chrome refuses to load a font into a page opened as a file.
     handler = functools.partial(QuietHandler, directory=str(HERE))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -93,7 +94,7 @@ def main():
 
     server.shutdown()
     for name in ("favicon.ico", "icon-192.png", "apple-touch-icon.png", "og.png"):
-        print("wrote", f"public/built/{name}", f"({(OUT / name).stat().st_size:,} bytes)")
+        print("wrote", f"static/built/{name}", f"({(OUT / name).stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

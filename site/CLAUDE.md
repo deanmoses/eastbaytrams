@@ -1,48 +1,87 @@
 # The website
 
-The source of eastbaytrams.org. For now it is one page, the campaign's front door. A push to `main` publishes it, as "Publishing" below explains.
+The source of eastbaytrams.org. For now it has one page a visitor sees, the campaign's front door. A push to `main` publishes it, as "Publishing" below explains.
 
-## Plain HTML and CSS
+## SvelteKit, built to plain files
 
-The site is hand-written HTML and CSS with no framework, no JavaScript and no build of its pages. The owner chose this on 26 December 2026 for a one-page site, on the principle of not building what is not yet needed.
+The site is a SvelteKit project. Its build writes every page ahead of time to a plain HTML file in `build/`, and the Cloudflare Worker serves those files with no code of its own. The owner's plan for this is in `docs/history-pages.md`, under "Build strategy". The site moved from hand-written HTML on 27 December 2026.
 
-The site is expected to grow. The agreed next step, when it does, is SvelteKit with its static adapter, which builds every page to plain files. Move to it when hand-written pages start to hurt, which means when a header, footer or other block has to be kept the same in several files. Don't add a framework, a template system or a script that assembles pages before then, and don't move without asking the owner.
+- **Pages ship no JavaScript.** `src/routes/+layout.js` turns it off for every page, so a page is HTML and CSS only. A page that needs to run in the browser sets `csr = true` in its own `+page.js`, and must first widen the content security policy, as "Rules" says.
+- **The build never runs Python.** What it borrows from the rest of the repo is already built and committed there.
+- **This is SvelteKit 3,** which differs from version 2 in ways older notes get wrong: its config is in `vite.config.js`, there is no `svelte.config.js`, `$lib` is written `#lib`, and `$app/environment` is `$app/env`. Look up its current docs before changing the config.
 
 ## What is here
 
-- `public/` — the whole site. This folder is what gets published, and nothing outside it is. Links between its files are relative, so the pages also work under the local server, which serves them at `/site/public/`.
-- `public/index.html`, `public/style.css` — the page and its one stylesheet, written by hand.
-- `public/404.html` — what any address with no file answers. It can be asked for at any depth, so its links start at the root, `/`, and it looks unstyled under the local server.
-- `public/_headers` — the security headers Cloudflare adds to every file it serves. It is read by Cloudflare and never served. The local server ignores it.
-- `public/robots.txt`, `public/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
-- `wrangler.jsonc` — the config of the Cloudflare Worker that serves `public/`.
-- `public/built/` — files made by the two scripts below. Never edit them by hand.
-- `build.py` — copies shared assets from the rest of the repo into `public/built/`. It needs Python 3 and only the standard library.
+- `src/routes/` — the pages. `+page.svelte` is the front page. `+layout.js` holds the options every page shares.
+- `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
+- `src/app.html` — the frame every page is set in: the icons, the stylesheets and the font preload.
+- `src/lib/map/` — the network map component. "The network map" below.
+- `static/` — files published as they are, at the same path: `static/style.css` is served at `/style.css`.
+- `static/style.css` — the site's one stylesheet for page layout and lettering, written by hand. A Svelte component's own `<style>` is for what only that component draws.
+- `static/404.html` — what any address with no file answers. It is a plain file, not a Svelte page. It can be asked for at any depth, so its links start at the root, `/`.
+- `static/_headers` — the security headers Cloudflare adds to every file it serves. It is read by Cloudflare and never served. No local server sends them.
+- `static/robots.txt`, `static/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
+- `static/built/` — files made by `assets.js` and `render.py`, below. Never edit them by hand.
+- `assets.js` — the part of the build that copies shared assets from the rest of the repo into `static/built/`.
+- `vite.config.js` — the build's config: SvelteKit, its static adapter, and the step that keeps development pages out of `build/`.
+- `package.json`, `package-lock.json` — the Node packages, at exact versions. Raise one on purpose, and commit the lockfile with it.
+- `wrangler.jsonc` — the config of the Cloudflare Worker that serves `build/`.
 - `art/` — small pages that draw the site's pictures: the icons and the link-preview picture. They are sources, not part of the site.
-- `render.py` — photographs the pages in `art/` into `public/built/`. It needs a Mac with Google Chrome.
+- `render.py` — photographs the pages in `art/` into `static/built/`. It needs a Mac with Google Chrome, and Node.
+- `build/`, `.svelte-kit/`, `node_modules/` — made by the build and by `npm ci`. Git ignores them.
 
-`public/built/` holds:
+## The build
+
+It needs Node 22 or later. Run these in `site/`:
+
+- `npm ci` — installs the packages, once, and again after `package-lock.json` changes.
+- `npm run dev` — the dev server, with every page including the development pages. The `site` entry of `.claude/launch.json` starts it on port 5183.
+- `npm run build` — writes the site to `build/`, without the development pages. This is what gets published.
+- `npm run build:dev-pages` — the same, with the development pages kept, to look at them as built files. Never publish this build.
+- `npm test` — the tests of the code in `src/`, run by Node's own test runner.
+
+`scripts/check.sh` runs the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
+
+`assets.js` runs at the start of every build and when the dev server starts. It writes into `static/built/`, and git ignores what it writes:
 
 - `colors.css` — every color in `style/colors.tokens.json` as a CSS variable. The token `{color.livery.bay-teal}` becomes `--color-livery-bay-teal`.
 - `Northbrae-*.woff2` — the campaign typeface, from `fonts/northbrae/fonts/`.
 - `tram-*.svg` — the tram drawings, from `models/tram_car/drawings/`.
 
-Run `python3 site/build.py` after any change to the colors, the font or the tram, and commit the result. A change to the page or stylesheet needs no build.
-
-`render.py` adds the pictures:
+`render.py` adds the pictures to the same folder, and these are committed:
 
 - `favicon.ico` — the tab icon: 16 px from `art/icon-tiny.html`, 32 and 48 px from `art/icon-small.html`.
 - `icon-192.png` — the same icon, larger, for search results, from `art/icon.html`.
 - `apple-touch-icon.png` — the icon on a phone's home screen, from `art/touch-icon.html`.
 - `og.png` — the picture in a shared link's preview, 1200 by 630, from `art/og.html`.
 
-Run `python3 site/render.py` after changing a page in `art/`, and also after `build.py` has changed a color, the font or the tram, then look at each picture and commit them. No check runs it, because it needs Chrome and two runs do not give the same bytes. So a stale picture is not caught: running it is on whoever makes the change.
+Run `python3 site/render.py` after changing a page in `art/`, a color, the font or the tram, then look at each picture and commit them. It runs `assets.js` first. No check runs it, because it needs Chrome and two runs do not give the same bytes. So a stale picture is not caught: running it is on whoever makes the change. The plan is to move it to JavaScript.
+
+## Development pages
+
+A page under `src/routes/dev/` shows work the owner has not approved for the live site. The dev server serves it. Every build renders it, which proves it still builds, and then `vite.config.js` deletes it from `build/`, and `scripts/check.sh` fails if one is still there.
+
+- **Never link to a development page** from a page a visitor sees, and never list one in `sitemap.xml`.
+- **`/dev/maps`** shows the network map component drawing both geometry files. In the dev server it also runs in the browser, with controls that change what is lit.
+- **JavaScript only reaches `build/` when a built page loads it.** SvelteKit writes its browser code whenever any page might run in the browser, and `/dev/maps` does in the dev server. `vite.config.js` removes that code from a build in which no page loads it.
+
+## The network map
+
+`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from a geometry file that `maps/network/` builds and commits. `docs/history-pages.md` plans it, under "Network map". **No map is approved for the live site:** the owner has not approved one, and the route data is a first reading with known gaps, listed in `maps/network/CLAUDE.md`. Ask the owner before putting the component on a page a visitor sees.
+
+- **It takes** the `geometry` (the contents of `routes.geojson` or `track-1916.geojson`), the `water` (the contents of `water.json`), the `frame` to show as west, south, east and north, and optionally `lit`, such as `{ routes: ['6'], kinds: ['tram'] }`. Lines that are not lit are drawn faint, and with no `lit` every line is at full strength. `labels`, `plate` and `plateKey` add lettering and a title plate, in the form of `maps/network/labels.json`.
+- **It draws at build time,** so the map is in the page's HTML and shows without JavaScript, and it draws the same in the browser.
+- **A page reads the data in its `+page.server.js`,** through the `#maps` alias for `maps/network/`, as `src/routes/dev/maps/` does. The site only reads that folder. Never edit it from here.
+- **`drawing.js` holds the arithmetic,** apart from the component, so that street lookup and the year slider can use it: the projection, joining a file's lines into runs, which ends get a dot, and how far a point is from a line.
+- **The look follows `maps/network/build.py`:** paper ground, teal water, brick tram lines, Key Route trains dashed and Southern Pacific trains solid in the ink green, a dot at each real end unless another line passes within 45 m, and town names large and pale under the lines. Lettering is text in the Northbrae web font, not outlines. Colors are the site's CSS variables.
+- **Its test** is `drawing.test.js`: every stretch of every line in both geometry files is drawn.
+- **What the geometry files do not give it:** which run a line belongs to. The component joins a line to the one before it when they share a route and an end point, and so depends on the order of the file's lines. The frames and lettering of the two pictures are in `maps/network/labels*.json`, which the development page borrows.
 
 ## Rules
 
-- **Colors.** Never write a color value in the HTML or CSS. Use a variable from `built/colors.css`. A new color goes in `style/colors.tokens.json` first, then run the build.
-- **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026 as the site's only analytics. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under the local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. Add no other analytics.
-- **The content security policy.** `public/_headers` lets a page load stylesheets, pictures and fonts from this site, and the Web Analytics script, and nothing else: no other script runs, no inline `<style>` or `style=` attribute applies, no form is sent, and nothing loads from another host. The browser blocks what the policy leaves out without any sign on the page, and the local server does not send the policy, so a break shows only on the live site. Before a page uses something new, widen the policy in the same commit, and look at the live page and its console after the push.
+- **Colors.** Never write a color value in a page, a component or CSS. Use a variable from `built/colors.css`. A new color goes in `style/colors.tokens.json` first.
+- **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026 as the site's only analytics. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under a local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. Add no other analytics.
+- **The content security policy.** `static/_headers` lets a page load stylesheets, pictures and fonts from this site, and the Web Analytics script, and nothing else: no other script runs, no inline `<style>` or `style=` attribute applies, no form is sent, and nothing loads from another host. A Svelte component's `<style>` is safe: the build writes it to a stylesheet file under `_app/`. A `style=` attribute in a component is blocked, and so is the script SvelteKit puts in a page that runs in the browser. The browser blocks what the policy leaves out without any sign on the page, and no local server sends the policy, so a break shows only on the live site. Before a page uses something new, widen the policy in the same commit, and look at the live page and its console after the push.
 - **No contact details.** The domain has no mail service, and the repo is public.
 
 ## How the page is made
@@ -53,28 +92,28 @@ Run `python3 site/render.py` after changing a page in `art/`, and also after `bu
 
 ## Search engines and shared links
 
-The `<head>` of `index.html` holds what a search engine or a link preview reads. It is all static.
+The `<svelte:head>` of `src/routes/+page.svelte`, with the icons in `src/app.html`, holds what a search engine or a link preview reads. It is all static.
 
 - **Title and description** are what a search result shows. Keep the title under about 60 characters and the description under about 160.
 - **Whole addresses.** The canonical link, the `og:` tags and the structured data need addresses with the domain, `https://eastbaytrams.org/...`. Everything else in the page stays relative.
 - **Structured data** names the site and the campaign as "East Bay Trams", with "San Francisco East Bay Trams" as the other name. It names no person.
 - **The icon is the tram's front view.** At 192 px and on a phone's home screen it is the drawing in `built/`, cropped. In a browser tab that drawing turns to mush, so 32 and 48 px use a simplified drawing of the same car: same outline and colors, a shorter windscreen, a taller teal band, a larger bow-tie and headlight, and no roll sign, corner lamps or wheels. At 16 px even that is too much, so the icon is the bow-tie alone, with the headlight where its points meet, on the livery's teal. The owner chose both on 26 December 2026. A browser picks the size, so an ordinary screen shows the bow-tie and a high-density one the small tram. If the tram's front or the Bow-tie livery changes, redraw `art/icon-small.html` and `art/icon-tiny.html` to match.
-- **A new page** needs its own title, description, canonical link and `og:` tags, and a line in `sitemap.xml`.
+- **A new page** needs its own title, description, canonical link and `og:` tags, and a line in `static/sitemap.xml`.
 - **Not done:** the site is not registered with Google Search Console or Bing Webmaster Tools. That is the owner's to do, and proving ownership takes a DNS record in `infra/`.
 
 ## Publishing
 
-The site is served by a Cloudflare Worker named `eastbaytrams-site`, in the campaign's own account. It has no code: Cloudflare serves the files in `public/` as they are. `wrangler.jsonc` is its whole config.
+The site is served by a Cloudflare Worker named `eastbaytrams-site`, in the campaign's own account. It has no code: Cloudflare serves the files in `build/` as they are. `wrangler.jsonc` is its whole config.
 
-- **A push to `main` publishes.** `.github/workflows/deploy.yml` runs when anything under `site/` changes: it runs `scripts/check.sh`, then `wrangler deploy`. Never deploy by hand, and never change the Worker in the Cloudflare dashboard.
+- **A push to `main` publishes.** `.github/workflows/deploy.yml` runs when anything under `site/` changes, or anything the build borrows: the colors, the font files or the tram drawings. It runs `scripts/check.sh`, which builds the site into `build/`, then `wrangler deploy`, which uploads that folder. Never deploy by hand, and never change the Worker in the Cloudflare dashboard.
 - **The free plan is enough,** and the site must stay within it. Requests for static files are free and unlimited. The limits are 20,000 files and 25 MiB a file. Adding code to the Worker would bring a daily request limit, so ask the owner first.
 - **One address.** The Worker answers only at `eastbaytrams.org`. Its `workers.dev` address and per-version preview addresses are off. `www.eastbaytrams.org` redirects to it, by a rule in `infra/`, not by the Worker.
 - **The domain** is attached as a custom domain in `wrangler.jsonc`, which has Cloudflare make the DNS record and certificate. So `infra/` holds no record for the bare domain, and must not gain one.
 - **Wrangler's version** is pinned in the deploy workflow. Raise it there on purpose, never to `latest`.
-- **Wrangler, not Cloudflare's newer `cf` CLI,** because `cf` is configured by a TypeScript file and this repo has no Node project. Revisit this when the site moves to SvelteKit.
+- **Wrangler, not Cloudflare's newer `cf` CLI.** It was chosen when the repo had no Node project, because `cf` is configured by a TypeScript file. The site is a Node project now, and the choice has not been looked at again.
 - **The token.** The workflow reads the repository secret `CLOUDFLARE_API_TOKEN`: an account API token of the campaign's account with two permissions and no more: Workers Admin on the account, which a deploy needs to create the Worker, and Workers Routes Write on the eastbaytrams.org zone, which attaching the domain needs. It is a different token from the one in `infra/.env`. Only the owner makes it or sets the secret. Never print or handle its value.
 - **Undoing a bad publish:** revert the commit and push. The push publishes the previous state.
 
 ## Looking at it
 
-Start the `pages` server from `.claude/launch.json`, which serves the repo root, and open `/site/public/index.html`. Check it at phone width as well as on a wide screen. After a push, look at https://eastbaytrams.org itself.
+Start the `site` server from `.claude/launch.json`, which runs the dev server on port 5183, and open `/`. Check it at phone width as well as on a wide screen. Before a push that changes the front page, compare it with the live one. After a push, look at https://eastbaytrams.org itself.

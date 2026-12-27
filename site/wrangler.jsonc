@@ -1,13 +1,14 @@
-// The Worker that serves eastbaytrams.org. It has no code: Cloudflare serves the files in public/ as they are, which
-// on the free plan is free and unlimited. site/CLAUDE.md explains publishing.
+// The Worker that serves eastbaytrams.org. It has no code: Cloudflare serves the files in build/ as they are, which
+// on the free plan is free and unlimited. `npm run build` writes build/, and git ignores it. site/CLAUDE.md explains
+// publishing.
 {
     "name": "eastbaytrams-site",
     // The EastBayTrams account, the same id as in infra/main.tf.
     "account_id": "cde23353170dc81224d3dcdcc36af9d6",
     "compatibility_date": "2026-12-26",
     "assets": {
-        "directory": "./public",
-        // An address that matches no file answers with public/404.html and status 404.
+        "directory": "./build",
+        // An address that matches no file answers with build/404.html and status 404.
         "not_found_handling": "404-page"
     },
     // The site's only address. Attaching a custom domain has Cloudflare make its DNS record and certificate, so

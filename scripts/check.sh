@@ -1,21 +1,27 @@
 #!/usr/bin/env bash
 # The checks every change must pass. The pre-push hook, CI and the deploy all run this one script, so add a new check
-# here and nowhere else. It needs Python 3 and git.
+# here and nowhere else. It needs git and Node with npm.
 #
 # Usage: scripts/check.sh
 
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-# The site's copies of the colors, the font and the tram drawings match their sources. The build rewrites them, so
-# after a failure they are up to date and only need committing.
-python3 site/build.py >/dev/null
-# Behind means a file there differs from what git holds, or git does not hold it yet.
-STALE="$(git diff --name-only -- site/public/built; git ls-files --others --exclude-standard -- site/public/built)"
-if [ -n "$STALE" ]; then
-    echo "check: site/public/built/ was behind its sources. site/build.py has refreshed it: commit the result." >&2
-    echo "$STALE" >&2
-    exit 1
-fi
+# The website builds, its tests pass, and no development page is in what would be published. The build writes
+# site/build/, which the deploy uploads as it is.
+(
+    cd site
+    # Install only when the lockfile has changed since the last install, so a running dev server keeps its packages.
+    if [ ! -f node_modules/.package-lock.json ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
+        npm ci --no-audit --no-fund >/dev/null
+    fi
+    npm test --silent >/dev/null || { echo "check: the site's tests failed. Run 'npm test' in site/." >&2; exit 1; }
+    DEV_PAGES= npm run build --silent >/dev/null || { echo "check: the site did not build. Run 'npm run build' in site/." >&2; exit 1; }
+    [ -f build/index.html ] || { echo "check: the build wrote no site/build/index.html." >&2; exit 1; }
+    if [ -e build/dev ] || [ -e build/dev.html ] || grep -rqs 'network-map' --include='*.html' build; then
+        echo "check: a development page or a map is in site/build/. No map is approved for the live site." >&2
+        exit 1
+    fi
+)
 
 echo "check: passed"

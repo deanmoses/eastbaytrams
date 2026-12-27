@@ -13,7 +13,7 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 - `fonts/northbrae/` — the campaign typeface, Northbrae
 - `models/tram_car/` — the tram: paint definitions, front and side drawings and a 3D viewer. Draw the tram from these everywhere, so the car is the same in every piece
 - `maps/network/` — maps of the old tram network, drawn by a script from lists of routes: the whole network of 1932, and Berkeley and Oakland about 1916. First cuts, not yet on the website
-- `site/` — the website: one hand-written page of plain HTML and CSS, and the config of the Cloudflare Worker that serves it
+- `site/` — the website: a SvelteKit project whose build writes every page to a plain file, the network map component, and the config of the Cloudflare Worker that serves the built files
 - `infra/` — OpenTofu config for the campaign's Cloudflare account: the DNS records of eastbaytrams.org
 - `scripts/` — the checks every change must pass, the GitHub repository's settings, and the cleanup of finished worktrees
 - `.github/workflows/` — CI, and the deploy that publishes the site on a push to `main`
@@ -47,16 +47,16 @@ Three licenses apply, and `README.md` says which covers what. The copyright hold
 
 ## Builds
 
-The font and the tram are each built by a `build.py` in their own folder. The built files are committed, so other work uses them directly and never needs to run a build. Never edit a built file by hand: change the source and rebuild. Each folder's `CLAUDE.md` says which files are built.
+The font and the tram are each built by a `build.py` in their own folder. The built files are committed, so other work uses them directly and never needs to run a build. The website is the exception: its build is in Node, runs in CI and on every push, and commits nothing it writes. `site/CLAUDE.md` explains it. Never edit a built file by hand: change the source and rebuild. Each folder's `CLAUDE.md` says which files are built.
 
 ## Landing a change
 
-**Commit and push to `main` without asking,** once the work is done. No pull request: that is explicit permission, for a cloud session too. A push that changes anything under `site/` publishes it to eastbaytrams.org within a minute or so.
+**Commit and push to `main` without asking,** once the work is done. No pull request: that is explicit permission, for a cloud session too. A push that changes anything under `site/`, or the colors, font files or tram drawings the site borrows, publishes it to eastbaytrams.org within a minute or so.
 
 Several Claude sessions work at once, each in its own worktree under `.claude/worktrees/`. The main checkout stays on `main` with no changes of its own. Never switch branches, stash or commit in another checkout.
 
 1. **Work in a worktree.** The desktop app makes one for its sessions. A session that starts in the main checkout makes one first: `git fetch origin && git worktree add .claude/worktrees/<name> -b <branch> origin/main`.
-2. **Push each change as soon as it works,** as one commit on the latest `main`: `git fetch origin main && git rebase origin/main`, then `git push origin HEAD:main`. The pre-push hook runs `scripts/check.sh`; never skip it with `--no-verify`. Refused because another session pushed: rebase and push again.
+2. **Push each change as soon as it works,** as one commit on the latest `main`: `git fetch origin main && git rebase origin/main`, then `git push origin HEAD:main`. The pre-push hook runs `scripts/check.sh`, which builds the website and so needs Node; never skip it with `--no-verify`. Refused because another session pushed: rebase and push again.
 3. **Look at the runs** for the commit on `main`: CI, and Deploy when the site changed. If one fails, fix it forward at once: the change is already live.
 4. **Run `git pull --ff-only` in the main checkout.** A desktop-app session leaves its worktree alone; any other removes its own from there, with `git worktree remove` and `git branch -D`.
 
