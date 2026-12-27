@@ -21,6 +21,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/lib/routes/` — joins the files a route page is made from. "Route pages" below.
 - `src/lib/cities/` — the same for a city page. "City pages" below.
 - `src/lib/systems/` — the same for a system page. "System pages" below.
+- `src/lib/lookup/` — street lookup's code, which `docs/history-pages.md` plans under "Street lookup". So far it holds the measuring alone, `near.ts`: `linesNear()` gives every route and track line of the geometry file with how far it is from a point and the nearest place on it, and `within()` keeps those inside a walk of 800 m, or the nearest alone. Nothing but its test, `near.test.ts`, uses it yet. It measures for itself, since `offLine()` of `src/lib/map/drawing.ts` does not give the nearest place.
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
 - `src/built/` — `colors.css` and the font files, made by `assets.ts`, below. Git ignores it. Never edit it by hand.
 - `src/lib/pictures/` — the pictures pages show. The build writes each at several widths and in newer formats, as `.claude/rules/svelte.md` says.
