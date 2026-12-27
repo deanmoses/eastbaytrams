@@ -11,9 +11,12 @@ cd "$(git rev-parse --show-toplevel)"
 # site/build/, which the deploy uploads as it is.
 (
     cd site
-    # Install only when the lockfile has changed since the last install, so a running dev server keeps its packages.
-    if [ ! -f node_modules/.package-lock.json ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
+    # Install only when the lockfile's contents have changed since the last install here, so a running dev server
+    # keeps its packages. A rebase or a checkout that only touches the file's date installs nothing.
+    LOCK="$(git hash-object package-lock.json)"
+    if [ ! -d node_modules ] || [ "$(cat node_modules/.installed-lock 2>/dev/null)" != "$LOCK" ]; then
         npm ci --no-audit --no-fund >/dev/null
+        echo "$LOCK" > node_modules/.installed-lock
     fi
     npm run check --silent >/dev/null || { echo "check: the site's type check failed. Run 'npm run check' in site/." >&2; exit 1; }
     npm test --silent >/dev/null || { echo "check: the site's tests failed. Run 'npm test' in site/." >&2; exit 1; }

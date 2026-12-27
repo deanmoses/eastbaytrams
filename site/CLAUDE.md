@@ -39,7 +39,7 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 - `npm run dev` — the dev server, with every page including the development pages. The `site` entry of `.claude/launch.json` starts it on port 5183, or on a free port when another session's server holds that one.
 - `npm run build` — writes the site to `build/`, without the development pages. This is what gets published.
 - `npm run build:dev-pages` — the same, with the development pages kept, to look at them as built files. Never publish this build.
-- `npm run check` — the type check of the pages, components and build scripts, by `svelte-check`. The code is JavaScript with types in JSDoc comments.
+- `npm run check` — the type check of the pages, components and build scripts, by `svelte-check`. The code is JavaScript with types in JSDoc comments. It runs on TypeScript 6, not 7: the owner chose 6 on 27 December 2026, because `svelte-check` calls its TypeScript 7 support experimental and needs a helper package for it. TypeScript has no part in building the site.
 - `npm test` — the tests of the code in `src/`, run by Node's own test runner.
 
 `scripts/check.sh` runs the type check, the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
