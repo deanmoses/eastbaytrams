@@ -143,6 +143,7 @@
       "kind": "area",
       "census": "Tilden Regional Pk",
       "near": [-122.245, 37.895],
+      "label": [-122.2605, 37.9145],
       "lines": ["Tilden", "Park"]
     },
     {
