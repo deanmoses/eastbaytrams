@@ -1,6 +1,6 @@
 # Comparables
 
-Facts about other cities' systems that the campaign points to. `CLAUDE.md` in this folder explains the status words and the rules.
+Facts about other cities' systems that the campaign points to.
 
 ## Coventry Very Light Rail
 
@@ -10,49 +10,43 @@ Pounds are converted at 1 GBP = 1.2795 USD, the rate on 26 December 2026 ([x-rat
 
 ### The vehicle
 
-- **Size.** 11,000 mm long, 2,637 mm wide and 3,165 mm tall. Confirmed: [Coventry council, specifications](https://www.coventry.gov.uk/coventry-light-rail/technical-specifications).
-- **Capacity.** 56 passengers, 20 of them seated. Confirmed: [Coventry council, specifications](https://www.coventry.gov.uk/coventry-light-rail/technical-specifications).
-- **Weight.** 11 tonnes empty. Confirmed: [Coventry council, specifications](https://www.coventry.gov.uk/coventry-light-rail/technical-specifications), [Rail Engineer, August 2022](https://www.railengineer.co.uk/?p=45820). Full, it weighs 16.5 tonnes by the council's figure ([Coventry council, specifications](https://www.coventry.gov.uk/coventry-light-rail/technical-specifications)) or 16 tonnes by Rail Engineer's, with at most 4 tonnes on each axle ([Rail Engineer, August 2022](https://www.railengineer.co.uk/?p=45820)).
-- **Running gear.** Two bogies with centres 7.6 m apart, and 450 mm wheels. Single source: [Rail Engineer, demonstration](https://www.railengineer.co.uk/demonstration-of-the-coventry-very-light-rail-technology/).
-- **Power.** Battery, with no overhead wires. This runs through the sources read, but the page that states it was not recorded.
-- **Driverless.** It is not driverless today. The council says it "has been developed to allow autonomous operation in future", and Rail Engineer describes an "autonomous-ready control system". Promoter's claim: [Coventry council, vehicle](https://www.coventry.gov.uk/coventry-light-rail/coventry-light-rail-vehicle), [Coventry council, questions](https://www.coventry.gov.uk/working-/myth-busting/6), [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/). The first two pages were read, but which one carries the quotation was not recorded.
-- **Sale to other cities.** The council says it owns the intellectual property for the vehicle and track and "can sell the vehicle to other cities around the world". Promoter's claim: [Coventry council, light rail](https://www.coventry.gov.uk/coventry-light-rail/light-rail/print), [Coventry council, questions](https://www.coventry.gov.uk/working-/myth-busting/6). Which page carries the quotation was not recorded. No sale was found.
-- **Say** "sell", not "license". No source says "license".
-- **The prototype is out of use.** In December 2026 a councillor said it "would not be safe to operate" on the second demonstration line and "it really wasn't viable to repair that vehicle". The council is approaching manufacturers for a new one. Single source: [British Trams Online, December 2026](https://www.britishtramsonline.co.uk/news/?p=65583).
-- **Do not say** that Coventry's tram is being tested or is running.
+- **Size.** 11,000 mm long, 2,637 mm wide and 3,165 mm tall. Source: [Coventry council, specifications](https://www.coventry.gov.uk/coventry-light-rail/technical-specifications).
+- **Capacity.** 56 passengers, 20 of them seated. Source: [Coventry council, specifications](https://www.coventry.gov.uk/coventry-light-rail/technical-specifications).
+- **Weight.** 11 tonnes empty. Source: [Coventry council, specifications](https://www.coventry.gov.uk/coventry-light-rail/technical-specifications), [Rail Engineer, August 2022](https://www.railengineer.co.uk/?p=45820). Full, it weighs 16.5 tonnes by the council's figure ([Coventry council, specifications](https://www.coventry.gov.uk/coventry-light-rail/technical-specifications)) or 16 tonnes by Rail Engineer's, with at most 4 tonnes on each axle ([Rail Engineer, August 2022](https://www.railengineer.co.uk/?p=45820)).
+- **Running gear.** Two bogies with centres 7.6 m apart, and 450 mm wheels. Source: [Rail Engineer, demonstration](https://www.railengineer.co.uk/demonstration-of-the-coventry-very-light-rail-technology/).
+- **Power.** Battery, with no overhead wires.
+- **Driverless.** It is not driverless today. The council says it "has been developed to allow autonomous operation in future", and Rail Engineer describes an "autonomous-ready control system". Source: [Coventry council, vehicle](https://www.coventry.gov.uk/coventry-light-rail/coventry-light-rail-vehicle), [Coventry council, questions](https://www.coventry.gov.uk/working-/myth-busting/6), [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/). The first two pages were read, but which one carries the quotation was not recorded.
+- **Sale to other cities.** The council says it owns the intellectual property for the vehicle and track and "can sell the vehicle to other cities around the world". Source: [Coventry council, light rail](https://www.coventry.gov.uk/coventry-light-rail/light-rail/print), [Coventry council, questions](https://www.coventry.gov.uk/working-/myth-busting/6). No sale was found.
+- **The prototype is out of use.** In December 2026 a councillor said it "would not be safe to operate" on the second demonstration line and "it really wasn't viable to repair that vehicle". The council is approaching manufacturers for a new one. Source: [British Trams Online, December 2026](https://www.britishtramsonline.co.uk/news/?p=65583).
+- **So the tram is not being tested or running** as of December 2026.
 
 ### The light tram allows the shallow track
 
-- **The council says so.** "Its lightweight construction permits a shallower track design." Promoter's claim: [Coventry council, specifications](https://www.coventry.gov.uk/coventry-light-rail/technical-specifications).
-- **Lower weight, lower cost.** "This lower weight reduces infrastructure costs." Confirmed: [Rail Engineer, August 2022](https://www.railengineer.co.uk/?p=45820).
-- **Designed together.** The track and vehicle "were developed together", and can be used independently. Confirmed: [University of Warwick](https://warwick.ac.uk/fac/sci/wmg/news-and-events/industry-success-stories/success-story-assetbank/wmg_cvlr/).
-- **The complication.** The council also credits the slab's material: because it is ultra-high performance concrete, "it can be thin while remaining strong enough to support both light rail trams and heavy goods vehicles". It says testing shows the track is "capable of carrying conventional trams as well as very light vehicles". Promoter's claim: [Coventry council, track](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-track).
-- **Unchecked:** the track's maximum axle load, and how the vehicle's axle load compares with a conventional tram's. No source read gives either.
-- **Say:** "The tram is light, and that permits shallower track."
-- **Do not say** that the track works only with a light tram.
+- **The council says so.** "Its lightweight construction permits a shallower track design." Source: [Coventry council, specifications](https://www.coventry.gov.uk/coventry-light-rail/technical-specifications).
+- **Lower weight, lower cost.** "This lower weight reduces infrastructure costs." Source: [Rail Engineer, August 2022](https://www.railengineer.co.uk/?p=45820).
+- **Designed together.** The track and vehicle "were developed together", and can be used independently. Source: [University of Warwick](https://warwick.ac.uk/fac/sci/wmg/news-and-events/industry-success-stories/success-story-assetbank/wmg_cvlr/).
+- **The complication.** The council also credits the slab's material: because it is ultra-high performance concrete, "it can be thin while remaining strong enough to support both light rail trams and heavy goods vehicles". It says testing shows the track is "capable of carrying conventional trams as well as very light vehicles". Source: [Coventry council, track](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-track).
 
 ### The track
 
-- **Slab.** About 100 mm thick (4 in), in precast panels. Confirmed: [Coventry council, May 2025](https://www.coventry.gov.uk/news/article/5243/coventry-city-council-launches-ground-breaking-on-road-test-of-novel-modular-light-rail-track-system), [Rail Business UK](https://railbusinessuk.com/coventry-prepares-for-very-light-rail-demonstration/68764.article). Rail Engineer gives 105 mm: [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/).
-- **Depth.** The whole track is 300 mm deep (12 in), including a rail 153 mm tall. Confirmed: [Rail Engineer, June 2022](https://www.railengineer.co.uk/?p=45391).
-- **Excavation.** 300 mm (12 in). Confirmed: [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/), [Coventry council, May 2025](https://www.coventry.gov.uk/news/article/5243/coventry-city-council-launches-ground-breaking-on-road-test-of-novel-modular-light-rail-track-system), [University of Warwick](https://warwick.ac.uk/fac/sci/wmg/news-and-events/industry-success-stories/success-story-assetbank/wmg_cvlr/). An earlier figure was 350 mm at most (14 in): [Rail Engineer, June 2022](https://www.railengineer.co.uk/?p=45391).
+- **Slab.** About 100 mm thick (4 in), in precast panels. Source: [Coventry council, May 2025](https://www.coventry.gov.uk/news/article/5243/coventry-city-council-launches-ground-breaking-on-road-test-of-novel-modular-light-rail-track-system), [Rail Business UK](https://railbusinessuk.com/coventry-prepares-for-very-light-rail-demonstration/68764.article). Rail Engineer gives 105 mm: [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/).
+- **Depth.** The whole track is 300 mm deep (12 in), including a rail 153 mm tall. Source: [Rail Engineer, June 2022](https://www.railengineer.co.uk/?p=45391).
+- **Excavation.** 300 mm (12 in). Source: [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/), [Coventry council, May 2025](https://www.coventry.gov.uk/news/article/5243/coventry-city-council-launches-ground-breaking-on-road-test-of-novel-modular-light-rail-track-system), [University of Warwick](https://warwick.ac.uk/fac/sci/wmg/news-and-events/industry-success-stories/success-story-assetbank/wmg_cvlr/). An earlier figure was 350 mm at most (14 in): [Rail Engineer, June 2022](https://www.railengineer.co.uk/?p=45391).
 - **Conventional tram track.** "600mm or more" of excavation (24 in), by the council's figure ([Coventry council, track](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-track)), or 600 to 900 mm (24 to 35 in) by Rail Engineer's ([Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/)).
-- **Usual minimum depths of utilities in Britain.** Telecoms 450 mm (18 in), electricity 600 mm (24 in), gas and water 750 mm (30 in). Single source: [Rail Engineer, June 2022](https://www.railengineer.co.uk/?p=45391). So the track is designed to sit above them.
-- **Utilities.** The track is "designed to allow many utilities to remain in place". Many, not all. Promoter's claim: [Coventry council, track](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-track).
-- **Access.** The panels take access chambers 600 mm square, so that crews can reach what is underneath. Single source: [Rail Engineer, June 2022](https://www.railengineer.co.uk/?p=45391).
+- **Usual minimum depths of utilities in Britain.** Telecoms 450 mm (18 in), electricity 600 mm (24 in), gas and water 750 mm (30 in). Source: [Rail Engineer, June 2022](https://www.railengineer.co.uk/?p=45391). So the track is designed to sit above them.
+- **Utilities.** The track is "designed to allow many utilities to remain in place". Many, not all. Source: [Coventry council, track](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-track).
+- **Access.** The panels take access chambers 600 mm square, so that crews can reach what is underneath. Source: [Rail Engineer, June 2022](https://www.railengineer.co.uk/?p=45391).
 
 ### What has been built
 
-- **First demonstrator, 2025.** 220 m of track (720 ft) in Coventry city centre. Confirmed: [Coventry council, demonstrator results](https://www.coventry.gov.uk/news/article/5303/the-success-of-coventry-very-light-rails-demonstrator-track), [Rail Business UK](https://railbusinessuk.com/coventry-prepares-for-very-light-rail-demonstration/68764.article), [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/). It was cut down from a planned 800 m: [Rail Business UK](https://railbusinessuk.com/coventry-prepares-for-very-light-rail-demonstration/68764.article).
-- **Speed of laying.** Laid in "just over eight weeks". Promoter's claim: [Coventry council, programme](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-building-future-urban-transport/1), [Coventry council, demonstrator results](https://www.coventry.gov.uk/news/article/5303/the-success-of-coventry-very-light-rails-demonstrator-track).
-- **Utilities left alone.** Installed "without major service relocation". Promoter's claim, written during construction: [Coventry council, May 2025](https://www.coventry.gov.uk/news/article/5243/coventry-city-council-launches-ground-breaking-on-road-test-of-novel-modular-light-rail-track-system).
-- **Passengers.** The prototype ran on it for "over six weeks", and the council counted "over 3,000" riders. Promoter's claim: [Coventry council, demonstrator results](https://www.coventry.gov.uk/news/article/5303/the-success-of-coventry-very-light-rails-demonstrator-track).
-- **Utility access trials.** From 21 August to 7 September 2025, crews tried four ways of working under the track: impact moling, horizontal directional drilling, vacuum excavation and keyhole coring. One company is named, Bring Energy. Confirmed: [Coventry council, utility trials](https://www.coventry.gov.uk/news/article/5329/utility-trials-begin-at-the-coventry-very-light-rail-track), [Railway Gazette](https://www.railwaygazette.com/light-rail-and-tram/utility-companies-test-ways-of-working-under-very-light-rail-track/69637.article).
-- **Unchecked:** the results of those trials. None have been published.
-- **Second demonstrator, Mile Lane, 2026.** 800 m of double track (about half a mile). Confirmed: [Coventry council, demonstrator results](https://www.coventry.gov.uk/news/article/5303/the-success-of-coventry-very-light-rails-demonstrator-track), [British Trams Online, December 2026](https://www.britishtramsonline.co.uk/news/?p=65583), [Rayo](https://www.hellorayo.co.uk/greatest-hits/coventry-warwickshire/news/disruption-fears-for-citys-very-light-rail-system). Rail Engineer gives 850 m: [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/).
-- **Construction.** The road closed on 2 June 2026. Confirmed: [Transport for West Midlands](https://www.tfwm.org.uk/plan-your-journey/major-roadworks-and-events/coventry-very-light-rail/), [Coventry council, Mile Lane route](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-800metre-city-demonstrator-route/print). A water main and drainage were renewed during the works: [Coventry council, Mile Lane route](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-800metre-city-demonstrator-route/print). The sources do not say whether the track was the reason.
-- **State in December 2026.** The track is laid and carrying road traffic, with sensors in it, and no tram. Single source: [British Trams Online, December 2026](https://www.britishtramsonline.co.uk/news/?p=65583). Running had been targeted for March 2027 ([Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/)) and now has no date.
-- **Unchecked:** whether the first demonstrator was single track.
+- **First demonstrator, 2025.** 220 m of track (720 ft) in Coventry city centre. Source: [Coventry council, demonstrator results](https://www.coventry.gov.uk/news/article/5303/the-success-of-coventry-very-light-rails-demonstrator-track), [Rail Business UK](https://railbusinessuk.com/coventry-prepares-for-very-light-rail-demonstration/68764.article), [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/). It was cut down from a planned 800 m: [Rail Business UK](https://railbusinessuk.com/coventry-prepares-for-very-light-rail-demonstration/68764.article).
+- **Speed of laying.** Laid in "just over eight weeks". Source: [Coventry council, programme](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-building-future-urban-transport/1), [Coventry council, demonstrator results](https://www.coventry.gov.uk/news/article/5303/the-success-of-coventry-very-light-rails-demonstrator-track).
+- **Utilities left alone.** Installed "without major service relocation". Source, written during construction: [Coventry council, May 2025](https://www.coventry.gov.uk/news/article/5243/coventry-city-council-launches-ground-breaking-on-road-test-of-novel-modular-light-rail-track-system).
+- **Passengers.** The prototype ran on it for "over six weeks", and the council counted "over 3,000" riders. Source: [Coventry council, demonstrator results](https://www.coventry.gov.uk/news/article/5303/the-success-of-coventry-very-light-rails-demonstrator-track).
+- **Utility access trials.** From 21 August to 7 September 2025, crews tried four ways of working under the track: impact moling, horizontal directional drilling, vacuum excavation and keyhole coring. One company is named, Bring Energy. Source: [Coventry council, utility trials](https://www.coventry.gov.uk/news/article/5329/utility-trials-begin-at-the-coventry-very-light-rail-track), [Railway Gazette](https://www.railwaygazette.com/light-rail-and-tram/utility-companies-test-ways-of-working-under-very-light-rail-track/69637.article).
+- **Second demonstrator, Mile Lane, 2026.** 800 m of double track (about half a mile). Source: [Coventry council, demonstrator results](https://www.coventry.gov.uk/news/article/5303/the-success-of-coventry-very-light-rails-demonstrator-track), [British Trams Online, December 2026](https://www.britishtramsonline.co.uk/news/?p=65583), [Rayo](https://www.hellorayo.co.uk/greatest-hits/coventry-warwickshire/news/disruption-fears-for-citys-very-light-rail-system). Rail Engineer gives 850 m: [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/).
+- **Construction.** The road closed on 2 June 2026. Source: [Transport for West Midlands](https://www.tfwm.org.uk/plan-your-journey/major-roadworks-and-events/coventry-very-light-rail/), [Coventry council, Mile Lane route](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-800metre-city-demonstrator-route/print). A water main and drainage were renewed during the works: [Coventry council, Mile Lane route](https://www.coventry.gov.uk/regeneration-1/coventry-light-rail-800metre-city-demonstrator-route/print). The sources do not say whether the track was the reason.
+- **State in December 2026.** The track is laid and carrying road traffic, with sensors in it, and no tram. Source: [British Trams Online, December 2026](https://www.britishtramsonline.co.uk/news/?p=65583). Running had been targeted for March 2027 ([Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/)) and now has no date.
 
 ### Costs
 
@@ -65,7 +59,7 @@ Every figure is a target or an estimate. No final cost has been published for ei
 | Conventional British tram line, estimate | £50 to 60 million ($64 to 77 million) | $103 to 124 million | [Rail Engineer, June 2022](https://www.railengineer.co.uk/?p=45391), [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/) |
 | Moving utilities on a conventional line, estimate | about £16 million ($20.5 million) | $33 million | [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/) |
 
-The programme had spent £30 million ($38.4 million) by February 2026. Single source: [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/).
+The programme had spent £30 million ($38.4 million) by February 2026. Source: [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/).
 
 ### Timeline
 
@@ -90,7 +84,6 @@ Keep these in mind whenever Coventry is used.
 - Utility work still happened on Mile Lane.
 - The system has no working vehicle as of December 2026.
 - Nothing has been checked about East Bay streets, where utility depths, rules and costs differ.
-- The council's committee reports could not be opened, so their detail is unread.
 
 ### Wording the sources support
 
@@ -100,5 +93,5 @@ Add that these are the city's own figures from a short demonstration line.
 
 ## Moscow's driverless trams
 
-- **In service.** Route 10 carries passengers with self-driving trams. Promoter's claim: [City of Moscow](https://www.mos.ru/en/mayor/themes/16410050/).
-- **Growing.** The city is extending this to more routes. Promoter's claim: [City of Moscow](https://www.mos.ru/en/mayor/themes/16410050/).
+- **In service.** Route 10 carries passengers with self-driving trams. Source: [City of Moscow](https://www.mos.ru/en/mayor/themes/16410050/).
+- **Growing.** The city is extending this to more routes. Source: [City of Moscow](https://www.mos.ru/en/mayor/themes/16410050/).

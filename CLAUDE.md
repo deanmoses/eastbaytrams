@@ -42,7 +42,7 @@ The campaign is about identity, not practicality. The thesis is that Berkeley wa
 ## Facts
 
 - Never invent statistics, dates, costs, quotes or endorsements.
-- `docs/facts/` holds what the campaign knows, with a source for claims where practicable.
+- `docs/facts/` holds what the campaign knows, with a source for claims where practicable. `comparables.md` covers other cities' systems, `bay-area-history.md` the old East Bay network, `tram-towns.md` what the trams left in each town, and `bay-area-today.md` current politics and rules.
 
 ## The tram car
 
