@@ -1,0 +1,15 @@
+# Headers Cloudflare adds to every file it serves from this folder. This file itself is never served.
+#
+# Content-Security-Policy lists what a page may load: stylesheets, pictures and fonts from this site, and nothing else.
+# No script may run, nothing may be loaded from another host, no form may be sent, and no other site may show these
+# pages inside a frame. A page that needs more must widen the policy here first, or the browser blocks it silently.
+# X-Frame-Options repeats the frame ban for browsers that predate the policy's.
+#
+# Referrer-Policy has a link to another site tell it only that the reader came from eastbaytrams.org, never from
+# which page.
+#
+# Strict-Transport-Security and X-Content-Type-Options are set for the whole zone, in infra/eastbaytrams.tf.
+/*
+  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin

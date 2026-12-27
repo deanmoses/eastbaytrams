@@ -13,6 +13,7 @@ The site is expected to grow. The agreed next step, when it does, is SvelteKit w
 - `public/` — the whole site. This folder is what gets published, and nothing outside it is. Links between its files are relative, so the pages also work under the local server, which serves them at `/site/public/`.
 - `public/index.html`, `public/style.css` — the page and its one stylesheet, written by hand.
 - `public/404.html` — what any address with no file answers. It can be asked for at any depth, so its links start at the root, `/`, and it looks unstyled under the local server.
+- `public/_headers` — the security headers Cloudflare adds to every file it serves. It is read by Cloudflare and never served. The local server ignores it.
 - `public/robots.txt`, `public/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
 - `wrangler.jsonc` — the config of the Cloudflare Worker that serves `public/`.
 - `public/built/` — files made by the two scripts below. Never edit them by hand.
@@ -41,6 +42,7 @@ Run `python3 site/render.py` after changing a page in `art/`, and also after `bu
 
 - **Colors.** Never write a color value in the HTML or CSS. Use a variable from `built/colors.css`. A new color goes in `style/colors.tokens.json` first, then run the build.
 - **No third-party requests.** The page loads nothing from another host: no web fonts, analytics or scripts. Body text uses serif fonts already on the reader's device.
+- **The content security policy.** `public/_headers` lets a page load stylesheets, pictures and fonts from this site and nothing else: no script runs, no inline `<style>` or `style=` attribute applies, no form is sent, and nothing loads from another host. The browser blocks what the policy leaves out without any sign on the page, and the local server does not send the policy, so a break shows only on the live site. Before a page uses something new, widen the policy in the same commit, and look at the live page and its console after the push.
 - **No contact details.** The domain has no mail service, and the repo is public.
 
 ## How the page is made
