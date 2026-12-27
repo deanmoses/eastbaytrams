@@ -8,12 +8,12 @@ The water is not here. Today's is in `maps/network/data/water.json` and the tram
 
 - `base.json` — which streets are major, and which landmarks are kept. Written by hand.
 - `sources.json` — the sources, by id: title, maker, address and rights. Written by hand.
-- `build.py` — downloads the Census files and writes everything below. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
+- `build.py` — downloads the Census files and writes everything below. Needs `fonttools`, pinned in `requirements.txt`, for the pictures' lettering. It keeps its downloads in `.cache/`, which git ignores.
 - `data/streets.json` — built. A list of lines, each `{"class", "name", "points"}`: `class` is `freeway`, `major` or `minor`, `name` is the Census's name for the street, and `points` is longitude and latitude to five decimal places. Sorted by class, then name. One line of the file is one line on the map.
 - `data/landmarks.json` — built. A list of places, each with a `name`, a `kind` and a `source`, an id in `sources.json`. An `area` has a `ring` of points, a `line` has `points` and a `point` has `at`. A few have a `note`.
-- `base.svg`, `base-berkeley-oakland.svg` — built. Two pictures of the streets and landmarks over today's water: the whole frame, and Berkeley, Emeryville and Oakland with each major street's name on it. They are for checking, not for the website.
+- `base.svg`, `base-berkeley-oakland.svg` — built. Two pictures of the streets and landmarks over today's water: the whole frame, and Berkeley, Emeryville and Oakland with each major street's name on it. The lettering is Northbrae, drawn as outlines as `maps/network/build.py` draws its own, because an SVG shown as a picture cannot load a font. They are for checking, not for the website.
 
-Never edit a built file by hand. To rebuild: `python3 build.py`. It takes a few seconds once the downloads are cached, and prints the sizes below. No check rebuilds these files, so after changing `base.json` or `build.py`, rebuild, look at the pictures and commit everything. `qlmanage -t -s 1800 -o . file.svg` turns a picture into a PNG on a Mac, but crops it to a square.
+Never edit a built file by hand. To rebuild: `pip install -r requirements.txt`, then `python3 build.py`. It takes a few seconds once the downloads are cached, and prints the sizes below. No check rebuilds these files, so after changing `base.json` or `build.py`, rebuild, look at the pictures and commit everything. `qlmanage -t -s 1800 -o . file.svg` turns a picture into a PNG on a Mac, but crops it to a square.
 
 ## The frame
 

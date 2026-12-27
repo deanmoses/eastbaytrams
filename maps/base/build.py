@@ -11,8 +11,10 @@ not the other main streets, so base.json lists those by name, by hand. The landm
 Census's own landmark files, picked by name in base.json, and two places worked out from the streets.
 CLAUDE.md says how each step works and how far to trust it.
 
-Uses only the Python standard library. Downloads are kept in .cache/, which git ignores. TIGER/Line
-files are a work of the US government and are in the public domain.
+Needs fonttools, pinned in requirements.txt, to turn the pictures' lettering into outlines of the
+Northbrae typeface, as maps/network/build.py does: an SVG shown as a picture cannot load the page's
+fonts. Downloads are kept in .cache/, which git ignores. TIGER/Line files are a work of the US
+government and are in the public domain.
 """
 
 import json
@@ -24,10 +26,14 @@ from collections import defaultdict
 from itertools import pairwise
 from pathlib import Path
 
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.ttLib import TTFont
+
 HERE = Path(__file__).parent
 CACHE = HERE / ".cache"
 DATA = HERE / "data"
 WATER = HERE.parent / "network" / "data" / "water.json"
+FONT = HERE.parent.parent / "fonts" / "northbrae" / "fonts" / "Northbrae-Regular.otf"
 YEAR = 2024
 URL = "https://www2.census.gov/geo/tiger/TIGER{year}/{kind}/tl_{year}_{area}_{name}.zip"
 STATE = "06"  # California, whose landmarks the Census files as one layer
@@ -440,6 +446,8 @@ def picture(path, frame, title, found, marks, water, names):
     kx = width / (e - w)
     ky = kx / math.cos(math.radians((s + n) / 2))
     height = int((n - s) * ky)
+    font = TTFont(FONT)
+    glyphs, cmap, em = font.getGlyphSet(), font.getBestCmap(), font["head"].unitsPerEm
 
     def xy(p):
         return (p[0] - w) * kx, (n - p[1]) * ky
@@ -450,11 +458,29 @@ def picture(path, frame, title, found, marks, water, names):
     def line_path(points):
         return "M" + "L".join("{:.0f} {:.0f}".format(*xy(p)) for p in points)
 
-    def text(p, words, size, anchor="middle", dy=0):
-        x, y = xy(p)
+    used = {}
+
+    def text(p, words, size, anchor="middle", dy=0, x=None):
+        """A line of lettering in Northbrae, with an edge of paper round it. Each letter's outline is written once."""
+        px, py = xy(p)
+        px, py, k = (px if x is None else x), py + dy, size / em
+        names = [cmap[ord(ch)] for ch in words]
+        width = sum(glyphs[name].width for name in names) * k
+        left = px - {"start": 0, "middle": width / 2, "end": width}[anchor]
+        letters, at = [], 0
+        for name in names:
+            if name not in used:
+                pen = SVGPathPen(glyphs)
+                glyphs[name].draw(pen)
+                used[name] = (len(used), pen.getCommands())
+            if used[name][1]:
+                letters.append(f'<use href="#g{used[name][0]}" x="{at}"/>')
+            at += glyphs[name].width
+        # Font units have y up and SVG has y down.
         return (
-            f'<text x="{x:.0f}" y="{y + dy:.0f}" font-family="sans-serif" font-size="{size}" text-anchor="{anchor}" '
-            f'fill="#1d1d1b" stroke="#f4efe4" stroke-width="2.5" paint-order="stroke">{words}</text>'
+            f'<g transform="translate({left:.1f} {py:.1f}) scale({k:.4f} {-k:.4f})" stroke-width="{2.5 / k:.0f}">'
+            + "".join(letters)
+            + "</g>"
         )
 
     out = [
@@ -479,7 +505,7 @@ def picture(path, frame, title, found, marks, water, names):
                 longest[s["name"]] = s
         for name, s in sorted(longest.items()):
             if length(s["points"]) > 400:
-                out.append(text(s["points"][len(s["points"]) // 2], name.replace("&", "&amp;"), 9))
+                out.append(text(s["points"][len(s["points"]) // 2], name, 10))
     for m in marks:
         if m["kind"] == "area" and touches(m["ring"], frame):
             xs, ys = [p[0] for p in m["ring"]], [p[1] for p in m["ring"]]
@@ -491,18 +517,25 @@ def picture(path, frame, title, found, marks, water, names):
             x, y = xy(m["at"])
             out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="4" fill="#1d1d1b"/>')
             out.append(text(m["at"], m["name"], 13, anchor="start", dy=-7))
-    out.append(text((w, n), title, 18, anchor="start", dy=28).replace('x="0"', 'x="16"'))
+    out.append(text((w, n), title, 20, anchor="start", dy=30, x=16))
     out.append(
         text(
             (w, n),
             "Red: freeways. Dark: major streets. Pale: minor streets. Green: landmark areas. Black: landmark lines "
             "and points. Blue: today's water, from maps/network.",
-            13,
+            14,
             anchor="start",
-            dy=50,
-        ).replace('x="0"', 'x="16"')
+            dy=52,
+            x=16,
+        )
     )
     out.append("</svg>")
+    shapes = "".join(f'<path id="g{i}" d="{d}"/>' for i, d in sorted(used.values()))
+    out.insert(1, f"<defs>{shapes}</defs>")
+    lettering = '<g fill="#1d1d1b" stroke="#f4efe4" stroke-linejoin="round" paint-order="stroke">'
+    first = next(i for i, line in enumerate(out) if line.startswith("<g transform"))
+    out.insert(first, lettering)
+    out.insert(-1, "</g>")
     path.write_text("\n".join(out) + "\n")
 
 
