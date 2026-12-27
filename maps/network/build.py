@@ -662,7 +662,7 @@ def combined(network, traced):
     """
     sources = json.loads((HERE / "sources.json").read_text())["sources"]
     towns = Towns(json.loads((HERE / "data" / "towns.json").read_text()))
-    stretches, ends = {}, {}
+    stretches, ends, carried_on = {}, {}, {}
     dated = {}  # (line id, street) -> its dates of opening and closing that hold for the whole street
     for layer in LAYERS:
         for line in traced[layer][0]["lines"]:
@@ -676,13 +676,14 @@ def combined(network, traced):
                 # The ends of the run where the line really ended, as in the layer's own file.
                 whole = joined(legs)
                 for point, at in ((whole[0], run["streets"][0]), (whole[-1], run["streets"][-1])):
-                    if at not in line.get("goes on at", []):
-                        end = ends.setdefault(point, {"at": at, "kinds": set(), "track": set(), "routes": set()})
-                        end["kinds"].add(kind)
-                        if layer == "routes":
-                            end["routes"].add((line["id"], line["no"], line["name"]))
-                        else:
-                            end["track"].add((line["id"], line["name"], kind))
+                    # An end the line carried on from is kept apart: it is no end of the rails, and gets no dot.
+                    found_ends = carried_on if at in line.get("goes on at", []) else ends
+                    end = found_ends.setdefault(point, {"at": at, "kinds": set(), "track": set(), "routes": set()})
+                    end["kinds"].add(kind)
+                    if layer == "routes":
+                        end["routes"].add((line["id"], line["no"], line["name"]))
+                    else:
+                        end["track"].add((line["id"], line["name"], kind))
                 for street, _, hops in legs:
                     evidence = {(kind, e["basis"], e.get("source")) for e in run["evidence"] if street in e["streets"]}
                     for a, b, points in hops:
@@ -777,9 +778,13 @@ def combined(network, traced):
     for found in stretches.values():
         for point in (found["points"][0], found["points"][-1]):
             touching[point] = touching.get(point, 0) + 1
-    for point in sorted(ends):
-        end = ends[point]
-        properties = {"end": end["at"], "kinds": sorted(end["kinds"]), "last": touching.get(point, 0) <= 1}
+    for point in sorted(set(ends) | set(carried_on)):
+        # A point where one line really ended and another carried on is a real end.
+        end = ends.get(point) or carried_on[point]
+        if point in ends:
+            properties = {"end": end["at"], "kinds": sorted(end["kinds"]), "last": touching.get(point, 0) <= 1}
+        else:
+            properties = {"end": end["at"], "kinds": sorted(end["kinds"]), "goes_on": True}
         if end["track"]:
             properties["track"] = [name for _, name, _ in sorted(end["track"])]
             properties["track_lines"] = [{"id": i, "name": name, "kind": k} for i, name, k in sorted(end["track"])]

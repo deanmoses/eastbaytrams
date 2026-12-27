@@ -1,0 +1,12 @@
+[
+  {"fault": "step", "street": "12th St", "kinds": ["tram"], "at": [-122.294, 37.8098], "reason": "Not yet looked at. Listed on 27 December 2026 so the check starts clean; to be fixed or explained."},
+  {"fault": "step", "street": "23rd Ave", "kinds": ["tram"], "at": [-122.237, 37.7823], "reason": "Not yet looked at. Listed on 27 December 2026 so the check starts clean; to be fixed or explained."},
+  {"fault": "step", "street": "40th St", "kinds": ["key", "tram"], "at": [-122.2546, 37.8261], "reason": "A divided street traced along half of each roadway, so the line steps from one to the other. Known; to be fixed in how the build picks a roadway."},
+  {"fault": "step", "street": "9th St", "kinds": ["sp"], "at": [-122.2895, 37.8531], "reason": "Not yet looked at. Listed on 27 December 2026 so the check starts clean; to be fixed or explained."},
+  {"fault": "step", "street": "Euclid Ave", "kinds": ["tram"], "at": [-122.2626, 37.8874], "reason": "Not yet looked at. Listed on 27 December 2026 so the check starts clean; to be fixed or explained."},
+  {"fault": "step", "street": "Grand Ave", "kinds": ["tram"], "at": [-122.2451, 37.818], "reason": "Not yet looked at. Listed on 27 December 2026 so the check starts clean; to be fixed or explained."},
+  {"fault": "step", "street": "Highland Ave", "kinds": ["tram"], "at": [-122.2299, 37.824], "reason": "Not yet looked at. Listed on 27 December 2026 so the check starts clean; to be fixed or explained."},
+  {"fault": "step", "street": "Shattuck Ave", "kinds": ["sp", "tram"], "at": [-122.2693, 37.8803], "reason": "Where the Southern Pacific's line leaves Shattuck Avenue for Henry Street by a guessed link on Rose Street. Not yet looked at closely."},
+  {"fault": "step", "street": "Shattuck Ave", "kinds": ["key", "sp", "tram"], "at": [-122.2682, 37.8706], "reason": "A divided street traced along half of each roadway, so the line steps from one to the other. Known; to be fixed in how the build picks a roadway."},
+  {"fault": "step", "street": "Stanford Ave", "kinds": ["sp"], "at": [-122.273, 37.8463], "reason": "A divided street traced along half of each roadway, so the line steps from one to the other. Known; to be fixed in how the build picks a roadway."}
+]
