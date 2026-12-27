@@ -162,18 +162,82 @@ function landmarkPoints(landmark: Landmark): Point[] {
     return landmark.kind === 'line' ? landmark.points : [landmark.at];
 }
 
-/** Today's streets and landmarks as shapes: one path for each class of street, the areas, and where each name goes. */
+/** A landmark's name on the drawing: its lines of lettering, where they are set and how. */
+export interface PlaceName {
+    name: string;
+    lines: string[];
+    at: Pixel;
+    anchor: 'middle' | 'start' | 'end';
+    /** How far the first line's baseline is below `at`, in px. */
+    down: number;
+}
+
+// The size of a landmark's name, and the gap between its lines, in px.
+export const PLACE_SIZE = 17;
+const PLACE_LEAD = 18;
+
+/** Where a landmark's name goes, as maps/base/build.py letters its checking pictures. */
+function placeName(landmark: Landmark, view: View): PlaceName {
+    const { name } = landmark;
+    if (landmark.kind === 'area') {
+        const pixels = landmark.ring.map((point) => view.xy(point));
+        const xs = pixels.map(([x]) => x);
+        const ys = pixels.map(([, y]) => y);
+        const middle: Pixel = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+        const lines = landmark.lines ?? [name];
+        return {
+            name,
+            lines,
+            at: landmark.label ? view.xy(landmark.label) : middle,
+            anchor: 'middle',
+            down: PLACE_SIZE / 3 - (PLACE_LEAD * (lines.length - 1)) / 2,
+        };
+    }
+    if (landmark.kind === 'line') {
+        const half = landmark.points[Math.floor(landmark.points.length / 2)] ?? [0, 0];
+        return { name, lines: [name], at: view.xy(half), anchor: 'middle', down: -9 };
+    }
+    if (landmark.place === 'below') {
+        const [first = name, ...rest] = name.split(' ');
+        const broken = rest.length > 0 ? [first, rest.join(' ')] : [first];
+        return { name, lines: landmark.lines ?? broken, at: view.xy(landmark.at), anchor: 'middle', down: 22 };
+    }
+    const [x, y] = view.xy(landmark.at);
+    return { name, lines: [name], at: [x + 9, y], anchor: 'start', down: PLACE_SIZE / 3 };
+}
+
+/**
+ * A name moved to fit between the sides of the drawing, by a guess at how wide its lettering is: one set about its
+ * place slides inward, and one set to the right of its point goes to the left of it.
+ */
+function fitted(name: PlaceName, width: number): PlaceName {
+    const edge = 14;
+    const wide = Math.max(...name.lines.map((line) => line.length)) * PLACE_SIZE * 0.62;
+    const [x, y] = name.at;
+    if (name.anchor === 'middle') {
+        return { ...name, at: [Math.min(Math.max(x, edge + wide / 2), width - edge - wide / 2), y] };
+    }
+    return x + wide > width - edge ? { ...name, anchor: 'end', at: [x - 18, y] } : name;
+}
+
+/**
+ * Today's streets and landmarks as shapes: one path for each class of street, the areas, the landmarks that are
+ * lines, a dot for each that is a point, and each one's name.
+ */
 export function baseDrawing(
     base: Base,
     view: View,
-): { streets: { class: Street['class']; d: string }[]; areas: string; names: { text: string; at: Pixel }[] } {
-    const classes: Street['class'][] = ['minor', 'major', 'freeway'];
-    const middle = (points: Point[]): Pixel => {
-        const pixels = points.map((point) => view.xy(point));
-        const xs = pixels.map(([x]) => x);
-        const ys = pixels.map(([, y]) => y);
-        return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
-    };
+): {
+    streets: { class: Street['class']; d: string }[];
+    areas: string;
+    spans: string;
+    dots: Pixel[];
+    names: PlaceName[];
+} {
+    // Freeways lie under the main streets.
+    const classes: Street['class'][] = ['minor', 'freeway', 'major'];
+    const onDrawing = ([x, y]: Pixel, side: number): boolean =>
+        x > side && x < view.width - side && y > 20 && y < view.height - 20;
     return {
         streets: classes.map((name) => ({
             class: name,
@@ -185,10 +249,17 @@ export function baseDrawing(
         areas: base.landmarks
             .flatMap((landmark) => (landmark.kind === 'area' ? [`${pathData(landmark.ring, view.xy)}Z`] : []))
             .join(''),
+        spans: base.landmarks
+            .flatMap((landmark) => (landmark.kind === 'line' ? [pathData(landmark.points, view.xy)] : []))
+            .join(''),
+        dots: base.landmarks
+            .flatMap((landmark) => (landmark.kind === 'point' ? [view.xy(landmark.at)] : []))
+            .filter((at) => onDrawing(at, 0)),
         names: base.landmarks
-            .map((landmark) => ({ text: landmark.name, at: middle(landmarkPoints(landmark)) }))
-            // A name whose place is off the drawing, as a park's that the frame shows a corner of, or too near its side to fit, is left out.
-            .filter(({ at }) => at[0] > 90 && at[0] < view.width - 90 && at[1] > 20 && at[1] < view.height - 20),
+            .map((landmark) => placeName(landmark, view))
+            // A name whose place is off the drawing, as a park's that the frame shows a corner of, is left out.
+            .filter((name) => onDrawing(name.at, 0))
+            .map((name) => fitted(name, view.width)),
     };
 }
 

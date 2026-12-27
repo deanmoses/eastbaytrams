@@ -9,7 +9,7 @@ kind of line, they are drawn side by side. Lettering is text in the Northbrae we
 stylesheet loads. Colors are the campaign's, by their CSS variables.
 -->
 <script lang="ts">
-    import { baseDrawing, drawing, projection, slopeBeside, waterPath } from './drawing.ts';
+    import { PLACE_SIZE, baseDrawing, drawing, projection, slopeBeside, waterPath } from './drawing.ts';
     import type { Base, Frame, KeySample, Label, MapLink, Network, Plate, Point, Selection, Water } from './types.ts';
 
     // A street's name is set this far off its line, in px. A negative `lift` on a label sets it on the other side.
@@ -188,6 +188,9 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         {#if ground}
             <path class="area" d={ground.areas} />
             {#each ground.streets as street (street.class)}<path class={['street', street.class]} d={street.d} />{/each}
+            <path class="span" d={ground.spans} />
+            <!-- eslint-disable-next-line svelte/require-each-key -- a dot has nothing that names it -->
+            {#each ground.dots as dot}<circle class="spot" cx={round(dot[0])} cy={round(dot[1])} r="4" />{/each}
         {/if}
 
         <!-- Lettering marked "under" lies beneath the lines, inked lightly: the town names of a close picture. -->
@@ -208,8 +211,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
         <!-- The names of today's places lie over the faint lines, on a paper edge, and under a line shown alone. -->
         {#if ground}
-            {#each ground.names as name (name.text)}
-                <text class="place" font-size="17" x={round(name.at[0])} y={round(name.at[1])}>{name.text}</text>
+            {#each ground.names as place (place.name)}
+                <text class="place" font-size={PLACE_SIZE} text-anchor={place.anchor}>
+                    {#each place.lines as words, index (index)}
+                        <tspan x={round(place.at[0])} y={round(place.at[1] + place.down + index * 18)}>{words}</tspan>
+                    {/each}
+                </text>
             {/each}
         {/if}
 
@@ -270,6 +277,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         --map-ink: var(--green);
         --map-on-water: var(--cream);
         --map-band: var(--gold);
+        --map-freeway: var(--khaki);
+        --map-park: var(--color-landscape-meadow-green);
     }
 
     .paper {
@@ -403,13 +412,14 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         fill-opacity: 0.2;
     }
 
-    /* Today's East Bay, in the ink but faint, so that the old lines stay the subject. */
+    /* Today's East Bay, in the colors of the checking pictures of maps/base/: brick is left for the tram lines. */
     .area {
-        fill: var(--map-ink);
-        fill-opacity: 0.1;
+        fill: var(--map-park);
+        fill-opacity: 0.35;
     }
 
-    .street {
+    .street,
+    .span {
         fill: none;
         stroke: var(--map-ink);
         stroke-linejoin: round;
@@ -417,24 +427,31 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     }
 
     .street.minor {
-        stroke-width: 1;
-        stroke-opacity: 0.13;
-    }
-
-    .street.major {
-        stroke-width: 2;
-        stroke-opacity: 0.22;
+        stroke-width: 0.8;
+        stroke-opacity: 0.3;
     }
 
     .street.freeway {
-        stroke-width: 3.5;
-        stroke-opacity: 0.22;
+        stroke: var(--map-freeway);
+        stroke-width: 5;
+    }
+
+    .street.major {
+        stroke-width: 1.8;
+        stroke-opacity: 0.6;
+    }
+
+    .span {
+        stroke-width: 3;
+    }
+
+    .spot {
+        fill: var(--map-ink);
     }
 
     .place {
-        font-family: var(--text);
-        font-style: italic;
-        text-anchor: middle;
+        font-family: var(--display);
+        font-weight: 700;
         paint-order: stroke;
         fill: var(--map-ink);
         stroke: var(--map-paper);

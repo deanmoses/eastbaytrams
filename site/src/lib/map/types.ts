@@ -222,9 +222,14 @@ export interface Street {
     points: Point[];
 }
 
-/** A place a local knows at a glance, from maps/base/data/landmarks.json. */
-export type Landmark = { name: string; source: string; note?: string } & (
-    { kind: 'area'; ring: Point[] } | { kind: 'line'; points: Point[] } | { kind: 'point'; at: Point }
+/**
+ * A place a local knows at a glance, from maps/base/data/landmarks.json. `lines` is its name broken over two lines,
+ * `label` where an area's name goes when its middle reads badly, and `place` says a point's name goes below it.
+ */
+export type Landmark = { name: string; source: string; note?: string; lines?: string[] } & (
+    | { kind: 'area'; ring: Point[]; label?: Point }
+    | { kind: 'line'; points: Point[] }
+    | { kind: 'point'; at: Point; place?: 'below' }
 );
 
 /** Today's East Bay, drawn faintly under the old lines so that a reader knows the place. */

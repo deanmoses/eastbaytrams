@@ -30,8 +30,8 @@ export const load: PageServerLoad = () => ({
     shore,
     frame: FRAME,
     network: parsed(network),
-    /** Today's streets and landmarks, as much as the frame shows. The two downtowns are left to the town names. */
-    base: baseIn({ streets, landmarks: landmarks.filter((landmark) => !landmark.name.startsWith('Downtown')) }, FRAME),
+    /** Today's streets and landmarks, as much as the frame shows. */
+    base: baseIn({ streets, landmarks }, FRAME),
     /** What the show and the links need of each line's page. */
     pages: pages.map(({ id, slug, heading, towns, span, metres, buses }) => ({
         id,

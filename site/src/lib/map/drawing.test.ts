@@ -184,7 +184,7 @@ test("today's streets and landmarks are cut to a frame and drawn by class", () =
     assert.match(drawn.streets.find((street) => street.class === 'major')?.d ?? '', /^M[\d. ]+L[\d. ]+$/v);
     assert.equal(drawn.streets.find((street) => street.class === 'minor')?.d, '');
     assert.deepEqual(
-        drawn.names.map((name) => name.text),
+        drawn.names.map((place) => place.name),
         ['Campus'],
     );
 });
