@@ -13,7 +13,7 @@ The shape and the two liveries are settled. Don't change them, and don't bring b
 - **Nose.** Rounded and sloped, with cab glass that wraps toward it. A flat face looked boxy, and a rounded but upright nose was also rejected.
 - **Headlight.** One, at the centre of each nose, not two. California's rule for light rail vehicles asks for "a headlight or headlights", so one is allowed. The rule is sourced in `docs/research/bay-area-today.md`.
 - **Other lamps.** Slim red and amber lamps at the outer corners of each nose. The car runs in both directions, so each end is sometimes the rear and needs tail and stop lamps.
-- **Roll sign.** It reads FOURTH STREET. A modern car would use a display behind the windscreen; the roll sign is a deliberate retro touch.
+- **Roll sign.** It reads FOURTH STREET, set in Northbrae Bold. A modern car would use a display behind the windscreen; the roll sign is a deliberate retro touch. The 3D viewer loads the font from `fonts/northbrae/fonts/` and falls back to a system font without it. The drawings still use a system font: see "Not yet decided".
 - **No marks.** No fleet number, which would confuse people, no operator panel and no agency marks.
 - **Details for believability.** Body skirts over the wheels, a low roof fairing with a charging contact, and a dark bumper strip with a tow hatch.
 
@@ -75,6 +75,7 @@ How the rendered look is made:
 - **Raised parts.** The headlight, corner lamps, bumper, tow hatch, door sills and roll signs are real geometry, placed by the same distance-round-the-car and height that the paint uses, so they stay in step with it. Add a new one with `pad()`, or `frame()` for a surround in one piece. Each roll sign is a lettered face on the floor of its box, with a slim surround in one piece on the body. A sign standing proud in a frame was rejected: it looked stuck on.
 - **Under the skirt.** Only the lowest 12 cm of the running gear shows: flanged steel wheels, and a bogie frame and track brake each side. The skirts have no wheel arches, because arches would change the settled shape.
 - **Roof.** The fairing is a low slab with rounded ends, and the charging contact sits on it. Nothing else goes on the roof: equipment there makes the car look bigger, and a clean roof shows that there are no wires.
+- **Distances round the car.** A point between two ring points lies on the straight line between them, so paint and parts keep their true distances. Only the lighting direction is taken from the nose curve itself. Placing points on the curve was tried and smeared the lettering at the nose tip.
 - **Rails.** Grooved rail: a steel head with a groove inside it for the wheel flange.
 
 The body is one lofted surface, built from a table of heights, half-lengths and half-widths. The paint is drawn flat on a canvas, in metres, with distance round the car across and height above the rail up, and is then wrapped onto the body. That is why markings such as the bow-tie turn the corners of the nose correctly.
@@ -99,4 +100,4 @@ In the drawings, 30 px is one foot (98.43 px is one metre) and the top of the ra
 ## Not yet decided
 
 - Which livery leads.
-- Whether the roll sign should be set in Northbrae. It uses a system font now.
+- How the drawings should carry the roll sign's Northbrae lettering. An SVG cannot rely on the font being installed, so the letters would have to be written into it as outlines.

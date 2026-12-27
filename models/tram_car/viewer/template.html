@@ -156,16 +156,22 @@ function profileAt(y) {
   const at = c => (2 * t3 - 3 * t2 + 1) * PROFILE[i][c] + (t3 - 2 * t2 + t) * h * SLOPE[c][i] + (3 * t2 - 2 * t3) * PROFILE[i + 1][c] + (t3 - t2) * h * SLOPE[c][i + 1];
   return [at(1), at(2)];
 }
-function surfPoint(s, y) {
+// A point on the body. Round the car it lies on the straight line between two
+// ring points, so that paint and parts keep their true distances. `curved`
+// puts it on the nose curve itself: only directions are taken from that,
+// because distance along the curve is uneven near each tip.
+function surfPoint(s, y, curved) {
   s = ((s % PERIM) + PERIM) % PERIM; y = Math.min(PY[TOP], Math.max(PY[0], y));
   let j = 0;
   while (j < M - 2 && CUM[j + 1] < s) j++;
-  const [a, b] = profileAt(y), [x, z] = ringPoint(a, b, j + (s - CUM[j]) / (CUM[j + 1] - CUM[j]));
-  return new THREE.Vector3(x, y, z);
+  const [a, b] = profileAt(y), f = (s - CUM[j]) / (CUM[j + 1] - CUM[j]);
+  if (curved) { const [x, z] = ringPoint(a, b, j + f); return new THREE.Vector3(x, y, z); }
+  const [x0, z0] = ringPoint(a, b, j), [x1, z1] = ringPoint(a, b, j + 1);
+  return new THREE.Vector3(x0 + (x1 - x0) * f, y, z0 + (z1 - z0) * f);
 }
 function surfBase(s, y) {   // the point on the plain body, and the direction pointing out of it there
-  const p = surfPoint(s, y), e = 0.02;
-  const n = surfPoint(s + e, y).sub(surfPoint(s - e, y)).cross(surfPoint(s, y + e).sub(surfPoint(s, y - e))).normalize();
+  const p = surfPoint(s, y), e = 0.02, at = (ds, dy) => surfPoint(s + ds, y + dy, true);
+  const n = at(e, 0).sub(at(-e, 0)).cross(at(0, e).sub(at(0, -e))).normalize();
   return { p, n };
 }
 
@@ -349,13 +355,23 @@ function pane(x, y, w, h, r) {   // a window: glass set back inside a rubber gas
 function sign(x, y, w, h) {
   rr(x, y, w, h, 0.03, 'sign');
 }
+// Roll sign lettering: Northbrae Bold, the campaign typeface, from fonts/northbrae/.
+// Until it has loaded, or if it cannot load, the signs fall back to a system font.
+const SIGN_TEXT = 'FOURTH STREET', SIGN_FACE = 'Northbrae, system-ui, sans-serif';
+const signFont = new FontFace('Northbrae', 'url(../../../fonts/northbrae/fonts/Northbrae-Bold.woff2)', { weight: '700' })
+  .load().then(f => { document.fonts.add(f); return true; }, () => false);
+function letter(g, text, x, y, px) {   // centred on x, y by the letters' own height
+  g.font = `700 ${Math.round(px)}px ${SIGN_FACE}`;
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = COLORS.cream;
+  if ('letterSpacing' in g) g.letterSpacing = `${Math.round(px * 0.06)}px`;
+  const m = g.measureText(text);
+  g.fillText(text, x, y + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+}
 function label(text, s, y, heightM) {
   if (PASS !== 'color') return;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.font = `700 ${Math.round(heightM * SY)}px system-ui, sans-serif`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = COLORS.cream;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
-  ctx.fillText(text, s * SX, TEX_H - y * SY); ctx.restore();
+  letter(ctx, text, s * SX, TEX_H - y * SY, heightM * SY);
+  ctx.restore();
 }
 function square(s, liv) {
   if (PASS !== 'color') return;
@@ -377,7 +393,7 @@ function paintSide(base, liv) {
   pane(S(-2.276), 1.158, 2.195, 1.504, 0.14);
   pane(S(0.081), 1.158, 2.195, 1.504, 0.14);
   sign(S(-0.75), 2.69, 1.5, 0.15);
-  label('FOURTH STREET', S(0), 2.765, 0.1);
+  label(SIGN_TEXT, S(0), 2.765, 0.1);
   if (liv.squares) for (let k = 0; k < 12; k++) square(S(-2.073 + k * 0.3658), liv);
 }
 
@@ -400,7 +416,7 @@ function paintNose(c, liv) {
     rr(sgn > 0 ? c + 1.12 : c - 1.18, 0.51, 0.06, 0.18, 0.015, COLORS.amber);   // turn indicator
   }
   sign(c - 0.66, 2.655, 1.32, 0.17);
-  label('FOURTH STREET', c, 2.74, 0.11);
+  label(SIGN_TEXT, c, 2.74, 0.11);
   if (PASS === 'color') {
     ctx.fillStyle = COLORS.roof; ctx.beginPath(); ctx.arc(c, 0.61, 0.185, 0, Math.PI * 2); ctx.fill();   // headlight
     ctx.fillStyle = COLORS.lamp; ctx.beginPath(); ctx.arc(c, 0.61, 0.125, 0, Math.PI * 2); ctx.fill();
@@ -527,17 +543,18 @@ for (const x of [-3.8, 3.8]) for (const z of [-1, 1]) {                         
   details.add(frame, brake);
 }
 // Roll signs: a lettered blind on the floor of its box, behind glass, with a slim surround in one piece on the body.
-const signFrame = part(COLORS.roof, { roughness: 0.45 });
+const signFrame = part(COLORS.roof, { roughness: 0.45 }), signBlinds = [];
 for (const [s0, y0, w, h, textH] of SIGNS) {
   const c = document.createElement('canvas'), k = 640;      // pixels per metre
   c.width = Math.round(w * k); c.height = Math.round(h * k);
   const g = c.getContext('2d');
-  g.fillStyle = COLORS.ink; g.fillRect(0, 0, c.width, c.height);
-  g.font = `700 ${Math.round(textH * k)}px system-ui, sans-serif`;
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = COLORS.cream;
-  if ('letterSpacing' in g) g.letterSpacing = '3px';
-  g.fillText('FOURTH STREET', c.width / 2, c.height / 2 + textH * k * 0.04);
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const draw = () => {
+    g.fillStyle = COLORS.ink; g.fillRect(0, 0, c.width, c.height);
+    letter(g, SIGN_TEXT, c.width / 2, c.height / 2, textH * k);
+    tx.needsUpdate = true;
+  };
+  draw(); signBlinds.push(draw);
   const face = new THREE.MeshPhysicalMaterial({ map: tx, roughness: 0.08, clearcoat: 1, side: THREE.DoubleSide });
   const m = SIGN_RAMP;
   details.add(pad(s0 + m, s0 + w - m, y0 + m, y0 + h - m, 0.002, face, 0.004));
@@ -650,6 +667,7 @@ document.getElementById('save').addEventListener('click', () => {
 function start(saved) {
   resize(); livery = saved && saved.livery; setLook(!saved || saved.look !== 'flat'); setView('quarter');
   new ResizeObserver(resize).observe(canvas);
+  signFont.then(ok => { if (ok) { signBlinds.forEach(draw => draw()); setLivery(livery); } });   // letter the signs again in Northbrae
   renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 }
 window.claude?.hot?.snapshot?.(() => ({ livery, look: rendered ? 'rendered' : 'flat' }));
