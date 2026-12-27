@@ -42,6 +42,9 @@ GAP = 420
 M_PER_DEG = 111_320
 # How strongly a town's name is inked when it lies under the lines.
 UNDER = 0.2
+# How a street in a run is known: read off a source, inferred from a source that shows a line there
+# without naming the street, or guessed to join two known stretches.
+BASES = ("read", "inferred", "guessed")
 # Set for each picture by frame().
 FRAME = WIDTH = HEIGHT = SQUASH = SCALE = None
 
@@ -290,6 +293,37 @@ def line_data(points):
     return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in map(xy, points))
 
 
+def unsupported(routes):
+    """What is wrong with the evidence in a routes file, as a list of messages.
+
+    Every street a run rides needs evidence: a source from sources.json that it was read or inferred from, or the plain admission that it was guessed.
+    """
+    sources = json.loads((HERE / "sources.json").read_text())["sources"]
+    wrong = []
+    for route in routes["routes"]:
+        name = route.get("no") or route["name"]
+        for part in route.get("closed", []):
+            if part["source"] not in sources:
+                wrong.append(f"{name}: no source {part['source']!r} in sources.json")
+        for run in route["runs"]:
+            covered = set()
+            for entry in run["evidence"]:
+                if entry["basis"] not in BASES:
+                    wrong.append(f"{name}: basis {entry['basis']!r} is not one of {', '.join(BASES)}")
+                if (entry["basis"] == "guessed") == ("source" in entry):
+                    wrong.append(f"{name}: a guess has no source, and anything else needs one")
+                if entry.get("source", next(iter(sources))) not in sources:
+                    wrong.append(f"{name}: no source {entry['source']!r} in sources.json")
+                stray = set(entry["streets"]) - set(run["streets"][1:-1])
+                if stray:
+                    wrong.append(f"{name}: evidence for {', '.join(sorted(stray))}, which the run does not ride")
+                covered.update(entry["streets"])
+            bare = [street for street in run["streets"][1:-1] if street not in covered]
+            if bare:
+                wrong.append(f"{name}: no evidence for {', '.join(bare)}")
+    return wrong
+
+
 # How each kind of line is drawn, in the order they are laid down.
 STROKES = {
     "sp": f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
@@ -326,12 +360,14 @@ def draw(picture):
     lettering = Lettering()
 
     lines, ends, failed, kinds = [], [], [], []
+    failed += unsupported(routes)
     for route in routes["routes"]:
         for run in route["runs"]:
+            run = run["streets"]
             try:
                 points = trace(run, streets, places)
             except ValueError as error:
-                failed.append(f"{route['no']}: {error}")
+                failed.append(f"{route.get('no') or route['name']}: {error}")
                 continue
             lines.append(points)
             kinds.append(route.get("kind", "tram"))

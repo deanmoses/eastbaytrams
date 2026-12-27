@@ -134,7 +134,7 @@ def wanted_streets():
         routes = json.loads((HERE / file).read_text())
         for route in routes["routes"]:
             for run in route["runs"]:
-                names.update(run)
+                names.update(run["streets"])
         places.update(routes["places"])
         for name, others in routes["also called"].items():
             also.setdefault(name, set()).update(others)

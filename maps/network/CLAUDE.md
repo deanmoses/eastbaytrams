@@ -12,24 +12,38 @@ Neither is on the website yet: the owner has not approved one for the site, and 
 ## Files
 
 - `routes.json` — the routes of 1932. Written by hand.
-- `track-1916.json` — the streets with track about 1916, in the same form. It is track, not routes: its sources do not say which numbered route ran where. Each line has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern Pacific train) and a `source`. Written by hand.
+- `track-1916.json` — the streets with track about 1916, in the same form. It is track, not routes: its sources do not say which numbered route ran where. Written by hand.
+- `sources.json` — the sources the two files above cite, by id: title, maker, the date of the network each shows, address and rights. Written by hand.
 - `labels.json`, `labels-1916.json` — one per picture: the lettering and title plate, and also which routes file the picture is drawn from, the `frame` of the world it shows, its `width` and the file it is written `out` to. Written by hand.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `data/streets.json`, `data/water.json` — built by `fetch.py`. Never edit them by hand.
 - `build.py` — draws the map. Needs `fonttools`, pinned in `requirements.txt`.
 - `network.svg`, `berkeley-oakland-1916.svg` — built by `build.py`, which draws every picture listed in its `PICTURES`. Never edit them by hand.
 
-After changing a routes file, run `python3 fetch.py` if a run names a street it did not name before, then `build.py`, then look at the picture and commit everything. No check rebuilds the map, because the build needs `fonttools`. So a stale picture is not caught: rebuilding is on whoever makes the change.
+After changing a routes file, run `python3 fetch.py` if a run names a street it did not name before, then `build.py`, then look at the picture and commit everything. No check rebuilds the map, because the build needs `fonttools`. So a stale picture is not caught: rebuilding is on whoever makes the change. The build also checks the evidence in each routes file.
 
 ## How a route is written
 
-A route has one or more runs. A run is a list of names: the tram rides along every name but the first and last, which only say where the run starts and ends. `["University Ave", "6th St", "Dwight Way", "College Ave"]` rides 6th Street from University to Dwight, then Dwight to College.
+A route has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern Pacific train) and one or more runs. A run has `streets`, a list of names, and `evidence`. The tram rides along every name but the first and last, which only say where the run starts and ends. `["University Ave", "6th St", "Dwight Way", "College Ave"]` rides 6th Street from University to Dwight, then Dwight to College.
 
 - **Names are today's, as the Census spells them:** `Martin Luther King Jr Way`, not the Grove Street of 1932. The build finds where two streets meet, and when two street names meet in more than one place it takes the shortest run.
 - **A first or last name may be a place** from `places`, a point given as longitude and latitude, where no cross street marks the spot.
 - **`also called`** gathers a street the Census files under several names.
 - **`goes on at`** lists the ends of a route that are not real ends, because the route carries on off the map or along a part not yet drawn. Those ends get no dot.
-- **`drawn`** is `all` or `part`, and `note` says what is missing or assumed. Keep both honest: they are the record of what has been checked.
+- **`drawn`** is `all` or `part`, in `routes.json` only, and `note` says what is missing or could not be made out.
+- **`closed`** lists when a route, or a named `part` of it, closed, each with its `source`. No opening dates are recorded yet: no source seen gives them.
+
+## Evidence
+
+Every street a run rides must have evidence, and the build refuses a file where one has none. An entry of a run's `evidence` list covers the `streets` it names, and has a `basis`:
+
+- **`read`** — the `source` names the street, in words or as a label on the line.
+- **`inferred`** — the `source` shows a line there without naming the street, and the street was chosen as the one that fits.
+- **`guessed`** — no source shows this stretch. It joins two known stretches, and has no `source`.
+
+A street may have more than one entry, when two sources bear on it. The date a source shows is in `sources.json`, not repeated on each entry. So a stretch in `track-1916.json` whose only evidence is the 1911 or 1927 map, or the 1932 list, is an assumption about 1916: the file's `about` says so.
+
+When adding a stretch, be strict about `read`: a street picked because a line on a small scan lies about there is `inferred`.
 
 The build stops and says which run failed when two streets do not meet or a street's pieces do not join. The usual causes are a street the Census files under a second name, or a square or a freeway crossing where the street has no name. Two settings at the top of `build.py` bridge short gaps.
 

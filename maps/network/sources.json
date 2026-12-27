@@ -1,0 +1,37 @@
+{
+  "about": "The sources that routes.json and track-1916.json cite as evidence, by id. `shows` is the date of the network the source depicts, not the date it was made. docs/research/network-maps.md says more about each, and what other maps exist.",
+  "sources": {
+    "gibbs-hill-1911": {
+      "title": "Map of Oakland and Vicinity, showing lines of Oakland Traction Co., San Francisco, Oakland and San Jose Consolidated Railway, East Shore & Sub. Ry. Co.",
+      "maker": "Gibbs & Hill, consulting engineers",
+      "shows": "1911-07",
+      "url": "https://commons.wikimedia.org/wiki/File:1911_Key_System_map.jpg",
+      "rights": "Public domain, per Wikimedia Commons",
+      "note": "Colors each company's lines differently, so trams and Key Route trains can be told apart. Names only the main streets, and the scan is small, so many streets are inferred from where a line lies."
+    },
+    "terminal-railways-1916": {
+      "title": "San Francisco-Oakland Terminal Railways system map showing lines and cross streets",
+      "maker": "San Francisco-Oakland Terminal Railways",
+      "shows": "1916-04-06",
+      "url": "https://purl.stanford.edu/qt187pd3309",
+      "rights": "Public domain, per Stanford University Libraries",
+      "note": "Names every cross street and marks ends of track. Does not tell trams from trains. Seen as the base of a 1917 map of town boundaries, which are drawn over it."
+    },
+    "bridge-report-1927": {
+      "title": "Suburban Lines of the Southern Pacific Co. and Key System Transit Co., to Accompany Report on Transbay Bridge",
+      "maker": "City of San Francisco, Board of Engineers",
+      "shows": "1927-05",
+      "url": "https://commons.wikimedia.org/wiki/File:1927_East_Bay_Electric_Lines_and_Key_System_map.jpg",
+      "rights": "Public domain, per Wikimedia Commons",
+      "note": "Trains only, over a full street grid. Draws the Ellsworth Street line as Key System; it was Southern Pacific."
+    },
+    "tundria-1932": {
+      "title": "San Francisco 1932: written list of Key System routes",
+      "maker": "tundria.com",
+      "shows": "1932-12-05",
+      "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml",
+      "rights": "In copyright; used only for the facts in its route list",
+      "note": "One enthusiast's compilation that names no sources. Not checked against a period source. Gives each route as a list of streets, and closing dates up to 1944."
+    }
+  }
+}
