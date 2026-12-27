@@ -41,6 +41,7 @@ header p{margin:4px 0 0;font-size:14px;line-height:1.35}
 .row>span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;min-width:56px}
 .row button{min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--green);background:transparent;font-size:15px;font-weight:600;cursor:pointer}
 .row button[aria-pressed="true"]{background:var(--green);color:var(--cream)}
+.row button:disabled{opacity:.45;cursor:default}
 .row button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
 #save{background:var(--brick);border-color:var(--brick);color:#fff}
 #note{font-size:14px;line-height:1.35;margin:0;min-height:1.35em}
@@ -57,6 +58,7 @@ header p{margin:4px 0 0;font-size:14px;line-height:1.35}
 <div class="row" role="group" aria-label="Look"><span>Look</span>
 <button type="button" data-look="rendered">Rendered</button>
 <button type="button" data-look="flat">Flat</button>
+<button type="button" id="inside" aria-pressed="true">See inside</button>
 </div>
 <div class="row"><span>Still</span><button type="button" id="save">Save image</button><button type="button" id="figure" aria-pressed="true">Scale figure</button></div>
 <p id="note" role="status"></p>
@@ -343,13 +345,14 @@ function frame(s0, s1, y0, y1, width, lift, material, ri = 0.02) {
 // up = height above the rail. It then wraps onto the body.
 // The same layout is drawn three times: the color, the finish (how
 // glossy each part is) and the relief (what stands proud or sits back).
-// The last two are only used by the rendered look.
+// A fourth drawing, the cut, is white with the glass in black: it marks the
+// window openings, for seeing inside. Only the rendered look uses the last three.
 // ---------------------------------------------------------------
 function makePass(w, h) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   return { canvas: c, ctx: c.getContext('2d'), sx: w / PERIM, sy: h / VH, h };
 }
-const PASSES = { color: makePass(8192, 1024), finish: makePass(4096, 512), relief: makePass(4096, 512) };
+const PASSES = { color: makePass(8192, 1024), finish: makePass(4096, 512), relief: makePass(4096, 512), cut: makePass(4096, 512) };
 let PASS, STYLE, ctx, SX, SY, TEX_H;
 let rendered = true;
 // Not colors: the finish texture holds clear coat, roughness and metalness
@@ -364,6 +367,7 @@ const styles = liv => ({
     glass: GLAZING, doorglass: GLAZING, sign: fin(1, 0.1, 0.3), gasket: fin(0, 0.8, 0), doorseal: fin(0, 0.8, 0) },
   relief: { roof: lvl(128), cream: lvl(128), lower: lvl(128), stripe: lvl(158), valance: lvl(116), door: lvl(128),
     glass: lvl(96), doorglass: lvl(104), sign: lvl(128), gasket: lvl(170), joint: lvl(84), seam: lvl(36) },
+  cut: { roof: lvl(255), glass: lvl(0), doorglass: lvl(0) },
 });
 // A named part takes its style from the pass. A plain color is paint, so it is only drawn in the color pass.
 function styleOf(kind) {
@@ -540,7 +544,7 @@ const wrapped = pass => {
   tx.wrapS = THREE.RepeatWrapping; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return tx;
 };
-const texture = wrapped('color'), finishTex = wrapped('finish'), reliefTex = wrapped('relief');
+const texture = wrapped('color'), finishTex = wrapped('finish'), reliefTex = wrapped('relief'), cutTex = wrapped('cut');
 texture.colorSpace = THREE.SRGBColorSpace;
 const flat = hex => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.75 });
 const part = (hex, more) => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, side: THREE.DoubleSide, ...more });
@@ -630,6 +634,47 @@ for (const [s0, y0, w, h, textH] of SIGNS) {
   details.add(frame(s0, s0 + w, y0, y0 + h, 0.022, 0.008, signFrame, 0.03));
 }
 tram.add(details);
+
+// INSIDE, seen through the glass when "See inside" is on. The body then has
+// its windows cut out, and a lining just inside it carries the same openings.
+const FLOOR = 0.35;
+const interior = new THREE.Group();
+const within = (hex, more) => { const m = part(hex, more); m.shadowSide = THREE.DoubleSide; return m; };
+const liningMat = new THREE.MeshStandardMaterial({ color: COLORS.cream, roughness: 0.8, side: THREE.BackSide, alphaMap: cutTex, alphaTest: 0.5 });
+const lining = new THREE.Mesh(plainShape, liningMat);
+lining.scale.set(0.985, 0.985, 0.95); lining.receiveShadow = true; interior.add(lining);
+const floorShape = new THREE.Shape(ringPoints(...profileAt(FLOOR)).map(([x, z]) => new THREE.Vector2(x * 0.98, z * 0.94)));
+const floor = new THREE.Mesh(new THREE.ShapeGeometry(floorShape).rotateX(Math.PI / 2), within(COLORS.fairing, { roughness: 0.9 }));
+floor.position.y = FLOOR; floor.receiveShadow = true; interior.add(floor);
+const seatCloth = within(COLORS.roof, { roughness: 0.85 }), seatFrame = within(COLORS.contact, { roughness: 0.5 });
+const railMat = within(COLORS.amber, { roughness: 0.35, metalness: 0.3 });
+function seat(x, z, dir) {   // dir is +1 or -1: which way along the car it faces
+  const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.44), seatCloth); cushion.position.set(x, FLOOR + 0.44, z);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.52, 0.44), seatCloth); back.position.set(x - dir * 0.22, FLOOR + 0.72, z); back.rotation.z = dir * 0.13;
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.4, 0.3), seatFrame); leg.position.set(x, FLOOR + 0.2, z);
+  for (const m of [cushion, back, leg]) { m.castShadow = m.receiveShadow = true; interior.add(m); }
+}
+for (const x of [0.36, 1.12, 1.88]) for (const dir of [-1, 1])            // two and one across, facing the nearer end
+  for (const z of [-0.86, -0.4, 0.86]) seat(dir * x, z, dir);
+for (const dir of [-1, 1]) for (const z of [-0.5, 0, 0.5]) seat(dir * 4.2, z, dir);   // a bench behind each windscreen: there is no cab
+function rail(x0, y0, z0, x1, y1, z1) {
+  const a = new THREE.Vector3(x0, y0, z0), b = new THREE.Vector3(x1, y1, z1);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, a.distanceTo(b), 12), railMat);
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+  m.castShadow = true; interior.add(m);
+}
+for (const x of [-3.15, 3.15]) rail(x, FLOOR, 0, x, 2.98, 0);                 // a pole in each doorway
+for (const x of [-2.25, 2.25]) for (const z of [-0.62, 0.62]) rail(x, FLOOR, z, x, 2.95, z);
+for (const z of [-0.62, 0.62]) rail(-2.25, FLOOR + 1.88, z, 2.25, FLOOR + 1.88, z);   // grab rails along the aisle, above head height
+const strip = new THREE.MeshStandardMaterial({ color: COLORS.lamp, emissive: COLORS.lamp, emissiveIntensity: 1.6 });
+for (const z of [-0.5, 0.5]) { const s = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.02, 0.12), strip); s.position.set(0, 2.9, z); interior.add(s); }
+// Warm light from the ceiling strips, so the inside glows against the daylight outside.
+// The lights reach only as far as the inside of the car.
+for (const x of [-3.6, -1.2, 1.2, 3.6]) {
+  const glow = new THREE.PointLight(COLORS.lamp, 5, 3.4, 1.6); glow.position.set(x, 2.55, 0); interior.add(glow);
+}
+tram.add(interior);
 scene.add(tram);
 
 const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64).rotateX(-Math.PI / 2), flat(COLORS.ground));
@@ -686,7 +731,8 @@ let livery = DEFAULT_LIVERY;
 const liveryBox = document.getElementById('liveries');
 function setLivery(key) {
   livery = LIVERIES[key] ? key : DEFAULT_LIVERY;
-  paint(LIVERIES[livery]); texture.needsUpdate = finishTex.needsUpdate = reliefTex.needsUpdate = true;
+  paint(LIVERIES[livery]); texture.needsUpdate = finishTex.needsUpdate = reliefTex.needsUpdate = cutTex.needsUpdate = true;
+  seatCloth.color.set(LIVERIES[livery].lower);
   for (const b of liveryBox.children) b.setAttribute('aria-pressed', String(b.dataset.key === livery));
 }
 for (const [key, liv] of Object.entries(LIVERIES)) {
@@ -695,6 +741,18 @@ for (const [key, liv] of Object.entries(LIVERIES)) {
   b.addEventListener('click', () => setLivery(key));
   liveryBox.appendChild(b);
 }
+// Seeing inside: the body's windows are cut out, the glass turns to a tint, and the interior shows.
+let inside = true;
+const insideBtn = document.getElementById('inside');
+function applyInside() {
+  const show = rendered && inside;
+  interior.visible = show;
+  richBody.alphaMap = show ? cutTex : null; richBody.alphaTest = show ? 0.5 : 0;
+  richBody.side = show ? THREE.FrontSide : THREE.DoubleSide; richBody.needsUpdate = true;
+  glazing.transparent = show; glazing.opacity = show ? 0.4 : 1; glazing.depthWrite = !show; glazing.needsUpdate = true;
+  insideBtn.setAttribute('aria-pressed', String(inside)); insideBtn.disabled = !rendered;
+}
+insideBtn.addEventListener('click', () => { inside = !inside; applyInside(); });
 // The rendered look adds finish, relief, raised parts and reflected light. The flat look is the plain paint.
 function setLook(on) {
   rendered = on;
@@ -703,6 +761,7 @@ function setLook(on) {
   scene.environment = on ? roomLight : null;
   renderer.toneMapping = on ? THREE.NeutralToneMapping : THREE.NoToneMapping;
   hemi.intensity = on ? 0.6 : 2.2; sun.intensity = on ? 2.1 : 1.6;
+  applyInside();
   setLivery(livery);   // the window gaskets are painted in the rendered look only
   for (const b of document.querySelectorAll('[data-look]')) b.setAttribute('aria-pressed', String((b.dataset.look === 'rendered') === on));
 }
@@ -734,12 +793,12 @@ document.getElementById('save').addEventListener('click', () => {
 });
 
 function start(saved) {
-  resize(); livery = saved && saved.livery; setLook(!saved || saved.look !== 'flat'); setView('quarter');
+  resize(); livery = saved && saved.livery; inside = !saved || saved.inside !== false; setLook(!saved || saved.look !== 'flat'); setView('quarter');
   new ResizeObserver(resize).observe(canvas);
   signFont.then(ok => { if (ok) { signBlinds.forEach(draw => draw()); setLivery(livery); } });   // letter the signs again in Northbrae
   renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 }
-window.claude?.hot?.snapshot?.(() => ({ livery, look: rendered ? 'rendered' : 'flat' }));
+window.claude?.hot?.snapshot?.(() => ({ livery, look: rendered ? 'rendered' : 'flat', inside }));
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
 </script>
 </body>

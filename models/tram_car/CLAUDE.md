@@ -59,7 +59,7 @@ Every color is a reference to a token in `style/colors.tokens.json`, such as `{c
 
 ## The 3D viewer
 
-Drag to turn the car, scroll or pinch to zoom. Buttons switch livery, jump to preset views, switch between the rendered and flat looks, hide the scale figure and save the current view as a PNG.
+Drag to turn the car, scroll or pinch to zoom. Buttons switch livery, jump to preset views, switch between the rendered and flat looks, turn seeing inside on and off, hide the scale figure and save the current view as a PNG.
 
 The model is a reference for shape and paint. It is not finished art, and its side and nose outlines are simpler than a real industrial design would be. Use a saved view as the reference for a painted illustration, so that the car stays the same from poster to poster.
 
@@ -72,6 +72,12 @@ How the rendered look is made:
 
 - **Finish and relief.** The paint layout is drawn three times: color, finish (clear coat, roughness and metalness) and relief (height). A part drawn with a name, such as `glass` or `door`, gets a style in each; a part drawn with a plain color is paint only. Relief raises the belt line and cuts the fine joints.
 - **Glass.** Each window has a raised dark seal round the glass and a fine joint outside it. The seal's lip is what makes the edge of the glass read. Fully flush glass with no seal, as on a modern tram, was tried and rejected: the windows lost their edge and looked less like glass. Each pane is its own sheet of geometry, stopping just short of the seal, so glass can reflect more than paint does. `sideGlass()` and `noseGlass()` list the panes for both the paint and the sheets.
+- **Inside.** With "See inside" on, the default, the glass is a tint and the interior shows. A fourth drawing of the paint layout, the cut, marks the glass; it cuts the window openings in the body and in a cream lining just inside it. With it off, the glass is opaque and the body is whole. The interior is styling, not a seating plan:
+  - a floor 0.35 m above the rail;
+  - seats two and one across between the doors, facing the nearer end, in the livery's lower body color;
+  - a bench of three behind each windscreen, because there is no cab;
+  - ochre poles, grab rails 1.88 m above the floor so that they clear a standing head, and two lit strips along the ceiling;
+  - warm lamp-colored light from the ceiling, so the inside glows against the daylight outside.
 - **Reflected sky.** The glass and paint reflect a plain sky made from the campaign colors: paper at the horizon, bluer overhead, a dim ground, and a bright patch round the sun for a glint. A studio room was tried first, and made the glass nearly black with hard white rectangles in it.
 - **Recesses.** The rendered body is a second mesh with real recesses: the doors set back 4.5 cm and lined with a dark seal, and a 3.5 cm box for each roll sign. The flat body is the plain shape. Add a recess to `RECESSES`.
 - **Raised parts.** The headlight, corner lamps, bumper, tow hatch, door sills and roll signs are real geometry, placed by the same distance-round-the-car and height that the paint uses, so they stay in step with it. Add a new one with `pad()`, or `frame()` for a surround in one piece. Each roll sign is a lettered face on the floor of its box, with a slim surround in one piece on the body. A sign standing proud in a frame was rejected: it looked stuck on.
