@@ -169,6 +169,11 @@ test('what ran is told only for a route that ever ran anything but electric cars
         ['Opened as a horse line', 'Became a cable line', 'Became an electric line', 'Closed'],
     );
     assert.ok(page('6').events.every((event) => event.did === 'Opened' || event.did === 'Closed'));
+    // The change is read from the data's own mark, not from the two entries naming their part alike: Telegraph
+    // Avenue had horse cars on part of it and electric cars on all of it.
+    assert.ok(
+        page('5').events.some((event) => event.did === 'Became an electric line' && event.part === 'Telegraph Avenue'),
+    );
 });
 
 test('the head of a page tells the first opening and the last closing', () => {

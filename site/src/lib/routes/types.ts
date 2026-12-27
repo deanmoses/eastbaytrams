@@ -42,8 +42,10 @@ export interface Dated {
     /** A year, a year and month, or a day: `1905`, `1909-03`, `1891-05-12`. */
     date: string;
     when?: When;
-    /** On an opening only. */
+    /** On an opening only: what ran. */
     as?: Power;
+    /** On an opening that changed the cars on rails already there: what ran before. */
+    from?: Power;
     /** An id of `maps/network/sources.json`. */
     source: string;
     /** The issue or page the date was read in, where the source is a run of them. */

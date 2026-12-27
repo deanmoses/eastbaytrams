@@ -364,15 +364,14 @@ type Dated = Recorded & { mixed?: boolean };
 
 /**
  * What a date records, in words. What ran is told only for a route that ever ran anything but electric cars: an
- * electric line is what a reader takes a tram line to be. A second opening of the same part is the change to what
- * ran next, since the route list writes a horse line that was later electrified as two openings.
+ * electric line is what a reader takes a tram line to be. An opening with a `from` changed the cars on rails that
+ * were already there, so it reads as the change.
  */
-function didOf(what: 'opened' | 'closed', entry: Dated, earlier: { what: string; entry: Dated }[]): string {
+function didOf(what: 'opened' | 'closed', entry: Dated): string {
     if (what === 'closed') return 'Closed';
-    const openings = earlier.filter((before) => before.what === 'opened').map((before) => before.entry);
-    const line = entry.as === undefined ? undefined : `${entry.as === 'electric' ? 'an' : 'a'} ${entry.as} line`;
-    if (line === undefined) return 'Opened';
-    if (openings.some((before) => before.part === entry.part)) return `Became ${line}`;
+    if (entry.as === undefined) return 'Opened';
+    const line = `${entry.as === 'electric' ? 'an' : 'a'} ${entry.as} line`;
+    if (entry.from !== undefined) return `Became ${line}`;
     return entry.mixed === true ? `Opened as ${line}` : 'Opened';
 }
 
@@ -472,9 +471,9 @@ export function routePages(
         ]);
         const events = dated
             .toSorted((a, b) => a.entry.date.localeCompare(b.entry.date))
-            .map(({ what, entry }, index, all) => ({
+            .map(({ what, entry }) => ({
                 what,
-                did: didOf(what, entry, all.slice(0, index)),
+                did: didOf(what, entry),
                 part: entry.part,
                 whole: entry.part === WHOLE,
                 date: entry.date,
