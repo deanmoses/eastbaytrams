@@ -523,7 +523,8 @@ def picture(path, frame, title, found, marks, water, names):
         f'<rect width="{width}" height="{height}" fill="{PAPER}"/>',
     ]
     d = "".join(ring_path(r) for b in water if touches(b["rings"][0], frame) for r in b["rings"])
-    out.append(f'<path fill="{WATER}" fill-rule="evenodd" d="{d}"/>')
+    # The Census cuts the bay along the county lines. An edge of the water's own color hides the seams.
+    out.append(f'<path fill="{WATER}" stroke="{WATER}" stroke-width="1.5" fill-rule="evenodd" d="{d}"/>')
     d = "".join(ring_path(m["ring"]) for m in marks if m["kind"] == "area" and touches(m["ring"], frame))
     out.append(f'<path fill="{PARK}" fill-opacity="0.35" d="{d}"/>')
     shown = inside(found, frame)
