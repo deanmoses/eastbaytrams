@@ -11,6 +11,7 @@ small extracts in data/:
                 files under several names is gathered under the one name
                 network.json uses, by its "also called" list
   water.json    the outlines of the bay, the harbor and the lakes
+  towns.json    today's limits of each city the old network ran in
 
 Run it after adding a street name to network.json, then run build.py. The
 downloads are kept in .cache/, which git ignores. Uses only the Python
@@ -38,6 +39,22 @@ URL = "https://www2.census.gov/geo/tiger/TIGER{year}/{kind}/tl_{year}_{county}_{
 BOX = (-122.47, 37.60, -122.03, 37.99)
 # Water smaller than this many square metres is left out.
 SMALLEST_WATER = 60_000
+# The cities the old network ran in, north to south. Each gets a page on the website.
+TOWNS = [
+    "Richmond",
+    "San Pablo",
+    "El Cerrito",
+    "Albany",
+    "Berkeley",
+    "Emeryville",
+    "Oakland",
+    "Piedmont",
+    "Alameda",
+    "San Leandro",
+    "Hayward",
+]
+# California, whose places the Census files as one layer.
+STATE = "06"
 # Water outlines are thinned until no point is more than this many degrees off. About 8 m.
 THIN = 0.00008
 
@@ -185,7 +202,24 @@ def main():
             water.append({"name": row["FULLNAME"], "rings": [r for r in rings if len(r) >= 4]})
     water.sort(key=lambda w: (w["name"], w["rings"]))
     (DATA / "water.json").write_text(json.dumps(water, separators=(",", ":")) + "\n")
-    print(f"{len(streets)} streets, {sum(len(v) for v in streets.values())} stretches, {len(water)} bodies of water")
+
+    # City limits. A city is several rings where it has islands or holes: Piedmont is a hole in Oakland.
+    towns = {}
+    stem = layer("PLACE", STATE, "place")
+    for row, parts in zip(read_dbf(f"{stem}.dbf"), read_shp(f"{stem}.shp")):
+        # C1 is an incorporated place: a city, and not an unincorporated place of the same name.
+        if row["NAME"] in TOWNS and row["CLASSFP"] == "C1" and any(in_box(p) for p in parts):
+            rings = [rounded(thin(p, THIN)) for p in parts]
+            towns[row["NAME"]] = sorted(r for r in rings if len(r) >= 4)
+    for name in TOWNS:
+        if name not in towns:
+            print("no city named", repr(name))
+    found = [{"name": name, "rings": towns[name]} for name in TOWNS if name in towns]
+    (DATA / "towns.json").write_text(json.dumps(found, separators=(",", ":")) + "\n")
+    print(
+        f"{len(streets)} streets, {sum(len(v) for v in streets.values())} stretches, {len(water)} bodies of water, "
+        f"{len(found)} cities"
+    )
 
 
 if __name__ == "__main__":

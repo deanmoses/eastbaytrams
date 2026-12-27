@@ -87,6 +87,8 @@ COMBINED_ABOUT = (
     "each is a list, since horse, cable and electric cars began on different days, `from` on an opening names "
     "the kind of car it took over from, and `when` says if a date is `by`, `after` or `about`. "
     "Most dates are for a part of a street and are only in network.json. "
+    "Its `town` is the city whose limits of today it lies in, from the Census Bureau's places, and a line is cut "
+    "where it crosses them; a line outside every city of data/towns.json has none. "
     "`names`, at the top, gives what each street was called then, by today's name. "
     "A point is where a line of track or a route really ended: `end` is the cross street or place, "
     "`track` and `routes` say what ended there, and `last` is true where nothing drawn goes on from the point. "
@@ -94,6 +96,11 @@ COMBINED_ABOUT = (
 )
 # The layers of network.json, each a list of lines.
 LAYERS = ["track", "routes"]
+# A line is tried against the city limits every this many metres.
+TOWN_STEP = 10
+# A piece of a line shorter than this many metres, with more of the line on both sides of it, is counted with the
+# piece before it. A street that runs along a city limit would otherwise be cut wherever the two drawings of it cross.
+SLIVER = 100
 # Set for each picture by frame().
 FRAME = WIDTH = HEIGHT = SQUASH = SCALE = None
 
@@ -568,6 +575,76 @@ def geometry(network, layer, streets):
     return routes, failed
 
 
+class Towns:
+    """Today's city limits, from data/towns.json, and which city a point lies in."""
+
+    def __init__(self, towns):
+        self.towns = []
+        for town in towns:
+            xs = [x for ring in town["rings"] for x, _ in ring]
+            ys = [y for ring in town["rings"] for _, y in ring]
+            self.towns.append((town["name"], (min(xs), min(ys), max(xs), max(ys)), town["rings"]))
+
+    def at(self, point):
+        """The city a point lies in, or None. A point is inside when a ray from it crosses the rings an odd number
+        of times, so a hole in a city, as Piedmont is in Oakland, is outside it."""
+        x, y = point
+        for name, (west, south, east, north), rings in self.towns:
+            if not (west <= x <= east and south <= y <= north):
+                continue
+            inside = False
+            for ring in rings:
+                for (x1, y1), (x2, y2) in itertools.pairwise(ring):
+                    if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+                        inside = not inside
+            if inside:
+                return name
+        return None
+
+    def cut(self, points):
+        """Cut a line where it crosses a city limit. Return a list of (town, points), in the line's order."""
+
+        def along(a, b, t):
+            return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+        # Each piece is a town, its length and its points. A cut is found to within a metre by halving.
+        pieces = []
+        for a, b in itertools.pairwise(points):
+            length = metres(a, b)
+            steps = max(1, math.ceil(length / TOWN_STEP))
+            start, was = 0.0, self.at(along(a, b, 0.5 / steps))
+            if pieces and pieces[-1][0] == was:
+                piece = pieces[-1]
+            else:
+                piece = [was, 0.0, [a]]
+                pieces.append(piece)
+            for step in range(1, steps):
+                now = self.at(along(a, b, (step + 0.5) / steps))
+                if now == was:
+                    continue
+                low, high = (step - 0.5) / steps, (step + 0.5) / steps
+                while (high - low) * length > 1:
+                    mid = (low + high) / 2
+                    low, high = (mid, high) if self.at(along(a, b, mid)) == was else (low, mid)
+                edge = tuple(round(v, 6) for v in along(a, b, high))
+                piece[1] += (high - start) * length
+                piece[2].append(edge)
+                start, was = high, now
+                piece = [was, 0.0, [edge]]
+                pieces.append(piece)
+            piece[1] += (1 - start) * length
+            piece[2].append(b)
+        kept = []
+        for i, (town, length, line) in enumerate(pieces):
+            sliver = 0 < i < len(pieces) - 1 and length < SLIVER
+            if kept and (sliver or kept[-1][0] == town):
+                kept[-1][1] += length
+                kept[-1][2] += line[1:]
+            else:
+                kept.append([town, length, line])
+        return [(town, line) for town, _, line in kept]
+
+
 def combined(network, traced):
     """Join the layers street by street, and write the result as data/network.geojson.
 
@@ -576,6 +653,7 @@ def combined(network, traced):
     claims are then joined into one line.
     """
     sources = json.loads((HERE / "sources.json").read_text())["sources"]
+    towns = Towns(json.loads((HERE / "data" / "towns.json").read_text()))
     stretches, ends = {}, {}
     dated = {}  # (line id, street) -> its dates of opening and closing that hold for the whole street
     for layer in LAYERS:
@@ -680,13 +758,14 @@ def combined(network, traced):
                     {"id": i, "route": no, "name": name, "date": network["routes"]["date"], **dates(i, street)}
                     for i, no, name in routes
                 ]
-            features.append(
-                {
-                    "type": "Feature",
-                    "properties": properties,
-                    "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]},
-                }
-            )
+            for town, piece in towns.cut(points):
+                features.append(
+                    {
+                        "type": "Feature",
+                        "properties": {**properties, **({"town": town} if town else {})},
+                        "geometry": {"type": "LineString", "coordinates": [list(p) for p in piece]},
+                    }
+                )
     lines = len(features)
     # How many stretches touch each point: one means nothing drawn goes on from there.
     touching = {}

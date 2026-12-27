@@ -53,6 +53,8 @@ export interface Line {
     properties: {
         /** Today's name of the street. */
         street: string;
+        /** The city whose limits of today it lies in. Nothing outside the cities of `data/towns.json`. */
+        town?: string;
         /** Every kind of line that ran there. */
         kinds: Kind[];
         /** Which layers claim it. */

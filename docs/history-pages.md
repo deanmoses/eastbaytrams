@@ -73,7 +73,7 @@ A page for each city, which answers "were there trams in Berkeley?" and "what ha
 
 It needs these, in order:
 
-1. **City limits in the map data.** `maps/network/fetch.py` fetches today's limits from the Census, and `maps/network/build.py` commits them and writes on each stretch of the geometry file how many metres of it lie in each town. That gives a page its frame, lines, streets and length of track. The towns of a route in `data/routes.json` could then be built and not written by hand.
+1. **City limits in the map data.** `maps/network/fetch.py` fetches today's limits from the Census, and `maps/network/build.py` cuts each line of the geometry file where it crosses a limit and writes on it the town it lies in. Done. That gives a page its frame, lines, streets and length of track. The towns of a route in `data/routes.json` could then be built and not written by hand.
 2. **The cities file and the remnants file,** with their description in `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`.
 3. **The join, its test and the development pages:** an index of the cities and a page for each, and the links from the route pages.
 4. **Research for each city:** its first and last tram, and anything for San Pablo and San Leandro, which have nothing to see yet. `docs/research/tram-towns.md` has dates for Richmond, Alameda and Hayward only.
@@ -124,7 +124,7 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 
 - **Every line has an id that never changes:** short and readable, made of the operator and the line's earliest known name or number, as `key-6`, `key-chestnut` or `sp-ellsworth`. Not a random id: the files are written by hand and read in diffs. Files join on it, and a line's number, name and page address can then change. The owner agreed to this on 27 December 2026. Not in the data yet: until it is, files join on the route number of 1932.
 - **A database of routes** with rich metadata: the dates each route existed, its stops on any given date, since some routes grew, and which bus routes overlap it now. A JSON file will do for now.
-- **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. `maps/network/` builds it and commits it. It is what the network map component draws, what street lookup measures against and what the year slider filters. The map build writes it as `maps/network/data/network.geojson`, with each stretch of street once, and `maps/network/CLAUDE.md` describes it. It does not yet carry opening dates, old street names or the town each stretch lies in, which the city pages need.
+- **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. `maps/network/` builds it and commits it. It is what the network map component draws, what street lookup measures against and what the year slider filters. The map build writes it as `maps/network/data/network.geojson`, with each stretch of street once, and `maps/network/CLAUDE.md` describes it. It carries the town each line lies in, by today's city limits. It does not yet carry opening dates or old street names.
 - **A database of maps:** what the East Bay, and maybe Treasure Island and San Francisco, looked like on a given date.
 - **A database of remnants.** A JSON file will do. Each remnant names its town, and the city pages are its first reader.
 - **A database of neighborhoods.** A JSON file will do.
