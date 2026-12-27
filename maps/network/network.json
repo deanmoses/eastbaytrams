@@ -6,7 +6,8 @@
     "the Leimert bridge": [-122.212, 37.8112],
     "Highland Avenue near Crocker Avenue": [-122.2295, 37.8213],
     "Yerba Buena Avenue at Hollis Street": [-122.285, 37.8288],
-    "Piedmont Avenue's north end": [-122.2463, 37.8318]
+    "Piedmont Avenue's north end": [-122.2463, 37.8318],
+    "the Webster Street bridge": [-122.2741, 37.7943]
   },
   "also called": {
     "International Blvd": ["E 14th St", "E 14th"],
@@ -250,15 +251,16 @@
         "id": "ot-spruce",
         "name": "Spruce Street",
         "kind": "tram",
-        "note": "The 1916 map marks the end of track where Arch Street meets Spruce. It also seems to show track on Oxford Street north of Hearst, one block west; that was not made out and is not drawn.",
+        "note": "The 1916 map marks the end of track where Arch Street meets Spruce. It draws track on Oxford Street north from Hearst Avenue, lettered, and on Spruce Street, lettered, from the end of track south to about Cedar Street, the two side by side for some three blocks. The cross street that joins them could not be made out: Rose Street is where the Oxford Street track starts, and is the second reading's choice too. Until 27 December 2026 this line was drawn on Spruce Street all the way from Hearst Avenue, which the map does not show.",
         "opened": [
           {"part": "Oxford Street and the Spruce Street loop", "date": "1900-06", "when": "about", "as": "electric", "source": "hanson-1959-03", "note": "June or July 1900. No source of the time confirms it."}
         ],
         "runs": [
           {
-            "streets": ["Hearst Ave", "Spruce St", "Arch St"],
+            "streets": ["Hearst Ave", "Oxford St", "Rose St", "Spruce St", "Arch St"],
             "evidence": [
-              {"basis": "read", "source": "terminal-railways-1916", "streets": ["Spruce St"]}
+              {"basis": "read", "source": "terminal-railways-1916", "streets": ["Oxford St", "Spruce St"]},
+              {"basis": "guessed", "streets": ["Rose St"]}
             ]
           }
         ]
@@ -366,10 +368,66 @@
         ]
       },
       {
+        "id": "ot-hopkins",
+        "name": "Hopkins Street",
+        "kind": "tram",
+        "note": "Added on 27 December 2026 after the second reading found it. The 1916 map letters Hopkins Street along track from the junction at The Alameda west to McGee Avenue, with Josephine Street and Grant Avenue as cross streets. Beyond McGee Avenue it goes on dotted to the Sacramento Street line, which was taken for planned or lifted track and is not drawn. The 1911 map does not show it, and the 1916 map draws trams and Key Route trains alike, so that these were trams is an assumption.",
+        "runs": [
+          {
+            "streets": ["The Alameda", "Hopkins St", "McGee Ave"],
+            "evidence": [
+              {"basis": "read", "source": "terminal-railways-1916", "streets": ["Hopkins St"]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ot-east-12th",
+        "name": "East 12th Street and 5th Avenue",
+        "kind": "tram",
+        "note": "Added on 27 December 2026 after the second reading found it. The 1911 map letters East 12th Street and 5th Avenue on a red line from the 12th Street dam to 5th Avenue and up it, and East 16th Street, today's Foothill Boulevard, on the line that carries on east. Where that line leaves East 16th Street is at a street the map letters 13th Avenue; it is drawn to 14th Avenue, where the track already drawn begins.",
+        "runs": [
+          {
+            "streets": ["1st Ave", "E 12th St", "5th Ave", "Foothill Blvd", "14th Ave"],
+            "evidence": [
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["E 12th St", "5th Ave", "Foothill Blvd"]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ot-washington",
+        "name": "Washington Street",
+        "kind": "tram",
+        "note": "Added on 27 December 2026 after the second reading found it. The 1911 map letters Washington Street on a red line beside Broadway downtown. Its ends are not clear at that scale: it is drawn from 14th Street to 2nd Street.",
+        "runs": [
+          {
+            "streets": ["14th St", "Washington St", "2nd St"],
+            "evidence": [
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Washington St"]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ot-hopkins-oakland",
+        "name": "14th Avenue and Hopkins Street",
+        "kind": "tram",
+        "note": "Added on 27 December 2026 from the second reading alone, and not looked at again on the scan. That reading has track on the 1916 map up 14th Avenue and along Hopkins Street, today's MacArthur Boulevard, with Lincoln, Rhoda and Peralta as cross streets, to an end of track at 35th Avenue; its west end curves down by East 37th Street, which is not drawn. The 1911 map shows the 14th Avenue line climbing to meet the top of the Fruitvale Avenue line.",
+        "runs": [
+          {
+            "streets": ["Foothill Blvd", "14th Ave", "Macarthur Blvd", "35th Ave"],
+            "evidence": [
+              {"basis": "inferred", "source": "terminal-railways-1916", "streets": ["14th Ave", "Macarthur Blvd"]}
+            ]
+          }
+        ]
+      },
+      {
         "id": "ot-ashby",
         "name": "Ashby Avenue",
         "kind": "tram",
-        "note": "The 1911 map shows a jog of about a block near College Avenue and a line on to the Claremont Hotel; the streets of both were not made out, and Ashby Avenue is drawn straight through.",
+        "note": "The 1911 map draws one red line from San Pablo Avenue to the Claremont Hotel, lettered Ashby near its west end, with a jog of about a block near College Avenue that is not drawn. The 1916 map shows track on it only from about Grove Street to Ellsworth Street and from College Avenue east to Claremont Avenue and Domingo Avenue; between Ellsworth Street and College Avenue, and west of Grove Street, no track could be made out on that soft scan, and Telegraph Avenue names Ashby Avenue only as a cross street. So the middle and the west end rest on the 1911 map alone. The second reading took the part east of College Avenue for Russell Street: it leaves College Avenue where Ashby Avenue does, one street after Russell.",
         "opened": [
           {"part": "Ashby Avenue", "date": "1909-03", "when": "about", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1909-03-14", "note": "Between 28 February, when it was 'soon to begin operation', and 13 March 1909. Nothing was found on the part east of College Avenue."}
         ],
@@ -746,7 +804,7 @@
         "id": "ot-alameda",
         "name": "Alameda",
         "kind": "tram",
-        "note": "The 1911 map names Webster Street, Santa Clara Avenue, High Street and San Jose Avenue on the line. It draws the line running further down Webster Street and coming back to Santa Clara Avenue by another street, and San Jose Avenue's line turning toward it at the west end by a street it seems to name King Avenue; neither was made out. The crossing from Oakland is not drawn.",
+        "note": "The 1911 map names Webster Street, Santa Clara Avenue, High Street and San Jose Avenue on the line. It draws the line running further down Webster Street and coming back to Santa Clara Avenue by another street, and San Jose Avenue's line turning toward it at the west end by a street it seems to name King Avenue; neither was made out. Webster Street on the Oakland side, lettered on both the 1911 and 1916 maps, was added on 27 December 2026 after the second reading found it; its north end downtown is not clear and is put at 8th Street. The bridge over the estuary itself is not drawn.",
         "opened": [
           {"part": "Santa Clara Avenue and Webster Street", "date": "1893-05-07", "as": "electric", "source": "hanson-1959-03", "streets": ["Santa Clara Ave", "Webster St"]},
           {"part": "High Street and San Jose Avenue", "date": "1893-08", "as": "electric", "source": "hanson-1959-03"}
@@ -754,12 +812,19 @@
         "closed": [
           {"part": "Santa Clara Avenue and Webster Street", "date": "1928-10-30", "source": "chicagorailfan", "streets": ["Santa Clara Ave", "Webster St"], "note": "Wikipedia has the same day, citing a book that was not seen."}
         ],
-        "goes on at": ["Atlantic Ave", "Grand St"],
+        "goes on at": ["Atlantic Ave", "Grand St", "the Webster Street bridge"],
         "runs": [
           {
             "streets": ["Atlantic Ave", "Webster St", "Santa Clara Ave", "High St", "San Jose Ave", "Grand St"],
             "evidence": [
               {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Webster St", "Santa Clara Ave", "High St", "San Jose Ave"]}
+            ]
+          },
+          {
+            "streets": ["8th St", "Webster St", "the Webster Street bridge"],
+            "evidence": [
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Webster St"]},
+              {"basis": "read", "source": "terminal-railways-1916", "streets": ["Webster St"]}
             ]
           }
         ]
