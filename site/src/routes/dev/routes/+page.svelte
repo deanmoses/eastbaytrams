@@ -1,18 +1,17 @@
 <!--
 @component
-The index of the route pages: the map of every tram route of the 1932 list, and a row for each with a link to its
+The index of the route pages: the map of every tram route that has a page, and a row for each with a link to its
 page. A development page for now: the build leaves it out. docs/history-pages.md plans it, under "Route pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
-    import { inMiles, inWords } from '#lib/routes/routes.ts';
+    import { inMiles } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
 
-    const count = $derived(data.routes.length);
     /** "Richmond to Hayward" for a route through many towns, and the towns themselves for one through a few. */
     const through = (towns: string[]): string =>
         towns.length > 3 ? `${towns[0] ?? ''} to ${towns.at(-1) ?? ''}` : towns.join(', ');
@@ -32,18 +31,13 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
     <title>The tram routes · East Bay Trams</title>
     <meta
         name="description"
-        content="The {count} tram routes the Key System ran in 1932, from Richmond to Hayward: a page for each."
+        content="The East Bay's tram routes, on a map and with a page for each. The oldest opened in {years[0]} and the last closed in {years[1]}."
     />
 </svelte:head>
 
 <main>
     <PageTitle title="The tram routes" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
-        {#if data.date !== undefined}
-            <p>
-                The {count} tram routes the Key System ran on {inWords(data.date)}, from Richmond to Hayward. The oldest
-                opened in {years[0]} and the last closed in {years[1]}.
-            </p>
-        {/if}
+        <p>The East Bay&rsquo;s tram routes. The oldest opened in {years[0]} and the last closed in {years[1]}.</p>
     </PageTitle>
 
     <figure class="map">
