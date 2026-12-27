@@ -560,7 +560,7 @@ function offLine(point: Point, points: Point[]): number {
  * With the whole network drawn, they are the points the file marks `last`: nothing goes on from them. With only
  * some of it drawn, `last` no longer answers, because a line may end where one that is not drawn went on. Then a
  * dot goes at each point of the file where just one drawn stretch of street ends and no other comes within CLEAR
- * metres.
+ * metres. A point the file marks `goes_on` never gets one.
  */
 function dots(network: Network, all: Strand[], whole: boolean): { at: Point; kind: Kind; lit: boolean }[] {
     const drawn = new Map<Line, Strand[]>();
@@ -568,10 +568,12 @@ function dots(network: Network, all: Strand[], whole: boolean): { at: Point; kin
     const out: { at: Point; kind: Kind; lit: boolean }[] = [];
     for (const end of network.features) {
         if (isLine(end)) continue;
+        // Where the line went on beyond the drawing, the rails did not end.
+        if (end.properties.goes_on === true) continue;
         const at = end.geometry.coordinates;
         const ending = [...drawn.keys()].filter((line) => tips(line).some((tip) => same(tip, at)));
         if (whole) {
-            if (!end.properties.last) continue;
+            if (end.properties.last !== true) continue;
         } else {
             const [only] = ending;
             if (!only || ending.length !== 1) continue;

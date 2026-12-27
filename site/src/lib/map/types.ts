@@ -76,7 +76,14 @@ export interface End {
         end: string;
         kinds: Kind[];
         /** True where nothing in the whole file goes on from the point. */
-        last: boolean;
+        last?: boolean;
+        /**
+         * True where the line carried on beyond what the file draws: off the map, onto its own right of way, or
+         * along a part not drawn. Such a point marks where the drawing stops, not where the rails did, so it gets
+         * no dot.
+         */
+        // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the geometry file gives it
+        goes_on?: boolean;
         /** The track lines that ended there. */
         // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the geometry file gives it
         track_lines?: TrackLine[];

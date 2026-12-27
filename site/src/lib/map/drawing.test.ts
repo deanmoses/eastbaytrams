@@ -61,7 +61,7 @@ test('the whole network draws every kind, with a dot at each end the file calls 
         ['sp', 'key', 'tram'],
     );
     for (const line of drawn) assert.match(line.d, /^(M[\-\d. ]+(L[\-\d. ]+)+)+$/v);
-    assert.equal(dots.length, ends.filter((end) => end.properties.last).length);
+    assert.equal(dots.length, ends.filter((end) => end.properties.last === true).length);
 });
 
 test('the routes of 1932 are tram lines alone, and no more of them than have a route', () => {

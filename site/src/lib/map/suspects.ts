@@ -15,7 +15,7 @@ const WINDOW = 60;
 const WIGGLE = 65;
 // Points closer together than this, in metres, say nothing of which way the line heads.
 const NOISE = 2;
-// A stretch shorter than this, in metres, draws as a stub.
+// A street's run of one kind of line shorter than this, in metres, draws as a stub.
 const SHORT = 40;
 // An end point of the file within this many metres of where a line stops counts as marking it.
 const MARKED = 40;
@@ -120,12 +120,48 @@ function lengthOf(points: Point[]): number {
     return total;
 }
 
+/** The runs of one kind of line along one street that are too short, each as a suspect at its longest stretch. */
+function stubs(lines: Line[]): Suspect[] {
+    const out: Suspect[] = [];
+    const seen = new Set<string>();
+    for (const first of lines) {
+        for (const kind of first.properties.kinds) {
+            if (seen.has(`${kind} ${lines.indexOf(first)}`)) continue;
+            // The stretches of the same street and kind that join this one end to end, however many times removed.
+            const run = [first];
+            const waiting = [first];
+            for (let reached = waiting.pop(); reached; reached = waiting.pop()) {
+                const tips = [reached.geometry.coordinates[0], reached.geometry.coordinates.at(-1)];
+                for (const next of lines) {
+                    if (run.includes(next) || next.properties.street !== first.properties.street) continue;
+                    if (!next.properties.kinds.includes(kind)) continue;
+                    const ends = [next.geometry.coordinates[0], next.geometry.coordinates.at(-1)];
+                    const joined = tips.some((tip) => ends.some((end) => tip?.join(',') === end?.join(',')));
+                    if (!joined) continue;
+                    run.push(next);
+                    waiting.push(next);
+                }
+            }
+            for (const line of run) seen.add(`${kind} ${lines.indexOf(line)}`);
+            const lengths = run.map((line) => lengthOf(line.geometry.coordinates));
+            const length = lengths.reduce((sum, one) => sum + one, 0);
+            const longest = run[lengths.indexOf(Math.max(...lengths))] ?? first;
+            const middle = longest.geometry.coordinates[Math.floor(longest.geometry.coordinates.length / 2)];
+            if (length >= SHORT || !middle) continue;
+            const { street } = first.properties;
+            out.push({ fault: 'short', at: middle, street, kinds: [kind], measure: `${Math.round(length)} m long` });
+        }
+    }
+    return out;
+}
+
 /**
  * Every place in the file where the shape of a line looks wrong:
  *
  * - `turn`: a single turn sharper than a street corner, which is a hook or a spike.
  * - `step`: a step sideways and back within a short way.
- * - `short`: a stretch so short it draws as a stub.
+ * - `short`: a street's whole run of one kind of line is so short it draws as a stub. A run is counted across
+ *   the stretches it is split into, since the file splits a stretch at each city limit.
  * - `end`: a kind of line stops where the file marks no end.
  */
 export function suspects(network: Network): Suspect[] {
@@ -136,13 +172,8 @@ export function suspects(network: Network): Suspect[] {
     const stops = new Map<string, { at: Point; kind: Kind; lines: Line[] }>();
     for (const line of lines) {
         const points = line.geometry.coordinates;
-        const { street, kinds } = line.properties;
+        const { kinds } = line.properties;
         out.push(...bends(line));
-        const length = lengthOf(points);
-        const middle = points[Math.floor(points.length / 2)];
-        if (length < SHORT && middle) {
-            out.push({ fault: 'short', at: middle, street, kinds, measure: `${Math.round(length)} m long` });
-        }
         for (const at of [points[0], points.at(-1)]) {
             if (!at) continue;
             for (const kind of kinds) {
@@ -153,6 +184,7 @@ export function suspects(network: Network): Suspect[] {
             }
         }
     }
+    out.push(...stubs(lines));
     for (const { at, kind, lines: stopping } of stops.values()) {
         const [only, ...others] = stopping;
         if (!only || others.length > 0) continue;
