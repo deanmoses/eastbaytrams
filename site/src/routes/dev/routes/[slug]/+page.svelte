@@ -21,8 +21,6 @@ it, under "Route pages".
 
     /** "Route 24" at the head of a sentence, and "This line" for a route with no number. */
     const named = $derived(/^\d+$/v.test(route.route) ? `Route ${route.route}` : 'This line');
-    // The dates that hold for the whole route go among the facts at the top. Every date is in the table below.
-    const whole = $derived(route.events.filter((event) => event.whole));
     const kinds = { period: 'A record of the time.', secondary: 'A later history.', web: 'A website.' };
 
     const shared = $derived(route.met.filter((other) => other.how === 'shared'));
@@ -48,22 +46,18 @@ it, under "Route pages".
 </svelte:head>
 
 {#snippet other(met: RouteMet)}
-    {#if data.linked.includes(met.slug)}
-        <a href={resolve('/dev/routes/[slug]', { slug: met.slug })}>{met.heading}</a>
-    {:else}
-        {met.heading}
-    {/if}
+    <a href={resolve('/dev/routes/[slug]', { slug: met.slug })}>{met.heading}</a>
 {/snippet}
 
 <main>
     <header>
-        <p class="kicker"><a href={resolve('/')}>East Bay Trams</a></p>
+        <p class="kicker"><a href={resolve('/dev/routes')}>The tram routes</a></p>
         <h1>{route.heading}</h1>
         <Squares />
         <dl>
             {#if route.ends.length > 0}
                 <div>
-                    <dt>Ran between</dt>
+                    <dt>{route.ends.length === 2 ? 'Ran between' : 'Ended at'}</dt>
                     <dd>{list.format(route.ends)}</dd>
                 </div>
             {/if}
@@ -79,10 +73,10 @@ it, under "Route pages".
                     <dd>{inMiles(route.metres)} miles{route.drawn === 'part' ? ', as far as it is drawn' : ''}</dd>
                 </div>
             {/if}
-            {#each whole as event (event.what + event.date)}
+            {#each route.span as fact (fact.label)}
                 <div>
-                    <dt>{event.did}</dt>
-                    <dd>{event.when}</dd>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.when}</dd>
                 </div>
             {/each}
             {#if route.otherNames.length > 0}
@@ -130,7 +124,7 @@ it, under "Route pages".
                                 {street.name}
                                 {#each street.formerly as old (old.name + old.town + old.where)}
                                     <small>
-                                        Was {old.name}{old.until === undefined ? '' : ` until ${old.until}`}: {old.where}.
+                                        Was {old.name}{old.until === undefined ? '' : ` ${old.until}`}: {old.where}.
                                     </small>
                                 {/each}
                             </th>
@@ -187,7 +181,9 @@ it, under "Route pages".
                 <ul class="buses">
                     {#each route.buses as bus (bus.route)}
                         <li>
-                            <b>AC Transit {bus.route}</b>{bus.name ? `, ${bus.name}` : ''}. It runs along {along(bus)}:
+                            <b>{bus.operator} {bus.route}</b>{bus.name === '' || bus.name === bus.route
+                                ? ''
+                                : `, ${bus.name}`}. It runs along {along(bus)}:
                             {percent(bus.share)} of the old route.
                         </li>
                     {/each}
@@ -208,7 +204,7 @@ it, under "Route pages".
 
     {#if route.note !== undefined}
         <section>
-            <h2>What we don&rsquo;t know yet</h2>
+            <h2>Notes on the record</h2>
             <p>{route.note}</p>
         </section>
     {/if}

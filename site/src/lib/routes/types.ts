@@ -126,12 +126,9 @@ export interface SharedStretch {
 
 /** `maps/buses/overlaps.json`. */
 export interface Overlaps {
-    feed: {
-        /** The credit AC Transit's terms ask for wherever the data is shown. */
-        credit: string;
-        page: string;
-    };
-    'bus routes': Record<string, { name: string; service: Service }>;
+    /** The one line of credit to show wherever the data is shown, which the operators' terms ask for. */
+    credit: string;
+    'bus routes': Record<string, { operator: string; name: string; service: Service }>;
     lines: {
         /** The old line's permanent id. */
         id: string;
@@ -157,7 +154,7 @@ export interface FormerName {
     name: string;
     town: string;
     where: string;
-    /** When the name went, in words, such as `about 1911`. Nothing where the date was not found. */
+    /** When the name went, in words, such as `until about 1911`. Nothing where the date was not found. */
     until: string | undefined;
 }
 
@@ -194,6 +191,8 @@ export interface RouteMet {
 /** A bus that runs along the route's streets today. */
 export interface BusNow {
     route: string;
+    /** Who runs it, such as `AC Transit`. */
+    operator: string;
     name: string;
     /** The part of the route's drawn length it runs along, from 0 to 1. */
     share: number;
@@ -219,6 +218,8 @@ export interface RoutePage {
     note: string | undefined;
     /** Its openings and closings, earliest first. */
     events: Event[];
+    /** The first opening and the last closing, for the facts at the head of the page. */
+    span: { label: string; when: string }[];
     /** Where it really ended, spelled out. An end it only carries on from is left out. */
     ends: string[];
     /** The length of what is drawn. */

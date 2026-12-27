@@ -7,6 +7,7 @@ import type {
     BusNow,
     ListedRoute,
     Dated as Recorded,
+    Event,
     Overlaps,
     RouteContents,
     RouteList,
@@ -78,7 +79,8 @@ export function spelledOut(street: string): string {
             const isEdge = index === 0 || index === words.length - 1;
             return isEdge && words.length > 1 ? (WORDS.get(word) ?? word) : word;
         })
-        .join(' ');
+        .join(' ')
+        .replace('Macarthur', 'MacArthur');
 }
 
 const MONTHS = [
@@ -107,6 +109,17 @@ export function inWords(date: string, when?: 'by' | 'after' | 'about'): string {
     if (named !== undefined)
         words = day === undefined ? `${named} ${year}` : `${named} ${String(Number(day))}, ${year}`;
     return when === undefined ? words : `${when} ${words}`;
+}
+
+/** When an old street name went, in words: `until 1996`, `until about 1911`, `until 1921 or earlier`. */
+function untilOf(date: string, when?: 'by' | 'after' | 'about'): string {
+    if (when === 'by') return `until ${inWords(date)} or earlier`;
+    return `until ${inWords(date, when)}`;
+}
+
+/** A sentence of the data's notes with its dates as the site writes them: `1 October 1932` is October 1, 1932. */
+function monthFirst(text: string): string {
+    return text.replaceAll(new RegExp(String.raw`\b(\d{1,2}) (${MONTHS.join('|')}) (\d{4})\b`, 'gv'), '$2 $1, $3');
 }
 
 /** A length in miles, to a tenth. */
@@ -302,7 +315,7 @@ function streetsOf(
             // A street runs through several towns under one name today. Where the route's towns are known, only
             // their old names are told.
             formerly: (names.streets[street] ?? [])
-                .filter((old) => towns.length === 0 || towns.includes(old.town))
+                .filter((old) => towns.length === 0 || towns.some((town) => old.town.includes(town)))
                 .filter((old) => first === undefined || old.until === undefined || old.until.slice(0, 4) >= first)
                 .map((old) => ({
                     name: old.name
@@ -311,7 +324,7 @@ function streetsOf(
                         .join(' or '),
                     town: old.town,
                     where: old.where,
-                    until: old.until === undefined ? undefined : inWords(old.until, old.when),
+                    until: old.until === undefined ? undefined : untilOf(old.until, old.when),
                 })),
         };
     });
@@ -334,6 +347,7 @@ function busesOf(id: string, overlaps: Overlaps): { buses: BusNow[]; covered: nu
         .slice(0, BUSES_AT_MOST)
         .map((bus) => ({
             route: bus.route,
+            operator: overlaps['bus routes'][bus.route]?.operator ?? '',
             name: overlaps['bus routes'][bus.route]?.name ?? '',
             share: bus.share,
             stretches: bus.stretches.map((stretch) => ({
@@ -360,6 +374,26 @@ function didOf(what: 'opened' | 'closed', entry: Dated, earlier: { what: string;
     if (line === undefined) return 'Opened';
     if (openings.some((before) => before.part === entry.part)) return `Became ${line}`;
     return entry.mixed === true ? `Opened as ${line}` : 'Opened';
+}
+
+/**
+ * The first opening and the last closing, for the head of the page. A date that holds for the whole route is told
+ * plainly, and otherwise as the first or last of its parts.
+ */
+function spanOf(events: Event[]): { label: string; when: string }[] {
+    // A change of what ran is not an opening.
+    const opened = events.filter((event) => event.what === 'opened' && !event.did.startsWith('Became'));
+    const closed = events.filter((event) => event.what === 'closed');
+    const first = opened[0];
+    const last = closed.at(-1);
+    return [
+        ...(first === undefined
+            ? []
+            : [{ label: opened.length === 1 && first.whole ? 'Opened' : 'First opened', when: first.when }]),
+        ...(last === undefined
+            ? []
+            : [{ label: closed.length === 1 && last.whole ? 'Closed' : 'Last part closed', when: last.when }]),
+    ];
 }
 
 /** Fails when the content file and the route list do not hold the same routes, or two pages share an address. */
@@ -436,6 +470,18 @@ export function routePages(
             ...lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])),
             ...dated.map(({ entry }) => entry.source),
         ]);
+        const events = dated
+            .toSorted((a, b) => a.entry.date.localeCompare(b.entry.date))
+            .map(({ what, entry }, index, all) => ({
+                what,
+                did: didOf(what, entry, all.slice(0, index)),
+                part: entry.part,
+                whole: entry.part === WHOLE,
+                date: entry.date,
+                when: inWords(entry.date, entry.when),
+                cited: sources.sources[entry.source]?.title,
+                link: entry.url ?? sources.sources[entry.source]?.url,
+            }));
         return [
             {
                 id: listed.id,
@@ -448,19 +494,9 @@ export function routePages(
                 history: content.history ?? [],
                 date: list.routes.date,
                 drawn: listed.drawn,
-                note: listed.note,
-                events: dated
-                    .toSorted((a, b) => a.entry.date.localeCompare(b.entry.date))
-                    .map(({ what, entry }, index, all) => ({
-                        what,
-                        did: didOf(what, entry, all.slice(0, index)),
-                        part: entry.part,
-                        whole: entry.part === WHOLE,
-                        date: entry.date,
-                        when: inWords(entry.date, entry.when),
-                        cited: sources.sources[entry.source]?.title,
-                        link: entry.url ?? sources.sources[entry.source]?.url,
-                    })),
+                note: listed.note === undefined ? undefined : monthFirst(listed.note),
+                events,
+                span: spanOf(events),
                 ends: endsOf(listed),
                 metres: Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0)),
                 streets,

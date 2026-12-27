@@ -170,3 +170,26 @@ test('what ran is told only for a route that ever ran anything but electric cars
     );
     assert.ok(page('6').events.every((event) => event.did === 'Opened' || event.did === 'Closed'));
 });
+
+test('the head of a page tells the first opening and the last closing', () => {
+    assert.deepEqual(page('24').span, [
+        { label: 'Opened', when: 'February 25, 1909' },
+        { label: 'Closed', when: 'February 1, 1938' },
+    ]);
+    assert.deepEqual(
+        page('6').span.map((fact) => fact.label),
+        ['First opened', 'Last part closed'],
+    );
+    // A horse line made electric opened once.
+    assert.deepEqual(page('25').span[0], { label: 'Opened', when: '1887' });
+});
+
+test('a note of the data is told with its dates month first', () => {
+    assert.match(page('1').note ?? '', /on October 1, 1932/v);
+});
+
+test('an old street name of a town the route did not reach is left out', () => {
+    const names = page('16').streets.flatMap((street) => street.formerly.map((old) => old.name));
+    assert.ok(names.includes('East 14th Street'));
+    assert.ok(names.every((name) => !name.startsWith('Hayward Avenue')));
+});
