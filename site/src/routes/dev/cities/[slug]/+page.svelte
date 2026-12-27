@@ -38,6 +38,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     /** The facts at the head of the page. One with nothing to say is left out. */
     const facts: Fact[] = $derived([
         ...events.map((event) => ({ label: event.label, text: event.when })),
+        ...(city.routes.length > 0 ? [{ label: 'Tram lines', text: String(city.routes.length) }] : []),
         ...(city.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(city.metres.tram)} miles` }] : []),
         ...(city.metres.train > 0 ? [{ label: 'Train streets', text: `${inMiles(city.metres.train)} miles` }] : []),
     ]);

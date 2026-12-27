@@ -51,7 +51,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
         <h2>The cities</h2>
         <table>
             <thead>
-                <tr><th>City</th><th>Miles of tram streets</th><th>Trams ran</th></tr>
+                <tr><th>City</th><th>Tram lines</th><th>Miles of tram streets</th><th>Trams ran</th></tr>
             </thead>
             <tbody>
                 {#each data.cities as city (city.slug)}
@@ -59,6 +59,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
                         <th scope="row">
                             <a href={resolve('/dev/cities/[slug]', { slug: city.slug })}>{city.name}</a>
                         </th>
+                        <td>{city.lines}</td>
                         <td>{inMiles(city.metres.tram)}</td>
                         <td>{ran(city)}</td>
                     </tr>
