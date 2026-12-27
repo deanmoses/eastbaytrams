@@ -30,13 +30,21 @@ function git(...args: string[]): string[] {
         .filter((line) => line !== '');
 }
 
+/** What git has already been asked about, since each question starts a process and docs repeat their names. */
+const ignored = new Map<string, boolean>();
+
 function isIgnored(file: string): boolean {
-    try {
-        execFileSync('git', ['check-ignore', '--quiet', file], { cwd: ROOT, stdio: 'ignore' });
-        return true;
-    } catch {
-        return false;
+    let answer = ignored.get(file);
+    if (answer === undefined) {
+        try {
+            execFileSync('git', ['check-ignore', '--quiet', file], { cwd: ROOT, stdio: 'ignore' });
+            answer = true;
+        } catch {
+            answer = false;
+        }
+        ignored.set(file, answer);
     }
+    return answer;
 }
 
 /** The names of the scripts in site/package.json. */
@@ -56,9 +64,10 @@ const scripts = siteScripts();
 /** Whether `name`, found in the doc at `doc`, is a file or folder from the root, beside the doc or in a folder it names. */
 function isThere(name: string, text: string, doc: string): boolean {
     const here = path.dirname(doc);
-    if ([name, path.join(here, name)].some((file) => existsSync(path.join(ROOT, file)) || isIgnored(file))) {
-        return true;
-    }
+    // Most names are of files that are there, so look before asking git, which is slow.
+    const places = [name, path.join(here, name)];
+    if (places.some((file) => existsSync(path.join(ROOT, file)))) return true;
+    if (places.some((file) => isIgnored(file))) return true;
     if (name.includes('/')) return false;
     // A file name alone: in a folder the doc names, from the root or from the doc's own folder.
     const folders = [...text.matchAll(/`(?<folder>[\w.\/\-]+\/)`/gv)]

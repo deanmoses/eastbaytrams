@@ -74,14 +74,14 @@ Run `python3 site/render.py` after changing a page in `art/`, a color, the font 
 
 ## The lint
 
-`npm run lint` runs four tools, and `scripts/check.sh` runs it first, so a push that fails one is refused.
+`npm run lint` runs four tools, and `scripts/check.sh` runs it after the repo's own lint, so a push that fails one is refused.
 
 - **Prettier** formats code, CSS, HTML, JSON and Markdown under `site/`: 4 spaces, single quotes, lines to 120. `npm run format` applies it. Never format by hand.
 - **ESLint** checks the TypeScript and the components' scripts with type information. The recommended rules of ESLint, typescript-eslint (strict) and unicorn are on, with more picked by name in `eslint.config.ts`; every rule of the Svelte, regexp and eslint-comments plugins is on, apart from those that file turns off. It also checks the JSON files, and holds what Node itself runs (the configs, `assets.ts`, the tests) to eslint-plugin-n's rules. A warning fails. A rule comes off only in that file's "turned off" or "taste" block, with the reason: one that only holds a style can go without asking, and one that catches bugs needs the owner's yes. A comment that turns a rule off for one line names the rule and says why after `--`.
 - **The lint asks for these of the code,** and a session meets them most often: a condition is a boolean, so write `label.under === true` or `text !== ''`, not the bare value; a value of unknown shape, such as parsed JSON, is narrowed by a check, never by `as`; a regular expression has the `v` flag.
 - **Stylelint** checks CSS in `.css`, `.html` and `.svelte` files against stylelint-config-standard. It refuses a color written out as hex, by name or by a function such as `rgb()`, which is the first rule of "Rules" below, a length written into `font` or `font-size`, and a `:hover` style outside `@media (hover: hover)`; `.claude/rules/svelte.md` explains both. A comment that turns a rule off for one line names the rule and says why after `--`.
 - **knip** fails on a file nothing imports, an export nothing uses and a package nothing needs.
-- **The rest of the repo has a lint of its own,** `scripts/lint.sh`, which the root `CLAUDE.md` describes. It formats this folder's Markdown too.
+- **The rest of the repo has a lint of its own,** `scripts/lint.sh`, which the root `CLAUDE.md` describes. Its markdownlint and its check of what docs name read this folder's Markdown too; formatting that Markdown stays with Prettier here.
 
 ## Dependency updates
 
