@@ -168,7 +168,7 @@ export interface RoutePage {
     covered: number | undefined;
     /** The part of the world a map of it shows, and nothing where no part of it is drawn. */
     frame: Frame | undefined;
-    /** The names of its streets, as lettering for that map. */
+    /** The street names of that map: its own streets, and the longer of the others that carried a line. */
     labels: Label[];
     /** The sources its lines and dates rest on. */
     sources: Source[];

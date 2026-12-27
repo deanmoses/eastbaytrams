@@ -28,8 +28,16 @@ const MARGIN = 1.35;
 const LEAST = 900;
 // The narrowest and widest shapes of that map, as width over height.
 const SHAPES: [narrowest: number, widest: number] = [0.8, 1.5];
-// The size of a street's name on that map, in px of the drawing.
-const LETTERING = 15;
+// The sizes of street names on that map, in px of the drawing: the route's own streets, and the others.
+const LETTERING = 20;
+const LETTERING_OTHERS = 15;
+// Another street is named when a stretch of it this long, in metres, lies on the map, and no name already set is
+// within this many metres. At most this many are named, longest first.
+const NAMED_FROM = 300;
+const NAMES_APART = 450;
+const NAMES_AT_MOST = 14;
+// A name is set no nearer the map's edge than this share of its width and height.
+const EDGE = 0.06;
 
 const METRES_PER_DEGREE = 111_320;
 // How much shorter a degree of longitude is than one of latitude, at the middle of the East Bay. One value for the
@@ -180,19 +188,51 @@ function frameOf(lines: Line[]): Frame | undefined {
     return [round(middle[0] - lon), round(middle[1] - lat), round(middle[0] + lon), round(middle[1] + lat)];
 }
 
-/** Each street's name, set along the longest stretch of it that the route used. */
-function labelsOf(lines: Line[]): Label[] {
-    const longest = new Map<string, Line>();
+/** The longest stretch of each street among these, with the place halfway along it, where that is on the map. */
+function namingSpots(lines: Line[], [west, south, east, north]: Frame): { line: Line; at: Point; metres: number }[] {
+    const lon = (east - west) * EDGE;
+    const lat = (north - south) * EDGE;
+    const longest = new Map<string, { line: Line; at: Point; metres: number }>();
     for (const line of lines) {
-        const held = longest.get(line.properties.street);
-        if (held === undefined || lengthOf(line) > lengthOf(held)) longest.set(line.properties.street, line);
-    }
-    return [...longest.values()].flatMap((line): Label[] => {
         const at = middleOf(line);
-        if (at === undefined) return [];
-        const street = line.properties.street;
-        return [{ text: spelledOut(street), size: LETTERING, at, beside: street, halo: true }];
+        if (at === undefined) continue;
+        if (at[0] < west + lon || at[0] > east - lon || at[1] < south + lat || at[1] > north - lat) continue;
+        const metres = lengthOf(line);
+        const held = longest.get(line.properties.street);
+        if (held === undefined || metres > held.metres) longest.set(line.properties.street, { line, at, metres });
+    }
+    return [...longest.values()];
+}
+
+/**
+ * The map's street names: each street of the route, set large along the longest stretch of it the route used, then
+ * the longer of the other streets that carried a line, set smaller where they do not crowd a name already there.
+ */
+function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
+    const lettering = (line: Line, at: Point, size: number): Label => ({
+        text: spelledOut(line.properties.street),
+        size,
+        style: 'Bold',
+        at,
+        beside: line.properties.street,
+        halo: true,
     });
+    const ridden = new Set(own.map((line) => line.properties.street));
+    const set = namingSpots(own, frame).map(({ line, at }) => ({ at, label: lettering(line, at, LETTERING) }));
+    const others = namingSpots(
+        all.filter((line) => !ridden.has(line.properties.street)),
+        frame,
+    )
+        .filter((spot) => spot.metres >= NAMED_FROM)
+        .toSorted((a, b) => b.metres - a.metres);
+    let named = 0;
+    for (const { line, at } of others) {
+        if (named === NAMES_AT_MOST) break;
+        if (set.some((placed) => span(flat(placed.at), flat(at)) < NAMES_APART)) continue;
+        set.push({ at, label: lettering(line, at, LETTERING_OTHERS) });
+        named += 1;
+    }
+    return set.map((placed) => placed.label);
 }
 
 /** The streets a route ran along, in the order it ran, each with the other routes on the same rails. */
@@ -305,6 +345,7 @@ export function routePages(
         if (content === undefined) return [];
         const lines = linesOf.get(listed.id) ?? [];
         const streets = streetsOf(listed, lines, numberOf);
+        const frame = frameOf(lines);
         const cited = new Set([
             ...lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])),
             ...(listed.closed ?? []).map((closing) => closing.source),
@@ -328,8 +369,8 @@ export function routePages(
                 streets,
                 met: met(listed.id),
                 ...busesOf(listed.id, overlaps),
-                frame: frameOf(lines),
-                labels: labelsOf(lines),
+                frame,
+                labels: frame === undefined ? [] : labelsOf(lines, stretches, frame),
                 sources: Object.entries(sources.sources)
                     .filter(([id]) => cited.has(id))
                     .map(([, source]): Source => source)

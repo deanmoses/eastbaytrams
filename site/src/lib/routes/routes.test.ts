@@ -43,7 +43,7 @@ test('every route is drawn and has a map, but for the ones known not to be', () 
     for (const candidate of pages.filter((each) => each.frame !== undefined)) {
         assert.ok(candidate.metres > 0, candidate.route);
         assert.ok(candidate.streets.length > 0, candidate.route);
-        assert.equal(candidate.labels.length, candidate.streets.length, candidate.route);
+        assert.ok(candidate.labels.length > 0, candidate.route);
         assert.ok(candidate.sources.length > 0, candidate.route);
     }
 });
