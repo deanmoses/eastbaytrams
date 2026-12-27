@@ -49,7 +49,26 @@ A page for each old streetcar route, with historical photos and generated maps.
 
 ### City pages
 
-A page for each city. Berkeley, Oakland, San Leandro and the rest.
+A page for each city, which answers "were there trams in Berkeley?" and "what happened to them?". It is the page a search lands on, and the route pages are the detail it links to. Not built yet.
+
+- **Eleven cities get a page:** Richmond, San Pablo, El Cerrito, Albany, Berkeley, Emeryville, Oakland, Piedmont, Alameda, San Leandro and Hayward. Kensington, Ashland and Cherryland are not cities, and wait.
+- **The address is the city's name at the top level,** as `/berkeley`. It is the page shared most, and it matches the local names the campaign uses, such as "Berkeley Trams". A later neighborhood page cannot take a city's name.
+- **A city is the ground inside today's city limits,** as the towns of a route already are in `data/routes.json`, and the page says so. The limits of the trams' time were not the same.
+- **The page answers the question first.** The heading and the first paragraph say outright that trams ran there and when they stopped, where a source gives it.
+- **What a page holds,** in order: the heading and the answer, with the first and last tram where sourced, how many routes ran there in 1932 and the length of track; the map with the city framed and its lines lit up in the whole network; the routes that ran there, each linked to its page, and the train lines; the streets that carried rails in the city, with their old names; what is left to see; the neighboring cities; the pitch for the whole network; and the sources.
+- **A section shows only when its data exists,** as on a route page. A city with thin research gets its page with the sections it has, and the gaps fill as research lands.
+- **It shows more than the routes of 1932.** The map and the lists take both layers of the geometry file: the 23 routes of 1932 and the track of about 1916, with the Key Route and Southern Pacific trains. The routes alone would leave San Pablo with no line, Richmond with route 1 only and Alameda without its red trains.
+- **A city's first and last tram are written by hand,** each with its source, in the cities file. They cannot be worked out: a line's dates belong to parts of it told in words, not to stretches of the geometry. Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram.
+- **It is made the way a route page is.** A cities file in `data/`, written by hand, holds each city's address, name, dates and prose. A module in `site/src/lib/`, beside the routes' one and with a test of its own, joins it to the built files. The pages start under `site/src/routes/dev/`, since no map is approved for the live site.
+- **Route pages link to it.** Each town a route page names becomes a link to that city's page, and the city's page links to each of its routes.
+- **What is left to see comes from the remnants database,** a file in `data/` in which each remnant names its town. It starts with what `docs/research/tram-towns.md` holds. City pages read it first and the remnants pages later.
+
+It needs these, in order:
+
+1. **City limits in the map data.** `maps/network/fetch.py` fetches today's limits from the Census, and `maps/network/build.py` commits them and writes on each stretch of the geometry file how many metres of it lie in each town. That gives a page its frame, lines, streets and length of track. The towns of a route in `data/routes.json` could then be built and not written by hand.
+2. **The cities file and the remnants file,** with their description in `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`.
+3. **The join, its test and the development pages:** an index of the cities and a page for each, and the links from the route pages.
+4. **Research for each city:** its first and last tram, and anything for San Pablo and San Leandro, which have nothing to see yet. `docs/research/tram-towns.md` has dates for Richmond, Alameda and Hayward only.
 
 ### System pages
 
@@ -97,9 +116,9 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 
 - **Every line has an id that never changes:** short and readable, made of the operator and the line's earliest known name or number, as `key-6`, `key-chestnut` or `sp-ellsworth`. Not a random id: the files are written by hand and read in diffs. Files join on it, and a line's number, name and page address can then change. The owner agreed to this on 27 December 2026. Not in the data yet: until it is, files join on the route number of 1932.
 - **A database of routes** with rich metadata: the dates each route existed, its stops on any given date, since some routes grew, and which bus routes overlap it now. A JSON file will do for now.
-- **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. `maps/network/` builds it and commits it. It is what the network map component draws, what street lookup measures against and what the year slider filters. The map build writes it as `maps/network/data/network.geojson`, with each stretch of street once, and `maps/network/CLAUDE.md` describes it. It does not yet carry opening dates or old street names.
+- **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. `maps/network/` builds it and commits it. It is what the network map component draws, what street lookup measures against and what the year slider filters. The map build writes it as `maps/network/data/network.geojson`, with each stretch of street once, and `maps/network/CLAUDE.md` describes it. It does not yet carry opening dates, old street names or the town each stretch lies in, which the city pages need.
 - **A database of maps:** what the East Bay, and maybe Treasure Island and San Francisco, looked like on a given date.
-- **A database of remnants.** A JSON file will do.
+- **A database of remnants.** A JSON file will do. Each remnant names its town, and the city pages are its first reader.
 - **A database of neighborhoods.** A JSON file will do.
 - **Version 1 needs one date,** not many.
 - **The data set is public,** and goes on sites that host public data sets.
