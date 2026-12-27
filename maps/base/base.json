@@ -138,7 +138,13 @@
       "near": [-122.259, 37.872],
       "label": [-122.2538, 37.8722]
     },
-    { "name": "Tilden Park", "kind": "area", "census": "Tilden Regional Pk", "near": [-122.245, 37.895] },
+    {
+      "name": "Tilden Park",
+      "kind": "area",
+      "census": "Tilden Regional Pk",
+      "near": [-122.245, 37.895],
+      "lines": ["Tilden", "Park"]
+    },
     {
       "name": "Claremont Canyon",
       "kind": "area",
@@ -163,7 +169,13 @@
       "near": [-122.22, 37.72]
     },
     { "name": "Treasure Island", "kind": "area", "census": "Treasure Is", "near": [-122.37, 37.824] },
-    { "name": "Yerba Buena Island", "kind": "area", "census": "Yerba Buena Is", "near": [-122.365, 37.81] },
+    {
+      "name": "Yerba Buena Island",
+      "kind": "area",
+      "census": "Yerba Buena Is",
+      "near": [-122.365, 37.81],
+      "label": [-122.3668, 37.8082]
+    },
     {
       "name": "Bay Bridge",
       "kind": "line",
@@ -183,6 +195,13 @@
       "kind": "point",
       "where": ["Broadway", "14th St"],
       "near": [-122.2713, 37.8044],
+      "place": "below"
+    },
+    {
+      "name": "Downtown Alameda",
+      "kind": "point",
+      "where": ["Park St", "Santa Clara Ave"],
+      "near": [-122.2419, 37.7653],
       "place": "below"
     },
     {
