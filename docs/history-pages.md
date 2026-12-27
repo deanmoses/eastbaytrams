@@ -102,11 +102,29 @@ A page for each old system: a company's trams or trains, with the companies it g
 
 ### Street lookup
 
-**"Were there any trams near my street?"** An address lookup against the route data. Shows you close routes. Maybe it shows a map of the area around your address within walking distance.
+**"Were there any trams near my street?"** A visitor gives an address, a street or a corner, and the page says which old lines ran within a walk of it, with a map of the spot.
 
-- **Streets and intersections work too.** Allow inputting streets without numbers and intersections, such as "Dwight and College".
-- **To answer: how an address becomes a point.** An intersection can be found in the Census street data the map already uses. A house number needs either the Census files' address ranges or an outside geocoding service, and the second sends a visitor's address to a third party.
-- **No address in the URL.** A shareable link containing someone's home address is a privacy problem. So we obfuscate addresses or translate to GPS coords or something. I don't see GPS coords as a privacy issue, you are sharing a map that obviously has a centerpoint; you're calling attention to that specific location.
+- **It runs wholly in the visitor's browser.** No outside geocoding service: what a visitor types never leaves their device, and the Worker stays without code.
+- **Distance is measured to a line, not to a stop.** No source read gives stops. A tram stopped at any corner where someone rang the bell or flagged it, so the line is near enough the same answer.
+- **An address becomes a point from Census street data.** The Census edges file that `maps/network/fetch.py` already downloads gives each block of each street its house-number range on each side and its ZIP codes.
+- **The address file is small.** Measured on 27 December 2026 from the 2024 files: every named street within 800 m of a line is 3,352 streets in about 30,000 blocks. Kept as each block's two ends and its number ranges, that is about 1.9 MB, and 0.4 MB compressed; Berkeley's share is 63 kB compressed and Oakland's 196 kB. A third of the blocks have no number range, so a house number there is placed from the same street's neighboring blocks. How well that works is not tested.
+- **The visitor picks a street from a list as they type,** then adds a house number or a cross street. Free text is never parsed, so there is nothing to misread. A street alone works too, as does a corner, such as "Dwight and College".
+- **Walking distance is 800 m,** about ten minutes. The nearest line is always shown, even when it is farther.
+- **A "no" is worded with care.** Some lines are not drawn yet, as `maps/network/CLAUDE.md` lists, so the page says none was found on the map so far, never that no tram ran there.
+- **The answer comes first,** as a sentence, then each line with its distance and a link to its route page, then the map framed on the spot with the near lines lit.
+- **No address in the URL.** A shareable link holding someone's home address is a privacy problem. The link carries a coordinate, moved to the nearest corner, so it points at a place and not a house.
+- **The lookup will not rank in a search,** since its answer is made in the browser. A built page for each street that carried rails would: "were there trams on College Avenue?".
+
+It is built in this order:
+
+1. **The measuring code.** Done: `site/src/lib/lookup/near.ts`, with a test. Given a point, it returns every line with how far off it is and the nearest place on it.
+2. **The address file.** `maps/network/fetch.py` writes it and commits it: the streets near a line, with each block's ends, number ranges and city. The page loads it only when a visitor starts to type.
+3. **The page,** as a development page. It needs the map component to frame a point and mark it.
+4. **The shareable link.**
+5. **Street pages,** if wanted.
+
+- **To answer:** whether the street pages are part of this feature or wait.
+- **To answer:** the page's address, such as `/near`.
 
 ### Network over time
 
@@ -158,7 +176,7 @@ For the map, the line between the two is the geometry file. Python fetches the C
 | Map data, `maps/network/fetch.py`                                     | Python, standard library                                                                                                                                                                                                           | Stays in Python                                                                               | It downloads large Census files and reads shapefiles. The browser never does that, and its output is committed                              |
 | Map tracing, `maps/network/build.py`                                  | Python, standard library, traces each route and writes the geometry files                                                                                                                                                          | Stays in Python                                                                               | Street lookup and the year slider need the traced lines, not the code that traces them                                                      |
 | Map drawing                                                           | Twice: `maps/network/build.py`, in Python with `fonttools`, still writes the SVG pictures, and the network map component in `site/src/lib/map/` draws the same from the geometry file. The component is on a development page only | The component alone, once the owner approves a map for the site. Then the Python drawing goes | One drawing for every page and for the browser                                                                                              |
-| Map measuring: how far a point is from a line, which lines a date has | Not written                                                                                                                                                                                                                        | JavaScript                                                                                    | Street lookup and the year slider run it in the browser                                                                                     |
+| Map measuring: how far a point is from a line, which lines a date has | The first is written, in JavaScript: `site/src/lib/lookup/near.ts`. The second is not                                                                                                                                              | JavaScript                                                                                    | Street lookup and the year slider run it in the browser                                                                                     |
 | Site assets, `site/assets.ts`                                         | TypeScript, part of the SvelteKit build. Moved on 27 December 2026                                                                                                                                                                 | Done                                                                                          | It only copies the colors, fonts and tram drawings into the site                                                                            |
 | Site pictures, `site/render.py`                                       | Python, drives Chrome on a Mac                                                                                                                                                                                                     | Move to JavaScript                                                                            | It could then run in CI, and each page could get its own link-preview picture                                                               |
 | Tram, `models/tram_car/build.py`                                      | Python, standard library                                                                                                                                                                                                           | Not decided                                                                                   | The tram's shape is defined twice, in this build and in the 3D viewer's JavaScript. A move could leave one definition                       |
