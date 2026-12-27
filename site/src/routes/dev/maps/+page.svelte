@@ -5,6 +5,7 @@
 
 	let { data } = $props();
 
+	/** @type {Record<string, string>} */
 	const kindNames = { tram: 'Trams', key: 'Key Route trains', sp: 'Southern Pacific trains' };
 
 	const count = (/** @type {any} */ geometry, /** @type {string} */ type) =>

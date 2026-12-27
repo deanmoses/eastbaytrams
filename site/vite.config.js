@@ -15,6 +15,7 @@ function adapter() {
 	const inner = adapterStatic({ pages: 'build', assets: 'build', strict: true });
 	return {
 		...inner,
+		/** @param {import('@sveltejs/kit').Builder} builder */
 		async adapt(builder) {
 			await inner.adapt(builder);
 			if (!keepDevPages) {
@@ -48,6 +49,10 @@ export default defineConfig({
 		alias: { '#maps': path.resolve('../maps/network') }
 	},
 	server: {
+		// The Claude app's launcher hands the dev server a free port in PORT, so sessions in different worktrees
+		// can each run one. Started by hand, it takes 5183 or the next free port.
+		port: Number(process.env.PORT) || 5183,
+		strictPort: Boolean(process.env.PORT),
 		fs: { allow: ['../maps/network'] }
 	}
 });

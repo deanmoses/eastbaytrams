@@ -23,6 +23,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `static/robots.txt`, `static/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
 - `static/built/` — files made by `assets.js` and `render.py`, below. Never edit them by hand.
 - `assets.js` — the part of the build that copies shared assets from the rest of the repo into `static/built/`.
+- `jsconfig.json`, `src/maps.d.ts` — what the type check reads, and its stand-in types for the map data.
 - `vite.config.js` — the build's config: SvelteKit, its static adapter, and the step that keeps development pages out of `build/`.
 - `package.json`, `package-lock.json` — the Node packages, at exact versions. Raise one on purpose, and commit the lockfile with it.
 - `wrangler.jsonc` — the config of the Cloudflare Worker that serves `build/`.
@@ -32,15 +33,16 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 
 ## The build
 
-It needs Node 22 or later. Run these in `site/`:
+It needs Node 24 or later. `.node-version` names the version CI and the deploy use, and is the one place to change it. Run these in `site/`:
 
 - `npm ci` — installs the packages, once, and again after `package-lock.json` changes.
-- `npm run dev` — the dev server, with every page including the development pages. The `site` entry of `.claude/launch.json` starts it on port 5183.
+- `npm run dev` — the dev server, with every page including the development pages. The `site` entry of `.claude/launch.json` starts it on port 5183, or on a free port when another session's server holds that one.
 - `npm run build` — writes the site to `build/`, without the development pages. This is what gets published.
 - `npm run build:dev-pages` — the same, with the development pages kept, to look at them as built files. Never publish this build.
+- `npm run check` — the type check of the pages, components and build scripts, by `svelte-check`. The code is JavaScript with types in JSDoc comments.
 - `npm test` — the tests of the code in `src/`, run by Node's own test runner.
 
-`scripts/check.sh` runs the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
+`scripts/check.sh` runs the type check, the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
 
 `assets.js` runs at the start of every build and when the dev server starts. It writes into `static/built/`, and git ignores what it writes:
 
@@ -67,7 +69,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 ## The network map
 
-`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from a geometry file that `maps/network/` builds and commits. `docs/history-pages.md` plans it, under "Network map". **No map is approved for the live site:** the owner has not approved one, and the route data is a first reading with known gaps, listed in `maps/network/CLAUDE.md`. Ask the owner before putting the component on a page a visitor sees.
+`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from a geometry file that `maps/network/` builds and commits. `docs/history-pages.md` plans it, under "Network map". **No map is approved for the live site:** the owner has not approved one, and the route data is a first reading with known gaps, listed in `maps/network/CLAUDE.md`. Ask the owner before putting the component on a page a visitor sees. When a map is approved, take the test for one out of `scripts/check.sh`, which fails today on any built page that holds a map.
 
 - **It takes** the `geometry` (the contents of `routes.geojson` or `track-1916.geojson`), the `water` (the contents of `water.json`), the `frame` to show as west, south, east and north, and optionally `lit`, such as `{ routes: ['6'], kinds: ['tram'] }`. Lines that are not lit are drawn faint, and with no `lit` every line is at full strength. `labels`, `plate` and `plateKey` add lettering and a title plate, in the form of `maps/network/labels.json`.
 - **It draws at build time,** so the map is in the page's HTML and shows without JavaScript, and it draws the same in the browser.
@@ -116,4 +118,4 @@ The site is served by a Cloudflare Worker named `eastbaytrams-site`, in the camp
 
 ## Looking at it
 
-Start the `site` server from `.claude/launch.json`, which runs the dev server on port 5183, and open `/`. Check it at phone width as well as on a wide screen. Before a push that changes the front page, compare it with the live one. After a push, look at https://eastbaytrams.org itself.
+Start the `site` server from `.claude/launch.json`, which runs the dev server, and open `/`. Check it at phone width as well as on a wide screen. Before a push that changes the front page, compare it with the live one. After a push, look at https://eastbaytrams.org itself.

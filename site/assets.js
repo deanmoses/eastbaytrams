@@ -15,7 +15,12 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.dirname(here);
 const out = path.join(here, 'static', 'built');
 
-/** Every color under a node of the tokens file, as [CSS variable name, hex]. */
+/**
+ * Every color under a node of the tokens file, as [CSS variable name, hex].
+ * @param {any} node
+ * @param {string[]} names
+ * @returns {string[][]}
+ */
 function colorVariables(node, names) {
 	if ('$value' in node) return [['--' + names.join('-'), node.$value.hex]];
 	return Object.entries(node)
@@ -38,11 +43,11 @@ export function writeSharedAssets() {
 	mkdirSync(out, { recursive: true });
 	writeFileSync(path.join(out, 'colors.css'), colorsCss());
 	const copies = [
-		[path.join(repo, 'fonts', 'northbrae', 'fonts'), (name) => name.endsWith('.woff2')],
-		[path.join(repo, 'models', 'tram_car', 'drawings'), (name) => /^tram-.*\.svg$/.test(name)]
+		{ folder: path.join(repo, 'fonts', 'northbrae', 'fonts'), wanted: /\.woff2$/ },
+		{ folder: path.join(repo, 'models', 'tram_car', 'drawings'), wanted: /^tram-.*\.svg$/ }
 	];
-	for (const [folder, wanted] of copies) {
-		for (const name of readdirSync(folder).filter(wanted)) {
+	for (const { folder, wanted } of copies) {
+		for (const name of readdirSync(folder).filter((name) => wanted.test(name))) {
 			copyFileSync(path.join(folder, name), path.join(out, name));
 		}
 	}

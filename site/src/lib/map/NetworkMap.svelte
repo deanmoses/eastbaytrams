@@ -73,6 +73,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 			x += lift * Math.sin((angle * Math.PI) / 180);
 			y -= lift * Math.cos((angle * Math.PI) / 180);
 		}
+		/** @type {'start' | 'middle' | 'end'} */
 		const anchor = label.anchor ?? 'middle';
 		// The browser adds the space between letters after the last one too. Shift the line so it sits where it
 		// would without that.
@@ -81,7 +82,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 		return {
 			...label,
 			anchor,
-			shift: round(shift ?? 0),
+			shift: round(shift),
 			spacing: round(spacing),
 			transform: `translate(${round(x)} ${round(y)})` + (angle ? ` rotate(${round(angle)})` : '')
 		};

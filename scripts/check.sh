@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-# The website builds, its tests pass, and no development page is in what would be published. The build writes
+# The website's types check, it builds, its tests pass, and no development page is in what would be published. The build writes
 # site/build/, which the deploy uploads as it is.
 (
     cd site
@@ -15,9 +15,12 @@ cd "$(git rev-parse --show-toplevel)"
     if [ ! -f node_modules/.package-lock.json ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
         npm ci --no-audit --no-fund >/dev/null
     fi
+    npm run check --silent >/dev/null || { echo "check: the site's type check failed. Run 'npm run check' in site/." >&2; exit 1; }
     npm test --silent >/dev/null || { echo "check: the site's tests failed. Run 'npm test' in site/." >&2; exit 1; }
     DEV_PAGES= npm run build --silent >/dev/null || { echo "check: the site did not build. Run 'npm run build' in site/." >&2; exit 1; }
     [ -f build/index.html ] || { echo "check: the build wrote no site/build/index.html." >&2; exit 1; }
+    # The last test here, for a map in a built page, goes when the owner approves a map for the live site: the
+    # component's root element has the class network-map. The tests for build/dev stay.
     if [ -e build/dev ] || [ -e build/dev.html ] || grep -rqs 'network-map' --include='*.html' build; then
         echo "check: a development page or a map is in site/build/. No map is approved for the live site." >&2
         exit 1

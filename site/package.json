@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"engines": {
-		"node": ">=22"
+		"node": ">=24"
 	},
 	"imports": {
 		"#lib/*": "./src/lib/*"
@@ -12,14 +12,19 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"build:dev-pages": "DEV_PAGES=1 vite build",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
 		"test": "node --test \"src/**/*.test.js\"",
 		"prepare": "svelte-kit sync || echo ''"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "4.0.2",
 		"@sveltejs/kit": "3.7.0",
+		"@sveltejs/ts-content-mapper": "0.2.2",
 		"@sveltejs/vite-plugin-svelte": "7.4.0",
+		"@types/node": "24.19.5",
 		"svelte": "5.63.0",
+		"svelte-check": "4.8.2",
+		"typescript": "7.1.2",
 		"vite": "8.4.6"
 	}
 }
