@@ -23,6 +23,7 @@
     "geometry": "track-1916.geojson",
     "lines": [
       {
+        "id": "ot-san-pablo",
         "name": "San Pablo Avenue",
         "kind": "tram",
         "goes on at": ["Central Ave"],
@@ -36,6 +37,7 @@
         ]
       },
       {
+        "id": "ot-grove",
         "name": "Grove Street",
         "kind": "tram",
         "note": "Grove Street is today's Martin Luther King Jr Way.",
@@ -49,6 +51,7 @@
         ]
       },
       {
+        "id": "ot-arlington",
         "name": "The Alameda and Arlington",
         "kind": "tram",
         "note": "The 1916 map marks the end of track on Arlington Avenue near Amherst. It also shows a branch north of Marin Avenue to an end of track three blocks past Solano Avenue; whether that is on The Alameda or Colusa Avenue was not made out, so it is not drawn.",
@@ -63,6 +66,7 @@
         ]
       },
       {
+        "id": "ot-shattuck-north",
         "name": "Shattuck Avenue, north",
         "kind": "tram",
         "note": "The 1911 map shows a loop at the north end, not drawn.",
@@ -76,6 +80,7 @@
         ]
       },
       {
+        "id": "ot-shattuck-south",
         "name": "Shattuck Avenue, south",
         "kind": "tram",
         "note": "On the 1911 map the Key Route's trains cover Shattuck Avenue here and tram track could not be told apart.",
@@ -89,6 +94,7 @@
         ]
       },
       {
+        "id": "ot-euclid",
         "name": "Euclid Avenue",
         "kind": "tram",
         "note": "The 1911 map brings the line along Hearst Avenue from Shattuck. The 1916 map marks the end of track at Regal Road.",
@@ -103,6 +109,7 @@
         ]
       },
       {
+        "id": "ot-spruce",
         "name": "Spruce Street",
         "kind": "tram",
         "note": "The 1916 map marks the end of track where Arch Street meets Spruce. It also seems to show track on Oxford Street north of Hearst, one block west; that was not made out and is not drawn.",
@@ -116,6 +123,7 @@
         ]
       },
       {
+        "id": "ot-university",
         "name": "University Avenue",
         "kind": "tram",
         "note": "The 1916 map marks the end of track at Third Street.",
@@ -129,6 +137,7 @@
         ]
       },
       {
+        "id": "ot-sixth-dwight",
         "name": "Sixth Street and Dwight Way",
         "kind": "tram",
         "runs": [
@@ -142,6 +151,7 @@
         ]
       },
       {
+        "id": "ot-oxford-bancroft",
         "name": "Oxford Street and Bancroft Way",
         "kind": "tram",
         "note": "The 1911 map shows a jog round the west side of the campus; the streets are taken from the 1932 list.",
@@ -158,6 +168,7 @@
         ]
       },
       {
+        "id": "ot-telegraph",
         "name": "Telegraph Avenue",
         "kind": "tram",
         "runs": [
@@ -170,6 +181,7 @@
         ]
       },
       {
+        "id": "ot-college",
         "name": "College Avenue and Broadway",
         "kind": "tram",
         "runs": [
@@ -183,6 +195,7 @@
         ]
       },
       {
+        "id": "ot-ashby",
         "name": "Ashby Avenue",
         "kind": "tram",
         "note": "The 1911 map shows a jog of about a block near College Avenue and a line on to the Claremont Hotel; the streets of both were not made out, and Ashby Avenue is drawn straight through.",
@@ -196,6 +209,7 @@
         ]
       },
       {
+        "id": "ot-alcatraz",
         "name": "Alcatraz Avenue",
         "kind": "tram",
         "runs": [
@@ -208,6 +222,7 @@
         ]
       },
       {
+        "id": "ot-broadway-terrace",
         "name": "Broadway Terrace",
         "kind": "tram",
         "note": "The 1916 map marks an end of track well up Broadway Terrace; where exactly was not made out, and the line is stopped at Clarewood Drive as a guess.",
@@ -223,6 +238,7 @@
         ]
       },
       {
+        "id": "ot-piedmont",
         "name": "Piedmont Avenue to Piedmont",
         "kind": "tram",
         "note": "The streets beyond Piedmont Avenue are those assumed for route 10 in the routes layer.",
@@ -236,6 +252,7 @@
         ]
       },
       {
+        "id": "ot-oakland-linda",
         "name": "Oakland Avenue and Linda Avenue",
         "kind": "tram",
         "note": "The 1916 map names Linda Avenue as the link to Piedmont Avenue. South of Oakland Avenue the streets are from the 1932 list.",
@@ -250,6 +267,7 @@
         ]
       },
       {
+        "id": "ot-grand",
         "name": "Grand Avenue",
         "kind": "tram",
         "note": "The 1911 map stops the line at the Piedmont boundary; Wildwood Avenue stands in for that.",
@@ -263,6 +281,7 @@
         ]
       },
       {
+        "id": "ot-lakeshore",
         "name": "Lakeshore Avenue",
         "kind": "tram",
         "note": "The far end is from the 1932 list.",
@@ -276,6 +295,7 @@
         ]
       },
       {
+        "id": "ot-park-boulevard",
         "name": "Park Boulevard",
         "kind": "tram",
         "goes on at": ["the Leimert bridge"],
@@ -289,6 +309,7 @@
         ]
       },
       {
+        "id": "ot-west-oakland",
         "name": "West Oakland",
         "kind": "tram",
         "note": "The 1911 map shows lines west from Broadway on 8th, 12th, 14th and 16th streets. Their west ends are from the 1932 list and are approximate.",
@@ -320,6 +341,7 @@
         ]
       },
       {
+        "id": "ot-24th-market",
         "name": "24th and Market streets",
         "kind": "tram",
         "note": "The 1911 map shows a tram line from the Key Route shops by way of 24th Street; the streets are those of route 12 in the routes layer.",
@@ -334,6 +356,7 @@
         ]
       },
       {
+        "id": "ot-east-oakland",
         "name": "East Oakland",
         "kind": "tram",
         "note": "The streets are those of the 1932 list. The 1911 map shows lines on the same pattern and names East 12th, East 14th, East 16th and East 21st streets and Fruitvale Avenue on them, but at its scale the numbered avenues could not be told apart, so only the streets it names are marked as seen on it.",
@@ -377,6 +400,7 @@
         ]
       },
       {
+        "id": "ot-east-14th",
         "name": "East 14th Street to Hayward",
         "kind": "tram",
         "note": "The 1911 map names East 14th Street on the line as far as San Leandro and draws it on through Hayward. The end at A Street is the 1932 list's. The map also shows a branch to San Lorenzo, leaving the line between San Leandro and Hayward, and a short spur north from the car barn in Elmhurst; their streets were not made out, so neither is drawn.",
@@ -393,6 +417,7 @@
         ]
       },
       {
+        "id": "ot-fruitvale",
         "name": "Fruitvale Avenue",
         "kind": "tram",
         "note": "The 1911 map names Fruitvale Avenue on the line. Its ends are the 1932 list's.",
@@ -406,6 +431,7 @@
         ]
       },
       {
+        "id": "ot-38th",
         "name": "38th Avenue",
         "kind": "tram",
         "note": "The 1911 map shows a line north from East 14th Street, east of Fruitvale Avenue, to a street it names Idaho. It is taken to be the 38th Avenue of the 1932 list. Further east the map shows the California Railway running from the shore up to Leona Heights; its streets were not made out and it is not drawn.",
@@ -420,6 +446,7 @@
         ]
       },
       {
+        "id": "ot-park-street",
         "name": "Park Street",
         "kind": "tram",
         "note": "The 1911 map names the line Park Avenue in Oakland and Park Street in Alameda. The streets in Oakland are those assumed for route 9 in the routes layer.",
@@ -435,6 +462,7 @@
         ]
       },
       {
+        "id": "ot-alameda",
         "name": "Alameda",
         "kind": "tram",
         "note": "The 1911 map names Webster Street, Santa Clara Avenue, High Street and San Jose Avenue on the line. It draws the line running further down Webster Street and coming back to Santa Clara Avenue by another street, and San Jose Avenue's line turning toward it at the west end by a street it seems to name King Avenue; neither was made out. The crossing from Oakland is not drawn.",
@@ -449,6 +477,7 @@
         ]
       },
       {
+        "id": "ess-san-pablo",
         "name": "East Shore and Suburban: San Pablo Avenue",
         "kind": "tram",
         "note": "The East Shore and Suburban Railway, which the 1911 map draws in its own color. The map names San Pablo Avenue on the line. The north end, in the town of San Pablo, is a guess at where the map's line stops.",
@@ -463,6 +492,7 @@
         ]
       },
       {
+        "id": "ess-macdonald",
         "name": "East Shore and Suburban: Macdonald Avenue",
         "kind": "tram",
         "note": "The 1911 map names Macdonald Avenue on the line. West of the Santa Fe tracks it draws the line on to Point Richmond and round to a ferry or quarry it names San Pablo, and it draws shorter lines on Ohio Street, Sixth Street, B Street and Fourth Street, and one from the car barn by way of Pullman Avenue to San Pablo Avenue. Their streets were not made out and they are not drawn.",
@@ -477,6 +507,7 @@
         ]
       },
       {
+        "id": "ess-23rd",
         "name": "East Shore and Suburban: 23rd Street",
         "kind": "tram",
         "note": "The 1911 map draws a line north from Macdonald Avenue along a road it names Road No. 14, to the town of San Pablo. It is taken to be 23rd Street. Where it ended was not made out.",
@@ -491,6 +522,7 @@
         ]
       },
       {
+        "id": "key-piedmont",
         "name": "Key Route: Piedmont line",
         "kind": "key",
         "note": "West of Hollis Street the trains ran out to the ferry pier in the bay, which is not drawn.",
@@ -506,6 +538,7 @@
         ]
       },
       {
+        "id": "key-berkeley",
         "name": "Key Route: Berkeley line",
         "kind": "key",
         "runs": [
@@ -518,6 +551,7 @@
         ]
       },
       {
+        "id": "key-claremont",
         "name": "Key Route: Claremont line",
         "kind": "key",
         "note": "Between Telegraph Avenue and Claremont Avenue the trains had their own right of way; the streets nearest it are drawn.",
@@ -533,6 +567,7 @@
         ]
       },
       {
+        "id": "key-sacramento",
         "name": "Key Route: Sacramento Street line",
         "kind": "key",
         "note": "South of Alcatraz Avenue the line cut across to Adeline Street; that part and the branch to Westbrae are not drawn.",
@@ -548,6 +583,7 @@
         ]
       },
       {
+        "id": "key-22nd",
         "name": "Key Route: 22nd Street line",
         "kind": "key",
         "note": "22nd Street is today's West Grand Avenue. The way from the main line to 22nd Street was not made out.",
@@ -562,6 +598,7 @@
         ]
       },
       {
+        "id": "sp-shattuck",
         "name": "Southern Pacific: Shattuck Avenue line",
         "kind": "sp",
         "note": "North of Rose Street the trains ran by Henry and Sutter streets and the Northbrae tunnel to Solano Avenue. West of Hollis Street they joined the main line along the shore, which is not drawn.",
@@ -576,6 +613,7 @@
         ]
       },
       {
+        "id": "sp-california",
         "name": "Southern Pacific: California Street line",
         "kind": "sp",
         "note": "At its south end the line joined the Shattuck Avenue line near Stanford Avenue; the last few blocks are not drawn. The 1927 map brings the line round from California Street to Solano Avenue near Colusa Avenue; Monterey and Colusa avenues are the streets that fit and were not read off the map by name.",
@@ -590,6 +628,7 @@
         ]
       },
       {
+        "id": "sp-ninth",
         "name": "Southern Pacific: Ninth Street line",
         "kind": "sp",
         "note": "The line ran from Solano Avenue round to Ninth Street through Albany, west of San Pablo Avenue; that street was not made out and is not drawn. South of Folger Avenue it cut across to the main line at Shellmound, also not drawn.",
@@ -610,6 +649,7 @@
         ]
       },
       {
+        "id": "sp-ellsworth",
         "name": "Southern Pacific: Ellsworth Street line",
         "kind": "sp",
         "note": "The 1927 map draws this as a Key System line; Wikimedia Commons notes that as an error. South of Ashby Avenue, where Ellsworth Street ends today, the map carries the line on a few blocks and across to Adeline Street; that part is not drawn.",
@@ -624,6 +664,7 @@
         ]
       },
       {
+        "id": "sp-seventh",
         "name": "Southern Pacific: Seventh Street line",
         "kind": "sp",
         "note": "West of Pine Street the trains ran out to the Oakland pier, and east of Fallon Street along the main line to East Oakland; neither is drawn.",
@@ -638,6 +679,7 @@
         ]
       },
       {
+        "id": "sp-18th",
         "name": "Southern Pacific: 18th Street line",
         "kind": "sp",
         "note": "East of San Pablo Avenue the 1927 map turns the line south through downtown to the harbor; the streets were not made out and that part is not drawn.",
@@ -652,6 +694,7 @@
         ]
       },
       {
+        "id": "sp-lincoln",
         "name": "Lincoln Avenue line",
         "kind": "sp",
         "note": "From the 1927 map, which names Lincoln Avenue beside the line. West of here the line ran on to the Alameda pier, and east over the Fruitvale bridge to Oakland; neither is drawn.",
@@ -666,6 +709,7 @@
         ]
       },
       {
+        "id": "sp-encinal",
         "name": "Encinal Avenue line",
         "kind": "sp",
         "note": "From the 1927 map. The line rounds the east end of Alameda on Fernside Boulevard, which the map names, and comes back along Encinal Avenue; west of about Sherman Street it shifts a block to Central Avenue. Where it shifts, and its way on to the pier, were not made out.",
@@ -687,6 +731,7 @@
         ]
       },
       {
+        "id": "sp-dutton",
         "name": "Dutton Avenue line",
         "kind": "sp",
         "note": "From the 1927 map, which draws the line curving north from Fruitvale on its own right of way and then running straight east to the edge of the map. The straight part is taken to be Bancroft Avenue. The part on its own right of way is not drawn.",
@@ -708,6 +753,7 @@
     "geometry": "routes.geojson",
     "lines": [
       {
+        "id": "key-1",
         "no": "1",
         "name": "Hayward - Richmond",
         "kind": "tram",
@@ -736,6 +782,7 @@
         ]
       },
       {
+        "id": "key-2",
         "no": "2",
         "name": "San Pablo - Ashby",
         "kind": "tram",
@@ -752,6 +799,7 @@
         ]
       },
       {
+        "id": "key-3",
         "no": "3",
         "name": "Grove & W 8th",
         "kind": "tram",
@@ -769,6 +817,7 @@
         ]
       },
       {
+        "id": "key-4",
         "no": "4",
         "name": "Shattuck",
         "kind": "tram",
@@ -785,6 +834,7 @@
         ]
       },
       {
+        "id": "key-5",
         "no": "5",
         "name": "Telegraph",
         "kind": "tram",
@@ -803,6 +853,7 @@
         ]
       },
       {
+        "id": "key-6",
         "no": "6",
         "name": "College",
         "kind": "tram",
@@ -824,6 +875,7 @@
         ]
       },
       {
+        "id": "key-7",
         "no": "7",
         "name": "E 16th",
         "kind": "tram",
@@ -843,6 +895,7 @@
         ]
       },
       {
+        "id": "key-8",
         "no": "8",
         "name": "Arlington",
         "kind": "tram",
@@ -854,6 +907,7 @@
         "runs": []
       },
       {
+        "id": "key-9",
         "no": "9",
         "name": "East Alameda",
         "kind": "tram",
@@ -873,6 +927,7 @@
         ]
       },
       {
+        "id": "key-10",
         "no": "10",
         "name": "Piedmont & Hopkins",
         "kind": "tram",
@@ -895,6 +950,7 @@
         ]
       },
       {
+        "id": "key-11",
         "no": "11",
         "name": "Oakland & 38th",
         "kind": "tram",
@@ -917,6 +973,7 @@
         ]
       },
       {
+        "id": "key-12",
         "no": "12",
         "name": "Grand & Hollis",
         "kind": "tram",
@@ -937,6 +994,7 @@
         ]
       },
       {
+        "id": "key-14",
         "no": "14",
         "name": "E 18th & W 16th",
         "kind": "tram",
@@ -955,6 +1013,7 @@
         ]
       },
       {
+        "id": "key-16",
         "no": "16",
         "name": "Leona Heights",
         "kind": "tram",
@@ -975,6 +1034,7 @@
         ]
       },
       {
+        "id": "key-17",
         "no": "17",
         "name": "8th Av.",
         "kind": "tram",
@@ -993,6 +1053,7 @@
         ]
       },
       {
+        "id": "key-18",
         "no": "18",
         "name": "Park Blvd. & Lakeshore",
         "kind": "tram",
@@ -1015,6 +1076,7 @@
         ]
       },
       {
+        "id": "key-22",
         "no": "22",
         "name": "Fruitvale Av.",
         "kind": "tram",
@@ -1033,6 +1095,7 @@
         ]
       },
       {
+        "id": "key-23",
         "no": "23",
         "name": "23rd Av.",
         "kind": "tram",
@@ -1050,6 +1113,7 @@
         ]
       },
       {
+        "id": "key-24",
         "no": "24",
         "name": "Dwight Way",
         "kind": "tram",
@@ -1067,6 +1131,7 @@
         ]
       },
       {
+        "id": "key-25",
         "no": "25",
         "name": "Park Av. - Emeryville",
         "kind": "tram",
@@ -1084,6 +1149,7 @@
         ]
       },
       {
+        "id": "key-27",
         "no": "27",
         "name": "Cemetery",
         "kind": "tram",
@@ -1101,6 +1167,7 @@
         ]
       },
       {
+        "id": "key-31",
         "no": "31",
         "name": "Alcatraz Av.",
         "kind": "tram",
@@ -1115,6 +1182,7 @@
         ]
       },
       {
+        "id": "key-chestnut",
         "no": "CS",
         "name": "Chestnut St.",
         "kind": "tram",

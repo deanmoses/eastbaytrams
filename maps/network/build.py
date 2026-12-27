@@ -15,6 +15,7 @@ requirements.txt.
 import heapq
 import json
 import math
+import re
 from pathlib import Path
 
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -63,7 +64,8 @@ COMBINED_ABOUT = (
     "street drawn once. A line's `kinds` say what ran there (tram, key for a Key Route train, sp for a Southern "
     "Pacific train). Its `evidence` lists every claim that something ran there: the kind, whether the street was "
     "read from a source, inferred from one or guessed, the source, and the date of the network that source shows. "
-    "Its `layers` say which layers of network.json claim it, and its `track` names the lines of the track layer on it. "
+    "Its `layers` say which layers of network.json claim it, and its `track_lines` are the lines of the track layer on it, "
+    "each with its permanent `id`, its name and its kind; `track` repeats the names alone and will go. "
     "Its `routes` are the numbered routes that used it on the date given. "
     "A point is where a line of track or a route really ended: `end` is the cross street or place, `track` and `routes` "
     "say what ended there, and `last` is true where nothing drawn goes on from the point. "
@@ -389,7 +391,7 @@ def geometry(network, layer, streets):
     features, cited = [], set()
     for route in routes["lines"]:
         name = route.get("no") or route["name"]
-        about = {"route": name, "name": route["name"], "kind": route.get("kind", "tram")}
+        about = {"id": route["id"], "route": name, "name": route["name"], "kind": route.get("kind", "tram")}
         if "closed" in route:
             about["closed"] = route["closed"]
             cited.update(part["source"] for part in route["closed"])
@@ -443,9 +445,9 @@ def combined(network, traced):
                         end = ends.setdefault(point, {"at": at, "kinds": set(), "track": set(), "routes": set()})
                         end["kinds"].add(kind)
                         if layer == "routes":
-                            end["routes"].add((line["no"], line["name"]))
+                            end["routes"].add((line["id"], line["no"], line["name"]))
                         else:
-                            end["track"].add(line["name"])
+                            end["track"].add((line["id"], line["name"], kind))
                 for street, _, hops in legs:
                     evidence = {(kind, e["basis"], e.get("source")) for e in run["evidence"] if street in e["streets"]}
                     for a, b, points in hops:
@@ -459,9 +461,9 @@ def combined(network, traced):
                         found["layers"].add(layer)
                         found["evidence"] |= evidence
                         if layer == "routes":
-                            found["routes"].add((line["no"], line["name"]))
+                            found["routes"].add((line["id"], line["no"], line["name"]))
                         else:
-                            found["track"].add(line["name"])
+                            found["track"].add((line["id"], line["name"], kind))
     # Group the stretches that carry the same claims, then walk each group into lines.
     groups = {}
     for key in sorted(stretches):
@@ -494,9 +496,11 @@ def combined(network, traced):
                           "evidence": [{"kind": k, "basis": b, **({"source": s, "shows": sources[s]["shows"]} if s else {})}
                                        for k, b, s in evidence]}
             if track:
-                properties["track"] = list(track)
+                properties["track"] = [name for _, name, _ in track]
+                properties["track_lines"] = [{"id": i, "name": name, "kind": k} for i, name, k in track]
             if routes:
-                properties["routes"] = [{"route": no, "name": name, "date": network["routes"]["date"]} for no, name in routes]
+                properties["routes"] = [{"id": i, "route": no, "name": name, "date": network["routes"]["date"]}
+                                        for i, no, name in routes]
             features.append({"type": "Feature", "properties": properties,
                              "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]}})
     lines = len(features)
@@ -509,10 +513,11 @@ def combined(network, traced):
         end = ends[point]
         properties = {"end": end["at"], "kinds": sorted(end["kinds"]), "last": touching.get(point, 0) <= 1}
         if end["track"]:
-            properties["track"] = sorted(end["track"])
+            properties["track"] = [name for _, name, _ in sorted(end["track"])]
+            properties["track_lines"] = [{"id": i, "name": name, "kind": k} for i, name, k in sorted(end["track"])]
         if end["routes"]:
-            properties["routes"] = [{"route": no, "name": name, "date": network["routes"]["date"]}
-                                    for no, name in sorted(end["routes"])]
+            properties["routes"] = [{"id": i, "route": no, "name": name, "date": network["routes"]["date"]}
+                                    for i, no, name in sorted(end["routes"])]
         features.append({"type": "Feature", "properties": properties,
                          "geometry": {"type": "Point", "coordinates": list(point)}})
     head = {"type": "FeatureCollection", "about": COMBINED_ABOUT,
@@ -599,6 +604,8 @@ def unsupported(routes):
     wrong = []
     for route in routes["lines"]:
         name = route.get("no") or route["name"]
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", route.get("id", "")):
+            wrong.append(f"{name}: needs an id of lowercase words joined by hyphens")
         for part in route.get("closed", []):
             if part["source"] not in sources:
                 wrong.append(f"{name}: no source {part['source']!r} in sources.json")
@@ -730,6 +737,10 @@ def draw(picture, traced, streets):
 if __name__ == "__main__":
     streets = Streets(json.loads((HERE / "data" / "streets.json").read_text()))
     network = json.loads((HERE / "network.json").read_text())
+    ids = [line.get("id") for layer in LAYERS for line in network[layer]["lines"]]
+    twice = sorted({i for i in ids if i and ids.count(i) > 1})
+    if twice:
+        raise SystemExit("two lines share an id: " + ", ".join(twice))
     traced = {layer: geometry(network, layer, streets) for layer in LAYERS}
     print("data/network.geojson: {} lines, {} ends".format(*combined(network, traced)))
     if not all([draw(picture, traced, streets) for picture in PICTURES]):
