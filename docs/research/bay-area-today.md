@@ -1,6 +1,6 @@
 # Bay Area today
 
-Facts about current politics, plans and rules in Berkeley, the East Bay and California. These go out of date.
+Research on current politics, plans and rules in Berkeley, the East Bay and California. These go out of date.
 
 ## The Berkeley ferry terminal
 

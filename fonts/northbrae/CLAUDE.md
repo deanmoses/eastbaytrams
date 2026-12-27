@@ -6,7 +6,7 @@ This file says why the letters look the way they do, and how to change and build
 
 ## The name
 
-Northbrae is a North Berkeley neighborhood. Electric trains ran through its tunnel, now part of Solano Avenue, from 1912 to 1958, as sourced in `docs/facts/bay-area-history.md`.
+Northbrae is a North Berkeley neighborhood. Electric trains ran through its tunnel, now part of Solano Avenue, from 1912 to 1958, as sourced in `docs/research/bay-area-history.md`.
 
 On 26 December 2026 no font called Northbrae was found on MyFonts, Fontspring, Font Squirrel, dafont, Adobe Fonts or Google Fonts. The trademark registers have not been searched.
 

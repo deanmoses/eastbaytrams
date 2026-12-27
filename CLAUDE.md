@@ -8,7 +8,7 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 
 ## Where things are
 
-- `docs/` — the brief, and the facts in `docs/facts/`
+- `docs/` — the brief, and the research in `docs/research/`
 - `style/` — the visual rules, and the campaign colors as design tokens
 - `fonts/northbrae/` — the campaign typeface, Northbrae
 - `models/tram_car/` — the tram: paint definitions, front and side drawings and a 3D viewer
@@ -42,7 +42,7 @@ The campaign is about identity, not practicality. The thesis is that Berkeley wa
 ## Facts
 
 - Never invent statistics, dates, costs, quotes or endorsements.
-- `docs/facts/` holds what the campaign knows, with a source for claims where practicable. `comparables.md` covers other cities' systems, `bay-area-history.md` the old East Bay network, `tram-towns.md` what the trams left in each town, and `bay-area-today.md` current politics and rules.
+- `docs/research/` holds what the campaign knows, with a source for claims where practicable. `comparables.md` covers other cities' systems, `bay-area-history.md` the old East Bay network, `tram-towns.md` what the trams left in each town, and `bay-area-today.md` current politics and rules.
 
 ## The tram car
 

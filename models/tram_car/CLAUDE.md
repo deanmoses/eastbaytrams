@@ -8,10 +8,10 @@ The shape and the two liveries are settled. Don't change them, and don't bring b
 
 ## Shape
 
-- **Size.** The published dimensions of the Coventry Very Light Rail vehicle: 11.0 m long, 2.637 m wide and 3.165 m tall, with two bogies 7.6 m apart. Sources are in `docs/facts/comparables.md`.
+- **Size.** The published dimensions of the Coventry Very Light Rail vehicle: 11.0 m long, 2.637 m wide and 3.165 m tall, with two bogies 7.6 m apart. Sources are in `docs/research/comparables.md`.
 - **Proportions.** These make the car read as small, as much as its size does. Windows are tall and panoramic, two between the doors, like the Coventry car. More and smaller windows, a high sill or over-tall doors make it look like a longer vehicle.
 - **Nose.** Rounded and sloped, with cab glass that wraps toward it. A flat face looked boxy, and a rounded but upright nose was also rejected.
-- **Headlight.** One, at the centre of each nose, not two. California's rule for light rail vehicles asks for "a headlight or headlights", so one is allowed. The rule is sourced in `docs/facts/bay-area-today.md`.
+- **Headlight.** One, at the centre of each nose, not two. California's rule for light rail vehicles asks for "a headlight or headlights", so one is allowed. The rule is sourced in `docs/research/bay-area-today.md`.
 - **Other lamps.** Slim red and amber lamps at the outer corners of each nose. The car runs in both directions, so each end is sometimes the rear and needs tail and stop lamps.
 - **Roll sign.** It reads FOURTH STREET. A modern car would use a display behind the windscreen; the roll sign is a deliberate retro touch.
 - **No marks.** No fleet number, which would confuse people, no operator panel and no agency marks.

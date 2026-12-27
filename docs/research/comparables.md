@@ -1,6 +1,6 @@
 # Comparables
 
-Facts about other cities' systems that the campaign points to.
+Research on other cities' systems that the campaign points to.
 
 ## Coventry Very Light Rail
 

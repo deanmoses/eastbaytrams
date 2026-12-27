@@ -1,6 +1,6 @@
 # Bay Area history
 
-Facts about the East Bay's old tram and ferry systems.
+Research on the East Bay's old tram and ferry systems.
 
 ## The University & Ferries line
 
