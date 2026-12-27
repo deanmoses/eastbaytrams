@@ -22,7 +22,9 @@ Roughly in implementation order, at least the first ones.
 A Svelte component that draws the old network from the route data. It is not a page of its own. Every page uses it to show its own part, such as a route or a city, lit up within the whole network.
 
 - **It takes what to light up and what area to frame.**
+- **It reads the geometry file,** described under Architecture: every line already traced to coordinates. It does not trace streets itself.
 - **It draws SVG.** Pages are built ahead of time, so the finished map is in the HTML and shows without JavaScript.
+- **Lettering is text in the Northbrae web font,** not outlines. An SVG inside a page can use the page's fonts, so the step that turns letters into outlines is not needed. A picture that must stand alone as a file, such as a link preview, is made by taking a picture of the page.
 - **The same component draws in the browser** for the features that need it, such as street lookup and the year slider.
 - **The whole network with nothing lit up** goes on an existing page, such as the front page or the Key System's page.
 
@@ -53,6 +55,7 @@ A page for each old train system, such as:
 **"Were there any trams near my street?"** An address lookup against the route data.  Shows you close routes.  Maybe it shows a map of the area around your address within walking distance.
 
 - **Streets and intersections work too.** Allow inputting streets without numbers and intersections, such as "Dwight and College".
+- **To answer: how an address becomes a point.** An intersection can be found in the Census street data the map already uses. A house number needs either the Census files' address ranges or an outside geocoding service, and the second sends a visitor's address to a third party.
 - **No address in the URL.** A shareable link containing someone's home address is a privacy problem.  So we obfuscate addresses or translate to GPS coords or something.  I don't see GPS coords as a privacy issue, you are sharing a map that obviously has a centerpoint; you're calling attention to that specific location.
 
 ### Network over time
@@ -84,6 +87,7 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 ## Architecture
 
 - **A database of routes** with rich metadata: the dates each route existed, its stops on any given date, since some routes grew, and which bus routes overlap it now. A JSON file will do for now.
+- **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. `maps/network/` builds it and commits it. It is what the network map component draws, what street lookup measures against and what the year slider filters. It does not exist yet: the map build traces each line and writes only a picture.
 - **A database of maps:** what the East Bay, and maybe Treasure Island and San Francisco, looked like on a given date.
 - **A database of remnants.** A JSON file will do.
 - **A database of neighborhoods.** A JSON file will do.
@@ -93,18 +97,23 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 
 ## Build strategy
 
-The repo's builds are in Python today. The builds that feed the website move to JavaScript, so the build and the browser share one set of code. The rest stay in Python. Built files are committed, so the website's build never has to run a Python build.
+The repo's builds are in Python today. The website's own build and everything that draws in the browser move to JavaScript, so the build and the browser share one set of code. The builds that prepare data stay in Python and commit what they write, so the website's build never has to run a Python build.
+
+For the map, the line between the two is the geometry file. Python fetches the Census data, traces each route along the streets and writes that file. JavaScript does everything from the file onward.
 
 | Build | Now | Plan | Why |
 |---|---|---|---|
 | Website pages, `site/` | Hand-written HTML | SvelteKit, every page built to a plain file | The pages are driven by data, and the Worker stays without code |
-| Map geometry, `maps/network/build.py` and `fetch.py` | Python, standard library | Move to JavaScript | Street lookup and the year slider need the same geometry code in the browser |
-| Map drawing, `maps/network/build.py` | Python and `fonttools`, writes `network.svg` | Becomes the network map component | One drawing for every page and for the browser |
+| Map data, `maps/network/fetch.py` | Python, standard library | Stays in Python | It downloads large Census files and reads shapefiles. The browser never does that, and its output is committed |
+| Map tracing, `maps/network/build.py` | Python, standard library, traces each route and keeps the result only inside the picture | Stays in Python, and writes the geometry file | Street lookup and the year slider need the traced lines, not the code that traces them |
+| Map drawing, `maps/network/build.py` | Python and `fonttools`, writes SVG pictures | Becomes the network map component, reading the geometry file | One drawing for every page and for the browser |
+| Map measuring: how far a point is from a line, which lines a date has | Not written | JavaScript | Street lookup and the year slider run it in the browser |
 | Site assets, `site/build.py` | Python, standard library | Fold into the SvelteKit build | It only copies the colors, fonts and tram drawings into the site |
 | Site pictures, `site/render.py` | Python, drives Chrome on a Mac | Move to JavaScript | It could then run in CI, and each page could get its own link-preview picture |
 | Tram, `models/tram_car/build.py` | Python, standard library | Not decided | The tram's shape is defined twice, in this build and in the 3D viewer's JavaScript. A move could leave one definition |
 | Font, `fonts/northbrae/` | Python with `fonttools`, `shapely` and `numpy` | Stays in Python. The owner decided this on 27 December 2026 | `fonttools` is the standard tool for building a font, a rewrite risks changing every letter, and the font is no part of the website's build |
 
 - **Move one build at a time,** as the feature that needs it comes up.
-- **The committed output is the test.** A build moved to JavaScript must first write the same files the Python build wrote.
+- **The committed output is the test,** where a build writes data. A build moved to JavaScript must first write the same files the Python build wrote. The map drawing is the exception: its lettering changes from outlines to text, so the picture cannot match. Its test is that it draws every line in the geometry file.
+- **The geometry file comes before the component.** It is the one thing the Python and JavaScript sides share, so its shape is settled first.
 - **Each folder's `CLAUDE.md` says how its build runs.** Update it in the same change that moves the build.
