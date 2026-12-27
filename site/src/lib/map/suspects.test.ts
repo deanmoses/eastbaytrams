@@ -1,8 +1,11 @@
-// The suspect finder's test, on lines made up for it: the real file's faults get fixed, so it cannot be the test.
+// The suspect finder's test. It tries the finder on lines made up for it, then holds the real geometry file to the
+// list of faults that maps/network/ has let stand: a new suspect fails, and so does a listed one that is gone.
 // Run with `npm test` in site/.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { suspects } from './suspects.ts';
+import type { Fault, Suspect } from './suspects.ts';
 import type { End, Line, Network, Point } from './types.ts';
 
 // About 10 m of longitude and of latitude in the East Bay.
@@ -62,4 +65,38 @@ test('a line that stops where the file marks no end is an end, and one that goes
     const first = line('First St', place(0, 0), place(30, 0));
     const second = line('Second St', place(30, 0), place(60, 0));
     assert.deepEqual(found([first, second], [place(0, 0)]), ['end Second St']);
+});
+
+/** An entry of maps/network/suspects-accepted.json: a fault that is known and let stand. */
+interface Accepted {
+    fault: Fault;
+    at: Point;
+    street: string;
+    reason: string;
+}
+
+const data = new URL('../../../../maps/network/', import.meta.url);
+const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, data), 'utf8'));
+// A rebuild moves a point a little, so an entry matches a suspect of its fault within this many metres.
+const NEAR = 30;
+const near = (a: Point, b: Point): boolean => Math.hypot((a[0] - b[0]) * 87_960, (a[1] - b[1]) * 111_320) <= NEAR;
+const matches = (suspect: Suspect, entry: Accepted): boolean =>
+    suspect.fault === entry.fault && near(suspect.at, entry.at);
+
+test('every suspect in the geometry file is on the accepted list, and every entry there is still a suspect', () => {
+    const all = suspects(read('data/network.geojson') as Network);
+    const accepted = read('suspects-accepted.json') as Accepted[];
+    const fresh = all.filter((suspect) => accepted.every((entry) => !matches(suspect, entry)));
+    assert.deepEqual(
+        fresh.map((suspect) => `${suspect.fault} on ${suspect.street} at ${suspect.at.join(', ')}: ${suspect.measure}`),
+        [],
+        'A new shape fault in maps/network/data/network.geojson. Mend it there, or list it in suspects-accepted.json.',
+    );
+    const gone = accepted.filter((entry) => all.every((suspect) => !matches(suspect, entry)));
+    assert.deepEqual(
+        gone.map((entry) => `${entry.fault} on ${entry.street} at ${entry.at.join(', ')}`),
+        [],
+        'An entry of maps/network/suspects-accepted.json matches no suspect any more. Take it out.',
+    );
+    for (const entry of accepted) assert.notEqual(entry.reason.trim(), '', `${entry.street} has no reason`);
 });
