@@ -238,7 +238,7 @@ nothing is lost.
     .card {
         position: absolute;
         box-sizing: border-box;
-        width: 30%;
+        width: max(30%, 12.5rem);
         padding: var(--space-xs) var(--space-s);
         font-size: var(--size-small);
         background: var(--paper);
@@ -280,7 +280,8 @@ nothing is lost.
         }
     }
 
-    @container (width <= 44rem) {
+    /* On a map too narrow to hold it, the card goes under the map. */
+    @container (width <= 30rem) {
         .card[data-corner] {
             position: relative;
             inset: auto;
