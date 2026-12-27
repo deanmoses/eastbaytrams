@@ -81,6 +81,16 @@ function yearOf(dates: ListedRoute['opened'], which: 'first' | 'last'): string |
     return which === 'first' ? years[0] : years.at(-1);
 }
 
+/**
+ * What a system's page calls one of its lines. A train's page names its company, as "The Southern Pacific's Shattuck
+ * Avenue line", and so does the track layer, as `Key Route: Berkeley line`: under the system's own heading the line
+ * is named without it.
+ */
+function headingOf(line: ListedRoute, page: RoutePage | undefined): string {
+    if (page === undefined) return line.name.replace(OF_COMPANY, '');
+    return page.kind === 'train' ? `The ${page.title} line` : page.heading;
+}
+
 /** The system of a route or a line of the network file, by its id: what a line's page links to. */
 export function systemOf(pages: SystemPage[], id: string): SystemPage | undefined {
     return pages.find((page) => page.ids.includes(id));
@@ -129,22 +139,19 @@ export function systemPages(
             const page = paged.get(line.id);
             const own = ridden(line.id);
             const isRoute = numbered.has(line.id);
-            // A tram line of the track layer with no page is the same rails as a numbered route, under an earlier
-            // company. It is named only where it ran on a street that no page of this system covers: off every
-            // page, as on a city's page, or under another system's route, as the East Shore and Suburban's first
-            // line is under the Key System's route 1.
-            // A train's page says nothing of the trams on its street.
-            const covered = (stretch: Line): boolean =>
-                idsOn(stretch).some((id) => ids.has(id) && (paged.get(id)?.kind ?? 'train') !== 'train');
-            if (page === undefined && line.kind === 'tram' && own.every((stretch) => covered(stretch))) return [];
-            const told =
-                // A train only shared a street with a tram route, on rails of its own, and a line with a page of its own
-                // is no route that ran on these rails.
-                page === undefined && line.kind === 'tram'
+            // The numbered routes that ran on its rails. A train only shared a street with one, on rails of its own.
+            const carried =
+                line.kind === 'tram' && !isRoute
                     ? routes.filter(
                           (route) => route.kind === 'route' && own.some((stretch) => idsOn(stretch).includes(route.id)),
                       )
                     : [];
+            // A tram line of the track layer with no page is a grouping of streets made for reading the maps, and
+            // the same rails as the numbered routes of its own system that ran on it, whose pages tell it. So it
+            // is left off, unless the routes on its rails were another system's, as the Key System's route 1 was on
+            // the East Shore and Suburban's first line: then it is named, with those routes.
+            if (page === undefined && line.kind === 'tram' && carried.some((route) => ids.has(route.id))) return [];
+            const told = page === undefined ? carried : [];
             let group: SystemLine['group'] = 'train';
             if (isRoute) group = 'route';
             else if (line.kind === 'tram') group = 'tram';
@@ -152,8 +159,7 @@ export function systemPages(
                 {
                     id: line.id,
                     slug: page?.slug,
-                    // The track layer names a line after its company, which the page's heading has said.
-                    heading: page?.heading ?? line.name.replace(OF_COMPANY, ''),
+                    heading: headingOf(line, page),
                     group,
                     kind: line.kind,
                     metres: total(own),
@@ -211,6 +217,13 @@ export function systemPages(
                 shown.filter((line) => line.group === group),
             ),
             cities: here,
+            ran: {
+                opened: mine.flatMap((line) => yearOf(line.opened, 'first') ?? []).toSorted()[0],
+                closed: mine
+                    .flatMap((line) => yearOf(line.closed, 'last') ?? [])
+                    .toSorted()
+                    .at(-1),
+            },
             metres: {
                 tram: total(lines.filter((line) => kindsOn(line).includes('tram'))),
                 train: total(lines.filter((line) => kindsOn(line).some((kind) => kind !== 'tram'))),

@@ -14,7 +14,7 @@ export const load: PageServerLoad = () => ({
     frame: labels.frame,
     /** The town names, under the lines. */
     names,
-    systems: pages.map(({ slug, name, title, summary, lines: its, cities, metres, events }) => ({
+    systems: pages.map(({ slug, name, title, summary, lines: its, cities, metres, ran }) => ({
         slug,
         name,
         title,
@@ -22,7 +22,7 @@ export const load: PageServerLoad = () => ({
         lines: its.length,
         cities: cities.length,
         metres,
-        /** The years of its first and last dates. */
-        years: [events[0]?.date.slice(0, 4), events.at(-1)?.date.slice(0, 4)],
+        /** The years the first of its lines opened and the last of them closed. */
+        ran,
     })),
 });

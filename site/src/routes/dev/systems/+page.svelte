@@ -52,7 +52,7 @@ pages".
         <table>
             <thead>
                 <tr>
-                    <th scope="col">System</th><th scope="col">Years</th><th scope="col">Cities</th><th scope="col">
+                    <th scope="col">System</th><th scope="col">Lines ran</th><th scope="col">Cities</th><th scope="col">
                         Miles of tram streets
                     </th><th scope="col">Miles of train streets</th>
                 </tr>
@@ -63,7 +63,9 @@ pages".
                         <th scope="row">
                             <a href={resolve('/dev/systems/[slug]', { slug: system.slug })}>{system.title}</a>
                         </th>
-                        <td>{system.years.filter((year) => year !== undefined).join(' to ')}</td>
+                        <td>
+                            {[system.ran.opened, system.ran.closed].filter((year) => year !== undefined).join(' to ')}
+                        </td>
                         <td>{system.cities}</td>
                         <td>{miles(system.metres.tram)}</td>
                         <td>{miles(system.metres.train)}</td>
@@ -73,7 +75,9 @@ pages".
         </table>
         <p>
             <small>
-                Lengths are of the lines as far as they are drawn. A street that two systems used is counted for each.
+                The years are of the first opening and the last closing of any of a system&rsquo;s lines, horse cars and
+                steam trains among them. Lengths are of the lines as far as they are drawn. A street that two systems
+                used is counted for each.
             </small>
         </p>
     </section>

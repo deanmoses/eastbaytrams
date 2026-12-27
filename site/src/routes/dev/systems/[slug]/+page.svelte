@@ -14,7 +14,6 @@ docs/history-pages.md plans it, under "System pages".
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
     import { inMiles } from '#lib/routes/routes.ts';
-    import type { SystemLine } from '#lib/systems/types.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -23,12 +22,6 @@ docs/history-pages.md plans it, under "System pages".
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
     /** A length for a table: one too short to show as a tenth of a mile says so. */
     const miles = (metres: number): string => (metres < 80 ? 'under 0.1' : inMiles(metres));
-    /** The years a line ran, as far as the data has them: "1905 to 1933", "from 1905" or "until 1931". */
-    const ran = (line: SystemLine): string => {
-        if (line.opened !== undefined && line.closed !== undefined) return `${line.opened} to ${line.closed}`;
-        if (line.opened !== undefined) return `from ${line.opened}`;
-        return line.closed === undefined ? '' : `until ${line.closed}`;
-    };
     // The lines in the groups the page lists them in. One with no line is left off.
     const groups = $derived(
         [
@@ -133,7 +126,9 @@ docs/history-pages.md plans it, under "System pages".
                 <table>
                     <thead>
                         <tr>
-                            <th scope="col">{each.column}</th><th scope="col">Miles</th><th scope="col">Ran</th>
+                            <th scope="col">{each.column}</th><th scope="col">Miles</th><th scope="col">
+                                First opened
+                            </th><th scope="col">Last closed</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -147,8 +142,9 @@ docs/history-pages.md plans it, under "System pages".
                                     {/if}
                                 </th>
                                 <td>{miles(line.metres)}</td>
+                                <td>{line.opened}</td>
                                 <td>
-                                    {ran(line)}
+                                    {line.closed}
                                     {#if line.told.length > 0}
                                         <CellNote>
                                             Its rails later carried
@@ -168,7 +164,8 @@ docs/history-pages.md plans it, under "System pages".
             <p>
                 <small>
                     Lengths are of the lines as far as they are drawn. The years are of a line&rsquo;s first opening and
-                    its last closing, whoever ran it then.
+                    its last closing, whoever ran it then: the parts of a long line opened and closed at other times,
+                    which its page tells. A blank is a date not found.
                 </small>
             </p>
         </section>

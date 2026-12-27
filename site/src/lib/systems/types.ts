@@ -71,7 +71,7 @@ export interface SystemLine {
     /** The years of its first opening and its last closing, where the data has them. */
     opened: string | undefined;
     closed: string | undefined;
-    /** For a tram line with no page: the pages of the routes that ran on its rails, where its story is told. */
+    /** For a tram line with no page: the pages of another system's routes that ran on its rails, where it is told. */
     told: { slug: string; heading: string }[];
 }
 
@@ -108,6 +108,8 @@ export interface SystemPage {
     lines: SystemLine[];
     /** The cities it ran in, north to south. */
     cities: SystemCity[];
+    /** The year the first of its lines opened and the year the last of them closed, as the network file has them. */
+    ran: { opened: string | undefined; closed: string | undefined };
     /** The length of the streets that carried its trams, and of those that carried its trains. */
     metres: { tram: number; train: number };
     /** The system it was merged into, and those merged into it. */

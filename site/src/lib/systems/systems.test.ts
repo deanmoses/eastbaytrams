@@ -113,21 +113,29 @@ test('the map lights every line of a system, and says which other systems it lig
     assert.deepEqual(page('east-shore-and-suburban').alsoLit, []);
 });
 
-test("a line is linked where it has a page, and a tram line with none is named only off its system's pages", () => {
+test("a line is linked where it has a page, and a tram line with none is named only under another system's routes", () => {
     const paged = new Map(routes.map((route) => [route.id, route.slug]));
-    const tramPaged = new Set(routes.filter((route) => route.kind !== 'train').map((route) => route.id));
+    const numbered = routes.filter((route) => route.kind === 'route');
     for (const system of pages) {
         for (const line of system.lines) {
             assert.equal(line.slug, paged.get(line.id), line.id);
             assert.ok(line.metres > 0, `${line.id} has no length`);
-            if (line.slug !== undefined || line.kind !== 'tram') continue;
+            if (line.slug !== undefined) {
+                assert.deepEqual(line.told, [], line.id);
+                continue;
+            }
+            // The routes that ran on its rails, which are all another system's and all named.
+            const on = numbered.filter((route) =>
+                lines.some((stretch) => idsOn(stretch).includes(line.id) && idsOn(stretch).includes(route.id)),
+            );
             assert.ok(
-                lines.some(
-                    (stretch) =>
-                        idsOn(stretch).includes(line.id) &&
-                        idsOn(stretch).every((id) => !tramPaged.has(id) || !system.ids.includes(id)),
-                ),
-                `a page of ${system.name} covers all of ${line.id}`,
+                on.every((route) => !system.ids.includes(route.id)),
+                `a route of ${system.name} ran on ${line.id}`,
+            );
+            assert.deepEqual(
+                line.told.map((route) => route.slug),
+                on.map((route) => route.slug),
+                line.id,
             );
         }
         assert.equal(new Set(system.lines.map((line) => line.id)).size, system.lines.length);
@@ -157,6 +165,10 @@ test('the systems come out as the files have them', () => {
         ['east-shore-and-suburban'],
     );
     assert.ok(key.metres.tram > 0 && key.metres.train > 0);
+    // Oakland Traction's groupings of streets, such as West Oakland, are told by the routes that ran on them.
+    assert.ok(key.lines.every((line) => line.slug !== undefined));
+    assert.deepEqual(key.ran, { opened: '1869', closed: '1958' });
+    assert.equal(key.lines.find((line) => line.id === 'key-berkeley')?.heading, 'The Berkeley line');
 
     const red = page('southern-pacific');
     assert.equal(red.metres.tram, 0);
@@ -177,6 +189,7 @@ test('the systems come out as the files have them', () => {
         macdonald.told.map((route) => route.slug),
         ['1-hayward-richmond'],
     );
+    assert.deepEqual(richmond.ran, { opened: '1904', closed: '1933' });
     assert.equal(richmond.events[0]?.when, 'July 28, 1904');
     assert.equal(richmond.events.find((event) => event.label === 'First tram')?.date, '1904-07-28');
 });
