@@ -8,7 +8,7 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 
 ## Where things are
 
-- `docs/` — the brief, and the research in `docs/research/`: `comparables.md` covers other cities' systems, `bay-area-history.md` the old East Bay network, `tram-towns.md` what the trams left in each town, `network-maps.md` the source maps and route list for a map of that network, and `bay-area-today.md` current politics and rules
+- `docs/` — the brief, `history-pages.md`, a plan for pages and features about the old network, and the research in `docs/research/`: `comparables.md` covers other cities' systems, `bay-area-history.md` the old East Bay network, `tram-towns.md` what the trams left in each town, `network-maps.md` the source maps and route list for a map of that network, and `bay-area-today.md` current politics and rules
 - `style/` — the campaign colors as design tokens
 - `fonts/northbrae/` — the campaign typeface, Northbrae
 - `models/tram_car/` — the tram: paint definitions, front and side drawings and a 3D viewer. Draw the tram from these everywhere, so the car is the same in every piece
