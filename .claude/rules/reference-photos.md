@@ -1,6 +1,6 @@
 ---
 paths:
-  - "reference/**"
+    - 'reference/**'
 ---
 
 # Reference photos

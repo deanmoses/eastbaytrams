@@ -1,0 +1,26 @@
+/* Built by site/assets.ts from style/colors.tokens.json. Do not edit. */
+:root {
+  --color-livery-bay-teal: #1F5A5E;
+  --color-livery-car-cream: #EFE3BC;
+  --color-livery-roof-charcoal: #33383A;
+  --color-livery-signal-orange: #C4572A;
+  --color-lettering-letter-green: #3A4420;
+  --color-lettering-outline-khaki: #C9BC6A;
+  --color-lettering-brick-square: #A63A1E;
+  --color-lettering-paper: #F4EBD6;
+  --color-lettering-border-gold: #D8C08F;
+  --color-landscape-bay-blue: #2E5E9E;
+  --color-landscape-hill-violet: #7A6A98;
+  --color-landscape-poppy-ochre: #D9A42E;
+  --color-landscape-meadow-green: #7C9A4A;
+  --color-landscape-tile-red: #C2513A;
+  --color-landscape-foreground-ink: #1E2B2A;
+  --color-tram-bay-teal-deep: #174447;
+  --color-tram-letter-green-deep: #2B3317;
+  --color-tram-window-glass: #22343B;
+  --color-tram-skirt-charcoal: #262B2D;
+  --color-tram-fairing-grey: #4A5052;
+  --color-tram-lamp-glow: #F3D98A;
+  --color-tram-contact-grey: #6F7577;
+  --color-tram-ground: #E3D8BC;
+}

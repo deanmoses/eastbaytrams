@@ -13,6 +13,8 @@ on:
             - 'fonts/northbrae/fonts/*.woff2'
             - 'models/tram_car/drawings/tram-*.svg'
             - 'scripts/check.sh'
+            - 'scripts/lint.sh'
+            - 'scripts/install-lint-tools.sh'
             - '.github/workflows/deploy.yml'
     workflow_dispatch:
 
@@ -43,6 +45,8 @@ jobs:
                   node-version-file: site/.node-version
                   cache: npm
                   cache-dependency-path: site/package-lock.json
+            # The system tools the repo's lint needs beyond npm, pinned and checksummed.
+            - run: scripts/install-lint-tools.sh
             # The check builds the site into site/build, and fails if a development page is in it.
             - name: Check
               run: scripts/check.sh

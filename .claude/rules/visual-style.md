@@ -1,9 +1,9 @@
 ---
 paths:
-  - "style/**"
-  - "site/**"
-  - "models/**"
-  - "fonts/**"
+    - 'style/**'
+    - 'site/**'
+    - 'models/**'
+    - 'fonts/**'
 ---
 
 # Visual style

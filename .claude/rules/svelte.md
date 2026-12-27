@@ -1,7 +1,7 @@
 ---
 paths:
-  - "site/src/**/*.svelte"
-  - "site/src/style.css"
+    - 'site/src/**/*.svelte'
+    - 'site/src/style.css'
 ---
 
 # Svelte components and CSS
@@ -18,10 +18,10 @@ Rules for the site's components and its shared stylesheet. `site/CLAUDE.md` cove
 - **Sizes are fluid, not stepped.** A size that changes with the window is a `clamp()` between a phone's value and a desk's, so the site has no list of breakpoints. A block that must change shape at a width asks its own width with `@container`, as the hero does, not the window's with `@media`.
 - **A direct child of `main` is a column of text:** held to `--measure` wide and centered. One that should run wider, such as a map, sets `max-width` to `var(--measure-wide)` or `none` in its own component. A page whose text should all run wide sets `--measure` on its `main`, as `/dev/maps` does.
 - **The double border is `Frame.svelte`,** and nothing else draws it.
-- **The build bundles the styles.** `site/src/routes/+layout.svelte` imports `built/colors.css` and `style.css`, and the build writes them as one minified file under `/_app/immutable/`, named after its contents, beside the files of the components' styles. A page links whichever of those it uses. Nothing serves `/style.css` any more. The pages in `site/art/` read `site/src/built/colors.css` directly.
+- **The build bundles the styles.** `site/src/routes/+layout.svelte` imports `site/src/built/colors.css` and `site/src/style.css`, and the build writes them as one minified file under `/_app/immutable/`, named after its contents, beside the files of the components' styles. A page links whichever of those it uses. Nothing serves `/style.css` any more. The pages in `site/art/` read `site/src/built/colors.css` directly.
 - **The stand-in for Northbrae** is the `Northbrae Fallback` face in `site/src/style.css`: Georgia Bold, resized so that a heading breaks into the same lines before and after the real font arrives. Its numbers were found by measuring the front page in both faces at seventeen widths, and 94.5% left the fewest lines breaking differently: 3 widths of 17, against 7 for plain Georgia. Measure again if Northbrae's letter widths change. A device with no Georgia, such as an Android phone, skips it.
 - **Print.** `site/src/style.css` ends with the rules for paper: no ground color, headings kept with their text, and the address written after a link to another site. A block that draws with a background, a mask or a pale color sets `print-color-adjust: exact` in its own styles, because a printer drops backgrounds and darkens pale colors unless told not to. The squares, the hero's picture and the title's outline do. To look at a printout, print the dev server's page to PDF from Chrome.
-- **Links start at the root.** `site/vite.config.ts` sets `paths.relative` to false, because `404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
+- **Links start at the root.** `site/vite.config.ts` sets `paths.relative` to false, because `site/build/404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
 - **A hover's style goes in `@media (hover: hover)`,** which the lint checks: a touch screen leaves a hover on after the tap.
 - **No `:global` without asking the owner.** The site has none. What two places share is a component, never a rule that reaches into another component's markup.
 - **No `style=` attribute.** The content security policy blocks it, as "Rules" in `site/CLAUDE.md` says, and the lint refuses it.

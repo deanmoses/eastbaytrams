@@ -12,8 +12,8 @@ Neither is on the website yet: the owner has not approved one for the site, and 
 ## Files
 
 - `network.json` — the network, in two layers of lines written the same way. Written by hand.
-  - `track` is streets that had rails, by kind, with every source that shows them. It does not say which numbered route ran where. Today it holds track about 1916 from Richmond to Hayward: Berkeley and Oakland read closely, and Richmond, East Oakland, Alameda and the line to Hayward from the small 1911 map.
-  - `routes` is the numbered services of one date, each as the streets it ran along. Today it holds the Key System's tram routes of 5 December 1932.
+    - `track` is streets that had rails, by kind, with every source that shows them. It does not say which numbered route ran where. Today it holds track about 1916 from Richmond to Hayward: Berkeley and Oakland read closely, and Richmond, East Oakland, Alameda and the line to Hayward from the small 1911 map.
+    - `routes` is the numbered services of one date, each as the streets it ran along. Today it holds the Key System's tram routes of 5 December 1932.
 - `sources.json` — the sources `network.json` cites, by id: title, maker, the date of the network each shows, address and rights. Written by hand.
 - `labels.json`, `labels-1916.json` — one per picture: the lettering and title plate, and also which `layer` of `network.json` the picture is drawn from, the `frame` of the world it shows, its `width` and the file it is written `out` to. Written by hand.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.

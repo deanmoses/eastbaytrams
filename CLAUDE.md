@@ -1,8 +1,8 @@
 # East Bay Trams
 
-This repo holds the website eastbaytrams.org and the digital assets for a public campaign to bring trams back to San Francisco's East Bay.  The campaign's short name is East Bay Trams, in full San Francisco East Bay Trams.  Town pride is strong, so using local names like "Berkeley Trams", "Oakland Trams" in assets is also supported.
+This repo holds the website eastbaytrams.org and the digital assets for a public campaign to bring trams back to San Francisco's East Bay. The campaign's short name is East Bay Trams, in full San Francisco East Bay Trams. Town pride is strong, so using local names like "Berkeley Trams", "Oakland Trams" in assets is also supported.
 
-The repo is worked on by AI agents, not read by people. Write docs for an agent that arrives with no context.  The repo is public: never put names, contact information or other private details about the people involved in it.
+The repo is worked on by AI agents, not read by people. Write docs for an agent that arrives with no context. The repo is public: never put names, contact information or other private details about the people involved in it.
 
 Read `docs/brief.md` before any creative work. It is the founding brief.
 
@@ -16,7 +16,7 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 - `maps/buses/` — which of today's AC Transit bus routes run along the streets of each old line, worked out by a script from AC Transit's timetable feed and written to `overlaps.json`. Not yet used by the website
 - `site/` — the website: a SvelteKit project whose build writes every page to a plain file, the network map component, and the config of the Cloudflare Worker that serves the built files
 - `infra/` — OpenTofu config for the campaign's Cloudflare account: the DNS records of eastbaytrams.org
-- `scripts/` — the checks every change must pass, the GitHub repository's settings, and the cleanup of finished worktrees
+- `scripts/` — the checks every change must pass, the lint of the whole repo, the GitHub repository's settings, and the cleanup of finished worktrees
 - `.github/` — CI, the deploy that publishes the site on a push to `main`, and Dependabot's weekly dependency updates, which `site/CLAUDE.md` explains
 - `.claude/rules/visual-style.md` — the look of anything the campaign shows. Read it before visual work in a folder not listed in its `paths`
 - `.claude/rules/svelte.md` — how the site's components and CSS are written. Read it before changing either
@@ -24,14 +24,14 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 
 ## The argument
 
-The campaign is about identity, not practicality. The thesis is that Berkeley was a tram town and now should be reclaiming its own heritage: trams built this place. Don't argue from cost alone, because that framing favors bus rapid transit.  We suspect arguing about one line in isolation is also a losing battle, because the NIMBYs will be more engaged at the City Council level.  The way this wins is by broad public support for the concept that the East Bay and Berkeley is tram territory.
+The campaign is about identity, not practicality. The thesis is that Berkeley was a tram town and now should be reclaiming its own heritage: trams built this place. Don't argue from cost alone, because that framing favors bus rapid transit. We suspect arguing about one line in isolation is also a losing battle, because the NIMBYs will be more engaged at the City Council level. The way this wins is by broad public support for the concept that the East Bay and Berkeley is tram territory.
 
 ## Terminology
 
 - Say "tram" for what the campaign proposes.
-  - Not "light rail": it invites comparison with bus rapid transit.
-  - Not "trolley": it sounds like San Francisco's tourist trolleys.
-  - "Streetcar" is fine for the historic system and for San Francisco's touristy vintage F line. Don't use it for what we propose: it looks backward, and the campaign is about the future.
+    - Not "light rail": it invites comparison with bus rapid transit.
+    - Not "trolley": it sounds like San Francisco's tourist trolleys.
+    - "Streetcar" is fine for the historic system and for San Francisco's touristy vintage F line. Don't use it for what we propose: it looks backward, and the campaign is about the future.
 
 ## The tram car
 
@@ -50,6 +50,18 @@ Three licenses apply, and `README.md` says which covers what. The copyright hold
 ## Builds
 
 The font and the tram are each built by a `build.py` in their own folder. The built files are committed, so other work uses them directly and never needs to run a build. The website is the exception: its build is in Node, runs in CI and on every push, and commits nothing it writes. `site/CLAUDE.md` explains it. Never edit a built file by hand: change the source and rebuild. Each folder's `CLAUDE.md` says which files are built.
+
+## The lint
+
+`scripts/lint.sh` lints everything outside the website's code, and `scripts/check.sh` runs it before the site's own lint, so a push that fails it is refused.
+
+- **Prettier** formats the Markdown and YAML, with the site's config. `scripts/lint.sh --fix` applies it, and formats the shell scripts. Never format by hand.
+- **markdownlint** checks every Markdown file. `.markdownlint.jsonc` holds the two rules that are off.
+- **Doc references.** A path in backticks, a link or an `npm run` script that a doc names has to be there, and so does a doc that code names. Each `paths` line of a rule in `.claude/rules/` has to match a file. So move a doc's mentions with the file. `site/check-docs.ts` is the check, and its header says what it reads as a name.
+- **shellcheck and shfmt** check the shell scripts, **actionlint** the workflows, and every action is pinned to a commit id.
+- **gitleaks** scans every commit for a secret.
+- **The four system tools** come from `brew install actionlint gitleaks shellcheck shfmt`. A missing one is skipped on a Mac and fails in CI, which installs them with `scripts/install-lint-tools.sh`. Dependabot does not see the versions pinned there.
+- **Not linted:** the Python, the OpenTofu config, and JSON outside `site/`, most of which is built.
 
 ## Landing a change
 

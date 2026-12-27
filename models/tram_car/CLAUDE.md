@@ -73,13 +73,13 @@ How the rendered look is made:
 - **Finish and relief.** The paint layout is drawn three times: color, finish (clear coat, roughness and metalness) and relief (height). A part drawn with a name, such as `glass` or `door`, gets a style in each; a part drawn with a plain color is paint only. Relief raises the belt line and cuts the fine joints.
 - **Glass.** Each window has a raised dark seal round the glass and a fine joint outside it. The seal's lip is what makes the edge of the glass read. Fully flush glass with no seal, as on a modern tram, was tried and rejected: the windows lost their edge and looked less like glass. Each pane is its own sheet of geometry, stopping just short of the seal, so glass can reflect more than paint does. `sideGlass()` and `noseGlass()` list the panes for both the paint and the sheets.
 - **Inside.** With "See inside" on, the default, the glass is a tint and the interior shows. A fourth drawing of the paint layout, the cut, marks the glass; it cuts the window openings in the body and in a cream lining just inside it. With it off, the glass is opaque and the body is whole. The interior is styling, not a seating plan:
-  - a floor 0.35 m above the rail;
-  - seats two and one across between the doors, facing the nearer end. Each is a deep rounded cushion and a reclined rounded back on one slim post, with a steel grab handle on the corner by the aisle. Seats made of plain boxes were rejected as hard and cheap;
-  - seat cloth in the livery's lower body color, with a faint weave a shade darker. A pattern of squares in the belt line color was rejected as distracting. `weaveCloth()` draws one 6 cm repeat;
-  - a bench of three behind each windscreen, because there is no cab;
-  - few fittings, in brushed steel tube bent round each corner and never jointed: a pole in each doorway, a grab bar on each door post, and the handles on the seats. There are no rails along the aisle: hoops of post, rail and post each side were tried and read as a cage. Ochre tube with ball joints and square corners was rejected as old-fashioned, and so were hanging straps, which new trams do not have;
-  - two lit strips along the ceiling;
-  - warm lamp-colored light from the ceiling, so the inside glows against the daylight outside.
+    - a floor 0.35 m above the rail;
+    - seats two and one across between the doors, facing the nearer end. Each is a deep rounded cushion and a reclined rounded back on one slim post, with a steel grab handle on the corner by the aisle. Seats made of plain boxes were rejected as hard and cheap;
+    - seat cloth in the livery's lower body color, with a faint weave a shade darker. A pattern of squares in the belt line color was rejected as distracting. `weaveCloth()` draws one 6 cm repeat;
+    - a bench of three behind each windscreen, because there is no cab;
+    - few fittings, in brushed steel tube bent round each corner and never jointed: a pole in each doorway, a grab bar on each door post, and the handles on the seats. There are no rails along the aisle: hoops of post, rail and post each side were tried and read as a cage. Ochre tube with ball joints and square corners was rejected as old-fashioned, and so were hanging straps, which new trams do not have;
+    - two lit strips along the ceiling;
+    - warm lamp-colored light from the ceiling, so the inside glows against the daylight outside.
 - **Reflected sky.** The glass and paint reflect a plain sky made from the campaign colors: paper at the horizon, bluer overhead, a dim ground, and a bright patch round the sun for a glint. A studio room was tried first, and made the glass nearly black with hard white rectangles in it.
 - **Recesses.** The rendered body is a second mesh with real recesses: the doors set back 4.5 cm and lined with a dark seal, and a 3.5 cm box for each roll sign. The flat body is the plain shape. Add a recess to `RECESSES`.
 - **Raised parts.** The headlight, corner lamps, bumper, tow hatch, door sills and roll signs are real geometry, placed by the same distance-round-the-car and height that the paint uses, so they stay in step with it. Add a new one with `pad()`, or `frame()` for a surround in one piece. Each roll sign is a lettered face on the floor of its box, with a slim surround in one piece on the body. A sign standing proud in a frame was rejected: it looked stuck on.
@@ -96,16 +96,16 @@ The body is one lofted surface, built from a table of heights, half-lengths and 
 
 In the drawings, 30 px is one foot (98.43 px is one metre) and the top of the rail is y=600, so a height in metres is (600 - y) / 98.43. These numbers must agree:
 
-| What | `build.py` | `viewer/template.html` |
-|---|---|---|
-| Top of car | y=289 | fairing top at 3.165 |
-| Roof band starts | y=320 | 2.845 |
-| Belt line | y=498 to 503 | 0.985 to 1.036 |
-| Bumper strip top | y=576 | 0.244 |
-| Window sill and head | y=486, y=338 | 1.158, 2.662 |
+| What                 | `build.py`                    | `viewer/template.html`               |
+| -------------------- | ----------------------------- | ------------------------------------ |
+| Top of car           | y=289                         | fairing top at 3.165                 |
+| Roof band starts     | y=320                         | 2.845                                |
+| Belt line            | y=498 to 503                  | 0.985 to 1.036                       |
+| Bumper strip top     | y=576                         | 0.244                                |
+| Window sill and head | y=486, y=338                  | 1.158, 2.662                         |
 | Doors along the side | x=600 to 740 and 1220 to 1360 | 2.438 to 3.861 either side of centre |
-| Headlight centre | y=540 | 0.61 |
-| Squares | y=532 to 548, 36 px apart | 0.53 to 0.69, 0.366 apart |
+| Headlight centre     | y=540                         | 0.61                                 |
+| Squares              | y=532 to 548, 36 px apart     | 0.53 to 0.69, 0.366 apart            |
 
 ## Not yet decided
 

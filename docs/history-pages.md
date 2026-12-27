@@ -4,13 +4,13 @@ This document contains ideas for interactive features and web pages about the ol
 
 ## Goals
 
-The overall goal is to build interest in and support for East Bay Trams.  Methods within that:
+The overall goal is to build interest in and support for East Bay Trams. Methods within that:
 
-- **Provide content for us to share.** To build interest we can post on social media and have paid content, which would drive visitors to these pages.  We'd see the analytics on Facebook AND on this site.
+- **Provide content for us to share.** To build interest we can post on social media and have paid content, which would drive visitors to these pages. We'd see the analytics on Facebook AND on this site.
 - **Let people share.** When someone sees something worth posting, sharing it is easy. Whether that means share buttons, good URLs or something else is open.
 - **Give journalists a story.** That includes data to play with, such as the year slider below.
-- **In time, build a community** around a city, a neighborhood or an old route, where people post and add photos.  Not in v1.
-- **See what grabs attention.** Each page has copy and artwork made for its subject.  Look at the web analytics of what gets hit, search terms that are coming to that page.
+- **In time, build a community** around a city, a neighborhood or an old route, where people post and add photos. Not in v1.
+- **See what grabs attention.** Each page has copy and artwork made for its subject. Look at the web analytics of what gets hit, search terms that are coming to that page.
 - **Eventually, win the searches.** As SEO builds, when people type questions like "were there trains, rail or trams in city X?" and "what happened to the trains in city X?", we have the right content and the right SEO to be the top result, or the result that AI summaries cite.
 
 ## Feature ideas
@@ -40,7 +40,7 @@ A page for each old streetcar route, with historical photos and generated maps.
 
 ### City pages
 
-A page for each city.  Berkeley, Oakland, San Leandro and the rest.
+A page for each city. Berkeley, Oakland, San Leandro and the rest.
 
 ### System pages
 
@@ -52,11 +52,11 @@ A page for each old train system, such as:
 
 ### Street lookup
 
-**"Were there any trams near my street?"** An address lookup against the route data.  Shows you close routes.  Maybe it shows a map of the area around your address within walking distance.
+**"Were there any trams near my street?"** An address lookup against the route data. Shows you close routes. Maybe it shows a map of the area around your address within walking distance.
 
 - **Streets and intersections work too.** Allow inputting streets without numbers and intersections, such as "Dwight and College".
 - **To answer: how an address becomes a point.** An intersection can be found in the Census street data the map already uses. A house number needs either the Census files' address ranges or an outside geocoding service, and the second sends a visitor's address to a third party.
-- **No address in the URL.** A shareable link containing someone's home address is a privacy problem.  So we obfuscate addresses or translate to GPS coords or something.  I don't see GPS coords as a privacy issue, you are sharing a map that obviously has a centerpoint; you're calling attention to that specific location.
+- **No address in the URL.** A shareable link containing someone's home address is a privacy problem. So we obfuscate addresses or translate to GPS coords or something. I don't see GPS coords as a privacy issue, you are sharing a map that obviously has a centerpoint; you're calling attention to that specific location.
 
 ### Network over time
 
@@ -81,8 +81,8 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 - **Street names then and now.** Grove Street is now Martin Luther King Jr. Way. Show the new names and maybe the old.
 - **Every state has its own URL.** Any particular state of a lookup or of the map needs a unique URL so it can be shared and linked to.
 - **Dense hyperlinks.** Pages should link to each other. Route to city to neighborhood to street. That web of links is what makes the collection feel like a network, and it helps SEO too.
-- **Make it data driven.** Don't hard-code info on pages, drive the pages from JSON files or databases.  Prose is stored in the database, not hard-coded in HTML pages.
-- Server-side HTML.  Serve the HTML from the server; don't generate client-side.  Search engines want to read everything without javascript rendering.  This means either SSR or build-time generation.
+- **Make it data driven.** Don't hard-code info on pages, drive the pages from JSON files or databases. Prose is stored in the database, not hard-coded in HTML pages.
+- Server-side HTML. Serve the HTML from the server; don't generate client-side. Search engines want to read everything without javascript rendering. This means either SSR or build-time generation.
 
 ## Architecture
 
@@ -93,7 +93,7 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 - **A database of neighborhoods.** A JSON file will do.
 - **Version 1 needs one date,** not many.
 - **The data set is public,** and goes on sites that host public data sets.
-- If we're using Svelte for this, which I'd like to if it makes sense, then we'd generate these as static pages.  Except how does search work?  Or should we look at SSR?  Not sure how that works on Cloudflare.
+- If we're using Svelte for this, which I'd like to if it makes sense, then we'd generate these as static pages. Except how does search work? Or should we look at SSR? Not sure how that works on Cloudflare.
 
 ## Build strategy
 
@@ -101,17 +101,17 @@ The repo's builds are in Python today. The website's own build and everything th
 
 For the map, the line between the two is the geometry file. Python fetches the Census data, traces each route along the streets and writes that file. JavaScript does everything from the file onward.
 
-| Build | Now | Plan | Why |
-|---|---|---|---|
-| Website pages, `site/` | SvelteKit, every page built to a plain file. Moved on 27 December 2026 | Done | The pages are driven by data, and the Worker stays without code |
-| Map data, `maps/network/fetch.py` | Python, standard library | Stays in Python | It downloads large Census files and reads shapefiles. The browser never does that, and its output is committed |
-| Map tracing, `maps/network/build.py` | Python, standard library, traces each route and writes the geometry files | Stays in Python | Street lookup and the year slider need the traced lines, not the code that traces them |
-| Map drawing | Twice: `maps/network/build.py`, in Python with `fonttools`, still writes the SVG pictures, and the network map component in `site/src/lib/map/` draws the same from the geometry file. The component is on a development page only | The component alone, once the owner approves a map for the site. Then the Python drawing goes | One drawing for every page and for the browser |
-| Map measuring: how far a point is from a line, which lines a date has | Not written | JavaScript | Street lookup and the year slider run it in the browser |
-| Site assets, `site/assets.ts` | TypeScript, part of the SvelteKit build. Moved on 27 December 2026 | Done | It only copies the colors, fonts and tram drawings into the site |
-| Site pictures, `site/render.py` | Python, drives Chrome on a Mac | Move to JavaScript | It could then run in CI, and each page could get its own link-preview picture |
-| Tram, `models/tram_car/build.py` | Python, standard library | Not decided | The tram's shape is defined twice, in this build and in the 3D viewer's JavaScript. A move could leave one definition |
-| Font, `fonts/northbrae/` | Python with `fonttools`, `shapely` and `numpy` | Stays in Python. The owner decided this on 27 December 2026 | `fonttools` is the standard tool for building a font, a rewrite risks changing every letter, and the font is no part of the website's build |
+| Build                                                                 | Now                                                                                                                                                                                                                                | Plan                                                                                          | Why                                                                                                                                         |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Website pages, `site/`                                                | SvelteKit, every page built to a plain file. Moved on 27 December 2026                                                                                                                                                             | Done                                                                                          | The pages are driven by data, and the Worker stays without code                                                                             |
+| Map data, `maps/network/fetch.py`                                     | Python, standard library                                                                                                                                                                                                           | Stays in Python                                                                               | It downloads large Census files and reads shapefiles. The browser never does that, and its output is committed                              |
+| Map tracing, `maps/network/build.py`                                  | Python, standard library, traces each route and writes the geometry files                                                                                                                                                          | Stays in Python                                                                               | Street lookup and the year slider need the traced lines, not the code that traces them                                                      |
+| Map drawing                                                           | Twice: `maps/network/build.py`, in Python with `fonttools`, still writes the SVG pictures, and the network map component in `site/src/lib/map/` draws the same from the geometry file. The component is on a development page only | The component alone, once the owner approves a map for the site. Then the Python drawing goes | One drawing for every page and for the browser                                                                                              |
+| Map measuring: how far a point is from a line, which lines a date has | Not written                                                                                                                                                                                                                        | JavaScript                                                                                    | Street lookup and the year slider run it in the browser                                                                                     |
+| Site assets, `site/assets.ts`                                         | TypeScript, part of the SvelteKit build. Moved on 27 December 2026                                                                                                                                                                 | Done                                                                                          | It only copies the colors, fonts and tram drawings into the site                                                                            |
+| Site pictures, `site/render.py`                                       | Python, drives Chrome on a Mac                                                                                                                                                                                                     | Move to JavaScript                                                                            | It could then run in CI, and each page could get its own link-preview picture                                                               |
+| Tram, `models/tram_car/build.py`                                      | Python, standard library                                                                                                                                                                                                           | Not decided                                                                                   | The tram's shape is defined twice, in this build and in the 3D viewer's JavaScript. A move could leave one definition                       |
+| Font, `fonts/northbrae/`                                              | Python with `fonttools`, `shapely` and `numpy`                                                                                                                                                                                     | Stays in Python. The owner decided this on 27 December 2026                                   | `fonttools` is the standard tool for building a font, a rewrite risks changing every letter, and the font is no part of the website's build |
 
 - **Move one build at a time,** as the feature that needs it comes up.
 - **The committed output is the test,** where a build writes data. A build moved to JavaScript must first write the same files the Python build wrote. The map drawing is the exception: its lettering changes from outlines to text, so the picture cannot match. Its test is that it draws every line in the geometry file.

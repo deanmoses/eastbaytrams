@@ -29,6 +29,7 @@ updates:
                   - postcss-html
                   - prettier*
                   - knip
+                  - markdownlint-cli2
                   - svelte-check
                   - globals
                   - jiti

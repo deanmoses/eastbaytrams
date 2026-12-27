@@ -26,6 +26,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `static/robots.txt`, `static/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
 - `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
 - `assets.ts` — the part of the build that copies shared assets from the rest of the repo into `static/built/` and `src/built/`.
+- `check-docs.ts` — a check of the whole repo's docs, not of the site: every file and npm script a doc names is there. It is here because `site/` is the repo's one Node project. `scripts/lint.sh` runs it.
 - `tsconfig.json`, `src/maps.d.ts` — what the type check reads, and which type each map data file has.
 - `svelte-options.ts` — the Svelte compiler's options, in a file of their own so that the build and the lint read the same ones.
 - `eslint.config.ts`, `prettier.config.ts`, `stylelint.config.ts`, `knip.jsonc` — the lint's config. "The lint" below.
@@ -51,7 +52,7 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 - `npm run quality` — format, lint, type check and tests in one, to run before a commit. It does not build: `scripts/check.sh` does.
 - `npm test` — the tests of the code in `src/`, run by Node's own test runner.
 
-`scripts/check.sh` runs the lint, the type check, the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
+`scripts/check.sh` runs the repo's lint, then this lint, the type check, the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
 
 `assets.ts` runs at the start of every build and when the dev server starts. Git ignores what it writes. It writes `colors.css` into `src/built/`, for the build to bundle, and the rest into `static/built/`, to be published as they are:
 
@@ -77,7 +78,7 @@ Run `python3 site/render.py` after changing a page in `art/`, a color, the font 
 - **The lint asks for these of the code,** and a session meets them most often: a condition is a boolean, so write `label.under === true` or `text !== ''`, not the bare value; a value of unknown shape, such as parsed JSON, is narrowed by a check, never by `as`; a regular expression has the `v` flag.
 - **Stylelint** checks CSS in `.css`, `.html` and `.svelte` files against stylelint-config-standard. It refuses a color written out as hex, by name or by a function such as `rgb()`, which is the first rule of "Rules" below, a length written into `font` or `font-size`, and a `:hover` style outside `@media (hover: hover)`; `.claude/rules/svelte.md` explains both. A comment that turns a rule off for one line names the rule and says why after `--`.
 - **knip** fails on a file nothing imports, an export nothing uses and a package nothing needs.
-- **Not linted:** anything outside `site/`. The Python, the shell scripts, the workflows and the repo's other Markdown have no lint.
+- **The rest of the repo has a lint of its own,** `scripts/lint.sh`, which the root `CLAUDE.md` describes. It formats this folder's Markdown too.
 
 ## Dependency updates
 
@@ -157,4 +158,4 @@ The site is served by a Cloudflare Worker named `eastbaytrams-site`, in the camp
 
 ## Looking at it
 
-Start the `site` server from `.claude/launch.json`, which runs the dev server, and open `/`. Check it at phone width as well as on a wide screen. Before a push that changes the front page, compare it with the live one. After a push, look at https://eastbaytrams.org itself.
+Start the `site` server from `.claude/launch.json`, which runs the dev server, and open `/`. Check it at phone width as well as on a wide screen. Before a push that changes the front page, compare it with the live one. After a push, look at <https://eastbaytrams.org> itself.
