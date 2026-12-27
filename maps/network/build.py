@@ -49,6 +49,10 @@ TWIN_FROM, TWIN_TO, TWIN_SHARE = 5, 45, 0.6
 # One junction: the Census draws a big junction as several points joined by short links. Two points joined by a
 # link no longer than MERGE, in metres, count as one junction, so long as no junction grows wider than WIDEST.
 MERGE, WIDEST = 35, 45
+# A stretch's own points within this many metres of a junction that was moved are left out.
+SETTLE = 25
+# Two pieces of one street whose ends come this close, in metres, are one street: the ends are one junction.
+TOUCH = 20
 
 M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
@@ -236,6 +240,21 @@ def one_junction(streets, touched):
             length = sum(metres(p, q) for p, q in itertools.pairwise(points))
             if a != b and length <= MERGE:
                 short.append((length, a, b))
+        # Two pieces of one street that all but touch, as where one roadway of a divided street was left out
+        # and the other carries on a few metres to the side, are joined the same way.
+        piece = {}
+        for a, b, _ in stretches:
+            piece.setdefault(a, [a])
+            piece.setdefault(b, [b])
+            if piece[a] is not piece[b]:
+                piece[a] += piece[b]
+                for node in piece[a]:
+                    piece[node] = piece[a]
+        nodes = sorted(piece)
+        for i, a in enumerate(nodes):
+            for b in nodes[i + 1 :]:
+                if piece[a] is not piece[b] and metres(at[a], at[b]) <= TOUCH:
+                    short.append((metres(at[a], at[b]), a, b))
     group = {node: [node] for node in at}
     for _, a, b in sorted(short):
         if group[a] is not group[b] and all(metres(at[p], at[q]) <= WIDEST for p in group[a] for q in group[b]):
@@ -243,6 +262,51 @@ def one_junction(streets, touched):
             for node in group[a]:
                 group[node] = group[a]
     return {node: min(members, key=lambda n: (-len(touched[n]), n)) for node, members in group.items()}, at
+
+
+def crossings(streets, one, at):
+    """Where each junction is: a dict from a junction's id to its place.
+
+    A junction of one point is at that point. One made of several is put where the streets through it cross:
+    the place nearest to every street's own line, each taken from where the street comes in and the way it is
+    heading there. Put at any one of its points, it would pull the other streets to the side as they pass.
+    Where that place falls outside the junction's own points, the middle of them is used.
+    """
+    members, arms = {}, {}
+    for node, junction in one.items():
+        members.setdefault(junction, []).append(node)
+    for stretches in streets.values():
+        for a, b, points in stretches:
+            if one[a] == one[b]:
+                continue
+            for node, line in ((a, points), (b, points[::-1])):
+                if len(members[one[node]]) > 1:
+                    # The heading is taken to a point a little way off, since the last few metres often bend.
+                    far = next((p for p in line[1:] if metres(line[0], p) >= SETTLE), line[-1])
+                    arms.setdefault(one[node], []).append((xy_m(line[0]), xy_m(far)))
+    where = {}
+    for junction, nodes in members.items():
+        where[junction] = at[junction]
+        if len(nodes) == 1:
+            continue
+        middle = [sum(xy_m(at[n])[i] for n in nodes) / len(nodes) for i in (0, 1)]
+        # Least squares: the point with the smallest sum of squared distances to the lines, held a little
+        # to the middle of the junction's points so that streets side by side still give an answer.
+        sxx, sxy, syy, bx, by = 0.05, 0.0, 0.05, 0.05 * middle[0], 0.05 * middle[1]
+        for (px, py), (qx, qy) in arms.get(junction, []):
+            length = math.hypot(qx - px, qy - py)
+            if not length:
+                continue
+            nx, ny = -(qy - py) / length, (qx - px) / length
+            along = nx * px + ny * py
+            sxx, sxy, syy, bx, by = sxx + nx * nx, sxy + nx * ny, syy + ny * ny, bx + nx * along, by + ny * along
+        det = sxx * syy - sxy * sxy
+        x, y = (syy * bx - sxy * by) / det, (sxx * by - sxy * bx) / det
+        # Streets that meet at a narrow angle cross far from where the Census has them meet: keep to the middle.
+        if math.hypot(x - middle[0], y - middle[1]) > max(math.dist(middle, xy_m(at[n])) for n in nodes):
+            x, y = middle
+        where[junction] = (round(x / (M_SQUASH * M_PER_DEG), 6), round(y / M_PER_DEG, 6))
+    return where
 
 
 class Streets:
@@ -256,14 +320,24 @@ class Streets:
         crossed = {node for node, names in touched.items() if len(names) > 1}
         kept = {name: one_roadway(stretches, crossed) for name, stretches in data.items()}
         one, at = one_junction(kept, touched)
-        self.where = {junction: at[junction] for junction in set(one.values())}
+        self.where = crossings(kept, one, at)
         for name, stretches in kept.items():
             links = self.links.setdefault(name, {})
             for a, b, points in stretches:
                 if one[a] == one[b]:
                     continue  # a link inside one junction
-                points = [list(self.where[one[a]])] + points[1:-1] + [list(self.where[one[b]])]
                 a, b = one[a], one[b]
+                # The stretch is drawn to where its junctions are. Its own points close to an end that moved
+                # are left out, or the line would jog on its way in.
+                inner = [
+                    p
+                    for p in points[1:-1]
+                    if all(
+                        metres(end, self.where[node]) < 1 or min(metres(p, end), metres(p, self.where[node])) > SETTLE
+                        for end, node in ((points[0], a), (points[-1], b))
+                    )
+                ]
+                points = [list(self.where[a])] + inner + [list(self.where[b])]
                 length = sum(metres(p, q) for p, q in itertools.pairwise(points))
                 links.setdefault(a, []).append((b, length, points))
                 links.setdefault(b, []).append((a, length, points[::-1]))
