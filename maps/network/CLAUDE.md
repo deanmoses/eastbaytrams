@@ -18,7 +18,7 @@ Neither is on the website yet: the owner has not approved one for the site, and 
 - `labels.json`, `labels-1916.json` — one per picture: the lettering and title plate, and also which `layer` of `network.json` the picture is drawn from, the `frame` of the world it shows, its `width` and the file it is written `out` to. Written by hand.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `suspects-accepted.json` — the shape faults in `data/network.geojson` that are known and let stand, each with a reason. Written by hand. "Shape faults" below.
-- `check_dates.py` — checks every opening and closing date of `network.json` against the research. Standard library only. "Dates against the research" below.
+- `check_dates.py` — checks every opening and closing date of `network.json` against the claim it rests on. Standard library only. "Dates against the research" below.
 - `data/streets.json`, `data/water.json`, `data/towns.json` — built by `fetch.py`: the streets the lines are traced along, the water, and today's limits of the 11 cities the network ran in, from the Census Bureau's file of places. `TOWNS` in `fetch.py` lists the cities. Never edit them by hand.
 - `build.py` — traces every route along the streets, writes the geometry files and draws the pictures. Needs `fonttools`, pinned in `requirements.txt`.
 - `data/network.geojson`, `data/routes.geojson`, `data/track-1916.geojson` — the geometry files, built by `build.py`: the layers joined, and one for each layer. Never edit them by hand. `docs/history-pages.md` plans for the website's map, street lookup and year slider to read them, so their shape is a contract: change it with care.
@@ -45,6 +45,7 @@ A route has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern
 - **`opened` and `closed`** list the dates known for a line, one entry for each `part` of it and each source worth keeping. They came from `docs/research/line-dates.md` on 27 December 2026; `docs/research/line-dates-evidence.md` has every source's row, and is where to look before changing one.
     - **`date`** is a year, a year and month, or a day: `1905`, `1909-03`, `1891-05-12`. **`when`** qualifies it: `by` for no later than, `after` for no earlier than, `about`. Without `when` the source gives that date outright.
     - **`as`**, on an opening, is `horse`, `cable`, `steam` or `electric`. A street that had horse cars and then electric ones has an entry for each. **`from`** on the later one names what it replaced, so `"as": "electric", "from": "horse"` is a change of cars on rails already there, not new track. The route pages session asked for it on 27 December 2026, to stop telling a change by matching the words of `part`. The build refuses a `from` with no earlier opening of that kind on the line. The two entries' `part` need not match: Telegraph Avenue had horse cars only as far as 36th Street.
+    - **`claim`** is the id of the claim the date rests on, in `docs/research/claims.json`. "Dates against the research" below.
     - **`source`** is an id from `sources.json`, **`url`** the issue or page it was read in where the source is a run of them, and **`note`** what else the research found: the other dates sources give, or that a paper was read only as a snippet.
     - **`streets`** lists the streets the date holds for from end to end, as this line rides them. The build copies an entry onto those stretches in `data/network.geojson`. Leave it out when the date covers only part of a street, as most do: then the entry says so in `part` and stays in `network.json`.
     - **A closing in the 1930s mostly rests on the 1932 list alone.** The research found the Railroad Commission's leave for most, a few weeks before, but the last day in a source of the time for only four. The notes say which.
@@ -52,14 +53,14 @@ A route has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern
 
 ## Dates against the research
 
-`check_dates.py` looks, for each of a line's `opened` and `closed` dates, for a row of `docs/research/line-dates-evidence.md` that gives the same date, names a street or place of the entry, and cites the same source. `scripts/lint.sh` runs it, so a push with a date that has no row is refused. It was added on 27 December 2026, after the owner agreed to a check that the data matches the research.
+Every `opened` and `closed` entry has a `claim`, the id of an entry in `docs/research/claims.json`: what one source says about that event, in its own words, with how and when it was read. `docs/research/CLAUDE.md` says how a claim is written. The owner agreed to this on 27 December 2026.
 
-- **When it fails,** the date was miscopied, cites the wrong source, or the research changed. Run `python3 check_dates.py --rows` to see the row found for every date, then correct the data or the research, whichever is wrong.
-- **It is loose.** It reads rows as text, so it shows the research gives this date from this source for a street of this name, not that the row is about this line. With every date moved by a day, a month or a year, it caught 170 of 201.
-- **`KNOWN`,** at the top of the script, lists the 15 dates that match no row for a reason, with the reason: the last cars of November 1948, which the research rows date by the first day of buses; and rows headed by a route's number or a train's letter where the data names streets. Add to it only when the research does support the date.
-- **`CITED_AS`** says how the research writes each source the data cites by id. A new source id needs a line there.
-- **Its first run found one fault:** the closings of June 1948 on routes 10, 11 and 12 cited the Railroad Commission's decision of 25 May, which allows the change and gives no day. They now cite the announcement in _The Western Railroader_.
-- **Not done:** the data does not hold a source's own words. The research mostly records what a source says in its own summary, not a quotation, so storing quotations means reading the sources again.
+- **`check_dates.py`** holds the two together, and `scripts/lint.sh` runs it, so a push is refused when a date has no claim, or its `date`, `when`, `as`, `from`, `source` or `url` differ from its claim's. It also checks each claim's form, and that its words are in `docs/research/line-dates-evidence.md`.
+- **To change a date,** change the claim first, from the source, then the entry. One claim may serve several entries: a track line and the routes that ran on it share theirs.
+- **`part`, `streets` and `note` are the entry's own.** `note` says what else the research found; the claim's `remark` is about the source's words.
+- **The check shows the data says what the claim says.** It cannot show the claim's words are the source's: only reading the source does.
+- **It replaced a looser check** the same day, which matched a date to a row of the evidence by its text and caught 170 of 201 dates moved on purpose. That one found the June 1948 closings of routes 10, 11 and 12 citing a decision that gives no day. Reading the sources for their words then found three dates saying more than their source: route 10's horse cars of 1875, now "after 1875"; the Leona line's first electric run, "scheduled for" 6 June 1896, now "about"; and the Hollis Street closing, whose announcement does not name the street.
+- **What is not known is in `docs/research/open-questions.md`.** A doubt written into a line's `note` or `caveat` should have a question there.
 
 ## Shape faults
 

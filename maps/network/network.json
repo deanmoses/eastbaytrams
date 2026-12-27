@@ -137,12 +137,12 @@
         "kind": "tram",
         "company": "Oakland Traction",
         "opened": [
-          {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1886-11-19", "as": "cable", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Cable_Railway"},
-          {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1899", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled."}
+          {"part": "San Pablo Avenue, from Oakland to Emeryville", "claim": "wikipedia-1886-11-19-opened", "date": "1886-11-19", "as": "cable", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Cable_Railway"},
+          {"part": "San Pablo Avenue, from Oakland to Emeryville", "claim": "hanson-1959-03-1899-opened", "date": "1899", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled."}
         ],
         "closed": [
-          {"part": "north of Ashby Avenue", "date": "1933-11-07", "source": "richmond-record-herald", "url": "https://archive.org/details/cric_006542", "note": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."},
-          {"part": "San Pablo Avenue south of Ashby Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
+          {"part": "north of Ashby Avenue", "claim": "richmond-record-herald-1933-11-07-closed", "date": "1933-11-07", "source": "richmond-record-herald", "url": "https://archive.org/details/cric_006542", "note": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."},
+          {"part": "San Pablo Avenue south of Ashby Avenue", "claim": "western-railroader-news-1948-11-27-closed", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
         ],
         "goes on at": ["Central Ave"],
         "runs": [
@@ -161,12 +161,12 @@
         "company": "Oakland Traction",
         "note": "Grove Street is today's Martin Luther King Jr Way.",
         "opened": [
-          {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."},
-          {"part": "Grove Street north of University Avenue, and The Alameda", "date": "1908-03-15", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1908-03-15"}
+          {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "claim": "oakland-tribune-1891-05-12-opened", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."},
+          {"part": "Grove Street north of University Avenue, and The Alameda", "claim": "oakland-tribune-1908-03-15-opened", "date": "1908-03-15", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1908-03-15"}
         ],
         "closed": [
-          {"part": "Grove Street south of University Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. Routes 3 and 5 were joined early in 1946 as the Telegraph and Grove line."},
-          {"part": "Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7", "date": "1948-06-20", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."}
+          {"part": "Grove Street south of University Avenue", "claim": "western-railroader-news-1948-11-27-closed-2", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. Routes 3 and 5 were joined early in 1946 as the Telegraph and Grove line."},
+          {"part": "Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7", "claim": "western-railroader-news-1948-06-20-closed", "date": "1948-06-20", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."}
         ],
         "runs": [
           {
@@ -184,11 +184,11 @@
         "company": "Oakland Traction",
         "note": "The 1916 map marks the end of track on Arlington Avenue near Amherst. It also shows a branch north of Marin Avenue to an end of track three blocks past Solano Avenue; whether that is on The Alameda or Colusa Avenue was not made out, so it is not drawn.",
         "opened": [
-          {"part": "Grove Street north of University Avenue, and The Alameda", "date": "1908-03-15", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1908-03-15"},
-          {"part": "Arlington Avenue", "date": "1912-06", "when": "about", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-06-23", "streets": ["Arlington Ave"], "note": "Track laying began in the week of 26 May 1912, and the line was 'now in operation' on 23 June."}
+          {"part": "Grove Street north of University Avenue, and The Alameda", "claim": "oakland-tribune-1908-03-15-opened", "date": "1908-03-15", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1908-03-15"},
+          {"part": "Arlington Avenue", "claim": "oakland-tribune-1912-06-opened", "date": "1912-06", "when": "about", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-06-23", "streets": ["Arlington Ave"], "note": "Track laying began in the week of 26 May 1912, and the line was 'now in operation' on 23 June."}
         ],
         "closed": [
-          {"part": "Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7", "date": "1948-06-20", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "streets": ["The Alameda", "Marin Ave", "Arlington Ave"], "note": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."}
+          {"part": "Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7", "claim": "western-railroader-news-1948-06-20-closed", "date": "1948-06-20", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "streets": ["The Alameda", "Marin Ave", "Arlington Ave"], "note": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."}
         ],
         "runs": [
           {
@@ -223,10 +223,10 @@
         "company": "Oakland Traction",
         "note": "On the 1911 map the Key Route's trains cover Shattuck Avenue here and tram track could not be told apart.",
         "opened": [
-          {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."}
+          {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "claim": "oakland-tribune-1891-05-12-opened", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."}
         ],
         "closed": [
-          {"part": "Shattuck Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
+          {"part": "Shattuck Avenue", "claim": "western-railroader-news-1948-11-27-closed-3", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
         ],
         "runs": [
           {
@@ -244,11 +244,11 @@
         "company": "Oakland Traction",
         "note": "The 1911 map brings the line along Hearst Avenue from Shattuck. The 1916 map marks the end of track at Regal Road.",
         "opened": [
-          {"part": "Hearst Avenue and Euclid Avenue to Hilgard Avenue", "date": "1902-12-27", "when": "after", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1902-12-27", "note": "'About to be built' on that day, and in service by June 1906. The first day was not found."},
-          {"part": "Euclid Avenue, from Rose Street to Regal Road", "date": "1912-12-01", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-03"}
+          {"part": "Hearst Avenue and Euclid Avenue to Hilgard Avenue", "claim": "oakland-tribune-1902-12-27-opened", "date": "1902-12-27", "when": "after", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1902-12-27", "note": "'About to be built' on that day, and in service by June 1906. The first day was not found."},
+          {"part": "Euclid Avenue, from Rose Street to Regal Road", "claim": "oakland-tribune-1912-12-01-opened", "date": "1912-12-01", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-03"}
         ],
         "closed": [
-          {"part": "Hearst Avenue and Euclid Avenue, as route 7", "date": "1948-06-20", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "streets": ["Euclid Ave"], "note": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June. A photo caption gives 26 June for Euclid Avenue."}
+          {"part": "Hearst Avenue and Euclid Avenue, as route 7", "claim": "western-railroader-news-1948-06-20-closed-2", "date": "1948-06-20", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "streets": ["Euclid Ave"], "note": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June. A photo caption gives 26 June for Euclid Avenue."}
         ],
         "runs": [
           {
@@ -268,7 +268,7 @@
         "note": "The 1916 map marks the end of track where Arch Street meets Spruce. It draws track on Oxford Street north from Hearst Avenue, lettered, and on Spruce Street, lettered, from the end of track south to about Cedar Street, the two side by side for some three blocks. The cross street that joins them could not be made out: Rose Street is where the Oxford Street track starts, and is the second reading's choice too. Until 27 December 2026 this line was drawn on Spruce Street all the way from Hearst Avenue, which the map does not show.",
         "caveat": "A map of 1916 shows the track on Oxford Street and on Spruce Street, but not clearly which cross street joined them. It is drawn on Rose Street, on a best reading.",
         "opened": [
-          {"part": "Oxford Street and the Spruce Street loop", "date": "1900-06", "when": "about", "as": "electric", "source": "hanson-1959-03", "note": "June or July 1900. No source of the time confirms it."}
+          {"part": "Oxford Street and the Spruce Street loop", "claim": "hanson-1959-03-1900-06-opened", "date": "1900-06", "when": "about", "as": "electric", "source": "hanson-1959-03", "note": "June or July 1900. No source of the time confirms it."}
         ],
         "runs": [
           {
@@ -287,11 +287,11 @@
         "company": "Oakland Traction",
         "note": "The 1916 map marks the end of track at Third Street.",
         "opened": [
-          {"part": "University Avenue to West Berkeley", "date": "1891-05", "as": "horse", "source": "mshhig"},
-          {"part": "University Avenue to West Berkeley", "date": "1903-05-07", "when": "by", "as": "electric", "from": "horse", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1903-05-08"}
+          {"part": "University Avenue to West Berkeley", "claim": "mshhig-1891-05-opened", "date": "1891-05", "as": "horse", "source": "mshhig"},
+          {"part": "University Avenue to West Berkeley", "claim": "oakland-tribune-1903-05-07-opened", "date": "1903-05-07", "when": "by", "as": "electric", "from": "horse", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1903-05-08"}
         ],
         "closed": [
-          {"part": "University Avenue, from Oxford Street to Third Street", "date": "1937-02-01", "source": "tundria-1932", "note": "A Railroad Commission decision of 4 January 1937 allows it between Grove and Third streets, read as a snippet. The last day was not found in a source of the time."}
+          {"part": "University Avenue, from Oxford Street to Third Street", "claim": "tundria-1932-1937-02-01-closed", "date": "1937-02-01", "source": "tundria-1932", "note": "A Railroad Commission decision of 4 January 1937 allows it between Grove and Third streets, read as a snippet. The last day was not found in a source of the time."}
         ],
         "runs": [
           {
@@ -308,10 +308,10 @@
         "kind": "tram",
         "company": "Oakland Traction",
         "opened": [
-          {"part": "the whole line", "date": "1909-02-25", "as": "electric", "source": "mshhig", "streets": ["6th St", "Dwight Way"], "note": "'New' in the Oakland Tribune of 14 March 1909, which on 21 February had the work held up by rain."}
+          {"part": "the whole line", "claim": "mshhig-1909-02-25-opened", "date": "1909-02-25", "as": "electric", "source": "mshhig", "streets": ["6th St", "Dwight Way"], "note": "'New' in the Oakland Tribune of 14 March 1909, which on 21 February had the work held up by rain."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1938-02-01", "source": "tundria-1932", "streets": ["6th St", "Dwight Way"], "note": "A Railroad Commission decision of 10 January 1938 allows it, read as a snippet. The last day was not found in a source of the time."}
+          {"part": "the whole line", "claim": "tundria-1932-1938-02-01-closed", "date": "1938-02-01", "source": "tundria-1932", "streets": ["6th St", "Dwight Way"], "note": "A Railroad Commission decision of 10 January 1938 allows it, read as a snippet. The last day was not found in a source of the time."}
         ],
         "runs": [
           {
@@ -330,8 +330,8 @@
         "company": "Oakland Traction",
         "note": "The 1911 map shows a jog round the west side of the campus; the streets are taken from the 1932 list.",
         "opened": [
-          {"part": "Oxford Street and the Spruce Street loop", "date": "1900-06", "when": "about", "as": "electric", "source": "hanson-1959-03", "note": "June or July 1900. No source of the time confirms it."},
-          {"part": "Bancroft Way to Berkeley station", "date": "1900-05-26", "as": "electric", "source": "hanson-1959-03"}
+          {"part": "Oxford Street and the Spruce Street loop", "claim": "hanson-1959-03-1900-06-opened", "date": "1900-06", "when": "about", "as": "electric", "source": "hanson-1959-03", "note": "June or July 1900. No source of the time confirms it."},
+          {"part": "Bancroft Way to Berkeley station", "claim": "hanson-1959-03-1900-05-26-opened", "date": "1900-05-26", "as": "electric", "source": "hanson-1959-03"}
         ],
         "runs": [
           {
@@ -351,11 +351,11 @@
         "kind": "tram",
         "company": "Oakland Traction",
         "opened": [
-          {"part": "Telegraph Avenue, to 36th Street", "date": "1869", "as": "horse", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Railroad_Company", "note": "To Temescal Creek in 1870 and the university in 1873."},
-          {"part": "Telegraph Avenue", "date": "1893-01-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "streets": ["Telegraph Ave"], "note": "The first paying car."}
+          {"part": "Telegraph Avenue, to 36th Street", "claim": "wikipedia-1869-opened", "date": "1869", "as": "horse", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Railroad_Company", "note": "To Temescal Creek in 1870 and the university in 1873."},
+          {"part": "Telegraph Avenue", "claim": "hanson-1959-03-1893-01-01-opened", "date": "1893-01-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "streets": ["Telegraph Ave"], "note": "The first paying car."}
         ],
         "closed": [
-          {"part": "Telegraph Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "streets": ["Telegraph Ave"], "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
+          {"part": "Telegraph Avenue", "claim": "western-railroader-news-1948-11-27-closed-4", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "streets": ["Telegraph Ave"], "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
         ],
         "runs": [
           {
@@ -372,10 +372,10 @@
         "kind": "tram",
         "company": "Oakland Traction",
         "opened": [
-          {"part": "College Avenue", "date": "1905-11-11", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1905-11-11", "note": "The first mention of a College Avenue car. The franchise was sold in May 1905."}
+          {"part": "College Avenue", "claim": "oakland-tribune-1905-11-11-opened", "date": "1905-11-11", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1905-11-11", "note": "The first mention of a College Avenue car. The franchise was sold in May 1905."}
         ],
         "closed": [
-          {"part": "College Avenue", "date": "1946-09-30", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1946-10_9_10", "streets": ["College Ave"]}
+          {"part": "College Avenue", "claim": "western-railroader-news-1946-09-30-closed", "date": "1946-09-30", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1946-10_9_10", "streets": ["College Ave"]}
         ],
         "runs": [
           {
@@ -458,7 +458,7 @@
         "note": "The 1911 map draws one red line from San Pablo Avenue to the Claremont Hotel, lettered Ashby near its west end, with a jog of about a block near College Avenue that is not drawn. The 1916 map shows track on it only from about Grove Street to Ellsworth Street and from College Avenue east to Claremont Avenue and Domingo Avenue; between Ellsworth Street and College Avenue, and west of Grove Street, no track could be made out on that soft scan, and Telegraph Avenue names Ashby Avenue only as a cross street. So the middle and the west end rest on the 1911 map alone. The second reading took the part east of College Avenue for Russell Street: it leaves College Avenue where Ashby Avenue does, one street after Russell.",
         "caveat": "A map of 1911 shows this line running on to the Claremont Hotel, with a jog of about a block near College Avenue. Neither is drawn. The middle of the line, between Ellsworth Street and College Avenue, rests on that map alone.",
         "opened": [
-          {"part": "Ashby Avenue", "date": "1909-03", "when": "about", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1909-03-14", "note": "Between 28 February, when it was 'soon to begin operation', and 13 March 1909. Nothing was found on the part east of College Avenue."}
+          {"part": "Ashby Avenue", "claim": "oakland-tribune-1909-03-opened", "date": "1909-03", "when": "about", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1909-03-14", "note": "Between 28 February, when it was 'soon to begin operation', and 13 March 1909. Nothing was found on the part east of College Avenue."}
         ],
         "runs": [
           {
@@ -475,11 +475,11 @@
         "kind": "tram",
         "company": "Oakland Traction",
         "opened": [
-          {"part": "Alcatraz Avenue, from Telegraph Avenue to Lorin", "date": "1892-12-21", "as": "electric", "source": "hanson-1959-03"},
-          {"part": "Alcatraz Avenue east to College Avenue", "date": "1906-10-02", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1906-10-02"}
+          {"part": "Alcatraz Avenue, from Telegraph Avenue to Lorin", "claim": "hanson-1959-03-1892-12-21-opened", "date": "1892-12-21", "as": "electric", "source": "hanson-1959-03"},
+          {"part": "Alcatraz Avenue east to College Avenue", "claim": "oakland-tribune-1906-10-02-opened", "date": "1906-10-02", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1906-10-02"}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1946-09-30", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1946-10_9_10", "streets": ["Alcatraz Ave"], "note": "As the K line."}
+          {"part": "the whole line", "claim": "western-railroader-news-1946-09-30-closed-2", "date": "1946-09-30", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1946-10_9_10", "streets": ["Alcatraz Ave"], "note": "As the K line."}
         ],
         "runs": [
           {
@@ -498,10 +498,10 @@
         "note": "The 1916 map marks an end of track well up Broadway Terrace; where exactly was not made out, and the line is stopped at Clarewood Drive as a guess.",
         "caveat": "A map of 1916 marks the end of the track well up Broadway Terrace, but not clearly where. It is drawn to Clarewood Drive, on a best reading.",
         "opened": [
-          {"part": "Broadway Terrace", "date": "1907", "as": "electric", "source": "chicagorailfan", "note": "A franchise was published on 24 December 1907."}
+          {"part": "Broadway Terrace", "claim": "chicagorailfan-1907-opened", "date": "1907", "as": "electric", "source": "chicagorailfan", "note": "A franchise was published on 24 December 1907."}
         ],
         "closed": [
-          {"part": "Broadway Terrace", "date": "1928-01-29", "source": "chicagorailfan", "streets": ["Broadway Ter"], "note": "The Railroad Commission's index for 1927-28 lists a 90-day suspension and then a closing of the 'Rockridge' line."}
+          {"part": "Broadway Terrace", "claim": "chicagorailfan-1928-01-29-closed", "date": "1928-01-29", "source": "chicagorailfan", "streets": ["Broadway Ter"], "note": "The Railroad Commission's index for 1927-28 lists a 90-day suspension and then a closing of the 'Rockridge' line."}
         ],
         "goes on at": ["Clarewood Dr"],
         "runs": [
@@ -521,13 +521,13 @@
         "company": "Oakland Traction",
         "note": "The streets beyond Piedmont Avenue are those assumed for route 10 in the routes layer.",
         "opened": [
-          {"part": "Piedmont Avenue", "date": "1876", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "1879 by other sources."},
-          {"part": "Piedmont Avenue", "date": "1892-08-03", "as": "cable", "from": "horse", "source": "hanson-1959-02"},
-          {"part": "Piedmont Avenue", "date": "1895", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "Spring 1895 by this source; June 1895 by History of Piedmont."},
-          {"part": "Pleasant Valley Avenue to Highland Avenue", "date": "1904", "as": "electric", "source": "history-of-piedmont"}
+          {"part": "Piedmont Avenue", "claim": "history-of-piedmont-1876-opened", "date": "1876", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "1879 by other sources."},
+          {"part": "Piedmont Avenue", "claim": "hanson-1959-02-1892-08-03-opened", "date": "1892-08-03", "as": "cable", "from": "horse", "source": "hanson-1959-02"},
+          {"part": "Piedmont Avenue", "claim": "hanson-1959-03-1895-opened", "date": "1895", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "Spring 1895 by this source; June 1895 by History of Piedmont."},
+          {"part": "Pleasant Valley Avenue to Highland Avenue", "claim": "history-of-piedmont-1904-opened", "date": "1904", "as": "electric", "source": "history-of-piedmont"}
         ],
         "closed": [
-          {"part": "Piedmont Avenue to Piedmont", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."}
+          {"part": "Piedmont Avenue to Piedmont", "claim": "western-railroader-news-1948-06-closed", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."}
         ],
         "runs": [
           {
@@ -545,12 +545,12 @@
         "company": "Oakland Traction",
         "note": "The 1916 map names Linda Avenue as the link to Piedmont Avenue. South of Oakland Avenue the streets are from the 1932 list.",
         "opened": [
-          {"part": "Oakland Avenue", "date": "1890-08-01", "as": "cable", "source": "localwiki", "url": "https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company", "note": "17 or 20 August 1890 by other sources."},
-          {"part": "Oakland Avenue", "date": "1896-06-11", "as": "electric", "from": "cable", "source": "hanson-1959-03"},
-          {"part": "the link along Linda Avenue", "date": "1904", "as": "electric", "source": "history-of-piedmont", "streets": ["Linda Ave"], "note": "The upper end of Oakland Avenue closed the same year."}
+          {"part": "Oakland Avenue", "claim": "localwiki-1890-08-01-opened", "date": "1890-08-01", "as": "cable", "source": "localwiki", "url": "https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company", "note": "17 or 20 August 1890 by other sources."},
+          {"part": "Oakland Avenue", "claim": "hanson-1959-03-1896-06-11-opened", "date": "1896-06-11", "as": "electric", "from": "cable", "source": "hanson-1959-03"},
+          {"part": "the link along Linda Avenue", "claim": "history-of-piedmont-1904-opened-2", "date": "1904", "as": "electric", "source": "history-of-piedmont", "streets": ["Linda Ave"], "note": "The upper end of Oakland Avenue closed the same year."}
         ],
         "closed": [
-          {"part": "Oakland Avenue and Linda Avenue", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."}
+          {"part": "Oakland Avenue and Linda Avenue", "claim": "western-railroader-news-1948-06-closed-2", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."}
         ],
         "runs": [
           {
@@ -569,10 +569,10 @@
         "company": "Oakland Traction",
         "note": "The 1911 map stops the line at the Piedmont boundary; Wildwood Avenue stands in for that.",
         "opened": [
-          {"part": "Grand Avenue", "date": "1905", "as": "electric", "source": "chicagorailfan", "note": "The only source found. It began as a shuttle from Wildwood Avenue."}
+          {"part": "Grand Avenue", "claim": "chicagorailfan-1905-opened", "date": "1905", "as": "electric", "source": "chicagorailfan", "note": "The only source found. It began as a shuttle from Wildwood Avenue."}
         ],
         "closed": [
-          {"part": "Grand Avenue", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June."}
+          {"part": "Grand Avenue", "claim": "western-railroader-news-1948-06-closed-3", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June."}
         ],
         "runs": [
           {
@@ -590,10 +590,10 @@
         "company": "Oakland Traction",
         "note": "The far end is from the 1932 list.",
         "opened": [
-          {"part": "Lakeshore Avenue", "date": "1904", "as": "electric", "source": "chicagorailfan", "note": "The only source found."}
+          {"part": "Lakeshore Avenue", "claim": "chicagorailfan-1904-opened", "date": "1904", "as": "electric", "source": "chicagorailfan", "note": "The only source found."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["Lakeshore Ave"], "note": "The last cars ran that Saturday evening."}
+          {"part": "the whole line", "claim": "western-railroader-news-1948-03-27-closed", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["Lakeshore Ave"], "note": "The last cars ran that Saturday evening."}
         ],
         "runs": [
           {
@@ -610,10 +610,10 @@
         "kind": "tram",
         "company": "Oakland Traction",
         "opened": [
-          {"part": "Park Boulevard", "date": "1896-07-04", "as": "electric", "source": "hanson-1959-03", "note": "1893 by Oakland LocalWiki and 1895 by chicagorailfan. The outer end closed in 1898."}
+          {"part": "Park Boulevard", "claim": "hanson-1959-03-1896-07-04-opened", "date": "1896-07-04", "as": "electric", "source": "hanson-1959-03", "note": "1893 by Oakland LocalWiki and 1895 by chicagorailfan. The outer end closed in 1898."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["Park Blvd"], "note": "The last cars ran that Saturday evening."}
+          {"part": "the whole line", "claim": "western-railroader-news-1948-03-27-closed", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["Park Blvd"], "note": "The last cars ran that Saturday evening."}
         ],
         "goes on at": ["the Leimert bridge"],
         "runs": [
@@ -632,15 +632,15 @@
         "company": "Oakland Traction",
         "note": "The 1911 map shows lines west from Broadway on 8th, 12th, 14th and 16th streets. Their west ends are from the 1932 list and are approximate.",
         "opened": [
-          {"part": "West 8th Street", "date": "1893-03-11", "as": "electric", "source": "hanson-1959-02", "note": "1892 by chicagorailfan. On to Pine and 7th streets in March 1898."},
-          {"part": "West 12th Street and Wood Street", "date": "1893-07-19", "as": "electric", "source": "hanson-1959-02", "note": "Wood Street to the 16th Street station after March 1898."},
-          {"part": "West 14th Street", "date": "1878", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses"},
-          {"part": "West 14th Street", "date": "1892-11-02", "as": "electric", "from": "horse", "source": "hanson-1959-02"},
-          {"part": "West 16th Street", "date": "1892-11", "as": "electric", "source": "hanson-1959-02", "note": "1893 by chicagorailfan."}
+          {"part": "West 8th Street", "claim": "hanson-1959-02-1893-03-11-opened", "date": "1893-03-11", "as": "electric", "source": "hanson-1959-02", "note": "1892 by chicagorailfan. On to Pine and 7th streets in March 1898."},
+          {"part": "West 12th Street and Wood Street", "claim": "hanson-1959-02-1893-07-19-opened", "date": "1893-07-19", "as": "electric", "source": "hanson-1959-02", "note": "Wood Street to the 16th Street station after March 1898."},
+          {"part": "West 14th Street", "claim": "history-of-piedmont-1878-opened", "date": "1878", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses"},
+          {"part": "West 14th Street", "claim": "hanson-1959-02-1892-11-02-opened", "date": "1892-11-02", "as": "electric", "from": "horse", "source": "hanson-1959-02"},
+          {"part": "West 16th Street", "claim": "hanson-1959-02-1892-11-opened", "date": "1892-11", "as": "electric", "source": "hanson-1959-02", "note": "1893 by chicagorailfan."}
         ],
         "closed": [
-          {"part": "West 8th Street and Pine Street", "date": "1936-02-12", "source": "chicagorailfan", "note": "A Railroad Commission decision of 27 December 1935 allows it, read as a snippet."},
-          {"part": "West 16th Street", "date": "1948-06-27", "source": "chicagorailfan", "note": "As the west end of route 12."}
+          {"part": "West 8th Street and Pine Street", "claim": "chicagorailfan-1936-02-12-closed", "date": "1936-02-12", "source": "chicagorailfan", "note": "A Railroad Commission decision of 27 December 1935 allows it, read as a snippet."},
+          {"part": "West 16th Street", "claim": "chicagorailfan-1948-06-27-closed", "date": "1948-06-27", "source": "chicagorailfan", "note": "As the west end of route 12."}
         ],
         "runs": [
           {
@@ -676,11 +676,11 @@
         "company": "Oakland Traction",
         "note": "The 1911 map shows a tram line from the Key Route shops by way of 24th Street; the streets are those of route 12 in the routes layer.",
         "opened": [
-          {"part": "Market Street, 24th Street, Adeline Street and Hollis Street", "date": "1881", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "On to Park Avenue in Emeryville in 1886."},
-          {"part": "Market Street, 24th Street, Adeline Street and Hollis Street", "date": "1893", "as": "electric", "from": "horse", "source": "chicagorailfan", "note": "Running under a new franchise by 23 September 1905."}
+          {"part": "Market Street, 24th Street, Adeline Street and Hollis Street", "claim": "history-of-piedmont-1881-opened", "date": "1881", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "On to Park Avenue in Emeryville in 1886."},
+          {"part": "Market Street, 24th Street, Adeline Street and Hollis Street", "claim": "chicagorailfan-1893-opened", "date": "1893", "as": "electric", "from": "horse", "source": "chicagorailfan", "note": "Running under a new franchise by 23 September 1905."}
         ],
         "closed": [
-          {"part": "Yerba Buena Avenue to Market Street", "date": "1935-10-20", "when": "about", "source": "east-bay-labor-journal", "url": "https://archive.org/details/csfst_000819", "streets": ["Yerba Buena Ave", "Adeline St"], "note": "'About' the 20th, in a paper of 4 October 1935. The 1932 list has 20 October."}
+          {"part": "Yerba Buena Avenue to Market Street", "claim": "east-bay-labor-journal-1935-10-20-closed", "date": "1935-10-20", "when": "about", "source": "east-bay-labor-journal", "url": "https://archive.org/details/csfst_000819", "streets": ["Yerba Buena Ave", "Adeline St"], "note": "'About' the 20th, in a paper of 4 October 1935. The 1932 list has 20 October. The words read are an announcement and do not name Hollis Street."}
         ],
         "runs": [
           {
@@ -699,17 +699,17 @@
         "company": "Oakland Traction",
         "note": "The streets are those of the 1932 list. The 1911 map shows lines on the same pattern and names East 12th, East 14th, East 16th and East 21st streets and Fruitvale Avenue on them, but at its scale the numbered avenues could not be told apart, so only the streets it names are marked as seen on it.",
         "opened": [
-          {"part": "East 16th Street, now Foothill Boulevard, to 55th Avenue", "date": "1912-12-27", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-27", "note": "Complete and running on the 27th, with a celebration on the 29th. On to Fleming Avenue by December 1926."},
-          {"part": "East 18th Street to 14th Avenue", "date": "1892-11-01", "as": "electric", "source": "hanson-1959-03"},
-          {"part": "East 21st Street to Fruitvale Avenue", "date": "1896-12", "as": "electric", "source": "hanson-1959-03", "streets": ["E 21st St", "25th Ave", "26th Ave", "E 27th St"]},
-          {"part": "8th Avenue", "date": "1896-12", "as": "electric", "source": "hanson-1959-03", "streets": ["8th Ave", "E 28th St"], "note": "1895 by chicagorailfan."},
-          {"part": "23rd Avenue", "date": "1893", "as": "electric", "source": "chicagorailfan"}
+          {"part": "East 16th Street, now Foothill Boulevard, to 55th Avenue", "claim": "oakland-tribune-1912-12-27-opened", "date": "1912-12-27", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-27", "note": "Complete and running on the 27th, with a celebration on the 29th. On to Fleming Avenue by December 1926."},
+          {"part": "East 18th Street to 14th Avenue", "claim": "hanson-1959-03-1892-11-01-opened", "date": "1892-11-01", "as": "electric", "source": "hanson-1959-03"},
+          {"part": "East 21st Street to Fruitvale Avenue", "claim": "hanson-1959-03-1896-12-opened", "date": "1896-12", "as": "electric", "source": "hanson-1959-03", "streets": ["E 21st St", "25th Ave", "26th Ave", "E 27th St"]},
+          {"part": "8th Avenue", "claim": "hanson-1959-03-1896-12-opened-2", "date": "1896-12", "as": "electric", "source": "hanson-1959-03", "streets": ["8th Ave", "E 28th St"], "note": "1895 by chicagorailfan."},
+          {"part": "23rd Avenue", "claim": "chicagorailfan-1893-opened-2", "date": "1893", "as": "electric", "source": "chicagorailfan"}
         ],
         "closed": [
-          {"part": "East 16th Street, now Foothill Boulevard", "date": "1938-07-31", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1938-07_1_9", "streets": ["Foothill Blvd"], "note": "Announced as the day buses took over."},
-          {"part": "East 18th Street to Fruitvale Avenue, as route 14", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["E 18th St", "E 21st St", "25th Ave", "26th Ave", "E 27th St"], "note": "The last cars ran that Saturday evening."},
-          {"part": "8th Avenue", "date": "1933-06-21", "source": "tundria-1932", "streets": ["8th Ave", "E 28th St"], "note": "The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."},
-          {"part": "23rd Avenue north of East 14th Street", "date": "1933-06-21", "source": "tundria-1932", "note": "The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."}
+          {"part": "East 16th Street, now Foothill Boulevard", "claim": "western-railroader-news-1938-07-31-closed", "date": "1938-07-31", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1938-07_1_9", "streets": ["Foothill Blvd"], "note": "Announced as the day buses took over."},
+          {"part": "East 18th Street to Fruitvale Avenue, as route 14", "claim": "western-railroader-news-1948-03-27-closed-2", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["E 18th St", "E 21st St", "25th Ave", "26th Ave", "E 27th St"], "note": "The last cars ran that Saturday evening."},
+          {"part": "8th Avenue", "claim": "tundria-1932-1933-06-21-closed", "date": "1933-06-21", "source": "tundria-1932", "streets": ["8th Ave", "E 28th St"], "note": "The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."},
+          {"part": "23rd Avenue north of East 14th Street", "claim": "tundria-1932-1933-06-21-closed-2", "date": "1933-06-21", "source": "tundria-1932", "note": "The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."}
         ],
         "goes on at": ["29th Ave", "55th Ave", "High St", "35th Ave", "Fruitvale Ave", "E 27th St", "13th Ave"],
         "runs": [
@@ -757,13 +757,13 @@
         "company": "Oakland Traction",
         "note": "The 1911 map names East 14th Street on the line as far as San Leandro and draws it on through Hayward. The end at A Street is the 1932 list's. The map also shows a branch to San Lorenzo, leaving the line between San Leandro and Hayward, and a short spur north from the car barn in Elmhurst; their streets were not made out, so neither is drawn.",
         "opened": [
-          {"part": "East 14th Street, from Hayward to 13th Avenue in East Oakland", "date": "1892-05-07", "as": "electric", "source": "hanson-1958", "streets": ["Mission Blvd"]},
-          {"part": "East 14th Street, from 13th Avenue into central Oakland", "date": "1893-03-29", "as": "electric", "source": "hanson-1958"}
+          {"part": "East 14th Street, from Hayward to 13th Avenue in East Oakland", "claim": "hanson-1958-1892-05-07-opened", "date": "1892-05-07", "as": "electric", "source": "hanson-1958", "streets": ["Mission Blvd"]},
+          {"part": "East 14th Street, from 13th Avenue into central Oakland", "claim": "hanson-1958-1893-03-29-opened", "date": "1893-03-29", "as": "electric", "source": "hanson-1958"}
         ],
         "closed": [
-          {"part": "San Leandro to Hayward", "date": "1935-03-10", "source": "east-bay-labor-journal", "url": "https://archive.org/details/csfst_000789", "streets": ["Mission Blvd"], "note": "Buses began that Sunday. Read as a search snippet."},
-          {"part": "East 14th Street in San Leandro, back to 105th Avenue", "date": "1937-02-01", "source": "hanson-1958", "note": "Cut back to Durant Avenue in 1936 first. A Railroad Commission decision of 18 January 1937 allows it, read as a snippet."},
-          {"part": "East 14th Street in Oakland", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th."}
+          {"part": "San Leandro to Hayward", "claim": "east-bay-labor-journal-1935-03-10-closed", "date": "1935-03-10", "source": "east-bay-labor-journal", "url": "https://archive.org/details/csfst_000789", "streets": ["Mission Blvd"], "note": "Buses began that Sunday. Read as a search snippet."},
+          {"part": "East 14th Street in San Leandro, back to 105th Avenue", "claim": "hanson-1958-1937-02-01-closed", "date": "1937-02-01", "source": "hanson-1958", "note": "Cut back to Durant Avenue in 1936 first. A Railroad Commission decision of 18 January 1937 allows it, read as a snippet."},
+          {"part": "East 14th Street in Oakland", "claim": "western-railroader-news-1948-11-27-closed-5", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th."}
         ],
         "goes on at": ["29th Ave"],
         "runs": [
@@ -784,11 +784,11 @@
         "company": "Oakland Traction",
         "note": "The 1911 map names Fruitvale Avenue on the line. Its ends are the 1932 list's.",
         "opened": [
-          {"part": "Fruitvale Avenue", "date": "1891", "as": "horse", "source": "localwiki", "url": "https://localwiki.org/oakland/Highland_Park_Fruit_Vale_Railroad", "note": "1882 by chicagorailfan."},
-          {"part": "Fruitvale Avenue", "date": "1893-04-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "streets": ["Fruitvale Ave"]}
+          {"part": "Fruitvale Avenue", "claim": "localwiki-1891-opened", "date": "1891", "as": "horse", "source": "localwiki", "url": "https://localwiki.org/oakland/Highland_Park_Fruit_Vale_Railroad", "note": "1882 by chicagorailfan."},
+          {"part": "Fruitvale Avenue", "claim": "hanson-1959-03-1893-04-01-opened", "date": "1893-04-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "streets": ["Fruitvale Ave"]}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1937-03-01", "source": "tundria-1932", "streets": ["Fruitvale Ave"], "note": "A Railroad Commission decision of 11 January 1937 allows it, read as a snippet. The last day was not found in a source of the time."}
+          {"part": "the whole line", "claim": "tundria-1932-1937-03-01-closed", "date": "1937-03-01", "source": "tundria-1932", "streets": ["Fruitvale Ave"], "note": "A Railroad Commission decision of 11 January 1937 allows it, read as a snippet. The last day was not found in a source of the time."}
         ],
         "runs": [
           {
@@ -806,10 +806,10 @@
         "company": "Oakland Traction",
         "note": "The 1911 map shows a line north from East 14th Street, east of Fruitvale Avenue, to a street it names Idaho. It is taken to be the 38th Avenue of the 1932 list. Further east the map shows the California Railway running from the shore up to Leona Heights; its streets were not made out and it is not drawn.",
         "opened": [
-          {"part": "38th Avenue", "date": "1907", "as": "electric", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "The only source found."}
+          {"part": "38th Avenue", "claim": "chicagorailfan-1907-opened-2", "date": "1907", "as": "electric", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "The only source found."}
         ],
         "closed": [
-          {"part": "38th Avenue", "date": "1946-03-30", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "31 March 1946 by Wikipedia."}
+          {"part": "38th Avenue", "claim": "chicagorailfan-1946-03-30-closed", "date": "1946-03-30", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "31 March 1946 by Wikipedia."}
         ],
         "runs": [
           {
@@ -828,10 +828,10 @@
         "company": "Oakland Traction",
         "note": "The 1911 map names the line Park Avenue in Oakland and Park Street in Alameda. The streets in Oakland are those assumed for route 9 in the routes layer.",
         "opened": [
-          {"part": "Park Street", "date": "1893-05-07", "as": "electric", "source": "hanson-1959-03", "streets": ["Park St"], "note": "A trial ran the day before."}
+          {"part": "Park Street", "claim": "hanson-1959-03-1893-05-07-opened", "date": "1893-05-07", "as": "electric", "source": "hanson-1959-03", "streets": ["Park St"], "note": "A trial ran the day before."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1933-05-02", "source": "railroad-commission", "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D25901_to_D40599/D26059_19330612_A18915.pdf", "streets": ["23rd Ave", "29th Ave", "Park St"], "note": "The Park Street bridge was closed to heavy vehicles that day and the cars stopped. The 1932 list has 3 May."}
+          {"part": "the whole line", "claim": "railroad-commission-1933-05-02-closed", "date": "1933-05-02", "source": "railroad-commission", "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D25901_to_D40599/D26059_19330612_A18915.pdf", "streets": ["23rd Ave", "29th Ave", "Park St"], "note": "The Park Street bridge was closed to heavy vehicles that day and the cars stopped. The 1932 list has 3 May."}
         ],
         "goes on at": ["International Blvd"],
         "runs": [
@@ -852,10 +852,10 @@
         "note": "Until 27 December 2026 this and the San Jose Avenue line were one line, ot-alameda, an id now retired; they were parted when the route pages session asked for ids a page could rest on. The 1911 map names Webster Street and Santa Clara Avenue on the line. It draws the line running further down Webster Street and coming back to Santa Clara Avenue by another street, which was not made out. Webster Street on the Oakland side, lettered on both the 1911 and 1916 maps, was added on 27 December 2026 after the second reading found it; its north end downtown is not clear and is put at 8th Street. The bridge over the estuary itself is not drawn. That the line ended at High Street, where the San Jose Avenue line is drawn from, is an assumption.",
         "caveat": "The bridge over the estuary between Oakland and Alameda is not drawn. Where the line began in downtown Oakland is not clear, and it is drawn from 8th Street. A map of 1911 shows it running further down Webster Street in Alameda and back to Santa Clara Avenue by another street, which is not drawn.",
         "opened": [
-          {"part": "Santa Clara Avenue and Webster Street", "date": "1893-05-07", "as": "electric", "source": "hanson-1959-03", "streets": ["Santa Clara Ave", "Webster St"]}
+          {"part": "Santa Clara Avenue and Webster Street", "claim": "hanson-1959-03-1893-05-07-opened-2", "date": "1893-05-07", "as": "electric", "source": "hanson-1959-03", "streets": ["Santa Clara Ave", "Webster St"]}
         ],
         "closed": [
-          {"part": "Santa Clara Avenue and Webster Street", "date": "1928-10-30", "source": "chicagorailfan", "streets": ["Santa Clara Ave", "Webster St"], "note": "Wikipedia has the same day, citing a book that was not seen."}
+          {"part": "Santa Clara Avenue and Webster Street", "claim": "chicagorailfan-1928-10-30-closed", "date": "1928-10-30", "source": "chicagorailfan", "streets": ["Santa Clara Ave", "Webster St"], "note": "Wikipedia has the same day, citing a book that was not seen."}
         ],
         "goes on at": ["Atlantic Ave", "the Webster Street bridge"],
         "runs": [
@@ -882,7 +882,7 @@
         "note": "Parted on 27 December 2026 from ot-alameda, an id now retired. The 1911 map names High Street and San Jose Avenue on the line. It draws San Jose Avenue's line turning toward Santa Clara Avenue at the west end by a street it seems to name King Avenue, which was not made out, so the line is stopped at Grand Street.",
         "caveat": "A map of 1911 shows the west end of this line turning toward Santa Clara Avenue by a street that could not be made out, so that end is not drawn.",
         "opened": [
-          {"part": "High Street and San Jose Avenue", "date": "1893-08", "as": "electric", "source": "hanson-1959-03"}
+          {"part": "High Street and San Jose Avenue", "claim": "hanson-1959-03-1893-08-opened", "date": "1893-08", "as": "electric", "source": "hanson-1959-03"}
         ],
         "goes on at": ["Grand St"],
         "runs": [
@@ -901,10 +901,10 @@
         "company": "East Shore and Suburban",
         "note": "The East Shore and Suburban Railway, which the 1911 map draws in its own color. The map names San Pablo Avenue on the line. The north end, in the town of San Pablo, is a guess at where the map's line stops.",
         "opened": [
-          {"part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line", "date": "1905", "as": "electric", "source": "el-cerrito-chronology", "note": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."}
+          {"part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line", "claim": "el-cerrito-chronology-1905-opened", "date": "1905", "as": "electric", "source": "el-cerrito-chronology", "note": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."}
         ],
         "closed": [
-          {"part": "north of Ashby Avenue", "date": "1933-11-07", "source": "richmond-record-herald", "url": "https://archive.org/details/cric_006542", "note": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."}
+          {"part": "north of Ashby Avenue", "claim": "richmond-record-herald-1933-11-07-closed", "date": "1933-11-07", "source": "richmond-record-herald", "url": "https://archive.org/details/cric_006542", "note": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."}
         ],
         "goes on at": ["Central Ave"],
         "runs": [
@@ -923,11 +923,11 @@
         "company": "East Shore and Suburban",
         "note": "The 1911 map names Macdonald Avenue on the line. West of the Santa Fe tracks it draws the line on to Point Richmond and round to a ferry or quarry it names San Pablo, and it draws shorter lines on Ohio Street, Sixth Street, B Street and Fourth Street, and one from the car barn by way of Pullman Avenue to San Pablo Avenue. Their streets were not made out on the map. The Sixth Street, Ohio Street and Pullman lines are drawn as lines of their own, from a chronology that gives their streets in words; B Street, Fourth Street and the line to Point Richmond are not drawn.",
         "opened": [
-          {"part": "Macdonald Avenue, from the refinery to the Southern Pacific depot", "date": "1904-07-28", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1904-07-29"},
-          {"part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line", "date": "1905", "as": "electric", "source": "el-cerrito-chronology", "note": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."}
+          {"part": "Macdonald Avenue, from the refinery to the Southern Pacific depot", "claim": "oakland-tribune-1904-07-28-opened", "date": "1904-07-28", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1904-07-29"},
+          {"part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line", "claim": "el-cerrito-chronology-1905-opened", "date": "1905", "as": "electric", "source": "el-cerrito-chronology", "note": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."}
         ],
         "closed": [
-          {"part": "north of Ashby Avenue", "date": "1933-11-07", "source": "richmond-record-herald", "url": "https://archive.org/details/cric_006542", "streets": ["Macdonald Ave"], "note": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."}
+          {"part": "north of Ashby Avenue", "claim": "richmond-record-herald-1933-11-07-closed", "date": "1933-11-07", "source": "richmond-record-herald", "url": "https://archive.org/details/cric_006542", "streets": ["Macdonald Ave"], "note": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."}
         ],
         "goes on at": ["Garrard Blvd"],
         "runs": [
@@ -947,10 +947,10 @@
         "note": "The 1911 map draws a line north from Macdonald Avenue along a road it names Road No. 14, to the town of San Pablo. It is taken to be 23rd Street. Where it ended was not made out.",
         "caveat": "A map of 1911 shows this line running north to the town of San Pablo along a road it calls Road No. 14, taken here to be 23rd Street. Where it ended is not known, so the north end is not drawn.",
         "opened": [
-          {"part": "the whole line", "date": "1906-02", "as": "electric", "source": "el-cerrito-chronology", "streets": ["23rd St"]}
+          {"part": "the whole line", "claim": "el-cerrito-chronology-1906-02-opened", "date": "1906-02", "as": "electric", "source": "el-cerrito-chronology", "streets": ["23rd St"]}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1932-08-01", "source": "el-cerrito-chronology", "streets": ["23rd St"]}
+          {"part": "the whole line", "claim": "el-cerrito-chronology-1932-08-01-closed", "date": "1932-08-01", "source": "el-cerrito-chronology", "streets": ["23rd St"]}
         ],
         "goes on at": ["Rheem Ave"],
         "runs": [
@@ -970,10 +970,10 @@
         "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in January 1905 from 6th and Macdonald by 6th Street, Barrett Avenue and 8th Street to about Lincoln Avenue, in North Richmond, and extended in December 1905 south of Macdonald Avenue to meet the Ohio Street line. The 1911 map draws a short line it names Sixth Street.",
         "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. It ends the line at about Lincoln Avenue, so the north end is approximate.",
         "opened": [
-          {"part": "6th Street, Barrett Avenue and 8th Street", "date": "1905-01", "as": "electric", "source": "el-cerrito-chronology"}
+          {"part": "6th Street, Barrett Avenue and 8th Street", "claim": "el-cerrito-chronology-1905-01-opened", "date": "1905-01", "as": "electric", "source": "el-cerrito-chronology"}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1932-07-03", "source": "el-cerrito-chronology", "note": "Changed to buses."}
+          {"part": "the whole line", "claim": "el-cerrito-chronology-1932-07-03-closed", "date": "1932-07-03", "source": "el-cerrito-chronology", "note": "Changed to buses."}
         ],
         "runs": [
           {
@@ -999,7 +999,7 @@
         "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in January 1905 from 3rd and Ohio west to the main line on Ashland Avenue, now Garrard Boulevard, and extended in December 1905 east to 14th Street and south to Potrero Avenue. Only Ohio Avenue is drawn, from where it ends today at the railroad to Marina Way, which is taken to be the old 14th Street: the link west to Garrard Boulevard and the line south to Potrero Avenue were not placed on today's streets. Its closing was not found. The 1911 map draws a short line it names Ohio Street.",
         "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. The line went on from the east end of Ohio Avenue south to Potrero Avenue, and at the west end met the main line, and neither is drawn.",
         "opened": [
-          {"part": "Ohio Street", "date": "1905-01", "as": "electric", "source": "el-cerrito-chronology"}
+          {"part": "Ohio Street", "claim": "el-cerrito-chronology-1905-01-opened-2", "date": "1905-01", "as": "electric", "source": "el-cerrito-chronology"}
         ],
         "goes on at": ["Marina Way S", "Ohio Avenue's west end"],
         "runs": [
@@ -1020,7 +1020,7 @@
         "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened on 10 April 1909 south from Macdonald Avenue on 23rd Street and Railroad Avenue, later Pullman Avenue and now Carlson Boulevard, to Potrero Avenue and Stege Junction, which it puts at San Pablo Avenue and Potrero Avenue. Its closing was not found. The 1911 map draws a line from the car barn by way of Pullman Avenue to San Pablo Avenue.",
         "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. Carlson Boulevard was Railroad Avenue and then Pullman Avenue.",
         "opened": [
-          {"part": "the Pullman line by 23rd Street", "date": "1909-04-10", "as": "electric", "source": "el-cerrito-chronology"}
+          {"part": "the Pullman line by 23rd Street", "claim": "el-cerrito-chronology-1909-04-10-opened", "date": "1909-04-10", "as": "electric", "source": "el-cerrito-chronology"}
         ],
         "runs": [
           {
@@ -1040,7 +1040,7 @@
         "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has a line opened on 1 April 1906 from San Pablo Avenue at Potrero Avenue west on Potrero Avenue to about 49th Street, a shuttle that ended when the Pullman line opened in 1909, and a spur built in spring 1916 south from Potrero Avenue beside 49th Street to East Shore Park, which is not drawn. The Oakland Tribune of 17 July 1905 has service on a Stege branch already; how the two relate was not found. Its closing was not found.",
         "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. A spur of 1916 south to East Shore Park is not drawn.",
         "opened": [
-          {"part": "Potrero Avenue to East Shore Park (Stege)", "date": "1906-04-01", "as": "electric", "source": "el-cerrito-chronology"}
+          {"part": "Potrero Avenue to East Shore Park (Stege)", "claim": "el-cerrito-chronology-1906-04-01-opened", "date": "1906-04-01", "as": "electric", "source": "el-cerrito-chronology"}
         ],
         "runs": [
           {
@@ -1059,7 +1059,7 @@
         "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in June 1909 north on San Pablo Avenue from Macdonald Avenue and east on Park Avenue, now McBryde Avenue, to Grand Canyon Park, now Alvarado Park. The research has it cut back on 1 February 1928. The park end is a point put there by hand.",
         "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. Grand Canyon Park is today's Alvarado Park, and McBryde Avenue was Park Avenue. Where the line ended at the park is approximate.",
         "opened": [
-          {"part": "Grand Canyon Park", "date": "1909-06", "as": "electric", "source": "el-cerrito-chronology"}
+          {"part": "Grand Canyon Park", "claim": "el-cerrito-chronology-1909-06-opened", "date": "1909-06", "as": "electric", "source": "el-cerrito-chronology"}
         ],
         "runs": [
           {
@@ -1078,7 +1078,7 @@
         "note": "Added on 27 December 2026. Trams ran on the Key Route's Piedmont line track on 40th Street: the Electric Railway Journal of 1931 has the Railroad Commission letting the company stop streetcars on 40th Street and the right of way from 41st and Piedmont to 40th and San Pablo, with a bus in their place. A table on Wikipedia has it numbered 32 in 1929. When trams began there was not found, so that they ran about 1916 is an assumption.",
         "caveat": "When trams began running on 40th Street is not known. They shared the track of the Key Route's Piedmont trains.",
         "closed": [
-          {"part": "40th Street", "date": "1931-05-27", "source": "chicagorailfan", "streets": ["40th St"], "note": "The Electric Railway Journal of 1931 has the Railroad Commission's leave, without a day."}
+          {"part": "40th Street", "claim": "chicagorailfan-1931-05-27-closed", "date": "1931-05-27", "source": "chicagorailfan", "streets": ["40th St"], "note": "The Electric Railway Journal of 1931 has the Railroad Commission's leave, without a day."}
         ],
         "runs": [
           {
@@ -1096,10 +1096,10 @@
         "company": "Key Route",
         "note": "West of Hollis Street the trains ran out to the ferry pier in the bay, which is not drawn.",
         "opened": [
-          {"part": "the whole line", "date": "1904-06-01", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1904-06-01"}
+          {"part": "the whole line", "claim": "oakland-tribune-1904-06-01-opened", "date": "1904-06-01", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1904-06-01"}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1958-04-20", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "19 April 1958 by some sources. No source of the time was seen."}
+          {"part": "the whole line", "claim": "wikipedia-1958-04-20-closed", "date": "1958-04-20", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "19 April 1958 by some sources. No source of the time was seen."}
         ],
         "goes on at": ["Yerba Buena Avenue at Hollis Street"],
         "runs": [
@@ -1118,10 +1118,10 @@
         "kind": "key",
         "company": "Key Route",
         "opened": [
-          {"part": "the whole line", "date": "1903-10-26", "as": "electric", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "No report of the time could be read."}
+          {"part": "the whole line", "claim": "wikipedia-1903-10-26-opened", "date": "1903-10-26", "as": "electric", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "No report of the time could be read."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1958-04-20", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "19 April 1958 by some sources. No source of the time was seen."}
+          {"part": "the whole line", "claim": "wikipedia-1958-04-20-closed", "date": "1958-04-20", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "19 April 1958 by some sources. No source of the time was seen."}
         ],
         "runs": [
           {
@@ -1139,10 +1139,10 @@
         "company": "Key Route",
         "note": "Between Telegraph Avenue and Claremont Avenue the trains had their own right of way; the streets nearest it are drawn.",
         "opened": [
-          {"part": "55th Street, as a shuttle", "date": "1906-08-01", "as": "electric", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/E_(AC_Transit)", "note": "Down Claremont Avenue in 1907, with through trains from 10 May 1910."}
+          {"part": "55th Street, as a shuttle", "claim": "wikipedia-1906-08-01-opened", "date": "1906-08-01", "as": "electric", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/E_(AC_Transit)", "note": "Down Claremont Avenue in 1907, with through trains from 10 May 1910."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1958-04-20", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "19 April 1958 by some sources. No source of the time was seen."}
+          {"part": "the whole line", "claim": "wikipedia-1958-04-20-closed", "date": "1958-04-20", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "19 April 1958 by some sources. No source of the time was seen."}
         ],
         "runs": [
           {
@@ -1162,10 +1162,10 @@
         "company": "Key Route",
         "note": "South of Alcatraz Avenue the line cut across to Adeline Street; that part and the branch to Westbrae are not drawn.",
         "opened": [
-          {"part": "the whole line", "date": "1911-11-11", "as": "electric", "source": "east-bay-hills-project", "url": "https://eastbayhillsproject.org/gallery/constructing-the-key-route-to-northbrae-and-westbrae/", "note": "15 November 1911 by the Oakland Tribune of 4 January 1912, read as poor OCR."}
+          {"part": "the whole line", "claim": "east-bay-hills-project-1911-11-11-opened", "date": "1911-11-11", "as": "electric", "source": "east-bay-hills-project", "url": "https://eastbayhillsproject.org/gallery/constructing-the-key-route-to-northbrae-and-westbrae/", "note": "15 November 1911 by the Oakland Tribune of 4 January 1912, read as poor OCR."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1941-07-25", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8", "streets": ["Sacramento St"], "note": "The last day."}
+          {"part": "the whole line", "claim": "western-railroader-news-1941-07-25-closed", "date": "1941-07-25", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8", "streets": ["Sacramento St"], "note": "The last day."}
         ],
         "goes on at": ["Alcatraz Ave"],
         "runs": [
@@ -1185,10 +1185,10 @@
         "company": "Key Route",
         "note": "22nd Street is today's West Grand Avenue. The way from the main line to 22nd Street was not made out.",
         "opened": [
-          {"part": "the whole line", "date": "1906-05-16", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1906-05-16"}
+          {"part": "the whole line", "claim": "oakland-tribune-1906-05-16-opened", "date": "1906-05-16", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1906-05-16"}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1958-04-20", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "19 April 1958 by some sources. No source of the time was seen."}
+          {"part": "the whole line", "claim": "wikipedia-1958-04-20-closed", "date": "1958-04-20", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "19 April 1958 by some sources. No source of the time was seen."}
         ],
         "goes on at": ["Adeline St"],
         "runs": [
@@ -1207,11 +1207,11 @@
         "company": "Southern Pacific",
         "note": "North of Rose Street the trains ran by Henry and Sutter streets and the Northbrae tunnel to Solano Avenue. Shattuck Avenue and Henry Street do not meet: the block along Rose Street between them is a guess, put in so that the line leaves Shattuck Avenue where the 1927 map seems to show it. West of Hollis Street they joined the main line along the shore, which is not drawn.",
         "opened": [
-          {"part": "Shattuck Avenue to University Avenue", "date": "1876-08-16", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Berkeley_Branch_Railroad", "note": "North to Vine Street in 1878."},
-          {"part": "the whole line", "date": "1911-12-23", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-23", "note": "With the new track through the Northbrae tunnel."}
+          {"part": "Shattuck Avenue to University Avenue", "claim": "wikipedia-1876-08-16-opened", "date": "1876-08-16", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Berkeley_Branch_Railroad", "note": "North to Vine Street in 1878."},
+          {"part": "the whole line", "claim": "oakland-tribune-1911-12-23-opened", "date": "1911-12-23", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-23", "note": "With the new track through the Northbrae tunnel."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1941-07-25", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8", "note": "The last runs were that evening. The company's magazine gives 26 July."}
+          {"part": "the whole line", "claim": "western-railroader-news-1941-07-25-closed-2", "date": "1941-07-25", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8", "note": "The last runs were that evening. The company's magazine gives 26 July."}
         ],
         "goes on at": ["Hollis St"],
         "runs": [
@@ -1231,10 +1231,10 @@
         "company": "Southern Pacific",
         "note": "At its south end the line joined the Shattuck Avenue line near Stanford Avenue; the last few blocks are not drawn. The 1927 map brings the line round from California Street to Solano Avenue near Colusa Avenue; Monterey and Colusa avenues are the streets that fit and were not read off the map by name.",
         "opened": [
-          {"part": "the whole line", "date": "1912-01-04", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-01-04", "note": "A partial service. 3 January by Wikipedia."}
+          {"part": "the whole line", "claim": "oakland-tribune-1912-01-04-opened", "date": "1912-01-04", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-01-04", "note": "A partial service. 3 January by Wikipedia."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1933-03", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."}
+          {"part": "the whole line", "claim": "wikipedia-1933-03-closed", "date": "1933-03", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."}
         ],
         "goes on at": ["Stanford Ave"],
         "runs": [
@@ -1253,10 +1253,10 @@
         "company": "Southern Pacific",
         "note": "The line ran from Solano Avenue round to Ninth Street through Albany, west of San Pablo Avenue; that street was not made out and is not drawn. South of Folger Avenue it cut across to the main line at Shellmound, also not drawn.",
         "opened": [
-          {"part": "the whole line", "date": "1912-02-07", "as": "electric", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "Citing a newspaper that was not seen."}
+          {"part": "the whole line", "claim": "wikipedia-1912-02-07-opened", "date": "1912-02-07", "as": "electric", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "Citing a newspaper that was not seen."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1941-07-25", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8", "note": "The last runs were that evening. The company's magazine gives 26 July."}
+          {"part": "the whole line", "claim": "western-railroader-news-1941-07-25-closed-2", "date": "1941-07-25", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8", "note": "The last runs were that evening. The company's magazine gives 26 July."}
         ],
         "goes on at": ["Folger Ave", "San Pablo Ave", "Harrison St"],
         "runs": [
@@ -1281,10 +1281,10 @@
         "company": "Southern Pacific",
         "note": "The 1927 map draws this as a Key System line; Wikimedia Commons notes that as an error. South of Ashby Avenue, where Ellsworth Street ends today, the map carries the line on a few blocks and across to Adeline Street; that part is not drawn.",
         "opened": [
-          {"part": "the whole line", "date": "1911-12-31", "as": "electric", "source": "east-bay-hills-project", "url": "https://eastbayhillsproject.org/gallery/a-ride-from-the-pier-to-halcyon-court-on-the-elusive-sp-ellsworth-st-line", "note": "3 January 1912 by Wikipedia."}
+          {"part": "the whole line", "claim": "east-bay-hills-project-1911-12-31-opened", "date": "1911-12-31", "as": "electric", "source": "east-bay-hills-project", "url": "https://eastbayhillsproject.org/gallery/a-ride-from-the-pier-to-halcyon-court-on-the-elusive-sp-ellsworth-st-line", "note": "3 January 1912 by Wikipedia."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1933-03", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."}
+          {"part": "the whole line", "claim": "wikipedia-1933-03-closed", "date": "1933-03", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."}
         ],
         "goes on at": ["Ashby Ave"],
         "runs": [
@@ -1303,11 +1303,11 @@
         "company": "Southern Pacific",
         "note": "West of Pine Street the trains ran out to the Oakland pier, and east of Fallon Street along the main line to East Oakland; neither is drawn.",
         "opened": [
-          {"part": "the whole line", "date": "1862", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Oakland_Railroad", "note": "2 September 1863 by the El Cerrito Historical Society's chronology."},
-          {"part": "the whole line", "date": "1911-12-30", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-31"}
+          {"part": "the whole line", "claim": "wikipedia-1862-opened", "date": "1862", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Oakland_Railroad", "note": "2 September 1863 by the El Cerrito Historical Society's chronology."},
+          {"part": "the whole line", "claim": "oakland-tribune-1911-12-30-opened", "date": "1911-12-30", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-31"}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1941-03-22", "source": "sp-bulletin", "url": "https://archive.org/details/cscrm_002153"}
+          {"part": "the whole line", "claim": "sp-bulletin-1941-03-22-closed", "date": "1941-03-22", "source": "sp-bulletin", "url": "https://archive.org/details/cscrm_002153"}
         ],
         "goes on at": ["Pine St", "Fallon St"],
         "runs": [
@@ -1326,10 +1326,10 @@
         "company": "Southern Pacific",
         "note": "East of San Pablo Avenue the 1927 map turns the line south through downtown to the harbor; the streets were not made out and that part is not drawn.",
         "opened": [
-          {"part": "the whole line", "date": "1912-03", "as": "electric", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "The day was not found."}
+          {"part": "the whole line", "claim": "wikipedia-1912-03-opened", "date": "1912-03", "as": "electric", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "The day was not found."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1933-03", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."}
+          {"part": "the whole line", "claim": "wikipedia-1933-03-closed", "date": "1933-03", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."}
         ],
         "goes on at": ["Wood St", "San Pablo Ave"],
         "runs": [
@@ -1348,11 +1348,11 @@
         "company": "Southern Pacific",
         "note": "From the 1927 map, which names Lincoln Avenue beside the line. West of here the line ran on to the Alameda pier, and east over the Fruitvale bridge to Oakland; neither is drawn.",
         "opened": [
-          {"part": "the whole line", "date": "1864", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Alameda_Railroad"},
-          {"part": "the whole line", "date": "1911-12-19", "when": "by", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-19", "note": "Read as a search snippet. The first electric day was not found."}
+          {"part": "the whole line", "claim": "wikipedia-1864-opened", "date": "1864", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Alameda_Railroad"},
+          {"part": "the whole line", "claim": "oakland-tribune-1911-12-19-opened", "date": "1911-12-19", "when": "by", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-19", "note": "Read as a search snippet. The first electric day was not found."}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1941-01-18", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-01_4_2", "note": "The last trains ran just after midnight that Saturday."}
+          {"part": "the whole line", "claim": "western-railroader-news-1941-01-18-closed", "date": "1941-01-18", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-01_4_2", "note": "The last trains ran just after midnight that Saturday."}
         ],
         "goes on at": ["Webster St", "Tilden Way"],
         "runs": [
@@ -1371,11 +1371,11 @@
         "company": "Southern Pacific",
         "note": "From the 1927 map. The line rounds the east end of Alameda on Fernside Boulevard, which the map names, and comes back along Encinal Avenue; west of about Sherman Street it shifts a block to Central Avenue. Where it shifts, and its way on to the pier, were not made out.",
         "opened": [
-          {"part": "the whole line", "date": "1878-06-01", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Alameda_Mole"},
-          {"part": "the whole line", "date": "1911-06-01", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-06-01"}
+          {"part": "the whole line", "claim": "wikipedia-1878-06-01-opened", "date": "1878-06-01", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Alameda_Mole"},
+          {"part": "the whole line", "claim": "oakland-tribune-1911-06-01-opened", "date": "1911-06-01", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-06-01"}
         ],
         "closed": [
-          {"part": "the whole line", "date": "1941-01-18", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-01_4_2", "note": "The last trains ran just after midnight that Saturday."}
+          {"part": "the whole line", "claim": "western-railroader-news-1941-01-18-closed", "date": "1941-01-18", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-01_4_2", "note": "The last trains ran just after midnight that Saturday."}
         ],
         "goes on at": ["Tilden Way", "Sherman St", "Webster St"],
         "runs": [
@@ -1401,7 +1401,7 @@
         "company": "Southern Pacific",
         "note": "From the 1927 map, which draws the line curving north from Fruitvale on its own right of way and then running straight east to the edge of the map. The straight part is taken to be Bancroft Avenue. The part on its own right of way is not drawn.",
         "closed": [
-          {"part": "the whole line", "date": "1941-03-22", "source": "sp-bulletin", "url": "https://archive.org/details/cscrm_002153"}
+          {"part": "the whole line", "claim": "sp-bulletin-1941-03-22-closed", "date": "1941-03-22", "source": "sp-bulletin", "url": "https://archive.org/details/cscrm_002153"}
         ],
         "goes on at": ["Havenscourt Blvd"],
         "runs": [
@@ -1430,19 +1430,19 @@
         "note": "Not drawn: the end at the San Rafael ferry, west of Garrard Boulevard. Assumed: Macdonald Avenue through Richmond, the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. East 14th Street is now International Boulevard in Oakland and Mission Boulevard in Hayward. The two halves were joined into one route on 1 October 1932, nine weeks before the list's date.",
         "caveat": "The end at the San Rafael ferry, west of Garrard Boulevard in Richmond, is not drawn. The sources do not name the streets through Richmond, past Lake Merritt or at the Hayward end: those are drawn on a best reading.",
         "opened": [
-          {"part": "East 14th Street, from Hayward to 13th Avenue in East Oakland", "date": "1892-05-07", "as": "electric", "source": "hanson-1958", "streets": ["Mission Blvd"]},
-          {"part": "East 14th Street, from 13th Avenue into central Oakland", "date": "1893-03-29", "as": "electric", "source": "hanson-1958"},
-          {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1886-11-19", "as": "cable", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Cable_Railway"},
-          {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1899", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled."},
-          {"part": "Macdonald Avenue, from the refinery to the Southern Pacific depot", "date": "1904-07-28", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1904-07-29"},
-          {"part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line", "date": "1905", "as": "electric", "source": "el-cerrito-chronology", "note": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."}
+          {"part": "East 14th Street, from Hayward to 13th Avenue in East Oakland", "claim": "hanson-1958-1892-05-07-opened", "date": "1892-05-07", "as": "electric", "source": "hanson-1958", "streets": ["Mission Blvd"]},
+          {"part": "East 14th Street, from 13th Avenue into central Oakland", "claim": "hanson-1958-1893-03-29-opened", "date": "1893-03-29", "as": "electric", "source": "hanson-1958"},
+          {"part": "San Pablo Avenue, from Oakland to Emeryville", "claim": "wikipedia-1886-11-19-opened", "date": "1886-11-19", "as": "cable", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Cable_Railway"},
+          {"part": "San Pablo Avenue, from Oakland to Emeryville", "claim": "hanson-1959-03-1899-opened", "date": "1899", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled."},
+          {"part": "Macdonald Avenue, from the refinery to the Southern Pacific depot", "claim": "oakland-tribune-1904-07-28-opened", "date": "1904-07-28", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1904-07-29"},
+          {"part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line", "claim": "el-cerrito-chronology-1905-opened", "date": "1905", "as": "electric", "source": "el-cerrito-chronology", "note": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."}
         ],
         "closed": [
-          {"part": "San Leandro to Hayward", "date": "1935-03-10", "source": "east-bay-labor-journal", "url": "https://archive.org/details/csfst_000789", "streets": ["Mission Blvd"], "note": "Buses began that Sunday. Read as a search snippet."},
-          {"part": "East 14th Street in San Leandro, back to 105th Avenue", "date": "1937-02-01", "source": "hanson-1958", "note": "Cut back to Durant Avenue in 1936 first. A Railroad Commission decision of 18 January 1937 allows it, read as a snippet."},
-          {"part": "East 14th Street in Oakland", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th."},
-          {"part": "north of Ashby Avenue", "date": "1933-11-07", "source": "richmond-record-herald", "url": "https://archive.org/details/cric_006542", "streets": ["Macdonald Ave"], "note": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."},
-          {"part": "San Pablo Avenue south of Ashby Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
+          {"part": "San Leandro to Hayward", "claim": "east-bay-labor-journal-1935-03-10-closed", "date": "1935-03-10", "source": "east-bay-labor-journal", "url": "https://archive.org/details/csfst_000789", "streets": ["Mission Blvd"], "note": "Buses began that Sunday. Read as a search snippet."},
+          {"part": "East 14th Street in San Leandro, back to 105th Avenue", "claim": "hanson-1958-1937-02-01-closed", "date": "1937-02-01", "source": "hanson-1958", "note": "Cut back to Durant Avenue in 1936 first. A Railroad Commission decision of 18 January 1937 allows it, read as a snippet."},
+          {"part": "East 14th Street in Oakland", "claim": "western-railroader-news-1948-11-27-closed-5", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th."},
+          {"part": "north of Ashby Avenue", "claim": "richmond-record-herald-1933-11-07-closed", "date": "1933-11-07", "source": "richmond-record-herald", "url": "https://archive.org/details/cric_006542", "streets": ["Macdonald Ave"], "note": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."},
+          {"part": "San Pablo Avenue south of Ashby Avenue", "claim": "western-railroader-news-1948-11-27-closed", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
         ],
         "goes on at": ["Garrard Blvd", "downtown Oakland"],
         "runs": [
@@ -1472,11 +1472,11 @@
         "note": "The part on Broadway is drawn with routes 4, 5 and 6. Ashby Avenue is not drawn, because it is not settled whether the route ran along it. The 1932 list ends the route with 'San Pablo Av., Ashby Av.', and it ends other routes sometimes with the last street ridden and sometimes with the cross street where they stop. The research in docs/research/line-dates.md took Ashby Avenue as part of the route, on the list alone, and gave it the route's last day, 27 November 1948; no source seen says which route's cars ran on Ashby Avenue. The track there is in the track layer as ot-ashby, opened about March 1909.",
         "caveat": "Whether this route ran along Ashby Avenue is not settled, so it is drawn on San Pablo Avenue only. Its part on Broadway in downtown Oakland is not drawn.",
         "opened": [
-          {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1886-11-19", "as": "cable", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Cable_Railway"},
-          {"part": "San Pablo Avenue, from Oakland to Emeryville", "date": "1899", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled."}
+          {"part": "San Pablo Avenue, from Oakland to Emeryville", "claim": "wikipedia-1886-11-19-opened", "date": "1886-11-19", "as": "cable", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Cable_Railway"},
+          {"part": "San Pablo Avenue, from Oakland to Emeryville", "claim": "hanson-1959-03-1899-opened", "date": "1899", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled."}
         ],
         "closed": [
-          {"part": "San Pablo Avenue south of Ashby Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
+          {"part": "San Pablo Avenue south of Ashby Avenue", "claim": "western-railroader-news-1948-11-27-closed", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
         ],
         "goes on at": ["downtown Oakland"],
         "runs": [
@@ -1498,13 +1498,13 @@
         "note": "Not drawn: the end north of Hearst Avenue. The source puts it on Arch Street; the 1916 map shows track on Spruce Street, ending near Arch Street. Assumed: 14th Street between Washington Street and San Pablo Avenue. Two Railroad Commission decisions of December 1931 and December 1932, which could not be opened, are indexed as letting the company stop route 3 north of Hearst Avenue, so that end may have gone just before or just after the list's date.",
         "caveat": "The north end, beyond Hearst Avenue, is not drawn. A route list of December 1932 puts it on Arch Street, and a map of 1916 shows the track on Spruce Street, the next street over. That end may already have closed by then.",
         "opened": [
-          {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."},
-          {"part": "West 8th Street", "date": "1893-03-11", "as": "electric", "source": "hanson-1959-02", "note": "1892 by chicagorailfan. On to Pine and 7th streets in March 1898."},
-          {"part": "Oxford Street and the Spruce Street loop", "date": "1900-06", "when": "about", "as": "electric", "source": "hanson-1959-03", "note": "June or July 1900. No source of the time confirms it."}
+          {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "claim": "oakland-tribune-1891-05-12-opened", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."},
+          {"part": "West 8th Street", "claim": "hanson-1959-02-1893-03-11-opened", "date": "1893-03-11", "as": "electric", "source": "hanson-1959-02", "note": "1892 by chicagorailfan. On to Pine and 7th streets in March 1898."},
+          {"part": "Oxford Street and the Spruce Street loop", "claim": "hanson-1959-03-1900-06-opened", "date": "1900-06", "when": "about", "as": "electric", "source": "hanson-1959-03", "note": "June or July 1900. No source of the time confirms it."}
         ],
         "closed": [
-          {"part": "West 8th Street and Pine Street", "date": "1936-02-12", "source": "chicagorailfan", "note": "A Railroad Commission decision of 27 December 1935 allows it, read as a snippet."},
-          {"part": "Grove Street south of University Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. Routes 3 and 5 were joined early in 1946 as the Telegraph and Grove line."}
+          {"part": "West 8th Street and Pine Street", "claim": "chicagorailfan-1936-02-12-closed", "date": "1936-02-12", "source": "chicagorailfan", "note": "A Railroad Commission decision of 27 December 1935 allows it, read as a snippet."},
+          {"part": "Grove Street south of University Avenue", "claim": "western-railroader-news-1948-11-27-closed-2", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. Routes 3 and 5 were joined early in 1946 as the Telegraph and Grove line."}
         ],
         "goes on at": ["Arch St"],
         "runs": [
@@ -1526,13 +1526,13 @@
         "drawn": "all",
         "note": "The source gives Oxford then Euclid, which do not meet. The 1916 map shows the track on Hearst between them.",
         "opened": [
-          {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."},
-          {"part": "Hearst Avenue and Euclid Avenue to Hilgard Avenue", "date": "1902-12-27", "when": "after", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1902-12-27", "note": "'About to be built' on that day, and in service by June 1906. The first day was not found."},
-          {"part": "Euclid Avenue, from Rose Street to Regal Road", "date": "1912-12-01", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-03"}
+          {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "claim": "oakland-tribune-1891-05-12-opened", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."},
+          {"part": "Hearst Avenue and Euclid Avenue to Hilgard Avenue", "claim": "oakland-tribune-1902-12-27-opened", "date": "1902-12-27", "when": "after", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1902-12-27", "note": "'About to be built' on that day, and in service by June 1906. The first day was not found."},
+          {"part": "Euclid Avenue, from Rose Street to Regal Road", "claim": "oakland-tribune-1912-12-01-opened", "date": "1912-12-01", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-03"}
         ],
         "closed": [
-          {"part": "Hearst Avenue and Euclid Avenue, as route 7", "date": "1948-06-20", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "streets": ["Euclid Ave"], "note": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June. A photo caption gives 26 June for Euclid Avenue."},
-          {"part": "Shattuck Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
+          {"part": "Hearst Avenue and Euclid Avenue, as route 7", "claim": "western-railroader-news-1948-06-20-closed-2", "date": "1948-06-20", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "streets": ["Euclid Ave"], "note": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June. A photo caption gives 26 June for Euclid Avenue."},
+          {"part": "Shattuck Avenue", "claim": "western-railroader-news-1948-11-27-closed-3", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
         ],
         "runs": [
           {
@@ -1552,15 +1552,15 @@
         "company": "Key System",
         "drawn": "all",
         "opened": [
-          {"part": "Telegraph Avenue, to 36th Street", "date": "1869", "as": "horse", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Railroad_Company", "note": "To Temescal Creek in 1870 and the university in 1873."},
-          {"part": "Telegraph Avenue", "date": "1893-01-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "streets": ["Telegraph Ave"], "note": "The first paying car."},
-          {"part": "Bancroft Way to Berkeley station", "date": "1900-05-26", "as": "electric", "source": "hanson-1959-03"},
-          {"part": "University Avenue to West Berkeley", "date": "1891-05", "as": "horse", "source": "mshhig"},
-          {"part": "University Avenue to West Berkeley", "date": "1903-05-07", "when": "by", "as": "electric", "from": "horse", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1903-05-08"}
+          {"part": "Telegraph Avenue, to 36th Street", "claim": "wikipedia-1869-opened", "date": "1869", "as": "horse", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Railroad_Company", "note": "To Temescal Creek in 1870 and the university in 1873."},
+          {"part": "Telegraph Avenue", "claim": "hanson-1959-03-1893-01-01-opened", "date": "1893-01-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "streets": ["Telegraph Ave"], "note": "The first paying car."},
+          {"part": "Bancroft Way to Berkeley station", "claim": "hanson-1959-03-1900-05-26-opened", "date": "1900-05-26", "as": "electric", "source": "hanson-1959-03"},
+          {"part": "University Avenue to West Berkeley", "claim": "mshhig-1891-05-opened", "date": "1891-05", "as": "horse", "source": "mshhig"},
+          {"part": "University Avenue to West Berkeley", "claim": "oakland-tribune-1903-05-07-opened", "date": "1903-05-07", "when": "by", "as": "electric", "from": "horse", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1903-05-08"}
         ],
         "closed": [
-          {"part": "University Avenue, from Oxford Street to Third Street", "date": "1937-02-01", "source": "tundria-1932", "note": "A Railroad Commission decision of 4 January 1937 allows it between Grove and Third streets, read as a snippet. The last day was not found in a source of the time."},
-          {"part": "Telegraph Avenue", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "streets": ["Telegraph Ave"], "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
+          {"part": "University Avenue, from Oxford Street to Third Street", "claim": "tundria-1932-1937-02-01-closed", "date": "1937-02-01", "source": "tundria-1932", "note": "A Railroad Commission decision of 4 January 1937 allows it between Grove and Third streets, read as a snippet. The last day was not found in a source of the time."},
+          {"part": "Telegraph Avenue", "claim": "western-railroader-news-1948-11-27-closed-4", "date": "1948-11-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1", "streets": ["Telegraph Ave"], "note": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."}
         ],
         "runs": [
           {
@@ -1582,14 +1582,14 @@
         "note": "Not drawn: the Thousand Oaks branch. The Kensington end at Amherst Avenue is read from the 1916 map.",
         "caveat": "The Thousand Oaks branch is not drawn.",
         "opened": [
-          {"part": "College Avenue", "date": "1905-11-11", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1905-11-11", "note": "The first mention of a College Avenue car. The franchise was sold in May 1905."},
-          {"part": "Grove Street north of University Avenue, and The Alameda", "date": "1908-03-15", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1908-03-15"},
-          {"part": "Arlington Avenue", "date": "1912-06", "when": "about", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-06-23", "streets": ["Arlington Ave"], "note": "Track laying began in the week of 26 May 1912, and the line was 'now in operation' on 23 June."}
+          {"part": "College Avenue", "claim": "oakland-tribune-1905-11-11-opened", "date": "1905-11-11", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1905-11-11", "note": "The first mention of a College Avenue car. The franchise was sold in May 1905."},
+          {"part": "Grove Street north of University Avenue, and The Alameda", "claim": "oakland-tribune-1908-03-15-opened", "date": "1908-03-15", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1908-03-15"},
+          {"part": "Arlington Avenue", "claim": "oakland-tribune-1912-06-opened", "date": "1912-06", "when": "about", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-06-23", "streets": ["Arlington Ave"], "note": "Track laying began in the week of 26 May 1912, and the line was 'now in operation' on 23 June."}
         ],
         "closed": [
-          {"part": "the Thousand Oaks branch", "date": "1935-09-09", "source": "tundria-1932", "note": "A Railroad Commission decision of 3 September 1935 fits, but its streets were not seen."},
-          {"part": "College Avenue", "date": "1946-09-30", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1946-10_9_10", "streets": ["College Ave"]},
-          {"part": "Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7", "date": "1948-06-20", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "streets": ["The Alameda", "Marin Ave", "Arlington Ave"], "note": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."}
+          {"part": "the Thousand Oaks branch", "claim": "tundria-1932-1935-09-09-closed", "date": "1935-09-09", "source": "tundria-1932", "note": "A Railroad Commission decision of 3 September 1935 fits, but its streets were not seen."},
+          {"part": "College Avenue", "claim": "western-railroader-news-1946-09-30-closed", "date": "1946-09-30", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1946-10_9_10", "streets": ["College Ave"]},
+          {"part": "Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7", "claim": "western-railroader-news-1948-06-20-closed", "date": "1948-06-20", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "streets": ["The Alameda", "Marin Ave", "Arlington Ave"], "note": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."}
         ],
         "runs": [
           {
@@ -1613,10 +1613,10 @@
         "note": "Runs with route 14 from downtown to 14th Avenue. East 16th Street is now Foothill Boulevard. Assumed: 14th Avenue between East 18th Street and Foothill. The list ends it downtown at Jefferson Street; a Railroad Commission decision of May 1935 has it looping in West Oakland on 12th and 13th streets, and in July 1938 it reached the 16th Street station.",
         "caveat": "The downtown end is drawn as a route list of December 1932 gives it. By May 1935 the route looped through West Oakland.",
         "opened": [
-          {"part": "East 16th Street, now Foothill Boulevard, to 55th Avenue", "date": "1912-12-27", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-27", "note": "Complete and running on the 27th, with a celebration on the 29th. On to Fleming Avenue by December 1926."}
+          {"part": "East 16th Street, now Foothill Boulevard, to 55th Avenue", "claim": "oakland-tribune-1912-12-27-opened", "date": "1912-12-27", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-27", "note": "Complete and running on the 27th, with a celebration on the 29th. On to Fleming Avenue by December 1926."}
         ],
         "closed": [
-          {"part": "East 16th Street, now Foothill Boulevard", "date": "1938-07-31", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1938-07_1_9", "streets": ["Foothill Blvd", "Ygnacio Ave", "55th Ave"], "note": "Announced as the day buses took over."}
+          {"part": "East 16th Street, now Foothill Boulevard", "claim": "western-railroader-news-1938-07-31-closed", "date": "1938-07-31", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1938-07_1_9", "streets": ["Foothill Blvd", "Ygnacio Ave", "55th Ave"], "note": "Announced as the day buses took over."}
         ],
         "runs": [
           {
@@ -1638,11 +1638,11 @@
         "note": "The 1932 list calls it Arlington and runs it to Hayward on the streets of route 1. A history of 1958 has route 8 cut back to 96th Avenue on 11 October 1932 as the Elmhurst line, eight weeks before the list's date, and ended on 10 January 1935; Arlington was a Berkeley line. The history is followed here: the name, and the end at 96th Avenue. Assumed, as for route 1: the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street.",
         "caveat": "A route list of December 1932 calls this route Arlington and runs it to Hayward. A history written in 1958 says it was cut back to 96th Avenue on October 11, 1932, as the Elmhurst line, and that is what is drawn.",
         "opened": [
-          {"part": "East 14th Street, from Hayward to 13th Avenue in East Oakland", "date": "1892-05-07", "as": "electric", "source": "hanson-1958"},
-          {"part": "East 14th Street, from 13th Avenue into central Oakland", "date": "1893-03-29", "as": "electric", "source": "hanson-1958"}
+          {"part": "East 14th Street, from Hayward to 13th Avenue in East Oakland", "claim": "hanson-1958-1892-05-07-opened", "date": "1892-05-07", "as": "electric", "source": "hanson-1958"},
+          {"part": "East 14th Street, from 13th Avenue into central Oakland", "claim": "hanson-1958-1893-03-29-opened", "date": "1893-03-29", "as": "electric", "source": "hanson-1958"}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1935-01-10", "source": "hanson-1958"}
+          {"part": "the whole route", "claim": "hanson-1958-1935-01-10-closed", "date": "1935-01-10", "source": "hanson-1958"}
         ],
         "runs": [
           {
@@ -1664,10 +1664,10 @@
         "note": "Runs with route 1 from downtown to 23rd Avenue. Assumed: 23rd Avenue and 29th Avenue to the Park Street bridge. Downtown the list has Clay Street where a Railroad Commission decision of June 1933 has 8th and Washington streets.",
         "caveat": "The sources do not name the streets from East 14th Street, now International Boulevard, to the Park Street bridge. It is drawn on 23rd and 29th avenues, on a best reading.",
         "opened": [
-          {"part": "Park Street", "date": "1893-05-07", "as": "electric", "source": "hanson-1959-03", "streets": ["Park St"], "note": "A trial ran the day before."}
+          {"part": "Park Street", "claim": "hanson-1959-03-1893-05-07-opened", "date": "1893-05-07", "as": "electric", "source": "hanson-1959-03", "streets": ["Park St"], "note": "A trial ran the day before."}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1933-05-02", "source": "railroad-commission", "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D25901_to_D40599/D26059_19330612_A18915.pdf", "streets": ["23rd Ave", "29th Ave", "Park St"], "note": "The Park Street bridge was closed to heavy vehicles that day and the cars stopped. The 1932 list has 3 May."}
+          {"part": "the whole route", "claim": "railroad-commission-1933-05-02-closed-2", "date": "1933-05-02", "source": "railroad-commission", "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D25901_to_D40599/D26059_19330612_A18915.pdf", "streets": ["23rd Ave", "29th Ave", "Park St"], "note": "The Park Street bridge was closed to heavy vehicles that day and the cars stopped. The 1932 list has 3 May."}
         ],
         "runs": [
           {
@@ -1689,16 +1689,16 @@
         "note": "Runs with route 14 between downtown and 14th Avenue. Hopkins Street is now MacArthur Boulevard. Assumed: Pleasant Valley and Moraga avenues between Piedmont Avenue and Highland Avenue.",
         "caveat": "The sources do not name the streets between Piedmont Avenue and Highland Avenue. It is drawn on Pleasant Valley and Moraga avenues, on a best reading.",
         "opened": [
-          {"part": "Piedmont Avenue", "date": "1876", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "1879 by other sources."},
-          {"part": "Piedmont Avenue", "date": "1892-08-03", "as": "cable", "from": "horse", "source": "hanson-1959-02"},
-          {"part": "Piedmont Avenue", "date": "1895", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "Spring 1895 by this source; June 1895 by History of Piedmont."},
-          {"part": "Pleasant Valley Avenue to Highland Avenue", "date": "1904", "as": "electric", "source": "history-of-piedmont"},
-          {"part": "Hopkins Street, now MacArthur Boulevard", "date": "1875", "as": "horse", "source": "localwiki", "url": "https://localwiki.org/oakland/Highland_Park_Fruit_Vale_Railroad", "note": "1878 by chicagorailfan."},
-          {"part": "Hopkins Street, now MacArthur Boulevard", "date": "1893-04-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "note": "To Dimond. The extension to 35th Avenue was not found."}
+          {"part": "Piedmont Avenue", "claim": "history-of-piedmont-1876-opened", "date": "1876", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "1879 by other sources."},
+          {"part": "Piedmont Avenue", "claim": "hanson-1959-02-1892-08-03-opened", "date": "1892-08-03", "as": "cable", "from": "horse", "source": "hanson-1959-02"},
+          {"part": "Piedmont Avenue", "claim": "hanson-1959-03-1895-opened", "date": "1895", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "Spring 1895 by this source; June 1895 by History of Piedmont."},
+          {"part": "Pleasant Valley Avenue to Highland Avenue", "claim": "history-of-piedmont-1904-opened", "date": "1904", "as": "electric", "source": "history-of-piedmont"},
+          {"part": "Hopkins Street, now MacArthur Boulevard", "claim": "localwiki-1875-opened", "date": "1875", "when": "after", "as": "horse", "source": "localwiki", "url": "https://localwiki.org/oakland/Highland_Park_%26_Fruit_Vale_Railroad", "note": "The page has the company formed and its franchise asked for in 1875, and gives no opening. chicagorailfan has the line opened in 1878."},
+          {"part": "Hopkins Street, now MacArthur Boulevard", "claim": "hanson-1959-03-1893-04-01-opened-2", "date": "1893-04-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "note": "To Dimond. The extension to 35th Avenue was not found."}
         ],
         "closed": [
-          {"part": "14th Avenue and Hopkins Street, as route 15", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["14th Ave", "Macarthur Blvd"], "note": "The last cars ran that Saturday evening. The two halves of route 10 were split on 26 September 1943."},
-          {"part": "Piedmont Avenue to Piedmont", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."}
+          {"part": "14th Avenue and Hopkins Street, as route 15", "claim": "western-railroader-news-1948-03-27-closed-3", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["14th Ave", "Macarthur Blvd"], "note": "The last cars ran that Saturday evening. The two halves of route 10 were split on 26 September 1943."},
+          {"part": "Piedmont Avenue to Piedmont", "claim": "western-railroader-news-1948-06-closed", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."}
         ],
         "runs": [
           {
@@ -1726,14 +1726,14 @@
         "note": "Not drawn: the end from Oakland Avenue to Piedmont Avenue at Rio Vista, whose streets are not known.",
         "caveat": "The end from Oakland Avenue to Piedmont Avenue at Rio Vista is not drawn, because its streets are not known.",
         "opened": [
-          {"part": "Oakland Avenue", "date": "1890-08-01", "as": "cable", "source": "localwiki", "url": "https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company", "note": "17 or 20 August 1890 by other sources."},
-          {"part": "Oakland Avenue", "date": "1896-06-11", "as": "electric", "from": "cable", "source": "hanson-1959-03"},
-          {"part": "the link along Linda Avenue", "date": "1904", "as": "electric", "source": "history-of-piedmont", "note": "The upper end of Oakland Avenue closed the same year."},
-          {"part": "38th Avenue", "date": "1907", "as": "electric", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "The only source found."}
+          {"part": "Oakland Avenue", "claim": "localwiki-1890-08-01-opened", "date": "1890-08-01", "as": "cable", "source": "localwiki", "url": "https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company", "note": "17 or 20 August 1890 by other sources."},
+          {"part": "Oakland Avenue", "claim": "hanson-1959-03-1896-06-11-opened", "date": "1896-06-11", "as": "electric", "from": "cable", "source": "hanson-1959-03"},
+          {"part": "the link along Linda Avenue", "claim": "history-of-piedmont-1904-opened-2", "date": "1904", "as": "electric", "source": "history-of-piedmont", "note": "The upper end of Oakland Avenue closed the same year."},
+          {"part": "38th Avenue", "claim": "chicagorailfan-1907-opened-2", "date": "1907", "as": "electric", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "The only source found."}
         ],
         "closed": [
-          {"part": "Oakland Avenue and Linda Avenue", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."},
-          {"part": "38th Avenue", "date": "1946-03-30", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "31 March 1946 by Wikipedia."}
+          {"part": "Oakland Avenue and Linda Avenue", "claim": "western-railroader-news-1948-06-closed-2", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."},
+          {"part": "38th Avenue", "claim": "chicagorailfan-1946-03-30-closed", "date": "1946-03-30", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "31 March 1946 by Wikipedia."}
         ],
         "goes on at": ["Monte Vista Ave"],
         "runs": [
@@ -1761,13 +1761,13 @@
         "note": "Not drawn: the end on Oakland Avenue, with route 11.",
         "caveat": "The end on Oakland Avenue is not drawn.",
         "opened": [
-          {"part": "Grand Avenue", "date": "1905", "as": "electric", "source": "chicagorailfan", "note": "The only source found. It began as a shuttle from Wildwood Avenue."},
-          {"part": "Market Street, 24th Street, Adeline Street and Hollis Street", "date": "1881", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "On to Park Avenue in Emeryville in 1886."},
-          {"part": "Market Street, 24th Street, Adeline Street and Hollis Street", "date": "1893", "as": "electric", "from": "horse", "source": "chicagorailfan", "note": "Running under a new franchise by 23 September 1905."}
+          {"part": "Grand Avenue", "claim": "chicagorailfan-1905-opened", "date": "1905", "as": "electric", "source": "chicagorailfan", "note": "The only source found. It began as a shuttle from Wildwood Avenue."},
+          {"part": "Market Street, 24th Street, Adeline Street and Hollis Street", "claim": "history-of-piedmont-1881-opened", "date": "1881", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "On to Park Avenue in Emeryville in 1886."},
+          {"part": "Market Street, 24th Street, Adeline Street and Hollis Street", "claim": "chicagorailfan-1893-opened", "date": "1893", "as": "electric", "from": "horse", "source": "chicagorailfan", "note": "Running under a new franchise by 23 September 1905."}
         ],
         "closed": [
-          {"part": "Yerba Buena Avenue to Market Street", "date": "1935-10-20", "when": "about", "source": "east-bay-labor-journal", "url": "https://archive.org/details/csfst_000819", "streets": ["Yerba Buena Ave", "Adeline St"], "note": "'About' the 20th, in a paper of 4 October 1935. The 1932 list has 20 October."},
-          {"part": "Grand Avenue", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June."}
+          {"part": "Yerba Buena Avenue to Market Street", "claim": "east-bay-labor-journal-1935-10-20-closed", "date": "1935-10-20", "when": "about", "source": "east-bay-labor-journal", "url": "https://archive.org/details/csfst_000819", "streets": ["Yerba Buena Ave", "Adeline St"], "note": "'About' the 20th, in a paper of 4 October 1935. The 1932 list has 20 October. The words read are an announcement and do not name Hollis Street."},
+          {"part": "Grand Avenue", "claim": "western-railroader-news-1948-06-closed-3", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June."}
         ],
         "goes on at": ["Harrison St"],
         "runs": [
@@ -1788,12 +1788,12 @@
         "company": "Key System",
         "drawn": "all",
         "opened": [
-          {"part": "East 18th Street to 14th Avenue", "date": "1892-11-01", "as": "electric", "source": "hanson-1959-03"},
-          {"part": "East 21st Street to Fruitvale Avenue", "date": "1896-12", "as": "electric", "source": "hanson-1959-03", "streets": ["E 21st St", "25th Ave", "26th Ave", "E 27th St"]},
-          {"part": "West 12th Street and Wood Street", "date": "1893-07-19", "as": "electric", "source": "hanson-1959-02", "note": "Wood Street to the 16th Street station after March 1898."}
+          {"part": "East 18th Street to 14th Avenue", "claim": "hanson-1959-03-1892-11-01-opened", "date": "1892-11-01", "as": "electric", "source": "hanson-1959-03"},
+          {"part": "East 21st Street to Fruitvale Avenue", "claim": "hanson-1959-03-1896-12-opened", "date": "1896-12", "as": "electric", "source": "hanson-1959-03", "streets": ["E 21st St", "25th Ave", "26th Ave", "E 27th St"]},
+          {"part": "West 12th Street and Wood Street", "claim": "hanson-1959-02-1893-07-19-opened", "date": "1893-07-19", "as": "electric", "source": "hanson-1959-02", "note": "Wood Street to the 16th Street station after March 1898."}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "note": "The last cars ran that Saturday evening. The 1932 list's 26 September 1943 for the part east of 13th and Jefferson streets is wrong against this."}
+          {"part": "the whole route", "claim": "western-railroader-news-1948-03-27-closed-4", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "note": "The last cars ran that Saturday evening. The 1932 list's 26 September 1943 for the part east of 13th and Jefferson streets is wrong against this."}
         ],
         "runs": [
           {
@@ -1815,11 +1815,11 @@
         "note": "Not drawn: from MacArthur Boulevard up to Leona Heights, whose streets are not known. Runs with route 14 from 12th and Poplar to 14th Avenue.",
         "caveat": "The climb from MacArthur Boulevard to Leona Heights is not drawn, because its streets are not known.",
         "opened": [
-          {"part": "the whole route", "date": "1888", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Leona_Line", "note": "19 May 1888 by this source; August 1888 by Oakland LocalWiki."},
-          {"part": "the whole route", "date": "1896-06-06", "as": "electric", "from": "steam", "source": "localwiki", "url": "https://localwiki.org/oakland/Laundry_Farm_Railroad", "note": "Cars ran through to downtown from 10 January 1910."}
+          {"part": "the whole route", "claim": "wikipedia-1888-opened", "date": "1888", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Leona_Line", "note": "19 May 1888 by this source; August 1888 by Oakland LocalWiki."},
+          {"part": "the whole route", "claim": "localwiki-1896-06-06-opened", "date": "1896-06-06", "when": "about", "as": "electric", "from": "steam", "source": "localwiki", "url": "https://localwiki.org/oakland/Laundry_Farm_Railroad", "note": "The first electric run was 'scheduled for' that day, by this page, which does not say it ran. Cars ran through to downtown from 10 January 1910."}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1936-04-01", "source": "hanson-1954", "note": "A Railroad Commission decision of 2 March 1936 allows it, read as a snippet."}
+          {"part": "the whole route", "claim": "hanson-1954-1936-04-01-closed", "date": "1936-04-01", "source": "hanson-1954", "note": "A Railroad Commission decision of 2 March 1936 allows it, read as a snippet."}
         ],
         "goes on at": ["Macarthur Blvd"],
         "runs": [
@@ -1841,10 +1841,10 @@
         "drawn": "all",
         "note": "Runs with route 14 from downtown to 8th Avenue. The list marks it peak hours only. By a Railroad Commission decision of June 1933 the base route, from East 28th Street and 13th Avenue to East 18th Street, ran all day, and only the through trips downtown ran at peak hours.",
         "opened": [
-          {"part": "8th Avenue", "date": "1896-12", "as": "electric", "source": "hanson-1959-03", "streets": ["8th Ave", "E 28th St"], "note": "1895 by chicagorailfan."}
+          {"part": "8th Avenue", "claim": "hanson-1959-03-1896-12-opened-2", "date": "1896-12", "as": "electric", "source": "hanson-1959-03", "streets": ["8th Ave", "E 28th St"], "note": "1895 by chicagorailfan."}
         ],
         "closed": [
-          {"part": "8th Avenue", "date": "1933-06-21", "source": "tundria-1932", "streets": ["8th Ave", "E 28th St"], "note": "The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."}
+          {"part": "8th Avenue", "claim": "tundria-1932-1933-06-21-closed", "date": "1933-06-21", "source": "tundria-1932", "streets": ["8th Ave", "E 28th St"], "note": "The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."}
         ],
         "runs": [
           {
@@ -1865,11 +1865,11 @@
         "note": "Not drawn: the end at Oakmore Road, beyond the Leimert bridge.",
         "caveat": "The end at Oakmore Road, beyond the Leimert bridge, is not drawn.",
         "opened": [
-          {"part": "Park Boulevard", "date": "1896-07-04", "as": "electric", "source": "hanson-1959-03", "note": "1893 by Oakland LocalWiki and 1895 by chicagorailfan. The outer end closed in 1898."},
-          {"part": "Lakeshore Avenue", "date": "1904", "as": "electric", "source": "chicagorailfan", "note": "The only source found."}
+          {"part": "Park Boulevard", "claim": "hanson-1959-03-1896-07-04-opened", "date": "1896-07-04", "as": "electric", "source": "hanson-1959-03", "note": "1893 by Oakland LocalWiki and 1895 by chicagorailfan. The outer end closed in 1898."},
+          {"part": "Lakeshore Avenue", "claim": "chicagorailfan-1904-opened", "date": "1904", "as": "electric", "source": "chicagorailfan", "note": "The only source found."}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["Park Blvd", "Lakeshore Ave"], "note": "The last cars ran that Saturday evening."}
+          {"part": "the whole route", "claim": "western-railroader-news-1948-03-27-closed-4", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["Park Blvd", "Lakeshore Ave"], "note": "The last cars ran that Saturday evening."}
         ],
         "goes on at": ["the Leimert bridge"],
         "runs": [
@@ -1896,11 +1896,11 @@
         "drawn": "all",
         "note": "The list starts it at East 11th Street; a Railroad Commission decision of January 1937, read as a snippet, has East 10th Street, from about 31st Avenue.",
         "opened": [
-          {"part": "Fruitvale Avenue", "date": "1891", "as": "horse", "source": "localwiki", "url": "https://localwiki.org/oakland/Highland_Park_Fruit_Vale_Railroad", "note": "1882 by chicagorailfan."},
-          {"part": "Fruitvale Avenue", "date": "1893-04-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "streets": ["Fruitvale Ave"]}
+          {"part": "Fruitvale Avenue", "claim": "localwiki-1891-opened", "date": "1891", "as": "horse", "source": "localwiki", "url": "https://localwiki.org/oakland/Highland_Park_Fruit_Vale_Railroad", "note": "1882 by chicagorailfan."},
+          {"part": "Fruitvale Avenue", "claim": "hanson-1959-03-1893-04-01-opened", "date": "1893-04-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "streets": ["Fruitvale Ave"]}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1937-03-01", "source": "tundria-1932", "streets": ["Fruitvale Ave"], "note": "A Railroad Commission decision of 11 January 1937 allows it, read as a snippet. The last day was not found in a source of the time."}
+          {"part": "the whole route", "claim": "tundria-1932-1937-03-01-closed-2", "date": "1937-03-01", "source": "tundria-1932", "streets": ["Fruitvale Ave"], "note": "A Railroad Commission decision of 11 January 1937 allows it, read as a snippet. The last day was not found in a source of the time."}
         ],
         "runs": [
           {
@@ -1919,10 +1919,10 @@
         "company": "Key System",
         "drawn": "all",
         "opened": [
-          {"part": "23rd Avenue", "date": "1893", "as": "electric", "source": "chicagorailfan"}
+          {"part": "23rd Avenue", "claim": "chicagorailfan-1893-opened-2", "date": "1893", "as": "electric", "source": "chicagorailfan"}
         ],
         "closed": [
-          {"part": "23rd Avenue north of East 14th Street", "date": "1933-06-21", "source": "tundria-1932", "note": "The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."}
+          {"part": "23rd Avenue north of East 14th Street", "claim": "tundria-1932-1933-06-21-closed-2", "date": "1933-06-21", "source": "tundria-1932", "note": "The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."}
         ],
         "runs": [
           {
@@ -1941,10 +1941,10 @@
         "company": "Key System",
         "drawn": "all",
         "opened": [
-          {"part": "the whole route", "date": "1909-02-25", "as": "electric", "source": "mshhig", "streets": ["6th St", "Dwight Way"], "note": "'New' in the Oakland Tribune of 14 March 1909, which on 21 February had the work held up by rain."}
+          {"part": "the whole route", "claim": "mshhig-1909-02-25-opened-2", "date": "1909-02-25", "as": "electric", "source": "mshhig", "streets": ["6th St", "Dwight Way"], "note": "'New' in the Oakland Tribune of 14 March 1909, which on 21 February had the work held up by rain."}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1938-02-01", "source": "tundria-1932", "streets": ["6th St", "Dwight Way"], "note": "A Railroad Commission decision of 10 January 1938 allows it, read as a snippet. The last day was not found in a source of the time."}
+          {"part": "the whole route", "claim": "tundria-1932-1938-02-01-closed-2", "date": "1938-02-01", "source": "tundria-1932", "streets": ["6th St", "Dwight Way"], "note": "A Railroad Commission decision of 10 January 1938 allows it, read as a snippet. The last day was not found in a source of the time."}
         ],
         "runs": [
           {
@@ -1963,11 +1963,11 @@
         "company": "Key System",
         "drawn": "all",
         "opened": [
-          {"part": "the whole route", "date": "1887", "as": "horse", "source": "chicagorailfan", "note": "The only source found."},
-          {"part": "the whole route", "date": "1897", "as": "electric", "from": "horse", "source": "chicagorailfan", "note": "The only source found. In service by 25 April 1913."}
+          {"part": "the whole route", "claim": "chicagorailfan-1887-opened", "date": "1887", "as": "horse", "source": "chicagorailfan", "note": "The only source found."},
+          {"part": "the whole route", "claim": "chicagorailfan-1897-opened", "date": "1897", "as": "electric", "from": "horse", "source": "chicagorailfan", "note": "The only source found. In service by 25 April 1913."}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1937-03-27", "source": "tundria-1932", "streets": ["Park Ave"], "note": "The Railroad Commission allowed it on 19 February 1937, in decision 29557. The last day was not found in a source of the time."}
+          {"part": "the whole route", "claim": "tundria-1932-1937-03-27-closed", "date": "1937-03-27", "source": "tundria-1932", "streets": ["Park Ave"], "note": "The Railroad Commission allowed it on 19 February 1937, in decision 29557. The last day was not found in a source of the time."}
         ],
         "runs": [
           {
@@ -1986,12 +1986,12 @@
         "company": "Key System",
         "drawn": "all",
         "opened": [
-          {"part": "Piedmont Avenue", "date": "1876", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "1879 by other sources."},
-          {"part": "Piedmont Avenue", "date": "1892-08-03", "as": "cable", "from": "horse", "source": "hanson-1959-02"},
-          {"part": "Piedmont Avenue", "date": "1895", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "Spring 1895 by this source; June 1895 by History of Piedmont."}
+          {"part": "Piedmont Avenue", "claim": "history-of-piedmont-1876-opened", "date": "1876", "as": "horse", "source": "history-of-piedmont", "url": "https://www.historyofpiedmont.com/horses", "note": "1879 by other sources."},
+          {"part": "Piedmont Avenue", "claim": "hanson-1959-02-1892-08-03-opened", "date": "1892-08-03", "as": "cable", "from": "horse", "source": "hanson-1959-02"},
+          {"part": "Piedmont Avenue", "claim": "hanson-1959-03-1895-opened", "date": "1895", "as": "electric", "from": "cable", "source": "hanson-1959-03", "note": "Spring 1895 by this source; June 1895 by History of Piedmont."}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1937-10-11", "when": "after", "source": "railroad-commission", "note": "The company applied to close the line on 11 September 1937 and was allowed on 11 October, in decision 30213, read as a snippet. The last day was not found. The 1932 list's 31 March 1937 is wrong against this."}
+          {"part": "the whole route", "claim": "railroad-commission-1937-10-11-closed", "date": "1937-10-11", "when": "after", "source": "railroad-commission", "note": "The company applied to close the line on 11 September 1937 and was allowed on 11 October, in decision 30213, read as a snippet. The last day was not found. The 1932 list's 31 March 1937 is wrong against this."}
         ],
         "runs": [
           {
@@ -2010,11 +2010,11 @@
         "company": "Key System",
         "drawn": "all",
         "opened": [
-          {"part": "Alcatraz Avenue, from Telegraph Avenue to Lorin", "date": "1892-12-21", "as": "electric", "source": "hanson-1959-03"},
-          {"part": "Alcatraz Avenue east to College Avenue", "date": "1906-10-02", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1906-10-02"}
+          {"part": "Alcatraz Avenue, from Telegraph Avenue to Lorin", "claim": "hanson-1959-03-1892-12-21-opened", "date": "1892-12-21", "as": "electric", "source": "hanson-1959-03"},
+          {"part": "Alcatraz Avenue east to College Avenue", "claim": "oakland-tribune-1906-10-02-opened", "date": "1906-10-02", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1906-10-02"}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1946-09-30", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1946-10_9_10", "streets": ["Alcatraz Ave"], "note": "As the K line."}
+          {"part": "the whole route", "claim": "western-railroader-news-1946-09-30-closed-3", "date": "1946-09-30", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1946-10_9_10", "streets": ["Alcatraz Ave"], "note": "As the K line."}
         ],
         "runs": [
           {
@@ -2034,10 +2034,10 @@
         "drawn": "all",
         "note": "The list ends it at First Street, by the shipyards; a Railroad Commission decision of May 1935 has Second Street.",
         "opened": [
-          {"part": "the whole route", "date": "1918", "as": "electric", "source": "chicagorailfan", "note": "Being built on 20 June 1918, by the Oakland Tribune. The first day was not found."}
+          {"part": "the whole route", "claim": "chicagorailfan-1918-opened", "date": "1918", "as": "electric", "source": "chicagorailfan", "note": "Being built on 20 June 1918, by the Oakland Tribune. The first day was not found."}
         ],
         "closed": [
-          {"part": "the whole route", "date": "1935-06-19", "source": "tundria-1932", "streets": ["Chestnut St"], "note": "The Railroad Commission allowed it on 13 May 1935, between Second and Eighth streets, in decision 27963. The last day was not found in a source of the time."}
+          {"part": "the whole route", "claim": "tundria-1932-1935-06-19-closed", "date": "1935-06-19", "source": "tundria-1932", "streets": ["Chestnut St"], "note": "The Railroad Commission allowed it on 13 May 1935, between Second and Eighth streets, in decision 27963. The last day was not found in a source of the time."}
         ],
         "runs": [
           {
