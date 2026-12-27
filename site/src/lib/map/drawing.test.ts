@@ -106,3 +106,16 @@ test('lighting a route leaves every line drawn, some of them faint', () => {
 test('the water inside a frame is drawn', () => {
     assert.match(waterPath(read('data/water.json') as Water[], view), /^M.*Z$/v);
 });
+
+test('every label of a labels file is set by px or by at, never both, and follows a street only from at', () => {
+    for (const file of ['labels.json', 'labels-1916.json']) {
+        const picture = read(file);
+        assert.ok(typeof picture === 'object' && picture !== null && 'labels' in picture, file);
+        assert.ok(Array.isArray(picture.labels), file);
+        for (const label of picture.labels as Record<string, unknown>[]) {
+            const name = `${file}: ${String(label['text'])}`;
+            assert.notEqual('px' in label, 'at' in label, name);
+            if ('beside' in label || 'lift' in label) assert.ok('at' in label, name);
+        }
+    }
+});

@@ -82,29 +82,47 @@ export interface Water {
     rings: Point[][];
 }
 
-/** A piece of lettering: one of the `labels` of a labels file. */
-export interface Label {
+/** What a piece of lettering says and how it looks, apart from where it is set. */
+interface Lettering {
     text: string;
     size: number;
     style?: 'Bold';
     /** The space between letters, as a share of the size. */
     spacing?: number;
-    /** Where it is set: `px` on the drawing, or `at` in the world. */
-    px?: Pixel;
-    at?: Point;
     ink?: 'ink' | 'line' | 'water';
     anchor?: 'start' | 'middle' | 'end';
     /** Degrees clockwise. */
     angle?: number;
-    /** The street to set it along, by today's name. It needs `at`. */
-    beside?: string;
-    /** How far off that street's line, in px. Negative sets it on the other side. */
-    lift?: number;
     /** A paper edge round the letters. */
     halo?: boolean;
     /** Beneath the lines, inked lightly. */
     under?: boolean;
 }
+
+/** Lettering set at a spot on the drawing. It cannot follow a street, which is found in the world. */
+interface LabelOnDrawing extends Lettering {
+    px: Pixel;
+    at?: never;
+    beside?: never;
+    lift?: never;
+}
+
+/** Lettering set at a place in the world, which may be set along a street there. */
+interface LabelInWorld extends Lettering {
+    at: Point;
+    px?: never;
+    /** The street to set it along, by today's name. */
+    beside?: string;
+    /** How far off that street's line, in px. Negative sets it on the other side. */
+    lift?: number;
+}
+
+/**
+ * A piece of lettering: one of the `labels` of a labels file. It is set by `px` or by `at`, never both and never
+ * neither. The type holds a label written in the site's code to that. Nothing holds the labels files to it but
+ * drawing.test.ts, since the type checker takes a file's type on trust from src/maps.d.ts.
+ */
+export type Label = LabelOnDrawing | LabelInWorld;
 
 /** The title plate's box, in px. */
 export interface Plate {

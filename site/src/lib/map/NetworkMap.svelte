@@ -42,7 +42,10 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         plate?: Plate | undefined;
         /** The key inside the plate: a sample of each kind of line. */
         plateKey?: KeySample[] | undefined;
-        /** The gold and green border round the picture. */
+        /**
+         * The gold and green border round the picture. It is drawn here, in the drawing's units, so that it shrinks
+         * with the map: the one exception to the rule that only Frame.svelte draws the double border.
+         */
         border?: boolean;
     }
 
@@ -74,18 +77,17 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const dots = $derived(drawn.dots.map((dot) => ({ lit: dot.lit, at: dot.at.map((value) => round(value)) })));
     const sea = $derived(waterPath(water, view));
 
-    /** Where a label is set on the drawing, before any lift off its street. A label has `px` or `at`. */
+    /** Where a label is set on the drawing, before any lift off its street. */
     function spot(label: Label) {
-        if (label.px) return label.px;
-        if (label.at) return view.xy(label.at);
-        throw new Error(`The label "${label.text}" has neither px nor at.`);
+        if (label.px !== undefined) return label.px;
+        return view.xy(label.at);
     }
 
     /** Where and how a label is set. */
     function placed(label: Label) {
         let [x, y] = spot(label);
         let angle = label.angle ?? 0;
-        if (label.beside !== undefined && label.at) {
+        if (label.beside !== undefined) {
             // Set along the street, with the foot of the letters a little clear of the line.
             angle = slopeBeside(label.beside, label.at, network, view);
             const lift = label.lift ?? LIFT;
