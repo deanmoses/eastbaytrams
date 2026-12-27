@@ -19,6 +19,7 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 - `scripts/` — the checks every change must pass, the GitHub repository's settings, and the cleanup of finished worktrees
 - `.github/` — CI, the deploy that publishes the site on a push to `main`, and Dependabot's weekly dependency updates, which `site/CLAUDE.md` explains
 - `.claude/rules/visual-style.md` — the look of anything the campaign shows. Read it before visual work in a folder not listed in its `paths`
+- `.claude/rules/svelte.md` — how the site's components and CSS are written. Read it before changing either
 - `reference/` — reference photos. Git ignores this folder, so it may be missing. Never publish anything from it.
 
 ## The argument

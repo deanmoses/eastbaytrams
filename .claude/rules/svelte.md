@@ -1,0 +1,33 @@
+---
+paths:
+  - "site/src/**/*.svelte"
+  - "site/static/style.css"
+---
+
+# Svelte components and CSS
+
+Rules for the site's components and its shared stylesheet. `site/CLAUDE.md` covers the rest of the site.
+
+## Where styles go
+
+- **`site/static/style.css` names no class.** Its one rule that is not for a plain element is for `[data-page]`, the wrapper in `site/src/app.html`. It styles plain elements, such as `body`, `h2`, `p`, `table` and `a`, and defines the short color names, such as `--green`, and the scales below. Every page loads it, so a class there would apply to anything on any page that happened to share the name. That happened once: a `.plate` rule for the masthead drew a second outline on the map's title plate.
+- **A block's styles go in its component's `<style>`,** where Svelte keeps them to that component. A style used by one page only goes in that page's `<style>`.
+- **A parent adjusts a block through a CSS variable,** not by reaching into it. The hero sets `--title-size` and `--squares-margin` for the lettering and squares inside it, and `--frame-max` for its frame.
+- **Type sizes come from the scale** at the top of `site/static/style.css`, by name: `--size-small`, `--size-body`, `--size-lead` and `--size-heading` for text, and four more for the title lettering. The lint refuses a length in `font` or `font-size`. A new size goes in the scale first, with a name. Line heights and letter spacing have names there too, `--leading-*` and `--tracking-*`.
+- **Spaces come from the scale too:** `--space-2xs` to `--space-2xl`, `--space-section` between sections, and `--gutter` at each side of the text. No lint enforces this. A space that belongs to one shape, such as the padding that leaves room for the hero's picture, stays a value in its component. Paragraph spacing is in `em`, so it follows the text's size.
+- **Sizes are fluid, not stepped.** A size that changes with the window is a `clamp()` between a phone's value and a desk's, so the site has no list of breakpoints. A block that must change shape at a width asks its own width with `@container`, as the hero does, not the window's with `@media`.
+- **A direct child of `main` is a column of text:** held to `--measure` wide and centered. One that should run wider, such as a map, sets `max-width` to `var(--measure-wide)` or `none` in its own component. A page whose text should all run wide sets `--measure` on its `main`, as `/dev/maps` does.
+- **The double border is `Frame.svelte`,** and nothing else draws it.
+- **Links start at the root.** `site/vite.config.ts` sets `paths.relative` to false, because `404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
+- **A hover's style goes in `@media (hover: hover)`,** which the lint checks: a touch screen leaves a hover on after the tap.
+- **No `:global` without asking the owner.** The site has none. What two places share is a component, never a rule that reaches into another component's markup.
+- **No `style=` attribute.** The content security policy blocks it, as "Rules" in `site/CLAUDE.md` says, and the lint refuses it.
+
+## Writing a component
+
+- **Look in `site/src/lib/blocks/` before writing a style.** What two pages share is a block there.
+- **A component opens with an `@component` comment** on what it is for, and each prop that needs explaining has a `/** */`. Both show where the component is used.
+- **Props are an `interface Props`,** read with `$props()`. Content goes in as a `Snippet`, as `Frame.svelte` takes its `children`. Data goes down as props.
+- **Every component is in runes mode,** which `site/svelte-options.ts` sets: `export let` and `$:` are errors.
+- **Import a component from its own file,** through `#lib/` from a page and by a relative path from a neighbor. No index file that re-exports.
+- **A component draws at build time.** Pages ship no JavaScript, so what a component shows must be in the HTML it renders. Code that needs the browser is behind `browser` from `$app/env`, and reaches a visitor only on a page that turns `csr` on, which `site/CLAUDE.md` covers.

@@ -191,8 +191,11 @@ a {
     color: var(--brick);
 }
 
-a:hover {
-    color: var(--green);
+/* Only where a hover ends: a touch screen leaves one on after the tap. */
+@media (hover: hover) {
+    a:hover {
+        color: var(--green);
+    }
 }
 
 small,

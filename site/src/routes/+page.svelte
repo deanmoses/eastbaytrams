@@ -1,3 +1,8 @@
+<!--
+@component
+The front page, the campaign's front door: the hero poster, three short sections and the footer. Its head holds what
+a search engine and a link preview read, which "Search engines and shared links" in site/CLAUDE.md explains.
+-->
 <script lang="ts">
     import { asset } from '$app/paths';
     import Hero from '#lib/blocks/Hero.svelte';

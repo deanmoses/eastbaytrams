@@ -24,7 +24,9 @@
         "allowUnreachableCode": false,
         "allowUnusedLabels": false,
         "noUncheckedSideEffectImports": true,
-        "forceConsistentCasingInFileNames": true
+        "forceConsistentCasingInFileNames": true,
+        // The DOM and language types are TypeScript's own, never a package that names itself after one.
+        "libReplacement": false
     },
     "include": ["src", "*.ts"]
 }

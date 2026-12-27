@@ -106,8 +106,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         };
     }
 
-    const under = $derived(labels.filter((label) => label.under).map((label) => placed(label)));
-    const over = $derived(labels.filter((label) => !label.under).map((label) => placed(label)));
+    const under = $derived(labels.filter((label) => label.under === true).map((label) => placed(label)));
+    const over = $derived(labels.filter((label) => label.under !== true).map((label) => placed(label)));
 </script>
 
 {#snippet lettering(label: ReturnType<typeof placed>)}

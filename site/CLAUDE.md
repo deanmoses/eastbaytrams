@@ -16,10 +16,11 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
 - `src/app.html` — the frame every page is set in: the icons, the stylesheets and the font preload. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `static/style.css` makes the wrapper take no space.
+- **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `static/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
 - `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
 - `static/` — files published as they are, at the same path: `static/style.css` is served at `/style.css`.
-- `static/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, and how plain text is set. "Where styles go" below.
+- `static/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, and how plain text is set. `.claude/rules/svelte.md` says what goes in it.
 - `static/_headers` — the security headers Cloudflare adds to every file it serves. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt`, `static/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
 - `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
@@ -45,7 +46,8 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 - `npm run build` — writes the site to `build/`, without the development pages. This is what gets published.
 - `npm run build:dev-pages` — the same, with the development pages kept, to look at them as built files. Never publish this build.
 - `npm run check` — the type check of the pages, components and build scripts, by `svelte-check`. A warning fails it.
-- `npm run lint` — the lint, below. `npm run format` rewrites files the way its formatter wants them.
+- `npm run lint` — the lint, below. `npm run format` rewrites files the way its formatter wants them, and `npm run lint:fix` applies the fixes ESLint and Stylelint can make themselves.
+- `npm run quality` — format, lint, type check and tests in one, to run before a commit. It does not build: `scripts/check.sh` does.
 - `npm test` — the tests of the code in `src/`, run by Node's own test runner.
 
 `scripts/check.sh` runs the lint, the type check, the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
@@ -70,23 +72,11 @@ Run `python3 site/render.py` after changing a page in `art/`, a color, the font 
 `npm run lint` runs four tools, and `scripts/check.sh` runs it first, so a push that fails one is refused.
 
 - **Prettier** formats code, CSS, HTML, JSON and Markdown under `site/`: 4 spaces, single quotes, lines to 120. `npm run format` applies it. Never format by hand.
-- **ESLint** checks the TypeScript and the components' scripts with type information: the recommended rules of ESLint, typescript-eslint (strict), unicorn, regexp and the Svelte plugin, plus the rules `eslint.config.ts` names. A warning fails. A rule comes off only in that file's "turned off" block, with the reason. A comment that turns a rule off for one line names the rule and says why after `--`.
-- **Stylelint** checks CSS in `.css`, `.html` and `.svelte` files against stylelint-config-standard. It refuses a color written out as hex, by name or by a function such as `rgb()`, which is the first rule of "Rules" below, and a length written into `font` or `font-size`, which "Where styles go" explains. A comment that turns a rule off for one line names the rule and says why after `--`.
+- **ESLint** checks the TypeScript and the components' scripts with type information. The recommended rules of ESLint, typescript-eslint (strict) and unicorn are on, with more picked by name in `eslint.config.ts`; every rule of the Svelte, regexp and eslint-comments plugins is on, apart from those that file turns off. It also checks the JSON files, and holds what Node itself runs (the configs, `assets.ts`, the tests) to eslint-plugin-n's rules. A warning fails. A rule comes off only in that file's "turned off" or "taste" block, with the reason: one that only holds a style can go without asking, and one that catches bugs needs the owner's yes. A comment that turns a rule off for one line names the rule and says why after `--`.
+- **The lint asks for these of the code,** and a session meets them most often: a condition is a boolean, so write `label.under === true` or `text !== ''`, not the bare value; a value of unknown shape, such as parsed JSON, is narrowed by a check, never by `as`; a regular expression has the `v` flag.
+- **Stylelint** checks CSS in `.css`, `.html` and `.svelte` files against stylelint-config-standard. It refuses a color written out as hex, by name or by a function such as `rgb()`, which is the first rule of "Rules" below, a length written into `font` or `font-size`, and a `:hover` style outside `@media (hover: hover)`; `.claude/rules/svelte.md` explains both. A comment that turns a rule off for one line names the rule and says why after `--`.
 - **knip** fails on a file nothing imports, an export nothing uses and a package nothing needs.
 - **Not linted:** anything outside `site/`. The Python, the shell scripts, the workflows and the repo's other Markdown have no lint.
-
-## Where styles go
-
-- **`static/style.css` names no class.** Its one rule that is not for a plain element is for `[data-page]`, the wrapper in `src/app.html`. It styles plain elements, such as `body`, `h2`, `p`, `table` and `a`, and defines the short color names, such as `--green`, and the scales below. Every page loads it, so a class there would apply to anything on any page that happened to share the name. That happened once: a `.plate` rule for the masthead drew a second outline on the map's title plate.
-- **A block's styles go in its component's `<style>`,** where Svelte keeps them to that component. A style used by one page only goes in that page's `<style>`.
-- **A parent adjusts a block through a CSS variable,** not by reaching into it. The hero sets `--title-size` and `--squares-margin` for the lettering and squares inside it, and `--frame-max` for its frame.
-- **Type sizes come from the scale** at the top of `static/style.css`, by name: `--size-small`, `--size-body`, `--size-lead` and `--size-heading` for text, and four more for the title lettering. The lint refuses a length in `font` or `font-size`. A new size goes in the scale first, with a name. Line heights and letter spacing have names there too, `--leading-*` and `--tracking-*`.
-- **Spaces come from the scale too:** `--space-2xs` to `--space-2xl`, `--space-section` between sections, and `--gutter` at each side of the text. No lint enforces this. A space that belongs to one shape, such as the padding that leaves room for the hero's picture, stays a value in its component. Paragraph spacing is in `em`, so it follows the text's size.
-- **Sizes are fluid, not stepped.** A size that changes with the window is a `clamp()` between a phone's value and a desk's, so the site has no list of breakpoints. A block that must change shape at a width asks its own width with `@container`, as the hero does, not the window's with `@media`.
-- **A direct child of `main` is a column of text:** held to `--measure` wide and centered. One that should run wider, such as a map, sets `max-width` to `var(--measure-wide)` or `none` in its own component. A page whose text should all run wide sets `--measure` on its `main`, as `/dev/maps` does.
-- **The double border is `Frame.svelte`,** and nothing else draws it.
-- **Links start at the root.** `vite.config.ts` sets `paths.relative` to false, because `404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
-- **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
 
 ## Dependency updates
 
@@ -147,6 +137,7 @@ The `<svelte:head>` of `src/routes/+page.svelte`, with the icons in `src/app.htm
 - **Whole addresses.** The canonical link, the `og:` tags and the structured data need addresses with the domain, `https://eastbaytrams.org/...`. Everything else in the page stays relative.
 - **Structured data** names the site and the campaign as "East Bay Trams", with "San Francisco East Bay Trams" as the other name. It names no person.
 - **The icon is the tram's front view.** At 192 px and on a phone's home screen it is the drawing in `built/`, cropped. In a browser tab that drawing turns to mush, so 32 and 48 px use a simplified drawing of the same car: same outline and colors, a shorter windscreen, a taller teal band, a larger bow-tie and headlight, and no roll sign, corner lamps or wheels. At 16 px even that is too much, so the icon is the bow-tie alone, with the headlight where its points meet, on the livery's teal. The owner chose both on 26 December 2026. A browser picks the size, so an ordinary screen shows the bow-tie and a high-density one the small tram. If the tram's front or the Bow-tie livery changes, redraw `art/icon-small.html` and `art/icon-tiny.html` to match.
+- **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
 - **A new page** needs its own title, description, canonical link and `og:` tags, and a line in `static/sitemap.xml`.
 - **Not done:** the site is not registered with Google Search Console or Bing Webmaster Tools. That is the owner's to do, and proving ownership takes a DNS record in `infra/`.
 

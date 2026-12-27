@@ -69,7 +69,7 @@ The network map component, drawing the combined geometry file in several ways. A
         frame={data.labels1916.frame}
         width={data.labels1916.width}
         alt="Map of every tram line, Key Route train and Southern Pacific train in the file, in Berkeley and Oakland."
-        labels={data.labels1916.labels.filter((label) => label.under)}
+        labels={data.labels1916.labels.filter((label) => label.under === true)}
     />
 
     <h2>The tram routes of 1932</h2>

@@ -20,16 +20,20 @@ const out = path.join(here, 'static', 'built');
 function colorVariables(node: unknown, names: string[]): [name: string, hex: string][] {
     if (typeof node !== 'object' || node === null) return [];
     if ('$value' in node) {
-        const { hex } = node.$value as { hex: string };
-        return [[`--${names.join('-')}`, hex]];
+        const value = node.$value;
+        if (typeof value !== 'object' || value === null || !('hex' in value) || typeof value.hex !== 'string') {
+            throw new Error(`The color ${names.join('.')} in style/colors.tokens.json has no hex.`);
+        }
+        return [[`--${names.join('-')}`, value.hex]];
     }
     return Object.entries(node).flatMap(([key, child]) => colorVariables(child, [...names, key]));
 }
 
 function colorsCss(): string {
-    const tokens = JSON.parse(readFileSync(path.join(repo, 'style', 'colors.tokens.json'), 'utf8')) as {
-        color: unknown;
-    };
+    const tokens: unknown = JSON.parse(readFileSync(path.join(repo, 'style', 'colors.tokens.json'), 'utf8'));
+    if (typeof tokens !== 'object' || tokens === null || !('color' in tokens)) {
+        throw new Error('style/colors.tokens.json has no "color".');
+    }
     return [
         '/* Built by site/assets.ts from style/colors.tokens.json. Do not edit. */',
         ':root {',
@@ -43,8 +47,8 @@ function writeSharedAssets(): void {
     mkdirSync(out, { recursive: true });
     writeFileSync(path.join(out, 'colors.css'), colorsCss());
     const copies = [
-        { folder: path.join(repo, 'fonts', 'northbrae', 'fonts'), wanted: /\.woff2$/ },
-        { folder: path.join(repo, 'models', 'tram_car', 'drawings'), wanted: /^tram-.*\.svg$/ },
+        { folder: path.join(repo, 'fonts', 'northbrae', 'fonts'), wanted: /\.woff2$/v },
+        { folder: path.join(repo, 'models', 'tram_car', 'drawings'), wanted: /^tram-.*\.svg$/v },
     ];
     for (const { folder, wanted } of copies) {
         for (const name of readdirSync(folder).filter((file) => wanted.test(file))) {

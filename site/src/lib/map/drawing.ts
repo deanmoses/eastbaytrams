@@ -69,6 +69,17 @@ export function projection([west, south, east, north]: Frame, width: number): Vi
 
 const fixed = (value: number): string => String(Math.round(value * 10) / 10);
 
+/**
+ * Whether a value read from a file is the geometry file's contents, as far as having its layers and a list of
+ * features. The shape of each feature is not looked at here: drawing.test.ts draws every one.
+ */
+export function isNetwork(value: unknown): value is Network {
+    if (typeof value !== 'object' || value === null) return false;
+    return (
+        'layers' in value && typeof value.layers === 'object' && 'features' in value && Array.isArray(value.features)
+    );
+}
+
 /** Whether a feature of the geometry file is a stretch of street, and not an end. */
 export const isLine = (feature: Line | End): feature is Line => feature.geometry.type === 'LineString';
 
@@ -82,7 +93,7 @@ function same(a: Point | undefined, b: Point | undefined): boolean {
 function* stretches<Spot>(points: Spot[]): Generator<[from: Spot, to: Spot]> {
     let from: Spot | undefined;
     for (const to of points) {
-        if (from) yield [from, to];
+        if (from !== undefined) yield [from, to];
         from = to;
     }
 }
@@ -110,10 +121,10 @@ function chosen(line: Line, kind: Kind, { kinds, routes, date }: Selection = {})
     if (kinds && !kinds.includes(kind)) return false;
     // The routes layer holds the Key System's tram routes, so a route says nothing of a train on the same street.
     const used = kind === 'tram' ? (line.properties.routes ?? []) : [];
-    if (routes && used.every((use) => routes !== 'all' && !routes.includes(use.route))) return false;
+    if (routes !== undefined && used.every((use) => routes !== 'all' && !routes.includes(use.route))) return false;
     if (date === undefined) return true;
     return (
-        line.properties.evidence.some((claim) => claim.kind === kind && claim.shows?.startsWith(date)) ||
+        line.properties.evidence.some((claim) => claim.kind === kind && claim.shows?.startsWith(date) === true) ||
         used.some((use) => use.date.startsWith(date))
     );
 }

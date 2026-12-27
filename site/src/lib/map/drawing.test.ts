@@ -60,7 +60,7 @@ test('the whole network draws every kind, with a dot at each end the file calls 
         drawn.map((line) => line.kind),
         ['sp', 'key', 'tram'],
     );
-    for (const line of drawn) assert.match(line.d, /^(M[-\d. ]+(L[-\d. ]+)+)+$/);
+    for (const line of drawn) assert.match(line.d, /^(M[\-\d. ]+(L[\-\d. ]+)+)+$/v);
     assert.equal(dots.length, ends.filter((end) => end.properties.last).length);
 });
 
@@ -82,5 +82,5 @@ test('lighting a route leaves every line drawn, some of them faint', () => {
 });
 
 test('the water inside a frame is drawn', () => {
-    assert.match(waterPath(read('data/water.json') as Water[], view), /^M.*Z$/);
+    assert.match(waterPath(read('data/water.json') as Water[], view), /^M.*Z$/v);
 });

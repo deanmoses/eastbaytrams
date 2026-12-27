@@ -4,13 +4,20 @@ import network from '#maps/data/network.geojson?raw';
 import water from '#maps/data/water.json';
 import labels1916 from '#maps/labels-1916.json';
 import labels1932 from '#maps/labels.json';
+import { isNetwork } from '#lib/map/drawing.ts';
 import type { Network } from '#lib/map/types.ts';
 import type { PageServerLoad } from './$types';
 
+/** The geometry file's contents. */
+function parsed(text: string): Network {
+    const value: unknown = JSON.parse(text);
+    if (!isNetwork(value)) throw new Error('maps/network/data/network.geojson has no layers or no features.');
+    return value;
+}
+
 export const load: PageServerLoad = () => ({
     water,
-    // Nothing checks the file's shape here: it is the repo's own file, and the test reads it.
-    network: JSON.parse(network) as Network,
+    network: parsed(network),
     labels1916,
     labels1932,
 });
