@@ -134,15 +134,17 @@ export function cityPages(
             ...(line.properties.routes ?? []).map((use) => use.id),
             ...(line.properties.track_lines ?? []).map((use) => use.id),
         ];
+        // A train line's page is linked from the trains, below.
         const here = routes.flatMap((route): RouteHere[] => {
+            if (route.kind === 'train') return [];
             const ridden = lines.filter((line) => ids(line).includes(route.id));
             return ridden.length === 0
                 ? []
                 : [{ slug: route.slug, heading: route.heading, kind: route.kind, metres: total(ridden) }];
         });
-        // A tram line of the track layer with no page is named where it ran here on a street that no page covers, as
-        // the East Shore and Suburban's line does in San Pablo.
-        const paged = new Set(routes.map((route) => route.id));
+        // A tram line of the track layer with no page is named where it ran here on a street that no tram's page
+        // covers, as the East Shore and Suburban's line does in San Pablo.
+        const paged = new Set(routes.filter((route) => route.kind !== 'train').map((route) => route.id));
         const unpaged = list.track.lines.flatMap((listed): RouteHere[] => {
             if (listed.kind !== 'tram' || paged.has(listed.id)) return [];
             const ridden = lines.filter((line) => ids(line).includes(listed.id));
@@ -153,7 +155,9 @@ export function cityPages(
         const trains = list.track.lines.flatMap((listed): TrainHere[] => {
             if (listed.kind === 'tram') return [];
             const ridden = lines.filter((line) => ids(line).includes(listed.id));
-            return ridden.length === 0 ? [] : [{ name: listed.name, kind: listed.kind, metres: total(ridden) }];
+            if (ridden.length === 0) return [];
+            const own = routes.find((route) => route.id === listed.id);
+            return [{ name: own?.heading ?? listed.name, slug: own?.slug, kind: listed.kind, metres: total(ridden) }];
         });
         const met = new Set(
             lines.flatMap((line) => {

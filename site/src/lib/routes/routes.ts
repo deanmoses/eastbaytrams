@@ -49,8 +49,9 @@ const OTHERS_CLEAR = 2.2;
 // A name is set no nearer the map's edge than this share of its width and height.
 const EDGE = 0.06;
 
-// The one company the data names as it was in a line's last years. Any other is the company of the 1911 map.
-const KEY_SYSTEM = 'Key System';
+// The companies that kept their name for as long as their lines ran. Any other is a company of the 1911 map that
+// merged into another in 1912.
+const LASTING = new Set(['Key System', 'Southern Pacific']);
 
 // What the route list calls a date's part when the date holds for all of the route.
 const WHOLE = new Set(['the whole route', 'the whole line']);
@@ -200,9 +201,14 @@ const routesOn = (line: Line): string[] => (line.properties.routes ?? []).map((u
 /** In the order route numbers are read: 2 before 10, and a route with letters for a number last. */
 const byNumber = (a: string, b: string): number => a.localeCompare(b, 'en', { numeric: true });
 
-/** The page's heading. A route with no number of its own, such as the Chestnut Street cars, is named alone. */
-function headingOf(number: string, title: string): string {
-    return /^\d+$/v.test(number) ? `Route ${number}, the ${title} line` : `The ${title} line`;
+/**
+ * The page's heading. A route with no number of its own, such as the Chestnut Street cars, is named alone. A train
+ * line is named with its company, since a tram line may have the same street's name: "The Southern Pacific’s Shattuck
+ * Avenue line".
+ */
+function headingOf(listed: ListedRoute, title: string): string {
+    if (listed.kind !== 'tram') return `The ${listed.company}\u{2019}s ${title} line`;
+    return /^\d+$/v.test(listed.no ?? '') ? `Route ${listed.no ?? ''}, the ${title} line` : `The ${title} line`;
 }
 
 /** The part of the world a map of these stretches shows: the stretches, a margin, and a shape that suits a page. */
@@ -460,12 +466,19 @@ export function routePages(
     const numberOf = new Map(
         list.routes.lines.flatMap((listed) => (listed.no === undefined ? [] : [[listed.id, listed.no]])),
     );
-    // Routes in the order of their numbers, then the lines that had none, by name.
-    const inOrder = (a: string, b: string): number =>
-        byNumber(
-            numberOf.get(a) ?? `~${contentOf.get(a)?.title ?? a}`,
-            numberOf.get(b) ?? `~${contentOf.get(b)?.title ?? b}`,
-        );
+    const listedOf = new Map([...list.routes.lines, ...paged].map((listed) => [listed.id, listed]));
+    // Routes in the order of their numbers, then the tram lines that had none, by name, then the trains, by company.
+    const place = (id: string): [rank: number, name: string] => {
+        const title = contentOf.get(id)?.title ?? id;
+        const listed = listedOf.get(id);
+        if (listed !== undefined && listed.kind !== 'tram') return [2, `${listed.company} ${title}`];
+        const number = numberOf.get(id);
+        return number !== undefined && /^\d+$/v.test(number) ? [0, number] : [1, title];
+    };
+    const inOrder = (a: string, b: string): number => {
+        const [first, second] = [place(a), place(b)];
+        return first[0] - second[0] || byNumber(first[1], second[1]);
+    };
 
     /** The routes another one met: first those it shared a street with, then those it only crossed or touched. */
     function met(id: string): RouteMet[] {
@@ -478,10 +491,18 @@ export function routePages(
             .map(([other]) => other);
         const named = (other: string, how: RouteMet['how']): RouteMet[] => {
             const content = contentOf.get(other);
-            const number = numberOf.get(other) ?? '';
-            return content === undefined
+            const listed = listedOf.get(other);
+            return content === undefined || listed === undefined
                 ? []
-                : [{ route: number, slug: content.slug, heading: headingOf(number, content.title), how }];
+                : [
+                      {
+                          route: listed.no ?? '',
+                          train: listed.kind !== 'tram',
+                          slug: content.slug,
+                          heading: headingOf(listed, content.title),
+                          how,
+                      },
+                  ];
         };
         return [
             ...[...shared].toSorted(inOrder).flatMap((other) => named(other, 'shared')),
@@ -501,7 +522,10 @@ export function routePages(
         ];
         const frame = frameOf(lines);
         const cited = new Set([
-            ...lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])),
+            // A street's evidence is for every kind of line on it: a train's page cites what shows the trains.
+            ...lines.flatMap((line) =>
+                line.properties.evidence.flatMap((claim) => (claim.kind === listed.kind ? (claim.source ?? []) : [])),
+            ),
             ...dated.map(({ entry }) => entry.source),
         ]);
         const events = dated
@@ -517,16 +541,19 @@ export function routePages(
                 cited: sources.sources[entry.source]?.title,
                 link: entry.url ?? sources.sources[entry.source]?.url,
             }));
+        const ofTrack = pagedIds.has(listed.id);
+        const kind = ofTrack ? 'line' : 'route';
         return [
             {
                 id: listed.id,
                 route: listed.no ?? '',
-                kind: pagedIds.has(listed.id) ? 'line' : 'route',
-                // A company of the 1911 map merged into another the year after: say the year.
-                company: listed.company === KEY_SYSTEM ? `The ${listed.company}` : `${listed.company}, in 1911`,
-                lit: pagedIds.has(listed.id) ? { track: [listed.id] } : { routes: [listed.id] },
+                kind: listed.kind === 'tram' ? kind : 'train',
+                // A company of the 1911 map that merged into another the year after: say the year.
+                company: LASTING.has(listed.company) ? `The ${listed.company}` : `${listed.company}, in 1911`,
+                operator: listed.company,
+                lit: ofTrack ? { track: [listed.id] } : { routes: [listed.id] },
                 slug: content.slug,
-                heading: headingOf(listed.no ?? '', content.title),
+                heading: headingOf(listed, content.title),
                 title: content.title,
                 towns: content.towns ?? [],
                 otherNames: content['other names'] ?? [],
@@ -546,6 +573,10 @@ export function routePages(
                     .filter(([id]) => cited.has(id))
                     .map(([, source]): Source => source)
                     .toSorted((a, b) => (a.shows ?? '').localeCompare(b.shows ?? '')),
+                // A source the dates or the lines already cite is listed once.
+                storySources: (content.sources ?? []).filter((source) =>
+                    Object.entries(sources.sources).every(([id, held]) => !cited.has(id) || held.url !== source.url),
+                ),
             },
         ];
     });

@@ -1,7 +1,7 @@
 <!--
 @component
-The index of the route pages: the map of every tram route that has a page, and a row for each with a link to its
-page. A development page for now: the build leaves it out. docs/history-pages.md plans it, under "Route pages".
+The index of the route pages: the map of the old network, and a row for each tram route, tram line and train line
+with a link to its page. The trains are a set of their own, last, split by company. A development page for now: the build leaves it out. docs/history-pages.md plans it, under "Route pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -21,24 +21,43 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
         /^\d+$/v.test(route.route) ? `${route.route} · ${route.title}` : route.title;
     /** The year the first of the routes opened and the year the last of them closed. */
     const years = $derived.by(() => {
-        const dates = data.routes.flatMap((route) => route.span.map(({ date }) => date)).toSorted();
+        const dates = data.routes
+            .filter((route) => route.kind !== 'train')
+            .flatMap((route) => route.span.map(({ date }) => date))
+            .toSorted();
         return [dates[0]?.slice(0, 4) ?? '', dates.at(-1)?.slice(0, 4) ?? ''];
     });
-    // The numbered routes, then the lines that no numbered route ran on.
+    type Row = (typeof data.routes)[number];
+    const trains = $derived(data.routes.filter((route) => route.kind === 'train'));
+    /** The companies that ran trains, in the order the data has their lines. */
+    const companies = $derived([...new Set(trains.map((route) => route.operator))]);
+    // The numbered routes, then the tram lines that no numbered route ran on, then the trains, a table to a company.
     const groups = $derived([
         {
             title: 'The numbered routes',
             about: 'The services the Key System ran in 1932, by their numbers of that year.',
-            column: 'Route',
-            routes: data.routes.filter((route) => route.kind === 'route'),
+            tables: [{ company: '', column: 'Route', routes: data.routes.filter((route) => route.kind === 'route') }],
         },
         {
-            title: 'Other lines',
-            about: 'Lines that none of those routes ran on.',
-            column: 'Line',
-            routes: data.routes.filter((route) => route.kind === 'line'),
+            title: 'Other tram lines',
+            about: 'Tram lines that none of those routes ran on.',
+            tables: [{ company: '', column: 'Line', routes: data.routes.filter((route) => route.kind === 'line') }],
+        },
+        {
+            title: 'The trains',
+            about:
+                'Trains, not trams. They ran along some of the same streets, and on to a ferry pier or, from 1939, over ' +
+                'the Bay Bridge to San Francisco. Each line is given as far as its track along streets is drawn.',
+            tables: companies.map((company) => ({
+                company,
+                column: 'Line',
+                routes: trains.filter((route) => route.operator === company),
+            })),
         },
     ]);
+    /** What a row's miles say: a route not drawn to its end, and every train line, has more than is drawn. */
+    const miles = (route: Row): string =>
+        `${inMiles(route.metres)}${route.drawn === 'part' || route.kind === 'train' ? ' or more' : ''}`;
     /** The years a route ran: "1909 to 1938". */
     const ran = (span: { date: string }[]): string => span.map(({ date }) => date.slice(0, 4)).join(' to ');
 </script>
@@ -47,23 +66,27 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
     <title>The tram routes · East Bay Trams</title>
     <meta
         name="description"
-        content="The East Bay's tram routes, on a map and with a page for each. The oldest opened in {years[0]} and the last closed in {years[1]}."
+        content="The East Bay's tram routes and the trains beside them, on a map and with a page for each. The oldest tram line opened in {years[0]} and the last closed in {years[1]}."
     />
 </svelte:head>
 
 <main>
     <PageTitle title="The tram routes" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
-        <p>The East Bay&rsquo;s tram routes. The oldest opened in {years[0]} and the last closed in {years[1]}.</p>
+        <p>
+            The East Bay&rsquo;s tram routes, and the trains that ran beside them. The oldest tram line opened in {years[0]}
+            and the last closed in {years[1]}.
+        </p>
     </PageTitle>
 
-    <MapFigure>
+    <MapFigure
+        caption="Trams in red. Trains in dark green: the Key Route’s dashed and the Southern Pacific’s solid, each as far as its track along streets is drawn."
+    >
         <NetworkMap
             network={data.network}
             water={data.water}
             frame={data.frame}
-            show={{ kinds: ['tram'] }}
             labels={data.names}
-            alt="Map of the East Bay's tram lines, from Richmond through Berkeley and Oakland to Hayward."
+            alt="Map of the East Bay's tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
         />
     </MapFigure>
 
@@ -71,30 +94,33 @@ page. A development page for now: the build leaves it out. docs/history-pages.md
         <section>
             <h2>{group.title}</h2>
             <p>{group.about}</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">{group.column}</th><th scope="col">Through</th><th scope="col">Miles</th><th
-                            scope="col"
-                        >
-                            Ran
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {#each group.routes as route (route.slug)}
+            {#each group.tables as table (table.company)}
+                {#if table.company !== ''}<h3>{table.company}</h3>{/if}
+                <table>
+                    <thead>
                         <tr>
-                            <th scope="row">
-                                <a href={resolve('/dev/routes/[slug]', { slug: route.slug })}>{named(route)}</a>
+                            <th scope="col">{table.column}</th><th scope="col">Through</th><th scope="col">Miles</th><th
+                                scope="col"
+                            >
+                                Ran
                             </th>
-                            <td>{through(route.towns)}</td>
-                            <td>{inMiles(route.metres)}{route.drawn === 'part' ? ' or more' : ''}</td>
-                            <td>{ran(route.span)}</td>
                         </tr>
-                    {/each}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {#each table.routes as route (route.slug)}
+                            <tr>
+                                <th scope="row">
+                                    <a href={resolve('/dev/routes/[slug]', { slug: route.slug })}>{named(route)}</a>
+                                </th>
+                                <td>{through(route.towns)}</td>
+                                <td>{miles(route)}</td>
+                                <td>{ran(route.span)}</td>
+                            </tr>
+                        {/each}
+                    </tbody>
+                </table>
+            {/each}
         </section>
     {/each}
-    <p><small>A length marked &ldquo;or more&rdquo; is of a route not yet drawn to its end.</small></p>
+    <p><small>A length marked &ldquo;or more&rdquo; is of a route or line not drawn to its end.</small></p>
 </main>

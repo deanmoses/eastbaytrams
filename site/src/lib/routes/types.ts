@@ -9,12 +9,20 @@ export interface RouteContent {
     id: string;
     /** The page's address under the route pages' folder. */
     slug: string;
-    /** The Key System's name for the route, every word spelled out. */
+    /** The Key System's name for the route, every word spelled out. A line of track is named by its street or place. */
     title: string;
     towns?: string[];
     'other names'?: OtherName[];
     /** The route's story, a paragraph to an entry. */
     history?: string[];
+    /** What the story rests on. */
+    sources?: Cited[];
+}
+
+/** Something a page cites that is not among the map's sources. */
+export interface Cited {
+    title: string;
+    url: string;
 }
 
 /** A name the route had at another time. */
@@ -195,6 +203,8 @@ export interface Event {
 export interface RouteMet {
     /** Its number, or nothing for a line that had none. */
     route: string;
+    /** Whether it was a tram or a train. */
+    train: boolean;
     slug: string;
     /** As the page's heading names it. */
     heading: string;
@@ -220,16 +230,24 @@ export interface RoutePage {
     /** Its number in 1932. */
     route: string;
     slug: string;
-    /** The page's heading: "Route 24, the Dwight Way line". */
+    /** The page's heading: "Route 24, the Dwight Way line", or for a train "The Key Route’s Berkeley line". */
     heading: string;
     title: string;
     towns: string[];
     otherNames: OtherName[];
     history: string[];
-    /** A numbered service of the 1932 list, or a line of track that no such route ran on. */
-    kind: 'route' | 'line';
-    /** Who ran it: for a route the company of 1932, and for a line the company of 1911, with that year said. */
+    /**
+     * A numbered service of the 1932 list, a tram line of the track layer that no such route ran on, or a train line of
+     * that layer: the Key Route's or the Southern Pacific's.
+     */
+    kind: 'route' | 'line' | 'train';
+    /**
+     * Who ran it, for the page's facts: for a route the company of 1932, and for a line the company of 1911, with that
+     * year said where the company merged into another the year after.
+     */
     company: string;
+    /** The same company as the data names it, such as `Key Route`: what the index groups the train lines by. */
+    operator: string;
     /** What lights it up on the network map: a route by its id among the routes, a line among the track. */
     lit: { routes: string[] } | { track: string[] };
     drawn: 'all' | 'part';
@@ -255,4 +273,6 @@ export interface RoutePage {
     labels: Label[];
     /** The sources its lines and dates rest on. */
     sources: Source[];
+    /** What its story rests on, apart from those. */
+    storySources: Cited[];
 }

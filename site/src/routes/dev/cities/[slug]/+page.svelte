@@ -153,7 +153,13 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                     <tbody>
                         {#each city.trains as train (train.name)}
                             <tr>
-                                <th scope="row">{train.name}</th>
+                                <th scope="row">
+                                    {#if train.slug === undefined}
+                                        {train.name}
+                                    {:else}
+                                        <a href={resolve('/dev/routes/[slug]', { slug: train.slug })}>{train.name}</a>
+                                    {/if}
+                                </th>
                                 <td>{miles(train.metres)}</td>
                             </tr>
                         {/each}

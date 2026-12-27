@@ -1,4 +1,4 @@
-// The index of the route pages: every route of the list, on the map of them all. site/CLAUDE.md says more, under
+// The index of the route pages: every route and line that has a page, on the map of them all. site/CLAUDE.md says more, under
 // "Route pages".
 import { lines, pages } from '#lib/routes/built.ts';
 import { towns as names } from '#lib/routes/towns.ts';
@@ -13,10 +13,11 @@ export const load: PageServerLoad = () => ({
     frame: labels.frame,
     /** The town names, under the lines. */
     names,
-    routes: pages.map(({ slug, route, kind, heading, title, ends, towns, metres, drawn, span }) => ({
+    routes: pages.map(({ slug, route, kind, operator, heading, title, ends, towns, metres, drawn, span }) => ({
         slug,
         route,
         kind,
+        operator,
         heading,
         title,
         ends,

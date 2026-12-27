@@ -1,7 +1,7 @@
 <!--
 @component
-The page of one old tram route: where it ran, lit up on the map of the whole network, the streets it used, its
-story, the buses on those streets now, the routes it met and its sources. Everything on it comes from data, and a
+The page of one old tram route, tram line or train line: where it ran, lit up on the map of the whole network, the
+streets it used, its story, the buses on those streets now, the routes it met and its sources. Everything on it comes from data, and a
 section with no data is left off. A development page for now: the build leaves it out. docs/history-pages.md plans
 it, under "Route pages".
 -->
@@ -31,9 +31,21 @@ it, under "Route pages".
     const thing = $derived(route.kind === 'route' ? 'route' : 'line');
     const shared = $derived(route.met.filter((other) => other.how === 'shared'));
     const crossed = $derived(route.met.filter((other) => other.how === 'crossed'));
+    const train = $derived(route.kind === 'train');
+    /** Who the description says ran: a numbered route, a train line by its heading, or a line with no number. */
+    const subject = $derived.by(() => {
+        if (route.kind === 'route') return `${named} of the Key System`;
+        return train ? `The trains of ${route.heading.replace(/^The/v, 'the')}` : named;
+    });
     const description = $derived(
-        `${named}${route.kind === 'route' ? ' of the Key System' : ''} ran along ${list.format(route.streets.map((street) => street.name))}` +
+        `${subject} ran along ${list.format(route.streets.map((street) => street.name))}` +
             `${route.towns.length > 0 ? ` in ${list.format(route.towns)}` : ''}. Its map, its streets and the bus there now.`,
+    );
+    /** A train's map is lit in the trains' green, and a tram's in the trams' red. */
+    const caption = $derived(
+        train
+            ? 'This line in dark green. The paler lines are the East Bay\u{2019}s other trains and, in red, its trams.'
+            : `${named} in red. The paler lines are the East Bay\u{2019}s other trams and, in green, its trains.`,
     );
 
     /** The facts at the head of the page. One with nothing to say is left out. */
@@ -59,7 +71,8 @@ it, under "Route pages".
             ? [
                   {
                       label: 'Length',
-                      text: `${inMiles(route.metres)} miles${route.drawn === 'part' ? ', as far as it is drawn' : ''}`,
+                      // Only a train's running along streets is drawn: not its piers or its own right of way.
+                      text: `${inMiles(route.metres)} miles${route.drawn === 'part' || train ? ', as far as it is drawn' : ''}`,
                   },
               ]
             : []),
@@ -78,6 +91,12 @@ it, under "Route pages".
               ]
             : []),
     ]);
+
+    /** The numbered routes on a street, in words: none of them shared a train's rails. */
+    function sharing(routes: string[]): string {
+        if (routes.length > 0) return `${routes.length > 1 ? 'Routes' : 'Route'} ${list.format(routes)}`;
+        return train ? 'None' : 'No other route';
+    }
 
     /** Where a bus runs along the route: "Dwight Way from 7th Street to Shattuck Avenue". */
     function along(bus: BusNow): string {
@@ -104,7 +123,7 @@ it, under "Route pages".
     </PageTitle>
 
     {#if route.frame}
-        <MapFigure caption="{named} in red. The paler lines are the East Bay’s other trams and, in green, its trains.">
+        <MapFigure {caption}>
             <NetworkMap
                 network={data.network}
                 water={data.water}
@@ -121,7 +140,11 @@ it, under "Route pages".
             <h2>Along the line</h2>
             <table>
                 <thead>
-                    <tr><th scope="col">Street</th><th scope="col">Miles</th><th scope="col">Shared with</th></tr>
+                    <tr>
+                        <th scope="col">Street</th><th scope="col">Miles</th><th scope="col">
+                            {train ? 'Tram routes on the street' : 'Shared with'}
+                        </th>
+                    </tr>
                 </thead>
                 <tbody>
                     {#each route.streets as street (street.name)}
@@ -129,9 +152,7 @@ it, under "Route pages".
                             <th scope="row">{street.name}</th>
                             <td>{inMiles(street.metres)}</td>
                             <td>
-                                {street.shared.length > 0
-                                    ? `${street.shared.length > 1 ? 'Routes' : 'Route'} ${list.format(street.shared)}`
-                                    : 'No other route'}
+                                {sharing(street.shared)}
                             </td>
                         </tr>
                         {#each street.formerly as old (old.name + old.town + old.where)}
@@ -219,13 +240,13 @@ it, under "Route pages".
             {#if shared.length > 0}
                 <h3>Shared a street with</h3>
                 <ul>
-                    {#each shared as met (met.route)}<li>{@render other(met)}</li>{/each}
+                    {#each shared as met (met.slug)}<li>{@render other(met)}</li>{/each}
                 </ul>
             {/if}
             {#if crossed.length > 0}
                 <h3>{shared.length > 0 ? 'Crossed or met' : 'Crossed or met, sharing no street'}</h3>
                 <ul>
-                    {#each crossed as met (met.route)}<li>{@render other(met)}</li>{/each}
+                    {#each crossed as met (met.slug)}<li>{@render other(met)}</li>{/each}
                 </ul>
             {/if}
         </section>
@@ -237,10 +258,13 @@ it, under "Route pages".
         <p><a href={resolve('/')}>East Bay Trams</a> is a campaign to bring that network back.</p>
     </section>
 
-    {#if route.sources.length > 0}
+    {#if route.sources.length > 0 || route.storySources.length > 0}
         <section>
             <h2>Sources</h2>
             <ul>
+                {#each route.storySources as source (source.url)}
+                    <li><a href={source.url}>{source.title}</a></li>
+                {/each}
                 {#each route.sources as source (source.url)}
                     <li>
                         <a href={source.url}>{source.title}</a>, {source.maker}.

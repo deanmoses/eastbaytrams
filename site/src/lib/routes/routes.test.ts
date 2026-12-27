@@ -137,10 +137,10 @@ test('the map lights up every drawn route by the id its page gives', () => {
     for (const candidate of pages.filter((each) => each.frame !== undefined)) {
         const lit = strands(network, undefined, candidate.lit).filter((strand) => strand.lit);
         assert.ok(lit.length > 0, candidate.id);
-        assert.ok(
-            lit.every((strand) => strand.kind === 'tram'),
-            candidate.id,
-        );
+        // A tram's page lights trams alone, and a train's the one company's trains.
+        const kinds = new Set(lit.map((strand) => strand.kind));
+        assert.equal(kinds.size, 1, candidate.id);
+        assert.equal(kinds.has('tram'), candidate.kind !== 'train', candidate.id);
     }
 });
 
@@ -241,4 +241,73 @@ test('an old street name says where it applied, unless the data does not state i
         wasCalled({ ...old, where: 'not stated; about Addison Street by the addresses', until: undefined }),
         'Was Grove Street.',
     );
+});
+
+test('every train line of the track layer has a page of its own, named with its company', () => {
+    const trains = list.track.lines.filter((listed) => listed.kind !== 'tram');
+    assert.deepEqual(
+        pages.filter((candidate) => candidate.kind === 'train').map((candidate) => candidate.id),
+        trains.map((listed) => listed.id),
+    );
+    for (const listed of trains) {
+        const train = pages.find((candidate) => candidate.id === listed.id);
+        assert.ok(train);
+        assert.equal(train.operator, listed.company);
+        assert.ok(train.heading.startsWith(`The ${listed.company}\u{2019}s `), train.heading);
+        assert.ok(train.slug.startsWith(listed.company === 'Key Route' ? 'key-route-' : 'southern-pacific-'));
+        assert.deepEqual(train.lit, { track: [listed.id] });
+        // The data's own words on what is not certain, and nothing where it has none.
+        assert.equal(train.caveat, listed.caveat);
+    }
+});
+
+test('a train line comes out as the files have it', () => {
+    const berkeley = pages.find((candidate) => candidate.id === 'key-berkeley');
+    assert.equal(berkeley?.heading, 'The Key Route\u{2019}s Berkeley line');
+    assert.equal(berkeley.slug, 'key-route-berkeley');
+    // The Key Route merged into another company in 1912, and the Southern Pacific kept its name.
+    assert.equal(berkeley.company, 'Key Route, in 1911');
+    assert.deepEqual(berkeley.towns, ['Emeryville', 'Oakland', 'Berkeley']);
+    assert.deepEqual(
+        berkeley.streets.map((street) => street.name),
+        ['Adeline Street', 'Shattuck Avenue'],
+    );
+    assert.deepEqual(berkeley.otherNames, [{ name: 'F' }]);
+    assert.ok(berkeley.history.length > 0 && berkeley.storySources.length > 0);
+    assert.notEqual(berkeley.covered, undefined);
+
+    const shattuck = pages.find((candidate) => candidate.id === 'sp-shattuck');
+    assert.equal(shattuck?.heading, 'The Southern Pacific\u{2019}s Shattuck Avenue line');
+    assert.equal(shattuck.company, 'The Southern Pacific');
+    assert.deepEqual(
+        shattuck.events.map((event) => event.did),
+        ['Opened as a steam line', 'Became an electric line', 'Closed'],
+    );
+    // An end the line only carries on from is no end of it.
+    assert.deepEqual(pages.find((candidate) => candidate.id === 'sp-seventh')?.ends, []);
+});
+
+test('a tram route and a train line on one street name each other', () => {
+    const train = pages.find((candidate) => candidate.id === 'sp-shattuck');
+    assert.equal(
+        train?.met.some((other) => other.route === '4' && other.how === 'shared' && !other.train),
+        true,
+    );
+    const met = page('4').met.find((other) => other.slug === 'southern-pacific-shattuck-avenue');
+    assert.deepEqual([met?.how, met?.train], ['shared', true]);
+    // The trains come after every tram route and line.
+    const order = page('4')
+        .met.filter((other) => other.how === 'shared')
+        .map((other) => other.train);
+    assert.deepEqual(
+        order,
+        order.toSorted((a, b) => Number(a) - Number(b)),
+    );
+});
+
+test('a source the story cites is not listed twice on a page', () => {
+    for (const candidate of pages) {
+        const urls = [...candidate.sources, ...candidate.storySources].map((source) => source.url);
+        assert.equal(new Set(urls).size, urls.length, candidate.id);
+    }
 });

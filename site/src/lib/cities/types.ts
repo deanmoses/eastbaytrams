@@ -80,8 +80,10 @@ export interface RouteHere {
 
 /** A train line that ran in the city: a line of the track layer that is not a tram's. */
 export interface TrainHere {
-    /** As the track layer names it, such as `Key Route: Berkeley line`. */
+    /** As its page's heading names it, or for a line with no page, as the track layer names it. */
     name: string;
+    /** Its page's address. A train line with no page has none: it is named and not linked. */
+    slug: string | undefined;
     kind: Exclude<Kind, 'tram'>;
     metres: number;
 }

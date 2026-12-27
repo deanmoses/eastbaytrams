@@ -85,6 +85,16 @@ test('Berkeley comes out as the files have it', () => {
     assert.equal(berkeley.routes.find((route) => route.slug === '24-dwight-way')?.metres, dwight?.metres);
     assert.ok(berkeley.trains.some((train) => train.kind === 'key'));
     assert.ok(berkeley.trains.some((train) => train.kind === 'sp'));
+    // Every train line has a page, and the city links to it and counts it among no tram lines.
+    for (const city of pages) {
+        for (const train of city.trains) {
+            const own = routes.find((route) => route.slug === train.slug);
+            assert.equal(own?.kind, 'train', `${train.name} in ${city.name}`);
+            assert.equal(train.name, own.heading);
+        }
+        assert.ok(city.routes.every((route) => routes.find((own) => own.slug === route.slug)?.kind !== 'train'));
+    }
+    assert.ok(berkeley.trains.some((train) => train.slug === 'key-route-berkeley'));
     assert.deepEqual(
         berkeley.neighbors.map((other) => other.name),
         ['Albany', 'Oakland'],
@@ -120,7 +130,7 @@ test('no source is listed twice on a page', () => {
 });
 
 test('a tram line with no page is named only where no page covers its street', () => {
-    const paged = new Set(routes.map((route) => route.id));
+    const paged = new Set(routes.filter((route) => route.kind !== 'train').map((route) => route.id));
     const lines = network.features.filter((feature) => isLine(feature));
     for (const city of pages) {
         for (const unlinked of city.routes.filter((route) => route.slug === undefined)) {
