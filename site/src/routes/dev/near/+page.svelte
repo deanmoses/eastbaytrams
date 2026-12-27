@@ -243,7 +243,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     <PageTitle title="Were there trams near you?" above={{ href: resolve('/dev'), text: 'Development pages' }}>
         <p>
             Give a street and a house number or a cross street, and see which of the East Bay’s old tram and train lines
-            ran within a ten-minute walk. What you type stays on your device.
+            ran within a ten-minute walk.
         </p>
     </PageTitle>
 
@@ -410,7 +410,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
 
     {#if spot !== undefined && frame !== undefined}
         <MapFigure
-            caption="The ring marks the spot. Trams are in red and trains in green, over today’s streets, and each line leads to its page. Distances are in a straight line, not along the streets."
+            caption="Trams are in red and trains in green, over today’s streets, and each line leads to its page. Distances are in a straight line, not along the streets."
         >
             <NetworkMap
                 network={data.network}
