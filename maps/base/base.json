@@ -131,7 +131,13 @@
     { "name": "Bayshore Blvd" }
   ],
   "landmarks": [
-    { "name": "UC Berkeley", "kind": "area", "census": "Univ of California", "near": [-122.259, 37.872] },
+    {
+      "name": "UC Berkeley",
+      "kind": "area",
+      "census": "Univ of California",
+      "near": [-122.259, 37.872],
+      "label": [-122.2585, 37.8722]
+    },
     { "name": "Tilden Regional Park", "kind": "area", "census": "Tilden Regional Pk", "near": [-122.245, 37.895] },
     {
       "name": "Claremont Canyon",
@@ -163,15 +169,17 @@
       "name": "Downtown Oakland",
       "kind": "point",
       "where": ["Broadway", "14th St"],
-      "near": [-122.2713, 37.8044]
+      "near": [-122.2713, 37.8044],
+      "place": "below"
     },
     {
       "name": "Downtown Berkeley",
       "kind": "point",
       "where": ["Shattuck Ave", "Center St"],
-      "near": [-122.2682, 37.8703]
+      "near": [-122.2682, 37.8703],
+      "place": "below"
     },
-    { "name": "Grizzly Peak", "kind": "point", "census": "Grizzly Peak" },
+    { "name": "Grizzly Peak", "kind": "point", "census": "Grizzly Peak", "place": "left" },
     { "name": "Vollmer Peak", "kind": "point", "census": "Vollmer Peak" },
     { "name": "Round Top", "kind": "point", "census": "Round Top" },
     { "name": "Redwood Peak", "kind": "point", "census": "Redwood Peak" },
