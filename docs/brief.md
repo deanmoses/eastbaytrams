@@ -94,7 +94,6 @@ Some initial thoughts.
 * Portrait orientation
 * Aspect ratio of US letter 8.5x11, but as big as you can make it
 * The tram itself should reference a historical color scheme / livery.  There's a dark green and cream livery from East Bay Street Railways No. 352 at https://www.wrm.org/visit/car-roster/passenger-cars/streetcars/item/58-east-bay-street-railways-352 that's particularly nice with a distinctive triangular bow-tie design on the front, look for photos of it.
-* Do not invent statistics, dates, costs, quotes or endorsements.
 * Include a simple illustrated route line with the main stops.
 * Some potential headline options, rather than accepting these let's ideate more:
    * "Bring Back the University & Ferries"
