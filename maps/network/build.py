@@ -45,6 +45,9 @@ GAP = 420
 # A divided street: two stretches of one street that run side by side between these distances apart, in metres,
 # for at least this share of the shorter one's length, are the two roadways of it.
 TWIN_FROM, TWIN_TO, TWIN_SHARE = 5, 45, 0.6
+# One junction: the Census draws a big junction as several points joined by short links. Two points joined by a
+# link no longer than MERGE, in metres, count as one junction, so long as no junction grows wider than WIDEST.
+MERGE, WIDEST = 35, 45
 
 M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
@@ -208,9 +211,31 @@ def one_roadway(stretches, crossed):
     return [stretch for i, stretch in enumerate(stretches) if i not in dropped]
 
 
+def one_junction(streets, touched):
+    """Which junction each of the Census's points belongs to: a dict from every point's id to its junction's,
+    and a dict from every point's id to where it is.
+
+    The shortest links are taken first, and a link is passed over if merging its ends would make a junction
+    wider than WIDEST. A junction takes the id and the place of its point that the most streets here touch.
+    """
+    at, short = {}, []
+    for stretches in streets.values():
+        for a, b, points in stretches:
+            at[a], at[b] = tuple(points[0]), tuple(points[-1])
+            length = sum(metres(p, q) for p, q in itertools.pairwise(points))
+            if a != b and length <= MERGE:
+                short.append((length, a, b))
+    group = {node: [node] for node in at}
+    for _, a, b in sorted(short):
+        if group[a] is not group[b] and all(metres(at[p], at[q]) <= WIDEST for p in group[a] for q in group[b]):
+            group[a] += group[b]
+            for node in group[a]:
+                group[node] = group[a]
+    return {node: min(members, key=lambda n: (-len(touched[n]), n)) for node, members in group.items()}, at
+
+
 class Streets:
     def __init__(self, data):
-        self.where = {}  # junction id -> (lon, lat)
         self.links = {}  # street -> junction -> [(other junction, metres, points from here to there)]
         touched = {}
         for name, stretches in data.items():
@@ -218,10 +243,16 @@ class Streets:
                 touched.setdefault(a, set()).add(name)
                 touched.setdefault(b, set()).add(name)
         crossed = {node for node, names in touched.items() if len(names) > 1}
-        for name, stretches in data.items():
+        kept = {name: one_roadway(stretches, crossed) for name, stretches in data.items()}
+        one, at = one_junction(kept, touched)
+        self.where = {junction: at[junction] for junction in set(one.values())}
+        for name, stretches in kept.items():
             links = self.links.setdefault(name, {})
-            for a, b, points in one_roadway(stretches, crossed):
-                self.where[a], self.where[b] = tuple(points[0]), tuple(points[-1])
+            for a, b, points in stretches:
+                if one[a] == one[b]:
+                    continue  # a link inside one junction
+                points = [list(self.where[one[a]])] + points[1:-1] + [list(self.where[one[b]])]
+                a, b = one[a], one[b]
                 length = sum(metres(p, q) for p, q in itertools.pairwise(points))
                 links.setdefault(a, []).append((b, length, points))
                 links.setdefault(b, []).append((a, length, points[::-1]))

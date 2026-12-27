@@ -601,13 +601,14 @@
         "id": "sp-shattuck",
         "name": "Southern Pacific: Shattuck Avenue line",
         "kind": "sp",
-        "note": "North of Rose Street the trains ran by Henry and Sutter streets and the Northbrae tunnel to Solano Avenue. West of Hollis Street they joined the main line along the shore, which is not drawn.",
+        "note": "North of Rose Street the trains ran by Henry and Sutter streets and the Northbrae tunnel to Solano Avenue. Shattuck Avenue and Henry Street do not meet: the block along Rose Street between them is a guess, put in so that the line leaves Shattuck Avenue where the 1927 map seems to show it. West of Hollis Street they joined the main line along the shore, which is not drawn.",
         "goes on at": ["Hollis St"],
         "runs": [
           {
-            "streets": ["Hollis St", "Stanford Ave", "Adeline St", "Shattuck Ave", "Henry St", "Sutter St", "Solano Ave", "The Alameda"],
+            "streets": ["Hollis St", "Stanford Ave", "Adeline St", "Shattuck Ave", "Rose St", "Henry St", "Sutter St", "Solano Ave", "The Alameda"],
             "evidence": [
-              {"basis": "inferred", "source": "bridge-report-1927", "streets": ["Stanford Ave", "Adeline St", "Shattuck Ave", "Henry St", "Sutter St", "Solano Ave"]}
+              {"basis": "inferred", "source": "bridge-report-1927", "streets": ["Stanford Ave", "Adeline St", "Shattuck Ave", "Henry St", "Sutter St", "Solano Ave"]},
+              {"basis": "guessed", "streets": ["Rose St"]}
             ]
           }
         ]
