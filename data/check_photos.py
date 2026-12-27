@@ -1,0 +1,140 @@
+"""Check every photograph in photos.json: that it says why it may be published and where it is from.
+
+The campaign publishes only photographs in the public domain, and an entry with no reason
+given would be published on trust. This checks that each entry has its rights, that its
+fields are ones `CLAUDE.md` describes, and that the lines, town and systems it names exist.
+
+Run it from anywhere after changing `photos.json`:
+
+    python3 check_photos.py
+
+Standard library only. `scripts/lint.sh` runs it. It cannot show that a photograph is in the
+public domain: only the evidence the entry gives, read against the source, does that.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+
+# The rules of docs/research/photographs.md that an entry may rest on.
+REASONS = (
+    "published before 1931",
+    "US government work",
+    "unpublished, made before 1906, maker unknown",
+    "unpublished, maker died before 1956",
+    "holder says public domain",
+)
+FIELDS = (
+    "id",
+    "title",
+    "shows",
+    "caption",
+    "printed in",
+    "page",
+    "file",
+    "file is",
+    "pixels",
+    "quality",
+    "holder",
+    "maker",
+    "date",
+    "when",
+    "date from",
+    "rights",
+    "place",
+    "streets",
+    "lines",
+    "systems",
+    "kind",
+)
+NEEDED = ("id", "title", "shows", "page", "holder", "date", "rights")
+RIGHTS = ("reason", "evidence", "holder says", "checked")
+PLACE = ("where", "town", "point", "sure", "facing", "from")
+DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
+# The East Bay, with room to spare: a point outside it is a slip of the hand.
+WEST, SOUTH, EAST, NORTH = -122.45, 37.55, -121.95, 38.05
+
+
+def faults() -> list[str]:
+    """Everything wrong with the photographs, one line each."""
+    photos = json.loads((HERE / "photos.json").read_text())["photos"]
+    network = json.loads((HERE / "../maps/network/network.json").read_text())
+    lines = {line["id"] for layer in ("track", "routes") for line in network[layer]["lines"]}
+    towns = {city["name"] for city in json.loads((HERE / "cities.json").read_text())["cities"]}
+    systems = {system["slug"] for system in json.loads((HERE / "systems.json").read_text())["systems"]}
+    wrong = []
+    seen = set()
+    for photo in photos:
+        name = photo.get("id", "an entry with no id")
+
+        def fault(what: str, name: str = name) -> None:
+            wrong.append(f"{name}: {what}")
+
+        if name in seen:
+            fault("its id is used twice")
+        seen.add(name)
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+            fault("its id is not lower case with hyphens")
+        for field in photo:
+            if field not in FIELDS:
+                fault(f"has `{field}`, which CLAUDE.md does not describe")
+        for field in NEEDED:
+            if not photo.get(field):
+                fault(f"has no `{field}`")
+        for field in ("page", "file"):
+            if field in photo and not photo[field].startswith("https://"):
+                fault(f"its `{field}` is not an https address")
+        if "date" in photo and not DATE.fullmatch(photo["date"]):
+            fault(f"its date `{photo['date']}` is not a year, a month or a day")
+        if photo.get("when", "about") not in ("by", "after", "about"):
+            fault(f"its `when` is `{photo['when']}`")
+        if photo.get("date from", "source") not in ("source", "postmark", "reading"):
+            fault(f"its `date from` is `{photo['date from']}`")
+
+        rights = photo.get("rights", {})
+        for field in rights:
+            if field not in RIGHTS:
+                fault(f"its rights have `{field}`, which CLAUDE.md does not describe")
+        if rights.get("reason") not in REASONS:
+            fault(f"its rights rest on `{rights.get('reason')}`, which is not a rule of docs/research/photographs.md")
+        if not rights.get("evidence"):
+            fault("its rights give no evidence")
+        if not DATE.fullmatch(rights.get("checked", "")):
+            fault("its rights do not say when they were checked")
+
+        place = photo.get("place", {})
+        for field in place:
+            if field not in PLACE:
+                fault(f"its place has `{field}`, which CLAUDE.md does not describe")
+        if place:
+            if place.get("sure") not in ("corner", "street", "area"):
+                fault(f"its place is sure to `{place.get('sure')}`")
+            if "town" in place and place["town"] not in towns:
+                fault(f"its town `{place['town']}` is not in cities.json")
+            if "point" in place:
+                east, north = place["point"]
+                if place.get("sure") != "corner":
+                    fault("has a point, and its place is not known to the corner")
+                if not (WEST < east < EAST and SOUTH < north < NORTH):
+                    fault(f"its point {place['point']} is not in the East Bay")
+        for line in photo.get("lines", []):
+            if line not in lines:
+                fault(f"its line `{line}` is not in maps/network/network.json")
+        if photo.get("lines") and place.get("sure") not in ("corner", "street"):
+            fault("names lines, and its place is not known to the street")
+        for system in photo.get("systems", []):
+            if system not in systems:
+                fault(f"its system `{system}` is not in systems.json")
+    return wrong
+
+
+if __name__ == "__main__":
+    found = faults()
+    for line in found:
+        print(line)
+    if found:
+        sys.exit(f"{len(found)} wrong in data/photos.json")
+    print("Every photograph says why it may be published.")

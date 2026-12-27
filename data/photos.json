@@ -1,0 +1,2591 @@
+{
+    "about": "Old photographs of the trams and trains that the campaign may publish, each with where it is held, why it is in the public domain, and where it was taken. Written by hand. CLAUDE.md, beside this file, describes each field, and docs/research/photographs.md says where they were looked for. No image file is in the repo yet.",
+    "photos": [
+        {
+            "id": "key-route-ferry-depot-and-train-shed-1904",
+            "title": "Key Route ferry depot and train shed, 1904",
+            "shows": "Tracks curve along the pier into a gabled timber train shed beside the depot building, with a ferryboat pulling out at the left. A man stands at the railing in the foreground.",
+            "caption": "FIG. 5.—KEY ROUTE FERRY DEPOT, TRAIN SHED AT RIGHT AND FERRYBOAT LEAVING SLIP AT LEFT",
+            "printed in": "Street Railway Journal, vol. XXIII, no. 7, February 13 1904, p. 247 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")",
+            "page": "https://archive.org/details/streetrailwayjo231904newy/page/n262",
+            "file": "https://archive.org/download/streetrailwayjo231904newy/page/n262.jpg",
+            "quality": "good; photograph about 2600 px wide on the 2938 px page",
+            "holder": "Smithsonian Libraries",
+            "date": "1904-02",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 13 1904",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route pier terminal, at the bay end of the pier",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "two-four-car-trains-on-the-key-route",
+            "title": "Two four-car trains on the Key Route pier, 1904",
+            "shows": "A long double-track timber trestle runs across open water toward the shore, with two electric trains on it and a line of poles down the middle.",
+            "caption": "FIG. 10.—VIEW OF PIER LOOKING TOWARD LAND, SHOWING TWO REGULAR 4-CAR TRAINS",
+            "printed in": "Street Railway Journal, vol. XXIII, no. 7, February 13 1904, p. 249 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")",
+            "page": "https://archive.org/details/streetrailwayjo231904newy/page/n264",
+            "file": "https://archive.org/download/streetrailwayjo231904newy/page/n264.jpg",
+            "quality": "good; about 2500 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1904-02",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 13 1904",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route pier, looking toward the shore",
+                "town": "Oakland",
+                "sure": "area",
+                "facing": "east",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "key-route-subway-under-the-southern-pacific-main",
+            "title": "Key Route subway under the Southern Pacific main line",
+            "shows": "Double track drops into a concrete-walled cut and passes under a low bridge carrying the steam railroad, with trolley poles on either side.",
+            "caption": "FIG. 14.—CONCRETE SUBWAY UNDER SOUTHERN PACIFIC MAIN LINE AT END OF PIER. METHOD OF CARRYING FEEDERS UNDER SOUTHERN PACIFIC TRACKS SHOWN AT RIGHT",
+            "printed in": "Street Railway Journal, vol. XXIII, no. 7, February 13 1904, p. 251 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")",
+            "page": "https://archive.org/details/streetrailwayjo231904newy/page/n266",
+            "file": "https://archive.org/download/streetrailwayjo231904newy/page/n266.jpg",
+            "quality": "good; about 1560 px wide (one of two photographs side by side on the page)",
+            "holder": "Smithsonian Libraries",
+            "date": "1904-02",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 13 1904",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Subway under the Southern Pacific main line at the shore end of the Key Route pier",
+                "town": "Emeryville",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "key-route-station-at-san-pablo-avenue-1904",
+            "title": "Key Route station at San Pablo Avenue, 1904",
+            "shows": "A Key Route train stands at a small wooden station with people waiting, where the double track crosses a wide dirt street with other rails in it.",
+            "caption": "FIG. 15.—KEY ROUTE STATION AT SAN PABLO AVENUE, AND CROSSING",
+            "printed in": "Street Railway Journal, vol. XXIII, no. 7, February 13 1904, p. 251 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")",
+            "page": "https://archive.org/details/streetrailwayjo231904newy/page/n266",
+            "file": "https://archive.org/download/streetrailwayjo231904newy/page/n266.jpg",
+            "quality": "fair to good; about 1560 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1904-02",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 13 1904",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route station at San Pablo Avenue",
+                "town": "Emeryville",
+                "point": [
+                    -122.28,
+                    37.83107
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "San Pablo Avenue"
+            ],
+            "lines": [
+                "key-40th",
+                "ot-san-pablo",
+                "key-1",
+                "key-2"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "key-route-motor-car-502",
+            "title": "Key Route motor car 502",
+            "shows": "Broadside view of wooden car 502, lettered SAN FRANCISCO, OAKLAND & SAN JOSE RAILWAY, with two diamond-shaped roller pantographs on the roof and a motorman in the end door.",
+            "caption": "FIG. 36.—STANDARD MOTOR CAR WITH DIAMOND TROLLEY",
+            "printed in": "Street Railway Journal, vol. XXIII, no. 8, February 20 1904, p. 281 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")",
+            "page": "https://archive.org/details/streetrailwayjo231904newy/page/n296",
+            "file": "https://archive.org/download/streetrailwayjo231904newy/page/n296.jpg",
+            "quality": "good; about 1500 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1904-02",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 20 1904",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "track-of-the-oakland-lines-heaved",
+            "title": "Track of the Oakland lines heaved by the 1906 earthquake",
+            "shows": "Two photographs side by side: ballasted double track thrown out of line and sunk, with gangs of men at work and leaning poles on open flat ground.",
+            "caption": "TWO SCENES ALONG THE LINES OF THE OAKLAND CONSOLIDATED TRACTION COMPANY, SHOWING THE UPHEAVAL OF THE ROADBED AND TWISTING AND BREAKING OF THE RAILS",
+            "printed in": "Street Railway Journal, vol. XXVII, no. 18, May 5 1906, p. 727",
+            "page": "https://archive.org/details/streetrailwayjo271906newy/page/n218",
+            "file": "https://archive.org/download/streetrailwayjo271906newy/page/n218.jpg",
+            "quality": "good; each photograph about 1180 px wide on the 2855 px page",
+            "holder": "Smithsonian Libraries",
+            "date": "1906-05",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Street Railway Journal, New York: McGraw Publishing Co., May 5 1906",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "track-twisted-by-the-1906-earthquake-oakland",
+            "title": "Track twisted by the 1906 earthquake, Oakland",
+            "shows": "Double track on a ballasted roadbed kinked sideways, looking along the rails across flat open ground with poles and a few distant figures.",
+            "caption": "TRACK TWISTED IN OAKLAND BY THE EARTHQUAKE",
+            "printed in": "Street Railway Journal, vol. XXVII, no. 18, May 5 1906, p. 728",
+            "page": "https://archive.org/details/streetrailwayjo271906newy/page/n219",
+            "file": "https://archive.org/download/streetrailwayjo271906newy/page/n219.jpg",
+            "quality": "good; about 1180 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1906-05",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Street Railway Journal, New York: McGraw Publishing Co., May 5 1906",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "broadway-and-san-pablo-avenue-oakland-1886",
+            "title": "Broadway and San Pablo Avenue, Oakland, 1886",
+            "shows": "The wide fork of two streets with street-railway tracks in the roadway, low wooden buildings, the towered old City Hall at the left and people on foot.",
+            "caption": "CORNER BROADWAY AND SAN PABLO, OAKLAND, 1886",
+            "printed in": "Werner Hegemann, Report on a City Plan for the Municipalities of Oakland & Berkeley (1915), p. 8",
+            "page": "https://archive.org/details/reportoncityplan00hegerich/page/n13",
+            "file": "https://archive.org/download/reportoncityplan00hegerich/page/n13.jpg",
+            "quality": "fair, soft; about 1100 px wide",
+            "holder": "Prelinger Library",
+            "date": "1915",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Report on a City Plan for the Municipalities of Oakland & Berkeley, Oakland: Kelley-Davis Co., printers, 1915",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway at San Pablo Avenue and 14th Street",
+                "town": "Oakland",
+                "point": [
+                    -122.27114,
+                    37.80431
+                ],
+                "sure": "corner",
+                "facing": "north",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway",
+                "San Pablo Avenue"
+            ],
+            "lines": [
+                "ot-west-oakland",
+                "key-12",
+                "key-3",
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-4",
+                "key-5",
+                "key-6"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "broadway-and-san-pablo-avenue-oakland-1914",
+            "title": "Broadway and San Pablo Avenue, Oakland, 1914",
+            "shows": "The same fork with the flatiron First National Bank building in the middle and the new City Hall at the left. Several streetcars and automobiles are in the street.",
+            "caption": "CORNER BROADWAY AND SAN PABLO, OAKLAND, 1914",
+            "printed in": "Werner Hegemann, Report on a City Plan for the Municipalities of Oakland & Berkeley (1915), p. 9",
+            "page": "https://archive.org/details/reportoncityplan00hegerich/page/n14",
+            "file": "https://archive.org/download/reportoncityplan00hegerich/page/n14.jpg",
+            "quality": "good; about 2200 px wide",
+            "holder": "Prelinger Library",
+            "date": "1915",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Report on a City Plan for the Municipalities of Oakland & Berkeley, Oakland: Kelley-Davis Co., printers, 1915",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway at San Pablo Avenue and 14th Street",
+                "town": "Oakland",
+                "point": [
+                    -122.27114,
+                    37.80431
+                ],
+                "sure": "corner",
+                "facing": "north",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway",
+                "San Pablo Avenue"
+            ],
+            "lines": [
+                "ot-west-oakland",
+                "key-12",
+                "key-3",
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-4",
+                "key-5",
+                "key-6"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "streetcar-on-an-east-bay-street-lined",
+            "title": "Streetcar on an East Bay street lined with flats",
+            "shows": "A streetcar runs on double track in a paved street past a row of bay-windowed wooden flats and a billboard.",
+            "caption": "AN EAST BAY ARTERY OF TRAFFIC IN PROCESS OF TRANSFORMATION",
+            "printed in": "Werner Hegemann, Report on a City Plan for the Municipalities of Oakland & Berkeley (1915), p. 14",
+            "page": "https://archive.org/details/reportoncityplan00hegerich/page/n19",
+            "file": "https://archive.org/download/reportoncityplan00hegerich/page/n19.jpg",
+            "quality": "good; about 2200 px wide",
+            "holder": "Prelinger Library",
+            "date": "1915",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Report on a City Plan for the Municipalities of Oakland & Berkeley, Oakland: Kelley-Davis Co., printers, 1915",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "southern-pacific-tracks-at-sixteenth-street-station-oakland",
+            "title": "Southern Pacific tracks at Sixteenth Street Station, Oakland",
+            "shows": "An elevated platform with a canopy and overhead wires stands above ground-level main-line tracks, with the bay shore at the right.",
+            "caption": "HIGHLY DEVELOPED TRACKAGE OF THE SOUTHERN PACIFIC RAILROAD",
+            "printed in": "Werner Hegemann, Report on a City Plan for the Municipalities of Oakland & Berkeley (1915), p. 42",
+            "page": "https://archive.org/details/reportoncityplan00hegerich/page/n47",
+            "file": "https://archive.org/download/reportoncityplan00hegerich/page/n47.jpg",
+            "quality": "good; about 2200 px wide",
+            "holder": "Prelinger Library",
+            "date": "1915",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Report on a City Plan for the Municipalities of Oakland & Berkeley, Oakland: Kelley-Davis Co., printers, 1915",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Southern Pacific Sixteenth Street Station",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "southern-pacific"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "southern-pacific-electric-train-for-melrose",
+            "title": "Southern Pacific electric train for Melrose",
+            "shows": "A steel electric train with a large pantograph and an OAKLAND MELROSE sign stands beside a small station building under bracket-arm poles.",
+            "caption": "THE PIONEER OF THE GARDEN SUBURBS",
+            "printed in": "Werner Hegemann, Report on a City Plan for the Municipalities of Oakland & Berkeley (1915), p. 64",
+            "page": "https://archive.org/details/reportoncityplan00hegerich/page/n69",
+            "file": "https://archive.org/download/reportoncityplan00hegerich/page/n69.jpg",
+            "quality": "good; about 2200 px wide",
+            "holder": "Prelinger Library",
+            "date": "1915",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Report on a City Plan for the Municipalities of Oakland & Berkeley, Oakland: Kelley-Davis Co., printers, 1915",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "southern-pacific"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "tracks-into-the-southern-pacific-oakland-mole",
+            "title": "Tracks into the Southern Pacific Oakland Mole",
+            "shows": "A broad throat of many curving tracks leads to the train sheds at the end of the mole, with hills across the bay beyond.",
+            "caption": "SOUTHERN PACIFIC OAKLAND MOLE",
+            "printed in": "Werner Hegemann, Report on a City Plan for the Municipalities of Oakland & Berkeley (1915), p. 67",
+            "page": "https://archive.org/details/reportoncityplan00hegerich/page/n72",
+            "file": "https://archive.org/download/reportoncityplan00hegerich/page/n72.jpg",
+            "quality": "good; about 2200 px wide",
+            "holder": "Prelinger Library",
+            "date": "1915",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Report on a City Plan for the Municipalities of Oakland & Berkeley, Oakland: Kelley-Davis Co., printers, 1915",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Southern Pacific Oakland Mole (Oakland Pier)",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "southern-pacific"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "shattuck-square-berkeley-1915",
+            "title": "Shattuck Square, Berkeley, 1915",
+            "shows": "The upper of two photographs: four tracks under trolley and catenary wire run through a broad paved square, with the Shattuck Hotel at the left. Its own sub-caption says the left pair is Southern Pacific's and the right pair is shared by Key Route trains and streetcars.",
+            "caption": "TWO BERKELEY PICTURES TAKEN FROM THE SAME SPOT TWENTY-SIX YEARS APART",
+            "printed in": "Werner Hegemann, Report on a City Plan for the Municipalities of Oakland & Berkeley (1915), p. 69",
+            "page": "https://archive.org/details/reportoncityplan00hegerich/page/n74",
+            "file": "https://archive.org/download/reportoncityplan00hegerich/page/n74.jpg",
+            "quality": "good; about 2200 px wide",
+            "holder": "Prelinger Library",
+            "date": "1915",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Report on a City Plan for the Municipalities of Oakland & Berkeley, Oakland: Kelley-Davis Co., printers, 1915",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Shattuck Square (Shattuck Avenue at Berkeley station)",
+                "town": "Berkeley",
+                "point": [
+                    -122.2678,
+                    37.87037
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Shattuck Avenue"
+            ],
+            "lines": [
+                "key-berkeley",
+                "ot-shattuck-south",
+                "sp-shattuck",
+                "key-4"
+            ],
+            "systems": [
+                "key-system",
+                "southern-pacific"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "streetcar-on-macdonald-avenue-richmond-about-1907",
+            "title": "Streetcar on Macdonald Avenue, Richmond, about 1907",
+            "shows": "A single-truck streetcar with a trolley pole stands on track in a wide unpaved street beside a row of brick and wooden storefronts.",
+            "caption": "MACDONALD AVENUE LOOKING SOUTH",
+            "printed in": "Richmond, the Pittsburg of the West (Richmond Chamber of Commerce, 1907), unnumbered page",
+            "page": "https://archive.org/details/cua_000422/page/n32",
+            "file": "https://archive.org/download/cua_000422/page/n32.jpg",
+            "quality": "fair to good; about 1380 px wide on the 1796 px page",
+            "holder": "UC Davis Library, Special Collections (California Revealed)",
+            "date": "1907",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Richmond, the Pittsburg of the West, Richmond Chamber of Commerce, 1907",
+                "holder says": "Public Domain. No restrictions on use.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Macdonald Avenue",
+                "town": "Richmond",
+                "sure": "street",
+                "from": "source"
+            },
+            "streets": [
+                "Macdonald Avenue"
+            ],
+            "lines": [
+                "ess-macdonald",
+                "key-1"
+            ],
+            "systems": [
+                "east-shore-and-suburban",
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "streetcars-at-washington-and-standard-avenues-point-richmond",
+            "title": "Streetcars at Washington and Standard avenues, Point Richmond",
+            "shows": "Two streetcars stand among false-front wooden saloons and shops with awnings at a dirt junction, with men walking in the street.",
+            "caption": "JUNCTION OF WASHINGTON AVENUE AND STANDARD AVENUE",
+            "printed in": "Richmond, the Pittsburg of the West (Richmond Chamber of Commerce, 1907), unnumbered page",
+            "page": "https://archive.org/details/cua_000422/page/n52",
+            "file": "https://archive.org/download/cua_000422/page/n52.jpg",
+            "quality": "fair, pale; about 1500 px wide",
+            "holder": "UC Davis Library, Special Collections (California Revealed)",
+            "date": "1907",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Richmond, the Pittsburg of the West, Richmond Chamber of Commerce, 1907",
+                "holder says": "Public Domain. No restrictions on use.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Washington Avenue at Standard Avenue, Point Richmond",
+                "town": "Richmond",
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Washington Avenue",
+                "Standard Avenue"
+            ],
+            "systems": [
+                "east-shore-and-suburban"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "park-street-business-district-alameda-about-1911",
+            "title": "Park Street business district, Alameda, about 1911",
+            "shows": "A business street with double track and overhead wire, a streetcar in the distance, an early automobile at the kerb and a PARK sign on a building. The plate is printed sideways and carries no caption.",
+            "printed in": "Alameda, California (Sunset Magazine Homeseekers' Bureau, 1911), unnumbered plate",
+            "page": "https://archive.org/details/alamedacaliforni00irvi/page/n33",
+            "file": "https://archive.org/download/alamedacaliforni00irvi/page/n33.jpg",
+            "quality": "good; about 3700 px wide (rotate the page a quarter turn)",
+            "holder": "Harold B. Lee Library",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Alameda, California, San Francisco: Sunset Magazine Homeseekers' Bureau, 1911",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Park Street (read from a sign in the picture)",
+                "town": "Alameda",
+                "sure": "street",
+                "from": "reading"
+            },
+            "streets": [
+                "Park Street"
+            ],
+            "lines": [
+                "ot-park-street",
+                "key-9"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "southern-pacific-electric-train-at-an-alameda-station",
+            "title": "Southern Pacific electric train at an Alameda station, about 1911",
+            "shows": "Passengers walk along a platform beside a steel electric train with a pantograph, with a station shelter at the left and bracket-arm poles overhead.",
+            "caption": "ALAMEDA'S SUPERB ELECTRIC SUBURBAN SERVICE",
+            "printed in": "Alameda, California (Sunset Magazine Homeseekers' Bureau, 1911), p. 39",
+            "page": "https://archive.org/details/alamedacaliforni00irvi/page/n41",
+            "file": "https://archive.org/download/alamedacaliforni00irvi/page/n41.jpg",
+            "quality": "good; about 2150 px wide",
+            "holder": "Harold B. Lee Library",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Alameda, California, San Francisco: Sunset Magazine Homeseekers' Bureau, 1911",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "southern-pacific"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "streetcar-on-university-avenue-at-oxford-street-berkeley",
+            "title": "Streetcar on University Avenue at Oxford Street, Berkeley",
+            "shows": "A streetcar comes round the curve beside a four-storey brick block, with horse-drawn wagons at the kerb, rails in the street and the hills behind.",
+            "caption": "UNIVERSITY AVENUE AT OXFORD STREET. THE WHITE BUILDING IN THE DISTANCE IS THE COLLEGE OF AGRICULTURE, ONE OF THE NEW STRUCTURES ON THE CAMPUS",
+            "printed in": "Berkeley, California (Sunset Magazine Homeseekers' Bureau for the Berkeley Chamber of Commerce, 1912), p. 40",
+            "page": "https://archive.org/details/berkeleycaliforn00drur/page/n41",
+            "file": "https://archive.org/download/berkeleycaliforn00drur/page/n41.jpg",
+            "quality": "good; about 2950 px wide (plate printed sideways; rotate a quarter turn)",
+            "holder": "The Library of Congress",
+            "date": "1912",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Berkeley, California, San Francisco: Sunset Magazine Homeseekers' Bureau for the Berkeley Chamber of Commerce, 1912",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "University Avenue at Oxford Street",
+                "town": "Berkeley",
+                "point": [
+                    -122.26616,
+                    37.87239
+                ],
+                "sure": "corner",
+                "facing": "east",
+                "from": "source"
+            },
+            "streets": [
+                "University Avenue",
+                "Oxford Street"
+            ],
+            "lines": [
+                "key-3",
+                "key-4",
+                "ot-oxford-bancroft",
+                "key-5",
+                "key-6"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "telegraph-avenue-toward-sather-gate-from-bancroft-way",
+            "title": "Telegraph Avenue toward Sather Gate from Bancroft Way",
+            "shows": "Double track runs up the street to a streetcar in the distance, between a brick hotel block and a stone church tower. Two men shake hands on the corner.",
+            "caption": "LOOKING TOWARD SATHER GATE, ON THE EDGE OF THE U. C. CAMPUS, FROM THE BUSY COMMERCIAL SECTION OF BANCROFT WAY AND TELEGRAPH AVENUE",
+            "printed in": "Berkeley, California (Sunset Magazine Homeseekers' Bureau for the Berkeley Chamber of Commerce, 1912), p. 42",
+            "page": "https://archive.org/details/berkeleycaliforn00drur/page/n43",
+            "file": "https://archive.org/download/berkeleycaliforn00drur/page/n43.jpg",
+            "quality": "good; about 2950 px wide (plate printed sideways; rotate a quarter turn)",
+            "holder": "The Library of Congress",
+            "date": "1912",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Berkeley, California, San Francisco: Sunset Magazine Homeseekers' Bureau for the Berkeley Chamber of Commerce, 1912",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Telegraph Avenue at Bancroft Way",
+                "town": "Berkeley",
+                "point": [
+                    -122.2592,
+                    37.86872
+                ],
+                "sure": "corner",
+                "facing": "north",
+                "from": "source"
+            },
+            "streets": [
+                "Telegraph Avenue"
+            ],
+            "lines": [
+                "ot-oxford-bancroft",
+                "key-5",
+                "key-6",
+                "key-31",
+                "ot-telegraph"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "streetcar-at-san-pablo-and-university-avenues-west",
+            "title": "Streetcar at San Pablo and University avenues, West Berkeley",
+            "shows": "Seen from a shaded sidewalk under a theatre sign, a streetcar crosses a wide sunlit intersection toward a one-storey bank building, with horse wagons and many poles.",
+            "caption": "AT SAN PABLO AND UNIVERSITY AVENUES, SHOWING A THEATRE, A BANK AND OTHER COMMERCIAL BUILDINGS. THIS CENTER HAS A HEAVY CROSSTOWN TRAFFIC",
+            "printed in": "Berkeley, California (Sunset Magazine Homeseekers' Bureau for the Berkeley Chamber of Commerce, 1912), p. 54",
+            "page": "https://archive.org/details/berkeleycaliforn00drur/page/n55",
+            "file": "https://archive.org/download/berkeleycaliforn00drur/page/n55.jpg",
+            "quality": "good; about 2950 px wide (plate printed sideways; rotate a quarter turn)",
+            "holder": "The Library of Congress",
+            "date": "1912",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Berkeley, California, San Francisco: Sunset Magazine Homeseekers' Bureau for the Berkeley Chamber of Commerce, 1912",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "San Pablo Avenue at University Avenue",
+                "town": "Berkeley",
+                "point": [
+                    -122.29223,
+                    37.86904
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "San Pablo Avenue",
+                "University Avenue"
+            ],
+            "lines": [
+                "ot-san-pablo",
+                "key-1",
+                "ot-university",
+                "key-5"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "electric-freight-locomotive-switching-a-boxcar",
+            "title": "Electric freight locomotive switching a boxcar",
+            "shows": "A steeple-cab electric locomotive with a pantograph and a trolley pole is coupled to a boxcar, with a crewman in the cab door and two men on the car roof.",
+            "caption": "Switching by Eectric Locomotives in Certain Sections of Industrial District.",
+            "printed in": "Alameda County, the Ideal Place for Your California Home (Alameda County Board of Supervisors, 1915), p. 45",
+            "page": "https://archive.org/details/cu31924014115806/page/n176",
+            "file": "https://archive.org/download/cu31924014115806/page/n176.jpg",
+            "quality": "good, hard contrast; about 1300 px wide on the 1487 px page",
+            "holder": "Cornell University Library",
+            "date": "1915",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Alameda County, the Ideal Place for Your California Home, Oakland: Board of Supervisors, 1915",
+                "checked": "2026-12-27"
+            },
+            "file is": "the whole page"
+        },
+        {
+            "id": "streetcars-on-broadway-in-oakland-s-banking-district",
+            "title": "Streetcars on Broadway in Oakland's banking district",
+            "shows": "Looking down on a busy street from above: an open-sided streetcar in the foreground, more cars beyond, automobiles at the kerbs and tall office buildings on both sides.",
+            "caption": "Broadway—Oakland. A Portion of Banking District.",
+            "printed in": "Alameda County, the Ideal Place for Your California Home (Alameda County Board of Supervisors, 1915), p. 59",
+            "page": "https://archive.org/details/cu31924014115806/page/n190",
+            "file": "https://archive.org/download/cu31924014115806/page/n190.jpg",
+            "quality": "fair, coarse halftone; about 790 px wide",
+            "holder": "Cornell University Library",
+            "date": "1915",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Alameda County, the Ideal Place for Your California Home, Oakland: Board of Supervisors, 1915",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway",
+                "town": "Oakland",
+                "sure": "street",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway"
+            ],
+            "lines": [
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-6",
+                "key-4",
+                "key-5"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "steam-local-train-at-berkeley-station-1898",
+            "title": "Steam local train at Berkeley station, 1898",
+            "shows": "A steam locomotive and train stand in the wide street beside Berkeley station, with track in the foreground, a domed corner building at the left and a row of turreted business blocks. The caption refers back to the facing plate, \"BERKELEY STATION Looking North\".",
+            "caption": "THE SAME IN 1898",
+            "printed in": "Berkeley, California (Berkeley, 1898), unnumbered plate",
+            "page": "https://archive.org/details/berkeleycaliforn00berk/page/n12",
+            "file": "https://archive.org/download/berkeleycaliforn00berk/page/n12.jpg",
+            "quality": "good; about 2200 px wide",
+            "holder": "The Library of Congress",
+            "maker": "O. V. Lange",
+            "date": "1898",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Berkeley, California, Berkeley, 1898",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Berkeley station, Shattuck Avenue",
+                "town": "Berkeley",
+                "point": [
+                    -122.2678,
+                    37.87037
+                ],
+                "sure": "corner",
+                "facing": "north",
+                "from": "source"
+            },
+            "streets": [
+                "Shattuck Avenue"
+            ],
+            "lines": [
+                "key-berkeley",
+                "ot-shattuck-south",
+                "sp-shattuck",
+                "key-4"
+            ],
+            "systems": [
+                "southern-pacific",
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "telegraph-road-from-broadway-oakland-1869",
+            "title": "Telegraph Road from Broadway, Oakland, 1869",
+            "shows": "A broad dirt road lined with trees and picket fences, with a pair of rails curving across the foreground. Printed above the caption: \"(Courtesy of the Oakland Museum)\".",
+            "caption": "TELEGRAPH ROAD, LOOKING SOUTH FROM JUNCTION AND BROADWAY, OAKLAND, 1869",
+            "printed in": "Frank C. Merritt, History of Alameda County, California, vol. 1 (Chicago: S. J. Clarke, 1928), unnumbered plate near p. 139",
+            "page": "https://archive.org/details/historyofalameda01merr/page/n144",
+            "file": "https://archive.org/download/historyofalameda01merr/page/n144.jpg",
+            "quality": "fair, dark; about 1750 px wide",
+            "holder": "San Francisco Public Library",
+            "date": "1928",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Telegraph Avenue at Broadway",
+                "town": "Oakland",
+                "point": [
+                    -122.2707,
+                    37.80522
+                ],
+                "sure": "corner",
+                "facing": "south",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway",
+                "Telegraph Avenue"
+            ],
+            "lines": [
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-6",
+                "key-4",
+                "key-5",
+                "ot-telegraph"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "early-piedmont-street-car-with-its-passengers-1887",
+            "title": "Early Piedmont street car with its passengers, 1887",
+            "shows": "A small open car with a flat canopy roof and a tall frame above it, crowded with men in hats, stands on track on open ground.",
+            "caption": "OVERHEAD CABLE CAR, ONE OF THE FIRST STREET CARS IN PIEDMONT\nThis picture was taken in 1887 between Moraga Road and Bonita Avenue. Walter Blair is wearing the silk hat and Mark Requa is sitting near him",
+            "printed in": "Frank C. Merritt, History of Alameda County, California, vol. 1 (Chicago: S. J. Clarke, 1928), unnumbered plate facing p. 535",
+            "page": "https://archive.org/details/historyofalameda01merr/page/n540",
+            "file": "https://archive.org/download/historyofalameda01merr/page/n540.jpg",
+            "quality": "fair, coarse halftone; about 1080 px wide",
+            "holder": "San Francisco Public Library",
+            "date": "1928",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "between Moraga Road and Bonita Avenue",
+                "town": "Piedmont",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "east-fourteenth-street-san-leandro-1920s",
+            "title": "East Fourteenth Street, San Leandro, 1920s",
+            "shows": "Double track runs down the middle of a paved main street past a columned bank with a STATE BANK sign, with parked automobiles and span wires overhead.",
+            "caption": "EAST FOURTEENTH STREET, SAN LEANDRO",
+            "printed in": "Frank C. Merritt, History of Alameda County, California, vol. 1 (Chicago: S. J. Clarke, 1928), unnumbered plate facing p. 567",
+            "page": "https://archive.org/details/historyofalameda01merr/page/n570",
+            "file": "https://archive.org/download/historyofalameda01merr/page/n570.jpg",
+            "quality": "good; about 1420 px wide",
+            "holder": "San Francisco Public Library",
+            "date": "1928",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "East Fourteenth Street",
+                "town": "San Leandro",
+                "sure": "street",
+                "from": "source"
+            },
+            "streets": [
+                "East Fourteenth Street"
+            ],
+            "lines": [
+                "ot-east-14th",
+                "key-1"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "first-electric-cars-from-oakland-to-hayward-1892",
+            "title": "First electric cars from Oakland to Hayward, 1892",
+            "shows": "A line of decorated single-truck electric cars stands in the street in front of a two-storey hotel with verandas, surrounded by a crowd of men and boys. It is the lower of two photographs on the plate.",
+            "caption": "FIRST STREET CARS FROM OAKLAND TO HAYWARD, 1892",
+            "printed in": "Frank C. Merritt, History of Alameda County, California, vol. 1 (Chicago: S. J. Clarke, 1928), unnumbered plate facing p. 581",
+            "page": "https://archive.org/details/historyofalameda01merr/page/n586",
+            "file": "https://archive.org/download/historyofalameda01merr/page/n586.jpg",
+            "quality": "fair to good; about 1750 px wide",
+            "holder": "San Francisco Public Library",
+            "date": "1928",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "key-route-car-554-new-in-1910",
+            "title": "Key Route car 554, new in 1910",
+            "shows": "Three-quarter view of long wooden car 554, lettered SAN FRANCISCO OAKLAND & SAN JOSE CON. RAILWAY, standing on track in front of trees and a shed.",
+            "caption": "Key Route Cars—Exterior View",
+            "printed in": "Electric Railway Journal, vol. XXXV, no. 3, January 15 1910, p. 98",
+            "page": "https://archive.org/details/transit-journal-1932_1910-01-15_35_3/page/n5",
+            "file": "https://archive.org/download/transit-journal-1932_1910-01-15_35_3/page/n5.jpg",
+            "quality": "fair to good; about 2450 px wide; grey camera scan of a halftone",
+            "holder": "Internet Archive",
+            "date": "1910-01",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. XXXV, no. 3, January 15 1910",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "catenary-bridge-over-four-tracks-on-the-southern",
+            "title": "Catenary bridge over four tracks on the Southern Pacific electric lines",
+            "shows": "Four straight tracks run to the horizon under a row of steel bridges carrying catenary wire and semaphore signals, with open water at the right.",
+            "caption": "Fig. 14—Southern Pacific 1200-Volt Lines—Catenary Bridge Construction on a Four-Track Tangent Section",
+            "printed in": "Electric Railway Journal, vol. XXXVIII, no. 17, October 21 1911, p. 905",
+            "page": "https://archive.org/details/transit-journal-1932_1911-10-21_38_17/page/n8",
+            "file": "https://archive.org/download/transit-journal-1932_1911-10-21_38_17/page/n8.jpg",
+            "quality": "good; about 2500 px wide; grey camera scan of a halftone",
+            "holder": "Internet Archive",
+            "date": "1911-10",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. XXXVIII, no. 17, October 21 1911",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "southern-pacific"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "ten-car-key-train-bound-for-the-1915",
+            "title": "Ten-car Key train bound for the 1915 exposition",
+            "shows": "A long train headed by car 506 recedes into the distance, with a roller pantograph on the roof and uniformed men leaning from the windows. The picture is a vignette with a faded edge.",
+            "caption": "Ten-Car Key Division Special Train of University of California Cadets Going to the Exposition",
+            "printed in": "Electric Railway Journal, vol. XLVI, annual convention number, September 18 1915, p. 532",
+            "page": "https://archive.org/details/transit-journal-1932_1915-09-18_46_annual-convention/page/n61",
+            "file": "https://archive.org/download/transit-journal-1932_1915-09-18_46_annual-convention/page/n61.jpg",
+            "quality": "good; about 2000 px wide; grey camera scan of a halftone",
+            "holder": "Internet Archive",
+            "date": "1915-09",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. XLVI, annual convention number, September 18 1915",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "southern-pacific-electric-car-at-a-wigwag-crossing",
+            "title": "Southern Pacific electric car at a wigwag crossing signal, Berkeley",
+            "shows": "A single steel electric car with a pantograph crosses a street beside a wigwag signal and a crossing sign, with large wooden houses and hills behind.",
+            "caption": "Automatic Wigwag Danger Signal at Berkeley",
+            "printed in": "Electric Railway Journal, vol. XLVI, annual convention number, September 18 1915, p. 545",
+            "page": "https://archive.org/details/transit-journal-1932_1915-09-18_46_annual-convention/page/n74",
+            "file": "https://archive.org/download/transit-journal-1932_1915-09-18_46_annual-convention/page/n74.jpg",
+            "quality": "good; about 2100 px wide; grey camera scan of a halftone",
+            "holder": "Internet Archive",
+            "date": "1915-09",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. XLVI, annual convention number, September 18 1915",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "crossing not named in the source",
+                "town": "Berkeley",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "southern-pacific"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "steam-and-electric-trains-on-the-oakland-mole",
+            "title": "Steam and electric trains on the Oakland Mole, 1923",
+            "shows": "From above: a steam switch engine with main-line cars at the left and electric trains at the right, under a signal bridge, with men standing between the tracks and the bay beyond. It is the lower of two photographs on the page.",
+            "caption": "Typical View of Traffic on Oakland Mole",
+            "printed in": "Electric Railway Journal, vol. 61, no. 15, April 14 1923, p. 634",
+            "page": "https://archive.org/details/transit-journal-1932_1923-04-14_61_15/page/n3",
+            "file": "https://archive.org/download/transit-journal-1932_1923-04-14_61_15/page/n3.jpg",
+            "quality": "fair to good; about 2350 px wide; grey camera scan of a halftone",
+            "holder": "Internet Archive",
+            "date": "1923-04",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. 61, no. 15, April 14 1923",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Southern Pacific Oakland Mole (Oakland Pier)",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "southern-pacific"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "seven-car-southern-pacific-electric-train-on-an",
+            "title": "Seven-car Southern Pacific electric train on an Alameda street",
+            "shows": "A seven-car electric train with pantographs runs on track along a residential street beside a sidewalk, fence and houses.",
+            "caption": "Seven-Car Train Operating Out of Alameda Mole",
+            "printed in": "Electric Railway Journal, vol. 61, no. 15, April 14 1923, p. 636",
+            "page": "https://archive.org/details/transit-journal-1932_1923-04-14_61_15/page/n5",
+            "file": "https://archive.org/download/transit-journal-1932_1923-04-14_61_15/page/n5.jpg",
+            "quality": "fair to good; about 2350 px wide; grey camera scan of a halftone",
+            "holder": "Internet Archive",
+            "date": "1923-04",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. 61, no. 15, April 14 1923",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "southern-pacific"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "key-system-pier-from-the-air-1926",
+            "title": "Key System pier from the air, 1926",
+            "shows": "Aerial view from over the terminal: tracks and poles run back along the pier to the shore, with ferry slips, terminal roofs and a moored vessel in the foreground and the hills on the horizon.",
+            "caption": "Where the Key System Transfers Its Passengers to the San Francisco Ferries, 3 Miles Out in San Francisco Bay",
+            "printed in": "Electric Railway Journal, vol. 68, no. 2, July 10 1926, p. 53",
+            "page": "https://archive.org/details/transit-journal-1932_1926-07-10_68_2/page/n4",
+            "file": "https://archive.org/download/transit-journal-1932_1926-07-10_68_2/page/n4.jpg",
+            "quality": "good; about 2250 px wide; grey camera scan of a halftone",
+            "holder": "Internet Archive",
+            "date": "1926-07",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. 68, no. 2, July 10 1926",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key System pier",
+                "town": "Oakland",
+                "sure": "area",
+                "facing": "east",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "key-system-train-passing-the-pier-substation-1926",
+            "title": "Key System train passing the pier substation, 1926",
+            "shows": "A four-car train passes a square concrete substation with a hipped roof on the low fill, among poles and wires. The picture is a wide shallow strip.",
+            "caption": "A Four-Car Train of the Key System Transit Company Passing the New Substation Located at the End of the Earth-Filled Portion of the Key System Pier Well Out into the Middle of San Francisco Bay",
+            "printed in": "Electric Railway Journal, vol. 68, no. 2, July 10 1926, p. 54",
+            "page": "https://archive.org/details/transit-journal-1932_1926-07-10_68_2/page/n5",
+            "file": "https://archive.org/download/transit-journal-1932_1926-07-10_68_2/page/n5.jpg",
+            "quality": "fair to good; about 2300 px wide but a short strip; grey camera scan of a halftone",
+            "holder": "Internet Archive",
+            "date": "1926-07",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. 68, no. 2, July 10 1926",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key System pier, at the end of the earth fill",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ],
+            "file is": "the whole page"
+        },
+        {
+            "id": "streetcar-on-castro-street-hayward",
+            "title": "Streetcar on Castro Street, Hayward",
+            "shows": "A single-truck electric streetcar stands in the middle of an unpaved Castro Street between two-storey wooden shopfronts, with men standing in the roadway and tall wire poles on the right. Card is lettered 'Greetings from Hayward Calif.' and 'Scene on Castro Street', with a handwritten message across the bottom.",
+            "page": "https://commons.wikimedia.org/wiki/File:Streetcar_on_Castro_Street,_Hayward_-_1906_postcard.png",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Streetcar_on_Castro_Street%2C_Hayward_-_1906_postcard.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                1121,
+                675
+            ],
+            "holder": "eBay auction listing (scan of the card), as the Commons page states",
+            "maker": "For sale at Rogers' Pharmacy; Stewart-Simmons Press, Waterloo, Ia., card 4390 (printed on the card); Commons gives author unknown",
+            "date": "1906",
+            "when": "by",
+            "date from": "postmark",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Printed picture postcard with undivided back, sold at a Hayward pharmacy; the Commons page says it is postmarked 1906 (the postmark side is not in the scan).",
+                "holder says": "{{PD-scan|PD-US-expired}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Castro Street (now Mission Boulevard), Hayward",
+                "town": "Hayward",
+                "sure": "street",
+                "from": "source"
+            },
+            "streets": [
+                "Castro Street"
+            ],
+            "lines": [
+                "ot-east-14th",
+                "key-1"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "macdonald-avenue-subway-and-southern-pacific-depot-richmond",
+            "title": "Macdonald Avenue subway and Southern Pacific depot, Richmond",
+            "shows": "Streetcar tracks dip into a concrete-walled cutting that passes under the Southern Pacific main line, with the roadway and an iron railing on the left and the S.P. depot beyond on the right. Signs read 'Home Realty Co' and 'Lots $200'; a windmill stands at far right. Sepia card captioned 'Subway and S.P. Depot, Richmond, Cal.', numbered 546.",
+            "page": "https://commons.wikimedia.org/wiki/File:Richmond_station_and_Macdonald_Avenue_subway_postcard.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Richmond_station_and_Macdonald_Avenue_subway_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                1498,
+                911
+            ],
+            "holder": "eBay auction listing (scan of the card), as the Commons page states",
+            "maker": "Edward H. Mitchell (as stated)",
+            "date": "1908",
+            "when": "after",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Divided-back picture postcard no. 546, attributed on the page to Edward H. Mitchell of San Francisco, who stopped publishing cards in the early 1920s; page dates it about 1908-1915.",
+                "holder says": "{{PD-scan|PD-US-expired}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Macdonald Avenue subway under the Southern Pacific tracks at Richmond station",
+                "town": "Richmond",
+                "sure": "street",
+                "facing": "west",
+                "from": "source"
+            },
+            "streets": [
+                "Macdonald Avenue"
+            ],
+            "lines": [
+                "ess-macdonald",
+                "key-1"
+            ],
+            "systems": [
+                "east-shore-and-suburban",
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-route-trains-at-the-ferry-pier-1907",
+            "title": "Key Route trains at the ferry pier, 1907",
+            "shows": "Three dark red electric trains with roof pantographs stand on plank-decked tracks at the mouth of the ferry terminal train shed, whose gable is lettered 'San Francisco Oakland & San Jose Railway'. The two-towered ferry house rises behind on the left.",
+            "page": "https://commons.wikimedia.org/wiki/File:Key_Route_pier_and_trains_1907_postcard.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/5/50/Key_Route_pier_and_trains_1907_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                1034,
+                653
+            ],
+            "holder": "Alameda Info website (scan), as stated",
+            "maker": "M. Rieder, Los Angeles (card is lettered 'Photo only Copyrighted by M. Rieder, 1907')",
+            "date": "1907",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "The card itself carries the printed line 'Photo only Copyrighted by M. Rieder, 1907', so it was published with notice in 1907.",
+                "holder says": "{{PD-scan|PD-old-auto-expired|deathyear=1949}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route pier terminal, San Francisco Bay off Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-route-train-at-berkeley",
+            "title": "Key Route train at Berkeley",
+            "shows": "A wooden Key Route train with a large roller pantograph and a 'BERKELEY' sign on its front stands in the street, passengers boarding at its side. A small streetcar waits behind on the right and a turreted building stands behind an iron fence on the left. Sepia card captioned '1804 - Key Route Train, Berkeley, California'.",
+            "page": "https://commons.wikimedia.org/wiki/File:Key_Route_train_at_Berkeley_postcard.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/3/38/Key_Route_train_at_Berkeley_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                838,
+                537
+            ],
+            "holder": "eBay auction listing (scan of the card), as the Commons page states",
+            "date": "1907",
+            "when": "after",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Printed divided-back postcard no. 1804; page dates it about 1907-1915 and the eBay listing called it about 1910.",
+                "holder says": "{{PD-scan|PD-1923}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route terminus by Berkeley station, Shattuck Avenue, Berkeley",
+                "town": "Berkeley",
+                "point": [
+                    -122.2678,
+                    37.87037
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Shattuck Avenue"
+            ],
+            "lines": [
+                "key-berkeley",
+                "ot-shattuck-south",
+                "sp-shattuck",
+                "key-4"
+            ],
+            "systems": [
+                "key-system",
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "southern-pacific-station-and-berkeley-square-from-above",
+            "title": "Southern Pacific station and Berkeley Square, from above",
+            "shows": "Seen from an upper floor, a steam locomotive numbered 2122 with dark passenger cars stands beside the tile-roofed, arcaded Southern Pacific station. Beyond it are the paved square with a palm and a small kiosk, streetcar tracks in the street, early automobiles and wagons, and four- and five-storey buildings with the hills behind.",
+            "page": "https://commons.wikimedia.org/wiki/File:Berkeley_station_postcard.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/5/52/Berkeley_station_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                1600,
+                1004
+            ],
+            "holder": "eBay auction listing (scan of the card), as the Commons page states",
+            "maker": "Edward H. Mitchell, San Francisco; card no. 2261 (as stated)",
+            "date": "1908",
+            "when": "after",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Mitchell card no. 2261, 'Southern Pacific Station, Berkeley, California'. The station was built in 1908 and Mitchell stopped publishing cards in the early 1920s; page dates it about 1908-1915.",
+                "holder says": "{{PD-scan|PD-old-auto-expired|deathyear=1932}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Southern Pacific Berkeley station, Shattuck Avenue, Berkeley",
+                "town": "Berkeley",
+                "point": [
+                    -122.2678,
+                    37.87037
+                ],
+                "sure": "corner",
+                "facing": "east",
+                "from": "reading"
+            },
+            "streets": [
+                "Shattuck Avenue"
+            ],
+            "lines": [
+                "key-berkeley",
+                "ot-shattuck-south",
+                "sp-shattuck",
+                "key-4"
+            ],
+            "systems": [
+                "southern-pacific",
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-route-depot-piedmont-avenue",
+            "title": "Key Route depot, Piedmont Avenue",
+            "shows": "A low brick and shingle station with two large gilded keys flanking its arched entrance and 'KEY' on the gable. Yellow Key Route cars stand at both sides of the building, and a woman in white stands on the unpaved forecourt.",
+            "page": "https://commons.wikimedia.org/wiki/File:Piedmont_station_1908_postcard.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Piedmont_station_1908_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                800,
+                505
+            ],
+            "holder": "Bob Cozby's Railroad Line, Passenger Train, and Station Index (website scan), as stated",
+            "maker": "Edward H. Mitchell, San Francisco; card no. 1685 (as stated)",
+            "date": "1908",
+            "when": "by",
+            "date from": "postmark",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Mitchell card no. 1685, 'Key Route Depot, Piedmont, Oakland, California'; the Commons page says it is postmarked 1908.",
+                "holder says": "{{PD-scan|PD-old-auto-expired|deathyear=1932}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route Piedmont station, Piedmont Avenue, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-route-train-in-the-subway",
+            "title": "Key Route train in the subway under the Southern Pacific main line",
+            "shows": "A Key Route electric train with its pantograph raised climbs out of a concrete-walled cutting on double track; a footbridge and the Southern Pacific line cross above, and tall poles line both walls. Crisp halftone from a journal plate.",
+            "page": "https://commons.wikimedia.org/wiki/File:1909_Key_System,_oakland_(cropped).jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/a/ac/1909_Key_System%2C_oakland_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                2232,
+                1130
+            ],
+            "holder": "Smithsonian Libraries, via Internet Archive Book Images on Flickr",
+            "maker": "Electric Railway Journal (McGraw Publishing Co., New York)",
+            "date": "1909",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Cropped from a plate headed 'Oakland Electric Railways' in Electric Railway Journal vol. 34 (1909), Internet Archive identifier electricrailway341909newy.",
+                "holder says": "{{Flickr-no known copyright restrictions}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route subway under the Southern Pacific main line at the land end of the pier",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "loading-station-at-the-key-route-pier-terminal",
+            "title": "Loading station at the Key Route pier terminal",
+            "shows": "Inside the open timber-trussed train shed at the pier: one train, its lead car numbered 506, stands at the platform beside ticket gates, and two more trains wait on the tracks to the right. Arc lamps hang from the roof.",
+            "page": "https://commons.wikimedia.org/wiki/File:Key_Pier_(cropped).jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/7/78/Key_Pier_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                2436,
+                831
+            ],
+            "holder": "Smithsonian Libraries, via Internet Archive Book Images on Flickr",
+            "maker": "Electric Railway Journal (McGraw Publishing Co., New York)",
+            "date": "1909",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Cropped from Plate XXXIX of Electric Railway Journal vol. 34 (1909), captioned 'Oakland Electric Railways - Loading Station at Key Route Pier Terminal'; Internet Archive page n620 of electricrailway341909newy.",
+                "holder says": "{{Flickr-no known copyright restrictions}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route pier terminal train shed, San Francisco Bay off Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "southern-pacific-three-car-electric-train-1911",
+            "title": "Southern Pacific three-car electric train, 1911",
+            "shows": "A new three-car steel electric train with round end windows and a raised pantograph stands on ballasted track beside a road, with bracket-arm overhead wire poles behind. No building identifies the spot.",
+            "page": "https://commons.wikimedia.org/wiki/File:East_Bay_Electric_Lines_(1911)_(14572334499)_(cropped).jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/2/27/East_Bay_Electric_Lines_%281911%29_%2814572334499%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                2421,
+                1027
+            ],
+            "holder": "Smithsonian Libraries, via Internet Archive Book Images on Flickr",
+            "maker": "Electric Railway Journal (McGraw Publishing Co., New York)",
+            "date": "1911-06",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Cropped from page 1051 of Electric Railway Journal, 17 June 1911, captioned 'Southern Pacific Electrification - Three-Car Train'.",
+                "holder says": "{{Flickr-no known copyright restrictions}}",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "southern-pacific-electric-car-shops-west-alameda-1911",
+            "title": "Southern Pacific electric car shops, West Alameda, 1911",
+            "shows": "A long two-storey concrete shop and inspection shed with a saw-tooth roof stands beside a fan of yard tracks strung with poles; no cars are in view.",
+            "page": "https://commons.wikimedia.org/wiki/File:East_Bay_Electric_Lines_West_Alameda_Yard_(1911)_(14572334499)_(cropped).jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/a/a1/East_Bay_Electric_Lines_West_Alameda_Yard_%281911%29_%2814572334499%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                2412,
+                1119
+            ],
+            "holder": "Smithsonian Libraries, via Internet Archive Book Images on Flickr",
+            "maker": "Electric Railway Journal (McGraw Publishing Co., New York)",
+            "date": "1911-06",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Cropped from page 1051 of Electric Railway Journal, 17 June 1911, in the article on the Southern Pacific electrification; the same volume carries the plan of the 'Shop and Inspection Shed at West Alameda'.",
+                "holder says": "{{Flickr-no known copyright restrictions}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Southern Pacific shops, West Alameda",
+                "town": "Alameda",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "steam-train-local-trolley-and-key-route-train",
+            "title": "Steam train, local trolley and Key Route train at Berkeley station, 1904",
+            "shows": "From above: an open-sided Oakland streetcar stands on the near track beside a Key Route electric train, with a Southern Pacific steam train and a boxcar beyond them at the old wooden station. A horse cab waits at right, and wooden hotels and stores line Shattuck Avenue behind.",
+            "page": "https://commons.wikimedia.org/wiki/File:The_Street_railway_journal_(1904)_(14737015516).jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/3/31/The_Street_railway_journal_%281904%29_%2814737015516%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                2540,
+                1968
+            ],
+            "holder": "Smithsonian Libraries, via Internet Archive Book Images on Flickr",
+            "maker": "Street Railway Journal (McGraw Publishing Co., New York)",
+            "date": "1904-02",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Fig. 43, 'Steam, local trolley and interurban cars at Southern Pacific station in Berkeley', Street Railway Journal vol. 23, 20 February 1904, p. 285 (Internet Archive streetrailwayjo231904newy, page n300).",
+                "holder says": "{{Flickr-no known copyright restrictions}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Southern Pacific station, Shattuck Avenue, Berkeley",
+                "town": "Berkeley",
+                "point": [
+                    -122.2678,
+                    37.87037
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Shattuck Avenue"
+            ],
+            "lines": [
+                "key-berkeley",
+                "ot-shattuck-south",
+                "sp-shattuck",
+                "key-4"
+            ],
+            "systems": [
+                "key-system",
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "derailed-southern-pacific-electric-train-east-oakland-1928",
+            "title": "Derailed Southern Pacific electric train, East Oakland, 1928",
+            "shows": "A three-car steel electric train with pantographs stands beside a steam locomotive, with a crowd of men along the track. Coarse newspaper halftone, though the scan is very large.",
+            "page": "https://commons.wikimedia.org/wiki/File:EBEL_derailment_at_8th_Avenue,_July_1928.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/3/3f/EBEL_derailment_at_8th_Avenue%2C_July_1928.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                7793,
+                3419
+            ],
+            "holder": "Newspapers.com clipping of The Oakland Post Enquirer, as stated",
+            "maker": "The Oakland Post Enquirer; photographer unknown",
+            "date": "1928-07",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Printed in The Oakland Post Enquirer of 27 July 1928, the day of the derailment; works published in 1928 entered the US public domain in 2024.",
+                "holder says": "{{PD-scan|PD-US-expired}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "near East 7th Street and 8th Avenue, East Oakland",
+                "town": "Oakland",
+                "sure": "corner",
+                "from": "source"
+            },
+            "systems": [
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "key-route-pier-from-the-shore",
+            "title": "Key Route pier from the shore, with the subway under the Southern Pacific",
+            "shows": "From a height on shore: Southern Pacific tracks cross the foreground, and the Key Route's double track rises from a concrete cutting beneath them and runs out on a rock-edged fill and trestle to the horizon, a train far out on the pier. Titled 'Oakland, Cal., The Key Route Pier - the longest in the world'.",
+            "page": "https://commons.wikimedia.org/wiki/File:Key_Route_Pier_postcard.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Key_Route_Pier_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                1000,
+                635
+            ],
+            "holder": "eBay auction listing (scan of the card), as the Commons page states",
+            "maker": "Pacific Novelty Company, San Francisco (card O 45), as stated",
+            "date": "1907",
+            "when": "after",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Tinted divided-back postcard, Pacific Novelty Co. no. O 45; page dates it about 1907-1915.",
+                "holder says": "{{PD-scan|PD-1923}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "land end of the Key Route pier, at the subway under the Southern Pacific main line",
+                "town": "Oakland",
+                "sure": "area",
+                "facing": "west",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-route-inn-station-rear-view",
+            "title": "Key Route Inn station, rear view",
+            "shows": "Two tracks run down an unpaved street and through an arched iron train shed built into the back of the half-timbered Key Route Inn, with a car visible inside. Wooden houses stand on the right. Titled 'Key Route Station (rear view), Oakland, Cal.'",
+            "page": "https://commons.wikimedia.org/wiki/File:Key_Route_Inn_1912_postcard.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/5/50/Key_Route_Inn_1912_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                1600,
+                1009
+            ],
+            "holder": "eBay auction listing (scan of the card), as the Commons page states",
+            "date": "1912",
+            "when": "by",
+            "date from": "postmark",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Tinted divided-back postcard; the Commons page says it is postmarked 1912.",
+                "holder says": "{{PD-scan|PD-1923}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route Inn station, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "chestnut-street-station-alameda-with-a-local-train",
+            "title": "Chestnut Street station, Alameda, with a local train",
+            "shows": "A train of wooden coaches stands in the middle of the street, passengers and children beside it, opposite a small station shelter with a steep conical roof and a row of bay-windowed stores. Smoke rises from the far end of the train. A handwritten message and a 'Stockton, Feb 11, 08' postmark are on the picture side.",
+            "page": "https://commons.wikimedia.org/wiki/File:Alameda_Chestnut_Street_station_1908_postcard.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Alameda_Chestnut_Street_station_1908_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                1573,
+                1049
+            ],
+            "holder": "eBay auction listing (scan of the card), as the Commons page states",
+            "date": "1908-02",
+            "when": "by",
+            "date from": "postmark",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "The postmark dated 11 February 1908 is struck on the picture side of the printed card, card no. 928, 'Chestnut Station of the Southern Pacific Co., Alameda, California'.",
+                "holder says": "{{PD-scan|PD-US-expired}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Chestnut Street station, Alameda",
+                "town": "Alameda",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "shattuck-avenue-and-the-old-wooden-berkeley-station",
+            "title": "Shattuck Avenue and the old wooden Berkeley station",
+            "shows": "Tracks cross a broad open strip in the foreground; behind are the low wooden station signed 'Berkeley', horse cabs, and three- and four-storey bay-windowed buildings hung with bunting, with the hills beyond.",
+            "page": "https://commons.wikimedia.org/wiki/File:Berkeley_wooden_station_postcard.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/9/99/Berkeley_wooden_station_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                1163,
+                731
+            ],
+            "holder": "eBay auction listing (scan of the card), as the Commons page states",
+            "maker": "Richard Behrendt, Publisher, San Francisco; card no. 116, printed in Germany (on the card)",
+            "date": "1908",
+            "when": "by",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Printed card lettered '116. Richard Behrendt, Publisher, San Francisco' and 'Printed in Germany'; it shows the wooden station that the page says was replaced in 1908.",
+                "holder says": "{{PD-scan|PD-1923}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Shattuck Avenue at the Southern Pacific station, Berkeley",
+                "town": "Berkeley",
+                "point": [
+                    -122.2678,
+                    37.87037
+                ],
+                "sure": "corner",
+                "facing": "east",
+                "from": "reading"
+            },
+            "streets": [
+                "Shattuck Avenue"
+            ],
+            "lines": [
+                "key-berkeley",
+                "ot-shattuck-south",
+                "sp-shattuck",
+                "key-4"
+            ],
+            "systems": [
+                "southern-pacific",
+                "key-system"
+            ]
+        },
+        {
+            "id": "street-scene-berkeley-steam-train-and-streetcar-tracks",
+            "title": "Street scene, Berkeley: steam train and streetcar tracks",
+            "shows": "Streetcar tracks curve across the paved foreground toward a steam locomotive numbered 2142 standing with its train at the left, beside a wagon and waiting figures. A five-storey brick building and a row of bay-windowed stores, one signed 'Studio Grand Restaurant', fill the right. A message is written across the bottom.",
+            "page": "https://commons.wikimedia.org/wiki/File:Street_Scene,_Berkeley,_California.jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/2/20/Street_Scene%2C_Berkeley%2C_California.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                1086,
+                687
+            ],
+            "holder": "Greg Henderson's postcard collection (as stated)",
+            "maker": "Newman Post Card Co. (as stated)",
+            "date": "1907",
+            "when": "about",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Printed postcard published by the Newman Post Card Co., with a sender's message written on the picture side; the back is a separate Commons file.",
+                "holder says": "{{PD-US-expired}}",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Shattuck Avenue by the Southern Pacific station, Berkeley",
+                "town": "Berkeley",
+                "point": [
+                    -122.2678,
+                    37.87037
+                ],
+                "sure": "corner",
+                "from": "reading"
+            },
+            "streets": [
+                "Shattuck Avenue"
+            ],
+            "lines": [
+                "key-berkeley",
+                "ot-shattuck-south",
+                "sp-shattuck",
+                "key-4"
+            ],
+            "systems": [
+                "key-system",
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "washington-street-oakland-with-two-streetcars",
+            "title": "Washington Street, Oakland, with two streetcars",
+            "shows": "Colour-printed view up Washington Street: a yellow and green open-ended streetcar in the right foreground and a second car beyond, under trolley wires, with pedestrians, a horse wagon, 'Abrahamson Dry Goods' and 'Drugs' signs and the clock-towered City Hall closing the street.",
+            "page": "https://commons.wikimedia.org/wiki/File:Oakland_CA_-_Washington_Street_(NBY_432071).jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Oakland_CA_-_Washington_Street_%28NBY_432071%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                821,
+                521
+            ],
+            "holder": "Newberry Library, Curt Teich Postcard Archives, Detroit Publishing Company Collection (via CARLI Digital Collections)",
+            "maker": "Detroit Publishing Co.; card no. 8561",
+            "date": "1909",
+            "when": "by",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Detroit Publishing Co. card no. 8561, 'Washington Street, Oakland, Cal.'; the Newberry catalogues it in the decade 1900-1909, and the company ceased trading in the early 1930s.",
+                "holder says": "The Newberry makes its collections available for any lawful purpose, commercial or non-commercial, without licensing or permission fees to the library, subject to the following terms and conditions: https://www.newberry.org/rights-and-reproductions",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Washington Street, looking toward City Hall, Oakland",
+                "town": "Oakland",
+                "sure": "street",
+                "facing": "north",
+                "from": "reading"
+            },
+            "streets": [
+                "Washington Street"
+            ],
+            "lines": [
+                "ot-washington",
+                "key-3"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-track-in-the-grass-beside-haywards-boulevard",
+            "title": "Car track in the grass beside Haywards Boulevard",
+            "shows": "A single streetcar track runs through grass along the left side of a dirt road under a line of bracket-arm trolley poles, between a board fence and a long row of tall poplars. A horse buggy is far up the road; no car is in view.",
+            "page": "https://commons.wikimedia.org/wiki/File:Oakland_CA_-_Haywards_Boulevard_(NBY_432031).jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Oakland_CA_-_Haywards_Boulevard_%28NBY_432031%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "pixels": [
+                827,
+                522
+            ],
+            "holder": "Newberry Library, Curt Teich Postcard Archives, Detroit Publishing Company Collection (via CARLI Digital Collections)",
+            "maker": "Detroit Publishing Co.; card no. 8562",
+            "date": "1909",
+            "when": "by",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Detroit Publishing Co. card no. 8562, 'Haywards Boulevard, Oakland, Cal.'; the Newberry catalogues it in the decade 1900-1909.",
+                "holder says": "The Newberry makes its collections available for any lawful purpose, commercial or non-commercial, without licensing or permission fees to the library, subject to the following terms and conditions: https://www.newberry.org/rights-and-reproductions",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Haywards Boulevard, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Haywards Boulevard"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-route-pier-and-ferry-terminal",
+            "title": "Key Route pier and ferry terminal from the air",
+            "shows": "A long trestle pier curves across open water to a ferry terminal building with four or five ferryboats in its slips. Tracks and standing trains run along the pier into the terminal.",
+            "page": "https://catalog.archives.gov/id/23934747",
+            "file": "https://catalog.archives.gov/medialz/stillpix/018-aa/Box_19/Folder_188/18-AA-19-026.jpg",
+            "pixels": [
+                3304,
+                2408
+            ],
+            "holder": "National Archives at College Park, Record Group 18 (Army Air Forces), series 18-AA \"Airscapes\" of American and Foreign Areas, file California - Oakland, 18-AA-19-26 (NAID 23934747)",
+            "maker": "15th Photo Section, Air Service (U.S. Army)",
+            "date": "1926",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "US government work",
+                "evidence": "Embossed stamp on the print reads \"15th Photo Section - Official Photograph - Air Service\"; the Army Air Service was renamed Air Corps in 1926, which also gives the latest date. Filed in the Army Air Forces' Airscapes series.",
+                "holder says": "Use Restriction(s): Unrestricted",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route pier terminal, San Francisco Bay off Oakland/Emeryville",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "southern-pacific-oakland-pier-the-mole",
+            "title": "Southern Pacific Oakland Pier (the mole) from the air",
+            "shows": "Looking east from over the bay at the Oakland Pier train shed and ferry slips, with a ferry docked and a wide fan of railway tracks and yards running back along the mole. A grain or freight wharf lies to the left.",
+            "page": "https://catalog.archives.gov/id/23934753",
+            "file": "https://catalog.archives.gov/medialz/stillpix/018-aa/Box_19/Folder_188/18-AA-19-029.jpg",
+            "pixels": [
+                3304,
+                2408
+            ],
+            "holder": "National Archives at College Park, Record Group 18 (Army Air Forces), series 18-AA \"Airscapes\" of American and Foreign Areas, file California - Oakland, 18-AA-19-29 (NAID 23934753)",
+            "maker": "15th Photo Section, Air Service (U.S. Army)",
+            "date": "1926",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "US government work",
+                "evidence": "Embossed \"Photo Section - Official Photograph - Air Service\" stamp and negative number \"2630 A.S.\" on the print; Air Service existed 1918-1926. Filed in the Army Air Forces' Airscapes series.",
+                "holder says": "Use Restriction(s): Unrestricted",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Oakland Pier (Oakland Mole), foot of Seventh Street, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "facing": "east",
+                "from": "reading"
+            },
+            "systems": [
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "railroad-mole-and-ferry-terminal-from-the-air",
+            "title": "Railroad mole and ferry terminal from the air, probably the Alameda Mole",
+            "shows": "A narrow causeway carrying tracks runs out across mudflats to an arched train shed and ferry slips, with a ferry and barges alongside, oil tanks and rows of rail cars on the fill.",
+            "page": "https://catalog.archives.gov/id/23934749",
+            "file": "https://catalog.archives.gov/medialz/stillpix/018-aa/Box_19/Folder_188/18-AA-19-027.jpg",
+            "pixels": [
+                3304,
+                2408
+            ],
+            "holder": "National Archives at College Park, Record Group 18 (Army Air Forces), series 18-AA \"Airscapes\" of American and Foreign Areas, file California - Oakland, 18-AA-19-27 (NAID 23934749)",
+            "maker": "15th Photo Section, Air Service (U.S. Army)",
+            "date": "1926",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "US government work",
+                "evidence": "Same print series and numbering as 18-AA-19-26 and -29, which carry the embossed \"15th Photo Section - Official Photograph - Air Service\" stamp; companion view 18-AA-19-28 carries the stamp. Filed in the Army Air Forces' Airscapes series.",
+                "holder says": "Use Restriction(s): Unrestricted",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Filed by the Archives under Oakland; the layout (single arched shed at the end of a long narrow mole, a second mole across the channel in companion view 18-AA-19-28) looks like the Alameda Mole",
+                "town": "Alameda",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "east-approach-to-the-bay-bridge-under-construction",
+            "title": "East approach to the Bay Bridge under construction, with the Key System mole, 1935",
+            "shows": "High oblique view west over West Oakland and Emeryville to the bay. A long straight fill and trestle (the Key System mole and the new bridge approach beside it) runs out toward Yerba Buena Island; railway yards and many tracks cross the foreground.",
+            "page": "https://catalog.archives.gov/id/23934719",
+            "file": "https://catalog.archives.gov/medialz/stillpix/018-aa/Box_19/Folder_188/18-AA-19-012.jpg",
+            "pixels": [
+                3552,
+                2768
+            ],
+            "holder": "National Archives at College Park, Record Group 18 (Army Air Forces), series 18-AA \"Airscapes\" of American and Foreign Areas, file California - Oakland, 18-AA-19-12 (NAID 23934719)",
+            "maker": "U.S. Army Air Corps",
+            "date": "1935-04-08",
+            "date from": "source",
+            "rights": {
+                "reason": "US government work",
+                "evidence": "Army Air Corps negative caption printed on the image: \"(03-321-15)(4-8-35-10:30A.)(12-5500) East Approach - Oakland Bay Bridge\". Filed in the Army Air Forces' Airscapes series.",
+                "holder says": "Use Restriction(s): Unrestricted",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Bay shore of Oakland and Emeryville at the east approach of the San Francisco-Oakland Bay Bridge",
+                "town": "Oakland",
+                "sure": "area",
+                "facing": "west",
+                "from": "source"
+            },
+            "systems": [
+                "key-system",
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "bridge-railway-yard-and-bay-bridge-approach-ramps",
+            "title": "Bridge railway yard and Bay Bridge approach ramps, Oakland, 1941",
+            "shows": "Near-vertical view of the bridge approach: a curving concrete highway viaduct crosses over a railway yard where rows of light-coloured electric trains stand on storage tracks beside a long shop building. More tracks run along the shore.",
+            "page": "https://catalog.archives.gov/id/23934715",
+            "file": "https://catalog.archives.gov/medialz/stillpix/018-aa/Box_19/Folder_188/18-AA-19-010.jpg",
+            "pixels": [
+                3552,
+                2768
+            ],
+            "holder": "National Archives at College Park, Record Group 18 (Army Air Forces), series 18-AA \"Airscapes\" of American and Foreign Areas, file California - Oakland, 18-AA-19-10 (NAID 23934715)",
+            "maker": "U.S. Army Air Corps",
+            "date": "1941-07-10",
+            "date from": "source",
+            "rights": {
+                "reason": "US government work",
+                "evidence": "Army Air Corps negative caption printed on the image: \"[V2-321-82][7-10-41-2:30P][12-3000] Congested Area: Oakland Harbor & G.D.\". Filed in the Army Air Forces' Airscapes series.",
+                "holder says": "Use Restriction(s): Unrestricted",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Bridge yard at the east end of the San Francisco-Oakland Bay Bridge, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "downtown-oakland-from-the-air-1930",
+            "title": "Downtown Oakland from the air, 1930",
+            "shows": "Oblique view over the downtown office towers, with City Hall, the Tribune Tower and the Oakland Bank building. Streetcars can be made out in the streets: one beside the Tribune Tower on 13th Street and others on Broadway.",
+            "page": "https://catalog.archives.gov/id/23934741",
+            "file": "https://catalog.archives.gov/medialz/stillpix/018-aa/Box_19/Folder_188/18-AA-19-023.jpg",
+            "pixels": [
+                3552,
+                2768
+            ],
+            "holder": "National Archives at College Park, Record Group 18 (Army Air Forces), series 18-AA \"Airscapes\" of American and Foreign Areas, file California - Oakland, 18-AA-19-23 (NAID 23934741)",
+            "maker": "U.S. Army Air Corps",
+            "date": "1930-02-13",
+            "date from": "source",
+            "rights": {
+                "reason": "US government work",
+                "evidence": "Army Air Corps negative caption printed on the image: \"(0173-32-1-15)(2-13-30-10:45A)(12-500) Oakland, Cal.\". Filed in the Army Air Forces' Airscapes series.",
+                "holder says": "Use Restriction(s): Unrestricted",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Downtown Oakland around Broadway, 12th to 14th Streets",
+                "town": "Oakland",
+                "sure": "area",
+                "facing": "north",
+                "from": "reading"
+            },
+            "streets": [
+                "Broadway",
+                "13th Street"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "broadway-from-the-railroad-station-looking-north-oakland",
+            "title": "Broadway from the railroad station, looking north, Oakland",
+            "shows": "Stereograph looking up a wide unpaved Broadway lined with two-storey wooden buildings with verandas. A railway track runs up the middle of the street toward the trees in the distance, and wagons stand at the kerb.",
+            "page": "https://www.loc.gov/pictures/item/2003653086/",
+            "file": "https://tile.loc.gov/storage-services/master/pnp/cph/3c30000/3c33000/3c33100/3c33169u.tif",
+            "pixels": [
+                4096,
+                3304
+            ],
+            "holder": "Library of Congress, Prints & Photographs Division, LOT 13235, no. 7; LC-USZ62-133169",
+            "maker": "Thomas Houseworth & Co., San Francisco (publisher), no. 1409",
+            "date": "1870",
+            "when": "about",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Commercial stereograph card with the publisher's imprint \"Thomas Houseworth & Co., San Francisco\" and series number 1409 printed on the mount; sold to the public about 1870.",
+                "holder says": "No known restrictions on publication.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway at Seventh Street, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.27427,
+                    37.79954
+                ],
+                "sure": "corner",
+                "facing": "north",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway"
+            ],
+            "lines": [
+                "sp-seventh",
+                "ot-college",
+                "key-4",
+                "key-5"
+            ],
+            "systems": [
+                "southern-pacific",
+                "key-system"
+            ]
+        },
+        {
+            "id": "broadway-oakland-1906",
+            "title": "Broadway, Oakland, 1906",
+            "shows": "Street-level view along Broadway with a crowd on the left sidewalk, horse-drawn wagons, tall poles carrying many wires and a flag at half-mast. Two streetcar tracks run along the paved street and trolley wire hangs overhead.",
+            "page": "https://www.loc.gov/pictures/item/2003653968/",
+            "file": "https://tile.loc.gov/storage-services/master/pnp/cph/3b10000/3b17000/3b17700/3b17749u.tif",
+            "pixels": [
+                1536,
+                1066
+            ],
+            "holder": "Library of Congress, Prints & Photographs Division, LOT 9057; LC-USZ62-70351",
+            "maker": "Detroit Publishing Co., no. 09350",
+            "date": "1906",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Library of Congress dates it \"c1906\", its notation for a copyright claim of that year, and a round copyright stamp dated 1906 is on the print's lower left corner: a copyright-deposit print registered in 1906. The catalog note says \"Photograph by the Detroit Publishing Co.\", a commercial publisher of views.",
+                "holder says": "No known restrictions on publication. For information see \"Detroit Publishing Company Rights and Restrictions Information,\" https://hdl.loc.gov/loc.pnp/res.102.det",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway, downtown Oakland",
+                "town": "Oakland",
+                "sure": "street",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway"
+            ],
+            "lines": [
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-6",
+                "key-4",
+                "key-5"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "12th-and-broadway-streets-oakland-1923-postcard",
+            "title": "12th and Broadway Streets, Oakland, 1923 postcard",
+            "shows": "Postcard view from above of a tall office building on the corner. In the street below, streetcar tracks cross and curve through the intersection, with a few automobiles and a group of people standing at the corner.",
+            "page": "https://www.loc.gov/pictures/item/2025662410/",
+            "file": "https://tile.loc.gov/storage-services/master/pnp/pcrd/1a00000/1a00000/1a00700/1a00787u.tif",
+            "pixels": [
+                1410,
+                2165
+            ],
+            "holder": "Library of Congress, Prints & Photographs Division, Postcard collection, PCRD 1 - California - Oakland, no. 3r; LC-DIG-pcrd-1a00787",
+            "maker": "J.C. Bardell (copyright claimant); Pacific Novelty Co.",
+            "date": "1923",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "A printed picture postcard with its caption lettered in the image; the Library of Congress dates it 1923 and notes \"Copyright by: J.C. Bardell\" and \"Associated names: Bardell; Pacific Novelty Co.\"",
+                "holder says": "No known restrictions on publication.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway at 12th Street, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.27203,
+                    37.80293
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway",
+                "12th Street"
+            ],
+            "lines": [
+                "ot-west-oakland",
+                "key-1",
+                "key-14",
+                "key-8",
+                "ot-east-oakland",
+                "ot-college",
+                "key-4",
+                "key-5",
+                "key-6",
+                "key-10",
+                "key-18"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "shattuck-avenue-berkeley-1924-postcard",
+            "title": "Shattuck Avenue, Berkeley, 1924 postcard",
+            "shows": "Elevated view along a very wide Shattuck Avenue past a large white hotel with awnings. A two-car electric train with pantographs runs down the middle of the avenue on one of several tracks, with more cars in the distance, poles and overhead wire.",
+            "page": "https://www.loc.gov/pictures/item/2025662132/",
+            "file": "https://tile.loc.gov/storage-services/master/pnp/pcrd/1a00000/1a00000/1a00400/1a00496u.tif",
+            "pixels": [
+                2241,
+                1703
+            ],
+            "holder": "Library of Congress, Prints & Photographs Division, Postcard collection, PCRD 1 - California - Berkeley, no. 9m; LC-DIG-pcrd-1a00496",
+            "maker": "J.C. Bardell (copyright claimant); Pacific Novelty Co.; Bardell Pictures Set No. 6",
+            "date": "1924",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "A printed souvenir picture card with its caption lettered in the image, from a published set (\"Bardell Pictures Set No. 6\"); the Library of Congress dates it 1924 and notes \"Copyright by: J.C. Bardell\".",
+                "holder says": "No known restrictions on publication.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Shattuck Avenue at the Hotel Shattuck, downtown Berkeley",
+                "town": "Berkeley",
+                "point": [
+                    -122.26789,
+                    37.86942
+                ],
+                "sure": "corner",
+                "from": "reading"
+            },
+            "streets": [
+                "Shattuck Avenue"
+            ],
+            "lines": [
+                "key-berkeley",
+                "ot-shattuck-south",
+                "sp-shattuck",
+                "key-4"
+            ],
+            "systems": [
+                "key-system",
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "oakland-city-hall-and-the-broadway-san-pablo",
+            "title": "Oakland City Hall and the Broadway, San Pablo and Telegraph junction, 1923 postcard",
+            "shows": "View from a rooftop over the City Hall and its plaza to the flatiron building where the avenues fork. Several streetcars are in the streets on both sides of the flatiron and beside the plaza, and tracks show in the paving.",
+            "page": "https://www.loc.gov/pictures/item/2025662411/",
+            "file": "https://tile.loc.gov/storage-services/master/pnp/pcrd/1a00000/1a00000/1a00700/1a00788u.tif",
+            "pixels": [
+                2174,
+                1423
+            ],
+            "holder": "Library of Congress, Prints & Photographs Division, Postcard collection, PCRD 1 - California - Oakland, no. 3s; LC-DIG-pcrd-1a00788",
+            "maker": "J.C. Bardell (copyright claimant); Pacific Novelty Co.",
+            "date": "1923",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "A printed souvenir picture card captioned \"Oakland, Cal.\" in the image; the Library of Congress dates it 1923 and notes \"Copyright by: J.C. Bardell\".",
+                "holder says": "No known restrictions on publication.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "City Hall plaza and the junction of Broadway, San Pablo Avenue and Telegraph Avenue at 14th Street, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.27114,
+                    37.80431
+                ],
+                "sure": "corner",
+                "facing": "north",
+                "from": "reading"
+            },
+            "lines": [
+                "ot-west-oakland",
+                "key-12",
+                "key-3",
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-4",
+                "key-5",
+                "key-6"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "city-hall-oakland-1923-postcard",
+            "title": "City Hall, Oakland, 1923 postcard",
+            "shows": "The tall City Hall seen from above across its triangular plaza. In the street along the left a single streetcar runs among parked and moving automobiles, with the H.C. Capwell Co. sign on a building behind.",
+            "page": "https://www.loc.gov/pictures/item/2018645166/",
+            "file": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/55300/55324u.tif",
+            "pixels": [
+                1818,
+                2816
+            ],
+            "holder": "Library of Congress, Prints & Photographs Division, Postcard collection, PCRD 1 - California - Oakland, no. 3b; LC-DIG-ppmsca-55324",
+            "maker": "Bardell (souvenir viewbook \"Bardell Fototone Miniatures - Oakland\")",
+            "date": "1923",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Library of Congress notes: \"Postcard image is part of souvenir viewbook containing 20 views of Oakland, California, titled Bardell Fototone Miniatures - Oakland\" and \"Date from copyright statement\" (1923).",
+                "holder says": "No known restrictions on publication.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "City Hall plaza, 14th Street and San Pablo Avenue, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "a-trip-to-berkeley-cal-film-1906",
+            "title": "A Trip to Berkeley, Cal. (film, 1906)",
+            "shows": "A three-minute moving picture shot from the front of a streetcar. Single-truck electric streetcars with trolley poles pass on a tree-lined street, a track sweeper with a broom throws a switch, and the car then climbs a street beside the university grounds past fences, hedges and a horse-drawn buggy; rails and overhead wire are in view throughout.",
+            "page": "https://www.loc.gov/item/00694420/",
+            "file": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045931/00045931.mov",
+            "pixels": [
+                1440,
+                1080
+            ],
+            "holder": "Library of Congress, Motion Picture, Broadcasting and Recorded Sound Division, Paper Print Collection, FLA 5239 / FEB 1335; digital id ntscrm 00045931",
+            "maker": "American Mutoscope & Biograph Co.; camera, Otis M. Gove",
+            "date": "1906-05-24",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Catalog note: \"Copyright: American Mutoscope & Biograph Co.; 23Jun1906; H79820\" - registered and deposited as a paper print in 1906.",
+                "holder says": "The contents of the Library of Congress Before and After the Great Earthquake and Fire: Early Films of San Francisco, 1897 to 1916 Collection are in the public domain and are free to use and reuse.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Oxford Street near Berkeley Way, then east up Hearst Avenue, Berkeley",
+                "town": "Berkeley",
+                "sure": "area",
+                "facing": "north, then east",
+                "from": "source"
+            },
+            "streets": [
+                "Oxford Street",
+                "Hearst Avenue"
+            ],
+            "systems": [
+                "key-system"
+            ],
+            "kind": "film"
+        },
+        {
+            "id": "southern-pacific-station-and-electric-car-transfer-point",
+            "title": "Southern Pacific station and electric-car transfer point, Richmond",
+            "shows": "Looking along the Southern Pacific main-line tracks at Richmond. An electric streetcar stands on each side, by the small wooden station on the left and by a shed on the right, with people waiting beside them.",
+            "page": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990013952140205115&vid=01CSL_INST:CSL",
+            "file": "https://na-img02.ext.exlibrisgroup.com/iiif/2/eyJyZWdpb24iOiJ1cy1lYXN0LTEiLCJidWNrZXQiOiJuYS1zdDAxLmV4dC5leGxpYnJpc2dyb3VwLmNvbSIsImtleSI6IjAxQ1NMX0lOU1Qvc3RvcmFnZS9hbG1hLzFCLzlFL0ZGLzA3LzkwLzQwLzU0LzQ2LzdBL0MxLzdFLzVBLzAwLzY3LzM0L0Q3LzIwMDktMzIwNl8wMDAwMTgwNDkuanBnIiwicmVwX2lkIjoiMTIxMzU3MjQxMTAwMDUxMTUiLCJpbnN0YW5jZSI6Im5hMDQiLCJpbnN0aXR1dGlvbiI6IjAxQ1NMX0lOU1QiLCJ3aWR0aCI6IjgwMCIsImhlaWdodCI6IjUxNCIsIndtS2V5IjpudWxsLCJ3bVdpZHRoIjpudWxsLCJ3bUhlaWdodCI6bnVsbCwid21Qb3NpdGlvbiI6bnVsbCwid21SZXBlYXQiOmZhbHNlLCJuYTkxIjpudWxsfQ%3D%3D/full/full/0/default.jpg",
+            "pixels": [
+                800,
+                514
+            ],
+            "holder": "California State Library, California History Room, Picture Collection; E. F. Mueller Postcard Collection, F866.E23, PHOTO: CONTRA COSTA COUNTY: RICHMOND, 2009-3206 (MMS 990013952140205115)",
+            "date": "1907",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Printed (photomechanical) postcard with a printed caption 'S. P. R. R. Station and Transfer Point of Electric R. R. for Berkeley, Oakland and other Suburbs of Richmond, Cal.'; a postmark shows across the top of the picture side; the library dates it 1907.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Southern Pacific station, Richmond",
+                "town": "Richmond",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "east-shore-and-suburban",
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "oakland-san-leandro-and-haywards-electric-railway-car",
+            "title": "Oakland, San Leandro and Haywards Electric Railway car 19",
+            "shows": "An electric car, open-sided at the back and closed at the front, lettered 'Oakland San Leandro and Haywards Electric Railway' and numbered 19, stands on a dirt street under trees with its conductor and motorman on the running board. Dash signs read 23rd Avenue, Fruit Vale, High Street, Seminary Park.",
+            "page": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990013769770205115&vid=01CSL_INST:CSL",
+            "file": "https://na-img02.ext.exlibrisgroup.com/iiif/2/eyJyZWdpb24iOiJ1cy1lYXN0LTEiLCJidWNrZXQiOiJuYS1zdDAxLmV4dC5leGxpYnJpc2dyb3VwLmNvbSIsImtleSI6IjAxQ1NMX0lOU1Qvc3RvcmFnZS9hbG1hL0M3LzdCL0M4LzQ1LzIxLzkwLzUwL0NDLzk4L0ZEL0I1Lzk5LzU3LzJDL0FGLzNCLzE5OTgtMDA5Mi5qcGciLCJyZXBfaWQiOiIxMjEzNjYzNTUzMDAwNTExNSIsImluc3RhbmNlIjoibmEwNCIsImluc3RpdHV0aW9uIjoiMDFDU0xfSU5TVCIsIndpZHRoIjoiIiwiaGVpZ2h0IjoiIiwid21LZXkiOm51bGwsIndtV2lkdGgiOm51bGwsIndtSGVpZ2h0IjpudWxsLCJ3bVBvc2l0aW9uIjpudWxsLCJ3bVJlcGVhdCI6ZmFsc2UsIm5hOTEiOm51bGx9/full/full/0/default.jpg",
+            "pixels": [
+                800,
+                598
+            ],
+            "holder": "California State Library, California History Room, Picture Collection; PHOTO: RAILROADS: ELECTRIC, 1998-0092 (MMS 990013769770205115)",
+            "date": "1900",
+            "when": "about",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "Mounted photoprint with no maker named; the library dates it ca. 1900, and the car still carries the Oakland, San Leandro and Haywards company name. Nothing shows it was published.",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "old-oakland-city-hall-with-a-streetcar",
+            "title": "Old Oakland City Hall with a streetcar at 14th Street and San Pablo Avenue",
+            "shows": "High view of the old towered City Hall behind trees, with flags hung along the streets. Double streetcar tracks run up 14th Street on the left and San Pablo Avenue on the right; an electric streetcar stands in the foreground and another is further up San Pablo Avenue.",
+            "page": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990013895760205115&vid=01CSL_INST:CSL",
+            "file": "https://na-img02.ext.exlibrisgroup.com/iiif/2/eyJyZWdpb24iOiJ1cy1lYXN0LTEiLCJidWNrZXQiOiJuYS1zdDAxLmV4dC5leGxpYnJpc2dyb3VwLmNvbSIsImtleSI6IjAxQ1NMX0lOU1Qvc3RvcmFnZS9hbG1hLzNGL0Q4LzI4LzBCLzY5LzIxLzM5LzBELzNGL0FCL0IyL0Q0LzY2L0VDLzkxLzYyLzIwMDgtMTI5OC5qcGciLCJyZXBfaWQiOiIxMjEzNTc3OTY1MDAwNTExNSIsImluc3RhbmNlIjoibmEwNCIsImluc3RpdHV0aW9uIjoiMDFDU0xfSU5TVCIsIndpZHRoIjoiIiwiaGVpZ2h0IjoiIiwid21LZXkiOm51bGwsIndtV2lkdGgiOm51bGwsIndtSGVpZ2h0IjpudWxsLCJ3bVBvc2l0aW9uIjpudWxsLCJ3bVJlcGVhdCI6ZmFsc2UsIm5hOTEiOm51bGx9/full/full/0/default.jpg",
+            "pixels": [
+                720,
+                556
+            ],
+            "holder": "California State Library, California History Room, Picture Collection; PHOTO: ALAMEDA CO.: OAKLAND: BUILDINGS: CITY HALL, 2008-1298 (MMS 990013895760205115)",
+            "date": "1900",
+            "when": "about",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "Loose photographic print with no maker named; the library dates it ca. 1900. The old City Hall shown was replaced by the present one, finished in 1914. Nothing shows it was published.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "14th Street and San Pablo Avenue at Broadway, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.27114,
+                    37.80431
+                ],
+                "sure": "corner",
+                "facing": "northwest",
+                "from": "source"
+            },
+            "streets": [
+                "San Pablo Avenue",
+                "14th Street"
+            ],
+            "lines": [
+                "ot-west-oakland",
+                "key-12",
+                "key-3",
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-4",
+                "key-5",
+                "key-6"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "steam-train-on-shattuck-avenue-north-from-kittredge",
+            "title": "Steam train on Shattuck Avenue north from Kittredge Street, Berkeley, 1902",
+            "shows": "A steam locomotive and train come down the single track in the middle of unpaved Shattuck Avenue. Turreted and domed business blocks line the left side, with the hills beyond.",
+            "page": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990015792470205115&vid=01CSL_INST:CSL",
+            "file": "https://na-img02.ext.exlibrisgroup.com/iiif/2/eyJyZWdpb24iOiJ1cy1lYXN0LTEiLCJidWNrZXQiOiJuYS1zdDAxLmV4dC5leGxpYnJpc2dyb3VwLmNvbSIsImtleSI6IjAxQ1NMX0lOU1Qvc3RvcmFnZS9hbG1hLzJEL0JCLzNFL0EyLzA4LzEzL0M3LzMzLzJBL0VDL0YyLzA0LzlDLzNDLzhELzAzLzIwMTYtMTIwN18wMDAxOTgwMjIuanBnIiwicmVwX2lkIjoiMTIxMzY3ODcxMTAwMDUxMTUiLCJpbnN0YW5jZSI6Im5hMDQiLCJpbnN0aXR1dGlvbiI6IjAxQ1NMX0lOU1QiLCJ3aWR0aCI6IiIsImhlaWdodCI6IiIsIndtS2V5IjpudWxsLCJ3bVdpZHRoIjpudWxsLCJ3bUhlaWdodCI6bnVsbCwid21Qb3NpdGlvbiI6bnVsbCwid21SZXBlYXQiOmZhbHNlLCJuYTkxIjpudWxsfQ%3D%3D/full/full/0/default.jpg",
+            "pixels": [
+                800,
+                574
+            ],
+            "holder": "California State Library, California History Room, Picture Collection; 2016-1207 (MMS 990015792470205115)",
+            "maker": "O. V. Lange (1853-1913)",
+            "date": "1902",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, maker died before 1956",
+                "evidence": "The library credits O. V. Lange, 1853-1913, and titles it 'Shattuck Ave. north from Kittredge St., 1902'. If Lange sold prints commercially it was published before 1931, which gives the same result.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Shattuck Avenue north from Kittredge Street, Berkeley",
+                "town": "Berkeley",
+                "point": [
+                    -122.26799,
+                    37.8685
+                ],
+                "sure": "corner",
+                "facing": "north",
+                "from": "source"
+            },
+            "streets": [
+                "Shattuck Avenue"
+            ],
+            "lines": [
+                "key-berkeley",
+                "ot-shattuck-south",
+                "sp-shattuck",
+                "key-4"
+            ],
+            "systems": [
+                "key-system",
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "streetcar-in-elmhurst-16-october-1908",
+            "title": "Streetcar in Elmhurst, 16 October 1908",
+            "shows": "A wide unpaved street with rails along it and a single-truck electric streetcar stopped in the middle distance. On the right are the Highland Improvement Club, a shoe shop and a meat market; written on the print: 'Swanets Photo, Souvenir of Highland Improvement Club, Oct. 16, 1908, Elmhurst'.",
+            "page": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990013945030205115&vid=01CSL_INST:CSL",
+            "file": "https://na-img02.ext.exlibrisgroup.com/iiif/2/eyJyZWdpb24iOiJ1cy1lYXN0LTEiLCJidWNrZXQiOiJuYS1zdDAxLmV4dC5leGxpYnJpc2dyb3VwLmNvbSIsImtleSI6IjAxQ1NMX0lOU1Qvc3RvcmFnZS9hbG1hLzA4L0QzLzZFLzJCL0E3L0NFLzRGLzgzL0JBLzFDLzExLzM5LzNFLzFGL0U4Lzk0LzIwMDktMjkwN18wMDAwMTcxNDcuanBnIiwicmVwX2lkIjoiMTIxMzU4NzM2OTAwMDUxMTUiLCJpbnN0YW5jZSI6Im5hMDQiLCJpbnN0aXR1dGlvbiI6IjAxQ1NMX0lOU1QiLCJ3aWR0aCI6IiIsImhlaWdodCI6IiIsIndtS2V5IjpudWxsLCJ3bVdpZHRoIjpudWxsLCJ3bUhlaWdodCI6bnVsbCwid21Qb3NpdGlvbiI6bnVsbCwid21SZXBlYXQiOmZhbHNlLCJuYTkxIjpudWxsfQ%3D%3D/full/full/0/default.jpg",
+            "pixels": [
+                800,
+                519
+            ],
+            "holder": "California State Library, California History Room, Picture Collection; E. F. Mueller Postcard Collection, F866.E23, PHOTO: ALAMEDA COUNTY: ELMHURST, 2009-2907 (MMS 990013945030205115)",
+            "maker": "Swanets Photo (as lettered on the card)",
+            "date": "1908-10",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Real-photo postcard lettered in the negative as a souvenir of a club event, with the photographer's name and the date 16 October 1908: made to be handed out or sold.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Elmhurst, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "shattuck-hotel-and-the-tracks-on-shattuck-avenue",
+            "title": "Shattuck Hotel and the tracks on Shattuck Avenue, Berkeley",
+            "shows": "High view across Shattuck Avenue to the Shattuck Hotel. Several railway tracks with centre poles and overhead wires run along the avenue in the foreground, with a few early automobiles and horse wagons at the kerb.",
+            "page": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990013945010205115&vid=01CSL_INST:CSL",
+            "file": "https://na-img02.ext.exlibrisgroup.com/iiif/2/eyJyZWdpb24iOiJ1cy1lYXN0LTEiLCJidWNrZXQiOiJuYS1zdDAxLmV4dC5leGxpYnJpc2dyb3VwLmNvbSIsImtleSI6IjAxQ1NMX0lOU1Qvc3RvcmFnZS9hbG1hLzUyL0E5L0ZCLzY3L0FBLzBCLzJBLzM2LzdDLzAwL0IyL0Q5LzVCLzZBLzIxLzdFLzIwMDktMjkwNV8wMDAwMTcxNDEuanBnIiwicmVwX2lkIjoiMTIxMzU4NzM3MTAwMDUxMTUiLCJpbnN0YW5jZSI6Im5hMDQiLCJpbnN0aXR1dGlvbiI6IjAxQ1NMX0lOU1QiLCJ3aWR0aCI6IiIsImhlaWdodCI6IiIsIndtS2V5IjpudWxsLCJ3bVdpZHRoIjpudWxsLCJ3bUhlaWdodCI6bnVsbCwid21Qb3NpdGlvbiI6bnVsbCwid21SZXBlYXQiOmZhbHNlLCJuYTkxIjpudWxsfQ%3D%3D/full/full/0/default.jpg",
+            "pixels": [
+                800,
+                514
+            ],
+            "holder": "California State Library, California History Room, Picture Collection; E. F. Mueller Postcard Collection, F866.E23, PHOTO: ALAMEDA COUNTY: BERKELEY, 2009-2905 (MMS 990013945010205115)",
+            "maker": "Glessner Morse & Geary Inc., Berkeley (publisher)",
+            "date": "1930",
+            "when": "by",
+            "date from": "source",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Real-photo postcard with caption lettered in the negative and a named publisher, Glessner Morse & Geary Inc., Berkeley; the library dates it between 1918 and 1930. The vehicles look like the 1910s.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Shattuck Avenue at Allston Way, Berkeley",
+                "town": "Berkeley",
+                "point": [
+                    -122.26789,
+                    37.86942
+                ],
+                "sure": "corner",
+                "from": "reading"
+            },
+            "streets": [
+                "Shattuck Avenue"
+            ],
+            "lines": [
+                "key-berkeley",
+                "ot-shattuck-south",
+                "sp-shattuck",
+                "key-4"
+            ],
+            "systems": [
+                "key-system",
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "key-route-ferry-pier-with-a-ferry",
+            "title": "Key Route ferry pier with a ferry in the slip, about 1910",
+            "shows": "From the water beside the pier trestle: a ferry steamer lies at the terminal building, and on the right the trestle carries poles and overhead wires with an electric train standing on it.",
+            "page": "https://doi.org/10.25549/chs-m6875",
+            "pixels": [
+                6210,
+                4860
+            ],
+            "holder": "USC Digital Library, California Historical Society Collection, 1860-1960; CHS-40170 (USC id UC121411)",
+            "date": "1910",
+            "when": "about",
+            "date from": "source",
+            "rights": {
+                "reason": "holder says public domain",
+                "evidence": "The USC item record's Rights and Copyright fields both read 'Public Domain'.",
+                "holder says": "Public Domain. Please credit both “University of Southern California. Libraries” and “California Historical Society” as the source. Digitally reproduced by the USC Digital Library.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route pier, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "broadway-at-13th-street-oakland-with-the-streetcar",
+            "title": "Broadway at 13th Street, Oakland, with the streetcar track dug up, about 1910",
+            "shows": "The ten-storey Union Bank building on the corner, seen along Broadway. In the foreground the paving is broken up along a line of streetcar rails; a streetcar stands at the left by Bowman & Co., and men cross the street.",
+            "page": "https://doi.org/10.25549/chs-m6894",
+            "pixels": [
+                5790,
+                8220
+            ],
+            "holder": "USC Digital Library, California Historical Society Collection, 1860-1960; CHS-11678 (USC id UC121657)",
+            "date": "1910",
+            "when": "about",
+            "date from": "source",
+            "rights": {
+                "reason": "holder says public domain",
+                "evidence": "The USC item record's Rights field reads 'Public Domain'.",
+                "holder says": "Public Domain. Please credit both “University of Southern California. Libraries” and “California Historical Society” as the source. Digitally reproduced by the USC Digital Library.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway at 13th Street, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.27168,
+                    37.80368
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway"
+            ],
+            "lines": [
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-4",
+                "key-5",
+                "key-6"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        }
+    ]
+}
