@@ -150,6 +150,10 @@ over_files markdownlint-cli2 --no-globs -- '*.md'
 echo -n "Docs: the files and npm scripts they name exist... "
 check node site/check-docs.ts
 
+# The dates in the network data were copied from the research by hand, and either can be changed without the other.
+echo -n "Data: each line's dates are in the research... "
+check python3 maps/network/check_dates.py
+
 # The repo is public, so a key pasted into any commit is public too. Every commit is scanned, not only the newest.
 echo -n "Secrets: none committed (gitleaks)... "
 if require gitleaks; then

@@ -60,6 +60,7 @@ The font and the tram are each built by a `build.py` in their own folder. The bu
 - **Prettier** formats the Markdown and YAML, with the site's config. `scripts/lint.sh --fix` applies it, and formats the Python and the shell scripts. Never format by hand.
 - **markdownlint** checks every Markdown file. `.markdownlint.jsonc` holds the two rules that are off.
 - **Doc references.** A path in backticks, a link or an `npm run` script that a doc names has to be there, and so does a doc that code names. Each `paths` line of a rule in `.claude/rules/` has to match a file. So move a doc's mentions with the file. `site/check-docs.ts` is the check, and its header says what it reads as a name.
+- **Dates against the research.** Every opening and closing date in `maps/network/network.json` has to be in `docs/research/line-dates-evidence.md`, from the source the data cites. `maps/network/check_dates.py` is the check, and `maps/network/CLAUDE.md` says what to do when it fails.
 - **Ruff** lints and formats the Python, with its default rules and lines to 120. Its config is in `pyproject.toml`, and `uv.lock` holds its version, which Dependabot raises. `scripts/lint.sh --fix` formats, and applies the fixes ruff holds safe. Never format by hand, and never with another ruff: run this one with `uv run ruff`.
 - **shellcheck and shfmt** check the shell scripts, **actionlint** the workflows, and every action is pinned to a commit id.
 - **gitleaks** scans every commit for a secret.

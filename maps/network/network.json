@@ -494,7 +494,7 @@
           {"part": "Pleasant Valley Avenue to Highland Avenue", "date": "1904", "as": "electric", "source": "history-of-piedmont"}
         ],
         "closed": [
-          {"part": "Piedmont Avenue to Piedmont", "date": "1948-06", "source": "railroad-commission", "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D40600_to_D57800/D41652_19480525_A29172.pdf", "note": "Allowed on 25 May 1948. Buses were announced for 20 June; other sources give 1 and 27 June."}
+          {"part": "Piedmont Avenue to Piedmont", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."}
         ],
         "runs": [
           {
@@ -516,7 +516,7 @@
           {"part": "the link along Linda Avenue", "date": "1904", "as": "electric", "source": "history-of-piedmont", "streets": ["Linda Ave"], "note": "The upper end of Oakland Avenue closed the same year."}
         ],
         "closed": [
-          {"part": "Oakland Avenue and Linda Avenue", "date": "1948-06", "source": "railroad-commission", "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D40600_to_D57800/D41652_19480525_A29172.pdf", "note": "Allowed on 25 May 1948. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."}
+          {"part": "Oakland Avenue and Linda Avenue", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."}
         ],
         "runs": [
           {
@@ -537,7 +537,7 @@
           {"part": "Grand Avenue", "date": "1905", "as": "electric", "source": "chicagorailfan", "note": "The only source found. It began as a shuttle from Wildwood Avenue."}
         ],
         "closed": [
-          {"part": "Grand Avenue", "date": "1948-06", "source": "railroad-commission", "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D40600_to_D57800/D41652_19480525_A29172.pdf", "note": "Allowed on 25 May 1948. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June."}
+          {"part": "Grand Avenue", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June."}
         ],
         "runs": [
           {
@@ -1478,7 +1478,7 @@
         ],
         "closed": [
           {"part": "14th Avenue and Hopkins Street, as route 15", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["14th Ave", "Macarthur Blvd"], "note": "The last cars ran that Saturday evening. The two halves of route 10 were split on 26 September 1943."},
-          {"part": "Piedmont Avenue to Piedmont", "date": "1948-06", "source": "railroad-commission", "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D40600_to_D57800/D41652_19480525_A29172.pdf", "note": "Allowed on 25 May 1948. Buses were announced for 20 June; other sources give 1 and 27 June."}
+          {"part": "Piedmont Avenue to Piedmont", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."}
         ],
         "runs": [
           {
@@ -1511,7 +1511,7 @@
           {"part": "38th Avenue", "date": "1907", "as": "electric", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "The only source found."}
         ],
         "closed": [
-          {"part": "Oakland Avenue and Linda Avenue", "date": "1948-06", "source": "railroad-commission", "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D40600_to_D57800/D41652_19480525_A29172.pdf", "note": "Allowed on 25 May 1948. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."},
+          {"part": "Oakland Avenue and Linda Avenue", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."},
           {"part": "38th Avenue", "date": "1946-03-30", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "31 March 1946 by Wikipedia."}
         ],
         "goes on at": ["Monte Vista Ave"],
@@ -1545,7 +1545,7 @@
         ],
         "closed": [
           {"part": "Yerba Buena Avenue to Market Street", "date": "1935-10-20", "when": "about", "source": "east-bay-labor-journal", "url": "https://archive.org/details/csfst_000819", "streets": ["Yerba Buena Ave", "Adeline St"], "note": "'About' the 20th, in a paper of 4 October 1935. The 1932 list has 20 October."},
-          {"part": "Grand Avenue", "date": "1948-06", "source": "railroad-commission", "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D40600_to_D57800/D41652_19480525_A29172.pdf", "note": "Allowed on 25 May 1948. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June."}
+          {"part": "Grand Avenue", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June."}
         ],
         "goes on at": ["Harrison St"],
         "runs": [
