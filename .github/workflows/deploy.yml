@@ -8,7 +8,7 @@ on:
         branches: [main]
         paths:
             - 'site/**'
-            # What site/assets.js copies into the build.
+            # What site/assets.ts copies into the build.
             - 'style/colors.tokens.json'
             - 'fonts/northbrae/fonts/*.woff2'
             - 'models/tram_car/drawings/tram-*.svg'

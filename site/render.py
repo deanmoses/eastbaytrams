@@ -11,7 +11,7 @@ page in Chrome, with no window, and saves what it shows into static/built/:
 
 Run it by hand after changing a page in art/, the colors, the font or the tram, then commit what it writes. No check
 runs it: it needs a Mac with Google Chrome, and two runs do not give the same bytes. The pages use the copies of the
-colors, the font and the tram in static/built/, so it first has assets.js refresh them, which needs Node.
+colors, the font and the tram in static/built/, so it first has assets.ts refresh them, which needs Node.
 
 Usage: python3 site/render.py
 """
@@ -65,7 +65,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def main():
-    subprocess.run(["node", "assets.js"], cwd=HERE, check=True, capture_output=True)
+    subprocess.run(["node", "assets.ts"], cwd=HERE, check=True, capture_output=True)
     # The pages are read over http, because Chrome refuses to load a font into a page opened as a file.
     handler = functools.partial(QuietHandler, directory=str(HERE))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)

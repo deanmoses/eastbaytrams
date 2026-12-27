@@ -1,0 +1,30 @@
+{
+    // What `svelte-kit sync` generates for this app, the path aliases and the DOM lib, then every check TypeScript
+    // offers, on.
+    "extends": "$app/tsconfig",
+    "compilerOptions": {
+        "types": ["$app/types", "node"],
+        "noEmit": true,
+        // Node runs assets.ts and the tests as they are, and resolves a relative import only with its extension.
+        "allowImportingTsExtensions": true,
+        "erasableSyntaxOnly": true,
+        "verbatimModuleSyntax": true,
+        "isolatedModules": true,
+        "skipLibCheck": true,
+
+        "strict": true,
+        "exactOptionalPropertyTypes": true,
+        "noUncheckedIndexedAccess": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "allowUnreachableCode": false,
+        "allowUnusedLabels": false,
+        "noUncheckedSideEffectImports": true,
+        "forceConsistentCasingInFileNames": true
+    },
+    "include": ["src", "*.ts"]
+}

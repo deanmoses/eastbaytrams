@@ -6,13 +6,14 @@ The source of eastbaytrams.org. For now it has one page a visitor sees, the camp
 
 The site is a SvelteKit project. Its build writes every page ahead of time to a plain HTML file in `build/`, and the Cloudflare Worker serves those files with no code of its own. The owner's plan for this is in `docs/history-pages.md`, under "Build strategy". The site moved from hand-written HTML on 27 December 2026.
 
-- **Pages ship no JavaScript.** `src/routes/+layout.js` turns it off for every page, so a page is HTML and CSS only. A page that needs to run in the browser sets `csr = true` in its own `+page.js`, and must first widen the content security policy, as "Rules" says.
+- **Pages ship no JavaScript.** `src/routes/+layout.ts` turns it off for every page, so a page is HTML and CSS only. A page that needs to run in the browser sets `csr = true` in its own `+page.ts`, and must first widen the content security policy, as "Rules" says.
 - **The build never runs Python.** What it borrows from the rest of the repo is already built and committed there.
-- **This is SvelteKit 3,** which differs from version 2 in ways older notes get wrong: its config is in `vite.config.js`, there is no `svelte.config.js`, `$lib` is written `#lib`, and `$app/environment` is `$app/env`. Look up its current docs before changing the config.
+- **The code is TypeScript,** under every check the compiler offers: `tsconfig.json` lists them. Components are `<script lang="ts">`. Node runs `assets.ts` and the tests as they are, with no compile step, so a relative import ends in `.ts`, and syntax Node cannot strip (enums, namespaces, parameter properties) is an error.
+- **This is SvelteKit 3,** which differs from version 2 in ways older notes get wrong: its config is in `vite.config.ts`, there is no `svelte.config.js`, `$lib` is written `#lib`, and `$app/environment` is `$app/env`. Look up its current docs before changing the config.
 
 ## What is here
 
-- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.js` holds the options every page shares.
+- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
 - `src/app.html` — the frame every page is set in: the icons, the stylesheets and the font preload.
 - `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the hero poster, the masthead plate, the title lettering, the row of squares and the footer.
@@ -21,11 +22,15 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `static/style.css` — what every page shares: the typeface, short names for the palette, and how plain text is set. "Where styles go" below.
 - `static/_headers` — the security headers Cloudflare adds to every file it serves. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt`, `static/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
-- `static/built/` — files made by `assets.js` and `render.py`, below. Never edit them by hand.
-- `assets.js` — the part of the build that copies shared assets from the rest of the repo into `static/built/`.
-- `jsconfig.json`, `src/maps.d.ts` — what the type check reads, and its stand-in types for the map data.
-- `vite.config.js` — the build's config: SvelteKit, its static adapter, and the step that keeps development pages out of `build/`.
-- `package.json`, `package-lock.json` — the Node packages, at exact versions. Raise one on purpose, and commit the lockfile with it.
+- `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
+- `assets.ts` — the part of the build that copies shared assets from the rest of the repo into `static/built/`.
+- `tsconfig.json`, `src/maps.d.ts` — what the type check reads, and which type each map data file has.
+- `svelte-options.ts` — the Svelte compiler's options, in a file of their own so that the build and the lint read the same ones.
+- `eslint.config.ts`, `prettier.config.ts`, `stylelint.config.ts`, `knip.jsonc` — the lint's config. "The lint" below.
+- `.npmrc` — npm refuses a Node older than `package.json` allows, and never picks a package version less than 7 days old.
+- `vite.config.ts` — the build's config: SvelteKit, its static adapter, and the step that keeps development pages out of `build/`.
+- `package.json`, `package-lock.json` — the Node packages, at exact versions. Raise one on purpose, and commit the lockfile with it. `allowScripts` in `package.json` says which packages may run a script when installed: none do.
+- **TypeScript stays at 6,** not 7. The owner chose 6 on 27 December 2026, because `svelte-check` calls its TypeScript 7 support experimental and needs a helper package for it. The lint's typed rules also need it: they come from typescript-eslint, which does not take TypeScript 7 yet (8.76 allows below 6.1). TypeScript has no part in building the site.
 - `wrangler.jsonc` — the config of the Cloudflare Worker that serves `build/`.
 - `art/` — small pages that draw the site's pictures: the icons and the link-preview picture. They are sources, not part of the site.
 - `render.py` — photographs the pages in `art/` into `static/built/`. It needs a Mac with Google Chrome, and Node.
@@ -39,12 +44,13 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 - `npm run dev` — the dev server, with every page including the development pages. The `site` entry of `.claude/launch.json` starts it on port 5183, or on a free port when another session's server holds that one.
 - `npm run build` — writes the site to `build/`, without the development pages. This is what gets published.
 - `npm run build:dev-pages` — the same, with the development pages kept, to look at them as built files. Never publish this build.
-- `npm run check` — the type check of the pages, components and build scripts, by `svelte-check`. The code is JavaScript with types in JSDoc comments. It runs on TypeScript 6, not 7: the owner chose 6 on 27 December 2026, because `svelte-check` calls its TypeScript 7 support experimental and needs a helper package for it. TypeScript has no part in building the site.
+- `npm run check` — the type check of the pages, components and build scripts, by `svelte-check`. A warning fails it.
+- `npm run lint` — the lint, below. `npm run format` rewrites files the way its formatter wants them.
 - `npm test` — the tests of the code in `src/`, run by Node's own test runner.
 
-`scripts/check.sh` runs the type check, the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
+`scripts/check.sh` runs the lint, the type check, the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
 
-`assets.js` runs at the start of every build and when the dev server starts. It writes into `static/built/`, and git ignores what it writes:
+`assets.ts` runs at the start of every build and when the dev server starts. It writes into `static/built/`, and git ignores what it writes:
 
 - `colors.css` — every color in `style/colors.tokens.json` as a CSS variable. The token `{color.livery.bay-teal}` becomes `--color-livery-bay-teal`.
 - `Northbrae-*.woff2` — the campaign typeface, from `fonts/northbrae/fonts/`.
@@ -57,23 +63,33 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 - `apple-touch-icon.png` — the icon on a phone's home screen, from `art/touch-icon.html`.
 - `og.png` — the picture in a shared link's preview, 1200 by 630, from `art/og.html`.
 
-Run `python3 site/render.py` after changing a page in `art/`, a color, the font or the tram, then look at each picture and commit them. It runs `assets.js` first. No check runs it, because it needs Chrome and two runs do not give the same bytes. So a stale picture is not caught: running it is on whoever makes the change. The plan is to move it to JavaScript.
+Run `python3 site/render.py` after changing a page in `art/`, a color, the font or the tram, then look at each picture and commit them. It runs `assets.ts` first. No check runs it, because it needs Chrome and two runs do not give the same bytes. So a stale picture is not caught: running it is on whoever makes the change. The plan is to move it to JavaScript.
+
+## The lint
+
+`npm run lint` runs four tools, and `scripts/check.sh` runs it first, so a push that fails one is refused.
+
+- **Prettier** formats code, CSS, HTML, JSON and Markdown under `site/`: 4 spaces, single quotes, lines to 120. `npm run format` applies it. Never format by hand.
+- **ESLint** checks the TypeScript and the components' scripts with type information: the recommended rules of ESLint, typescript-eslint (strict), unicorn, regexp and the Svelte plugin, plus the rules `eslint.config.ts` names. A warning fails. A rule comes off only in that file's "turned off" block, with the reason. A comment that turns a rule off for one line names the rule and says why after `--`.
+- **Stylelint** checks CSS in `.css`, `.html` and `.svelte` files against stylelint-config-standard, and refuses a hex color, which is the first rule of "Rules" below.
+- **knip** fails on a file nothing imports, an export nothing uses and a package nothing needs.
+- **Not linted:** anything outside `site/`. The Python, the shell scripts, the workflows and the repo's other Markdown have no lint.
 
 ## Where styles go
 
 - **`static/style.css` names no class.** It styles plain elements, such as `body`, `h2`, `p` and `a`, and defines the short color names, such as `--green`. Every page loads it, so a class there would apply to anything on any page that happened to share the name. That happened once: a `.plate` rule for the masthead drew a second outline on the map's title plate.
 - **A block's styles go in its component's `<style>`,** where Svelte keeps them to that component. A style used by one page only goes in that page's `<style>`.
 - **A parent adjusts a block through a CSS variable,** not by reaching into it. The hero sets `--title-size` and `--squares-margin` for the lettering and squares inside it.
-- **Links start at the root.** `vite.config.js` sets `paths.relative` to false, because `404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
+- **Links start at the root.** `vite.config.ts` sets `paths.relative` to false, because `404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
 - **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
 
 ## Development pages
 
-A page under `src/routes/dev/` shows work the owner has not approved for the live site. The dev server serves it. Every build renders it, which proves it still builds, and then `vite.config.js` deletes it from `build/`, and `scripts/check.sh` fails if one is still there.
+A page under `src/routes/dev/` shows work the owner has not approved for the live site. The dev server serves it. Every build renders it, which proves it still builds, and then `vite.config.ts` deletes it from `build/`, and `scripts/check.sh` fails if one is still there.
 
 - **Never link to a development page** from a page a visitor sees, and never list one in `sitemap.xml`.
 - **`/dev/maps`** shows the network map component drawing both geometry files. In the dev server it also runs in the browser, with controls that change what is lit.
-- **JavaScript only reaches `build/` when a built page loads it.** SvelteKit writes its browser code whenever any page might run in the browser, and `/dev/maps` does in the dev server. `vite.config.js` removes that code from a build in which no page loads it.
+- **JavaScript only reaches `build/` when a built page loads it.** SvelteKit writes its browser code whenever any page might run in the browser, and `/dev/maps` does in the dev server. `vite.config.ts` removes that code from a build in which no page loads it.
 
 ## The network map
 
@@ -81,10 +97,11 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 - **It takes** the `geometry` (the contents of `routes.geojson` or `track-1916.geojson`), the `water` (the contents of `water.json`), the `frame` to show as west, south, east and north, and optionally `lit`, such as `{ routes: ['6'], kinds: ['tram'] }`. Lines that are not lit are drawn faint, and with no `lit` every line is at full strength. `labels`, `plate` and `plateKey` add lettering and a title plate, in the form of `maps/network/labels.json`.
 - **It draws at build time,** so the map is in the page's HTML and shows without JavaScript, and it draws the same in the browser.
-- **A page reads the data in its `+page.server.js`,** through the `#maps` alias for `maps/network/`, as `src/routes/dev/maps/` does. The site only reads that folder. Never edit it from here.
-- **`drawing.js` holds the arithmetic,** apart from the component, so that street lookup and the year slider can use it: the projection, joining a file's lines into runs, which ends get a dot, and how far a point is from a line.
+- **A page reads the data in its `+page.server.ts`,** through the `#maps` alias for `maps/network/`, as `src/routes/dev/maps/` does. The site only reads that folder. Never edit it from here.
+- **`types.ts` holds the shapes of the map data files,** written by hand from `maps/network/CLAUDE.md`. Nothing checks them against the files but the build and the test, which read every one. A file of a new shape needs its type there and a line in `src/maps.d.ts`.
+- **`drawing.ts` holds the arithmetic,** apart from the component, so that street lookup and the year slider can use it: the projection, joining a file's lines into runs, which ends get a dot, and how far a point is from a line.
 - **The look follows `maps/network/build.py`:** paper ground, teal water, brick tram lines, Key Route trains dashed and Southern Pacific trains solid in the ink green, a dot at each real end unless another line passes within 45 m, and town names large and pale under the lines. Lettering is text in the Northbrae web font, not outlines. Colors are the site's CSS variables.
-- **Its test** is `drawing.test.js`: every stretch of every line in both geometry files is drawn.
+- **Its test** is `drawing.test.ts`: every stretch of every line in both geometry files is drawn.
 - **What the geometry files do not give it:** which run a line belongs to. The component joins a line to the one before it when they share a route and an end point, and so depends on the order of the file's lines. The frames and lettering of the two pictures are in `maps/network/labels*.json`, which the development page borrows.
 
 ## Rules

@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-# The website's types check, it builds, its tests pass, and no development page is in what would be published. The build writes
+# The website passes its lint, its types check, it builds, its tests pass, and no development page is in what would be published. The build writes
 # site/build/, which the deploy uploads as it is.
 (
     cd site
@@ -18,6 +18,8 @@ cd "$(git rev-parse --show-toplevel)"
         npm ci --no-audit --no-fund >/dev/null
         echo "$LOCK" > node_modules/.installed-lock
     fi
+    # The lint's own output names the file and the rule, so it is shown.
+    npm run lint --silent || { echo "check: the site's lint failed. 'npm run format' in site/ fixes formatting; 'npm run lint' shows the rest." >&2; exit 1; }
     npm run check --silent >/dev/null || { echo "check: the site's type check failed. Run 'npm run check' in site/." >&2; exit 1; }
     npm test --silent >/dev/null || { echo "check: the site's tests failed. Run 'npm test' in site/." >&2; exit 1; }
     DEV_PAGES= npm run build --silent >/dev/null || { echo "check: the site did not build. Run 'npm run build' in site/." >&2; exit 1; }

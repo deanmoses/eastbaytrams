@@ -1,10 +1,21 @@
 /* Shared by the pages in this folder, which render.py photographs to make the site's images.
    Sizes are in vmin, so a page looks the same at any square size. */
-@import url("../static/built/colors.css");
+@import url('../static/built/colors.css');
+
 @font-face {
-  font-family: "Northbrae";
-  src: url("../static/built/Northbrae-Bold.woff2") format("woff2");
-  font-weight: 700;
+    font-family: Northbrae;
+    src: url('../static/built/Northbrae-Bold.woff2') format('woff2');
+    font-weight: 700;
 }
-html, body { margin: 0; height: 100%; overflow: hidden; }
-body { display: grid; place-items: center; }
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    display: grid;
+    place-items: center;
+}

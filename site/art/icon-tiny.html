@@ -1,22 +1,40 @@
 <!doctype html>
 <!-- The tab icon at 16 px, where even a simplified tram is too much: the bow-tie of the tram's nose alone, with the
      headlight where its points meet, on the livery's teal. render.py photographs this page. -->
-<meta charset="utf-8">
-<link rel="stylesheet" href="art.css">
+<meta charset="utf-8" />
+<link rel="stylesheet" href="art.css" />
 <style>
-svg { width: 100vmin; height: 100vmin; display: block; }
-.roof { fill: var(--color-livery-roof-charcoal); }
-.cream { fill: var(--color-livery-car-cream); }
-.teal { fill: var(--color-livery-bay-teal); }
-.lamp { fill: var(--color-tram-lamp-glow); }
+    svg {
+        width: 100vmin;
+        height: 100vmin;
+        display: block;
+    }
+
+    .roof {
+        fill: var(--color-livery-roof-charcoal);
+    }
+
+    .cream {
+        fill: var(--color-livery-car-cream);
+    }
+
+    .teal {
+        fill: var(--color-livery-bay-teal);
+    }
+
+    .lamp {
+        fill: var(--color-tram-lamp-glow);
+    }
 </style>
 <svg viewBox="0 0 64 64">
-  <defs><clipPath id="field"><rect width="64" height="64" rx="12"/></clipPath></defs>
-  <g clip-path="url(#field)">
-    <rect class="teal" width="64" height="64"/>
-    <path class="cream" d="M0,9 Q20,17 30,32 Q20,47 0,55 Z"/>
-    <path class="cream" d="M64,9 Q44,17 34,32 Q44,47 64,55 Z"/>
-    <circle class="roof" cx="32" cy="32" r="12"/>
-    <circle class="lamp" cx="32" cy="32" r="8"/>
-  </g>
+    <defs>
+        <clipPath id="field"><rect width="64" height="64" rx="12" /></clipPath>
+    </defs>
+    <g clip-path="url(#field)">
+        <rect class="teal" width="64" height="64" />
+        <path class="cream" d="M0,9 Q20,17 30,32 Q20,47 0,55 Z" />
+        <path class="cream" d="M64,9 Q44,17 34,32 Q44,47 64,55 Z" />
+        <circle class="roof" cx="32" cy="32" r="12" />
+        <circle class="lamp" cx="32" cy="32" r="8" />
+    </g>
 </svg>

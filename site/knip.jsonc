@@ -1,0 +1,5 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    // Run by render.py and by the build, not imported by a page.
+    "entry": ["assets.ts"],
+}
