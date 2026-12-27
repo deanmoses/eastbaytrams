@@ -178,18 +178,24 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     }
     const minutes = (metres: number): number => Math.max(1, Math.round(metres / PACE));
 
-    /** How many lines of each kind, in words: "2 tram lines and 1 Southern Pacific train line". */
+    const NUMBERS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+    /** A count as the first word of a sentence: a word up to twelve, and figures beyond. */
+    const opening = (count: number): string => NUMBERS[count - 1] ?? String(count);
+
+    /** How many lines of each kind, in words: "Two tram lines and 1 Southern Pacific train line". */
     function counted(lines: Near[]): string {
         const kinds = [
             { kind: 'tram', one: 'tram line', many: 'tram lines' },
             { kind: 'key', one: 'Key Route train line', many: 'Key Route train lines' },
             { kind: 'sp', one: 'Southern Pacific train line', many: 'Southern Pacific train lines' },
         ];
+        const counts = kinds.flatMap(({ kind, one, many }) => {
+            const count = lines.filter((line) => line.kind === kind).length;
+            return count === 0 ? [] : [{ count, words: count === 1 ? one : many }];
+        });
+        // The first number opens the sentence, so it is a word, with a capital.
         return list.format(
-            kinds.flatMap(({ kind, one, many }) => {
-                const count = lines.filter((line) => line.kind === kind).length;
-                return count === 0 ? [] : [`${String(count)} ${count === 1 ? one : many}`];
-            }),
+            counts.map(({ count, words }, index) => `${index === 0 ? opening(count) : String(count)} ${words}`),
         );
     }
 
@@ -232,13 +238,15 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         }}
     >
         <label>
-            <span>City or place</span>
-            <select bind:value={file} onchange={choosePlace}>
-                <option value="">Choose one</option>
-                {#each data.places as option (option.file)}
-                    <option value={option.file}>{option.name}</option>
-                {/each}
-            </select>
+            <span class="name">City or place</span>
+            <span class="pick">
+                <select bind:value={file} onchange={choosePlace}>
+                    <option value="">Choose one</option>
+                    {#each data.places as option (option.file)}
+                        <option value={option.file}>{option.name}</option>
+                    {/each}
+                </select>
+            </span>
         </label>
         <div class="field">
             <label for="street">Street</label>
@@ -283,7 +291,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
             {/if}
         </div>
         <label>
-            <span>House number</span>
+            <span class="name">House number</span>
             <input
                 type="text"
                 inputmode="numeric"
@@ -293,13 +301,15 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
             />
         </label>
         <label>
-            <span>or cross street</span>
-            <select disabled={chosen === undefined || number.trim() !== ''} bind:value={cross}>
-                <option value="">Choose one</option>
-                {#each crossStreets as name (name)}
-                    <option value={name}>{name}</option>
-                {/each}
-            </select>
+            <span class="name">or cross street</span>
+            <span class="pick">
+                <select disabled={chosen === undefined || number.trim() !== ''} bind:value={cross}>
+                    <option value="">Choose one</option>
+                    {#each crossStreets as name (name)}
+                        <option value={name}>{name}</option>
+                    {/each}
+                </select>
+            </span>
         </label>
     </form>
 
@@ -318,14 +328,13 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         {:else if chosen !== undefined && /^\d+$/v.test(number.trim()) && spot === undefined}
             <p>The Census gives no house numbers for {spelledOut(chosen)}. Try a cross street.</p>
         {:else if spot !== undefined}
-            <h2>{spot.words}</h2>
             {#if inWalk.length > 0}
                 <p class="answer">
-                    Yes. {counted(inWalk)} ran within a ten-minute walk.
+                    {counted(inWalk)} ran within a ten-minute walk of {spot.words}.
                 </p>
             {:else}
                 <p class="answer">
-                    No line on our map so far ran within a ten-minute walk.
+                    No line on our map so far ran within a ten-minute walk of {spot.words}.
                     {#if near[0]}
                         The nearest drawn is {nameOf(near[0])}, {far(near[0].metres)} away.
                     {/if}
@@ -409,7 +418,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         margin-top: var(--space-xl);
     }
 
-    label:has(span),
+    label:has(.name),
     .field {
         display: grid;
         gap: var(--space-2xs);
@@ -444,7 +453,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     }
 
     .field label,
-    label span {
+    .name {
         font-family: var(--display);
         font-weight: 700;
         font-size: var(--size-small);
@@ -459,8 +468,35 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         background: var(--paper);
     }
 
+    /* A dropdown's own arrow is the browser's, thin and hard against the border. This one is the page's: a solid
+       triangle in the ink, set in from the edge. */
+    select {
+        padding-right: calc(var(--space-s) * 2 + 0.7em);
+        appearance: none;
+    }
+
+    .pick {
+        position: relative;
+        display: block;
+    }
+
+    .pick::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: var(--space-s);
+        width: 0.7em;
+        height: 0.45em;
+        background: var(--green);
+        translate: 0 -50%;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        pointer-events: none;
+        print-color-adjust: exact;
+    }
+
     input:disabled,
-    select:disabled {
+    select:disabled,
+    .pick:has(select:disabled)::after {
         opacity: 0.5;
     }
 
