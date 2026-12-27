@@ -36,12 +36,26 @@ with a link to its page. The trains are a set of their own, last, split by compa
         {
             title: 'The numbered routes',
             about: 'The services the Key System ran in 1932, by their numbers of that year.',
-            tables: [{ company: '', column: 'Route', routes: data.routes.filter((route) => route.kind === 'route') }],
+            tables: [
+                {
+                    company: '',
+                    system: undefined,
+                    column: 'Route',
+                    routes: data.routes.filter((route) => route.kind === 'route'),
+                },
+            ],
         },
         {
             title: 'Other tram lines',
             about: 'Tram lines that none of those routes ran on.',
-            tables: [{ company: '', column: 'Line', routes: data.routes.filter((route) => route.kind === 'line') }],
+            tables: [
+                {
+                    company: '',
+                    system: undefined,
+                    column: 'Line',
+                    routes: data.routes.filter((route) => route.kind === 'line'),
+                },
+            ],
         },
         {
             title: 'The trains',
@@ -50,6 +64,7 @@ with a link to its page. The trains are a set of their own, last, split by compa
                 'the Bay Bridge to San Francisco. Each line is given as far as its track along streets is drawn.',
             tables: companies.map((company) => ({
                 company,
+                system: trains.find((route) => route.operator === company)?.system,
                 column: 'Line',
                 routes: trains.filter((route) => route.operator === company),
             })),
@@ -95,7 +110,13 @@ with a link to its page. The trains are a set of their own, last, split by compa
             <h2>{group.title}</h2>
             <p>{group.about}</p>
             {#each group.tables as table (table.company)}
-                {#if table.company !== ''}<h3>{table.company}</h3>{/if}
+                {#if table.company !== ''}
+                    <h3>
+                        {#if table.system === undefined}{table.company}{:else}
+                            <a href={resolve('/dev/systems/[slug]', { slug: table.system })}>{table.company}</a>
+                        {/if}
+                    </h3>
+                {/if}
                 <table>
                     <thead>
                         <tr>

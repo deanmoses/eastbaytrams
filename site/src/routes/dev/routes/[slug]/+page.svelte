@@ -76,7 +76,15 @@ it, under "Route pages".
                   },
               ]
             : []),
-        { label: 'Run by', text: route.company },
+        {
+            label: 'Run by',
+            links: [
+                {
+                    text: route.company,
+                    href: data.system === undefined ? undefined : resolve('/dev/systems/[slug]', { slug: data.system }),
+                },
+            ],
+        },
         ...route.span.map((fact) => ({ label: fact.label, text: fact.when, date: fact.date })),
         ...(route.otherNames.length > 0
             ? [
