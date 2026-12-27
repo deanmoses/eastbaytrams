@@ -24,7 +24,7 @@ fail() {
     fi
 )
 
-# The repo's Markdown, shell scripts and workflows pass their lint. Its own output names each failure.
+# The repo's Markdown, Python, shell scripts and workflows pass their lint. Its own output names each failure.
 scripts/lint.sh || fail "the repo's lint failed. 'scripts/lint.sh --fix' fixes formatting."
 
 # The website passes its lint, its types check, its tests pass, it builds, and no development page is in what would

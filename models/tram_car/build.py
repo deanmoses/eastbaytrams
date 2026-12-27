@@ -14,6 +14,7 @@ The top of the car is y=289 (10.4 ft, 3.165 m above the rail).
 The 3D viewer in viewer/template.html defines the same car again, in metres.
 See CLAUDE.md, "The shape is defined twice", before changing either.
 """
+
 import json
 import re
 from pathlib import Path
@@ -30,7 +31,7 @@ def check_tokens(node, path=""):
         return
     if "$value" in node:
         value = node["$value"]
-        from_hex = [int(value["hex"][i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        from_hex = [int(value["hex"][i : i + 2], 16) / 255 for i in (1, 3, 5)]
         if any(abs(a - b) > 0.003 for a, b in zip(from_hex, value["components"])):
             raise SystemExit(f"style/colors.tokens.json: {path} has a hex that does not match its components")
         return
@@ -51,8 +52,10 @@ def token_hex(ref):
 
 def resolve(entry):
     """Swap token references for hex values. Other values pass through unchanged."""
-    return {key: token_hex(value) if isinstance(value, str) and value.startswith("{") else value
-            for key, value in entry.items()}
+    return {
+        key: token_hex(value) if isinstance(value, str) and value.startswith("{") else value
+        for key, value in entry.items()
+    }
 
 
 check_tokens(TOKENS)
@@ -60,12 +63,16 @@ C = resolve(PAINT["common"])
 LIVERIES = {key: resolve(liv) for key, liv in PAINT["liveries"].items()}
 
 # Body outlines. Everything painted on the body is clipped to these.
-SIDE_OUTLINE = ("M476,588 C450,588 440,570 440,528 C440,436 462,342 492,312 C502,302 516,297 536,297 "
-                "L1424,297 C1444,297 1458,302 1468,312 C1498,342 1520,436 1520,528 C1520,570 1510,588 1484,588 Z")
-FRONT_OUTLINE = ("M112,588 C92,588 82,576 82,548 C78,476 84,370 100,322 C106,304 118,297 136,297 "
-                 "L285,297 C303,297 315,304 321,322 C337,370 343,476 339,548 C339,576 329,588 309,588 Z")
+SIDE_OUTLINE = (
+    "M476,588 C450,588 440,570 440,528 C440,436 462,342 492,312 C502,302 516,297 536,297 "
+    "L1424,297 C1444,297 1458,302 1468,312 C1498,342 1520,436 1520,528 C1520,570 1510,588 1484,588 Z"
+)
+FRONT_OUTLINE = (
+    "M112,588 C92,588 82,576 82,548 C78,476 84,370 100,322 C106,304 118,297 136,297 "
+    "L285,297 C303,297 315,304 321,322 C337,370 343,476 339,548 C339,576 329,588 309,588 Z"
+)
 
-FONT = "font-family=\"system-ui, sans-serif\" font-weight=\"700\""
+FONT = 'font-family="system-ui, sans-serif" font-weight="700"'
 
 # Brick squares, 16 px (6.4 in) wide, at headlight height. x is the left edge.
 SQUARES_BETWEEN_DOORS = range(768, 1190, 36)
@@ -74,8 +81,9 @@ SQUARES_ON_NOSE = (126, 162, 243, 279)
 
 
 def square(x):
-    return (f'<rect x="{x}" y="532" width="16" height="16" fill="{C["brick"]}" '
-            f'stroke="{C["cream"]}" stroke-width="2.5"/>')
+    return (
+        f'<rect x="{x}" y="532" width="16" height="16" fill="{C["brick"]}" stroke="{C["cream"]}" stroke-width="2.5"/>'
+    )
 
 
 def front(liv):
@@ -95,8 +103,10 @@ def front(liv):
         f'<rect x="70" y="498" width="290" height="5" fill="{liv["stripe"]}"/>',
     ]
     if liv["bowtie"]:
-        o += [f'<path d="M70,508 Q150,520 200,540 Q150,556 74,576 Z" fill="{C["cream"]}"/>',
-              f'<path d="M351,508 Q271,520 221,540 Q271,556 347,576 Z" fill="{C["cream"]}"/>']
+        o += [
+            f'<path d="M70,508 Q150,520 200,540 Q150,556 74,576 Z" fill="{C["cream"]}"/>',
+            f'<path d="M351,508 Q271,520 221,540 Q271,556 347,576 Z" fill="{C["cream"]}"/>',
+        ]
     if liv["squares"]:
         o += [square(x) for x in SQUARES_ON_NOSE]
     o += [
@@ -108,14 +118,18 @@ def front(liv):
         # bumper strip and tow hatch
         f'<rect x="70" y="576" width="290" height="16" fill="{C["valance"]}"/>',
         f'<rect x="194" y="579" width="33" height="7" rx="2" fill="{C["fairing"]}"/>',
-        '</g>',
+        "</g>",
         # windscreen
-        f'<path d="M108,354 Q110,344 122,344 L299,344 Q311,344 313,354 L327,474 Q328,486 316,486 '
-        f'L105,486 Q93,486 94,474 Z" fill="{C["glass"]}"/>',
+        (
+            f'<path d="M108,354 Q110,344 122,344 L299,344 Q311,344 313,354 L327,474 Q328,486 316,486 '
+            f'L105,486 Q93,486 94,474 Z" fill="{C["glass"]}"/>'
+        ),
         # roll sign
         f'<rect x="146" y="322" width="129" height="18" rx="4" fill="{C["ink"]}"/>',
-        f'<text x="210.5" y="335.5" text-anchor="middle" {FONT} font-size="12" letter-spacing="1" '
-        f'fill="{C["cream"]}">FOURTH STREET</text>',
+        (
+            f'<text x="210.5" y="335.5" text-anchor="middle" {FONT} font-size="12" letter-spacing="1" '
+            f'fill="{C["cream"]}">FOURTH STREET</text>'
+        ),
         # the single headlight
         f'<circle cx="210.5" cy="540" r="18" fill="{C["roof"]}"/>',
         f'<circle cx="210.5" cy="540" r="12" fill="{C["lamp"]}"/>',
@@ -142,30 +156,40 @@ def side(liv):
         o += [square(x) for x in list(SQUARES_BETWEEN_DOORS) + list(SQUARES_AT_ENDS)]
     if liv["bowtie"]:
         # the outer points of the bow-tie, wrapping round from the nose
-        o += [f'<path d="M430,508 Q520,524 594,540 Q520,554 434,576 Z" fill="{C["cream"]}"/>',
-              f'<path d="M1530,508 Q1440,524 1366,540 Q1440,554 1526,576 Z" fill="{C["cream"]}"/>']
+        o += [
+            f'<path d="M430,508 Q520,524 594,540 Q520,554 434,576 Z" fill="{C["cream"]}"/>',
+            f'<path d="M1530,508 Q1440,524 1366,540 Q1440,554 1526,576 Z" fill="{C["cream"]}"/>',
+        ]
     o += [
         f'<ellipse cx="443" cy="540" rx="5" ry="10" fill="{C["brick"]}"/>',
         f'<ellipse cx="1517" cy="540" rx="5" ry="10" fill="{C["brick"]}"/>',
         f'<rect x="430" y="576" width="1100" height="16" fill="{C["valance"]}"/>',
-        '</g>',
+        "</g>",
         # cab side glass
-        f'<path d="M450,486 C452,440 470,376 496,344 Q501,338 510,338 L564,338 Q572,338 572,346 '
-        f'L572,478 Q572,486 564,486 Z" fill="{C["glass"]}"/>',
-        f'<path d="M1510,486 C1508,440 1490,376 1464,344 Q1459,338 1450,338 L1396,338 Q1388,338 1388,346 '
-        f'L1388,478 Q1388,486 1396,486 Z" fill="{C["glass"]}"/>',
+        (
+            f'<path d="M450,486 C452,440 470,376 496,344 Q501,338 510,338 L564,338 Q572,338 572,346 '
+            f'L572,478 Q572,486 564,486 Z" fill="{C["glass"]}"/>'
+        ),
+        (
+            f'<path d="M1510,486 C1508,440 1490,376 1464,344 Q1459,338 1450,338 L1396,338 Q1388,338 1388,346 '
+            f'L1388,478 Q1388,486 1396,486 Z" fill="{C["glass"]}"/>'
+        ),
         # two panoramic windows between the doors
         f'<rect x="756" y="338" width="216" height="148" rx="14" fill="{C["glass"]}"/>',
         f'<rect x="988" y="338" width="216" height="148" rx="14" fill="{C["glass"]}"/>',
     ]
-    for x in (600, 1220):   # two double doors
-        o += [f'<rect x="{x}" y="330" width="140" height="248" rx="12" fill="{liv["door"]}"/>',
-              f'<rect x="{x + 8}" y="340" width="58" height="228" rx="8" fill="{C["glass"]}"/>',
-              f'<rect x="{x + 74}" y="340" width="58" height="228" rx="8" fill="{C["glass"]}"/>']
+    for x in (600, 1220):  # two double doors
+        o += [
+            f'<rect x="{x}" y="330" width="140" height="248" rx="12" fill="{liv["door"]}"/>',
+            f'<rect x="{x + 8}" y="340" width="58" height="228" rx="8" fill="{C["glass"]}"/>',
+            f'<rect x="{x + 74}" y="340" width="58" height="228" rx="8" fill="{C["glass"]}"/>',
+        ]
     o += [
         f'<rect x="906" y="321" width="148" height="15" rx="4" fill="{C["ink"]}"/>',
-        f'<text x="980" y="332.5" text-anchor="middle" {FONT} font-size="11" letter-spacing="1" '
-        f'fill="{C["cream"]}">FOURTH STREET</text>',
+        (
+            f'<text x="980" y="332.5" text-anchor="middle" {FONT} font-size="11" letter-spacing="1" '
+            f'fill="{C["cream"]}">FOURTH STREET</text>'
+        ),
     ]
     return "\n".join(o)
 
@@ -174,14 +198,14 @@ def drawing(key, liv):
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 270 1500 350" width="1500" height="350" '
         f'role="img" aria-label="Front and side views of the tram in the {liv["name"]} livery">\n'
-        f'<title>Tram, {liv["name"]} livery: front and side</title>\n'
-        '<defs>\n'
+        f"<title>Tram, {liv['name']} livery: front and side</title>\n"
+        "<defs>\n"
         f'<clipPath id="sideBody"><path d="{SIDE_OUTLINE}"/></clipPath>\n'
         f'<clipPath id="frontBody"><path d="{FRONT_OUTLINE}"/></clipPath>\n'
-        '</defs>\n'
+        "</defs>\n"
         f'<g id="front">\n{front(liv)}\n</g>\n'
         f'<g id="side">\n{side(liv)}\n</g>\n'
-        '</svg>\n'
+        "</svg>\n"
     )
 
 
@@ -194,10 +218,11 @@ def main():
     template = (HERE / "viewer" / "template.html").read_text()
     for marker in ("__LIVERIES__", "__COMMON__", "__DEFAULT__"):
         assert marker in template, f"viewer/template.html has lost its {marker} marker"
-    page = (template
-            .replace("__LIVERIES__", json.dumps(LIVERIES, indent=2))
-            .replace("__COMMON__", json.dumps(C, indent=2))
-            .replace("__DEFAULT__", json.dumps(PAINT["default"])))
+    page = (
+        template.replace("__LIVERIES__", json.dumps(LIVERIES, indent=2))
+        .replace("__COMMON__", json.dumps(C, indent=2))
+        .replace("__DEFAULT__", json.dumps(PAINT["default"]))
+    )
     # the template names its other colors by token, such as {color.lettering.paper}
     page = re.sub(r"\{color\.[a-z0-9.-]+\}", lambda ref: token_hex(ref.group(0)), page)
     (HERE / "viewer" / "index.html").write_text(page)

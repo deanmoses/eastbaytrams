@@ -14,6 +14,8 @@ ACTIONLINT_VERSION=1.7.12
 ACTIONLINT_SHA256=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
 GITLEAKS_VERSION=8.30.1
 GITLEAKS_SHA256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+RUFF_VERSION=0.17.8
+RUFF_SHA256=eb8f0373b712c82e328f85665d1db98ca3442c7e3a7bf6ba64bc9cbaaf94d5d5
 SHFMT_VERSION=3.14.1
 SHFMT_SHA256=76e77641faa025814b77f153b29796b8e6fa2fca03e0c76a691608b86c7ea7bf
 
@@ -47,11 +49,16 @@ fetch "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSIO
 tar -xzf gitleaks.tar.gz gitleaks
 place gitleaks gitleaks
 
+fetch "https://github.com/astral-sh/ruff/releases/download/${RUFF_VERSION}/ruff-x86_64-unknown-linux-gnu.tar.gz" \
+    "$RUFF_SHA256" ruff.tar.gz
+tar -xzf ruff.tar.gz --strip-components=1 ruff-x86_64-unknown-linux-gnu/ruff
+place ruff ruff
+
 fetch "https://github.com/mvdan/sh/releases/download/v${SHFMT_VERSION}/shfmt_v${SHFMT_VERSION}_linux_amd64" \
     "$SHFMT_SHA256" shfmt
 place shfmt shfmt
 
-for tool in actionlint gitleaks shellcheck shfmt; do
+for tool in actionlint gitleaks ruff shellcheck shfmt; do
     command -v "$tool" >/dev/null || {
         echo "$tool is not on PATH after installing" >&2
         exit 1
@@ -61,5 +68,6 @@ done
 # dies of SIGPIPE and fails the step, on some runs and not others.
 actionlint --version | sed -n 1p
 gitleaks version
+ruff --version
 shellcheck --version | grep version:
 shfmt --version

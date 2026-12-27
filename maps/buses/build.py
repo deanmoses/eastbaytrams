@@ -15,7 +15,9 @@ that only crosses the line does not count. CLAUDE.md in this folder gives each t
 
 Uses only the Python standard library.
 """
+
 import csv
+import itertools
 import json
 import math
 import struct
@@ -77,11 +79,18 @@ WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday"]
 
 # The lines to draw for --check: (source, route).
 CHECK = [
-    ("routes", "5"), ("routes", "2"), ("routes", "6"), ("routes", "CS"),
-    ("track-1916", "Southern Pacific: Ellsworth Street line"), ("routes", "18"),
-    ("track-1916", "Key Route: Sacramento Street line"), ("routes", "24"),
-    ("track-1916", "Alameda"), ("track-1916", "East Shore and Suburban: San Pablo Avenue"),
-    ("track-1916", "East Shore and Suburban: 23rd Street"), ("track-1916", "Dutton Avenue line"),
+    ("routes", "5"),
+    ("routes", "2"),
+    ("routes", "6"),
+    ("routes", "CS"),
+    ("track-1916", "Southern Pacific: Ellsworth Street line"),
+    ("routes", "18"),
+    ("track-1916", "Key Route: Sacramento Street line"),
+    ("routes", "24"),
+    ("track-1916", "Alameda"),
+    ("track-1916", "East Shore and Suburban: San Pablo Avenue"),
+    ("track-1916", "East Shore and Suburban: 23rd Street"),
+    ("track-1916", "Dutton Avenue line"),
 ]
 
 ABOUT = (
@@ -136,9 +145,11 @@ def minutes(clock):
 
 # ---------------------------------------------------------------- the old lines
 
+
 class Piece:
     """A short piece of one street of an old line."""
-    __slots__ = ("x", "y", "bearing", "length", "at")
+
+    __slots__ = ("at", "bearing", "length", "x", "y")
 
     def __init__(self, x, y, bearing, length, at):
         self.x, self.y, self.bearing, self.length, self.at = x, y, bearing, length, at
@@ -147,15 +158,16 @@ class Piece:
 def cut(points):
     """Cut a line, given in metres, into pieces about STEP long."""
     pieces, at = [], 0.0
-    for (ax, ay), (bx, by) in zip(points, points[1:]):
+    for (ax, ay), (bx, by) in itertools.pairwise(points):
         length = math.hypot(bx - ax, by - ay)
         if not length:
             continue
         n = max(1, round(length / STEP))
         for i in range(n):
             t = (i + 0.5) / n
-            pieces.append(Piece(ax + t * (bx - ax), ay + t * (by - ay), bearing(ax, ay, bx, by), length / n,
-                                at + t * length))
+            pieces.append(
+                Piece(ax + t * (bx - ax), ay + t * (by - ay), bearing(ax, ay, bx, by), length / n, at + t * length)
+            )
         at += length
     return pieces
 
@@ -170,8 +182,9 @@ def old_lines():
             if feature["geometry"]["type"] != "LineString":
                 continue
             p = feature["properties"]
-            line = found.setdefault(p["route"], {
-                "source": source, "route": p["route"], "name": p["name"], "kind": p["kind"], "streets": []})
+            line = found.setdefault(
+                p["route"], {"source": source, "route": p["route"], "name": p["name"], "kind": p["kind"], "streets": []}
+            )
             points = [metres(lon, lat) for lon, lat in feature["geometry"]["coordinates"]]
             line["streets"].append({"street": p["street"], "points": points, "pieces": cut(points)})
         lines += found.values()
@@ -179,6 +192,7 @@ def old_lines():
 
 
 # ---------------------------------------------------------------- the buses
+
 
 def bus_routes():
     """Every route in the feed with weekday trips: its name, its kind of service and the paths it uses."""
@@ -189,9 +203,18 @@ def bus_routes():
         t = minutes(row["departure_time"])
         if row["trip_id"] not in starts or t < starts[row["trip_id"]]:
             starts[row["trip_id"]] = t
-    routes = {row["route_id"]: {"route": row["route_short_name"], "name": " ".join(row["route_long_name"].split()),
-                                "trips": 0.0, "midday": 0.0, "night": 0.0, "weekend": False, "paths": Counter()}
-              for row in table("routes")}
+    routes = {
+        row["route_id"]: {
+            "route": row["route_short_name"],
+            "name": " ".join(row["route_long_name"].split()),
+            "trips": 0.0,
+            "midday": 0.0,
+            "night": 0.0,
+            "weekend": False,
+            "paths": Counter(),
+        }
+        for row in table("routes")
+    }
     for trip in table("trips"):
         route, service = routes[trip["route_id"]], trip["service_id"]
         share = weekdays.get(service, 0)
@@ -223,8 +246,9 @@ def paths(wanted):
     rows = defaultdict(list)
     for row in table("shapes"):
         if row["shape_id"] in wanted:
-            rows[row["shape_id"]].append((int(row["shape_pt_sequence"]), float(row["shape_pt_lon"]),
-                                          float(row["shape_pt_lat"])))
+            rows[row["shape_id"]].append(
+                (int(row["shape_pt_sequence"]), float(row["shape_pt_lon"]), float(row["shape_pt_lat"]))
+            )
     return {shape: [metres(lon, lat) for _, lon, lat in sorted(points)] for shape, points in rows.items()}
 
 
@@ -263,17 +287,21 @@ def follow(lines, routes, shapes):
     for number, route in routes.items():
         for shape in route["paths"]:
             points = shapes[shape]
-            for (ax, ay), (bx, by) in zip(points, points[1:]):
+            for (ax, ay), (bx, by) in itertools.pairwise(points):
                 if (ax, ay) != (bx, by):
                     grid.add_segment(ax, ay, bx, by, (number, ax, ay, bx, by, bearing(ax, ay, bx, by)))
     for line in lines:
         for street in line["streets"]:
-            followed = defaultdict(lambda: [0] * len(street["pieces"]))
+            # The lambda is only called within this pass of the loop, so it reads this street.
+            followed = defaultdict(lambda: [0] * len(street["pieces"]))  # noqa: B023
             for i, piece in enumerate(street["pieces"]):
                 for number, ax, ay, bx, by, way in grid.near(piece.x, piece.y):
                     side = 1 if same_way(way, piece.bearing) else 2
-                    if (not followed[number][i] & side and apart(way, piece.bearing) <= TURN
-                            and to_segment(piece.x, piece.y, ax, ay, bx, by) <= NEAR):
+                    if (
+                        not followed[number][i] & side
+                        and apart(way, piece.bearing) <= TURN
+                        and to_segment(piece.x, piece.y, ax, ay, bx, by) <= NEAR
+                    ):
                         followed[number][i] |= side
             street["followed"] = dict(followed)
 
@@ -305,6 +333,7 @@ def stretches(line, number):
                 j += 1
             found.append((s, i, j))
             i = j + 1
+
     # Stretches that meet, as at a corner of the line, stand or fall together.
     def ends(stretch):
         s, i, j = stretch
@@ -313,7 +342,7 @@ def stretches(line, number):
 
     def length(stretch):
         s, i, j = stretch
-        return sum(p.length for p in line["streets"][s]["pieces"][i:j + 1])
+        return sum(p.length for p in line["streets"][s]["pieces"][i : j + 1])
 
     group = list(range(len(found)))
 
@@ -325,7 +354,8 @@ def stretches(line, number):
     for a in range(len(found)):
         for b in range(a + 1, len(found)):
             if found[a][0] != found[b][0] and any(
-                    math.dist(p, q) <= MEET + STEP for p in ends(found[a]) for q in ends(found[b])):
+                math.dist(p, q) <= MEET + STEP for p in ends(found[a]) for q in ends(found[b])
+            ):
                 group[top(a)] = top(b)
     total = Counter()
     for k, stretch in enumerate(found):
@@ -334,6 +364,7 @@ def stretches(line, number):
 
 
 # ---------------------------------------------------------------- cross streets
+
 
 def read_dbf(path):
     """Yield each row of a dBase table as a dict of strings."""
@@ -350,7 +381,7 @@ def read_dbf(path):
             rec = f.read(rec_len)
             pos, row = 1, {}
             for name, size in fields:
-                row[name] = rec[pos:pos + size].decode("latin-1").strip()
+                row[name] = rec[pos : pos + size].decode("latin-1").strip()
                 pos += size
             yield row
 
@@ -360,16 +391,16 @@ def read_shp(path):
     data = Path(path).read_bytes()
     pos = 100
     while pos < len(data):
-        (length,) = struct.unpack(">I", data[pos + 4:pos + 8])
-        rec = data[pos + 8:pos + 8 + 2 * length]
+        (length,) = struct.unpack(">I", data[pos + 4 : pos + 8])
+        rec = data[pos + 8 : pos + 8 + 2 * length]
         pos += 8 + 2 * length
         if struct.unpack("<i", rec[:4])[0] == 0:
             yield []
             continue
         nparts, npoints = struct.unpack("<ii", rec[36:44])
-        starts = list(struct.unpack(f"<{nparts}i", rec[44:44 + 4 * nparts])) + [npoints]
+        starts = list(struct.unpack(f"<{nparts}i", rec[44 : 44 + 4 * nparts])) + [npoints]
         base = 44 + 4 * nparts
-        pts = struct.unpack(f"<{2 * npoints}d", rec[base:base + 16 * npoints])
+        pts = struct.unpack(f"<{2 * npoints}d", rec[base : base + 16 * npoints])
         yield [[(pts[2 * i], pts[2 * i + 1]) for i in range(starts[p], starts[p + 1])] for p in range(nparts)]
 
 
@@ -382,8 +413,13 @@ def census_streets(lines):
     for folder in sorted(CACHE.glob("tl_*_edges")):
         stem = folder / folder.name
         for row, parts in zip(read_dbf(f"{stem}.dbf"), read_shp(f"{stem}.shp")):
-            if (row["ROADFLG"] != "Y" or not row["FULLNAME"] or row["MTFCC"] not in STREET_KINDS
-                    or row["TLID"] in seen or not parts):
+            if (
+                row["ROADFLG"] != "Y"
+                or not row["FULLNAME"]
+                or row["MTFCC"] not in STREET_KINDS
+                or row["TLID"] in seen
+                or not parts
+            ):
                 continue
             points = [metres(lon, lat) for lon, lat in parts[0]]
             if any(west <= x <= east and south <= y <= north for x, y in points):
@@ -410,9 +446,9 @@ def crossings(lines, streets):
                     d = math.hypot(x - piece.x, y - piece.y)
                     # A street leaving at an angle is a cross street. One carrying straight on is this
                     # street itself, under this name or another.
-                    if d <= AT_LINE and name != street["street"] and apart(way, piece.bearing) > TURN:
-                        if (x, y, name) not in best or d < best[x, y, name][0]:
-                            best[x, y, name] = (d, piece.at)
+                    crosses = d <= AT_LINE and name != street["street"] and apart(way, piece.bearing) > TURN
+                    if crosses and ((x, y, name) not in best or d < best[x, y, name][0]):
+                        best[x, y, name] = (d, piece.at)
             found = sorted((at, whole(name, (x, y), ends)) for (x, y, name), (_, at) in best.items())
             street["crossings"] = [(at, name) for at, name in found if name != street["street"]]
 
@@ -423,8 +459,11 @@ def whole(name, point, ends):
     Of the streets whose name is this one and one word more, take the one with a junction nearest the point,
     if it is within SAME_STREET metres.
     """
-    near = [(min(math.dist(point, end) for end in ends[longer]), longer)
-            for longer in ends if longer.rsplit(" ", 1)[0] == name and longer != name]
+    near = [
+        (min(math.dist(point, end) for end in ends[longer]), longer)
+        for longer in ends
+        if longer.rsplit(" ", 1)[0] == name and longer != name
+    ]
     return min(near)[1] if near and min(near)[0] <= SAME_STREET else name
 
 
@@ -435,6 +474,7 @@ def cross_street(street, at):
 
 
 # ---------------------------------------------------------------- the result
+
 
 def result(lines, routes):
     out = []
@@ -450,30 +490,46 @@ def result(lines, routes):
             shared = []
             for s, i, j in found:
                 street = line["streets"][s]
-                pieces = street["pieces"][i:j + 1]
+                pieces = street["pieces"][i : j + 1]
                 run = sum(p.length for p in pieces)
-                both = sum(p.length for p, ways in zip(pieces, street["followed"][number][i:j + 1]) if ways == 3)
-                shared.append({
-                    "street": street["street"],
-                    "from": cross_street(street, pieces[0].at),
-                    "to": cross_street(street, pieces[-1].at),
-                    "metres": round(run),
-                    "ways": "both" if both >= BOTH_WAYS * run else "one",
-                })
+                both = sum(p.length for p, ways in zip(pieces, street["followed"][number][i : j + 1]) if ways == 3)
+                shared.append(
+                    {
+                        "street": street["street"],
+                        "from": cross_street(street, pieces[0].at),
+                        "to": cross_street(street, pieces[-1].at),
+                        "metres": round(run),
+                        "ways": "both" if both >= BOTH_WAYS * run else "one",
+                    }
+                )
                 for kind in ("any", routes[number]["service"]):
                     if kind in covered:
                         covered[kind].update((s, k) for k in range(i, j + 1))
-            run = sum(p.length for s, i, j in found for p in line["streets"][s]["pieces"][i:j + 1])
-            buses.append({"route": number, "service": routes[number]["service"], "share": round(run / length, 3),
-                          "metres": round(run), "stretches": shared})
+            run = sum(p.length for s, i, j in found for p in line["streets"][s]["pieces"][i : j + 1])
+            buses.append(
+                {
+                    "route": number,
+                    "service": routes[number]["service"],
+                    "share": round(run / length, 3),
+                    "metres": round(run),
+                    "stretches": shared,
+                }
+            )
         buses.sort(key=lambda b: (order[b["service"]], -b["metres"], b["route"]))
-        out.append({
-            "source": line["source"], "route": line["route"], "name": line["name"], "kind": line["kind"],
-            "metres": round(length),
-            "covered": {kind: round(sum(line["streets"][s]["pieces"][k].length for s, k in pieces) / length, 3)
-                        for kind, pieces in covered.items()},
-            "buses": buses,
-        })
+        out.append(
+            {
+                "source": line["source"],
+                "route": line["route"],
+                "name": line["name"],
+                "kind": line["kind"],
+                "metres": round(length),
+                "covered": {
+                    kind: round(sum(line["streets"][s]["pieces"][k].length for s, k in pieces) / length, 3)
+                    for kind, pieces in covered.items()
+                },
+                "buses": buses,
+            }
+        )
     return out
 
 
@@ -489,10 +545,10 @@ def write(lines, routes):
             "page": fetched["page"],
             "terms": fetched["terms"],
             "license": "AC Transit's Data Terms and Conditions of Use grant the right to use, reproduce and "
-                       "redistribute the data. The page ends with a Creative Commons Attribution 3.0 Unported notice.",
+            "redistribute the data. The page ends with a Creative Commons Attribution 3.0 Unported notice.",
             "credit": "Bus route data: AC Transit.",
             "disclaimer": "AC Transit provides its data as is, with no warranty, is not responsible for its "
-                          "accuracy, and is not liable for any use of it.",
+            "accuracy, and is not liable for any use of it.",
             "version": info["feed_version"],
             "valid from": f"{info['feed_start_date'][:4]}-{info['feed_start_date'][4:6]}-{info['feed_start_date'][6:]}",
             "valid to": f"{info['feed_end_date'][:4]}-{info['feed_end_date'][4:6]}-{info['feed_end_date'][6:]}",
@@ -500,13 +556,23 @@ def write(lines, routes):
             "fetched": fetched["fetched"],
         },
         "thresholds": {
-            "near, metres": NEAR, "turn, degrees": TURN, "break closed, metres": BREAK,
-            "shortest stretch, metres": SHORTEST, "both ways, share of stretch": BOTH_WAYS, "all-day, midday weekday trips": ALL_DAY_TRIPS,
+            "near, metres": NEAR,
+            "turn, degrees": TURN,
+            "break closed, metres": BREAK,
+            "shortest stretch, metres": SHORTEST,
+            "both ways, share of stretch": BOTH_WAYS,
+            "all-day, midday weekday trips": ALL_DAY_TRIPS,
         },
-        "bus routes": {n: {"name": routes[n]["name"], "service": routes[n]["service"],
-                           "transbay": routes[n]["transbay"], "weekday trips": round(routes[n]["trips"]),
-                           "weekends": routes[n]["weekend"]}
-                       for n in sorted(used)},
+        "bus routes": {
+            n: {
+                "name": routes[n]["name"],
+                "service": routes[n]["service"],
+                "transbay": routes[n]["transbay"],
+                "weekday trips": round(routes[n]["trips"]),
+                "weekends": routes[n]["weekend"],
+            }
+            for n in sorted(used)
+        },
     }
     # One old line to a row, so a change to one line shows as a small diff.
     text = json.dumps(doc_head, indent=1, ensure_ascii=False)[:-2] + ',\n "lines": [\n'
@@ -536,41 +602,59 @@ def draw(line, entry, routes, shapes, streets):
 
     matched = [bus["route"] for bus in entry["buses"]]
     color = {n: COLORS[i % len(COLORS)] for i, n in enumerate(matched)}
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h + 22 * (len(matched) + 2):.0f}" '
-           f'font-family="Helvetica, Arial, sans-serif" font-size="15">', '<rect width="100%" height="100%" fill="#fff"/>',
-           f'<clipPath id="map"><rect width="{w:.0f}" height="{h:.0f}"/></clipPath>', '<g clip-path="url(#map)">']
+    out = [
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h + 22 * (len(matched) + 2):.0f}" '
+            f'font-family="Helvetica, Arial, sans-serif" font-size="15">'
+        ),
+        '<rect width="100%" height="100%" fill="#fff"/>',
+        f'<clipPath id="map"><rect width="{w:.0f}" height="{h:.0f}"/></clipPath>',
+        '<g clip-path="url(#map)">',
+    ]
     for name, points in streets:
         if inside(points):
             out.append(f'<path d="{path(points)}" fill="none" stroke="#e3e3e3" stroke-width="1"/>')
     for street in line["streets"]:
-        out.append(f'<path d="{path(street["points"])}" fill="none" stroke="#f3d34a" stroke-width="16" '
-                   f'stroke-linecap="round" opacity="0.75"/>')
+        out.append(
+            f'<path d="{path(street["points"])}" fill="none" stroke="#f3d34a" stroke-width="16" '
+            f'stroke-linecap="round" opacity="0.75"/>'
+        )
     for number, route in routes.items():
         for shape in route["paths"]:
             if inside(shapes[shape]):
                 if number in color:
                     side = (matched.index(number) % 5 - 2) * 2.2
-                    out.append(f'<path d="{path(shapes[shape])}" fill="none" stroke="{color[number]}" '
-                               f'stroke-width="2" opacity="0.85" transform="translate({side:.1f} {side:.1f})"/>')
+                    out.append(
+                        f'<path d="{path(shapes[shape])}" fill="none" stroke="{color[number]}" '
+                        f'stroke-width="2" opacity="0.85" transform="translate({side:.1f} {side:.1f})"/>'
+                    )
                 else:
-                    out.append(f'<path d="{path(shapes[shape])}" fill="none" stroke="#8fa3b5" '
-                               f'stroke-width="1.2" stroke-dasharray="5 4"/>')
+                    out.append(
+                        f'<path d="{path(shapes[shape])}" fill="none" stroke="#8fa3b5" '
+                        f'stroke-width="1.2" stroke-dasharray="5 4"/>'
+                    )
     # The matched stretches, in black, down the middle of the old line.
     for bus in entry["buses"]:
         for s, i, j in stretches(line, bus["route"]):
-            pieces = line["streets"][s]["pieces"][i:j + 1]
+            pieces = line["streets"][s]["pieces"][i : j + 1]
             out.append(f'<path d="{path([(p.x, p.y) for p in pieces])}" fill="none" stroke="#000" stroke-width="1"/>')
     for street in line["streets"]:
         x, y = street["points"][len(street["points"]) // 2]
-        out.append(f'<text x="{(x - west) * scale + 12:.0f}" y="{(north - y) * scale:.0f}" fill="#555">{street["street"]}</text>')
+        out.append(
+            f'<text x="{(x - west) * scale + 12:.0f}" y="{(north - y) * scale:.0f}" fill="#555">{street["street"]}</text>'
+        )
     out.append("</g>")
     y = h + 22
-    out.append(f'<text x="8" y="{y:.0f}" font-weight="bold">{line["source"]} {line["route"]}: {escape(line["name"])} '
-               f'({entry["metres"]} m). Yellow: the old line. Black: matched stretches. Grey dashes: other buses.</text>')
+    out.append(
+        f'<text x="8" y="{y:.0f}" font-weight="bold">{line["source"]} {line["route"]}: {escape(line["name"])} '
+        f"({entry['metres']} m). Yellow: the old line. Black: matched stretches. Grey dashes: other buses.</text>"
+    )
     for bus in entry["buses"]:
         y += 22
-        out.append(f'<text x="8" y="{y:.0f}" fill="{color[bus["route"]]}">{bus["route"]} {escape(routes[bus["route"]]["name"])}: '
-                   f'{bus["service"]}, {bus["share"]:.0%}</text>')
+        out.append(
+            f'<text x="8" y="{y:.0f}" fill="{color[bus["route"]]}">{bus["route"]} {escape(routes[bus["route"]]["name"])}: '
+            f"{bus['service']}, {bus['share']:.0%}</text>"
+        )
     out.append("</svg>")
     return "\n".join(out)
 

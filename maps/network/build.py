@@ -12,7 +12,9 @@ Needs fonttools, to turn the lettering into outlines of the Northbrae
 typeface: an SVG shown as a picture cannot load the page's fonts. See
 requirements.txt.
 """
+
 import heapq
+import itertools
 import json
 import math
 import re
@@ -132,7 +134,7 @@ def one_roadway(stretches, crossed):
     samples, grid = [], {}
     for i, line in enumerate(lines):
         mine = []
-        for (ax, ay), (bx, by) in zip(line, line[1:]):
+        for (ax, ay), (bx, by) in itertools.pairwise(line):
             length = math.hypot(bx - ax, by - ay)
             if not length:
                 continue
@@ -220,7 +222,7 @@ class Streets:
             links = self.links.setdefault(name, {})
             for a, b, points in one_roadway(stretches, crossed):
                 self.where[a], self.where[b] = tuple(points[0]), tuple(points[-1])
-                length = sum(metres(p, q) for p, q in zip(points, points[1:]))
+                length = sum(metres(p, q) for p, q in itertools.pairwise(points))
                 links.setdefault(a, []).append((b, length, points))
                 links.setdefault(b, []).append((a, length, points[::-1]))
         for links in self.links.values():
@@ -242,7 +244,7 @@ class Streets:
         closest = {}
         nodes = sorted(links)
         for i, a in enumerate(nodes):
-            for b in nodes[i + 1:]:
+            for b in nodes[i + 1 :]:
                 if piece[a] != piece[b]:
                     d = metres(self.where[a], self.where[b])
                     key = tuple(sorted((piece[a], piece[b])))
@@ -319,7 +321,7 @@ def trace(run, streets, places):
             raise ValueError(f"no street named {name!r} in data/streets.json: run fetch.py")
     # The choices at each change of street: (junction where the old street is left, junction where the new one is joined).
     stages = []
-    for before, after in zip(run, run[1:]):
+    for before, after in itertools.pairwise(run):
         if before in places:
             n = streets.nearest(after, places[before])
             stages.append([(n, n)])
@@ -359,6 +361,7 @@ def trace(run, streets, places):
         choice = stage[choice][1]
     chosen.reverse()
     legs = []
+    left = None  # the junction where the street before was left
     for street, start, end in zip(ridden, chosen, chosen[1:]):
         leg = streets.path(street, start[1], end[0]) or [streets.where[start[1]]]
         hops = streets.hops(street, start[1], end[0])
@@ -406,19 +409,34 @@ def geometry(network, layer, streets):
             for street, points, _ in legs:
                 if len(points) < 2:
                     continue
-                evidence = [{k: e[k] for k in ("basis", "source") if k in e}
-                            for e in run["evidence"] if street in e["streets"]]
+                evidence = [
+                    {k: e[k] for k in ("basis", "source") if k in e} for e in run["evidence"] if street in e["streets"]
+                ]
                 cited.update(e["source"] for e in evidence if "source" in e)
-                features.append({"type": "Feature", "properties": {**about, "street": street, "evidence": evidence},
-                                 "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]}})
+                features.append(
+                    {
+                        "type": "Feature",
+                        "properties": {**about, "street": street, "evidence": evidence},
+                        "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]},
+                    }
+                )
             # A point at each end of the run where the line really ended.
             line = joined(legs)
             for point, at in ((line[0], run["streets"][0]), (line[-1], run["streets"][-1])):
                 if at not in route.get("goes on at", []):
-                    features.append({"type": "Feature", "properties": {**about, "end": at},
-                                     "geometry": {"type": "Point", "coordinates": list(point)}})
-    head = {"type": "FeatureCollection", "about": GEOMETRY_ABOUT, "date": routes["date"],
-            "sources": {key: sources[key] for key in sorted(cited) if key in sources}}
+                    features.append(
+                        {
+                            "type": "Feature",
+                            "properties": {**about, "end": at},
+                            "geometry": {"type": "Point", "coordinates": list(point)},
+                        }
+                    )
+    head = {
+        "type": "FeatureCollection",
+        "about": GEOMETRY_ABOUT,
+        "date": routes["date"],
+        "sources": {key: sources[key] for key in sorted(cited) if key in sources},
+    }
     text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
     text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"
     (HERE / "data" / routes["geometry"]).write_text(text)
@@ -454,9 +472,17 @@ def combined(network, traced):
                         if a == b:
                             continue
                         key = (street, min(a, b), max(a, b))
-                        found = stretches.setdefault(key, {"points": points if a < b else points[::-1],
-                                                           "kinds": set(), "evidence": set(), "routes": set(),
-                                                           "track": set(), "layers": set()})
+                        found = stretches.setdefault(
+                            key,
+                            {
+                                "points": points if a < b else points[::-1],
+                                "kinds": set(),
+                                "evidence": set(),
+                                "routes": set(),
+                                "track": set(),
+                                "layers": set(),
+                            },
+                        )
                         found["kinds"].add(kind)
                         found["layers"].add(layer)
                         found["evidence"] |= evidence
@@ -468,8 +494,14 @@ def combined(network, traced):
     groups = {}
     for key in sorted(stretches):
         found = stretches[key]
-        claims = (key[0], tuple(sorted(found["kinds"])), tuple(sorted(found["evidence"], key=str)), tuple(sorted(found["routes"])),
-                  tuple(sorted(found["track"])), tuple(layer for layer in LAYERS if layer in found["layers"]))
+        claims = (
+            key[0],
+            tuple(sorted(found["kinds"])),
+            tuple(sorted(found["evidence"], key=str)),
+            tuple(sorted(found["routes"])),
+            tuple(sorted(found["track"])),
+            tuple(layer for layer in LAYERS if layer in found["layers"]),
+        )
         groups.setdefault(claims, []).append(key)
     features, cited = [], set()
     for (street, kinds, evidence, routes, track, layers), keys in groups.items():
@@ -492,17 +524,29 @@ def combined(network, traced):
                 onward = [k for k in at[node] if k not in used]
                 key = onward[0] if len(at[node]) == 2 and onward else None
             cited.update(source for _, _, source in evidence if source)
-            properties = {"street": street, "kinds": list(kinds), "layers": list(layers),
-                          "evidence": [{"kind": k, "basis": b, **({"source": s, "shows": sources[s]["shows"]} if s else {})}
-                                       for k, b, s in evidence]}
+            properties = {
+                "street": street,
+                "kinds": list(kinds),
+                "layers": list(layers),
+                "evidence": [
+                    {"kind": k, "basis": b, **({"source": s, "shows": sources[s]["shows"]} if s else {})}
+                    for k, b, s in evidence
+                ],
+            }
             if track:
                 properties["track"] = [name for _, name, _ in track]
                 properties["track_lines"] = [{"id": i, "name": name, "kind": k} for i, name, k in track]
             if routes:
-                properties["routes"] = [{"id": i, "route": no, "name": name, "date": network["routes"]["date"]}
-                                        for i, no, name in routes]
-            features.append({"type": "Feature", "properties": properties,
-                             "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]}})
+                properties["routes"] = [
+                    {"id": i, "route": no, "name": name, "date": network["routes"]["date"]} for i, no, name in routes
+                ]
+            features.append(
+                {
+                    "type": "Feature",
+                    "properties": properties,
+                    "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]},
+                }
+            )
     lines = len(features)
     # How many stretches touch each point: one means nothing drawn goes on from there.
     touching = {}
@@ -516,13 +560,19 @@ def combined(network, traced):
             properties["track"] = [name for _, name, _ in sorted(end["track"])]
             properties["track_lines"] = [{"id": i, "name": name, "kind": k} for i, name, k in sorted(end["track"])]
         if end["routes"]:
-            properties["routes"] = [{"id": i, "route": no, "name": name, "date": network["routes"]["date"]}
-                                    for i, no, name in sorted(end["routes"])]
-        features.append({"type": "Feature", "properties": properties,
-                         "geometry": {"type": "Point", "coordinates": list(point)}})
-    head = {"type": "FeatureCollection", "about": COMBINED_ABOUT,
-            "layers": {layer: {"date": network[layer]["date"], "about": network[layer]["about"]} for layer in LAYERS},
-            "sources": {key: sources[key] for key in sorted(cited)}}
+            properties["routes"] = [
+                {"id": i, "route": no, "name": name, "date": network["routes"]["date"]}
+                for i, no, name in sorted(end["routes"])
+            ]
+        features.append(
+            {"type": "Feature", "properties": properties, "geometry": {"type": "Point", "coordinates": list(point)}}
+        )
+    head = {
+        "type": "FeatureCollection",
+        "about": COMBINED_ABOUT,
+        "layers": {layer: {"date": network[layer]["date"], "about": network[layer]["about"]} for layer in LAYERS},
+        "sources": {key: sources[key] for key in sorted(cited)},
+    }
     text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
     text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"
     (HERE / "data" / "network.geojson").write_text(text)
@@ -551,7 +601,9 @@ class Lettering:
         pen = SVGPathPen(glyphs, lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
         for name in names:
             # Font units have y up and SVG has y down. Turn by the angle, then move to the place.
-            glyphs[name].draw(TransformPen(pen, (k * cos, k * sin, k * sin, -k * cos, x + start * cos, y + start * sin)))
+            glyphs[name].draw(
+                TransformPen(pen, (k * cos, k * sin, k * sin, -k * cos, x + start * cos, y + start * sin))
+            )
             start += glyphs[name].width * k + spacing * size
         return pen.getCommands()
 
@@ -564,7 +616,7 @@ def off_line(point, points):
     """How far a point is from a line, in metres."""
     px, py = point[0] * M_SQUASH, point[1]
     best = math.inf
-    for (ax, ay), (bx, by) in zip(points, points[1:]):
+    for (ax, ay), (bx, by) in itertools.pairwise(points):
         ax, bx = ax * M_SQUASH, bx * M_SQUASH
         dx, dy = bx - ax, by - ay
         along = ((px - ax) * dx + (py - ay) * dy) / ((dx * dx + dy * dy) or 1e-18)
@@ -576,9 +628,9 @@ def off_line(point, points):
 def beside(street, point, streets):
     """The slope of a street where it passes nearest a point, in degrees clockwise, kept between -90 and 90 so text reads upright."""
     best = (math.inf, 0)
-    for node, links in streets.links[street].items():
+    for links in streets.links[street].values():
         for _, _, points in links:
-            for a, b in zip(points, points[1:]):
+            for a, b in itertools.pairwise(points):
                 d = off_line(point, [a, b])
                 if d < best[0]:
                     (ax, ay), (bx, by) = xy(a), xy(b)
@@ -646,8 +698,16 @@ def letter(label, lettering, streets, extra=""):
         lift = label.get("lift", LIFT)
         x += lift * math.sin(math.radians(angle))
         y -= lift * math.cos(math.radians(angle))
-    d = lettering.path(label["text"], label.get("style", "Regular"), label["size"], x, y,
-                       angle, label.get("spacing", 0), label.get("anchor", "middle"))
+    d = lettering.path(
+        label["text"],
+        label.get("style", "Regular"),
+        label["size"],
+        x,
+        y,
+        angle,
+        label.get("spacing", 0),
+        label.get("anchor", "middle"),
+    )
     inks = {"ink": INK, "water": ON_WATER, "line": LINE}
     if label.get("halo"):
         extra += f' stroke="{PAPER}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"'
@@ -669,12 +729,17 @@ def draw(picture, traced, streets):
             lines.append(points)
             kinds.append(route.get("kind", "tram"))
             # An end gets a dot unless the route goes on from there, off this map or along a part not yet drawn.
-            ends += [(len(lines) - 1, point) for point, name in ((points[0], run[0]), (points[-1], run[-1]))
-                     if name not in route.get("goes on at", [])]
+            ends += [
+                (len(lines) - 1, point)
+                for point, name in ((points[0], run[0]), (points[-1], run[-1]))
+                if name not in route.get("goes on at", [])
+            ]
 
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" '
-        f'role="img" aria-label="{labels["alt"]}">',
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" '
+            f'role="img" aria-label="{labels["alt"]}">'
+        ),
         f'<rect width="{WIDTH}" height="{HEIGHT}" fill="{PAPER}"/>',
     ]
     shapes = []
@@ -699,11 +764,13 @@ def draw(picture, traced, streets):
     # The lines: a paper edge underneath, so a line stays clear where it runs beside the water.
     # Trains go under the trams, in the ink color: the Southern Pacific's solid, the Key Route's dashed.
     d = "".join(line_data(points) for points in lines)
-    out.append(f'<path fill="none" stroke="{PAPER}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>')
-    for kind in STROKES:
+    out.append(
+        f'<path fill="none" stroke="{PAPER}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>'
+    )
+    for kind, stroke in STROKES.items():
         d = "".join(line_data(points) for points, k in zip(lines, kinds) if k == kind)
         if d:
-            out.append(f'<path fill="none" {STROKES[kind]} d="{d}"/>')
+            out.append(f'<path fill="none" {stroke} d="{d}"/>')
 
     # A dot at each end of a line, unless another line passes through the spot.
     dots = set()
@@ -714,8 +781,10 @@ def draw(picture, traced, streets):
         out.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{PAPER}" stroke="{LINE}" stroke-width="3"/>')
 
     plate = labels["plate"]
-    out.append(f'<rect x="{plate["x"]}" y="{plate["y"]}" width="{plate["w"]}" height="{plate["h"]}" rx="4" '
-               f'fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
+    out.append(
+        f'<rect x="{plate["x"]}" y="{plate["y"]}" width="{plate["w"]}" height="{plate["h"]}" rx="4" '
+        f'fill="{PAPER}" stroke="{INK}" stroke-width="2"/>'
+    )
     for key in labels.get("key", []):
         x, y = key["px"]
         out.append(f'<path fill="none" {STROKES[key["kind"]]} d="M{x} {y}h{key["length"]}"/>')
@@ -723,8 +792,12 @@ def draw(picture, traced, streets):
         if not label.get("under"):
             out.append(letter(label, lettering, streets))
 
-    out.append(f'<rect x="6" y="6" width="{WIDTH - 12}" height="{HEIGHT - 12}" fill="none" stroke="{BAND}" stroke-width="12"/>')
-    out.append(f'<rect x="16" y="16" width="{WIDTH - 32}" height="{HEIGHT - 32}" fill="none" stroke="{INK}" stroke-width="2"/>')
+    out.append(
+        f'<rect x="6" y="6" width="{WIDTH - 12}" height="{HEIGHT - 12}" fill="none" stroke="{BAND}" stroke-width="12"/>'
+    )
+    out.append(
+        f'<rect x="16" y="16" width="{WIDTH - 32}" height="{HEIGHT - 32}" fill="none" stroke="{INK}" stroke-width="2"/>'
+    )
     out.append("</svg>")
     (HERE / labels["out"]).write_text("\n".join(out) + "\n")
 
@@ -743,5 +816,6 @@ if __name__ == "__main__":
         raise SystemExit("two lines share an id: " + ", ".join(twice))
     traced = {layer: geometry(network, layer, streets) for layer in LAYERS}
     print("data/network.geojson: {} lines, {} ends".format(*combined(network, traced)))
-    if not all([draw(picture, traced, streets) for picture in PICTURES]):
+    # A list, so that every picture is drawn even after one fails.
+    if not all([draw(picture, traced, streets) for picture in PICTURES]):  # noqa: C419
         raise SystemExit(1)

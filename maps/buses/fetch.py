@@ -14,6 +14,7 @@ The feed's address is read off AC Transit's own page of data downloads each time
 carries a key that AC Transit may change. No personal details are sent: the requests carry only a
 generic client name. Uses only the Python standard library.
 """
+
 import datetime
 import json
 import re
@@ -57,12 +58,18 @@ def fetch_feed():
             # Unpack only plain table names, so nothing in the archive can write outside the folder.
             if re.fullmatch(r"[a-z_]+\.txt", name):
                 (folder / name).write_bytes(z.read(name))
-    (CACHE / "gtfs.json").write_text(json.dumps({
-        "page": PAGE,
-        "terms": TERMS,
-        "fetched": datetime.date.today().isoformat(),
-        "file dated": headers.get("Last-Modified"),
-    }, indent=2) + "\n")
+    (CACHE / "gtfs.json").write_text(
+        json.dumps(
+            {
+                "page": PAGE,
+                "terms": TERMS,
+                "fetched": datetime.date.today().isoformat(),
+                "file dated": headers.get("Last-Modified"),
+            },
+            indent=2,
+        )
+        + "\n"
+    )
 
 
 def fetch_streets():

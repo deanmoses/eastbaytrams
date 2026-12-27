@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# The lint of everything outside the website's code: the repo's Markdown, shell scripts and workflows, and a scan for
-# secrets. scripts/check.sh runs it, and then the site's own lint, `npm run lint` in site/. Add a repo-wide check
-# here, never only in a hook or a workflow. The Python has no lint yet.
+# The lint of everything outside the website's code: the repo's Markdown, Python, shell scripts and workflows, and a
+# scan for secrets. scripts/check.sh runs it, and then the site's own lint, `npm run lint` in site/. Add a repo-wide
+# check here, never only in a hook or a workflow.
 #
 # Usage: scripts/lint.sh [--fix]
 #
-# --fix first rewrites what a formatter can: Prettier over the Markdown and YAML, shfmt over the shell scripts.
+# --fix first rewrites what a formatter can: Prettier over the Markdown and YAML, ruff over the Python, with the
+# fixes it holds safe, and shfmt over the shell scripts.
 #
-# It needs Node and site/node_modules, which scripts/check.sh installs, and four system tools:
-# `brew install actionlint gitleaks shellcheck shfmt`. CI gets the same from scripts/install-lint-tools.sh.
+# It needs Node and site/node_modules, which scripts/check.sh installs, and five system tools:
+# `brew install actionlint gitleaks ruff shellcheck shfmt`. CI gets the same from scripts/install-lint-tools.sh.
 
 set -uo pipefail
 
@@ -110,10 +111,21 @@ prettier_from_site() {
 # The site's own files are the site's lint's, which formats them with the same config.
 DOCS=('*.md' '*.yml' ':!site')
 SHELL_SCRIPTS=('*.sh' .githooks/pre-push)
+# Ruff is always handed its files. Left to find them, it also formats the Python in a Markdown file's code blocks.
+PYTHON=('*.py')
+# No cache, so that no .ruff_cache/ appears in the repo. The whole run takes a fraction of a second without one.
+RUFF_OPTIONS=(--quiet --no-cache)
 
 if [ "$FIX" = "1" ]; then
     echo -n "Fix: Prettier (Markdown and YAML)... "
     over_files prettier_from_site --write -- "${DOCS[@]}"
+    echo -n "Fix: Python (ruff)... "
+    if require ruff; then
+        over_files ruff format "${RUFF_OPTIONS[@]}" -- "${PYTHON[@]}"
+        echo -n "Fix: Python, what ruff can fix safely... "
+        # What is left to fix by hand, the lint below reports.
+        over_files ruff check "${RUFF_OPTIONS[@]}" --fix-only -- "${PYTHON[@]}"
+    fi
     echo -n "Fix: shell scripts (shfmt)... "
     if require shfmt; then
         over_files shfmt --write -- "${SHELL_SCRIPTS[@]}"
@@ -158,6 +170,16 @@ pinned_actions() {
 }
 echo -n "Workflows: actions pinned to a commit... "
 over_files pinned_actions -- '.github/workflows/*.yml'
+
+echo -n "Lint: Python (ruff)... "
+if require ruff; then
+    over_files ruff check "${RUFF_OPTIONS[@]}" -- "${PYTHON[@]}"
+fi
+
+echo -n "Format: Python (ruff)... "
+if require ruff; then
+    over_files ruff format "${RUFF_OPTIONS[@]}" --diff -- "${PYTHON[@]}"
+fi
 
 echo -n "Lint: shell scripts (shellcheck)... "
 if require shellcheck; then

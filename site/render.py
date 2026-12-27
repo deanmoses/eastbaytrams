@@ -15,6 +15,7 @@ colors, the font and the tram in static/built/, so it first has assets.ts refres
 
 Usage: python3 site/render.py
 """
+
 import functools
 import http.server
 import os
@@ -32,7 +33,11 @@ CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacO
 def photograph(base, page, width, height, target, clear=False):
     """Save what Chrome shows of art/<page> at this size. clear leaves the background see-through."""
     command = [
-        CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+        CHROME,
+        "--headless=new",
+        "--disable-gpu",
+        "--hide-scrollbars",
+        "--force-device-scale-factor=1",
         f"--window-size={width},{height}",
         # Lets the font finish loading before the picture is taken.
         "--virtual-time-budget=4000",
@@ -45,7 +50,9 @@ def photograph(base, page, width, height, target, clear=False):
 
 def shrink(source, size, target):
     """A square copy of a picture at a smaller size, made by sips, which every Mac has."""
-    subprocess.run(["sips", "-z", str(size), str(size), str(source), "--out", str(target)], check=True, capture_output=True)
+    subprocess.run(
+        ["sips", "-z", str(size), str(size), str(source), "--out", str(target)], check=True, capture_output=True
+    )
 
 
 def ico(pictures):

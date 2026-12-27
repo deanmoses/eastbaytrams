@@ -1,8 +1,8 @@
-#!/usr/bin/env python3
 """List what differs between two font files: python compare.py old.otf new.otf
 
 Useful after editing, to confirm that only the letters you meant to change did.
 """
+
 import sys
 
 from fontTools.pens.recordingPen import RecordingPen
@@ -36,8 +36,11 @@ def kerning(font):
 def main(old, new):
     a, b = TTFont(old), TTFont(new)
     changed = False
-    for label, x, y in [("letters", outlines(a), outlines(b)), ("typed characters", a.getBestCmap(), b.getBestCmap()),
-                        ("spacing pairs", kerning(a), kerning(b))]:
+    for label, x, y in [
+        ("letters", outlines(a), outlines(b)),
+        ("typed characters", a.getBestCmap(), b.getBestCmap()),
+        ("spacing pairs", kerning(a), kerning(b)),
+    ]:
         diff = sorted(str(k) for k in x.keys() | y.keys() if x.get(k) != y.get(k))
         changed |= bool(diff)
         print(f"{label}: " + (f"{len(diff)} differ: {', '.join(diff[:20])}" if diff else f"all {len(x)} the same"))

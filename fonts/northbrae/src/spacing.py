@@ -1,21 +1,22 @@
 """Work out the gap between every pair of letters from their shapes."""
+
 from shapely.geometry import LineString
 
 from .drawing import moved
 
-SIDE = 25           # space built into each side of a glyph
+SIDE = 25  # space built into each side of a glyph
 WORD_SPACE = 250
 PUNCTUATION = set(".,·:;!?’‘“”-–—/()…+")
 
-AREA = 86           # average white space wanted between two letters
-DEPTH = 95          # white space deeper than this doesn't count
+AREA = 86  # average white space wanted between two letters
+DEPTH = 95  # white space deeper than this doesn't count
 EXTRA = 10
-MIN_GAP = 40        # closest two letters may come
+MIN_GAP = 40  # closest two letters may come
 
 # Pairs that need a different closest distance: (left glyphs, right glyphs, gap)
 EXCEPTIONS = [
     ({"R", "K", "Q"}, {"A", "A.alt", "M", "X", "K", "S"}, 12),  # kicked legs tuck in
-    ({"A"}, {"V", "W"}, 64),                                    # parallel diagonals need air
+    ({"A"}, {"V", "W"}, 64),  # parallel diagonals need air
     ({"V", "W"}, {"A"}, 64),
     ({"A", "A.alt"}, {"M", "K", "X", "R"}, 22),
 ]

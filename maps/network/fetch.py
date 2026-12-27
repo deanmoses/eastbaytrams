@@ -17,6 +17,7 @@ downloads are kept in .cache/, which git ignores. Uses only the Python
 standard library. TIGER/Line files are a work of the US government and are in
 the public domain.
 """
+
 import json
 import struct
 import urllib.request
@@ -56,7 +57,7 @@ def read_dbf(path):
             rec = f.read(rec_len)
             pos, row = 1, {}
             for name, size in fields:
-                row[name] = rec[pos:pos + size].decode("latin-1").strip()
+                row[name] = rec[pos : pos + size].decode("latin-1").strip()
                 pos += size
             yield row
 
@@ -66,16 +67,16 @@ def read_shp(path):
     data = Path(path).read_bytes()
     pos = 100
     while pos < len(data):
-        (length,) = struct.unpack(">I", data[pos + 4:pos + 8])
-        rec = data[pos + 8:pos + 8 + 2 * length]
+        (length,) = struct.unpack(">I", data[pos + 4 : pos + 8])
+        rec = data[pos + 8 : pos + 8 + 2 * length]
         pos += 8 + 2 * length
         if struct.unpack("<i", rec[:4])[0] == 0:
             yield []
             continue
         nparts, npoints = struct.unpack("<ii", rec[36:44])
-        starts = list(struct.unpack(f"<{nparts}i", rec[44:44 + 4 * nparts])) + [npoints]
+        starts = list(struct.unpack(f"<{nparts}i", rec[44 : 44 + 4 * nparts])) + [npoints]
         base = 44 + 4 * nparts
-        pts = struct.unpack(f"<{2 * npoints}d", rec[base:base + 16 * npoints])
+        pts = struct.unpack(f"<{2 * npoints}d", rec[base : base + 16 * npoints])
         yield [[(pts[2 * i], pts[2 * i + 1]) for i in range(starts[p], starts[p + 1])] for p in range(nparts)]
 
 
@@ -167,7 +168,8 @@ def main():
                 continue
             seen.add(row["TLID"])
             streets.setdefault(names[row["FULLNAME"]], []).append(
-                [int(row["TNIDF"]), int(row["TNIDT"]), rounded(parts[0])])
+                [int(row["TNIDF"]), int(row["TNIDT"]), rounded(parts[0])]
+            )
     for name in sorted(set(names.values()) - set(streets)):
         print("no street named", repr(name))
     streets = {name: sorted(streets[name]) for name in sorted(streets)}

@@ -1,9 +1,9 @@
-#!/usr/bin/env python3
 """Build everything: python build.py
 
 Writes fonts/*.otf, fonts/*.woff2 and tester/index.html. The tester's colors come
 from style/colors.tokens.json.
 """
+
 import base64
 import json
 import re

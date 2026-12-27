@@ -56,13 +56,14 @@ The font and the tram are each built by a `build.py` in their own folder. The bu
 
 `scripts/lint.sh` lints everything outside the website's code, and `scripts/check.sh` runs it before the site's own lint, so a push that fails it is refused.
 
-- **Prettier** formats the Markdown and YAML, with the site's config. `scripts/lint.sh --fix` applies it, and formats the shell scripts. Never format by hand.
+- **Prettier** formats the Markdown and YAML, with the site's config. `scripts/lint.sh --fix` applies it, and formats the Python and the shell scripts. Never format by hand.
 - **markdownlint** checks every Markdown file. `.markdownlint.jsonc` holds the two rules that are off.
 - **Doc references.** A path in backticks, a link or an `npm run` script that a doc names has to be there, and so does a doc that code names. Each `paths` line of a rule in `.claude/rules/` has to match a file. So move a doc's mentions with the file. `site/check-docs.ts` is the check, and its header says what it reads as a name.
+- **Ruff** lints and formats the Python, with its default rules and lines to 120. `ruff.toml` is its config. `scripts/lint.sh --fix` formats, and applies the fixes ruff holds safe. Never format by hand.
 - **shellcheck and shfmt** check the shell scripts, **actionlint** the workflows, and every action is pinned to a commit id.
 - **gitleaks** scans every commit for a secret.
-- **The four system tools** come from `brew install actionlint gitleaks shellcheck shfmt`. A missing one is skipped on a Mac and fails in CI, which installs them with `scripts/install-lint-tools.sh`. Dependabot does not see the versions pinned there.
-- **Not linted:** the Python, the OpenTofu config, and JSON outside `site/`, most of which is built.
+- **The five system tools** come from `brew install actionlint gitleaks ruff shellcheck shfmt`. A missing one is skipped on a Mac and fails in CI, which installs them with `scripts/install-lint-tools.sh`. Dependabot does not see the versions pinned there.
+- **Not linted:** the OpenTofu config, and the JSON and HTML outside `site/`, most of which is built. The Python's types are not checked.
 
 ## Landing a change
 

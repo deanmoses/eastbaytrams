@@ -3,6 +3,8 @@
 Units: 1000 per em. The baseline is y=0 and capitals are 700 high. y points up.
 Paths use SVG-style commands M, L, Q and C with absolute coordinates only.
 """
+
+import itertools
 import math
 import re
 
@@ -73,7 +75,7 @@ def stroke(path, width, start=0, end=0, reach=70):
         dx, dy = b.x - a.x, b.y - a.y
         m = math.hypot(dx, dy)
         nx, ny = -dy / m, dx / m
-        for (t0, w0), (t1, w1) in zip(width, width[1:]):
+        for (t0, w0), (t1, w1) in itertools.pairwise(width):
             if t0 <= t <= t1:
                 k = (t - t0) / (t1 - t0)
                 k = k * k * (3 - 2 * k)
@@ -85,9 +87,7 @@ def stroke(path, width, start=0, end=0, reach=70):
         left.append((p.x + nx * half, p.y + ny * half))
         right.append((p.x - nx * half, p.y - ny * half))
     # A quad per step, merged, so tight curves can't fold over themselves.
-    return unary_union([
-        Polygon([left[i], left[i + 1], right[i + 1], right[i]]).buffer(0.05) for i in range(steps)
-    ])
+    return unary_union([Polygon([left[i], left[i + 1], right[i + 1], right[i]]).buffer(0.05) for i in range(steps)])
 
 
 def trim(s):
