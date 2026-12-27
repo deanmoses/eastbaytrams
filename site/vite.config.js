@@ -41,7 +41,9 @@ export default defineConfig({
 			compilerOptions: {
 				runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)
 			},
-			adapter: adapter()
+			adapter: adapter(),
+			// Links start at the root, not at the page, because 404.html is shown at any depth.
+			paths: { relative: false }
 		})
 	],
 	resolve: {

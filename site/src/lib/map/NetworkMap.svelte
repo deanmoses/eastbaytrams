@@ -171,7 +171,6 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
 	.end { fill: var(--map-paper); stroke: var(--map-tram); stroke-width: 3; }
 
-	/* Not `.plate`: static/style.css has a class of that name, and its rules would reach in here. */
 	.title-plate { fill: var(--map-paper); stroke: var(--map-ink); stroke-width: 2; }
 	.band { fill: none; stroke: var(--map-band); stroke-width: 12; }
 	.rule { fill: none; stroke: var(--map-ink); stroke-width: 2; }

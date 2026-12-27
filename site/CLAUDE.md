@@ -12,13 +12,13 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 
 ## What is here
 
-- `src/routes/` — the pages. `+page.svelte` is the front page. `+layout.js` holds the options every page shares.
+- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.js` holds the options every page shares.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
 - `src/app.html` — the frame every page is set in: the icons, the stylesheets and the font preload.
+- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the hero poster, the masthead plate, the title lettering, the row of squares and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
 - `static/` — files published as they are, at the same path: `static/style.css` is served at `/style.css`.
-- `static/style.css` — the site's one stylesheet for page layout and lettering, written by hand. A Svelte component's own `<style>` is for what only that component draws.
-- `static/404.html` — what any address with no file answers. It is a plain file, not a Svelte page. It can be asked for at any depth, so its links start at the root, `/`.
+- `static/style.css` — what every page shares: the typeface, short names for the palette, and how plain text is set. "Where styles go" below.
 - `static/_headers` — the security headers Cloudflare adds to every file it serves. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt`, `static/sitemap.xml` — what search engines read first: everyone may index the site, and the list of its pages.
 - `static/built/` — files made by `assets.js` and `render.py`, below. Never edit them by hand.
@@ -58,6 +58,14 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 - `og.png` — the picture in a shared link's preview, 1200 by 630, from `art/og.html`.
 
 Run `python3 site/render.py` after changing a page in `art/`, a color, the font or the tram, then look at each picture and commit them. It runs `assets.js` first. No check runs it, because it needs Chrome and two runs do not give the same bytes. So a stale picture is not caught: running it is on whoever makes the change. The plan is to move it to JavaScript.
+
+## Where styles go
+
+- **`static/style.css` names no class.** It styles plain elements, such as `body`, `h2`, `p` and `a`, and defines the short color names, such as `--green`. Every page loads it, so a class there would apply to anything on any page that happened to share the name. That happened once: a `.plate` rule for the masthead drew a second outline on the map's title plate.
+- **A block's styles go in its component's `<style>`,** where Svelte keeps them to that component. A style used by one page only goes in that page's `<style>`.
+- **A parent adjusts a block through a CSS variable,** not by reaching into it. The hero sets `--title-size` and `--squares-margin` for the lettering and squares inside it.
+- **Links start at the root.** `vite.config.js` sets `paths.relative` to false, because `404.html` is shown at any depth. In a component, write an address with `asset()` or `resolve()` from `$app/paths`.
+- **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
 
 ## Development pages
 

@@ -99,7 +99,7 @@
 
 <style>
 	.dev { max-width: 76rem; }
-	.dev h1 { font-size: 3rem; -webkit-text-stroke: 0; margin: 1rem 0; }
+	.dev h1 { font: 700 3rem/1 var(--display); color: var(--green); margin: 1rem 0; }
 	.dev h2 { margin-top: 3rem; }
 	form { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 1rem; }
 </style>

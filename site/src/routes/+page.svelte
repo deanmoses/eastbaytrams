@@ -1,4 +1,8 @@
 <script>
+	import { asset } from '$app/paths';
+	import Hero from '#lib/blocks/Hero.svelte';
+	import SiteFooter from '#lib/blocks/SiteFooter.svelte';
+
 	// Tells search engines the site's name and whose it is. It names no person.
 	const structuredData = {
 		'@context': 'https://schema.org',
@@ -48,16 +52,14 @@
 	{@html structuredDataTag}
 </svelte:head>
 
-<header class="hero">
-  <img class="landscape" src="hero/tram-on-street.webp" width="1536" height="1024"
-       alt="A small green and cream tram signed Fourth Street on a street of shops, with people walking, a cyclist in a bike lane and golden hills behind.">
-  <div class="title">
-    <p class="kicker">San Francisco</p>
-    <h1>East Bay Trams</h1>
-    <div class="squares" aria-hidden="true"></div>
-    <p class="motto">Trams built this place. Bring them back.</p>
-  </div>
-</header>
+<Hero
+	kicker="San Francisco"
+	title="East Bay Trams"
+	motto="Trams built this place. Bring them back."
+	picture={asset('hero/tram-on-street.webp')}
+	pictureWidth={1536}
+	pictureHeight={1024}
+	alt="A small green and cream tram signed Fourth Street on a street of shops, with people walking, a cyclist in a bike lane and golden hills behind." />
 
 <main>
 
@@ -87,8 +89,35 @@
 
 </main>
 
-<footer>
-  <div class="squares" aria-hidden="true"></div>
-  <p>East Bay Trams is a public campaign to bring trams back to San Francisco&rsquo;s East Bay.</p>
-  <p>The drawings, colors and writing on this site are in the public domain. Use them for anything.</p>
-</footer>
+<SiteFooter />
+
+<style>
+	/* The roll of towns the old network served, set in the display face. */
+	.towns {
+		margin: 1.4rem 0;
+		/* The letters shrink on the narrowest phones, so the lines break as they do
+		   at 375px. At a fixed size, a two-word name was left alone on a line. */
+		font: 700 clamp(min(1.25rem, 5.2vw), 4vw, 1.6rem)/1.3 var(--display);
+		letter-spacing: 0.03em;
+		color: var(--brick);
+		text-wrap: balance;
+	}
+
+	.points {
+		list-style: none;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		border-top: 2px solid var(--green);
+	}
+	.points li {
+		padding: 0.7rem 0;
+		border-bottom: 1px solid var(--khaki);
+	}
+	.points b {
+		font-family: var(--display);
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		color: var(--brick);
+		margin-right: 0.35em;
+	}
+</style>
