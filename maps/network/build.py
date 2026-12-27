@@ -40,11 +40,20 @@ LIFT = 7
 GAP = 420
 
 M_PER_DEG = 111_320
+# A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
+M_SQUASH = math.cos(math.radians(37.8))
 # How strongly a town's name is inked when it lies under the lines.
 UNDER = 0.2
 # How a street in a run is known: read off a source, inferred from a source that shows a line there
 # without naming the street, or guessed to join two known stretches.
 BASES = ("read", "inferred", "guessed")
+GEOMETRY_ABOUT = (
+    "Built by maps/network/build.py from the routes file of the same name: do not edit. "
+    "Each line is one street a route or line ran along, as longitude and latitude, with today's street name, "
+    "the kind of line (tram, key for a Key Route train, sp for a Southern Pacific train) and the evidence "
+    "that it ran there: read from a source, inferred from one, or guessed. A point marks where a line ended. "
+    "The street geometry is from the US Census Bureau's TIGER/Line files."
+)
 # Set for each picture by frame().
 FRAME = WIDTH = HEIGHT = SQUASH = SCALE = None
 
@@ -79,7 +88,7 @@ def xy(point):
 
 
 def metres(a, b):
-    return math.hypot((a[0] - b[0]) * SQUASH, a[1] - b[1]) * M_PER_DEG
+    return math.hypot((a[0] - b[0]) * M_SQUASH, a[1] - b[1]) * M_PER_DEG
 
 
 # ---------------------------------------------------------------------------
@@ -169,7 +178,7 @@ class Streets:
 
 
 def trace(run, streets, places):
-    """Turn a run into one line of (lon, lat) points.
+    """Turn a run into its stretches: a list of (street, points), one for each street it rides, the points as (lon, lat).
 
     A run is a list of names. The tram runs along every name but the first
     and last, which only say where it starts and ends: each is a cross street
@@ -220,11 +229,68 @@ def trace(run, streets, places):
         chosen.append(choice)
         choice = stage[choice][1]
     chosen.reverse()
-    points = []
+    legs = []
     for street, start, end in zip(ridden, chosen, chosen[1:]):
         leg = streets.path(street, start[1], end[0]) or [streets.where[start[1]]]
-        points += [tuple(p) for p in leg]
+        if legs and legs[-1][1][-1] != tuple(leg[0]):
+            # The two streets do not share a junction: carry the line across the short gap between them.
+            leg = [legs[-1][1][-1]] + list(leg)
+        leg = [tuple(p) for p in leg]
+        legs.append((street, [p for i, p in enumerate(leg) if i == 0 or p != leg[i - 1]]))
+    return legs
+
+
+def joined(legs):
+    """A run's stretches as one line."""
+    points = [p for _, leg in legs for p in leg]
     return [p for i, p in enumerate(points) if i == 0 or p != points[i - 1]]
+
+
+def geometry(file, streets):
+    """Trace every run of a routes file, and write the result beside the Census data as GeoJSON.
+
+    Returns the routes with a "traced" list added to each, one list of stretches per run that could
+    be traced, and the list of what went wrong.
+    """
+    routes = json.loads((HERE / file).read_text())
+    sources = json.loads((HERE / "sources.json").read_text())["sources"]
+    places = {name: tuple(point) for name, point in routes["places"].items()}
+    failed = unsupported(routes)
+    features, cited = [], set()
+    for route in routes["routes"]:
+        name = route.get("no") or route["name"]
+        about = {"route": name, "name": route["name"], "kind": route.get("kind", "tram")}
+        if "closed" in route:
+            about["closed"] = route["closed"]
+            cited.update(part["source"] for part in route["closed"])
+        route["traced"] = []
+        for run in route["runs"]:
+            try:
+                legs = trace(run["streets"], streets, places)
+            except ValueError as error:
+                failed.append(f"{name}: {error}")
+                continue
+            route["traced"].append((run, legs))
+            for street, points in legs:
+                if len(points) < 2:
+                    continue
+                evidence = [{k: e[k] for k in ("basis", "source") if k in e}
+                            for e in run["evidence"] if street in e["streets"]]
+                cited.update(e["source"] for e in evidence if "source" in e)
+                features.append({"type": "Feature", "properties": {**about, "street": street, "evidence": evidence},
+                                 "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]}})
+            # A point at each end of the run where the line really ended.
+            line = joined(legs)
+            for point, at in ((line[0], run["streets"][0]), (line[-1], run["streets"][-1])):
+                if at not in route.get("goes on at", []):
+                    features.append({"type": "Feature", "properties": {**about, "end": at},
+                                     "geometry": {"type": "Point", "coordinates": list(point)}})
+    head = {"type": "FeatureCollection", "about": GEOMETRY_ABOUT, "date": routes["date"],
+            "sources": {key: sources[key] for key in sorted(cited) if key in sources}}
+    text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
+    text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"
+    (HERE / "data" / (Path(file).stem + ".geojson")).write_text(text)
+    return routes, failed
 
 
 # ---------------------------------------------------------------------------
@@ -260,10 +326,10 @@ class Lettering:
 
 def off_line(point, points):
     """How far a point is from a line, in metres."""
-    px, py = point[0] * SQUASH, point[1]
+    px, py = point[0] * M_SQUASH, point[1]
     best = math.inf
     for (ax, ay), (bx, by) in zip(points, points[1:]):
-        ax, bx = ax * SQUASH, bx * SQUASH
+        ax, bx = ax * M_SQUASH, bx * M_SQUASH
         dx, dy = bx - ax, by - ay
         along = ((px - ax) * dx + (py - ay) * dy) / ((dx * dx + dy * dy) or 1e-18)
         along = min(1, max(0, along))
@@ -350,25 +416,18 @@ def letter(label, lettering, streets, extra=""):
     return f'<path fill="{inks[label.get("ink", "ink")]}"{extra} d="{d}"/>'
 
 
-def draw(picture):
+def draw(picture, traced, streets):
     labels = json.loads((HERE / picture).read_text())
-    routes = json.loads((HERE / labels["routes"]).read_text())
+    routes, failed = traced[labels["routes"]]
     frame(labels["frame"], labels["width"])
-    streets = Streets(json.loads((HERE / "data" / "streets.json").read_text()))
     water = json.loads((HERE / "data" / "water.json").read_text())
-    places = {name: tuple(point) for name, point in routes["places"].items()}
     lettering = Lettering()
 
-    lines, ends, failed, kinds = [], [], [], []
-    failed += unsupported(routes)
+    lines, ends, kinds = [], [], []
     for route in routes["routes"]:
-        for run in route["runs"]:
+        for run, legs in route["traced"]:
             run = run["streets"]
-            try:
-                points = trace(run, streets, places)
-            except ValueError as error:
-                failed.append(f"{route.get('no') or route['name']}: {error}")
-                continue
+            points = joined(legs)
             lines.append(points)
             kinds.append(route.get("kind", "tram"))
             # An end gets a dot unless the route goes on from there, off this map or along a part not yet drawn.
@@ -438,5 +497,8 @@ def draw(picture):
 
 
 if __name__ == "__main__":
-    if not all([draw(picture) for picture in PICTURES]):
+    streets = Streets(json.loads((HERE / "data" / "streets.json").read_text()))
+    files = sorted({json.loads((HERE / picture).read_text())["routes"] for picture in PICTURES})
+    traced = {file: geometry(file, streets) for file in files}
+    if not all([draw(picture, traced, streets) for picture in PICTURES]):
         raise SystemExit(1)

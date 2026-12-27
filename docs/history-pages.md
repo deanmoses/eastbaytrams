@@ -87,7 +87,7 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 ## Architecture
 
 - **A database of routes** with rich metadata: the dates each route existed, its stops on any given date, since some routes grew, and which bus routes overlap it now. A JSON file will do for now.
-- **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. `maps/network/` builds it and commits it. It is what the network map component draws, what street lookup measures against and what the year slider filters. It does not exist yet: the map build traces each line and writes only a picture.
+- **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. `maps/network/` builds it and commits it. It is what the network map component draws, what street lookup measures against and what the year slider filters. The map build writes one for each of its routes files, in `maps/network/data/`, and `maps/network/CLAUDE.md` describes them. They do not yet carry opening dates or old street names.
 - **A database of maps:** what the East Bay, and maybe Treasure Island and San Francisco, looked like on a given date.
 - **A database of remnants.** A JSON file will do.
 - **A database of neighborhoods.** A JSON file will do.
@@ -105,7 +105,7 @@ For the map, the line between the two is the geometry file. Python fetches the C
 |---|---|---|---|
 | Website pages, `site/` | Hand-written HTML | SvelteKit, every page built to a plain file | The pages are driven by data, and the Worker stays without code |
 | Map data, `maps/network/fetch.py` | Python, standard library | Stays in Python | It downloads large Census files and reads shapefiles. The browser never does that, and its output is committed |
-| Map tracing, `maps/network/build.py` | Python, standard library, traces each route and keeps the result only inside the picture | Stays in Python, and writes the geometry file | Street lookup and the year slider need the traced lines, not the code that traces them |
+| Map tracing, `maps/network/build.py` | Python, standard library, traces each route and writes the geometry files | Stays in Python | Street lookup and the year slider need the traced lines, not the code that traces them |
 | Map drawing, `maps/network/build.py` | Python and `fonttools`, writes SVG pictures | Becomes the network map component, reading the geometry file | One drawing for every page and for the browser |
 | Map measuring: how far a point is from a line, which lines a date has | Not written | JavaScript | Street lookup and the year slider run it in the browser |
 | Site assets, `site/build.py` | Python, standard library | Fold into the SvelteKit build | It only copies the colors, fonts and tram drawings into the site |

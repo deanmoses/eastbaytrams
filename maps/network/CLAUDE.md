@@ -17,7 +17,8 @@ Neither is on the website yet: the owner has not approved one for the site, and 
 - `labels.json`, `labels-1916.json` — one per picture: the lettering and title plate, and also which routes file the picture is drawn from, the `frame` of the world it shows, its `width` and the file it is written `out` to. Written by hand.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `data/streets.json`, `data/water.json` — built by `fetch.py`. Never edit them by hand.
-- `build.py` — draws the map. Needs `fonttools`, pinned in `requirements.txt`.
+- `build.py` — traces every route along the streets, writes the geometry files and draws the pictures. Needs `fonttools`, pinned in `requirements.txt`.
+- `data/routes.geojson`, `data/track-1916.geojson` — the geometry files, built by `build.py`, one for each routes file. Never edit them by hand. `docs/history-pages.md` plans for the website's map, street lookup and year slider to read them, so their shape is a contract: change it with care.
 - `network.svg`, `berkeley-oakland-1916.svg` — built by `build.py`, which draws every picture listed in its `PICTURES`. Never edit them by hand.
 
 After changing a routes file, run `python3 fetch.py` if a run names a street it did not name before, then `build.py`, then look at the picture and commit everything. No check rebuilds the map, because the build needs `fonttools`. So a stale picture is not caught: rebuilding is on whoever makes the change. The build also checks the evidence in each routes file.
@@ -32,6 +33,16 @@ A route has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern
 - **`goes on at`** lists the ends of a route that are not real ends, because the route carries on off the map or along a part not yet drawn. Those ends get no dot.
 - **`drawn`** is `all` or `part`, in `routes.json` only, and `note` says what is missing or could not be made out.
 - **`closed`** lists when a route, or a named `part` of it, closed, each with its `source`. No opening dates are recorded yet: no source seen gives them.
+
+## The geometry files
+
+Each is GeoJSON, with longitude and latitude from the Census street data.
+
+- **A line** is one street that one route or line ran along. Its properties are `route` (the number, or the name where there is none), `name`, `kind`, `street` (today's name), `evidence` (the entries that cover this street, each a `basis` and, unless guessed, a `source`) and `closed` where the route has closing dates.
+- **A point** marks an end of a run where the line really ended. Its `end` property is the cross street or place. An end listed in `goes on at` gets no point.
+- **At the top,** beside `features`: `about`, the `date` of the routes file, and `sources`, a copy of the entries in `sources.json` that the file cites, so the file can be read on its own.
+
+One line of the file is one feature, so a change to a route shows as a small diff.
 
 ## Evidence
 
