@@ -75,28 +75,39 @@ test('the routes of 1932 are tram lines alone, and no more of them than have a r
     }
 });
 
-test('the track of about 1916 is every kind on every stretch of the track layer', () => {
+test('the track of about 1916 is each kind the track layer has a line of, on each of its stretches', () => {
     const all = strands(network, { layers: ['track'] });
     const track = lines.filter((line) => line.properties.layers.includes('track'));
     assert.ok(track.length > 0 && track.length < lines.length);
     assert.equal(
         all.length,
-        track.reduce((count, line) => count + line.properties.kinds.length, 0),
+        track.reduce(
+            (count, line) => count + new Set(line.properties.track_lines?.map((trackLine) => trackLine.kind)).size,
+            0,
+        ),
     );
     assert.ok(all.some((strand) => strand.offset !== 0));
 });
 
-test('a track line is found by its name, and by its kind where it shares a street', () => {
-    const name = 'Key Route: Berkeley line';
-    const on = lines.filter((line) => line.properties.track?.includes(name) === true);
-    assert.ok(on.length > 0, `no stretch is on the ${name}`);
-    const found = strands(network, { track: [name], kinds: ['key'] });
+test('a track line is found by its id, and on a shared street it is that line alone', () => {
+    const id = 'key-berkeley';
+    const on = lines.filter((line) => line.properties.track_lines?.some((trackLine) => trackLine.id === id) === true);
+    assert.ok(on.length > 0, `no stretch is on ${id}`);
+    assert.ok(on.some((line) => line.properties.kinds.length > 1));
+    const found = strands(network, { track: [id] });
     assert.equal(found.length, on.length);
     assert.ok(found.every((strand) => strand.kind === 'key'));
 });
 
+test('a route is found by its id', () => {
+    const id = 'key-6';
+    const on = lines.filter((line) => line.properties.routes?.some((use) => use.id === id) === true);
+    assert.ok(on.length > 0, `no stretch is on ${id}`);
+    assert.equal(strands(network, { routes: [id] }).length, on.length);
+});
+
 test('lighting a route leaves every line drawn, some of them faint', () => {
-    const lit = { routes: ['6'] };
+    const lit = { routes: ['key-6'] };
     const all = strands(network, undefined, lit);
     assert.equal(all.length, strands(network).length);
     assert.ok(all.some((strand) => strand.lit));

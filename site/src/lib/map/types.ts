@@ -26,8 +26,19 @@ interface Claim {
     shows?: string;
 }
 
+/** A line of the track layer on a stretch of street. */
+interface TrackLine {
+    /** Its permanent id, such as `key-berkeley`: what filters and addresses use. */
+    id: string;
+    /** What a reader sees, such as `Key Route: Berkeley line`. */
+    name: string;
+    kind: Kind;
+}
+
 /** A numbered route that used a street, on the date given. */
 interface RouteUse {
+    /** The route's permanent id, such as `key-6`: what filters and addresses use. */
+    id: string;
     route: string;
     name: string;
     date: string;
@@ -46,8 +57,9 @@ export interface Line {
         kinds: Kind[];
         /** Which layers claim it. */
         layers: Layer[];
-        /** The names of the track layer's lines on it, of whatever kind. */
-        track?: string[];
+        /** The track layer's lines on it. */
+        // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the geometry file gives it
+        track_lines?: TrackLine[];
         evidence: Claim[];
         /** The numbered routes that used it. The routes layer holds tram routes only. */
         routes?: RouteUse[];
@@ -63,8 +75,9 @@ export interface End {
         kinds: Kind[];
         /** True where nothing in the whole file goes on from the point. */
         last: boolean;
-        /** The names of the track lines that ended there. */
-        track?: string[];
+        /** The track lines that ended there. */
+        // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the geometry file gives it
+        track_lines?: TrackLine[];
         routes?: RouteUse[];
     };
 }
@@ -162,12 +175,11 @@ export interface Selection {
      */
     layers?: Layer[];
     /**
-     * Lines on a stretch that one of these track lines ran along, by the track layer's names. The file names the
-     * track lines of a stretch but not the kind of each, so on a shared street this chooses every kind: give `kinds`
-     * too to choose one.
+     * These lines of the track layer, by id, such as `['key-berkeley']`. On a shared street it chooses that line's
+     * kind alone.
      */
     track?: string[];
-    /** Tram lines these numbered routes used, or `'all'` for any numbered route: the network of 1932. */
+    /** Tram lines these numbered routes used, by id, such as `['key-6']`, or `'all'` for any numbered route. */
     routes?: string[] | 'all';
     /**
      * Lines that a source of this date shows, or that a route used on it. A date matches by how it starts, so `1911`

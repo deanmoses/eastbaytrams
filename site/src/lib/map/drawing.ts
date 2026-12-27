@@ -122,14 +122,14 @@ function pathData(points: Point[], xy: View['xy']): string {
 /** Whether a kind of line on a stretch of street is among those chosen. */
 function chosen(line: Line, kind: Kind, { kinds, layers, track, routes, date }: Selection = {}): boolean {
     if (kinds && !kinds.includes(kind)) return false;
-    // The routes layer holds tram routes alone. The file does not say which kinds the track layer claims on a
-    // stretch, so every kind there is taken as track.
-    const claimed = new Set(line.properties.layers.filter((layer) => layer === 'track' || kind === 'tram'));
-    if (layers?.every((layer) => !claimed.has(layer)) === true) return false;
-    if (track?.every((name) => line.properties.track?.includes(name) !== true) === true) return false;
+    // The track layer's lines of this kind on the stretch.
+    const onTrack = (line.properties.track_lines ?? []).filter((trackLine) => trackLine.kind === kind);
     // The routes layer holds the Key System's tram routes, so a route says nothing of a train on the same street.
     const used = kind === 'tram' ? (line.properties.routes ?? []) : [];
-    if (routes !== undefined && used.every((use) => routes !== 'all' && !routes.includes(use.route))) return false;
+    const claimed = { track: onTrack.length > 0, routes: used.length > 0 };
+    if (layers?.every((layer) => !claimed[layer]) === true) return false;
+    if (track && onTrack.every((trackLine) => !track.includes(trackLine.id))) return false;
+    if (routes !== undefined && used.every((use) => routes !== 'all' && !routes.includes(use.id))) return false;
     if (date === undefined) return true;
     return (
         line.properties.evidence.some((claim) => claim.kind === kind && claim.shows?.startsWith(date) === true) ||

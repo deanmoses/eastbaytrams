@@ -15,10 +15,13 @@ The network map component, drawing the combined geometry file in several ways. A
 
     const lines = $derived(data.network.features.filter((feature) => isLine(feature)));
     const shared = $derived(lines.filter((line) => line.properties.kinds.length > 1));
-    const routeNames = $derived(
-        [...new Set(lines.flatMap((line) => (line.properties.routes ?? []).map((use) => use.route)))].toSorted((a, b) =>
-            a.localeCompare(b, 'en', { numeric: true }),
-        ),
+    // A reader sees a route's number and a track line's name. The ids are what the filters take.
+    const routeChoices = $derived(
+        [
+            ...new Map(
+                lines.flatMap((line) => (line.properties.routes ?? []).map((use) => [use.id, use] as const)),
+            ).values(),
+        ].toSorted((a, b) => a.route.localeCompare(b.route, 'en', { numeric: true })),
     );
     const dates = $derived(
         [...new Set(lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.shows ?? [])))].toSorted(
@@ -26,8 +29,14 @@ The network map component, drawing the combined geometry file in several ways. A
         ),
     );
 
-    const trackNames = $derived(
-        [...new Set(lines.flatMap((line) => line.properties.track ?? []))].toSorted((a, b) => a.localeCompare(b)),
+    const trackChoices = $derived(
+        [
+            ...new Map(
+                lines.flatMap((line) =>
+                    (line.properties.track_lines ?? []).map((trackLine) => [trackLine.id, trackLine] as const),
+                ),
+            ).values(),
+        ].toSorted((a, b) => a.name.localeCompare(b.name)),
     );
 
     // Shattuck Avenue from Rose Street down to where Adeline Street leaves it, and Adeline Street beyond: trams,
@@ -139,20 +148,20 @@ The network map component, drawing the combined geometry file in several ways. A
     />
 
     <h2>One route lit up within the network</h2>
-    <p><code>lit={`{{ routes: ['6'] }}`}</code>, with the whole network drawn.</p>
+    <p><code>lit={`{{ routes: ['key-6'] }}`}</code>, with the whole network drawn.</p>
     <NetworkMap
         network={data.network}
         water={data.water}
         frame={[-122.33, 37.78, -122.19, 37.9]}
         width={900}
-        lit={{ routes: ['6'] }}
+        lit={{ routes: ['key-6'] }}
         alt="Route 6 lit up within the whole network."
     />
 
     <h2>One track line lit up</h2>
     <p>
-        <code>lit={`{{ track: ['Key Route: Berkeley line'], kinds: ['key'] }}`}</code>, with the track of about 1916
-        drawn.
+        <code>lit={`{{ track: ['key-berkeley'] }}`}</code>, with the track of about 1916 drawn. On Shattuck Avenue the
+        Key Route alone is lit.
     </p>
     <NetworkMap
         network={data.network}
@@ -160,7 +169,7 @@ The network map component, drawing the combined geometry file in several ways. A
         frame={berkeley}
         width={900}
         show={{ layers: ['track'] }}
-        lit={{ track: ['Key Route: Berkeley line'], kinds: ['key'] }}
+        lit={{ track: ['key-berkeley'] }}
         alt="The Key Route's Berkeley line lit up within the track of about 1916."
     />
 
@@ -193,14 +202,17 @@ The network map component, drawing the combined geometry file in several ways. A
                 Light up route
                 <select bind:value={route}>
                     <option value="">every route</option>
-                    {#each routeNames as name (name)}<option value={name}>{name}</option>{/each}
+                    {#each routeChoices as choice (choice.id)}<option value={choice.id}>
+                            {choice.route}
+                            {choice.name}
+                        </option>{/each}
                 </select>
             </label>
             <label>
                 Light up track line
                 <select bind:value={trackLine}>
                     <option value="">every line</option>
-                    {#each trackNames as name (name)}<option value={name}>{name}</option>{/each}
+                    {#each trackChoices as choice (choice.id)}<option value={choice.id}>{choice.name}</option>{/each}
                 </select>
             </label>
             {#each KINDS as kind (kind)}

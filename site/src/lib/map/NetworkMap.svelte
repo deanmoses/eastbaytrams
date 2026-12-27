@@ -30,7 +30,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
          */
         show?: Selection | undefined;
         /**
-         * Which of the lines drawn to light up: `{ routes: ['6'] }`, `{ kinds: ['tram'] }`. The rest are drawn
+         * Which of the lines drawn to light up: `{ routes: ['key-6'] }`, `{ kinds: ['tram'] }`. The rest are drawn
          * faint. Left out, every line is drawn at full strength.
          */
         lit?: Selection | undefined;
