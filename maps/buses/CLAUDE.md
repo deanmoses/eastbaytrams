@@ -38,7 +38,7 @@ Two operators are matched, listed in `operators.json`. To add another, add it th
 ### The Emery Go-Round, Emeryville's free shuttle
 
 - **Source:** its GTFS schedule feed, at the address given on <https://emerygoround.com/developers/>.
-- **Terms: none stated.** That page, read on 27 December 2026, offers the feed to developers and gives no terms of use and no license. The site's footer reserves all rights. It is credited in the same way as AC Transit.
+- **Terms: none stated.** That page, read on 27 December 2026, offers the feed to developers and gives no terms of use and no license. The site's footer reserves all rights. What is worked out from the feed stays in `overlaps.json` all the same, as AC Transit's does, and it is credited in the same way.
 
 ### Both
 
