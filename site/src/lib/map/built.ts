@@ -12,7 +12,7 @@ if (!isNetworkMap(parsed)) throw new Error('maps/network/data/network.geojson ha
 /** The built map file as it is written, for what reads a track's days from it. */
 export const file: NetworkMap = parsed;
 
-/** The lines of the old network, each with its kinds. */
+/** The old network as the site holds it: its stretches of street, each with its kinds, and its ends. */
 export const network = networkOf(parsed, records.services);
 
 /** What each street was called while cars ran on it, by today's name. */

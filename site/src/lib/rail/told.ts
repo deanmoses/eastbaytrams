@@ -52,7 +52,7 @@ export interface OtherName {
 interface PageWords {
     /** The page's address under the service pages' folder. */
     slug: string;
-    /** The service's name, every word spelled out. A line with no name is called by its street or place. */
+    /** The service's name, every word spelled out. One with no name is called by its street or place. */
     title: string;
     /** The photograph that leads the page, by its id in data/photos.json, picked by hand. */
     photo?: string;

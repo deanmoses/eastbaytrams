@@ -64,15 +64,15 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         /** Today's streets and landmarks, drawn faintly under the lines so that a reader knows the place. */
         base?: Base | undefined;
         /**
-         * Services to make links of. Each is a link along the whole of its line, and is
+         * Services to make links of. Each is a link along the whole of what it rode, and is
          * highlighted under the pointer or when a keyboard reaches it.
          */
         links?: MapLink[];
-        /** Told which linked line the pointer or the keyboard is on, and told nothing when it leaves. */
+        /** Told which linked service the pointer or the keyboard is on, and told nothing when it leaves. */
         onpoint?: (link: MapLink | undefined) => void;
         /**
-         * Told which linked line was clicked. With this given a plain click no longer follows the link: the page
-         * does something of its own, such as showing the line's card. Without scripts the link still leads.
+         * Told which linked service was clicked. With this given a plain click no longer follows the link: the page
+         * does something of its own, such as showing the service's card. Without scripts the link still leads.
          */
         onpick?: (link: MapLink) => void;
         /**
@@ -82,7 +82,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         solo?: string | undefined;
         /** The lit lines are the page's subject, as one service on its own page: they are drawn heavier. */
         strong?: boolean;
-        /** The id of a linked line the reader has picked: it keeps its highlight and is drawn in at full strength. */
+        /** The id of a linked service the reader has picked: it keeps its highlight and is drawn in at full strength. */
         picked?: string | undefined;
         /** Places to ring, for a page that points something out. */
 
@@ -132,7 +132,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const faint = $derived(drawn.lines.filter((line) => solo !== undefined || !line.lit));
     const bright = $derived(drawn.lines.filter((line) => solo === undefined && line.lit));
     const alone = $derived(drawn.ways.find((way) => way.id === solo));
-    // A picked line is drawn in as one shown alone is, on a band, under the lines at full strength: the page's own
+    // A picked service is drawn in as one shown alone is, on a band, under the lines at full strength: the page's own
     // lines stay whole where the two share a street.
     const chosen = $derived(solo === undefined ? drawn.ways.find((way) => way.id === picked) : undefined);
     const linked = $derived(
@@ -594,7 +594,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         }
     }
 
-    /* A linked line shows the pointer or the keyboard by its band, not by a box round the whole of it. */
+    /* A linked service shows the pointer or the keyboard by its band, not by a box round the whole of it. */
     a {
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;

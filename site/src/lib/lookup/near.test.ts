@@ -56,7 +56,7 @@ const made: Network = {
 /** Within a metre and a half: the made-up lines are placed by a rounded length of a degree. */
 const about = (metres: number, wanted: number): boolean => Math.abs(metres - wanted) < 1.5;
 
-test('each line is given once, nearest first, by the stretch that comes nearest', () => {
+test('each service is given once, nearest first, by the stretch that comes nearest', () => {
     const services = servicesNear(made, place(30, 0), names);
     assert.deepEqual(
         services.map((service) => `${service.routed ? 'routed ' : ''}${service.id} on ${service.street}`),
@@ -92,7 +92,7 @@ test('a point beyond the end of a line is measured to its end', () => {
     assert.ok(about(first.metres, 500), `${first.metres} m`);
 });
 
-test('a walk takes the lines within it, and the nearest alone where none is', () => {
+test('a walk takes the services within it, and the nearest alone where none is', () => {
     const ids = (services: ReturnType<typeof within>) => services.map((service) => service.id);
     assert.deepEqual(ids(within(servicesNear(made, place(30, 0), names))), ['key-1', 'key-2', 'sp-far']);
     assert.deepEqual(ids(within(servicesNear(made, place(30, 0), names), 200)), ['key-1']);

@@ -67,8 +67,8 @@ function ran(id: string): Ran {
 }
 
 /** The photographs of a service, by its permanent id, the one that leads its page first. */
-export const photographsOf = (line: string): Photo[] =>
-    photosOf(file, ran(line), services.find((service) => service.id === line)?.page?.photo);
+export const photographsOf = (id: string): Photo[] =>
+    photosOf(file, ran(id), services.find((service) => service.id === id)?.page?.photo);
 
 /** The photographs taken in a city, by its name, the one that leads its page first. */
 export const photographsIn = (town: string): Photo[] =>

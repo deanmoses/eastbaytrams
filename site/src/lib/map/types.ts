@@ -255,6 +255,6 @@ export interface MapData {
     /** Today's streets and landmarks, under the lines. */
     base: Base;
     labels: Label[];
-    /** A card for every line the map makes a link of. */
+    /** A card for every service the map makes a link of. */
     cards: Card[];
 }

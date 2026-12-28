@@ -1,9 +1,9 @@
 <!--
 @component
-The network map showing one line at a time, with a card of facts about it beside the map. It steps on by itself, and
-a reader can stop it, step it, or pick a line. Every line on the map is a link to its page.
+The network map showing one service at a time, with a card of facts about it beside the map. It steps on by itself, and
+a reader can stop it, step it, or pick a service. Every service on the map is a link to its page.
 
-Before the browser starts it, and with scripts off, it is the whole network with the list of lines beside it, so
+Before the browser starts it, and with scripts off, it is the whole network with the list of services beside it, so
 nothing is lost.
 -->
 <script lang="ts">
@@ -22,13 +22,13 @@ nothing is lost.
         /** Today's streets and landmarks, to draw under the lines. */
         base?: Base | undefined;
         alt: string;
-        /** The lines to stop at, in order. */
+        /** The services to stop at, in order. */
         stops: Card[];
-        /** The other lines of the map, whose card shows when a reader clicks one. */
+        /** The other services of the map, whose card shows when a reader clicks one. */
         others?: Card[];
-        /** Every line of the map that has a page, to make a link of. */
+        /** Every service of the map that has a page, to make a link of. */
         links?: MapLink[];
-        /** How long each line stays, in seconds. */
+        /** How long each service stays, in seconds. */
         seconds?: number;
     }
 
@@ -51,10 +51,10 @@ nothing is lost.
     let at = $state<number | undefined>();
     let isPlaying = $state(true);
     let isHeld = $state(false);
-    // A line the reader clicked on the map, shown in place of the show's own until the reader steps on.
+    // A service the reader clicked on the map, shown in place of the show's own until the reader steps on.
     let picked = $state<Card | undefined>();
     const stop = $derived(picked ?? (at === undefined ? undefined : stops[at]));
-    // The card lies on the map in the corner the line keeps most clear of. It takes this much of the map each way.
+    // The card lies on the map in the corner the service keeps most clear of. It takes this much of the map each way.
     const corner = $derived(stop ? clearCorner(network, stop.id, frame, [0.36, 0.36]) : undefined);
     let pointed = $state<MapLink | undefined>();
 

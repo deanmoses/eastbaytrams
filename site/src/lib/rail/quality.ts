@@ -137,7 +137,7 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
     /** A service in words: its number and name, or its name and what it was. */
     function service(one: Service): Named {
         const called = calledOf(records, one);
-        // A line with no name is called by its rails, and rails with no name by their street.
+        // A service with no name is called by its rails, and rails with no name by their street.
         const rode = tracksOf(one).flatMap((id) => trackOf.get(id) ?? []);
         const name = called.name === '' ? LIST.format([...new Set(rode.map((each) => streetOf(each)))]) : called.name;
         let text = `${name} tram line`;

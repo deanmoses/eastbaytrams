@@ -181,7 +181,7 @@ test('a weak spot is named in words a reader knows, and links the route\u{2019}s
     assert.equal(rails.where, 'from 5th Street to 9th Street');
     assert.deepEqual(rails.says, ['It joins two known stretches.']);
     assert.deepEqual(rails.riders, { label: 'Ridden by', named: [{ text: 'Route 1, Hill', slug: '1-hill' }] });
-    // A track with no name is called by its street, and a line with no name by its rails.
+    // A track with no name is called by its street, and a service with no name by its rails.
     assert.equal(section('stubs').items[0]?.subject.text, 'Hill Road tram line');
     assert.equal(section('stubs').items[0]?.where, 'the rails on Hill Road, from Main Street to the quarry');
     assert.equal(section('paths-guessed').items[0]?.where, 'on Hill Road, from Main Street to the quarry');

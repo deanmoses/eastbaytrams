@@ -1,6 +1,6 @@
 <!--
 @component
-The card of facts about one line, laid over the map in a corner. The whole card is a link to the line's page.
+The card of facts about one service, laid over the map in a corner. The whole card is a link to the service's page.
 
 It goes inside a box that holds the map and is `position: relative`, within a container whose width the card asks:
 on one too narrow to hold it, the card goes under the map.

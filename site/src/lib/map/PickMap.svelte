@@ -1,7 +1,7 @@
 <!--
 @component
-The network map with every line that has a page made a link: the pointer highlights a line, and a click lays a card
-of its facts on the map, which leads to the line's page. With scripts off a click on a line leads straight there.
+The network map with every service that has a page made a link: the pointer highlights a service, and a click lays a card
+of its facts on the map, which leads to the service's page. With scripts off a click on a service leads straight there.
 -->
 <script lang="ts">
     import { clearCorner, kindsIn } from './drawing.ts';
@@ -29,14 +29,14 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
 
     const kinds = $derived(kindsIn(network, lit));
     const links = $derived(cards.map(({ id, href, heading }) => ({ id, href, label: heading })));
-    // The line the reader clicked, whose card is on the map.
+    // The service the reader clicked, whose card is on the map.
     let picked = $state<Card | undefined>();
     // The map's size on the page, in px, once the browser has laid it out.
     let wide = $state(0);
     let tall = $state(0);
     // The card's own height, which is 220 px until the browser has laid it out.
     let high = $state(0);
-    // The card lies in the corner its line keeps farthest from. It is 30% of the map wide and no less than 240 px,
+    // The card lies in the corner its service keeps farthest from. It is 30% of the map wide and no less than 240 px,
     // with a margin: so on a small map it takes more of it.
     const share = $derived<[number, number]>(
         wide > 0 && tall > 0
@@ -72,7 +72,7 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
                 {marks}
                 picked={picked?.id}
                 onpick={(link: MapLink) => {
-                    // A second click on a line puts its card away.
+                    // A second click on a service puts its card away.
                     picked = picked?.id === link.id ? undefined : cards.find((card) => card.id === link.id);
                     high = 0;
                 }}

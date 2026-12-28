@@ -1,4 +1,4 @@
-// Street lookup's measuring: which old lines ran near a place, and how far off. docs/history-pages.md plans the
+// Street lookup's measuring: which old services ran near a place, and how far off. docs/history-pages.md plans the
 // feature, under "Street lookup". It reads the old network and what each service is called, and runs in the browser.
 import { bestBasis, isStretch } from '../map/drawing.ts';
 import type { Basis, Kind, Network, Point } from '../map/types.ts';
@@ -8,10 +8,10 @@ const M_PER_DEG = 111_320;
 // A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
 const M_SQUASH = Math.cos((37.8 * Math.PI) / 180);
 
-/** How far a visitor is taken to walk to a line, in metres: about ten minutes. */
+/** How far a visitor is taken to walk to a service, in metres: about ten minutes. */
 export const WALK = 800;
 
-/** An old line and how near it came to a place. */
+/** An old service and how near it came to a place. */
 export interface Near {
     /** The service's permanent id, such as `key-6` or `key-berkeley`. */
     id: string;
@@ -25,15 +25,15 @@ export interface Near {
     number?: string;
     /** What a reader sees, such as `College` or `Berkeley line`. */
     name: string;
-    /** How far the place is from the nearest of the line's rails, in metres. */
+    /** How far the place is from the nearest of the service's rails, in metres. */
     metres: number;
-    /** The place on the line nearest to it. */
+    /** The place on the service nearest to it. */
     at: Point;
-    /** The street the line ran along there, by today's name. */
+    /** The street the service ran along there, by today's name. */
     street: string;
     /** The city that stretch lies in, where it lies in one. */
     town?: string;
-    /** The best evidence that the line ran along that stretch. */
+    /** The best evidence that the service ran along that stretch. */
     basis?: Basis;
 }
 
@@ -94,7 +94,7 @@ export function servicesNear(network: Network, point: Point, called: Record<stri
 }
 
 /**
- * The lines within a walk of a place, nearest first. Where none is that near the nearest alone is given, so a visitor
+ * The services within a walk of a place, nearest first. Where none is that near the nearest alone is given, so a visitor
  * is always told of one: its `metres` says it is farther.
  */
 export function within(services: Near[], walk: number = WALK): Near[] {
@@ -107,7 +107,7 @@ export function within(services: Near[], walk: number = WALK): Near[] {
 const SAME_RAILS = 30;
 
 /**
- * The lines to tell a visitor of, from those found: a tram service that is not routed is left out where a routed one
+ * The services to tell a visitor of, from those found: a tram service that is not routed is left out where a routed one
  * ran on the same rails, since that one's page tells of them. A train's rails are its own, so it stays.
  */
 export function told(services: Near[]): Near[] {

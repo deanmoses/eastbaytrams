@@ -157,7 +157,7 @@ A page for each old service that has one, a tram or a train, which `docs/history
 
 A page for each of the 11 cities the old network ran in, which `docs/history-pages.md` plans under "City pages". All are development pages, with an index at `/dev/cities`. **No city page is live,** for the reasons no service page is. `src/lib/cities/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
 
-- **A city is today's city limits.** A line outside every city, as in Kensington or Ashland, is on no page.
+- **A city is today's city limits.** A stretch of street outside every city, as in Kensington or Ashland, is on no page.
 - **No count of the numbered routes alone is given.** Those are the routes of the 1932 list, which was not the network's peak.
 - **To go live,** a city page needs what a service page does, and a move to its address at the top level, as `/berkeley`, which `docs/history-pages.md` gives.
 
@@ -190,7 +190,7 @@ A service's page shows the old photographs taken where it ran, a city's those ta
 - **The page makes no promise of privacy,** such as "What you type stays on your device": none could check it.
 - **Do not swap the street list for the browser's `<datalist>`,** which is patchy on phones. Free text is never parsed.
 - **A "no" never says no tram ran there.** It says no line on the map so far, since the map data has known gaps.
-- **The bus operators' credit is owed on this page** before it goes live, since a line's card names today's buses.
+- **The bus operators' credit is owed on this page** before it goes live, since a service's card names today's buses.
 - **Not done:** a street alone gives no answer, two streets that meet twice give the first corner found, a narrow phone squeezes the table, and nothing tests the page itself.
 - **To go live,** the page needs what a service page does, `maps/addresses/**` and `maps/base/**` added to the paths that start the deploy in `.github/workflows/deploy.yml`, and an address, which `docs/history-pages.md` leaves open.
 

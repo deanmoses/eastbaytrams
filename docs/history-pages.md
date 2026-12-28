@@ -57,7 +57,7 @@ A page for each old service, a tram or a train, with historical photos and gener
 - **A line that came and went before about 1911** may be in neither the data nor the research. "Every tram line" means every one found.
 - **To answer:** when a tram route ended its life as a transbay line, as the 31 did as the K, which page is the canonical one.
 - **To answer:** whether a service's page goes live before its facts are checked in print. The 1932 list comes from one compilation that names no sources.
-- **A service's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/photos.json` lists those the project can publish, each with the lines that ran at its place, and `photos/CLAUDE.md` says where their copies for the web are. `site/CLAUDE.md` says how a page shows them, under "Photographs". The city and system pages show them too. Not built: photographs on the map.
+- **A service's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/photos.json` lists those the project can publish, each with the lines that ran at its place, and `photos/CLAUDE.md` says where their copies for the web are. `site/CLAUDE.md` says how a page shows them, under "Photographs". The city and company pages show them too. Not built: photographs on the map.
 
 ### City pages
 
@@ -95,7 +95,7 @@ A page for each company that operated a service. It answers "what was the Key Sy
 - **A section shows only when its data exists,** as on a service page. Oakland Traction's page has no story and no dates of its own yet: those of its lines' early years are still told on the Key System's page.
 - **It is made the way a service page is.** A company's record in `data/rail/companies/` holds the page's address, heading, dates and prose under `page`. A module in `site/src/lib/`, with a test of its own, joins it to the records and the built map. `site/CLAUDE.md` describes them, under "Company pages".
 - **To answer:** whether the Southern Pacific's page is named for the red trains or for the East Bay Electric Lines, the company's own name for them. No source read says the trains were red: the name is from the title of a book that was not read.
-- **Left off for want of research:** how many cars or riders each system had, its fares, its car houses and shops, and the ferries the trains met. The Southern Pacific's own trams, of 1912 to 1926 or 1930, are told as not certain and are not drawn.
+- **Left off for want of research:** how many cars or riders each company had, its fares, its car houses and shops, and the ferries the trains met. The Southern Pacific's own trams, of 1912 to 1926 or 1930, are told as not certain and are not drawn.
 
 ### Street lookup
 
