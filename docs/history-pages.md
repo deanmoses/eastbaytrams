@@ -104,10 +104,10 @@ A page for each old system: a company's trams or trains, with the companies it g
 
 **"Were there any trams near my street?"** A visitor gives a street and a house number or a cross street, and the page says which old lines ran within a walk of it, with a map of the spot. Built as a development page, at `/dev/near`. `site/CLAUDE.md` says how it works, under "Street lookup", and `maps/addresses/CLAUDE.md` where its street data comes from.
 
-- **It runs wholly in the visitor's browser.** No outside geocoding service: what a visitor types never leaves their device, and the Worker stays without code.
+- **It runs wholly in the visitor's browser.** Nothing is sent to an outside geocoding service, and the Worker stays without code. An answer's link does hold what was asked, so opening or reloading one sends that to the site's own host as any page address is sent.
 - **Distance is measured to a line, not to a stop.** No source read gives stops. A tram stopped at any corner where someone rang the bell or flagged it, so the line is near enough the same answer.
 - **A "no" is worded with care.** Some lines are not drawn yet, as `maps/network/CLAUDE.md` lists, so the page says none was found on the map so far, never that no tram ran there. The nearest line is always shown, however far.
-- **No house number in the URL.** A shareable link holding someone's home address is a privacy problem, so an answer's link points at a corner and not a house.
+- **An answer has a link that holds what was asked,** the house number too, so that a reload or a shared link shows the same answer.
 - **To answer:** the page's address, such as `/near`.
 
 ### Network over time

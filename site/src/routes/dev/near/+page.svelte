@@ -241,30 +241,18 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
               },
     );
 
-    // The answer's own address. It holds the place, the street and a cross street, so that a reload or a link
-    // comes back to the same answer. It never holds a house number: a link would then point at someone's home.
-    // With a number given, it holds the cross street nearest the house in its place.
+    // The answer's own address. It holds the place, the street, and the house number or the cross street, so that
+    // a reload or a link comes back to the same answer.
     const SUFFIX = '.json';
-    /** The cross street nearest the spot, of those the chosen street meets. */
-    const nearestCross = $derived.by(() => {
-        if (spot === undefined) return '';
-        const [lon, lat] = spot.at;
-        let best = { name: '', off: Infinity };
-        for (const name of crossStreets) {
-            for (const corner of corners(blocks, streets[name] ?? [])) {
-                const off = Math.hypot((corner[0] - lon) * M_SQUASH, corner[1] - lat);
-                if (off < best.off) best = { name, off };
-            }
-        }
-        return best.name;
-    });
+    const DIGITS = /^\d+$/v;
     /** The address of the answer on show, or of the form as far as it is filled in. */
     const address = $derived.by(() => {
-        const shared = /^\d+$/v.test(number.trim()) ? nearestCross : cross;
+        const digits = number.trim();
+        const last = DIGITS.test(digits) ? ['number', digits] : ['cross', cross];
         const query = [
             ...(place === undefined ? [] : [['place', place.file.slice(0, -SUFFIX.length)]]),
             ...(chosen === undefined ? [] : [['street', chosen]]),
-            ...(chosen === undefined || shared === '' ? [] : [['cross', shared]]),
+            ...(chosen === undefined || last[1] === '' ? [] : [last]),
         ];
         const text = query.map(([name = '', value = '']) => `${name}=${encodeURIComponent(value)}`).join('&');
         return text === '' ? resolve('/dev/near') : `${resolve('/dev/near')}?${text}`;
@@ -281,8 +269,10 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
             const named = asked.get('street') ?? '';
             if (fetched !== undefined && Object.hasOwn(fetched.addresses.streets, named)) {
                 street = named;
+                const digits = asked.get('number') ?? '';
                 const crossed = asked.get('cross') ?? '';
-                if (crossings(fetched.addresses).get(named)?.includes(crossed) === true) cross = crossed;
+                if (DIGITS.test(digits)) number = digits;
+                else if (crossings(fetched.addresses).get(named)?.includes(crossed) === true) cross = crossed;
             }
         }
         restored = true;
