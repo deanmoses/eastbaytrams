@@ -82,7 +82,7 @@
             }
         },
         "use": {
-            "description": "When cars ran on the rails. One entry where the whole track has one first day and one last day, and one for each part or each power that has days of its own. An entry may hold only a first day or only a last day.",
+            "description": "When cars ran on the rails. A first day is the day cars first ran, not the day the rails were finished or a franchise was granted, and a last day the day they last ran, not the day the rails were lifted. One entry where the whole track has one first day and one last day, and one for each part or each power that has days of its own. An entry may hold only a first day or only a last day.",
             "type": "array",
             "items": {
                 "type": "object",
