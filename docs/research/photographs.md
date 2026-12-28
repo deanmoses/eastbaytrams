@@ -4,7 +4,7 @@ Which old photographs of the trams and trains the campaign may publish, where th
 
 The survey was made on 27 December 2026 by seven searches, one for each group of sources below. Each search looked at every picture it kept.
 
-**No image file is in the repo.** The files are in Cloudflare R2, as `photos/CLAUDE.md` describes: 164 originals, every one but the film and two with no file to fetch. The pictures fetched from the Bancroft Library that are not in the list are in `photos-originals/` beside the main checkout, which git ignores, named `bancroft-` with the record number and the library's file name.
+**No image file is in the repo.** The files are in Cloudflare R2, as `photos/CLAUDE.md` describes: 164 originals, every one but the film and two with no file to fetch. The pictures fetched from the Bancroft Library that are not in the list are in `photos/originals/` in the main checkout, which git ignores, named `bancroft-` with the record number and the library's file name.
 
 ## What may be published
 
@@ -125,7 +125,7 @@ Read on the Internet Archive. 36 photographs are in the list.
 
 These were found and would be worth having. Each is likely in the public domain, and each lacks one thing. None is in `data/photos.json`.
 
-- **From the Bancroft Library's Graves collection,** fetched and in `photos-originals/`: Broadway with an electric car and tall buildings, record 211439, and the old City Hall up Washington Street, 211392, which are later than 1906 or cannot be shown older; Shattuck Avenue, 25548, and a street of trams and automobiles, 25574, with no date; three horse-car views with no date, 210967 at 14th and Center streets, 210966 at the Fourteenth Street Railroad's car house and 210937 at 40th Street, which need the year the horse cars stopped; the car to Blair's Park, 216248; the cars at Thirteenth and Grove streets, 211359; "Electric Ry., Richmond Cal.", 210869; and the double-deck car on Eighth Street in 1895, 217033, whose title names "M. Blaisdell", who may be its maker.
+- **From the Bancroft Library's Graves collection,** fetched and in `photos/originals/`: Broadway with an electric car and tall buildings, record 211439, and the old City Hall up Washington Street, 211392, which are later than 1906 or cannot be shown older; Shattuck Avenue, 25548, and a street of trams and automobiles, 25574, with no date; three horse-car views with no date, 210967 at 14th and Center streets, 210966 at the Fourteenth Street Railroad's car house and 210937 at 40th Street, which need the year the horse cars stopped; the car to Blair's Park, 216248; the cars at Thirteenth and Grove streets, 211359; "Electric Ry., Richmond Cal.", 210869; and the double-deck car on Eighth Street in 1895, 217033, whose title names "M. Blaisdell", who may be its maker.
 - **Three with a printed caption, cut from a booklet not found:** the Piedmont depot, 210731, a Key Route car, 210709, and the pier's ferry depot, 216233. The booklet may be "Key Route Views", whose cover the collection also has.
 
 - **[Shattuck Avenue at Berkeley Way, about 1893](https://commons.wikimedia.org/wiki/File:Shattuck_Avenue_and_Berkeley_Way.JPG),** about 1893. The library dates the print about 1893 and names no photographer; no publication is recorded. Made well over 120 years ago. Small scan.

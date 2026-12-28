@@ -24,7 +24,7 @@ uv run --with-requirements photos/requirements.txt photos/publish.py
 Run it by hand after adding photographs or a `crop`, then commit `data/photos.json`, where it has written each `image`. No check or build runs it. `--dry-run` stores nothing, and an `id` or several after the command limits it to those.
 
 - **It signs in with the token in `infra/.env`,** which `infra/CLAUDE.md` describes, from this checkout or the main one.
-- **It fetches a file from the entry's `file`** into `photos-originals/` at the root of the main checkout, which git ignores, and reads it from there on a later run.
+- **It fetches a file from the entry's `file`** into `photos/originals/` in the main checkout, which git ignores, and reads it from there on a later run.
 - **A site that turns a script away needs a person's browser.** The Bancroft Library's does. Save the file into that folder under the name the holder gives it, with anything before, and the script finds it by that name and renames it to the `id`.
 - **Wikimedia Commons turns away a script that asks too fast.** The script waits two seconds between files. If some are refused, wait a few minutes and run it again.
 - **A film is left with its holder.**

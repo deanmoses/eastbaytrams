@@ -142,7 +142,7 @@ def copies(data: bytes, crop: list[float] | None) -> tuple[tuple[int, int], dict
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("ids", nargs="*", help="only these photographs")
-    parser.add_argument("--originals", type=Path, default=main_checkout() / "photos-originals")
+    parser.add_argument("--originals", type=Path, default=main_checkout() / "photos" / "originals")
     parser.add_argument("--dry-run", action="store_true", help="say what would be done, and store nothing")
     args = parser.parse_args()
     args.originals.mkdir(parents=True, exist_ok=True)
