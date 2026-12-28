@@ -31,6 +31,8 @@ RAIL = HERE.parents[1] / "data" / "rail"
 HAND = {
     ("tracks", "ot-shattuck-south"): "The 1891 opening is held as about May 12: the paper says three days, not a day.",
     ("tracks", "key-40th"): "The 1931 closing is the trams' last day, held on the service: the trains ran on.",
+    ("services", "ot-16th"): "A stub for a track no line with a page held, so that every track has a service.",
+    ("services", "ot-linda"): "A stub for a track no line with a page held, so that every track has a service.",
 }
 
 
@@ -127,7 +129,9 @@ def faults() -> list[str]:
         f"services/{name}: network.json has this line, and data/rail/ does not" for name in services.keys() - held
     ]
     wrong += [
-        f"services/{name}: data/rail/ has this, and network.json has no such line" for name in held.keys() - services
+        f"services/{name}: data/rail/ has this, and network.json has no such line"
+        for name in held.keys() - services
+        if ("services", name) not in HAND
     ]
     for name in sorted(services.keys() & held.keys()):
         line, record = services[name], held[name]

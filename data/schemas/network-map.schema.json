@@ -1,0 +1,317 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "network-map.schema.json",
+    "title": "NetworkMap",
+    "description": "The old network as lines on today's streets: `maps/network/data/network.geojson`, which a build traces from the records in `data/rail/`. GeoJSON. It holds where things are and the ids of what is there, and nothing a record says in words: a reader takes names, companies, sources and reasons from the records, by id.",
+    "type": "object",
+    "properties": {
+        "type": {
+            "const": "FeatureCollection"
+        },
+        "about": {
+            "description": "What the file is and what built it, for a reader who opens it cold.",
+            "type": "string",
+            "minLength": 1
+        },
+        "names": {
+            "description": "What a street was called while cars ran on it, by today's name.",
+            "type": "object",
+            "additionalProperties": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/$defs/oldName"
+                }
+            }
+        },
+        "features": {
+            "type": "array",
+            "items": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/stretch"
+                    },
+                    {
+                        "$ref": "#/$defs/end"
+                    }
+                ]
+            }
+        }
+    },
+    "required": ["type", "about", "features"],
+    "additionalProperties": false,
+    "$defs": {
+        "point": {
+            "description": "Longitude, then latitude.",
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "when": {
+            "description": "A day, or a span with either end left out where it is not known. Dates are written as in the records.",
+            "type": "object",
+            "properties": {
+                "on": {
+                    "$ref": "common.schema.json#/$defs/date"
+                },
+                "from": {
+                    "$ref": "common.schema.json#/$defs/date"
+                },
+                "to": {
+                    "$ref": "common.schema.json#/$defs/date"
+                }
+            },
+            "minProperties": 1,
+            "additionalProperties": false
+        },
+        "stretch": {
+            "description": "A piece of one street on which the same is known from end to end. A street is cut wherever anything below changes: at a track's end, at a cross street that a `use`, a `stretches` entry, a leg or a stub is told `between`, and at a town's limit. So every date and every service on a stretch holds for the whole of it.",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "Feature"
+                },
+                "geometry": {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "const": "LineString"
+                        },
+                        "coordinates": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/point"
+                            },
+                            "minItems": 2
+                        }
+                    },
+                    "required": ["type", "coordinates"],
+                    "additionalProperties": false
+                },
+                "properties": {
+                    "type": "object",
+                    "properties": {
+                        "street": {
+                            "description": "The street, by today's name.",
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "town": {
+                            "description": "The city whose limits of today hold the stretch. Left out outside every city.",
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "tracks": {
+                            "description": "The tracks that lie here: one, or two companies' rails side by side.",
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                                "$ref": "#/$defs/trackHere"
+                            }
+                        },
+                        "services": {
+                            "description": "The services that rode here, by a leg of a routing or by a stub.",
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                                "$ref": "#/$defs/serviceHere"
+                            }
+                        }
+                    },
+                    "required": ["street", "tracks", "services"],
+                    "additionalProperties": false
+                }
+            },
+            "required": ["type", "geometry", "properties"],
+            "additionalProperties": false
+        },
+        "trackHere": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "description": "The track, in `data/rail/tracks/`.",
+                    "$ref": "common.schema.json#/$defs/id"
+                },
+                "evidence": {
+                    "description": "What the rails rest on here: the track's `stretches` entry that covers the stretch, else its `basis`. One entry for each source, or a single guess.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/evidence"
+                    }
+                },
+                "use": {
+                    "description": "The track's dated facts that hold here: every `use` entry of the whole track or of a `between` that covers the stretch. Left out where no day is known.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "power": {
+                                "enum": ["horse", "cable", "steam", "electric"]
+                            },
+                            "when": {
+                                "$ref": "#/$defs/when"
+                            }
+                        },
+                        "required": ["when"],
+                        "additionalProperties": false
+                    }
+                },
+                "unplaced": {
+                    "description": "Held where the track has a dated fact told only in words, as a `part`, which may or may not hold here. So the days in `use` may not be all of them.",
+                    "type": "boolean",
+                    "const": true
+                }
+            },
+            "required": ["id", "evidence"],
+            "additionalProperties": false
+        },
+        "evidence": {
+            "type": "object",
+            "properties": {
+                "basis": {
+                    "description": "`read` where the source names the street, `inferred` where it shows a line and the street is our fit, `guessed` where no source shows the stretch.",
+                    "enum": ["read", "inferred", "guessed"]
+                },
+                "source": {
+                    "description": "The source, in `data/evidence/sources/`. A guess has none.",
+                    "$ref": "common.schema.json#/$defs/id"
+                },
+                "shows": {
+                    "description": "The date of the network that source shows, from its record. So a track with no day of its own can still be put on a dated map.",
+                    "$ref": "common.schema.json#/$defs/date"
+                }
+            },
+            "required": ["basis"],
+            "additionalProperties": false,
+            "if": {
+                "properties": {
+                    "basis": {
+                        "const": "guessed"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "source": false,
+                    "shows": false
+                }
+            },
+            "else": {
+                "required": ["source"]
+            }
+        },
+        "serviceHere": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "description": "The service, in `data/rail/services/`.",
+                    "$ref": "common.schema.json#/$defs/id"
+                },
+                "when": {
+                    "$ref": "#/$defs/when"
+                }
+            },
+            "required": ["id"],
+            "additionalProperties": false,
+            "description": "A service on a stretch. `when` is when the routing that rode here held, and is left out for a stub and for a routing with no date."
+        },
+        "end": {
+            "description": "Where a track or a service's run ends.",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "Feature"
+                },
+                "geometry": {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "const": "Point"
+                        },
+                        "coordinates": {
+                            "$ref": "#/$defs/point"
+                        }
+                    },
+                    "required": ["type", "coordinates"],
+                    "additionalProperties": false
+                },
+                "properties": {
+                    "type": "object",
+                    "properties": {
+                        "end": {
+                            "description": "The cross street or place.",
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "tracks": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "common.schema.json#/$defs/id"
+                            },
+                            "uniqueItems": true,
+                            "description": "The tracks that end here."
+                        },
+                        "services": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "common.schema.json#/$defs/id"
+                            },
+                            "uniqueItems": true,
+                            "description": "The services a run of which ends here."
+                        },
+                        "goes_on": {
+                            "description": "Held where the end is no end of the rails: a `goes on` of a track or a run says they carried on, off the map or along a part not drawn. Never draw a dot on one.",
+                            "type": "boolean",
+                            "const": true
+                        },
+                        "last": {
+                            "description": "Whether nothing drawn goes on from the point. Left out with `goes_on`.",
+                            "type": "boolean"
+                        }
+                    },
+                    "required": ["end"],
+                    "minProperties": 2,
+                    "additionalProperties": false
+                }
+            },
+            "required": ["type", "geometry", "properties"],
+            "additionalProperties": false
+        },
+        "oldName": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "town": {
+                    "type": "string"
+                },
+                "where": {
+                    "type": "string"
+                },
+                "until": {
+                    "type": "string"
+                },
+                "when": {
+                    "type": "string"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "strength": {
+                    "type": "string"
+                },
+                "note": {
+                    "type": "string"
+                }
+            },
+            "required": ["name"],
+            "additionalProperties": false,
+            "description": "An old name of a street, as `names` in the map's hand-written settings gives it: `where` is words, not geometry."
+        }
+    }
+}

@@ -251,6 +251,15 @@ for (const [id, service] of services) {
     }
 }
 
+// What ran on a track is a fact about a service, so a track no service names says nothing of whether trams or trains
+// used it. A track known only from its rails gets a stub.
+const ridden = new Set(
+    held([...services.values()], 'track').flatMap((name) => (typeof name === 'string' ? [name] : [])),
+);
+for (const id of tracks.keys()) {
+    if (!ridden.has(id)) problems.push(`track ${id}: no service rides it, not even a stub`);
+}
+
 for (const problem of problems) console.log(problem);
 const count = loaded.values().reduce((sum, all) => sum + all.size, 0);
 console.log(`${String(problems.length)} problems in ${String(count)} records with a schema under data/`);

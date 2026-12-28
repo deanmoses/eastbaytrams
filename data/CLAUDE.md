@@ -9,7 +9,7 @@ The start of the old rail network as records that follow `docs/domain-model.md`.
 - `rail/services/`, `rail/tracks/`, `rail/companies/` — one record to a file, named by its id.
 - `evidence/sources/` — the works that claims are read from, one to a file. **These are read:** the network's build and date check and the website's pages cite them by id, so a source's id never changes.
 - `evidence/claims/` — what one source says about one thing, in a folder for each source. A claim's id is its path there.
-- `schemas/` — what each kind of record may hold, as JSON Schema. **A field is described there and nowhere else:** never describe one in a `CLAUDE.md`.
+- `schemas/` — what each kind of record may hold, as JSON Schema. **A field is described there and nowhere else:** never describe one in a `CLAUDE.md`. One schema there is of no record: `network-map.schema.json` is the shape the built map file, `maps/network/data/network.geojson`, is to have once its build reads these records. **No file fits it yet:** today's file has the old shape, which `maps/network/CLAUDE.md` describes. The build that writes the new shape has to hold its output to the schema.
 
 **For a question across the records,** as which dates rest on one source, use the views in `data/views.sql` with DuckDB, not a script. Its header has the common questions written out. It has three layers, and only the `staging` one names the records' fields: **when a schema changes, change staging with it,** or the lint refuses the push and names the column. A new kind of record needs a view in `raw` and in `staging`, and its folder in `FOLDERS` in `data/check_views.py`.
 
