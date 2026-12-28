@@ -1,0 +1,53 @@
+// The shapes of data/photos.json, which lists the old photographs the campaign may publish, and of a photograph as
+// a page shows it. data/CLAUDE.md describes an entry, and photos/CLAUDE.md its `image`.
+
+/** A photograph's entry in the file, less what no page shows. */
+export interface PhotoEntry {
+    id: string;
+    title: string;
+    /** What is in the picture, in a sentence: the picture's alt text. */
+    shows: string;
+    /** Where the holder shows it. */
+    page: string;
+    date: string;
+    when?: string;
+    rights: { reason: string; license?: string; 'license url'?: string; credit?: string };
+    place?: { where: string };
+    /** The routes and lines that ran at the place. */
+    lines?: string[];
+    /** Where its copies for the web are, which photos/publish.py writes. One with none is not shown. */
+    image?: { path: string; widths: number[]; pixels: number[] };
+}
+
+export interface PhotoFile {
+    photos: PhotoEntry[];
+}
+
+/** A photograph ready for a page. */
+export interface Photo {
+    id: string;
+    title: string;
+    alt: string;
+    /** The address of its narrowest copy, for a browser that reads no `srcset`. */
+    src: string;
+    /** The address of its widest copy, which a link to the picture opens. */
+    large: string;
+    /** Every copy with its width, as an `<img>` takes them. */
+    srcset: string;
+    width: number;
+    height: number;
+    date: string;
+    /** The date in words: `about 1908`, `1911 or earlier`. */
+    when: string;
+    where: string | undefined;
+    /** Where the holder shows it. */
+    source: string;
+    /** The license and the credit it asks for. A photograph in the public domain has neither. */
+    license: { name: string; url: string | undefined; credit: string } | undefined;
+}
+
+/** The photographs of one page: the one that leads it, and the rest in the order to show them. */
+export interface PagePhotos {
+    lead: Photo | undefined;
+    rest: Photo[];
+}

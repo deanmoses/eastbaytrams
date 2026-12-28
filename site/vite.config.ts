@@ -54,7 +54,8 @@ export default defineConfig({
                     'script-src': ['self', 'https://static.cloudflareinsights.com'],
                     'style-src': ['self'],
                     'style-src-attr': ['unsafe-inline'],
-                    'img-src': ['self', 'data:'],
+                    // The old photographs come from the campaign's own store, which photos/CLAUDE.md describes.
+                    'img-src': ['self', 'data:', 'https://photos.eastbaytrams.org'],
                     'font-src': ['self'],
                     'connect-src': ['self', 'https://cloudflareinsights.com'],
                     'base-uri': ['none'],

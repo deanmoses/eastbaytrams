@@ -9,8 +9,8 @@ it, under "Route pages".
     import { resolve } from '$app/paths';
     import CellNote from '#lib/blocks/CellNote.svelte';
     import DateInWords from '#lib/blocks/DateInWords.svelte';
-    import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import Photographs from '#lib/blocks/Photographs.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles, inWords, wasCalled } from '#lib/routes/routes.ts';
@@ -19,6 +19,8 @@ it, under "Route pages".
 
     let { data }: PageProps = $props();
     const route = $derived(data.page);
+    /** The photographs, with the one picked to lead the page first. */
+    const photos = $derived([...(data.photos.lead === undefined ? [] : [data.photos.lead]), ...data.photos.rest]);
 
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
     const percent = (share: number): string => `${String(Math.round(share * 100))}%`;
@@ -44,57 +46,42 @@ it, under "Route pages".
     /** What the key under the map calls the page's own line. */
     const inKey = $derived(train ? 'This line' : named);
 
-    /** The facts at the head of the page. One with nothing to say is left out. */
-    const facts: Fact[] = $derived([
-        ...(route.ends.length > 0
-            ? [{ label: route.ends.length === 2 ? 'Ran between' : 'Ended at', text: list.format(route.ends) }]
-            : []),
-        ...(route.towns.length > 0
-            ? [
-                  {
-                      label: 'Through',
-                      links: route.towns.map((town) => ({
-                          text: town,
-                          href:
-                              data.cities[town] === undefined
-                                  ? undefined
-                                  : resolve('/dev/cities/[slug]', { slug: data.cities[town] }),
-                      })),
-                  },
-              ]
-            : []),
-        ...(route.metres > 0
-            ? [
-                  {
-                      label: 'Length',
-                      // Only a train's running along streets is drawn: not its piers or its own right of way.
-                      text: `${inMiles(route.metres)} miles${route.drawn === 'part' || train ? ', as far as it is drawn' : ''}`,
-                  },
-              ]
-            : []),
-        {
-            label: 'Run by',
-            links: [
-                {
-                    text: route.company,
-                    href: data.system === undefined ? undefined : resolve('/dev/systems/[slug]', { slug: data.system }),
-                },
-            ],
-        },
-        ...route.span.map((fact) => ({ label: fact.label, text: fact.when, date: fact.date })),
-        ...(route.otherNames.length > 0
-            ? [
-                  {
-                      label: 'Also known as',
-                      text: list.format(
-                          route.otherNames.map(({ name, from }) =>
-                              from === undefined ? name : `${name}, from ${inWords(from)}`,
-                          ),
-                      ),
-                  },
-              ]
-            : []),
-    ]);
+    /** The years it ran, for the line under the title. The days are in the table lower down, with their sources. */
+    const years = $derived.by(() => {
+        const [from, to] = route.span.map((fact) => fact.date.slice(0, 4));
+        if (from === undefined) return undefined;
+        if (to !== undefined) return `${from} \u{2013} ${to}`;
+        return `${route.span[0]?.label.includes('losed') === true ? 'Until' : 'From'} ${from}`;
+    });
+    /** The page's name as the subject of its opening sentence: one with a comma in it closes with another. */
+    const opening = $derived(route.heading.includes(',') ? `${route.heading},` : route.heading);
+    /** Where it ran from and to. A route can branch or be drawn in part, so it may have one end or three. */
+    const between = $derived.by(() => {
+        if (route.ends.length === 2) return ` between ${list.format(route.ends)}`;
+        return route.ends.length > 0 ? ` to ${list.format(route.ends)}` : '';
+    });
+    /** Only a train's running along streets is drawn: not its piers or its own right of way. */
+    const length = $derived(
+        route.metres > 0
+            ? ` for ${inMiles(route.metres)} miles${route.drawn === 'part' || train ? ', as far as it is drawn,' : ''}`
+            : '',
+    );
+    /** The company in the middle of a sentence, and the year it is the company of, where the data gives one. */
+    const company = $derived(route.company.replace(/^The /v, 'the ').replace(/, in \d{4}$/v, ''));
+    const companyYear = $derived(/, (?<year>in \d{4})$/v.exec(route.company)?.groups?.['year']);
+    /** What follows a town in the opening sentence: a comma, "and", or the full stop. */
+    function after(at: number): string {
+        const left = route.towns.length - 1 - at;
+        if (left === 0) return '.';
+        if (left > 1) return ', ';
+        return route.towns.length > 2 ? ', and ' : ' and ';
+    }
+
+    const names = $derived(
+        list.format(
+            route.otherNames.map(({ name, from }) => (from === undefined ? name : `${name}, from ${inWords(from)}`)),
+        ),
+    );
 
     /** The numbered routes on a street, in words: none of them shared a train's rails. */
     function sharing(routes: string[]): string {
@@ -122,8 +109,25 @@ it, under "Route pages".
 {/snippet}
 
 <main>
-    <PageTitle title={route.heading} above={{ href: resolve('/dev/routes'), text: 'The tram routes' }}>
-        <Facts {facts} />
+    <PageTitle title={route.heading} under={years} above={{ href: resolve('/dev/routes'), text: 'The tram routes' }}>
+        <p class="lead">
+            {opening} was a {train ? 'train' : 'tram'}
+            {thing} that ran{length}{between}{route.towns.length > 0 ? ' through' : '.'}
+            {#each route.towns as town, at (town)}
+                {#if data.cities[town] === undefined}{town}{:else}<a
+                        href={resolve('/dev/cities/[slug]', { slug: data.cities[town] })}
+                    >
+                        {town}
+                    </a>{/if}{after(at)}
+            {/each}
+            It was run by
+            {#if data.system === undefined}{company}{:else}<a
+                    href={resolve('/dev/systems/[slug]', { slug: data.system })}
+                >
+                    {company}
+                </a>{/if}{companyYear === undefined ? '' : ` ${companyYear}`}.
+            {#if route.otherNames.length > 0}Also known as {names}.{/if}
+        </p>
     </PageTitle>
 
     {#if data.map}
@@ -136,6 +140,44 @@ it, under "Route pages".
                 alt="{route.heading}, lit up on a map of the old tram and train lines around it."
             />
         </MapFigure>
+    {/if}
+
+    {#if photos.length > 0}
+        <section class="photographs" aria-label="Photographs">
+            <Photographs {photos} />
+        </section>
+    {/if}
+
+    {#if route.history.length > 0}
+        <section>
+            <h2>Its story</h2>
+            {#each route.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+        </section>
+    {/if}
+
+    {#if route.events.length > 0}
+        <section>
+            <h2>Opened and closed</h2>
+            <table>
+                <thead>
+                    <tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Where</th></tr>
+                </thead>
+                <tbody>
+                    {#each route.events as event (event.what + event.date + event.part)}
+                        <tr>
+                            <th scope="row"><DateInWords date={event.date} words={event.when} /></th>
+                            <td>{event.did}</td>
+                            <td>
+                                {event.part.charAt(0).toUpperCase() + event.part.slice(1)}
+                                {#if event.cited !== undefined && event.link !== undefined}
+                                    <CellNote><a href={event.link}>{event.cited}</a></CellNote>
+                                {/if}
+                            </td>
+                        </tr>
+                    {/each}
+                </tbody>
+            </table>
+        </section>
     {/if}
 
     {#if route.streets.length > 0}
@@ -170,41 +212,9 @@ it, under "Route pages".
         </section>
     {/if}
 
-    {#if route.events.length > 0}
-        <section>
-            <h2>Opened and closed</h2>
-            <table>
-                <thead>
-                    <tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Where</th></tr>
-                </thead>
-                <tbody>
-                    {#each route.events as event (event.what + event.date + event.part)}
-                        <tr>
-                            <th scope="row"><DateInWords date={event.date} words={event.when} /></th>
-                            <td>{event.did}</td>
-                            <td>
-                                {event.part.charAt(0).toUpperCase() + event.part.slice(1)}
-                                {#if event.cited !== undefined && event.link !== undefined}
-                                    <CellNote><a href={event.link}>{event.cited}</a></CellNote>
-                                {/if}
-                            </td>
-                        </tr>
-                    {/each}
-                </tbody>
-            </table>
-        </section>
-    {/if}
-
-    {#if route.history.length > 0}
-        <section>
-            <h2>Its story</h2>
-            {#each route.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
-        </section>
-    {/if}
-
     {#if route.covered !== undefined}
         <section>
-            <h2>The bus on these streets now</h2>
+            <h2>Buses on these streets now</h2>
             {#if route.buses.length > 0}
                 <ul class="buses" role="list">
                     {#each route.buses as bus (bus.route)}
@@ -281,6 +291,18 @@ it, under "Route pages".
 </main>
 
 <style>
+    /* The photographs run wider than the text. */
+    .photographs {
+        max-width: 48rem;
+        margin-top: var(--space-xl);
+    }
+
+    /* The page's opening sentence, larger than the text under it. */
+    .lead {
+        font-size: var(--size-lead);
+        line-height: var(--leading-display);
+    }
+
     /* A street's old name has a row of its own under the street's, so that it is no part of the street's name as a
        screen reader says it with each cell. No rule is drawn between the two rows, and the note sits close under the
        street. */

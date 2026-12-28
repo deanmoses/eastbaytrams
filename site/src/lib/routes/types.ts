@@ -9,6 +9,8 @@ export interface RouteContent {
     id: string;
     /** The page's address under the route pages' folder. */
     slug: string;
+    /** The photograph that leads the page, by its id in data/photos.json, picked by hand. */
+    photo?: string;
     /** The Key System's name for the route, every word spelled out. A line of track is named by its street or place. */
     title: string;
     towns?: string[];

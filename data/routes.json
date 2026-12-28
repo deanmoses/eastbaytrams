@@ -1,22 +1,22 @@
 {
     "about": "What the website's route pages say that no build can work out: each route's page address and spelled-out name, its towns, its other names, its history and what the history rests on. Written by hand. CLAUDE.md, beside this file, describes each field. A route is found by `id`, its permanent id in maps/network/network.json: a route of the `routes` layer, or a line of the `track` layer that has a page, a tram line or a train line.",
     "routes": [
-        { "id": "key-1", "slug": "1-hayward-richmond", "title": "Hayward to Richmond", "towns": ["Richmond", "El Cerrito", "Albany", "Berkeley", "Emeryville", "Oakland", "San Leandro", "Hayward"] },
+        { "id": "key-1", "slug": "1-hayward-richmond", "photo": "streetcar-on-castro-street-hayward", "title": "Hayward to Richmond", "towns": ["Richmond", "El Cerrito", "Albany", "Berkeley", "Emeryville", "Oakland", "San Leandro", "Hayward"] },
         { "id": "key-2", "slug": "2-san-pablo-ashby", "title": "San Pablo and Ashby", "towns": ["Oakland", "Emeryville", "Berkeley"] },
-        { "id": "key-3", "slug": "3-grove-and-west-8th", "title": "Grove and West 8th", "towns": ["Oakland", "Berkeley"] },
-        { "id": "key-4", "slug": "4-shattuck", "title": "Shattuck", "towns": ["Oakland", "Berkeley"] },
-        { "id": "key-5", "slug": "5-telegraph", "title": "Telegraph", "towns": ["Oakland", "Berkeley"] },
-        { "id": "key-6", "slug": "6-college", "title": "College", "towns": ["Oakland", "Berkeley"] },
+        { "id": "key-3", "slug": "3-grove-and-west-8th", "photo": "streetcars-at-the-flatiron-corner-of-broadway-oakland", "title": "Grove and West 8th", "towns": ["Oakland", "Berkeley"] },
+        { "id": "key-4", "slug": "4-shattuck", "photo": "broadway-at-14th-street-oakland", "title": "Shattuck", "towns": ["Oakland", "Berkeley"] },
+        { "id": "key-5", "slug": "5-telegraph", "photo": "broadway-at-12th-street-oakland", "title": "Telegraph", "towns": ["Oakland", "Berkeley"] },
+        { "id": "key-6", "slug": "6-college", "photo": "broadway-oakland-1906", "title": "College", "towns": ["Oakland", "Berkeley"] },
         { "id": "key-7", "slug": "7-east-16th", "title": "East 16th", "towns": ["Oakland"] },
-        { "id": "key-8", "slug": "8-elmhurst", "title": "Elmhurst", "towns": ["Oakland"] },
+        { "id": "key-8", "slug": "8-elmhurst", "photo": "broadway-at-12th-street-oakland", "title": "Elmhurst", "towns": ["Oakland"] },
         { "id": "key-9", "slug": "9-east-alameda", "title": "East Alameda", "towns": ["Oakland", "Alameda"] },
-        { "id": "key-10", "slug": "10-piedmont-and-hopkins", "title": "Piedmont and Hopkins", "towns": ["Oakland", "Piedmont"] },
+        { "id": "key-10", "slug": "10-piedmont-and-hopkins", "photo": "40th-street-at-piedmont-avenue-oakland", "title": "Piedmont and Hopkins", "towns": ["Oakland", "Piedmont"] },
         { "id": "key-11", "slug": "11-oakland-and-38th", "title": "Oakland and 38th", "towns": ["Oakland"] },
-        { "id": "key-12", "slug": "12-grand-and-hollis", "title": "Grand and Hollis", "towns": ["Emeryville", "Oakland"] },
-        { "id": "key-14", "slug": "14-east-18th-and-west-16th", "title": "East 18th and West 16th", "towns": ["Oakland"] },
+        { "id": "key-12", "slug": "12-grand-and-hollis", "photo": "broadway-at-14th-street-oakland", "title": "Grand and Hollis", "towns": ["Emeryville", "Oakland"] },
+        { "id": "key-14", "slug": "14-east-18th-and-west-16th", "photo": "broadway-at-12th-street-oakland", "title": "East 18th and West 16th", "towns": ["Oakland"] },
         { "id": "key-16", "slug": "16-leona-heights", "title": "Leona Heights", "towns": ["Oakland"] },
         { "id": "key-17", "slug": "17-8th-avenue", "title": "8th Avenue", "towns": ["Oakland"] },
-        { "id": "key-18", "slug": "18-park-boulevard-and-lakeshore", "title": "Park Boulevard and Lakeshore", "towns": ["Oakland"] },
+        { "id": "key-18", "slug": "18-park-boulevard-and-lakeshore", "photo": "oakland-city-hall-and-the-broadway-san-pablo", "title": "Park Boulevard and Lakeshore", "towns": ["Oakland"] },
         { "id": "key-22", "slug": "22-fruitvale-avenue", "title": "Fruitvale Avenue", "towns": ["Oakland"] },
         { "id": "key-23", "slug": "23-23rd-avenue", "title": "23rd Avenue", "towns": ["Oakland"] },
         {
@@ -30,7 +30,7 @@
             ]
         },
         { "id": "key-25", "slug": "25-park-avenue-emeryville", "title": "Park Avenue", "towns": ["Emeryville"] },
-        { "id": "key-27", "slug": "27-cemetery", "title": "Cemetery", "towns": ["Oakland"] },
+        { "id": "key-27", "slug": "27-cemetery", "photo": "horse-car-at-piedmont-and-pleasant-valley-avenues-1882", "title": "Cemetery", "towns": ["Oakland"] },
         {
             "id": "key-31",
             "slug": "31-alcatraz-avenue",
@@ -47,17 +47,18 @@
         { "id": "ot-hopkins", "slug": "hopkins-street", "title": "Hopkins Street", "towns": ["Berkeley"] },
         { "id": "ot-shattuck-north", "slug": "north-shattuck", "title": "North Shattuck", "towns": ["Berkeley"] },
         { "id": "ot-spruce", "slug": "spruce-street", "title": "Spruce Street", "towns": ["Berkeley"] },
-        { "id": "ot-washington", "slug": "washington-street", "title": "Washington Street", "towns": ["Oakland"] },
+        { "id": "ot-washington", "slug": "washington-street", "photo": "washington-street-oakland-with-two-streetcars", "title": "Washington Street", "towns": ["Oakland"] },
         { "id": "ess-23rd", "slug": "richmond-23rd-street", "title": "Richmond 23rd Street", "towns": ["Richmond"] },
-        { "id": "ess-sixth", "slug": "richmond-sixth-street", "title": "Richmond Sixth Street", "towns": ["Richmond"] },
+        { "id": "ess-sixth", "slug": "richmond-sixth-street", "photo": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue", "title": "Richmond Sixth Street", "towns": ["Richmond"] },
         { "id": "ess-ohio", "slug": "ohio-street", "title": "Ohio Street", "towns": ["Richmond"] },
         { "id": "ess-pullman", "slug": "pullman", "title": "Pullman", "towns": ["Richmond", "El Cerrito"] },
         { "id": "ess-stege", "slug": "east-shore-park", "title": "East Shore Park", "towns": ["Richmond", "El Cerrito"] },
         { "id": "ess-grand-canyon", "slug": "grand-canyon-park", "title": "Grand Canyon Park", "towns": ["Richmond"] },
-        { "id": "key-40th", "slug": "40th-street", "title": "40th Street", "towns": ["Emeryville", "Oakland"] },
+        { "id": "key-40th", "slug": "40th-street", "photo": "40th-street-at-piedmont-avenue-oakland", "title": "40th Street", "towns": ["Emeryville", "Oakland"] },
         {
             "id": "key-berkeley",
             "slug": "key-route-berkeley",
+            "photo": "key-route-train-at-berkeley",
             "title": "Berkeley",
             "towns": [
                 "Emeryville",
@@ -122,6 +123,7 @@
         {
             "id": "key-piedmont",
             "slug": "key-route-piedmont",
+            "photo": "40th-street-at-piedmont-avenue-oakland",
             "title": "Piedmont",
             "towns": [
                 "Emeryville",
@@ -281,6 +283,7 @@
         {
             "id": "key-22nd",
             "slug": "key-route-22nd-street",
+            "photo": "key-route-inn-broadway-at-22nd-street-oakland",
             "title": "22nd Street",
             "towns": [
                 "Oakland"
@@ -335,6 +338,7 @@
         {
             "id": "sp-shattuck",
             "slug": "southern-pacific-shattuck-avenue",
+            "photo": "southern-pacific-station-and-berkeley-square-from-above",
             "title": "Shattuck Avenue",
             "towns": [
                 "Emeryville",
@@ -471,6 +475,7 @@
         {
             "id": "sp-seventh",
             "slug": "southern-pacific-seventh-street",
+            "photo": "broadway-from-the-railroad-station-looking-north-oakland",
             "title": "Seventh Street",
             "towns": [
                 "Oakland"

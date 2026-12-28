@@ -1,6 +1,7 @@
 // A route's page. Every route of the list has one. site/CLAUDE.md says more, under "Route pages".
 import { error } from '@sveltejs/kit';
 import { slugs } from '#lib/cities/built.ts';
+import { photographsOf } from '#lib/photos/built.ts';
 import { pages as systems } from '#lib/systems/built.ts';
 import { systemOf } from '#lib/systems/systems.ts';
 import { credit, pages } from '#lib/routes/built.ts';
@@ -21,5 +22,7 @@ export const load: PageServerLoad = ({ params }) => {
         /** The page address of the system the route or line belonged to, for "Run by". */
         system: systemOf(systems, page.id)?.slug,
         credit,
+        /** The old photographs taken where the route or line ran. */
+        photos: photographsOf(page.id),
     };
 };

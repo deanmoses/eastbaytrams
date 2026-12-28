@@ -91,3 +91,10 @@ declare module '#addresses/data/places.json' {
     const value: Place[];
     export default value;
 }
+
+declare module '#data/photos.json' {
+    import type { PhotoFile } from '#lib/photos/types.ts';
+
+    const value: PhotoFile;
+    export default value;
+}

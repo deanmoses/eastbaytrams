@@ -57,7 +57,7 @@ A page for each old streetcar route, with historical photos and generated maps.
 - **A line that came and went before about 1911** may be in neither the data nor the research. "Every tram line" means every one found.
 - **To answer:** when a tram route ended its life as a transbay line, as the 31 did as the K, which page is the canonical one.
 - **To answer:** whether a route's page goes live before its facts are checked in print. The 1932 list comes from one compilation that names no sources.
-- **A route's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/photos.json` lists 167 the project can publish, each with the lines that ran at its place: 35 of the 79 routes and lines have one. A photograph under a license is shown with its credit. 100 have copies sized for the web at `photos.eastbaytrams.org`, which `photos/CLAUDE.md` describes, and 64 more wait for a crop. Not built: how a page and the map show them is not designed.
+- **A route's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/photos.json` lists 167 the project can publish, each with the lines that ran at its place. 100 have copies sized for the web at `photos.eastbaytrams.org`, which `photos/CLAUDE.md` describes, and 64 more wait for a crop. The route pages show them, 19 of them so far, as `site/CLAUDE.md` says under "Photographs". Not built: photographs on the city and system pages, and on the map.
 
 ### City pages
 

@@ -12,16 +12,19 @@ page puts under them, such as a line of introduction or a list of facts.
         title: string;
         /** The link above the title: an address made with `resolve()`, and its words. */
         above: { href: string; text: string };
+        /** A line under the title, such as the years a line ran. */
+        under?: string | undefined;
         /** What goes under the squares. */
         children?: Snippet;
     }
 
-    let { title, above, children }: Props = $props();
+    let { title, above, under, children }: Props = $props();
 </script>
 
 <header>
     <nav class="above" aria-label="Breadcrumb"><a href={above.href}>{above.text}</a></nav>
     <h1>{title}</h1>
+    {#if under !== undefined}<p class="under">{under}</p>{/if}
     <Squares />
     {@render children?.()}
 </header>
@@ -42,5 +45,14 @@ page puts under them, such as a line of introduction or a list of facts.
         letter-spacing: var(--tracking-lettering);
         text-transform: uppercase;
         color: var(--brick);
+    }
+
+    .under {
+        margin-block: var(--space-xs) 0;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: var(--size-lead);
+        letter-spacing: var(--tracking-display);
+        color: var(--green);
     }
 </style>
