@@ -1640,6 +1640,31 @@
       "seen": "OCR text",
       "read": "2026-12-27",
       "row": "Oakland, Webster St. and the Harrison Street bridge | authorised to close | on or after 27 Dec 1923"
+    },
+    "san-francisco-call-1911-09-23-opened": {
+      "event": "opened",
+      "about": "The 90th Avenue line",
+      "date": "1911-09-23",
+      "when": "by",
+      "as": "electric",
+      "source": "san-francisco-call",
+      "url": "https://cdnc.ucr.edu/?a=d&d=SFC19110923.2.57.1",
+      "words": "The Ninetieth avenue car line runs to j the main entrance of the property",
+      "remark": "Part of a sentence in an item on Toler Heights, land for sale, so it shows the line running by that day and not its first day. The stray \"j\" is the OCR's. Read by the research session as OCR text at the California Digital Newspaper Collection; the session that wrote this claim did not see the scan.",
+      "seen": "OCR text",
+      "read": "2026-12-27",
+      "row": "90th Ave (route 26) | running | by 23 Sept 1911"
+    },
+    "chicagorailfan-1932-01-15-closed": {
+      "event": "closed",
+      "about": "The 90th Avenue line",
+      "date": "1932-01-15",
+      "source": "chicagorailfan",
+      "words": "90 90th Ave. 56 26 - 1911 1/15/32",
+      "remark": "A row of the table; the last column is \"Streetcars Disc./Buses Introduced\". Read by the research session as a web page.",
+      "seen": "web page",
+      "read": "2026-12-27",
+      "row": "90th Ave (route 26) | opened / closed | 1911 - 15 Jan 1932"
     }
   }
 }
