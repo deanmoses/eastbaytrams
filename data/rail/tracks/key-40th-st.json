@@ -15,8 +15,14 @@
     "owners": [
         {
             "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took the Piedmont line, which this track carried, for one of the Key Route's. The Key Route is the Key System under an earlier name."
             }
         }
     ],
