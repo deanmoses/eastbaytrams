@@ -28,7 +28,7 @@ from PIL import Image, ImageOps
 
 REPO = Path(__file__).resolve().parent.parent
 PHOTOS = REPO / "data" / "photos.json"
-PUBLIC = "photos"
+PUBLIC = "photos-derived"
 ORIGINALS = "photos-originals"
 # The widths of the web copies, in pixels. A picture narrower than one of these gets its own width in its place, and
 # none above it: a copy is never wider than the picture it is cut from.

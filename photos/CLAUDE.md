@@ -7,7 +7,7 @@ The old photographs that `data/photos.json` lists are stored in Cloudflare R2, n
 `infra/photos.tf` makes two buckets in the campaign's Cloudflare account.
 
 - **`photos-originals`** holds each photograph as its holder served it, named with the entry's `id` and the file's own ending, as `oakland-cable-car-no-1.jpg`. It is private. It is there so that a web copy can be made again after the holder's address has gone.
-- **`photos`** holds the copies the site shows. Everything in it is public at `https://photos.eastbaytrams.org/`.
+- **`photos-derived`** holds the copies the site shows. Everything in it is public at `https://photos.eastbaytrams.org/`.
 
 A web copy is a WebP file named `<id>/<mark>-<width>.webp`. The mark is eight characters worked out from the original, the crop and how copies are made, so a copy's address changes whenever the picture does, and a browser is told to keep it for a year. The widths are 480, 960 and 1920 pixels, and a picture narrower than one of those has its own width in its place.
 

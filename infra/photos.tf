@@ -3,9 +3,9 @@
 # how.
 
 # The copies the site shows, cut and sized for the web. Everything in this bucket is public, at the address below.
-resource "cloudflare_r2_bucket" "photos" {
+resource "cloudflare_r2_bucket" "photos_derived" {
   account_id    = local.account_id
-  name          = "photos"
+  name          = "photos-derived"
   location      = "wnam"
   storage_class = "Standard"
 }
@@ -23,7 +23,7 @@ resource "cloudflare_r2_bucket" "photos_originals" {
 # local.eastbaytrams_records holds no record for it.
 resource "cloudflare_r2_custom_domain" "photos" {
   account_id  = local.account_id
-  bucket_name = cloudflare_r2_bucket.photos.name
+  bucket_name = cloudflare_r2_bucket.photos_derived.name
   domain      = "photos.eastbaytrams.org"
   zone_id     = local.eastbaytrams_zone_id
   enabled     = true
