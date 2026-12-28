@@ -1716,6 +1716,33 @@
       "seen": "web page",
       "read": "2026-12-27",
       "row": "E 8th St - 5th Ave | closed | 9 Mar 1931"
+    },
+    "oakland-tribune-1899-07-03-opened": {
+      "event": "opened",
+      "about": "San Pablo Avenue, from Oakland to Emeryville",
+      "date": "1899-07-03",
+      "as": "electric",
+      "from": "cable",
+      "source": "oakland-tribune",
+      "url": "https://archive.org/details/oakland-tribune-1899-07-05",
+      "words": "The new San Pablo avenue electric line was placed in operation Monday.",
+      "remark": "From the paper of Wednesday, 5 July 1899. It goes on that the cars run through to Golden Gate.",
+      "seen": "scan",
+      "read": "2026-12-28",
+      "row": "San Pablo Ave | electrified | 3 July 1899"
+    },
+    "oakland-tribune-1912-03-21-opened": {
+      "event": "opened",
+      "about": "the whole line",
+      "date": "1912-03-21",
+      "as": "electric",
+      "source": "oakland-tribune",
+      "url": "https://archive.org/details/oakland-tribune-1912-03-21",
+      "words": "Regular service on the Southern Pacific Cmpany's loop line between Franklin and Fourteenth streets and the Sixteenth street station was started this morning",
+      "remark": "Part of a sentence. One car ran at first, with full service to follow after Monday, 25 March.",
+      "seen": "scan",
+      "read": "2026-12-28",
+      "row": "Oakland, 18th St. | opened | 21 Mar 1912"
     }
   }
 }

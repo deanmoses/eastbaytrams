@@ -28,8 +28,12 @@
                 "from": {
                     "date": "1890-08-01",
                     "basis": {
-                        "claims": ["localwiki/1890-08-01-opened"],
-                        "reasoning": "17 or 20 August 1890 by other sources."
+                        "claims": [
+                            "localwiki/1890-08-01-opened",
+                            "oakland-tribune/1890-08-01-piedmont-cable",
+                            "oakland-tribune/1890-08-20-piedmont-cable"
+                        ],
+                        "reasoning": "The newspaper reports the opening on the day. On 20 August the same paper has the first cars on 8 August; the report of the day itself is followed. 17 or 20 August 1890 by other sources."
                     }
                 }
             }

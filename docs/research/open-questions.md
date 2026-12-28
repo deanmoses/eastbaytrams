@@ -225,9 +225,10 @@ Many questions below end at the same few sources, none of which a session can re
 
 ### Did the Leona line's first electric car run on 6 June 1896?
 
-- **Bears on:** `key-16`.
-- **Known:** Oakland LocalWiki says the run "was scheduled for" that day. The data has "about".
-- **Would settle it:** the Tribune of that week; Hanson's Leona chronology of 1954, which was read as a scan for another date.
+- **Bears on:** `key-16`, `key-high-st`.
+- **Known:** very likely. The Oakland Tribune of 5 June 1896 says the road "will open tomorrow as an electric line", with trains from 8 in the morning, and on 13 June it has electric trains running to Leona Heights. Oakland LocalWiki says the run "was scheduled for" the 6th. The data has "about".
+- **Looked:** the Tribune of 4 to 13 June 1896, as OCR text, on 28 December 2026. No report of the day itself; the issue of 7 June is not on the Internet Archive.
+- **Would settle it:** the Tribune of 6 to 8 June read as a scan; the San Francisco Call of those days; Hanson's Leona chronology of 1954, which was read as a scan for another date.
 
 ### When did trams begin on 40th Street, and on what track?
 
@@ -241,12 +242,52 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** `line-dates.md` lists them under "Not found", and `line-dates-evidence.md` under its three "Not found" sections and under "Leads not followed", "Other places to look" and "Looked for and not found". They were written on 27 December 2026 and are not repeated here. Among them: the closings of the Ohio Street, Stege and Pullman lines and of San Jose Avenue; the first days of College Avenue, Euclid Avenue and The Alameda; and a document for the Hollis Street closing of 20 October 1935, which rests on an announcement that does not name the street.
 - **When one of them is worked on,** give it a question of its own here and take it out of those lists.
 
-### When did the Southern Pacific's Ellsworth Street line open?
+### Did the Key Route's Sacramento Street line open on 11 or 15 November 1911?
 
-- **Bears on:** `sp-ellsworth`.
-- **Known:** three days. The East Bay Hills Project has 31 December 1911, a day before the grant of the right of way ran out, and the data follows it. Wikipedia has 3 January 1912, citing the Berkeley Gazette of 4 January, not seen. The Oakland Tribune of 4 January 1912 has service on Ellsworth and California streets begun "since the first of the year".
-- **Looked:** the Tribune of 23 December 1911 and of 4 January 1912, as OCR text, on 27 December 2026. The first expects the service by the new year.
-- **Would settle it:** the Berkeley Gazette of 1 to 4 January 1912; Ford's _Red Trains in the East Bay_, which the East Bay Hills Project follows.
+- **Bears on:** `key-sacramento`, `key-sacramento-st`.
+- **Known:** the data has 11 November, from a photograph's caption at the East Bay Hills Project. The Oakland Tribune of 15 November 1911, read as a scan, says that running on the "Sacramento street, Northbrae and Albany lines of the Key Route began this morning". Its issues of 19 November 1911 and 4 January 1912 give the 15th too. The 15th is the better supported; the 11th may have been a ceremony or a trial.
+- **Looked:** the Tribune of 9 to 17 November 1911, as OCR text, on 28 December 2026. Nothing on an opening on the 11th.
+- **Would settle it:** the Berkeley Gazette of 11 to 15 November 1911; what the caption rests on.
+
+### When did cars first run on Bancroft Way, and on Oxford and Rose streets?
+
+- **Bears on:** `ot-bancroft-way`, `ot-oxford-st`, `ot-rose-st`, `ot-university-ave`.
+- **Known:** the data has 26 May 1900 for Bancroft Way, the day Hanson says the extension to Berkeley Station was finished. The Oakland Tribune of 25 May 1900 has the tracks about finished and cars to run by 20 June, and on 20 June, read as a scan, it has the first car run on a trial "late yesterday afternoon" and regular service since. So the rails may be of 26 May and the service of 19 or 20 June. The data has "about June 1900" for the loop by Oxford and Rose streets, from Hanson's "June and July"; the same report says the line north of the station "will probably be finished during the month of July".
+- **Looked:** the Tribune of 4 June to 31 July 1900 as far as the Internet Archive has it, and the issues of August to November 1900 in the cache, as OCR text, on 28 December 2026. No opening of the loop. Ten issues of June and July are missing there, most of them Sundays.
+- **Would settle it:** the Berkeley Gazette of June to August 1900; a decision whether a track's date is the day its rails were finished or the day cars ran.
+
+### When did cars first run on Linda Avenue?
+
+- **Bears on:** `ot-linda-ave`.
+- **Known:** the data has 1904, which History of Piedmont's page, quoting Sappers, gives for the end of the upper part of Oakland Avenue, and not in so many words for Linda Avenue. The Oakland Tribune has the franchise for Linda Avenue applied for in February 1905 and sold to the Oakland Traction Consolidated in May 1905, and an advertisement of 23 September 1905 has a "Car line on street (Linda ave.)". So it was most likely between May and September 1905.
+- **Looked:** the Tribune's issues of 1904 and 1905 in the cache, as OCR text, on 28 December 2026.
+- **Would settle it:** the Tribune of June to September 1905, of which the cache has only some issues; Sappers.
+
+### When did cars first run on Lakeshore Avenue?
+
+- **Bears on:** `ot-lakeshore-ave`.
+- **Known:** the data has 1904, from chicagorailfan's table alone. The Oakland Tribune of 2 July 1907, read as a scan, has the City Council granting the franchise for Lake Shore Avenue the night before. An advertisement of November 1909 for a house on the avenue tells the reader to take the Grand Avenue car.
+- **Looked:** the Tribune's issues of 1904 to 1912 in the cache, as OCR text, on 28 December 2026. No opening found.
+- **Would settle it:** the Tribune of 1908 to 1912, issue by issue; Sappers.
+
+### When did the Richmond line reach San Pablo Avenue, and when did cars run on Sixth Street?
+
+- **Bears on:** `ess-san-pablo-ave`, `ess-macdonald-ave`, `ess-6th-st-richmond`, `ess-barrett-ave`, `ess-8th-st-richmond`.
+- **Known:** for the line by Macdonald and San Pablo avenues the El Cerrito chronology has October 1905 and Wikipedia 29 April 1905. An advertisement for Bay View Park, near Stege, in the Oakland Tribune has "cars will soon be in operation" up to 8 May 1905 and "cars are running" from 9 May. That fits a start in the spring, though it does not say how far south the cars went. The data has the year alone. For Sixth Street the data has January 1905, from the chronology, but the Tribune of 14 April 1905 speaks of the "electric car line which will extend out Sixth street".
+- **Looked:** the Tribune of 28 April to 16 May 1905 and the other issues of 1905 in the cache, as OCR text, on 28 December 2026. The issue of 7 May could not be fetched.
+- **Would settle it:** the newspaper of 1905 that Wikipedia cites; a Richmond paper of 1905.
+
+### Dates the Oakland Tribune on the Internet Archive does not answer
+
+- **Known:** what follows was searched as OCR text on 28 December 2026 and gave no opening. The Internet Archive has the Tribune for 1874 to 1877, 1889 to 1891 and 1895 to 1924, with 71 issues of 1894 and **none of 1892 or 1893**, so none of the dates of those two years, about 25, can be found there, nor a closing after 1924.
+    - Oakland Avenue and Harrison Street, electric on 11 June 1896: the issues of 4 to 13 June 1896.
+    - Park Boulevard, 4 July 1896: the issues of 2 to 7 July; those of the 4th and 5th are missing. An advertisement of 3 July has a "Grand Summer Opening July 5th" at Trestle Glen and names no car line.
+    - 8th, 25th and 26th avenues and East 21st, 27th and 28th streets, December 1896: that month's issues, of which several are missing and that of the 8th could not be fetched.
+    - Dwight Way and Sixth Street in Berkeley, 25 February 1909: the issues of 23 to 28 February. The line opened between 21 February and 14 March.
+    - 55th Street, 1 August 1906: the issues of 30 July to 4 August. An advertisement of 11 August calls the line new.
+    - Potrero Avenue, Carlson Boulevard and 23rd Street in Richmond, 1906 and April 1909: the issues of 8 to 13 April 1909 and those of December 1905 to July 1906 and March to December 1909 in the cache.
+    - Broadway Terrace, 1907: advertisements of December 1906 to March 1908 speak only of cars a block or two away.
+- **Would settle them:** the San Francisco Call at the California Digital Newspaper Collection, for 1892 to 1913, and the Tribune there for 1917 to 1931.
 
 ### Smaller doubts on the train lines' days
 
@@ -260,6 +301,21 @@ Many questions below end at the same few sources, none of which a session can re
 - **Would settle it:** Sappers and Demoro; the Tribune of the days themselves.
 
 ## Settled
+
+### When did the Southern Pacific's Ellsworth Street line open?
+
+- **Bore on:** `sp-ellsworth`.
+- **Settled on 28 December 2026:** 31 December 1911, as the data had it. The Oakland Tribune of 1 January 1912, read as a scan, has "Regular service was inaugurated yesterday morning on the Ellsworth street electric line of the Southern Pacific". Wikipedia's 3 January 1912 is wrong against it.
+
+### On what day in March 1912 did the Southern Pacific's 18th Street line open?
+
+- **Bore on:** `sp-18th`.
+- **Settled on 28 December 2026:** 21 March 1912. The Oakland Tribune of that day, read as a scan, has regular service "started this morning", with one car until the crews were assigned. The data had March 1912.
+
+### When did electric cars begin on San Pablo Avenue?
+
+- **Bore on:** routes 1 and 2, `ot-san-pablo-ave`.
+- **Settled on 28 December 2026:** Monday 3 July 1899, by the Oakland Tribune of 5 July 1899, read as a scan. Wikipedia has the same day. The data had the year alone, on Hanson, who has the cars from the fall.
 
 ### When did electric trains begin on the Southern Pacific's Seventh Street line?
 

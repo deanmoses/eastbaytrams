@@ -29,8 +29,8 @@
                 "from": {
                     "date": "1904",
                     "basis": {
-                        "claims": ["chicagorailfan/1904-opened"],
-                        "reasoning": "The only source found."
+                        "claims": ["chicagorailfan/1904-opened", "oakland-tribune/1907-07-02-lake-shore-franchise"],
+                        "reasoning": "In doubt: the city granted the franchise for the avenue on 1 July 1907. docs/research/open-questions.md has the question."
                     }
                 }
             }

@@ -34,8 +34,11 @@
                 "from": {
                     "date": "about 1900-06",
                     "basis": {
-                        "claims": ["hanson-1959-03/oxford-and-spruce-loop"],
-                        "reasoning": "June or July 1900. No source of the time confirms it. The loop came back down Oxford Street from Rose Street."
+                        "claims": [
+                            "hanson-1959-03/oxford-and-spruce-loop",
+                            "oakland-tribune/1900-06-20-berkeley-station"
+                        ],
+                        "reasoning": "June or July 1900. In doubt: on 20 June 1900 the newspaper has the line north of Berkeley Station still to be finished in July. The loop came back down Oxford Street from Rose Street."
                     }
                 }
             }

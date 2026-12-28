@@ -23,8 +23,11 @@
                 "from": {
                     "date": "1911-12-31",
                     "basis": {
-                        "claims": ["east-bay-hills-project/1911-12-31-opened"],
-                        "reasoning": "3 January 1912 by Wikipedia. The Oakland Tribune of 4 January 1912 has the service begun since the first of the year."
+                        "claims": [
+                            "east-bay-hills-project/1911-12-31-opened",
+                            "oakland-tribune/1912-01-01-ellsworth-street"
+                        ],
+                        "reasoning": "3 January 1912 by Wikipedia, against the newspaper of 1 January."
                     }
                 }
             }

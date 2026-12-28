@@ -43,7 +43,8 @@
                 "from": {
                     "date": "1905-01",
                     "basis": {
-                        "claims": ["el-cerrito-chronology/1905-01-opened"]
+                        "claims": ["el-cerrito-chronology/1905-01-opened", "oakland-tribune/1905-04-14-sixth-street"],
+                        "reasoning": "In doubt: the newspaper of 14 April 1905 has the line on Sixth Street still to come. docs/research/open-questions.md has the question."
                     }
                 }
             }
@@ -67,7 +68,8 @@
                 "from": {
                     "date": "1905-01",
                     "basis": {
-                        "claims": ["el-cerrito-chronology/1905-01-opened"]
+                        "claims": ["el-cerrito-chronology/1905-01-opened", "oakland-tribune/1905-04-14-sixth-street"],
+                        "reasoning": "In doubt: the newspaper of 14 April 1905 has the line on Sixth Street still to come. docs/research/open-questions.md has the question."
                     }
                 }
             }

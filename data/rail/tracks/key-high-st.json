@@ -42,8 +42,12 @@
                 "from": {
                     "date": "about 1896-06-06",
                     "basis": {
-                        "claims": ["localwiki/1896-06-06-opened"],
-                        "reasoning": "The first electric run was scheduled for that day; the page does not say it ran. The page speaks of the whole line. That the line lay in High Street here is the 1932 list's."
+                        "claims": [
+                            "localwiki/1896-06-06-opened",
+                            "oakland-tribune/1896-06-05-laundry-farm-road",
+                            "oakland-tribune/1896-06-13-leona-heights"
+                        ],
+                        "reasoning": "The first electric run was announced for that day, and the trains were running by 13 June. No report of the day itself was found. The sources speak of the whole line. That the line lay in High Street here is the 1932 list's."
                     }
                 }
             }

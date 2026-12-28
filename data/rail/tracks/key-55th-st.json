@@ -28,8 +28,8 @@
                 "from": {
                     "date": "1906-08-01",
                     "basis": {
-                        "claims": ["wikipedia/1906-08-01-opened"],
-                        "reasoning": "Down Claremont Avenue in 1907, with through trains from 10 May 1910."
+                        "claims": ["wikipedia/1906-08-01-opened", "oakland-tribune/1906-08-11-55th-street"],
+                        "reasoning": "Down Claremont Avenue in 1907, with through trains from 10 May 1910. The newspaper calls the line new ten days later and does not give the day."
                     }
                 }
             }

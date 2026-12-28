@@ -29,8 +29,8 @@
                 "from": {
                     "date": "1907",
                     "basis": {
-                        "claims": ["chicagorailfan/1907-opened-2"],
-                        "reasoning": "Of: 38th Avenue. The only source found."
+                        "claims": ["chicagorailfan/1907-opened-2", "oakland-tribune/1907-11-10-boulevard-park"],
+                        "reasoning": "Of: 38th Avenue. The newspaper has the line running by 10 November 1907."
                     }
                 }
             }

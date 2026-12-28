@@ -29,8 +29,11 @@
                 "from": {
                     "date": "1904",
                     "basis": {
-                        "claims": ["history-of-piedmont/1904-opened"],
-                        "reasoning": "The research has upper Piedmont joined to the Piedmont Avenue line by Pleasant Valley Avenue in 1904."
+                        "claims": [
+                            "history-of-piedmont/1904-opened",
+                            "oakland-tribune/1903-12-19-pleasant-valley-franchise"
+                        ],
+                        "reasoning": "The research has upper Piedmont joined to the Piedmont Avenue line by Pleasant Valley Avenue in 1904. The franchise is of December 1903, so it was no earlier."
                     }
                 }
             }

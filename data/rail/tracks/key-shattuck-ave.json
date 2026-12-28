@@ -29,8 +29,11 @@
                 "from": {
                     "date": "1903-10-26",
                     "basis": {
-                        "claims": ["wikipedia/key-system-transbay-service-began"],
-                        "reasoning": "No report of the time could be read."
+                        "claims": [
+                            "wikipedia/key-system-transbay-service-began",
+                            "oakland-tribune/1903-10-24-running-monday"
+                        ],
+                        "reasoning": "The newspaper announced it for this day. No report of the day itself was found."
                     }
                 }
             }

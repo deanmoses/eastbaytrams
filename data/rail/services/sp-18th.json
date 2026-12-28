@@ -3,10 +3,10 @@
     "type": "train",
     "when": {
         "from": {
-            "date": "1912-03",
+            "date": "1912-03-21",
             "basis": {
-                "claims": ["wikipedia/1912-03-opened"],
-                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. The day was not found."
+                "claims": ["oakland-tribune/1912-03-21-loop-line", "wikipedia/1912-03-opened"],
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The newspaper has the line start that morning with one car, and full service to follow within days."
             }
         },
         "to": {

@@ -22,10 +22,14 @@
             "between": ["Curtis St", "San Pablo Ave"],
             "when": {
                 "from": {
-                    "date": "1912-03",
+                    "date": "1912-03-21",
                     "basis": {
-                        "claims": ["wikipedia/1912-03-opened"],
-                        "reasoning": "The day was not found."
+                        "claims": [
+                            "oakland-tribune/1912-03-21-loop-line",
+                            "oakland-tribune/1912-03-24-loop-line",
+                            "wikipedia/1912-03-opened"
+                        ],
+                        "reasoning": "The newspaper has the line start that morning with one car, and full service to follow within days."
                     }
                 }
             }
@@ -47,10 +51,14 @@
             "between": ["San Pablo Ave", "Telegraph Ave"],
             "when": {
                 "from": {
-                    "date": "1912-03",
+                    "date": "1912-03-21",
                     "basis": {
-                        "claims": ["wikipedia/1912-03-opened"],
-                        "reasoning": "The day was not found."
+                        "claims": [
+                            "oakland-tribune/1912-03-21-loop-line",
+                            "oakland-tribune/1912-03-24-loop-line",
+                            "wikipedia/1912-03-opened"
+                        ],
+                        "reasoning": "The newspaper has the line start that morning with one car, and full service to follow within days."
                     }
                 }
             }

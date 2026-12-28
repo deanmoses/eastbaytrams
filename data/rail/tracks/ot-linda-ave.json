@@ -29,8 +29,12 @@
                 "from": {
                     "date": "1904",
                     "basis": {
-                        "claims": ["history-of-piedmont/1904-opened-2"],
-                        "reasoning": "Of: the link along Linda Avenue. The upper end of Oakland Avenue closed the same year."
+                        "claims": [
+                            "history-of-piedmont/1904-opened-2",
+                            "oakland-tribune/1905-05-16-linda-avenue-franchise",
+                            "oakland-tribune/1905-09-23-linda-avenue"
+                        ],
+                        "reasoning": "Of: the link along Linda Avenue. The upper end of Oakland Avenue closed the same year. In doubt: the franchise for Linda Avenue was sold in May 1905, and the first word of a car line there is of 23 September 1905. docs/research/open-questions.md has the question."
                     }
                 }
             }

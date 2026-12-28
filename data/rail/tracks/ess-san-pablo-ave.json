@@ -46,8 +46,12 @@
                 "from": {
                     "date": "1905",
                     "basis": {
-                        "claims": ["el-cerrito-chronology/1905-opened"],
-                        "reasoning": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen. The source has it south from Macdonald Avenue to the county line, which is taken as this track's south end at Central Avenue."
+                        "claims": [
+                            "el-cerrito-chronology/1905-opened",
+                            "oakland-tribune/1905-05-08-bay-view-park",
+                            "oakland-tribune/1905-05-09-bay-view-park"
+                        ],
+                        "reasoning": "October 1905 by the chronology, 29 April 1905 by Wikipedia, citing a newspaper that was not seen. The Oakland Tribune's advertisement has cars running on San Pablo Avenue near Stege by 9 May 1905. The chronology has it south from Macdonald Avenue to the county line, which is taken as this track's south end at Central Avenue."
                     }
                 }
             }

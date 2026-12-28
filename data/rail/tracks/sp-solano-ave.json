@@ -24,8 +24,12 @@
                 "from": {
                     "date": "1912-02-07",
                     "basis": {
-                        "claims": ["wikipedia/1912-02-07-opened"],
-                        "reasoning": "Citing a newspaper that was not seen."
+                        "claims": [
+                            "wikipedia/1912-02-07-opened",
+                            "oakland-tribune/1912-02-06-loop-tomorrow",
+                            "oakland-tribune/1912-02-08-albany-loop"
+                        ],
+                        "reasoning": "The newspaper has the service to begin on this day, and celebrated that evening."
                     }
                 }
             }

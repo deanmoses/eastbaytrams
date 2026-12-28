@@ -29,8 +29,8 @@
                 "from": {
                     "date": "1905",
                     "basis": {
-                        "claims": ["chicagorailfan/1905-opened"],
-                        "reasoning": "The only source found. It began as a shuttle from Wildwood Avenue."
+                        "claims": ["chicagorailfan/1905-opened", "oakland-tribune/1905-09-23-grand-avenue"],
+                        "reasoning": "The newspaper has cars on Grand Avenue by 23 September 1905, and not how far they went. The line began as a shuttle from Wildwood Avenue."
                     }
                 }
             }

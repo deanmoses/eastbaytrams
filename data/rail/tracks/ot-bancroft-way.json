@@ -29,8 +29,12 @@
                 "from": {
                     "date": "1900-05-26",
                     "basis": {
-                        "claims": ["hanson-1959-03/bancroft-way-extension"],
-                        "reasoning": "The Telegraph line met Bancroft Way at Telegraph Avenue, and the extension ran west from there. This track holds it only as far as Fulton Street."
+                        "claims": [
+                            "hanson-1959-03/bancroft-way-extension",
+                            "oakland-tribune/1900-05-25-bancroft-way",
+                            "oakland-tribune/1900-06-20-berkeley-station"
+                        ],
+                        "reasoning": "The Telegraph line met Bancroft Way at Telegraph Avenue, and the extension ran west from there. This track holds it only as far as Fulton Street. In doubt: 26 May 1900 is the day the track was finished, and the newspaper has the first car run on 19 June 1900. docs/research/open-questions.md has the question."
                     }
                 }
             }

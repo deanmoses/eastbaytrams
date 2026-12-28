@@ -29,8 +29,11 @@
                 "from": {
                     "date": "1911-11-11",
                     "basis": {
-                        "claims": ["east-bay-hills-project/1911-11-11-opened"],
-                        "reasoning": "15 November 1911 by the Oakland Tribune of 4 January 1912, read as poor OCR."
+                        "claims": [
+                            "east-bay-hills-project/1911-11-11-opened",
+                            "oakland-tribune/1911-11-15-sacramento-street"
+                        ],
+                        "reasoning": "In doubt: the newspaper has the line begin on the morning of 15 November 1911, in a report of that day, and is the better source. 11 November is from a photograph's caption, written later. docs/research/open-questions.md has the question."
                     }
                 }
             }

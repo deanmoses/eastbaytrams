@@ -41,10 +41,10 @@
             "part": "San Pablo Avenue, from Oakland to Emeryville",
             "when": {
                 "from": {
-                    "date": "1899",
+                    "date": "1899-07-03",
                     "basis": {
-                        "claims": ["hanson-1959-03/1899-opened"],
-                        "reasoning": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled. Before that it was a cable line. Not placed: the research has the cable line end at Park Avenue and the first electric trip run to 61st Street, and how far the electric cars ran in 1899 was not found."
+                        "claims": ["oakland-tribune/1899-07-05-san-pablo-avenue", "hanson-1959-03/1899-opened"],
+                        "reasoning": "The newspaper gives the Monday before its issue of 5 July. The other source has the cars from the fall and is later. Before that it was a cable line. Not placed: Golden Gate, as far as the paper has the cars run, is a district and not a street."
                     }
                 }
             }
