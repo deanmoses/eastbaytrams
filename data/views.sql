@@ -27,20 +27,21 @@ from read_json('data/rail/tracks/*.json', union_by_name = true);
 create view services as
 from read_json('data/rail/services/*.json', union_by_name = true);
 
--- Each first and last day of a track's use, with the part it holds for and the claims it rests on.
+-- Each first and last day of a track's use, with the part it holds for and the claims it rests on. It reads the
+-- entries as JSON, since a field that no record has at the moment is not a column, and naming it would be an error.
 create view dates as
-with uses as (select id as track, unnest(use) as u from tracks),
+with uses as (select id as track, unnest(use)::json as u from tracks),
 ends as (
-    select track, u, 'opened' as event, u."when"."from" as fact from uses
+    select track, u, 'opened' as event, u->'$.when.from' as fact from uses
     union all
-    select track, u, 'closed', u."when"."to" from uses
+    select track, u, 'closed', u->'$.when.to' from uses
 )
 select
-    track, event, fact.date as date, u.power as power,
-    coalesce(u.part, array_to_string(u."between", ' to '), array_to_string(u.streets, ', ')) as part,
-    coalesce(fact.basis.claims, []) as claims, fact.basis.reasoning as reasoning
+    track, event, fact->>'$.date' as date, u->>'$.power' as power,
+    coalesce(u->>'$.part', nullif(array_to_string(u->>'$.between[*]', ' to '), '')) as part,
+    coalesce(fact->>'$.basis.claims[*]', []) as claims, fact->>'$.basis.reasoning' as reasoning
 from ends
-where fact.date is not null;
+where fact->>'$.date' is not null;
 
 -- Each claim a record in data/rail/ names, anywhere in it.
 create view cites as

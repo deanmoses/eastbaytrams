@@ -23,7 +23,8 @@ About 1.2 GB of old newspapers, city directories, Railroad Commission decisions,
 - **Search it before the web,** with `python3 scripts/search_sources.py 'Euclid avenue' extension --from 1911 --to 1913`. It finds the main checkout from a worktree, looks for a street in its other spellings, and says what a street was called then. `--help` has the rest. Most of these texts were fetched for one question and never read for any other.
 - **Never use grep for this.** It misses a name cut by a line's end, in capitals or shortened to "ave" or "av".
 - **No hit is not proof.** The OCR is rough, the newspapers are only the issues that were fetched, and a decision that is a scan with no text is not searched. Say what was searched when writing down a dead end.
-- **Keep what you fetch.** Save a source's text there, with its date in the file's name, as `1912-12-03`, and the next search finds it. Without a date in the name, `--from` and `--to` leave it out.
+- **Keep what you fetch.** Save a source's text there as `.txt`, with its date in the file's name, as `1912-12-03`, and the next search finds it. Without a date in the name, `--from` and `--to` leave it out: for a file named by an archive's number, add the date to `DATES` in the script. Save a page of today's web under a folder named `web`, so that a year in its name is not taken for its date.
+- **The Markdown files there are earlier sessions' notes, not sources.** The search leaves them out unless `--notes` asks. Cite the source a note names, never the note.
 
 ## Open questions
 

@@ -10,7 +10,7 @@
 #
 # It needs Node and site/node_modules, which scripts/check.sh installs, and five system tools:
 # `brew install actionlint gitleaks shellcheck shfmt uv`. CI gets the first four from scripts/install-lint-tools.sh
-# and uv from an action. uv runs ruff at the version uv.lock holds, so a Mac and CI lint the Python with the same one.
+# and uv from an action. uv runs ruff and DuckDB at the versions uv.lock holds, so a Mac and CI run the same ones.
 
 set -uo pipefail
 
@@ -166,6 +166,16 @@ check python3 maps/network/check_moved.py
 # A photograph is published only if it is in the public domain or under a free license, and an entry with no reason given would go out on trust.
 echo -n "Data: each photograph says why it may be published... "
 check python3 data/check_photos.py
+
+# The views read the records by their shape, which nothing else holds them to.
+echo -n "Data: the DuckDB views still read the records... "
+if require uv; then
+    check uv run --locked --quiet python data/check_views.py
+fi
+
+# The texts it searches are on one machine, so without this a break would show only in a session that needs them.
+echo -n "Test: the search of the research's texts... "
+check python3 scripts/test_search_sources.py
 
 # The repo is public, so a key pasted into any commit is public too. Every commit is scanned, not only the newest.
 echo -n "Secrets: none committed (gitleaks)... "

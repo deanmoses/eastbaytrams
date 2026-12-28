@@ -5,12 +5,15 @@
     python3 scripts/search_sources.py --read berk/trib/1912-12-27.txt@45600
 
 Each argument is a word or a phrase, and a passage has to hold them all. `|` parts alternatives and `*` ends a word
-part, as `abandon*`. A street's name is also looked for in its other spellings: `12th Street` finds "Twelfth st" too.
+part, as `abandon*` or `abandon* service`. A street's name is also looked for in its other spellings: `12th Street`
+finds "Twelfth st" too.
 A hit shows its file and offset, which --read takes, to read on around it.
 
 The texts are in `reference/research-sources/` of the main checkout, which git ignores, so they are on one machine only.
 The first run builds an index beside them, which takes a minute or two, and later runs add only files that changed.
 Every session shares it. It can be deleted at any time.
+
+Earlier sessions' own notes are in the same folder. They are not sources, so they are left out unless --notes asks.
 
 The texts are rough OCR. No hit does not show that a thing was not printed: try fewer words, then --fuzzy.
 
@@ -38,6 +41,38 @@ INDEX = ".search-index.sqlite"
 VERSION = 1
 # A passage is this many characters, and begins this many after the one before, so words near a cut are still together.
 PASSAGE, STEP = 1500, 1200
+
+# The most words that a part of a word inside a phrase may stand for.
+MOST_WORDS = 400
+
+# The date of a book or issue whose file is named by an archive's number, as the Internet Archive's record gives it.
+DATES = {
+    "berkeleycaliforn0000ferr": "1933",
+    "berkeleycaliforn00ferr": "1933",
+    "berkeleyfirstsev00writrich": "1941",
+    "cb_000001": "1943",
+    "cb_000005": "1916",
+    "cb_000007": "1918",
+    "cb_000008": "1921",
+    "cric_009247": "1903",
+    "cric_009250": "1909",
+    "cric_009253": "1912",
+    "cric_009256": "1915",
+    "cric_009257": "1916",
+    "cric_009258": "1918",
+    "cric_009260": "1921",
+    "cric_009264": "1927",
+    "cric_009268": "1932",
+    "cric_009270": "1937",
+    "cscrm_000379": "1924-12",
+    "cscrm_002061": "1926-03",
+    "cscrm_002063": "1926-04",
+    "cscrm_002123": "1939-01",
+    "cscrm_002127": "1939-02",
+    "cscrm_002153": "1941-04",
+    "cscrm_002164": "1942-03",
+    "telephonedirecto0000vari_v9y9": "1928-05",
+}
 
 TYPES = {
     "avenue": ("avenue", "ave", "av"),
@@ -124,8 +159,20 @@ def texts_of(paths: list[Path]) -> Iterator[str]:
         yield from pool.map(text_of, paths, chunksize=8)
 
 
-def date_of(name: str) -> str | None:
-    """The date in a file's name, as far as it gives one: `1912-12-03`, `1959-02` or `1911`."""
+def is_note(path: str) -> bool:
+    """Whether a file is a session's own: its notes, all in Markdown, a README, or the saved output of a search."""
+    return path.endswith(".md") or Path(path).name.startswith("README") or path.startswith("berk/o-")
+
+
+def date_of(path: str) -> str | None:
+    """The date of a text, as far as its file's name gives one: `1912-12-03`, `1959-02` or `1911`."""
+    name = Path(path).stem
+    # A page of today's web has the years it is about in its name.
+    if "web" in Path(path).parts:
+        return None
+    # The Southern Pacific Bulletin's issues have a prefix before the archive's number.
+    if known := DATES.get(name.removeprefix("spb_")):
+        return known
     # A Commission decision's: D30214_19371011_A19502.
     if m := re.search(r"_(1[89]\d\d)([01]\d)([0-3]\d)_", name):
         return "-".join(m.groups())
@@ -147,6 +194,7 @@ def searchable(texts: Path) -> list[Path]:
 
 def connect(texts: Path) -> sqlite3.Connection:
     db = sqlite3.connect(texts / INDEX, timeout=300, isolation_level=None)
+    db.create_function("is_note", 1, is_note, deterministic=True)
     # Taken before looking, so that of two sessions starting at once one builds and the other waits for it.
     db.execute("begin immediate")
     if db.execute("pragma user_version").fetchone()[0] != VERSION:
@@ -171,6 +219,10 @@ def update(db: sqlite3.Connection, texts: Path) -> None:
     for p in searchable(texts):
         s = p.stat()
         now[str(p.relative_to(texts))] = f"{s.st_size} {s.st_mtime_ns}"
+    # What a name says may be read differently since a file was indexed, and that needs no new index.
+    for path, date in db.execute("select path, date from files").fetchall():
+        if date != date_of(path):
+            db.execute("update files set date = ? where path = ?", (date_of(path), path))
     gone = [path for path, (_, stamp) in known.items() if now.get(path) != stamp]
     new = [path for path, stamp in now.items() if known.get(path, (0, None))[1] != stamp]
     for path in gone:
@@ -199,7 +251,7 @@ def update(db: sqlite3.Connection, texts: Path) -> None:
         digest = hashlib.sha1(text.encode()).hexdigest()
         file = db.execute(
             "insert into files (path, stamp, hash, date) values (?, ?, ?, ?)",
-            (path, now[path], digest, date_of(Path(path).name)),
+            (path, now[path], digest, date_of(path)),
         ).lastrowid
         if digest in held:
             continue
@@ -252,28 +304,51 @@ def misread(db: sqlite3.Connection, word: str) -> set[str]:
     return {word} | {t for (t,) in db.execute(f"select term from vocabulary where term in ({marks})", list(near))}
 
 
+def whole_words(db: sqlite3.Connection, phrase: str) -> set[str]:
+    """A phrase with each part of a word written out as the texts' words, save at its end, where the index takes it."""
+    *words, last = phrase.split()
+    found = {""}
+    for word in words:
+        options = [word]
+        if word.endswith("*"):
+            start = word[:-1]
+            rows = db.execute("select term from vocabulary where term >= ? and term < ?", (start, start + "\U0010ffff"))
+            options = [term for (term,) in rows]
+            if len(options) > MOST_WORDS:
+                sys.exit(
+                    f"{word} in {phrase!r} stands for {len(options)} words of the texts. Give more of its letters."
+                )
+        found = {f"{a} {b}".strip() for a in found for b in options}
+    return {f"{a} {last}".strip() for a in found}
+
+
 def ways(db: sqlite3.Connection, term: str, then: bool, fuzzy: bool) -> set[str]:
     """Every phrase that counts as a hit for one argument."""
     found = set()
     for part in term.split("|"):
         found |= spellings(part)
-        names = old_names(part)
-        for entry in names:
-            for name in entry["name"].split(";"):
-                if then:
+        if then:
+            for entry in old_names(part):
+                for name in entry["name"].split(";"):
                     found |= spellings(name)
-        if names and not then:
-            told = "; ".join(
-                f"{e['name']} ({e['town']}{', until ' + str(e['until']) if e.get('until') else ''})" for e in names
-            )
-            print(f"Once called: {told}. --then looks for these too.")
     if fuzzy:
         for way in list(found):
             grown = {""}
             for word in way.split():
                 grown = {f"{a} {b}".strip() for a in grown for b in misread(db, word)}
             found |= grown
-    return found
+    return {whole for way in found for whole in whole_words(db, way)}
+
+
+def tell_old_names(term: str) -> None:
+    """Say what a street asked for was called in the trams' time."""
+    told = [
+        f"{e['name']} ({e['town']}{', until ' + str(e['until']) if e.get('until') else ''})"
+        for part in term.split("|")
+        for e in old_names(part)
+    ]
+    if told:
+        print(f"Once called: {'; '.join(told)}. --then looks for these too.")
 
 
 def as_query(phrase: str) -> str:
@@ -327,12 +402,22 @@ def address(path: str) -> str:
 
 
 def search(db: sqlite3.Connection, texts: Path, args: argparse.Namespace) -> None:
+    if not args.then:
+        for term in args.terms:
+            tell_old_names(term)
     terms = [ways(db, term, args.then, args.fuzzy) for term in args.terms]
+    if not all(terms):
+        print("0 passages: a part of a word begins no word of the texts.")
+        return
     query = " AND ".join("(" + " OR ".join(map(as_query, sorted(term))) + ")" for term in terms)
     where, values = ["words match ?"], [query]
     if args.within:
         where.append("f.path like ?")
         values.append(f"%{args.within}%")
+    if not args.notes:
+        # is_note() in SQL, so that a count of what is found leaves them out too.
+        where.append("not is_note(f.path)")
+    undated_values = list(values)
     dated = []
     # A year or a month stands for all its days, so each side is cut to the shorter of the two.
     for limit, sign in ((args.since, ">="), (args.until, "<=")):
@@ -348,7 +433,7 @@ def search(db: sqlite3.Connection, texts: Path, args: argparse.Namespace) -> Non
         undated = db.execute(
             f"""select count(distinct f.id) from words join passages p on p.id = words.rowid
                 join files f on f.id = p.file where {" and ".join(where)} and f.date is null""",
-            values[: len(where)],
+            undated_values,
         ).fetchone()[0]
         if undated:
             print(f"{undated} more files match but have no date in their name. Drop --from and --to to see them.")
@@ -359,7 +444,7 @@ def search(db: sqlite3.Connection, texts: Path, args: argparse.Namespace) -> Non
     shown = list(best.items())
     print(f"{len(rows)} passages in {len(shown)} files, best {min(args.most, len(shown))} shown.")
     if not rows:
-        print("The texts are rough OCR: try fewer words, or --fuzzy.")
+        print(f"The texts are rough OCR: try fewer words{'' if args.fuzzy else ', or --fuzzy'}.")
     shown = shown[: args.most]
     if args.by_date:
         shown.sort(key=lambda hit: hit[1][0] or "9999")
@@ -397,6 +482,7 @@ def main() -> None:
     parser.add_argument(
         "--fuzzy", action="store_true", help="let a word of five letters or more have one misread letter"
     )
+    parser.add_argument("--notes", action="store_true", help="search earlier sessions' own notes too")
     parser.add_argument("--by-date", action="store_true", help="show the hits oldest first")
     parser.add_argument("--most", type=int, default=8, help="how many files to show (8)")
     parser.add_argument("--width", type=int, help="how many characters of each to show (500, or 3000 with --read)")
