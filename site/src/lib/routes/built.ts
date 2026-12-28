@@ -27,6 +27,8 @@ export const pages = routePages(contents, list, lines, overlaps, sources);
 /** The credit the bus operators ask for wherever their data is shown. */
 export const { credit } = overlaps;
 
+const LIST = new Intl.ListFormat('en-US');
+
 /** A card of facts for every line that has a page, for a map that shows one when its line is clicked. */
 export const cards: Card[] = pages.map((page) => {
     // Years only, to keep the card small: the page has the days.
@@ -37,10 +39,9 @@ export const cards: Card[] = pages.map((page) => {
         href: resolve('/dev/routes/[slug]', { slug: page.slug }),
         heading: page.heading,
         ...(from !== undefined && to !== undefined ? { years: `${from}–${to}` } : {}),
+        ran: `Ran ${inMiles(page.metres)} miles through ${LIST.format(page.towns)}`,
         facts: [
-            { label: 'Ran through', text: page.towns.join(', ') },
             ...(to === undefined ? page.span.map((event, at) => ({ label: event.label, text: years[at] ?? '' })) : []),
-            { label: 'Length', text: `${inMiles(page.metres)} miles` },
             ...(page.buses.length > 0
                 ? [{ label: 'Today', text: `Bus ${page.buses.map((bus) => bus.route).join(', ')}` }]
                 : []),

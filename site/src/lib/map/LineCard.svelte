@@ -29,6 +29,7 @@ on one too narrow to hold it, the card goes under the map.
     {#if card.years !== undefined}
         <p class="years">{card.years}</p>
     {/if}
+    <p class="ran">{card.ran}</p>
     <dl>
         {#each card.facts as fact (fact.label)}
             <div>
@@ -81,7 +82,8 @@ on one too narrow to hold it, the card goes under the map.
         content: '';
     }
 
-    .years {
+    .years,
+    .ran {
         margin: 0;
     }
 

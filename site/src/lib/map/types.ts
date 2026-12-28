@@ -237,6 +237,8 @@ export interface Card {
     heading: string;
     /** The years it ran, such as "1905–1948", where both are known. */
     years?: string;
+    /** How far it ran and where, as a sentence: "Ran 7.8 miles through Oakland and Berkeley". */
+    ran: string;
     /** A few short facts about it, each a label and what it holds. */
     facts: { label: string; text: string }[];
 }
