@@ -21,5 +21,42 @@
                 "reasoning": "The route list of that day is of the Key System's routes, and no source says another company's rails carried this one."
             }
         }
+    ],
+    "use": [
+        {
+            "power": "horse",
+            "when": {
+                "from": {
+                    "date": "1887",
+                    "basis": {
+                        "claims": ["chicagorailfan/1887-opened"],
+                        "reasoning": "The only source found. The table names the line and no streets; the track is the route's whole way."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1897",
+                    "basis": {
+                        "claims": ["chicagorailfan/1887-opened"],
+                        "reasoning": "The only source found, from the same row of the table. In service by 25 April 1913."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1937-03-27",
+                    "basis": {
+                        "claims": ["tundria-1932/1937-03-27-closed"],
+                        "reasoning": "The Railroad Commission allowed it on 19 February 1937, in decision 29557, on Park Avenue between San Pablo Avenue and Halleck Street, which is this track. The last day was not found in a source of the time."
+                    }
+                }
+            }
+        }
     ]
 }

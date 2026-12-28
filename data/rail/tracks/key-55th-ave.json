@@ -21,5 +21,18 @@
                 "reasoning": "The route list of that day is of the Key System's routes, and no source says another company's rails carried this one."
             }
         }
+    ],
+    "use": [
+        {
+            "when": {
+                "to": {
+                    "date": "1938-07-31",
+                    "basis": {
+                        "claims": ["western-railroader-news/1938-07-31-closed"],
+                        "reasoning": "Announced as the day buses took over route 7. The announcement names no streets: the old data has this street as part of the route, and no other route is known here."
+                    }
+                }
+            }
+        }
     ]
 }

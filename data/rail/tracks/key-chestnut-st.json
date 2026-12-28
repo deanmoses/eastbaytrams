@@ -21,5 +21,30 @@
                 "reasoning": "The route list of that day is of the Key System's routes, and no source says another company's rails carried this one."
             }
         }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1918",
+                    "basis": {
+                        "claims": ["chicagorailfan/1918-opened"],
+                        "reasoning": "Being built on 20 June 1918, by the Oakland Tribune. The first day was not found."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1935-06-19",
+                    "basis": {
+                        "claims": ["tundria-1932/1935-06-19-closed"],
+                        "reasoning": "The Railroad Commission allowed it on 13 May 1935, between Second and Eighth streets, in decision 27963, which is taken as this track. The last day was not found in a source of the time."
+                    }
+                }
+            }
+        }
     ]
 }
