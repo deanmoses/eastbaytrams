@@ -4,7 +4,8 @@ The network map with every service that has a page made a link: the pointer high
 of its facts on the map, which leads to the service's page. With scripts off a click on a service leads straight there.
 -->
 <script lang="ts">
-    import { clearCorner, kindsIn } from './drawing.ts';
+    import { clearCorner } from './drawing.ts';
+    import { entries, kindsInView } from './key.ts';
     import MapKey from './MapKey.svelte';
     import ServiceCard from './ServiceCard.svelte';
     import NetworkMap from './NetworkMap.svelte';
@@ -20,14 +21,14 @@ of its facts on the map, which leads to the service's page. With scripts off a c
         marks?: Point[];
         /** What the lit lines are in the key, where they are of one kind, such as "Route 6". */
         subject?: string;
-        /** What the faint lines are in the key, the trams and then the trains, where a plain “Trams” and “Trains” would not do. */
-        rest?: [string, string];
+        /** The place the lit lines are in, where the page is about one: the key calls the faint lines those outside it. */
+        outside?: string;
     }
 
-    let { map, lit, strong = false, alt, marks = [], subject, rest }: Props = $props();
+    let { map, lit, strong = false, alt, marks = [], subject, outside }: Props = $props();
     const { network, water, frame, base, labels, cards } = $derived(map);
 
-    const kinds = $derived(kindsIn(network, lit));
+    const key = $derived(entries(kindsInView(network, frame, lit), { subject, outside }));
     const links = $derived(cards.map(({ id, href, heading }) => ({ id, href, label: heading })));
     // The service the reader clicked, whose card is on the map.
     let picked = $state<Card | undefined>();
@@ -81,7 +82,7 @@ of its facts on the map, which leads to the service's page. With scripts off a c
                 <ServiceCard bind:tall={high} card={picked} {corner} {onclose} />
             {/if}
         </div>
-        <MapKey {kinds} {subject} faint={lit !== undefined} {rest} />
+        <MapKey entries={key} />
     </div>
 </div>
 

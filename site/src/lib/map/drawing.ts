@@ -138,6 +138,28 @@ function inFrame(points: Point[], [west, south, east, north]: Frame): boolean {
     );
 }
 
+/** Whether any of a line lies inside a frame. */
+export function crosses(points: Point[], [west, south, east, north]: Frame): boolean {
+    return stretches(points).some(([[x, y], [toX, toY]]) => {
+        // The share of the way along at which the stretch comes in over the frame's edges, and goes out over them.
+        let into = 0;
+        let out = 1;
+        for (const [from, by, low, high] of [
+            [x, toX - x, west, east],
+            [y, toY - y, south, north],
+        ] as const) {
+            if (by === 0) {
+                if (from < low || from > high) return false;
+                continue;
+            }
+            const [a, b] = [(low - from) / by, (high - from) / by];
+            into = Math.max(into, Math.min(a, b));
+            out = Math.min(out, Math.max(a, b));
+        }
+        return into <= out;
+    });
+}
+
 /** The part of today's streets and landmarks that a frame shows. A page cuts the files to its frame with this. */
 export function baseIn(base: Base, frame: Frame): Base {
     return {
@@ -391,16 +413,6 @@ export function clearCorner(
     return free.length > 0 ? best(all, free) : best(own, CORNERS);
 }
 
-/** The kinds of line a selection chooses anywhere in the network, and every kind with no selection. */
-export function kindsIn(network: Network, selection?: Selection): Kind[] {
-    return KINDS.filter((kind) =>
-        network.features.some(
-            (stretch) =>
-                isStretch(stretch) && stretch.properties.kinds.includes(kind) && chosen(stretch, kind, selection),
-        ),
-    );
-}
-
 // The bases of evidence, best first.
 const BASES: Basis[] = ['read', 'inferred', 'guessed'];
 
@@ -413,7 +425,11 @@ export function bestBasis(stretch: Stretch, kind: Kind): Basis | undefined {
 }
 
 /** Whether a kind of line on a stretch of street is among those chosen. */
-function chosen(stretch: Stretch, kind: Kind, { kinds, ids, routed, towns, date, basis }: Selection = {}): boolean {
+export function chosen(
+    stretch: Stretch,
+    kind: Kind,
+    { kinds, ids, routed, towns, date, basis }: Selection = {},
+): boolean {
     if (kinds && !kinds.includes(kind)) return false;
     if (towns && (stretch.properties.town === undefined || !towns.includes(stretch.properties.town))) return false;
     if (basis) {

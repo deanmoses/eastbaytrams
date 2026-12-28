@@ -85,7 +85,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
             <PickMap
                 map={data.map}
                 lit={city.lit}
-                rest={[`Trams outside ${city.name}`, `Trains outside ${city.name}`]}
+                outside={city.name}
                 alt="The old tram and train lines of {city.name}, lit up on a map of the lines around them."
             />
         </MapFigure>

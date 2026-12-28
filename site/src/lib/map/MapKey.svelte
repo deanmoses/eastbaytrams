@@ -4,49 +4,28 @@ The key under a map: a sample of each kind of line the map draws, with its name.
 NetworkMap.svelte draws the lines.
 -->
 <script lang="ts">
-    import type { Kind } from './types.ts';
+    import type { Entry } from './key.ts';
 
     interface Props {
-        /** The kinds of line at full strength. */
-        kinds: Kind[];
-        /** What the lines at full strength are, where they are one thing, such as "Route 6". */
-        subject?: string | undefined;
-        /** Whether the map has faint lines too. */
-        faint?: boolean;
-        /** What the faint lines are, the trams and then the trains, where a plain “Trams” and “Trains” would not do. */
-        rest?: [string, string] | undefined;
+        /** What the key names, as `entries()` in key.ts makes it. */
+        entries: Entry[];
     }
 
-    let { kinds, subject, faint = false, rest = ['Trams', 'Trains'] }: Props = $props();
-
-    const NAMES: Record<Kind, string> = {
-        tram: 'Trams',
-        key: 'Key Route trains',
-        sp: 'Southern Pacific trains',
-    };
-    // Trams first, as a reader thinks of them.
-    const ORDER: Kind[] = ['tram', 'key', 'sp'];
-    const shown = $derived(ORDER.filter((kind) => kinds.includes(kind)));
+    let { entries }: Props = $props();
 </script>
 
-<ul aria-label="Key to the map">
-    {#each shown as kind (kind)}
-        <li>
-            <svg viewBox="0 0 36 8" aria-hidden="true"><path class={kind} d="M2 4h32" /></svg>
-            {shown.length === 1 && subject !== undefined ? subject : NAMES[kind]}
-        </li>
-    {/each}
-    {#if faint}
-        <li>
-            <svg class="faint" viewBox="0 0 36 8" aria-hidden="true"><path class="tram" d="M2 4h32" /></svg>
-            {rest[0]}
-        </li>
-        <li>
-            <svg class="faint" viewBox="0 0 36 8" aria-hidden="true"><path class="sp" d="M2 4h32" /></svg>
-            {rest[1]}
-        </li>
-    {/if}
-</ul>
+{#if entries.length > 0}
+    <ul aria-label="Key to the map">
+        {#each entries as { name, kinds, faint } (name)}
+            <li>
+                {#each kinds as kind (kind)}
+                    <svg class={{ faint }} viewBox="0 0 36 8" aria-hidden="true"><path class={kind} d="M2 4h32" /></svg>
+                {/each}
+                {name}
+            </li>
+        {/each}
+    </ul>
+{/if}
 
 <style>
     ul {

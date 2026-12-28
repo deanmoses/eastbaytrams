@@ -472,7 +472,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
 
     {#if spot !== undefined && map !== undefined}
         <MapFigure
-            caption="Trams are in red and trains in blue, over today’s streets, and a click on a line shows its facts. Distances are in a straight line, not along the streets."
+            caption="A click on a line shows its facts. Distances are in a straight line, not along the streets."
         >
             <PickMap {map} marks={[spot.at]} alt="The old tram and train lines round {spot.words}." />
         </MapFigure>

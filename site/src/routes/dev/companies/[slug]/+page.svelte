@@ -96,7 +96,6 @@ docs/history-pages.md plans it, under "Company pages".
                 map={data.map}
                 lit={company.lit}
                 strong={new Set(company.services.map((service) => service.kind)).size === 1}
-                rest={['Other trams', 'Other trains']}
                 alt="The lines of the {company.name}, lit up on a map of the East Bay's old tram and train lines."
             />
         </MapFigure>
