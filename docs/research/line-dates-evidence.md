@@ -4,7 +4,7 @@ The evidence behind `line-dates.md`, which has the summary, what the strengths m
 
 ## The source's own words
 
-The last two columns of each table were added on 27 December 2026, after the owner asked for facts that are easier to verify. Each source was opened again that day, online, for every row that a date in `maps/network/network.json` rests on. `python3 maps/network/check_dates.py --rows` lists those rows. A row with both columns empty was not looked up again: nothing in the data rests on it.
+The last two columns of each table were added on 27 December 2026, after the owner asked for facts that are easier to verify. Each source was opened again that day, online, for every row that a date in the network data rests on. A row with both columns empty was not looked up again: nothing in the data rests on it.
 
 - **Source's words** has the source's words that give the date, between double quotation marks, and after them anything a reader needs to make the date out of the words: the year from the sentence before, the day of the paper, whether it is an announcement. A quotation is one sentence at most, often part of one. Where a row holds more dates than one, the words are for the date the data uses. Where the words do not give the date, or the source could not be opened, the column says so and quotes nothing for it.
 - **How seen** says what was read:

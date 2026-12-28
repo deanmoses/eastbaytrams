@@ -36,7 +36,10 @@
                 "from": {
                     "date": "by 1911-12-19",
                     "basis": {
-                        "claims": ["oakland-tribune/1911-12-19-opened"],
+                        "claims": [
+                            "oakland-tribune/1911-12-19-opened",
+                            "oakland-tribune/1911-12-30-epoch-of-electricity"
+                        ],
                         "against": ["wikipedia/1911-12-30-seventh-street-electric"],
                         "reasoning": "The paper of that day has electric trains running over the line, and does not say when they began. Oakland held a street celebration for them on the night of 30 December 1911, which Wikipedia gives as the first day. Before that it was a steam line."
                     }

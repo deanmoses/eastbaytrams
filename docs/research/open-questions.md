@@ -1,6 +1,6 @@
 # Open questions about the old network
 
-What is not known or not settled about the old tram and train network, in one place, so that a session does not search again where another already looked. Started on 27 December 2026 from the notes in `maps/network/network.json`, the research files here and the sessions of that day. `CLAUDE.md` in this folder says how a question is written and when to change one.
+What is not known or not settled about the old tram and train network, in one place, so that a session does not search again where another already looked. Started on 27 December 2026 from the notes in the old network data, the research files here and the sessions of that day. `CLAUDE.md` in this folder says how a question is written and when to change one.
 
 Each question says what would settle it, where it has been looked for, and what stands in the way. A question that is settled moves to "Settled" at the foot, with what settled it.
 
@@ -177,7 +177,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Bears on:** `key-14`, the tracks `ot-25th-ave` and `ot-26th-ave`.
 - **Known:** Hanson's history of March 1959 has the line of 1896 go "E. 21st, 25th Avenue, E. 24th, 26th Avenue, E. 27th". The two avenues run side by side about 76 m apart, so the cars rode a block of East 24th Street. No track in `data/rail/tracks/` holds that block, and the old data's runs do not name the street. `data/legs-accepted.json` lets the gap stand.
 - **Looked:** the repo's research, on 28 December 2026. No map was read for the block.
-- **Would settle it:** nothing more is needed to know the street. Adding the track needs `E 24th St` in the runs of route 14 and `ot-east-oakland` in `maps/network/network.json` too.
+- **Would settle it:** nothing more is needed to know the street. Adding it is a new track in `data/rail/tracks/` and a leg on it in route 14's routing.
 
 ### How did the rails get from 23rd Avenue to the Park Street bridge?
 

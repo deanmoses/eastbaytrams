@@ -30,7 +30,7 @@ A scan gives its maker no new right over a photograph that is in the public doma
 - **By town:** Oakland 65, Berkeley 19, Richmond 8, Alameda 6, Emeryville 5, San Leandro 4, Hayward 3 and Piedmont 1. 56 name no place: most are a car or a train with nothing behind it to tell.
 - **By how well the place is known:** 33 to a corner, each with a point, 9 to a street, and 75 only to an area, such as the pier or a street with no cross street named.
 - **By date:** 25 are older than 1900, 94 are of 1900 to 1919, 24 of the 1920s, and 24 of 1930 to 1958, nearly all of those AC Transit's.
-- **By line:** 35 of the 79 routes and lines in `maps/network/network.json` have a photograph taken on them. An entry's `lines` are the lines that ran at its place, so a corner in downtown Oakland counts for nine. Only an entry placed to a corner or a street has `lines`, so a photograph known only to be "on Telegraph Avenue" counts for none.
+- **By line:** 35 of the 79 routes and lines the network data then held have a photograph taken on them. An entry's `lines` are the lines that ran at its place, so a corner in downtown Oakland counts for nine. Only an entry placed to a corner or a street has `lines`, so a photograph known only to be "on Telegraph Avenue" counts for none.
 
 ## What is missing
 

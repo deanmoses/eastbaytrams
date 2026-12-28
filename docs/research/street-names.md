@@ -1,6 +1,6 @@
 # Street names then and now
 
-For every street named in `maps/network/network.json`, in its `routes` and `track` layers: whether it had another name while trams or trains ran, about 1869 to 1958, and when the name changed. Researched on 27 December 2026, online only. The route data is written in today's names, and `names` in that file now carries the old names a tram or train ran under.
+For every street the old network data named on the morning of 27 December 2026, in its routes and its track: whether it had another name while trams or trains ran, about 1869 to 1958, and when the name changed. Researched on 27 December 2026, online only. The route data is written in today's names, and `names` in `maps/network/settings.json` now carries the old names a tram or train ran under.
 
 ## How to read it
 
@@ -271,7 +271,7 @@ Checked means the name appears unchanged, with no "former" or "see" cross-refere
 
 ## Streets added to the data since
 
-The table was researched from the map data as it stood on the morning of 27 December 2026. By the time it landed, `network.json` named 14 more streets.
+The table was researched from the map data as it stood on the morning of 27 December 2026. By the time it landed, the data named 14 more streets.
 
 - **Covered above:** Lincoln Avenue, Encinal Avenue and Santa Clara Avenue in Alameda, Fernside Boulevard (nothing found) and 23rd Street in Richmond (no change found).
 - **Not researched:** Atlantic Avenue, Bancroft Avenue, Church Lane, Dutton Avenue, Grand Street, Havenscourt Boulevard, Rheem Avenue, Sherman Street and Tilden Way.

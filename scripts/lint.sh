@@ -155,14 +155,6 @@ check node site/check-docs.ts
 echo -n "Data: each record with a schema fits it... "
 check node site/check-data.ts
 
-# The dates in the network data were copied from the research by hand, and either can be changed without the other.
-echo -n "Data: each line's dates are in the research... "
-check python3 maps/network/check_dates.py
-
-# The old network is being moved to data/rail/, and until it is gone both hold it. A change to one alone is refused.
-echo -n "Data: the old network data and the records in data/rail/ agree... "
-check python3 maps/network/check_moved.py
-
 # The map is built from the records and committed, so a record changed without a rebuild leaves it stale.
 echo -n "Data: the built map is what the records make... "
 check python3 maps/network/build.py --check

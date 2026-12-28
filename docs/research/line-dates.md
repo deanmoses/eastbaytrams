@@ -1,6 +1,6 @@
 # When each line opened and closed
 
-Dates for the old East Bay network: the Key System's tram routes of 1932, the track of 1916, the Key System's transbay trains, the Southern Pacific's electric trains and the East Shore and Suburban in Richmond. Also the checks made on the 1932 route list in `network-maps.md`. Researched on 27 December 2026, online only. `maps/network/network.json` now carries the best date of each row, as its `opened` and `closed` lists.
+Dates for the old East Bay network: the Key System's tram routes of 1932, the track of 1916, the Key System's transbay trains, the Southern Pacific's electric trains and the East Shore and Suburban in Richmond. Also the checks made on the 1932 route list in `network-maps.md`. Researched on 27 December 2026, online only. The records in `data/rail/` now carry the best date of each row, on the tracks' `use` and the services' `when`.
 
 ## How to read it
 
@@ -40,7 +40,7 @@ chicagorailfan and tundria give the same closing days for the 1930s and may shar
 
 ## Summary: the tram routes of 1932
 
-One row for each route in the `routes` layer of `maps/network/network.json`. "Best date" is the one to use; the words in brackets say what it rests on.
+One row for each numbered route of the 1932 list, which are services in `data/rail/services/`. "Best date" is the one to use; the words in brackets say what it rests on.
 
 | No. | Stretch                                  | Opened                                                                                                                                                                                 | Later changes                                                                                                                                                                                      | Closed                                                                                                                                                                                                                                                                                                                                                                                   |
 | --- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -84,7 +84,7 @@ One row for each route in the `routes` layer of `maps/network/network.json`. "Be
 
 ## Summary: track of 1916 that the 1932 list does not have
 
-The other lines in the `track` layer of `maps/network/network.json` are stretches of the routes above.
+The other tram tracks in `data/rail/tracks/` are stretches of the routes above.
 
 | Line                                                      | Opened                                                                                                                             | Closed                                                                                                                                                                           |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -184,7 +184,7 @@ A Commission decision allows the closing a few weeks before the list's day, but 
 ### Open questions about the list
 
 - **Route 3's north end.** The list ends it at Hearst Avenue and Arch Street. Two Commission decisions that could not be opened, of December 1931 and December 1932, are indexed as letting the company stop route 3 north of Hearst Avenue. The track there may have gone just before or just after the list's date.
-- **Route 2 in 1932.** Wikipedia says route 2 was "cut back to Ashby in 1933", which would mean it ran further in 1932. Not resolved. Nor is whether route 2 ran along Ashby Avenue at all, or only as far as it on San Pablo Avenue: the list's "San Pablo Av., Ashby Av." reads either way, and the table above puts Ashby Avenue under route 2 on the list alone. `maps/network/network.json` draws route 2 on San Pablo Avenue only until a source says.
+- **Route 2 in 1932.** Wikipedia says route 2 was "cut back to Ashby in 1933", which would mean it ran further in 1932. Not resolved. Nor is whether route 2 ran along Ashby Avenue at all, or only as far as it on San Pablo Avenue: the list's "San Pablo Av., Ashby Av." reads either way, and the table above puts Ashby Avenue under route 2 on the list alone. The record of route 2 has it on San Pablo Avenue only until a source says.
 - **Routes the list lacks.** Wikipedia's table has 26 Ninetieth Avenue, 32 40th Street and 33 Sacramento Street numbered in 1929. chicagorailfan closes 90th Avenue on 15 January 1932 and the 40th Street line in 1931, before the list's date; route 33 was not traced.
 - **Route 31 becoming G and then K in November 1934.** Only tundria and the East Bay Hills Project. The line was K by March 1939.
 

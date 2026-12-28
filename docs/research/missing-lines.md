@@ -1,6 +1,6 @@
 # Lines and streets the map data lacks
 
-What sources say about lines of the old network that `maps/network/network.json` does not hold, and about the streets of lines it holds only in part. Written for a session with no browser, to draw from. Started on 27 December 2026. `open-questions.md` says where each search was made and what is still not known.
+What sources say about lines of the old network that the records in `data/rail/` do not hold, and about the streets of lines it holds only in part. Written for a session with no browser, to draw from. Started on 27 December 2026. `open-questions.md` says where each search was made and what is still not known.
 
 ## How to read this file
 
@@ -8,7 +8,7 @@ What sources say about lines of the old network that `maps/network/network.json`
 - **Words in quotation marks are the source's own,** copied exactly. Those from the Railroad Commission's volumes are OCR text and keep the OCR's misread letters, such as "eity" for "city". Read the scan before any go in front of a visitor.
 - **`read`** means the source names the street in words. **`inferred`** means the street was worked out from what the source says and is not named there. Nothing here was read from a drawn map but the one Sanborn sheet under Shattuck Avenue.
 - **Today's name** is given where it is known. Where it is a guess, the text says so.
-- **No date here has a claim yet** in `claims.json`. The words to make one from are here.
+- **Not every date here has a claim yet** in `data/evidence/claims/`. The words to make one from are here.
 
 ## The sources
 

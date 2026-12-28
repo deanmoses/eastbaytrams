@@ -1,5 +1,5 @@
 {
-    "about": "What the website's system pages say that no build can work out: each old system's page address, its names, the companies of maps/network/network.json it covers, its dates, its history and what is not certain. Written by hand. CLAUDE.md, beside this file, describes each field. Every `company` of the network file belongs to one system here.",
+    "about": "What the website's system pages say that no build can work out: each old system's page address, its names, the companies of data/rail/ it covers, its dates, its history and what is not certain. Written by hand. CLAUDE.md, beside this file, describes each field. Every `company` of the network file belongs to one system here.",
     "systems": [
         {
             "slug": "key-system",
