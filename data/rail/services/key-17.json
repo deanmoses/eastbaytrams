@@ -53,9 +53,16 @@
             },
             "runs": [
                 {
-                    "start": "E 18th St",
-                    "along": ["8th Ave", "E 28th St"],
-                    "end": "13th Ave",
+                    "legs": [
+                        {
+                            "track": "ot-8th-ave",
+                            "between": ["E 18th St", "E 28th St"]
+                        },
+                        {
+                            "track": "ot-e-28th-st",
+                            "between": ["8th Ave", "13th Ave"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-17"],
                         "reasoning": "Runs with route 14 from downtown to 8th Avenue. The list marks it peak hours only. By a Railroad Commission decision of June 1933 the base route, from East 28th Street and 13th Avenue to East 18th Street, ran all day, and only the through trips downtown ran at peak hours."

@@ -1,0 +1,37 @@
+{
+    "id": "ot-san-jose-ave",
+    "name": "San Jose Avenue",
+    "street": "San Jose Ave",
+    "from": "High St",
+    "to": "Grand St",
+    "basis": {
+        "claims": ["gibbs-hill-1911/san-jose-ave", "railroad-commission-volumes/san-jose-ave"]
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1893-08",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1893-08-opened"]
+                    }
+                }
+            }
+        }
+    ]
+}

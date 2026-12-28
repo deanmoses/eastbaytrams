@@ -37,12 +37,10 @@
         {
             "runs": [
                 {
-                    "start": "Pine St",
-                    "along": ["7th St"],
-                    "end": "Fallon St",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["7th St"],
+                            "track": "sp-seventh",
+                            "between": ["Pine St", "Fallon St"],
                             "basis": {
                                 "claims": ["bridge-report-1927/7th-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."

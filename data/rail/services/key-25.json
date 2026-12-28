@@ -53,9 +53,12 @@
             },
             "runs": [
                 {
-                    "start": "Halleck St",
-                    "along": ["Park Ave"],
-                    "end": "San Pablo Ave",
+                    "legs": [
+                        {
+                            "track": "key-park-ave",
+                            "between": ["Halleck St", "San Pablo Ave"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-25"]
                     }

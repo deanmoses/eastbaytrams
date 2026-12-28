@@ -1,0 +1,24 @@
+{
+    "id": "ot-lake-merritt-blvd",
+    "name": "Lake Merritt Boulevard",
+    "street": "Lake Merritt Blvd",
+    "from": "12th St",
+    "to": "1st Ave",
+    "basis": {
+        "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ]
+}

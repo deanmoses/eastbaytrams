@@ -1,0 +1,63 @@
+{
+    "id": "ot-international-blvd",
+    "name": "International Boulevard",
+    "street": "International Blvd",
+    "from": "1st Ave",
+    "to": "Mission Blvd",
+    "basis": {
+        "claims": ["gibbs-hill-1911/international-blvd", "tundria-1932/international-blvd"],
+        "reasoning": "The 1911 map names East 14th Street on the line as far as San Leandro and draws it on through Hayward. The end at A Street is the 1932 list's. The map also shows a branch to San Lorenzo, leaving the line between San Leandro and Hayward, and a short spur north from the car barn in Elmhurst; their streets were not made out, so neither is drawn."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "part": "East 14th Street, from 13th Avenue into central Oakland",
+            "when": {
+                "from": {
+                    "date": "1893-03-29",
+                    "basis": {
+                        "claims": ["hanson-1958/1893-03-29-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "part": "East 14th Street in San Leandro, back to 105th Avenue",
+            "when": {
+                "to": {
+                    "date": "1937-02-01",
+                    "basis": {
+                        "claims": ["hanson-1958/1937-02-01-closed"],
+                        "reasoning": "Cut back to Durant Avenue in 1936 first. A Railroad Commission decision of 18 January 1937 allows it, read as a snippet."
+                    }
+                }
+            }
+        },
+        {
+            "part": "East 14th Street in Oakland",
+            "when": {
+                "to": {
+                    "date": "1948-11-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th."
+                    }
+                }
+            }
+        }
+    ]
+}

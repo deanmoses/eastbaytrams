@@ -53,21 +53,30 @@
             },
             "runs": [
                 {
-                    "start": "International Blvd",
-                    "along": ["23rd Ave", "29th Ave", "Park St"],
-                    "end": "San Jose Ave",
-                    "basis": {
-                        "claims": ["tundria-1932/route-9"],
-                        "reasoning": "Runs with route 1 from downtown to 23rd Avenue. Assumed: 23rd Avenue and 29th Avenue to the Park Street bridge. Downtown the list has Clay Street where a Railroad Commission decision of June 1933 has 8th and Washington streets."
-                    },
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["23rd Ave", "29th Ave"],
+                            "track": "ot-23rd-ave",
+                            "between": ["International Blvd", "29th Ave"],
                             "basis": {
                                 "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
                             }
+                        },
+                        {
+                            "track": "ot-29th-ave",
+                            "between": ["23rd Ave", "Park St"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "ot-park-st",
+                            "between": ["29th Ave", "San Jose Ave"]
                         }
-                    ]
+                    ],
+                    "basis": {
+                        "claims": ["tundria-1932/route-9"],
+                        "reasoning": "Runs with route 1 from downtown to 23rd Avenue. Assumed: 23rd Avenue and 29th Avenue to the Park Street bridge. Downtown the list has Clay Street where a Railroad Commission decision of June 1933 has 8th and Washington streets."
+                    }
                 }
             ]
         }

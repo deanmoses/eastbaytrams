@@ -1,24 +1,13 @@
 {
     "id": "ess-macdonald",
     "name": "Macdonald Avenue",
-    "runs": [
-        {
-            "start": "Garrard Blvd",
-            "along": ["Macdonald Ave"],
-            "end": "San Pablo Ave",
-            "basis": {
-                "reasoning": "The 1911 map names Macdonald Avenue on the line. West of the Santa Fe tracks it draws the line on to Point Richmond and round to a ferry or quarry it names San Pablo, and it draws shorter lines on Ohio Street, Sixth Street, B Street and Fourth Street, and one from the car barn by way of Pullman Avenue to San Pablo Avenue. Their streets were not made out on the map. The Sixth Street, Ohio Street and Pullman lines are drawn as lines of their own, from a chronology that gives their streets in words; B Street, Fourth Street and the line to Point Richmond are not drawn. The Railroad Commission's decisions, which a research session read as OCR text, name a line on Macdonald Avenue in 1916 and one track in the south half of the Southern Pacific underpass in 1914. They also have a single-track switch of 1912 on Standard Avenue and a private right of way, in territory the company already served, and the San Francisco Call of 13 June 1911 has the company double tracking to the Standard Oil works. So the line to Point Richmond was on Standard Avenue, which is still not drawn: how far along it the track ran, and how it got there from Macdonald Avenue, was not found. A table of routes on the web has the line to the Richmond ferry as route 30, ended on 7 November 1933."
-            },
-            "street basis": [
-                {
-                    "streets": ["Macdonald Ave"],
-                    "basis": {
-                        "claims": ["gibbs-hill-1911/macdonald-ave", "railroad-commission-volumes/macdonald-ave"]
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Macdonald Ave",
+    "from": "Garrard Blvd",
+    "to": "San Pablo Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/macdonald-ave", "railroad-commission-volumes/macdonald-ave"],
+        "reasoning": "The 1911 map names Macdonald Avenue on the line. West of the Santa Fe tracks it draws the line on to Point Richmond and round to a ferry or quarry it names San Pablo, and it draws shorter lines on Ohio Street, Sixth Street, B Street and Fourth Street, and one from the car barn by way of Pullman Avenue to San Pablo Avenue. Their streets were not made out on the map. The Sixth Street, Ohio Street and Pullman lines are drawn as lines of their own, from a chronology that gives their streets in words; B Street, Fourth Street and the line to Point Richmond are not drawn. The Railroad Commission's decisions, which a research session read as OCR text, name a line on Macdonald Avenue in 1916 and one track in the south half of the Southern Pacific underpass in 1914. They also have a single-track switch of 1912 on Standard Avenue and a private right of way, in territory the company already served, and the San Francisco Call of 13 June 1911 has the company double tracking to the Standard Oil works. So the line to Point Richmond was on Standard Avenue, which is still not drawn: how far along it the track ran, and how it got there from Macdonald Avenue, was not found. A table of routes on the web has the line to the Richmond ferry as route 30, ended on 7 November 1933."
+    },
     "owners": [
         {
             "company": "east-shore-and-suburban",
@@ -35,8 +24,8 @@
     ],
     "use": [
         {
-            "part": "Macdonald Avenue, from the refinery to the Southern Pacific depot",
             "power": "electric",
+            "part": "Macdonald Avenue, from the refinery to the Southern Pacific depot",
             "when": {
                 "from": {
                     "date": "1904-07-28",
@@ -47,8 +36,8 @@
             }
         },
         {
-            "part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line",
             "power": "electric",
+            "part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line",
             "when": {
                 "from": {
                     "date": "1905",
@@ -60,7 +49,6 @@
             }
         },
         {
-            "streets": ["Macdonald Ave"],
             "when": {
                 "to": {
                     "date": "1933-11-07",

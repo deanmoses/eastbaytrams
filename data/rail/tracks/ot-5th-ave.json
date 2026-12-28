@@ -1,0 +1,38 @@
+{
+    "id": "ot-5th-ave",
+    "name": "5th Avenue",
+    "street": "5th Ave",
+    "from": "E 18th St",
+    "to": "E 8th St",
+    "basis": {
+        "claims": ["gibbs-hill-1911/5th-ave", "railroad-commission-volumes/5th-ave", "oakland-tribune/5th-ave"]
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "5th Avenue north of East 14th Street",
+            "when": {
+                "to": {
+                    "date": "after 1916-06-16",
+                    "basis": {
+                        "claims": ["railroad-commission-volumes/1916-06-16-closed"],
+                        "reasoning": "The Commission's leave to abandon the track, decision 3425; the last day of cars was not found."
+                    }
+                }
+            }
+        }
+    ]
+}

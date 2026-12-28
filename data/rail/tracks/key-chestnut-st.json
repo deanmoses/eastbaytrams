@@ -1,0 +1,11 @@
+{
+    "id": "key-chestnut-st",
+    "name": "Chestnut Street",
+    "street": "Chestnut St",
+    "from": "8th St",
+    "to": "Chestnut Street's south end",
+    "basis": {
+        "claims": ["railroad-commission-volumes/chestnut-st"],
+        "reasoning": "No map read so far shows track here: it rests on the route that rode it."
+    }
+}

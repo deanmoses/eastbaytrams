@@ -53,9 +53,20 @@
             },
             "runs": [
                 {
-                    "start": "Adeline St",
-                    "along": ["Alcatraz Ave", "College Ave", "Bancroft Way"],
-                    "end": "Telegraph Ave",
+                    "legs": [
+                        {
+                            "track": "ot-alcatraz",
+                            "between": ["Adeline St", "College Ave"]
+                        },
+                        {
+                            "track": "ot-college-ave",
+                            "between": ["Alcatraz Ave", "Bancroft Way"]
+                        },
+                        {
+                            "track": "ot-bancroft",
+                            "between": ["College Ave", "Telegraph Ave"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-31"]
                     }

@@ -37,18 +37,17 @@
         {
             "runs": [
                 {
-                    "start": "Tilden Way",
-                    "along": ["Fernside Blvd", "Encinal Ave"],
-                    "end": "Sherman St",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Fernside Blvd"],
+                            "track": "sp-fernside-blvd",
+                            "between": ["Tilden Way", "Encinal Ave"],
                             "basis": {
                                 "claims": ["bridge-report-1927/fernside-blvd"]
                             }
                         },
                         {
-                            "streets": ["Encinal Ave"],
+                            "track": "sp-encinal-ave",
+                            "between": ["Fernside Blvd", "Sherman St"],
                             "basis": {
                                 "claims": ["bridge-report-1927/encinal-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
@@ -57,12 +56,10 @@
                     ]
                 },
                 {
-                    "start": "Sherman St",
-                    "along": ["Central Ave"],
-                    "end": "Webster St",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Central Ave"],
+                            "track": "sp-central-ave",
+                            "between": ["Sherman St", "Webster St"],
                             "basis": {
                                 "claims": ["bridge-report-1927/central-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."

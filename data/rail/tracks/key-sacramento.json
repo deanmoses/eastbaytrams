@@ -1,25 +1,13 @@
 {
     "id": "key-sacramento",
     "name": "Sacramento Street line",
-    "runs": [
-        {
-            "start": "Hopkins St",
-            "along": ["Sacramento St"],
-            "end": "Alcatraz Ave",
-            "basis": {
-                "reasoning": "South of Alcatraz Avenue the line cut across to Adeline Street; that part and the branch to Westbrae are not drawn. A table of routes on the web has local trams, route 33, on this track from 1926 to 28 February 1932; which part of it they ran on is not said, and they are not drawn as a line."
-            },
-            "street basis": [
-                {
-                    "streets": ["Sacramento St"],
-                    "basis": {
-                        "claims": ["terminal-railways-1916/sacramento-st", "gibbs-hill-1911/sacramento-st-unnamed"],
-                        "reasoning": "The street is the one that fits where the line lies."
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Sacramento St",
+    "from": "Hopkins St",
+    "to": "Alcatraz Ave",
+    "basis": {
+        "claims": ["terminal-railways-1916/sacramento-st", "gibbs-hill-1911/sacramento-st-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. South of Alcatraz Avenue the line cut across to Adeline Street; that part and the branch to Westbrae are not drawn. A table of routes on the web has local trams, route 33, on this track from 1926 to 28 February 1932; which part of it they ran on is not said, and they are not drawn as a line."
+    },
     "owners": [
         {
             "company": "key-system",
@@ -36,7 +24,6 @@
     ],
     "use": [
         {
-            "part": "the whole line",
             "power": "electric",
             "when": {
                 "from": {
@@ -49,7 +36,6 @@
             }
         },
         {
-            "streets": ["Sacramento St"],
             "when": {
                 "to": {
                     "date": "1941-07-25",

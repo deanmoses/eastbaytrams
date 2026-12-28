@@ -1,25 +1,13 @@
 {
     "id": "ot-lakeshore",
     "name": "Lakeshore Avenue",
-    "runs": [
-        {
-            "start": "Grand Ave",
-            "along": ["Lakeshore Ave"],
-            "end": "Walavista Ave",
-            "basis": {
-                "reasoning": "The far end is from the 1932 list."
-            },
-            "street basis": [
-                {
-                    "streets": ["Lakeshore Ave"],
-                    "basis": {
-                        "claims": ["gibbs-hill-1911/lakeshore-ave-unnamed"],
-                        "reasoning": "The street is the one that fits where the line lies."
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Lakeshore Ave",
+    "from": "Grand Ave",
+    "to": "Walavista Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/lakeshore-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. The far end is from the 1932 list."
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -36,7 +24,6 @@
     ],
     "use": [
         {
-            "part": "Lakeshore Avenue",
             "power": "electric",
             "when": {
                 "from": {
@@ -49,7 +36,6 @@
             }
         },
         {
-            "streets": ["Lakeshore Ave"],
             "when": {
                 "to": {
                     "date": "1948-03-27",

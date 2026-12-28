@@ -18,7 +18,26 @@
     "stub": {
         "tracks": [
             {
-                "track": "ot-east-12th"
+                "track": "ot-e-12th-st"
+            },
+            {
+                "track": "ot-5th-ave",
+                "between": ["Foothill Blvd", "E 12th St"]
+            },
+            {
+                "track": "ot-foothill-blvd",
+                "between": ["5th Ave", "14th Ave"]
+            },
+            {
+                "track": "ot-5th-ave",
+                "between": ["E 18th St", "Foothill Blvd"]
+            },
+            {
+                "track": "ot-5th-ave",
+                "between": ["E 12th St", "E 8th St"]
+            },
+            {
+                "track": "ot-e-8th-st"
             }
         ],
         "basis": {

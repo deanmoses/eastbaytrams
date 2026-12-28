@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "track.schema.json",
     "title": "Track",
-    "description": "One company's rails in one street, from where they began to where they ended. It is never cut for a date: a fact about part of it says between which cross streets. Being moved to this shape: a track not yet moved holds `runs`, a bundle of streets, in place of `street`, `from`, `to` and `basis`.",
+    "description": "One company's rails in one street, from where they began to where they ended. It is never cut for a date: a fact about part of it says between which cross streets.",
     "type": "object",
     "properties": {
         "id": {
@@ -31,14 +31,6 @@
         "basis": {
             "$ref": "common.schema.json#/$defs/basis"
         },
-        "runs": {
-            "description": "Where the rails lay, on a track not yet moved to one street.",
-            "type": "array",
-            "items": {
-                "$ref": "common.schema.json#/$defs/run"
-            },
-            "minItems": 1
-        },
         "owners": {
             "description": "Who owned the rails, and when, each by the company's id.",
             "type": "array",
@@ -65,15 +57,6 @@
             "items": {
                 "type": "object",
                 "properties": {
-                    "streets": {
-                        "description": "On a track not yet moved to one street: the streets the entry holds for, each from end to end.",
-                        "type": "array",
-                        "items": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "minItems": 1
-                    },
                     "between": {
                         "description": "The two cross streets, or places, of the track that the entry holds between, in the order of `from` and `to`. Left out, with `part`, where it holds for the whole track.",
                         "type": "array",
@@ -99,22 +82,25 @@
                 "required": ["when"],
                 "additionalProperties": false,
                 "dependentSchemas": {
-                    "streets": {
-                        "description": "An entry names where it holds in one way.",
-                        "properties": {
-                            "part": false,
-                            "between": false
-                        }
-                    },
                     "between": {
+                        "description": "An entry names where it holds in one way.",
                         "properties": {
                             "part": false
                         }
                     }
                 }
             }
+        },
+        "beside": {
+            "description": "The other tracks that lay in the same street alongside this one, each by its id: another company's rails, not these rails written twice. Each names this one back.",
+            "type": "array",
+            "items": {
+                "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
         }
     },
-    "required": ["id"],
+    "required": ["id", "street", "from", "to", "basis"],
     "additionalProperties": false
 }

@@ -43,12 +43,10 @@
         {
             "runs": [
                 {
-                    "start": "Yerba Buena Avenue at Hollis Street",
-                    "along": ["Yerba Buena Ave", "Adeline St", "40th St"],
-                    "end": "Piedmont Ave",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Yerba Buena Ave"],
+                            "track": "key-yerba-buena-ave",
+                            "between": ["Yerba Buena Avenue at Hollis Street", "Adeline St"],
                             "basis": {
                                 "claims": [
                                     "railroad-commission-volumes/yerba-buena-ave",
@@ -58,14 +56,16 @@
                             }
                         },
                         {
-                            "streets": ["Adeline St"],
+                            "track": "key-adeline-st",
+                            "between": ["Yerba Buena Ave", "40th St"],
                             "basis": {
                                 "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         },
                         {
-                            "streets": ["40th St"],
+                            "track": "key-40th-st",
+                            "between": ["Adeline St", "Piedmont Ave"],
                             "basis": {
                                 "claims": ["railroad-commission-volumes/40th-st", "gibbs-hill-1911/40th-st"]
                             }

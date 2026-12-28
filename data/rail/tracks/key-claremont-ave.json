@@ -1,0 +1,38 @@
+{
+    "id": "key-claremont-ave",
+    "name": "Claremont Avenue",
+    "street": "Claremont Ave",
+    "from": "Telegraph Ave",
+    "to": "Ashby Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/claremont-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "use": [
+        {
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ]
+}

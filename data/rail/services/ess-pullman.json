@@ -18,7 +18,14 @@
     "stub": {
         "tracks": [
             {
-                "track": "ess-pullman"
+                "track": "ess-23rd-st",
+                "between": ["Macdonald Ave", "Carlson Blvd"]
+            },
+            {
+                "track": "ess-carlson-blvd"
+            },
+            {
+                "track": "ess-potrero-ave"
             }
         ],
         "basis": {

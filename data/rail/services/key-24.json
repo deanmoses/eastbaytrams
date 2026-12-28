@@ -53,9 +53,16 @@
             },
             "runs": [
                 {
-                    "start": "University Ave",
-                    "along": ["6th St", "Dwight Way"],
-                    "end": "College Ave",
+                    "legs": [
+                        {
+                            "track": "ot-6th-st",
+                            "between": ["University Ave", "Dwight Way"]
+                        },
+                        {
+                            "track": "ot-dwight-way",
+                            "between": ["6th St", "College Ave"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-24"]
                     }

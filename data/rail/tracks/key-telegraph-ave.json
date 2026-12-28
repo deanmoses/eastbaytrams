@@ -1,0 +1,38 @@
+{
+    "id": "key-telegraph-ave",
+    "name": "Telegraph Avenue",
+    "street": "Telegraph Ave",
+    "from": "55th St",
+    "to": "Claremont Ave",
+    "basis": {
+        "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "use": [
+        {
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ],
+    "beside": ["ot-telegraph"]
+}

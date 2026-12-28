@@ -37,26 +37,26 @@
         {
             "runs": [
                 {
-                    "start": "Stanford Ave",
-                    "along": ["California St", "Monterey Ave", "Colusa Ave"],
-                    "end": "Solano Ave",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["California St"],
+                            "track": "sp-california-st",
+                            "between": ["Stanford Ave", "Monterey Ave"],
                             "basis": {
                                 "claims": ["bridge-report-1927/california-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         },
                         {
-                            "streets": ["Monterey Ave"],
+                            "track": "sp-monterey-ave",
+                            "between": ["California St", "Colusa Ave"],
                             "basis": {
                                 "claims": ["bridge-report-1927/monterey-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         },
                         {
-                            "streets": ["Colusa Ave"],
+                            "track": "sp-colusa-ave",
+                            "between": ["Monterey Ave", "Solano Ave"],
                             "basis": {
                                 "claims": ["bridge-report-1927/colusa-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."

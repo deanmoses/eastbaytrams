@@ -1,25 +1,13 @@
 {
     "id": "ot-shattuck-north",
     "name": "Shattuck Avenue, north",
-    "runs": [
-        {
-            "start": "Rose St",
-            "along": ["Shattuck Ave"],
-            "end": "University Ave",
-            "basis": {
-                "reasoning": "The 1911 map shows a loop at the north end, not drawn."
-            },
-            "street basis": [
-                {
-                    "streets": ["Shattuck Ave"],
-                    "basis": {
-                        "claims": ["gibbs-hill-1911/shattuck-ave-unnamed"],
-                        "reasoning": "The street is the one that fits where the line lies."
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Shattuck Ave",
+    "from": "Rose St",
+    "to": "University Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/shattuck-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. The 1911 map shows a loop at the north end, not drawn."
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -33,5 +21,6 @@
                 "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
             }
         }
-    ]
+    ],
+    "beside": ["sp-shattuck-ave"]
 }

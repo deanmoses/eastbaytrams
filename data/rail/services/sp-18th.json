@@ -37,12 +37,10 @@
         {
             "runs": [
                 {
-                    "start": "Wood St",
-                    "along": ["18th St"],
-                    "end": "Market St",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["18th St"],
+                            "track": "sp-18th-st",
+                            "between": ["Wood St", "Market St"],
                             "basis": {
                                 "claims": ["san-francisco-call/18th-st", "bridge-report-1927/18th-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
@@ -51,12 +49,10 @@
                     ]
                 },
                 {
-                    "start": "Curtis St",
-                    "along": ["20th St"],
-                    "end": "Franklin St",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["20th St"],
+                            "track": "sp-20th-st",
+                            "between": ["Curtis St", "Franklin St"],
                             "basis": {
                                 "claims": ["san-francisco-call/20th-st"]
                             }
@@ -64,12 +60,10 @@
                     ]
                 },
                 {
-                    "start": "Curtis St",
-                    "along": ["21st St"],
-                    "end": "San Pablo Ave",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["21st St"],
+                            "track": "sp-21st-st",
+                            "between": ["Curtis St", "San Pablo Ave"],
                             "basis": {
                                 "claims": ["san-francisco-call/21st-st"]
                             }
@@ -77,31 +71,32 @@
                     ]
                 },
                 {
-                    "start": "San Pablo Ave",
-                    "along": ["21st St", "Telegraph Ave", "22nd St", "Franklin St"],
-                    "end": "14th St",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["21st St"],
+                            "track": "sp-21st-st",
+                            "between": ["San Pablo Ave", "Telegraph Ave"],
                             "basis": {
                                 "claims": ["san-francisco-call/21st-st"],
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         },
                         {
-                            "streets": ["Telegraph Ave"],
+                            "track": "sp-telegraph-ave",
+                            "between": ["21st St", "22nd St"],
                             "basis": {
                                 "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
                             }
                         },
                         {
-                            "streets": ["22nd St"],
+                            "track": "sp-22nd-st",
+                            "between": ["Telegraph Ave", "Franklin St"],
                             "basis": {
                                 "claims": ["san-francisco-call/22nd-st"]
                             }
                         },
                         {
-                            "streets": ["Franklin St"],
+                            "track": "sp-franklin-st",
+                            "between": ["22nd St", "14th St"],
                             "basis": {
                                 "claims": ["san-francisco-call/franklin-st"]
                             }

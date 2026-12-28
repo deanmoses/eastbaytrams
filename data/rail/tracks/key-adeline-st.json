@@ -1,0 +1,77 @@
+{
+    "id": "key-adeline-st",
+    "name": "Adeline Street",
+    "street": "Adeline St",
+    "from": "Yerba Buena Ave",
+    "to": "Shattuck Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. The trains ran on the east side of the block in Shattuck Avenue between University Avenue and Center Street, which was the Southern Pacific's station grounds. It is written as Kala Bagai Way, today's name for that roadway, once Stanford Place. A Railroad Commission decision of 1925 puts the Key System's train track there, and the Sanborn map of 1911 letters a line there as the Key Route's, with its depot beside it north of Addison Street."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "between": ["40th St", "Shattuck Ave"],
+            "when": {
+                "from": {
+                    "date": "1903-10-26",
+                    "basis": {
+                        "claims": ["wikipedia/key-system-transbay-service-began"],
+                        "reasoning": "No report of the time could be read."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["40th St", "Shattuck Ave"],
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "between": ["Yerba Buena Ave", "40th St"],
+            "when": {
+                "from": {
+                    "date": "1904-06-01",
+                    "basis": {
+                        "claims": ["oakland-tribune/1904-06-01-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Yerba Buena Ave", "40th St"],
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ],
+    "beside": ["sp-adeline-st"]
+}

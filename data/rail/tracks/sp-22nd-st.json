@@ -1,0 +1,43 @@
+{
+    "id": "sp-22nd-st",
+    "name": "22nd Street",
+    "street": "22nd St",
+    "from": "Telegraph Ave",
+    "to": "Franklin St",
+    "basis": {
+        "claims": ["san-francisco-call/22nd-st"]
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1912-03",
+                    "basis": {
+                        "claims": ["wikipedia/1912-03-opened"],
+                        "reasoning": "The day was not found."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/1933-03-closed"],
+                        "reasoning": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                    }
+                }
+            }
+        }
+    ]
+}

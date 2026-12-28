@@ -1,25 +1,13 @@
 {
     "id": "sp-lincoln",
     "name": "Lincoln Avenue line",
-    "runs": [
-        {
-            "start": "Webster St",
-            "along": ["Lincoln Ave"],
-            "end": "Tilden Way",
-            "basis": {
-                "reasoning": "From the 1927 map, which names Lincoln Avenue beside the line. West of here the line ran on to the Alameda pier, and east over the Fruitvale bridge to Oakland; neither is drawn."
-            },
-            "street basis": [
-                {
-                    "streets": ["Lincoln Ave"],
-                    "basis": {
-                        "claims": ["bridge-report-1927/lincoln-ave-unnamed"],
-                        "reasoning": "The street is the one that fits where the line lies."
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Lincoln Ave",
+    "from": "Webster St",
+    "to": "Tilden Way",
+    "basis": {
+        "claims": ["bridge-report-1927/lincoln-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. From the 1927 map, which names Lincoln Avenue beside the line. West of here the line ran on to the Alameda pier, and east over the Fruitvale bridge to Oakland; neither is drawn."
+    },
     "owners": [
         {
             "company": "southern-pacific",
@@ -30,7 +18,6 @@
     ],
     "use": [
         {
-            "part": "the whole line",
             "power": "steam",
             "when": {
                 "from": {
@@ -42,7 +29,6 @@
             }
         },
         {
-            "part": "the whole line",
             "power": "electric",
             "when": {
                 "from": {
@@ -55,7 +41,6 @@
             }
         },
         {
-            "part": "the whole line",
             "when": {
                 "to": {
                     "date": "1941-01-18",

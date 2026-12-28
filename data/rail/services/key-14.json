@@ -53,31 +53,54 @@
             },
             "runs": [
                 {
-                    "start": "16th St",
-                    "along": [
-                        "Wood St",
-                        "12th St",
-                        "Lake Merritt Blvd",
-                        "1st Ave",
-                        "E 18th St",
-                        "14th Ave",
-                        "E 21st St",
-                        "25th Ave",
-                        "26th Ave",
-                        "E 27th St"
-                    ],
-                    "end": "Fruitvale Ave",
-                    "basis": {
-                        "claims": ["tundria-1932/route-14"]
-                    },
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Lake Merritt Blvd"],
+                            "track": "key-wood-st",
+                            "between": ["16th St", "12th St"]
+                        },
+                        {
+                            "track": "ot-12th-st",
+                            "between": ["Wood St", "Lake Merritt Blvd"]
+                        },
+                        {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["12th St", "1st Ave"],
                             "basis": {
                                 "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
                             }
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["Lake Merritt Blvd", "E 18th St"]
+                        },
+                        {
+                            "track": "ot-e-18th-st",
+                            "between": ["1st Ave", "14th Ave"]
+                        },
+                        {
+                            "track": "ot-14th-ave",
+                            "between": ["E 18th St", "E 21st St"]
+                        },
+                        {
+                            "track": "ot-e-21st-st",
+                            "between": ["14th Ave", "25th Ave"]
+                        },
+                        {
+                            "track": "ot-25th-ave",
+                            "between": ["E 21st St", "26th Ave"]
+                        },
+                        {
+                            "track": "ot-26th-ave",
+                            "between": ["25th Ave", "E 27th St"]
+                        },
+                        {
+                            "track": "ot-e-27th-st",
+                            "between": ["26th Ave", "Fruitvale Ave"]
                         }
-                    ]
+                    ],
+                    "basis": {
+                        "claims": ["tundria-1932/route-14"]
+                    }
                 }
             ]
         }

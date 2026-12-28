@@ -43,26 +43,26 @@
         {
             "runs": [
                 {
-                    "start": "40th St",
-                    "along": ["Adeline St", "Shattuck Ave", "Kala Bagai Way"],
-                    "end": "University Ave",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Adeline St"],
+                            "track": "key-adeline-st",
+                            "between": ["40th St", "Shattuck Ave"],
                             "basis": {
                                 "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         },
                         {
-                            "streets": ["Shattuck Ave"],
+                            "track": "key-shattuck-ave",
+                            "between": ["Adeline St", "Kala Bagai Way"],
                             "basis": {
                                 "claims": ["gibbs-hill-1911/shattuck-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         },
                         {
-                            "streets": ["Kala Bagai Way"],
+                            "track": "key-kala-bagai-way",
+                            "between": ["Shattuck Ave", "University Ave"],
                             "basis": {
                                 "claims": [
                                     "railroad-commission-volumes/kala-bagai-way",

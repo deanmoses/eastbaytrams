@@ -1,0 +1,49 @@
+{
+    "id": "ot-e-27th-st",
+    "name": "East 27th Street",
+    "street": "E 27th St",
+    "from": "26th Ave",
+    "to": "Fruitvale Ave",
+    "basis": {
+        "claims": ["tundria-1932/e-27th-st"]
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1896-12",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1896-12-opened"],
+                        "reasoning": "Of: East 21st Street to Fruitvale Avenue."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-03-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-03-27-closed"],
+                        "reasoning": "Of: East 18th Street to Fruitvale Avenue, as route 14. The last cars ran that Saturday evening."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -53,9 +53,12 @@
             },
             "runs": [
                 {
-                    "start": "E 12th St",
-                    "along": ["Fruitvale Ave"],
-                    "end": "Macarthur Blvd",
+                    "legs": [
+                        {
+                            "track": "ot-fruitvale",
+                            "between": ["E 12th St", "Macarthur Blvd"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-22"],
                         "reasoning": "The list starts it at East 11th Street; a Railroad Commission decision of January 1937, read as a snippet, has East 10th Street, from about 31st Avenue."

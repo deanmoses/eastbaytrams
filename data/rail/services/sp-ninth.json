@@ -37,12 +37,10 @@
         {
             "runs": [
                 {
-                    "start": "The Alameda",
-                    "along": ["Solano Ave"],
-                    "end": "San Pablo Ave",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Solano Ave"],
+                            "track": "sp-solano-ave",
+                            "between": ["The Alameda", "San Pablo Ave"],
                             "basis": {
                                 "claims": ["bridge-report-1927/solano-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
@@ -51,12 +49,10 @@
                     ]
                 },
                 {
-                    "start": "Harrison St",
-                    "along": ["9th St"],
-                    "end": "Folger Ave",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["9th St"],
+                            "track": "sp-9th-st",
+                            "between": ["Harrison St", "Folger Ave"],
                             "basis": {
                                 "claims": ["bridge-report-1927/9th-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."

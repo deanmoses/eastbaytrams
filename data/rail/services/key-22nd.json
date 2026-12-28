@@ -43,12 +43,10 @@
         {
             "runs": [
                 {
-                    "start": "Adeline St",
-                    "along": ["Grand Ave"],
-                    "end": "Broadway",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Grand Ave"],
+                            "track": "key-22nd",
+                            "between": ["Adeline St", "Broadway"],
                             "basis": {
                                 "claims": ["gibbs-hill-1911/grand-ave"]
                             }

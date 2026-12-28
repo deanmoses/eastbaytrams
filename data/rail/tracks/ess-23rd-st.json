@@ -1,0 +1,68 @@
+{
+    "id": "ess-23rd-st",
+    "name": "23rd Street",
+    "street": "23rd St",
+    "from": "Rheem Ave",
+    "to": "Carlson Blvd",
+    "basis": {
+        "claims": [
+            "gibbs-hill-1911/23rd-st-unnamed",
+            "el-cerrito-chronology/23rd-st",
+            "railroad-commission-volumes/23rd-st-unnamed"
+        ],
+        "reasoning": "The street is the one that fits where the line lies. The 1911 map draws a line north from Macdonald Avenue along a road it names Road No. 14, to the town of San Pablo. It is taken to be 23rd Street. Where it ended was not made out. Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened on 10 April 1909 south from Macdonald Avenue on 23rd Street and Railroad Avenue, later Pullman Avenue and now Carlson Boulevard, to Potrero Avenue and Stege Junction, which it puts at San Pablo Avenue and Potrero Avenue. Its closing was not found. The 1911 map draws a line from the car barn by way of Pullman Avenue to San Pablo Avenue. A Railroad Commission decision of 19 October 1916, which a research session read as OCR text, names the same way in words: a line on Potrero Avenue, then Pullman Avenue, then \"Twenty-third avenue\", which is taken to be 23rd Street. By that decision this was the way trams went between San Pablo Avenue and Richmond once the cars on San Pablo Avenue north of Potrero Avenue were suspended that day."
+    },
+    "owners": [
+        {
+            "company": "east-shore-and-suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "between": ["Rheem Ave", "Macdonald Ave"],
+            "when": {
+                "from": {
+                    "date": "1906-02",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1906-02-opened"],
+                        "reasoning": "Of: the whole line."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Rheem Ave", "Macdonald Ave"],
+            "when": {
+                "to": {
+                    "date": "1932-08-01",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1932-08-01-closed"],
+                        "reasoning": "Of: the whole line."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "between": ["Macdonald Ave", "Carlson Blvd"],
+            "when": {
+                "from": {
+                    "date": "1909-04-10",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1909-04-10-opened"]
+                    }
+                }
+            }
+        }
+    ]
+}

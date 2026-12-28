@@ -1,21 +1,12 @@
 {
     "id": "ot-san-pablo",
     "name": "San Pablo Avenue",
-    "runs": [
-        {
-            "start": "Central Ave",
-            "along": ["San Pablo Ave"],
-            "end": "downtown Oakland",
-            "street basis": [
-                {
-                    "streets": ["San Pablo Ave"],
-                    "basis": {
-                        "claims": ["gibbs-hill-1911/san-pablo-ave"]
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "San Pablo Ave",
+    "from": "Central Ave",
+    "to": "downtown Oakland",
+    "basis": {
+        "claims": ["gibbs-hill-1911/san-pablo-ave"]
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -32,8 +23,8 @@
     ],
     "use": [
         {
-            "part": "San Pablo Avenue, from Oakland to Emeryville",
             "power": "cable",
+            "part": "San Pablo Avenue, from Oakland to Emeryville",
             "when": {
                 "from": {
                     "date": "1886-11-19",
@@ -44,8 +35,8 @@
             }
         },
         {
-            "part": "San Pablo Avenue, from Oakland to Emeryville",
             "power": "electric",
+            "part": "San Pablo Avenue, from Oakland to Emeryville",
             "when": {
                 "from": {
                     "date": "1899",

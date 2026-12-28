@@ -1,0 +1,49 @@
+{
+    "id": "ot-e-18th-st",
+    "name": "East 18th Street",
+    "street": "E 18th St",
+    "from": "1st Ave",
+    "to": "14th Ave",
+    "basis": {
+        "claims": ["tundria-1932/e-18th-st"]
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "part": "East 18th Street to 14th Avenue",
+            "when": {
+                "from": {
+                    "date": "1892-11-01",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1892-11-01-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-03-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-03-27-closed"],
+                        "reasoning": "Of: East 18th Street to Fruitvale Avenue, as route 14. The last cars ran that Saturday evening."
+                    }
+                }
+            }
+        }
+    ]
+}

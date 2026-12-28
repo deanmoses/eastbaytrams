@@ -1,0 +1,48 @@
+{
+    "id": "ess-barrett-ave",
+    "name": "Barrett Avenue",
+    "street": "Barrett Ave",
+    "from": "6th St",
+    "to": "8th St",
+    "basis": {
+        "claims": ["el-cerrito-chronology/barrett-ave"]
+    },
+    "owners": [
+        {
+            "company": "east-shore-and-suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1905-01",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1905-01-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1932-07-03",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1932-07-03-closed"],
+                        "reasoning": "Changed to buses."
+                    }
+                }
+            }
+        }
+    ]
+}

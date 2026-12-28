@@ -53,9 +53,12 @@
             },
             "runs": [
                 {
-                    "start": "Pleasant Valley Ave",
-                    "along": ["Piedmont Ave"],
-                    "end": "Piedmont Avenue's north end",
+                    "legs": [
+                        {
+                            "track": "ot-piedmont-ave",
+                            "between": ["Pleasant Valley Ave", "Piedmont Avenue's north end"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-27"]
                     }

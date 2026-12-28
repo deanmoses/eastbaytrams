@@ -53,21 +53,34 @@
             },
             "runs": [
                 {
-                    "start": "Jefferson St",
-                    "along": ["12th St", "Lake Merritt Blvd", "1st Ave", "International Blvd"],
-                    "end": "96th Ave",
-                    "basis": {
-                        "claims": ["tundria-1932/route-8"],
-                        "reasoning": "The 1932 list calls it Arlington and runs it to Hayward on the streets of route 1. A history of 1958 has route 8 cut back to 96th Avenue on 11 October 1932 as the Elmhurst line, eight weeks before the list's date, and ended on 10 January 1935; Arlington was a Berkeley line. The history is followed here: the name, and the end at 96th Avenue. Assumed, as for route 1: the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street."
-                    },
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Lake Merritt Blvd", "1st Ave"],
+                            "track": "ot-12th-st",
+                            "between": ["Jefferson St", "Lake Merritt Blvd"]
+                        },
+                        {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["12th St", "1st Ave"],
                             "basis": {
                                 "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
                             }
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["Lake Merritt Blvd", "International Blvd"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "ot-international-blvd",
+                            "between": ["1st Ave", "96th Ave"]
                         }
-                    ]
+                    ],
+                    "basis": {
+                        "claims": ["tundria-1932/route-8"],
+                        "reasoning": "The 1932 list calls it Arlington and runs it to Hayward on the streets of route 1. A history of 1958 has route 8 cut back to 96th Avenue on 11 October 1932 as the Elmhurst line, eight weeks before the list's date, and ended on 10 January 1935; Arlington was a Berkeley line. The history is followed here: the name, and the end at 96th Avenue. Assumed, as for route 1: the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street."
+                    }
                 }
             ]
         }

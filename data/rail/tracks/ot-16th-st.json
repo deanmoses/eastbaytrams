@@ -1,0 +1,52 @@
+{
+    "id": "ot-16th-st",
+    "name": "16th Street",
+    "street": "16th St",
+    "from": "Wood St",
+    "to": "San Pablo Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/16th-st"],
+        "reasoning": "The 1911 map shows lines west from Broadway on 8th, 12th, 14th and 16th streets. Their west ends are from the 1932 list and are approximate."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "part": "West 16th Street",
+            "when": {
+                "from": {
+                    "date": "1892-11",
+                    "basis": {
+                        "claims": ["hanson-1959-02/1893-03-11-opened"],
+                        "reasoning": "1893 by chicagorailfan."
+                    }
+                }
+            }
+        },
+        {
+            "part": "West 16th Street",
+            "when": {
+                "to": {
+                    "date": "1948-06-27",
+                    "basis": {
+                        "claims": ["chicagorailfan/1948-06-27-closed"],
+                        "reasoning": "As the west end of route 12."
+                    }
+                }
+            }
+        }
+    ]
+}

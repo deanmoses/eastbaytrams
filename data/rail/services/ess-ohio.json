@@ -18,7 +18,11 @@
     "stub": {
         "tracks": [
             {
-                "track": "ess-ohio"
+                "track": "ess-ohio-ave"
+            },
+            {
+                "track": "ess-6th-st",
+                "between": ["Ohio Ave", "Macdonald Ave"]
             }
         ],
         "basis": {

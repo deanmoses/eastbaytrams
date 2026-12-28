@@ -1,0 +1,71 @@
+{
+    "id": "sp-21st-st",
+    "name": "21st Street",
+    "street": "21st St",
+    "from": "Curtis St",
+    "to": "Telegraph Ave",
+    "basis": {
+        "claims": ["san-francisco-call/21st-st"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "between": ["Curtis St", "San Pablo Ave"],
+            "when": {
+                "from": {
+                    "date": "1912-03",
+                    "basis": {
+                        "claims": ["wikipedia/1912-03-opened"],
+                        "reasoning": "The day was not found."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Curtis St", "San Pablo Ave"],
+            "when": {
+                "to": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/1933-03-closed"],
+                        "reasoning": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "between": ["San Pablo Ave", "Telegraph Ave"],
+            "when": {
+                "from": {
+                    "date": "1912-03",
+                    "basis": {
+                        "claims": ["wikipedia/1912-03-opened"],
+                        "reasoning": "The day was not found."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["San Pablo Ave", "Telegraph Ave"],
+            "when": {
+                "to": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/1933-03-closed"],
+                        "reasoning": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                    }
+                }
+            }
+        }
+    ]
+}

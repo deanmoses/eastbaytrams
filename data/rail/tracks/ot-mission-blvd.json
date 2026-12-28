@@ -1,0 +1,50 @@
+{
+    "id": "ot-mission-blvd",
+    "name": "Mission Boulevard",
+    "street": "Mission Blvd",
+    "from": "International Blvd",
+    "to": "A St",
+    "basis": {
+        "claims": ["gibbs-hill-1911/mission-blvd-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1892-05-07",
+                    "basis": {
+                        "claims": ["hanson-1958/1892-05-07-opened"],
+                        "reasoning": "Of: East 14th Street, from Hayward to 13th Avenue in East Oakland."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1935-03-10",
+                    "basis": {
+                        "claims": ["east-bay-labor-journal/1935-03-10-closed"],
+                        "reasoning": "Of: San Leandro to Hayward. Buses began that Sunday. Read as a search snippet."
+                    }
+                }
+            }
+        }
+    ]
+}

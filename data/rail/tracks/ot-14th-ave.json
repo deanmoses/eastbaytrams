@@ -1,0 +1,25 @@
+{
+    "id": "ot-14th-ave",
+    "name": "14th Avenue",
+    "street": "14th Ave",
+    "from": "Foothill Blvd",
+    "to": "Macarthur Blvd",
+    "basis": {
+        "claims": ["tundria-1932/14th-ave", "terminal-railways-1916/14th-ave-unnamed"],
+        "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side. The street is the one that fits where the line lies. Added on 27 December 2026 from the second reading alone, and not looked at again on the scan. That reading has track on the 1916 map up 14th Avenue and along Hopkins Street, today's MacArthur Boulevard, with Lincoln, Rhoda and Peralta as cross streets, to an end of track at 35th Avenue; its west end curves down by East 37th Street, which is not drawn. The 1911 map shows the 14th Avenue line climbing to meet the top of the Fruitvale Avenue line."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ]
+}

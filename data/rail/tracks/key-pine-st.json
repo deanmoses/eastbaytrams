@@ -1,0 +1,11 @@
+{
+    "id": "key-pine-st",
+    "name": "Pine Street",
+    "street": "Pine St",
+    "from": "7th St",
+    "to": "8th St",
+    "basis": {
+        "claims": ["tundria-1932/route-3"],
+        "reasoning": "No map read so far shows track here: it rests on the route that rode it."
+    }
+}

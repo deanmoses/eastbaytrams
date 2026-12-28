@@ -53,9 +53,12 @@
             },
             "runs": [
                 {
-                    "start": "downtown Oakland",
-                    "along": ["San Pablo Ave"],
-                    "end": "Ashby Ave",
+                    "legs": [
+                        {
+                            "track": "ot-san-pablo",
+                            "between": ["downtown Oakland", "Ashby Ave"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-2"],
                         "reasoning": "The part on Broadway is drawn with routes 4, 5 and 6. Ashby Avenue is not drawn, because it is not settled whether the route ran along it. The 1932 list ends the route with 'San Pablo Av., Ashby Av.', and it ends other routes sometimes with the last street ridden and sometimes with the cross street where they stop. The research in docs/research/line-dates.md took Ashby Avenue as part of the route, on the list alone, and gave it the route's last day, 27 November 1948; no source seen says which route's cars ran on Ashby Avenue. The track there is in the track layer as ot-ashby, opened about March 1909."

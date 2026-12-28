@@ -37,12 +37,10 @@
         {
             "runs": [
                 {
-                    "start": "Webster St",
-                    "along": ["Lincoln Ave"],
-                    "end": "Tilden Way",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Lincoln Ave"],
+                            "track": "sp-lincoln",
+                            "between": ["Webster St", "Tilden Way"],
                             "basis": {
                                 "claims": ["bridge-report-1927/lincoln-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."

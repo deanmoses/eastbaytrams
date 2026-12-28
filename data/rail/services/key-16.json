@@ -53,21 +53,27 @@
             },
             "runs": [
                 {
-                    "start": "E 18th St",
-                    "along": ["14th Ave", "International Blvd", "High St"],
-                    "end": "Macarthur Blvd",
-                    "basis": {
-                        "claims": ["tundria-1932/route-16"],
-                        "reasoning": "Not drawn: from MacArthur Boulevard up to Leona Heights, whose streets are not known. Runs with route 14 from 12th and Poplar to 14th Avenue."
-                    },
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["International Blvd"],
+                            "track": "ot-14th-ave",
+                            "between": ["E 18th St", "International Blvd"]
+                        },
+                        {
+                            "track": "ot-international-blvd",
+                            "between": ["14th Ave", "High St"],
                             "basis": {
                                 "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
                             }
+                        },
+                        {
+                            "track": "key-high-st",
+                            "between": ["International Blvd", "Macarthur Blvd"]
                         }
-                    ]
+                    ],
+                    "basis": {
+                        "claims": ["tundria-1932/route-16"],
+                        "reasoning": "Not drawn: from MacArthur Boulevard up to Leona Heights, whose streets are not known. Runs with route 14 from 12th and Poplar to 14th Avenue."
+                    }
                 }
             ]
         }

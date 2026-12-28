@@ -53,18 +53,32 @@
             },
             "runs": [
                 {
-                    "start": "the Leimert bridge",
-                    "along": ["Park Blvd"],
-                    "end": "E 18th St",
+                    "legs": [
+                        {
+                            "track": "ot-park-boulevard",
+                            "between": ["the Leimert bridge", "E 18th St"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-18"],
                         "reasoning": "Not drawn: the end at Oakmore Road, beyond the Leimert bridge."
                     }
                 },
                 {
-                    "start": "12th St",
-                    "along": ["Broadway", "Grand Ave", "Lakeshore Ave"],
-                    "end": "Walavista Ave",
+                    "legs": [
+                        {
+                            "track": "ot-broadway",
+                            "between": ["12th St", "Grand Ave"]
+                        },
+                        {
+                            "track": "ot-grand",
+                            "between": ["Broadway", "Lakeshore Ave"]
+                        },
+                        {
+                            "track": "ot-lakeshore",
+                            "between": ["Grand Ave", "Walavista Ave"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-18"]
                     }

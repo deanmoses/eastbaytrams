@@ -18,7 +18,10 @@
     "stub": {
         "tracks": [
             {
-                "track": "ot-san-jose"
+                "track": "ot-high-st"
+            },
+            {
+                "track": "ot-san-jose-ave"
             }
         ],
         "basis": {

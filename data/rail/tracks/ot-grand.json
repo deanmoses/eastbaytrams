@@ -1,24 +1,13 @@
 {
     "id": "ot-grand",
     "name": "Grand Avenue",
-    "runs": [
-        {
-            "start": "Broadway",
-            "along": ["Grand Ave"],
-            "end": "Wildwood Ave",
-            "basis": {
-                "reasoning": "The 1911 map stops the line at the Piedmont boundary; Wildwood Avenue stands in for that."
-            },
-            "street basis": [
-                {
-                    "streets": ["Grand Ave"],
-                    "basis": {
-                        "claims": ["gibbs-hill-1911/grand-ave"]
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Grand Ave",
+    "from": "Broadway",
+    "to": "Wildwood Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/grand-ave"],
+        "reasoning": "The 1911 map stops the line at the Piedmont boundary; Wildwood Avenue stands in for that."
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -35,7 +24,6 @@
     ],
     "use": [
         {
-            "part": "Grand Avenue",
             "power": "electric",
             "when": {
                 "from": {
@@ -48,7 +36,6 @@
             }
         },
         {
-            "part": "Grand Avenue",
             "when": {
                 "to": {
                     "date": "1948-06",

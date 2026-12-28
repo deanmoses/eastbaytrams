@@ -1,0 +1,50 @@
+{
+    "id": "ot-pleasant-valley-ave",
+    "name": "Pleasant Valley Avenue",
+    "street": "Pleasant Valley Ave",
+    "from": "Piedmont Ave",
+    "to": "Moraga Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/pleasant-valley-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "part": "Pleasant Valley Avenue to Highland Avenue",
+            "when": {
+                "from": {
+                    "date": "1904",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1904-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-06",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                        "reasoning": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,21 +1,12 @@
 {
     "id": "ot-alcatraz",
     "name": "Alcatraz Avenue",
-    "runs": [
-        {
-            "start": "Adeline St",
-            "along": ["Alcatraz Ave"],
-            "end": "College Ave",
-            "street basis": [
-                {
-                    "streets": ["Alcatraz Ave"],
-                    "basis": {
-                        "claims": ["gibbs-hill-1911/alcatraz-ave"]
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Alcatraz Ave",
+    "from": "Adeline St",
+    "to": "College Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/alcatraz-ave"]
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -32,8 +23,8 @@
     ],
     "use": [
         {
-            "part": "Alcatraz Avenue, from Telegraph Avenue to Lorin",
             "power": "electric",
+            "part": "Alcatraz Avenue, from Telegraph Avenue to Lorin",
             "when": {
                 "from": {
                     "date": "1892-12-21",
@@ -44,8 +35,8 @@
             }
         },
         {
-            "part": "Alcatraz Avenue east to College Avenue",
             "power": "electric",
+            "part": "Alcatraz Avenue east to College Avenue",
             "when": {
                 "from": {
                     "date": "by 1906-10-02",
@@ -56,7 +47,6 @@
             }
         },
         {
-            "streets": ["Alcatraz Ave"],
             "when": {
                 "to": {
                     "date": "1946-09-30",

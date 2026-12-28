@@ -1,0 +1,61 @@
+{
+    "id": "ot-harrison-st",
+    "name": "Harrison Street",
+    "street": "Harrison St",
+    "from": "Oakland Ave",
+    "to": "24th St",
+    "basis": {
+        "claims": ["tundria-1932/harrison-st"]
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "cable",
+            "when": {
+                "from": {
+                    "date": "1890-08-01",
+                    "basis": {
+                        "claims": ["localwiki/1890-08-01-opened"],
+                        "reasoning": "17 or 20 August 1890 by other sources."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1896-06-11",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1896-06-11-opened"],
+                        "reasoning": "Before that it was a cable line."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-06",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                        "reasoning": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."
+                    }
+                }
+            }
+        }
+    ]
+}

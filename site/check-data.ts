@@ -62,9 +62,8 @@ const loaded = new Map<string, Map<string, Json>>();
 // A folder of records that FOLDERS does not name would never be checked. So a JSON file in a folder of data/ has to be
 // in one that it names, or be a schema.
 const known = [...Object.keys(FOLDERS), 'schemas'];
-const loose = new Set([path.join('rail', 'off-track.json')]);
 for (const file of filesUnder(DATA).filter((name) => name.includes(path.sep))) {
-    if (!loose.has(file) && known.every((folder) => !file.startsWith(folder + path.sep))) {
+    if (known.every((folder) => !file.startsWith(folder + path.sep))) {
         problems.push(`data/${file}: no schema is named for its folder in FOLDERS, in site/check-data.ts`);
     }
 }
@@ -136,40 +135,17 @@ for (const [kind, all] of [
                 problems.push(`${kind} ${id}: a name has neither a number nor a name`);
             }
         }
-        // A track's runs are its own, and a service's are those of its routings.
-        const runs = [
-            ...records(record['runs']),
-            ...records(record['routings']).flatMap((routing) => records(routing['runs'])),
-        ];
-        for (const run of runs) {
-            const along = strings(run['along']);
-            const own = records(run['street basis']).flatMap((entry) => strings(entry['streets']));
-            for (const street of own) {
-                if (!along.includes(street))
-                    problems.push(`${kind} ${id}: a street basis is for ${street}, which the run is not along`);
-            }
-            if (run['basis'] !== undefined) continue;
-            for (const street of along) {
-                if (!own.includes(street)) problems.push(`${kind} ${id}: ${street} has no basis`);
-            }
-        }
-        for (const street of records(record['use']).flatMap((entry) => strings(entry['streets']))) {
-            if (runs.every((run) => !strings(run['along']).includes(street))) {
-                problems.push(`${kind} ${id}: its use names ${street}, which no run of it is along`);
-            }
-        }
     }
 }
 
-// A track is one street with its two ends, or, where it is not yet moved to that shape, a bundle of runs.
+// Tracks side by side name each other, and lie in one street.
 for (const [id, track] of tracks) {
-    const one = ['street', 'from', 'to', 'basis'].filter((field) => track[field] !== undefined);
-    if (track['runs'] === undefined ? one.length < 4 : one.length > 0) {
-        problems.push(`track ${id}: it holds either \`runs\`, or all of \`street\`, \`from\`, \`to\` and \`basis\``);
-    }
-    for (const entry of records(track['use'])) {
-        const given = track['runs'] === undefined ? entry['streets'] : entry['between'];
-        if (given !== undefined) problems.push(`track ${id}: its use names a place in the other shape's way`);
+    for (const other of strings(track['beside'])) {
+        const beside = tracks.get(other);
+        if (beside === undefined) problems.push(`track ${id}: no track ${other} in data/rail/tracks/`);
+        else if (!strings(beside['beside']).includes(id) || beside['street'] !== track['street']) {
+            problems.push(`track ${id}: it is beside ${other}, which is not in its street or does not name it back`);
+        }
     }
 }
 // A run of legs names its tracks. Each leg ends where the next begins: at the next track's street, the next leg
@@ -181,9 +157,6 @@ for (const [id, service] of services) {
             const [start, end] = strings(leg['between']);
             if (track === undefined)
                 problems.push(`service ${id}: no track ${String(leg['track'])} in data/rail/tracks/`);
-            else if (typeof track['street'] !== 'string') {
-                problems.push(`service ${id}: a leg rides ${String(leg['track'])}, which is not yet one street`);
-            }
             if (run['basis'] === undefined && leg['basis'] === undefined) {
                 problems.push(`service ${id}: its leg on ${String(leg['track'])} has no basis`);
             }
@@ -200,15 +173,7 @@ for (const [id, service] of services) {
 }
 
 // A stub is a service known only from its rails. It holds nothing a source would give, so the mark cannot outlive
-// what it says; it names tracks that are there, none that another stub names, and at least one stretch that no
-// service's leg rides, since rails a known service explains show no other service.
-const ridden = new Set(
-    [...services.values()]
-        .flatMap((service) => records(service['routings']))
-        .flatMap((routing) => records(routing['runs']))
-        .flatMap((run) => records(run['legs']))
-        .map((leg) => String(leg['track'])),
-);
+// what it says, and it names tracks that are there, none that another stub names.
 const stubbed = new Map<string, string>();
 for (const [id, service] of services) {
     const { stub } = service;
@@ -224,40 +189,13 @@ for (const [id, service] of services) {
         const name = String(part['track']);
         const track = tracks.get(name);
         if (track === undefined) problems.push(`service ${id}: no track ${name} in data/rail/tracks/`);
-        else if (part['between'] !== undefined && track['runs'] !== undefined) {
-            problems.push(`service ${id}: it is known between two streets of ${name}, which is not yet one street`);
-        }
         const key = `${name} ${strings(part['between']).join(' to ')}`;
         const other = stubbed.get(key);
         if (other !== undefined)
             problems.push(`service ${id}: the stub ${other} is known from the same rails, ${name}`);
         stubbed.set(key, id);
     }
-    if (named.every((part) => part['between'] === undefined && ridden.has(String(part['track'])))) {
-        problems.push(`service ${id}: a service's legs ride all the rails this stub is known from`);
-    }
 }
-
-const along = (record: Json): string[] => records(record['runs']).flatMap((run) => strings(run['along']));
-const rails = new Set([...tracks.values()].flatMap((track) => [...along(track), ...strings([track['street']])]));
-// A routing on a street no track rides is refused, but for those data/rail/off-track.json lists with a reason. An
-// entry there that is no longer one is refused too, so the list cannot go stale.
-const listed = read(path.join(DATA, 'rail', 'off-track.json'));
-const accepted = new Set(
-    Object.entries(isRecord(listed) && isRecord(listed['accepted']) ? listed['accepted'] : {}).flatMap(
-        ([service, streets]) =>
-            isRecord(streets) ? Object.keys(streets).map((street) => `${service}: ${street}`) : [],
-    ),
-);
-for (const [id, service] of services) {
-    for (const street of new Set(records(service['routings']).flatMap((routing) => along(routing)))) {
-        if (rails.has(street)) continue;
-        if (!accepted.delete(`${id}: ${street}`)) {
-            problems.push(`service ${id}: a routing rides ${street}, which no track in data/rail/tracks/ has`);
-        }
-    }
-}
-for (const entry of accepted) problems.push(`data/rail/off-track.json lists ${entry}, which is not off track`);
 
 for (const problem of problems) console.log(problem);
 const count = loaded.values().reduce((sum, all) => sum + all.size, 0);

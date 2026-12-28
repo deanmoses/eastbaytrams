@@ -53,9 +53,12 @@
             },
             "runs": [
                 {
-                    "start": "International Blvd",
-                    "along": ["23rd Ave"],
-                    "end": "E 27th St",
+                    "legs": [
+                        {
+                            "track": "ot-23rd-ave",
+                            "between": ["International Blvd", "E 27th St"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-23"]
                     }

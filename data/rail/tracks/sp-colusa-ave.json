@@ -1,0 +1,44 @@
+{
+    "id": "sp-colusa-ave",
+    "name": "Colusa Avenue",
+    "street": "Colusa Ave",
+    "from": "Monterey Ave",
+    "to": "Solano Ave",
+    "basis": {
+        "claims": ["bridge-report-1927/colusa-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1912-01-04",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-01-04-opened"],
+                        "reasoning": "A partial service. 3 January by Wikipedia."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/1933-03-closed"],
+                        "reasoning": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                    }
+                }
+            }
+        }
+    ]
+}

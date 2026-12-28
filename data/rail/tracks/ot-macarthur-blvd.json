@@ -1,0 +1,25 @@
+{
+    "id": "ot-macarthur-blvd",
+    "name": "Macarthur Boulevard",
+    "street": "Macarthur Blvd",
+    "from": "14th Ave",
+    "to": "35th Ave",
+    "basis": {
+        "claims": ["terminal-railways-1916/macarthur-blvd-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ]
+}

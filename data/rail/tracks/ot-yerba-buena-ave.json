@@ -1,0 +1,39 @@
+{
+    "id": "ot-yerba-buena-ave",
+    "name": "Yerba Buena Avenue",
+    "street": "Yerba Buena Ave",
+    "from": "Yerba Buena Avenue at Hollis Street",
+    "to": "Adeline St",
+    "basis": {
+        "claims": ["tundria-1932/yerba-buena-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. The 1911 map shows a tram line from the Key Route shops by way of 24th Street; the streets are those of route 12 in the routes layer."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "when": {
+                "to": {
+                    "date": "about 1935-10-20",
+                    "basis": {
+                        "claims": ["east-bay-labor-journal/1935-10-20-closed"],
+                        "reasoning": "Of: Yerba Buena Avenue to Market Street. 'About' the 20th, in a paper of 4 October 1935. The 1932 list has 20 October. The words read are an announcement and do not name Hollis Street."
+                    }
+                }
+            }
+        }
+    ],
+    "beside": ["key-yerba-buena-ave"]
+}

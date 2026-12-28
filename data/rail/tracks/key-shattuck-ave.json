@@ -1,0 +1,51 @@
+{
+    "id": "key-shattuck-ave",
+    "name": "Shattuck Avenue",
+    "street": "Shattuck Ave",
+    "from": "Adeline St",
+    "to": "Kala Bagai Way",
+    "basis": {
+        "claims": ["gibbs-hill-1911/shattuck-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1903-10-26",
+                    "basis": {
+                        "claims": ["wikipedia/key-system-transbay-service-began"],
+                        "reasoning": "No report of the time could be read."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ],
+    "beside": ["sp-shattuck-ave", "ot-shattuck-south"]
+}

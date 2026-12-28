@@ -53,30 +53,44 @@
             },
             "runs": [
                 {
-                    "start": "Yerba Buena Avenue at Hollis Street",
-                    "along": [
-                        "Yerba Buena Ave",
-                        "Adeline St",
-                        "24th St",
-                        "Market St",
-                        "14th St",
-                        "Webster St",
-                        "Grand Ave"
-                    ],
-                    "end": "Harrison St",
-                    "basis": {
-                        "claims": ["tundria-1932/route-12"],
-                        "reasoning": "Not drawn: the end on Oakland Avenue, with route 11."
-                    },
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Yerba Buena Ave"],
+                            "track": "ot-yerba-buena-ave",
+                            "between": ["Yerba Buena Avenue at Hollis Street", "Adeline St"],
                             "basis": {
                                 "claims": ["tundria-1932/yerba-buena-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
+                        },
+                        {
+                            "track": "ot-adeline-st",
+                            "between": ["Yerba Buena Ave", "24th St"]
+                        },
+                        {
+                            "track": "ot-24th-st-oakland",
+                            "between": ["Adeline St", "Market St"]
+                        },
+                        {
+                            "track": "ot-market-st",
+                            "between": ["24th St", "14th St"]
+                        },
+                        {
+                            "track": "ot-14th-st",
+                            "between": ["Market St", "Webster St"]
+                        },
+                        {
+                            "track": "key-webster-st",
+                            "between": ["14th St", "Grand Ave"]
+                        },
+                        {
+                            "track": "ot-grand",
+                            "between": ["Webster St", "Harrison St"]
                         }
-                    ]
+                    ],
+                    "basis": {
+                        "claims": ["tundria-1932/route-12"],
+                        "reasoning": "Not drawn: the end on Oakland Avenue, with route 11."
+                    }
                 }
             ]
         }

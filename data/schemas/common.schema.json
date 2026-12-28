@@ -83,60 +83,6 @@
                 }
             ]
         },
-        "run": {
-            "description": "An unbroken path along streets. Its `basis` is what every street of `along` rests on, but for those in `street basis`.",
-            "type": "object",
-            "properties": {
-                "start": {
-                    "description": "Where the path starts: the cross street, or a place in words where no cross street marks the spot. The path does not ride it.",
-                    "type": "string",
-                    "minLength": 1
-                },
-                "along": {
-                    "description": "The streets the path rides, in order, by today's names as the Census spells them: `Telegraph Ave`, `Martin Luther King Jr Way`.",
-                    "type": "array",
-                    "items": {
-                        "type": "string",
-                        "minLength": 1
-                    },
-                    "minItems": 1
-                },
-                "end": {
-                    "description": "Where the path ends, as `start` is written.",
-                    "type": "string",
-                    "minLength": 1
-                },
-                "basis": {
-                    "$ref": "#/$defs/basis"
-                },
-                "street basis": {
-                    "description": "The streets of `along` that rest on something of their own.",
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                        "type": "object",
-                        "properties": {
-                            "streets": {
-                                "description": "Streets of `along`.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "minLength": 1
-                                },
-                                "minItems": 1
-                            },
-                            "basis": {
-                                "$ref": "#/$defs/basis"
-                            }
-                        },
-                        "required": ["streets", "basis"],
-                        "additionalProperties": false
-                    }
-                }
-            },
-            "required": ["start", "along", "end"],
-            "additionalProperties": false
-        },
         "power": {
             "description": "What moved the cars.",
             "enum": ["horse", "cable", "steam", "electric"]

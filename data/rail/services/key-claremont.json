@@ -43,24 +43,24 @@
         {
             "runs": [
                 {
-                    "start": "Adeline St",
-                    "along": ["55th St", "Telegraph Ave", "Claremont Ave"],
-                    "end": "Ashby Ave",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["55th St"],
+                            "track": "key-55th-st",
+                            "between": ["Adeline St", "Telegraph Ave"],
                             "basis": {
                                 "claims": ["gibbs-hill-1911/55th-st"]
                             }
                         },
                         {
-                            "streets": ["Telegraph Ave"],
+                            "track": "key-telegraph-ave",
+                            "between": ["55th St", "Claremont Ave"],
                             "basis": {
                                 "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
                             }
                         },
                         {
-                            "streets": ["Claremont Ave"],
+                            "track": "key-claremont-ave",
+                            "between": ["Telegraph Ave", "Ashby Ave"],
                             "basis": {
                                 "claims": ["gibbs-hill-1911/claremont-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."

@@ -1,0 +1,49 @@
+{
+    "id": "ot-park-st",
+    "name": "Park Street",
+    "street": "Park St",
+    "from": "29th Ave",
+    "to": "San Jose Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/park-st"]
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1893-05-07",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1893-05-07-opened"],
+                        "reasoning": "Of: Park Street. A trial ran the day before."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1933-05-02",
+                    "basis": {
+                        "claims": ["railroad-commission/1933-05-02-closed"],
+                        "reasoning": "Of: the whole line. The Park Street bridge was closed to heavy vehicles that day and the cars stopped. The 1932 list has 3 May."
+                    }
+                }
+            }
+        }
+    ]
+}

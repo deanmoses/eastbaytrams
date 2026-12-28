@@ -1,0 +1,74 @@
+{
+    "id": "ot-piedmont-ave",
+    "name": "Piedmont Avenue",
+    "street": "Piedmont Ave",
+    "from": "Broadway",
+    "to": "Pleasant Valley Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/piedmont-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. The streets beyond Piedmont Avenue are those assumed for route 10 in the routes layer."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "horse",
+            "when": {
+                "from": {
+                    "date": "1876",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1876-opened"],
+                        "reasoning": "1879 by other sources."
+                    }
+                }
+            }
+        },
+        {
+            "power": "cable",
+            "when": {
+                "from": {
+                    "date": "1892-08-03",
+                    "basis": {
+                        "claims": ["hanson-1959-02/1892-08-03-opened"],
+                        "reasoning": "Before that it was a horse line."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1895",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1895-opened"],
+                        "reasoning": "Spring 1895 by this source; June 1895 by History of Piedmont. Before that it was a cable line."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-06",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                        "reasoning": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."
+                    }
+                }
+            }
+        }
+    ]
+}

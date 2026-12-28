@@ -1,0 +1,11 @@
+{
+    "id": "key-ygnacio-ave",
+    "name": "Ygnacio Avenue",
+    "street": "Ygnacio Ave",
+    "from": "Foothill Blvd",
+    "to": "55th Ave",
+    "basis": {
+        "claims": ["tundria-1932/route-7"],
+        "reasoning": "No map read so far shows track here: it rests on the route that rode it."
+    }
+}

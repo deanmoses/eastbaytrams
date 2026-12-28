@@ -1,0 +1,50 @@
+{
+    "id": "key-kala-bagai-way",
+    "name": "Kala Bagai Way",
+    "street": "Kala Bagai Way",
+    "from": "Shattuck Ave",
+    "to": "University Ave",
+    "basis": {
+        "claims": ["railroad-commission-volumes/kala-bagai-way", "sanborn-berkeley-1911/kala-bagai-way"]
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1903-10-26",
+                    "basis": {
+                        "claims": ["wikipedia/key-system-transbay-service-began"],
+                        "reasoning": "No report of the time could be read."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ],
+    "beside": ["ot-kala-bagai"]
+}

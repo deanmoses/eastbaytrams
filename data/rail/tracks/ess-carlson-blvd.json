@@ -1,0 +1,42 @@
+{
+    "id": "ess-carlson-blvd",
+    "name": "Carlson Boulevard",
+    "street": "Carlson Blvd",
+    "from": "23rd St",
+    "to": "Potrero Ave",
+    "basis": {
+        "claims": [
+            "el-cerrito-chronology/carlson-blvd",
+            "gibbs-hill-1911/carlson-blvd-unnamed",
+            "railroad-commission-volumes/carlson-blvd"
+        ],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "east-shore-and-suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1909-04-10",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1909-04-10-opened"]
+                    }
+                }
+            }
+        }
+    ]
+}

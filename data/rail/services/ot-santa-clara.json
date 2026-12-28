@@ -18,7 +18,18 @@
     "stub": {
         "tracks": [
             {
-                "track": "ot-santa-clara"
+                "track": "ot-webster-st-alameda",
+                "between": ["Atlantic Ave", "Santa Clara Ave"]
+            },
+            {
+                "track": "ot-santa-clara-ave"
+            },
+            {
+                "track": "ot-webster-st-alameda",
+                "between": ["Santa Clara Ave", "Central Ave"]
+            },
+            {
+                "track": "ot-webster-st-oakland"
             }
         ],
         "basis": {

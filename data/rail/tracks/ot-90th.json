@@ -1,24 +1,13 @@
 {
     "id": "ot-90th",
     "name": "90th Avenue",
-    "runs": [
-        {
-            "start": "International Blvd",
-            "along": ["90th Ave"],
-            "end": "Macarthur Blvd",
-            "basis": {
-                "reasoning": "Added on 27 December 2026 from two items in the San Francisco Call of 1911, read as OCR text by a research session at the California Digital Newspaper Collection; docs/research/missing-lines.md has the words. On 12 June 1911 an officer of the company said work would begin at once on a new line in Ninetieth Avenue, formerly Grand Avenue, Elmhurst, from East 14th Street to 'the boulevard', and on 23 September 1911 an item on Toler Heights, a tract 'on the beautiful scenic boulevard', has the Ninetieth Avenue car line running to its main entrance. So 90th Avenue is read, and its lower end at East 14th Street, today's International Boulevard. The upper end is inferred: the boulevard is taken to be the Foothill Boulevard of 1911, once the Oakland-Hayward Scenic Boulevard, which at 90th Avenue is today's MacArthur Boulevard, by docs/research/street-names.md. The same item puts the Southern Pacific's new line from Melrose 'just one block south' of the tract's entrance; that line is drawn on Bancroft Avenue, about 600 m below MacArthur Boulevard, so the two do not quite fit and the line may have stopped short of the boulevard. Not known: the exact upper end, the first day, and whether the track was single. The line was route 26 after 1928 and is not in the list of 5 December 1932, having closed that January."
-            },
-            "street basis": [
-                {
-                    "streets": ["90th Ave"],
-                    "basis": {
-                        "claims": ["san-francisco-call/90th-ave"]
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "90th Ave",
+    "from": "International Blvd",
+    "to": "Macarthur Blvd",
+    "basis": {
+        "claims": ["san-francisco-call/90th-ave"],
+        "reasoning": "Added on 27 December 2026 from two items in the San Francisco Call of 1911, read as OCR text by a research session at the California Digital Newspaper Collection; docs/research/missing-lines.md has the words. On 12 June 1911 an officer of the company said work would begin at once on a new line in Ninetieth Avenue, formerly Grand Avenue, Elmhurst, from East 14th Street to 'the boulevard', and on 23 September 1911 an item on Toler Heights, a tract 'on the beautiful scenic boulevard', has the Ninetieth Avenue car line running to its main entrance. So 90th Avenue is read, and its lower end at East 14th Street, today's International Boulevard. The upper end is inferred: the boulevard is taken to be the Foothill Boulevard of 1911, once the Oakland-Hayward Scenic Boulevard, which at 90th Avenue is today's MacArthur Boulevard, by docs/research/street-names.md. The same item puts the Southern Pacific's new line from Melrose 'just one block south' of the tract's entrance; that line is drawn on Bancroft Avenue, about 600 m below MacArthur Boulevard, so the two do not quite fit and the line may have stopped short of the boulevard. Not known: the exact upper end, the first day, and whether the track was single. The line was route 26 after 1928 and is not in the list of 5 December 1932, having closed that January."
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -35,7 +24,6 @@
     ],
     "use": [
         {
-            "streets": ["90th Ave"],
             "power": "electric",
             "when": {
                 "from": {
@@ -48,7 +36,6 @@
             }
         },
         {
-            "streets": ["90th Ave"],
             "when": {
                 "to": {
                     "date": "1932-01-15",

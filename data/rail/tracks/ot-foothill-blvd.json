@@ -1,0 +1,51 @@
+{
+    "id": "ot-foothill-blvd",
+    "name": "Foothill Boulevard",
+    "street": "Foothill Blvd",
+    "from": "5th Ave",
+    "to": "55th Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/foothill-blvd", "tundria-1932/foothill-blvd"]
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "part": "East 16th Street, now Foothill Boulevard, to 55th Avenue",
+            "when": {
+                "from": {
+                    "date": "by 1912-12-27",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-12-27-opened"],
+                        "reasoning": "Complete and running on the 27th, with a celebration on the 29th. On to Fleming Avenue by December 1926."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["14th Ave", "55th Ave"],
+            "when": {
+                "to": {
+                    "date": "1938-07-31",
+                    "basis": {
+                        "claims": ["western-railroader-news/1938-07-31-closed"],
+                        "reasoning": "Of: East 16th Street, now Foothill Boulevard. Announced as the day buses took over."
+                    }
+                }
+            }
+        }
+    ]
+}

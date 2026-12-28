@@ -1,0 +1,44 @@
+{
+    "id": "sp-sutter-st",
+    "name": "Sutter Street",
+    "street": "Sutter St",
+    "from": "Henry St",
+    "to": "Solano Ave",
+    "basis": {
+        "claims": ["bridge-report-1927/sutter-st-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1911-12-23",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-12-23-opened"],
+                        "reasoning": "With the new track through the Northbrae tunnel. Before that it was a steam line."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1941-07-25",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed-2"],
+                        "reasoning": "The last runs were that evening. The company's magazine gives 26 July."
+                    }
+                }
+            }
+        }
+    ]
+}

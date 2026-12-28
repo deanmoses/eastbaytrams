@@ -1,0 +1,40 @@
+{
+    "id": "ot-12th-st",
+    "name": "12th Street",
+    "street": "12th St",
+    "from": "Wood St",
+    "to": "Lake Merritt Blvd",
+    "basis": {
+        "claims": ["tundria-1932/12th-st", "gibbs-hill-1911/12th-st"],
+        "reasoning": "The streets are those of the 1932 list. The 1911 map shows lines on the same pattern and names East 12th, East 14th, East 16th and East 21st streets and Fruitvale Avenue on them, but at its scale the numbered avenues could not be told apart, so only the streets it names are marked as seen on it. A Railroad Commission decision of 29 October 1912, which a research session read as OCR text, has a franchise for double track on \"Foothill boulevard and Courtland avenue\" and leave to cross the Leona Heights line's track where the two meet. Courtland Avenue is not drawn, since how far the track ran on it is not known, and the decision is not cited as evidence for today's Foothill Boulevard, since which street was called Foothill Boulevard there in 1912 was not checked. A decision of late 1926 has the East 16th Street line, which once ended at 55th Avenue, extended to Fleming Avenue."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "part": "West 12th Street and Wood Street",
+            "when": {
+                "from": {
+                    "date": "1893-07-19",
+                    "basis": {
+                        "claims": ["hanson-1959-02/1893-07-19-opened"],
+                        "reasoning": "Wood Street to the 16th Street station after March 1898."
+                    }
+                }
+            }
+        }
+    ]
+}

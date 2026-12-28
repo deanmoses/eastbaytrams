@@ -37,12 +37,10 @@
         {
             "runs": [
                 {
-                    "start": "20th St",
-                    "along": ["Webster St"],
-                    "end": "6th St",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Webster St"],
+                            "track": "sp-webster-st",
+                            "between": ["20th St", "6th St"],
                             "basis": {
                                 "claims": ["railroad-commission-volumes/webster-st", "san-francisco-call/webster-st"]
                             }
@@ -50,12 +48,10 @@
                     ]
                 },
                 {
-                    "start": "Lincoln Ave",
-                    "along": ["8th St"],
-                    "end": "Central Ave",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["8th St"],
+                            "track": "sp-8th-st",
+                            "between": ["Lincoln Ave", "Central Ave"],
                             "basis": {
                                 "claims": ["san-francisco-call/8th-st"]
                             }

@@ -1,0 +1,60 @@
+{
+    "id": "sp-webster-st",
+    "name": "Webster Street",
+    "street": "Webster St",
+    "from": "20th St",
+    "to": "6th St",
+    "basis": {
+        "claims": ["railroad-commission-volumes/webster-st", "san-francisco-call/webster-st"],
+        "reasoning": "Added on 27 December 2026 from the Railroad Commission's printed decisions, read as OCR text by a research session; docs/research/missing-lines.md has the words. A decision of December 1923 has the Southern Pacific running two services on Webster Street and over the Harrison Street bridge: a suburban train between its station at 14th and Franklin streets and the Alameda pier, and a tram from the 16th Street station into Alameda. A decision of 1926 gives the Webster Street track as from Sixth Street to Twentieth Street. The track on Eighth Street in Alameda was added on 27 December 2026 from the San Francisco Call, read as OCR text by the same session. On 7 October 1911 the company was completing 'its crosstown line in Eighth street', to give electric service between Alameda and 14th and Franklin streets, with a curve at the south-west corner of Eighth Street and Lincoln Avenue; and the route announced on 25 July 1913 for the tram has it go from Mastick junction up Lincoln Avenue to Lincoln Junction and 'return via Encinal avenue and Eighth street to Oakland'. It is a run of this line and not a line of its own because the source makes it one: the Call calls it part of the company's crosstown line to 14th and Franklin streets, which is the service that ran on Webster Street, only that service is known to have used it, and the only dates found for it are this line's. Eighth Street is read. Its ends are inferred: the north at Lincoln Avenue, from the curve, and the south at the Encinal Avenue line, which this file draws on Central Avenue there. Between the bridge and Eighth Street, and round Alameda, the tram ran on the track of the two train lines, sp-lincoln and sp-encinal. Not drawn: the way from Webster Street to the bridge, which is gone, the bridge, the way from it to Mastick junction, the trains' way from there to the pier, and the way between the two Oakland stations, which is sp-18th. Oakland Traction's trams ran on Webster Street too, and whether on the same rails before 1926 is not known. Not known either: whether Eighth Street's track stayed in use after 1923."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "part": "the train from 14th and Franklin streets to the Alameda pier",
+            "when": {
+                "from": {
+                    "date": "1911-06-27",
+                    "basis": {
+                        "claims": ["san-francisco-call/1911-06-27-opened"],
+                        "reasoning": "Printed that morning as going into effect that day. Wikipedia has 29 June 1911, citing a paper that was not seen. A local service over the bridge is said to have run since 1898."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "part": "the tram from the 16th Street station to Alameda",
+            "when": {
+                "from": {
+                    "date": "about 1913-08-01",
+                    "basis": {
+                        "claims": ["san-francisco-call/1913-08-01-opened"],
+                        "reasoning": "Announced on 25 July 1913 for that day; no report of the day was found. A paper of January 1912 forecast cars from 20 January 1912, and Wikipedia has trams from 1912. The track on Eighth Street in Alameda was being finished in October 1911."
+                    }
+                }
+            }
+        },
+        {
+            "part": "the services over the Harrison Street bridge",
+            "when": {
+                "to": {
+                    "date": "after 1923-12-27",
+                    "basis": {
+                        "claims": ["railroad-commission-volumes/1923-12-27-closed"],
+                        "reasoning": "The Commission's leave to stop on or after that day. The Oakland Tribune of 26 December 1923 has both services ending that night. The track on Webster Street stayed, and the Key System shared it from June 1926."
+                    }
+                }
+            }
+        }
+    ],
+    "beside": ["ot-webster-st-oakland"]
+}

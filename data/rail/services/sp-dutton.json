@@ -30,12 +30,10 @@
         {
             "runs": [
                 {
-                    "start": "Havenscourt Blvd",
-                    "along": ["Bancroft Ave"],
-                    "end": "Dutton Ave",
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Bancroft Ave"],
+                            "track": "sp-dutton",
+                            "between": ["Havenscourt Blvd", "Dutton Ave"],
                             "basis": {
                                 "claims": ["bridge-report-1927/bancroft-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."

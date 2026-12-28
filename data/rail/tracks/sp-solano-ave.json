@@ -1,0 +1,71 @@
+{
+    "id": "sp-solano-ave",
+    "name": "Solano Avenue",
+    "street": "Solano Ave",
+    "from": "Sutter St",
+    "to": "San Pablo Ave",
+    "basis": {
+        "claims": ["bridge-report-1927/solano-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. The line ran from Solano Avenue round to Ninth Street through Albany, west of San Pablo Avenue; that street was not made out and is not drawn. South of Folger Avenue it cut across to the main line at Shellmound, also not drawn."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "between": ["The Alameda", "San Pablo Ave"],
+            "when": {
+                "from": {
+                    "date": "1912-02-07",
+                    "basis": {
+                        "claims": ["wikipedia/1912-02-07-opened"],
+                        "reasoning": "Citing a newspaper that was not seen."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["The Alameda", "San Pablo Ave"],
+            "when": {
+                "to": {
+                    "date": "1941-07-25",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed-2"],
+                        "reasoning": "The last runs were that evening. The company's magazine gives 26 July."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "between": ["Sutter St", "The Alameda"],
+            "when": {
+                "from": {
+                    "date": "1911-12-23",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-12-23-opened"],
+                        "reasoning": "With the new track through the Northbrae tunnel. Before that it was a steam line."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Sutter St", "The Alameda"],
+            "when": {
+                "to": {
+                    "date": "1941-07-25",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed-2"],
+                        "reasoning": "The last runs were that evening. The company's magazine gives 26 July."
+                    }
+                }
+            }
+        }
+    ]
+}

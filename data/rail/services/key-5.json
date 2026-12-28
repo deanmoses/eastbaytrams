@@ -53,20 +53,38 @@
             },
             "runs": [
                 {
-                    "start": "2nd St",
-                    "along": ["Broadway", "Telegraph Ave", "Bancroft Way", "Fulton St", "Oxford St", "University Ave"],
-                    "end": "University Avenue at Third Street",
-                    "basis": {
-                        "claims": ["tundria-1932/route-5"]
-                    },
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Fulton St"],
+                            "track": "ot-broadway",
+                            "between": ["2nd St", "Telegraph Ave"]
+                        },
+                        {
+                            "track": "ot-telegraph",
+                            "between": ["Broadway", "Bancroft Way"]
+                        },
+                        {
+                            "track": "ot-bancroft",
+                            "between": ["Telegraph Ave", "Fulton St"]
+                        },
+                        {
+                            "track": "ot-fulton",
+                            "between": ["Bancroft Way", "Oxford St"],
                             "basis": {
                                 "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
                             }
+                        },
+                        {
+                            "track": "ot-oxford",
+                            "between": ["Fulton St", "University Ave"]
+                        },
+                        {
+                            "track": "ot-university",
+                            "between": ["Oxford St", "University Avenue at Third Street"]
                         }
-                    ]
+                    ],
+                    "basis": {
+                        "claims": ["tundria-1932/route-5"]
+                    }
                 }
             ]
         }

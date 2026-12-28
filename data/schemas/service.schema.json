@@ -72,53 +72,45 @@
                         "$ref": "common.schema.json#/$defs/when"
                     },
                     "runs": {
-                        "description": "The path, as one run, or several where it branched. Being moved to legs: a run not yet moved names streets alone.",
+                        "description": "The path, as one run, or several where it branched.",
                         "type": "array",
                         "items": {
-                            "anyOf": [
-                                {
-                                    "title": "Legs",
-                                    "description": "An unbroken path over track, as the tracks it rode in order. Its `basis` is what every leg rests on, but for a leg with a `basis` of its own.",
-                                    "type": "object",
-                                    "properties": {
-                                        "legs": {
-                                            "type": "array",
-                                            "items": {
-                                                "type": "object",
-                                                "properties": {
-                                                    "track": {
-                                                        "$ref": "common.schema.json#/$defs/id"
-                                                    },
-                                                    "between": {
-                                                        "description": "The two cross streets, or places, the service rode the track between, in the order the car ran.",
-                                                        "type": "array",
-                                                        "items": {
-                                                            "type": "string",
-                                                            "minLength": 1
-                                                        },
-                                                        "minItems": 2,
-                                                        "maxItems": 2
-                                                    },
-                                                    "basis": {
-                                                        "$ref": "common.schema.json#/$defs/basis"
-                                                    }
-                                                },
-                                                "required": ["track", "between"],
-                                                "additionalProperties": false
+                            "description": "An unbroken path over track, as the tracks it rode in order. Its `basis` is what every leg rests on, but for a leg with a `basis` of its own.",
+                            "type": "object",
+                            "properties": {
+                                "legs": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "track": {
+                                                "$ref": "common.schema.json#/$defs/id"
                                             },
-                                            "minItems": 1
+                                            "between": {
+                                                "description": "The two cross streets, or places, the service rode the track between, in the order the car ran.",
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                },
+                                                "minItems": 2,
+                                                "maxItems": 2
+                                            },
+                                            "basis": {
+                                                "$ref": "common.schema.json#/$defs/basis"
+                                            }
                                         },
-                                        "basis": {
-                                            "$ref": "common.schema.json#/$defs/basis"
-                                        }
+                                        "required": ["track", "between"],
+                                        "additionalProperties": false
                                     },
-                                    "required": ["legs"],
-                                    "additionalProperties": false
+                                    "minItems": 1
                                 },
-                                {
-                                    "$ref": "common.schema.json#/$defs/run"
+                                "basis": {
+                                    "$ref": "common.schema.json#/$defs/basis"
                                 }
-                            ]
+                            },
+                            "required": ["legs"],
+                            "additionalProperties": false
                         },
                         "minItems": 1
                     }

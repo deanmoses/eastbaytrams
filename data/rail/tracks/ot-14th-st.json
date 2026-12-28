@@ -1,0 +1,51 @@
+{
+    "id": "ot-14th-st",
+    "name": "14th Street",
+    "street": "14th St",
+    "from": "Wood St",
+    "to": "Broadway",
+    "basis": {
+        "claims": ["gibbs-hill-1911/14th-st"]
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "horse",
+            "part": "West 14th Street",
+            "when": {
+                "from": {
+                    "date": "1878",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1878-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "part": "West 14th Street",
+            "when": {
+                "from": {
+                    "date": "1892-11-02",
+                    "basis": {
+                        "claims": ["hanson-1959-02/1892-11-02-opened"],
+                        "reasoning": "Before that it was a horse line."
+                    }
+                }
+            }
+        }
+    ]
+}

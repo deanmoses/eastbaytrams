@@ -1,24 +1,13 @@
 {
     "id": "ot-fruitvale",
     "name": "Fruitvale Avenue",
-    "runs": [
-        {
-            "start": "E 12th St",
-            "along": ["Fruitvale Ave"],
-            "end": "Macarthur Blvd",
-            "basis": {
-                "reasoning": "The 1911 map names Fruitvale Avenue on the line. Its ends are the 1932 list's."
-            },
-            "street basis": [
-                {
-                    "streets": ["Fruitvale Ave"],
-                    "basis": {
-                        "claims": ["gibbs-hill-1911/fruitvale-ave"]
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Fruitvale Ave",
+    "from": "E 12th St",
+    "to": "Macarthur Blvd",
+    "basis": {
+        "claims": ["gibbs-hill-1911/fruitvale-ave"],
+        "reasoning": "The 1911 map names Fruitvale Avenue on the line. Its ends are the 1932 list's."
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -35,7 +24,6 @@
     ],
     "use": [
         {
-            "part": "Fruitvale Avenue",
             "power": "horse",
             "when": {
                 "from": {
@@ -48,7 +36,6 @@
             }
         },
         {
-            "streets": ["Fruitvale Ave"],
             "power": "electric",
             "when": {
                 "from": {
@@ -61,7 +48,6 @@
             }
         },
         {
-            "streets": ["Fruitvale Ave"],
             "when": {
                 "to": {
                     "date": "1937-03-01",

@@ -1,22 +1,13 @@
 {
     "id": "ot-park-boulevard",
     "name": "Park Boulevard",
-    "runs": [
-        {
-            "start": "the Leimert bridge",
-            "along": ["Park Blvd"],
-            "end": "E 18th St",
-            "street basis": [
-                {
-                    "streets": ["Park Blvd"],
-                    "basis": {
-                        "claims": ["gibbs-hill-1911/park-blvd-unnamed"],
-                        "reasoning": "The street is the one that fits where the line lies."
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Park Blvd",
+    "from": "the Leimert bridge",
+    "to": "E 18th St",
+    "basis": {
+        "claims": ["gibbs-hill-1911/park-blvd-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -33,7 +24,6 @@
     ],
     "use": [
         {
-            "part": "Park Boulevard",
             "power": "electric",
             "when": {
                 "from": {
@@ -46,7 +36,6 @@
             }
         },
         {
-            "streets": ["Park Blvd"],
             "when": {
                 "to": {
                     "date": "1948-03-27",

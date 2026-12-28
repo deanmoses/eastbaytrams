@@ -53,45 +53,62 @@
             },
             "runs": [
                 {
-                    "start": "8th St",
-                    "along": [
-                        "Broadway",
-                        "College Ave",
-                        "Bancroft Way",
-                        "Fulton St",
-                        "Oxford St",
-                        "University Ave",
-                        "Martin Luther King Jr Way",
-                        "The Alameda",
-                        "Marin Ave",
-                        "Arlington Ave"
-                    ],
-                    "end": "Amherst Ave",
-                    "basis": {
-                        "claims": ["tundria-1932/route-6"],
-                        "reasoning": "Not drawn: the Thousand Oaks branch. The Kensington end at Amherst Avenue is read from the 1916 map."
-                    },
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Fulton St"],
+                            "track": "ot-broadway",
+                            "between": ["8th St", "College Ave"]
+                        },
+                        {
+                            "track": "ot-college-ave",
+                            "between": ["Broadway", "Bancroft Way"]
+                        },
+                        {
+                            "track": "ot-bancroft",
+                            "between": ["College Ave", "Fulton St"]
+                        },
+                        {
+                            "track": "ot-fulton",
+                            "between": ["Bancroft Way", "Oxford St"],
                             "basis": {
                                 "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
                             }
                         },
                         {
-                            "streets": ["Marin Ave"],
+                            "track": "ot-oxford",
+                            "between": ["Fulton St", "University Ave"]
+                        },
+                        {
+                            "track": "ot-university",
+                            "between": ["Oxford St", "Martin Luther King Jr Way"]
+                        },
+                        {
+                            "track": "ot-grove",
+                            "between": ["University Ave", "The Alameda"]
+                        },
+                        {
+                            "track": "ot-the-alameda",
+                            "between": ["Martin Luther King Jr Way", "Marin Ave"]
+                        },
+                        {
+                            "track": "ot-marin-ave",
+                            "between": ["The Alameda", "Arlington Ave"],
                             "basis": {
                                 "claims": ["terminal-railways-1916/marin-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         },
                         {
-                            "streets": ["Arlington Ave"],
+                            "track": "ot-arlington-ave",
+                            "between": ["Marin Ave", "Amherst Ave"],
                             "basis": {
                                 "claims": ["terminal-railways-1916/arlington-ave"]
                             }
                         }
-                    ]
+                    ],
+                    "basis": {
+                        "claims": ["tundria-1932/route-6"],
+                        "reasoning": "Not drawn: the Thousand Oaks branch. The Kensington end at Amherst Avenue is read from the 1916 map."
+                    }
                 }
             ]
         }

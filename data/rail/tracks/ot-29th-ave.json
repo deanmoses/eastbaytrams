@@ -1,0 +1,38 @@
+{
+    "id": "ot-29th-ave",
+    "name": "29th Avenue",
+    "street": "29th Ave",
+    "from": "23rd Ave",
+    "to": "Park St",
+    "basis": {
+        "claims": ["gibbs-hill-1911/29th-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "when": {
+                "to": {
+                    "date": "1933-05-02",
+                    "basis": {
+                        "claims": ["railroad-commission/1933-05-02-closed"],
+                        "reasoning": "Of: the whole line. The Park Street bridge was closed to heavy vehicles that day and the cars stopped. The 1932 list has 3 May."
+                    }
+                }
+            }
+        }
+    ]
+}

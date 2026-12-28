@@ -1,25 +1,13 @@
 {
     "id": "sp-ellsworth",
     "name": "Ellsworth Street line",
-    "runs": [
-        {
-            "start": "Bancroft Way",
-            "along": ["Ellsworth St"],
-            "end": "Ashby Ave",
-            "basis": {
-                "reasoning": "The 1927 map draws this as a Key System line; Wikimedia Commons notes that as an error. South of Ashby Avenue, where Ellsworth Street ends today, the map carries the line on a few blocks and across to Adeline Street; that part is not drawn."
-            },
-            "street basis": [
-                {
-                    "streets": ["Ellsworth St"],
-                    "basis": {
-                        "claims": ["bridge-report-1927/ellsworth-st-unnamed"],
-                        "reasoning": "The street is the one that fits where the line lies."
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Ellsworth St",
+    "from": "Bancroft Way",
+    "to": "Ashby Ave",
+    "basis": {
+        "claims": ["bridge-report-1927/ellsworth-st-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. The 1927 map draws this as a Key System line; Wikimedia Commons notes that as an error. South of Ashby Avenue, where Ellsworth Street ends today, the map carries the line on a few blocks and across to Adeline Street; that part is not drawn."
+    },
     "owners": [
         {
             "company": "southern-pacific",
@@ -30,7 +18,6 @@
     ],
     "use": [
         {
-            "part": "the whole line",
             "power": "electric",
             "when": {
                 "from": {
@@ -43,7 +30,6 @@
             }
         },
         {
-            "part": "the whole line",
             "when": {
                 "to": {
                     "date": "1933-03",

@@ -53,26 +53,50 @@
             },
             "runs": [
                 {
-                    "start": "12th St",
-                    "along": ["Broadway", "Piedmont Ave", "Pleasant Valley Ave", "Moraga Ave", "Highland Ave"],
-                    "end": "Highland Avenue near Crocker Avenue",
-                    "basis": {
-                        "claims": ["tundria-1932/route-10"],
-                        "reasoning": "Runs with route 14 between downtown and 14th Avenue. Hopkins Street is now MacArthur Boulevard. Assumed: Pleasant Valley and Moraga avenues between Piedmont Avenue and Highland Avenue."
-                    },
-                    "street basis": [
+                    "legs": [
                         {
-                            "streets": ["Pleasant Valley Ave", "Moraga Ave"],
+                            "track": "ot-broadway",
+                            "between": ["12th St", "Piedmont Ave"]
+                        },
+                        {
+                            "track": "ot-piedmont-ave",
+                            "between": ["Broadway", "Pleasant Valley Ave"]
+                        },
+                        {
+                            "track": "ot-pleasant-valley-ave",
+                            "between": ["Piedmont Ave", "Moraga Ave"],
                             "basis": {
                                 "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
                             }
+                        },
+                        {
+                            "track": "ot-moraga-ave",
+                            "between": ["Pleasant Valley Ave", "Highland Ave"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "ot-highland-ave",
+                            "between": ["Moraga Ave", "Highland Avenue near Crocker Avenue"]
                         }
-                    ]
+                    ],
+                    "basis": {
+                        "claims": ["tundria-1932/route-10"],
+                        "reasoning": "Runs with route 14 between downtown and 14th Avenue. Hopkins Street is now MacArthur Boulevard. Assumed: Pleasant Valley and Moraga avenues between Piedmont Avenue and Highland Avenue."
+                    }
                 },
                 {
-                    "start": "E 18th St",
-                    "along": ["14th Ave", "Macarthur Blvd"],
-                    "end": "35th Ave",
+                    "legs": [
+                        {
+                            "track": "ot-14th-ave",
+                            "between": ["E 18th St", "Macarthur Blvd"]
+                        },
+                        {
+                            "track": "ot-macarthur-blvd",
+                            "between": ["14th Ave", "35th Ave"]
+                        }
+                    ],
                     "basis": {
                         "claims": ["tundria-1932/route-10"]
                     }

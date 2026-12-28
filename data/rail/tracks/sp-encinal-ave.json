@@ -1,0 +1,55 @@
+{
+    "id": "sp-encinal-ave",
+    "name": "Encinal Avenue",
+    "street": "Encinal Ave",
+    "from": "Fernside Blvd",
+    "to": "Sherman St",
+    "basis": {
+        "claims": ["bridge-report-1927/encinal-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "steam",
+            "when": {
+                "from": {
+                    "date": "1878-06-01",
+                    "basis": {
+                        "claims": ["wikipedia/1878-06-01-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1911-06-01",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-06-01-opened"],
+                        "reasoning": "Before that it was a steam line."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1941-01-18",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-01-18-closed"],
+                        "reasoning": "The last trains ran just after midnight that Saturday."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "id": "ot-e-8th-st",
+    "name": "East 8th Street",
+    "street": "E 8th St",
+    "from": "5th Ave",
+    "to": "East 8th Street's west end",
+    "basis": {
+        "claims": ["oakland-tribune/e-8th-st"]
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "when": {
+                "to": {
+                    "date": "1931-03-09",
+                    "basis": {
+                        "claims": ["chicagorailfan/1931-03-09-closed"],
+                        "reasoning": "Of: East 8th Street, and 5th Avenue south of East 14th Street. The company's letter giving up the franchise was of 20 February 1931, by the Oakland Tribune of that day, which has buses to follow. No report of the last day was read."
+                    }
+                }
+            }
+        }
+    ]
+}

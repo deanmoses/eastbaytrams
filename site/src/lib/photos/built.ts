@@ -18,11 +18,11 @@ interface ServiceRecord {
     when?: { from?: Moment; to?: Moment };
     operators?: { company: string }[];
     /** Where the service is known only from its rails: the tracks, whose days stand in for its own. */
-    stub?: { tracks: { track: string }[] };
+    stub?: { tracks: { track: string; between?: string[] }[] };
 }
 interface TrackRecord {
     id: string;
-    use?: { when: { from?: Moment; to?: Moment } }[];
+    use?: { between?: string[]; part?: string; when: { from?: Moment; to?: Moment } }[];
 }
 interface CompanyRecord {
     id: string;
@@ -61,12 +61,24 @@ function kin(company: string): string[] {
 /** A date without the `about`, `by` or `after` before it, to put dates in order. */
 const plain = (date: string): string => date.slice(date.lastIndexOf(' ') + 1);
 
-/** The days of the rails a stub is known from: the first that any opened and the last that any closed. */
+/** Whether two pairs of cross streets are the same two, in either order. */
+const same = (a: string[], b: string[]): boolean => a.length === b.length && a.every((end) => b.includes(end));
+
+/**
+ * The days of the rails a stub is known from: the first that any opened and the last that any closed. Of a track
+ * it is known on only between two streets, the days of the whole track and of that same stretch count, and no
+ * other stretch's, nor a part told only in words.
+ */
 function railDays(service: ServiceRecord): { from: string | undefined; to: string | undefined } {
-    const named = new Set((service.stub?.tracks ?? []).map((part) => part.track));
-    const spans = Object.values(tracks)
-        .filter((track) => named.has(track.id))
-        .flatMap((track) => (track.use ?? []).map((entry) => entry.when));
+    const spans = (service.stub?.tracks ?? []).flatMap((known) =>
+        (Object.values(tracks).find((track) => track.id === known.track)?.use ?? [])
+            .filter((entry) =>
+                entry.between === undefined
+                    ? entry.part === undefined || known.between === undefined
+                    : same(entry.between, known.between ?? []),
+            )
+            .map((entry) => entry.when),
+    );
     const by = (a: string, b: string): number => plain(a).localeCompare(plain(b));
     return {
         from: spans.flatMap((span) => (span.from === undefined ? [] : [span.from.date])).toSorted(by)[0],

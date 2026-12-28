@@ -1,0 +1,52 @@
+{
+    "id": "ot-market-st",
+    "name": "Market Street",
+    "street": "Market St",
+    "from": "24th St",
+    "to": "14th St",
+    "basis": {
+        "claims": ["tundria-1932/market-st"]
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "horse",
+            "part": "Market Street, 24th Street, Adeline Street and Hollis Street",
+            "when": {
+                "from": {
+                    "date": "1881",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1878-opened"],
+                        "reasoning": "On to Park Avenue in Emeryville in 1886."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "part": "Market Street, 24th Street, Adeline Street and Hollis Street",
+            "when": {
+                "from": {
+                    "date": "1893",
+                    "basis": {
+                        "claims": ["chicagorailfan/1893-opened"],
+                        "reasoning": "Running under a new franchise by 23 September 1905. Before that it was a horse line."
+                    }
+                }
+            }
+        }
+    ]
+}

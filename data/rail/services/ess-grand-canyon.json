@@ -18,7 +18,11 @@
     "stub": {
         "tracks": [
             {
-                "track": "ess-grand-canyon"
+                "track": "ess-san-pablo-ave",
+                "between": ["Macdonald Ave", "McBryde Ave"]
+            },
+            {
+                "track": "ess-mcbryde-ave"
             }
         ],
         "basis": {

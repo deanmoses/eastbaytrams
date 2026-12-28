@@ -1,0 +1,50 @@
+{
+    "id": "ot-the-alameda",
+    "name": "The Alameda",
+    "street": "The Alameda",
+    "from": "Hopkins St",
+    "to": "Marin Ave",
+    "basis": {
+        "claims": ["terminal-railways-1916/the-alameda-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. The 1916 map marks the end of track on Arlington Avenue near Amherst. It also shows a branch north of Marin Avenue to an end of track three blocks past Solano Avenue; whether that is on The Alameda or Colusa Avenue was not made out, so it is not drawn."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "part": "Grove Street north of University Avenue, and The Alameda",
+            "when": {
+                "from": {
+                    "date": "by 1908-03-15",
+                    "basis": {
+                        "claims": ["oakland-tribune/1908-03-15-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-06-20",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                        "reasoning": "Of: Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7. Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -18,7 +18,8 @@
     "stub": {
         "tracks": [
             {
-                "track": "ess-stege"
+                "track": "ess-potrero-ave",
+                "between": ["49th St", "San Pablo Ave"]
             }
         ],
         "basis": {
