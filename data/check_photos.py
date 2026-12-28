@@ -40,6 +40,8 @@ FIELDS = (
     "file",
     "file is",
     "pixels",
+    "crop",
+    "image",
     "quality",
     "holder",
     "maker",
@@ -92,6 +94,22 @@ def faults() -> list[str]:
         for field in NEEDED:
             if not photo.get(field):
                 fault(f"has no `{field}`")
+        crop = photo.get("crop")
+        if crop is not None and not (
+            isinstance(crop, list)
+            and len(crop) == 4
+            and all(isinstance(edge, int | float) and 0 <= edge <= 1 for edge in crop)
+            and crop[0] < crop[2]
+            and crop[1] < crop[3]
+        ):
+            fault("its `crop` is not left, top, right and bottom, each from 0 to 1")
+        image = photo.get("image")
+        if image is not None:
+            # photos/publish.py writes this, and a page builds a picture's address from it.
+            if set(image) != {"path", "widths", "pixels"} or not str(image.get("path", "")).startswith(name + "/"):
+                fault("its `image` is not the `path`, `widths` and `pixels` that photos/publish.py writes")
+            if photo.get("file is") == "the whole page" and crop is None:
+                fault("has an `image` of a whole page with no `crop`")
         for field in ("page", "file"):
             if field in photo and not photo[field].startswith("https://"):
                 fault(f"its `{field}` is not an https address")

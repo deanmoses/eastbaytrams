@@ -4,7 +4,7 @@ Which old photographs of the trams and trains the campaign may publish, where th
 
 The survey was made on 27 December 2026 by seven searches, one for each group of sources below. Each search looked at every picture it kept.
 
-**No image file is in the repo.** An entry gives the address to fetch its picture from. The 83 pictures fetched from the Bancroft Library are in `photos-originals/` beside the main checkout, which git ignores, named `bancroft-` with the record number and the library's file name. Where the image files will live is not settled: a Cloudflare R2 bucket is proposed, with the originals kept as fetched and copies cut and sized for the web.
+**No image file is in the repo.** The files are in Cloudflare R2, as `photos/CLAUDE.md` describes: 164 originals, every one but the film and two with no file to fetch. The pictures fetched from the Bancroft Library that are not in the list are in `photos-originals/` beside the main checkout, which git ignores, named `bancroft-` with the record number and the library's file name.
 
 ## What may be published
 

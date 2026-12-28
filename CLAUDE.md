@@ -18,8 +18,9 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 - `maps/base/` — today's East Bay as data, for a faint base under the old lines: the streets, classed as freeway, major or minor, and a few landmarks, built by a script from the Census Bureau's files. The website's map draws it on a development page
 - `maps/addresses/` — where each block of each street is and which house numbers it holds, for the 11 cities and the places beside them, built by a script from the Census Bureau's files. The website's street lookup turns an address into a point with it
 - `data/` — what the website's history pages say that no build can work out, written by hand: each old route's page address, name, towns and history, the same for each city, each company's system with its dates and history, what the trams left that can still be seen, and the old photographs the campaign may publish, each with why it may and where it was taken
+- `photos/` — where the old photographs' files are kept, in two Cloudflare R2 buckets and never in git, and the script that fetches each one, stores it and makes the copies the site shows
 - `site/` — the website: a SvelteKit project whose build writes every page to a plain file, the network map component, and the config of the Cloudflare Worker that serves the built files
-- `infra/` — OpenTofu config for the campaign's Cloudflare account: the DNS records of eastbaytrams.org
+- `infra/` — OpenTofu config for the campaign's Cloudflare account: the DNS records of eastbaytrams.org and the buckets of the photographs
 - `scripts/` — the checks every change must pass, the lint of the whole repo, the GitHub repository's settings, and the cleanup of finished worktrees
 - `.github/` — CI, the deploy that publishes the site on a push to `main`, and Dependabot's weekly dependency updates, which `site/CLAUDE.md` explains
 - `.claude/rules/visual-style.md` — the look of anything the campaign shows. Read it before visual work in a folder not listed in its `paths`

@@ -1,5 +1,5 @@
 {
-    "about": "Old photographs of the trams and trains that the campaign may publish, each with where it is held, why it may be published, in the public domain or under a license with its credit, and where it was taken. Written by hand. CLAUDE.md, beside this file, describes each field, and docs/research/photographs.md says where they were looked for. No image file is in the repo yet.",
+    "about": "Old photographs of the trams and trains that the campaign may publish, each with where it is held, why it may be published, in the public domain or under a license with its credit, and where it was taken. Written by hand. CLAUDE.md, beside this file, describes each field, and docs/research/photographs.md says where they were looked for. The files are not in the repo: photos/CLAUDE.md says where they are.",
     "photos": [
         {
             "id": "key-route-ferry-depot-and-train-shed-1904",
@@ -1170,7 +1170,19 @@
             ],
             "streets": [
                 "Mission Blvd"
-            ]
+            ],
+            "image": {
+                "path": "streetcar-on-castro-street-hayward/9846dcd4",
+                "widths": [
+                    480,
+                    960,
+                    1121
+                ],
+                "pixels": [
+                    1121,
+                    675
+                ]
+            }
         },
         {
             "id": "macdonald-avenue-subway-and-southern-pacific-depot-richmond",
@@ -1210,7 +1222,19 @@
             "systems": [
                 "east-shore-and-suburban",
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "macdonald-avenue-subway-and-southern-pacific-depot-richmond/c8b0e0eb",
+                "widths": [
+                    480,
+                    960,
+                    1498
+                ],
+                "pixels": [
+                    1498,
+                    911
+                ]
+            }
         },
         {
             "id": "key-route-trains-at-the-ferry-pier-1907",
@@ -1240,7 +1264,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "key-route-trains-at-the-ferry-pier-1907/16f1929b",
+                "widths": [
+                    480,
+                    960,
+                    1034
+                ],
+                "pixels": [
+                    1034,
+                    653
+                ]
+            }
         },
         {
             "id": "key-route-train-at-berkeley",
@@ -1284,7 +1320,18 @@
             "systems": [
                 "key-system",
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "key-route-train-at-berkeley/fe0be923",
+                "widths": [
+                    480,
+                    838
+                ],
+                "pixels": [
+                    838,
+                    537
+                ]
+            }
         },
         {
             "id": "southern-pacific-station-and-berkeley-square-from-above",
@@ -1330,7 +1377,19 @@
             "systems": [
                 "southern-pacific",
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "southern-pacific-station-and-berkeley-square-from-above/04abe59e",
+                "widths": [
+                    480,
+                    960,
+                    1600
+                ],
+                "pixels": [
+                    1600,
+                    1004
+                ]
+            }
         },
         {
             "id": "key-route-depot-piedmont-avenue",
@@ -1361,7 +1420,18 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "key-route-depot-piedmont-avenue/0b85bd50",
+                "widths": [
+                    480,
+                    800
+                ],
+                "pixels": [
+                    800,
+                    505
+                ]
+            }
         },
         {
             "id": "key-route-train-in-the-subway",
@@ -1391,7 +1461,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "key-route-train-in-the-subway/4cc5d89b",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    2232,
+                    1130
+                ]
+            }
         },
         {
             "id": "loading-station-at-the-key-route-pier-terminal",
@@ -1421,7 +1503,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "loading-station-at-the-key-route-pier-terminal/d88e63b5",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    2436,
+                    831
+                ]
+            }
         },
         {
             "id": "southern-pacific-three-car-electric-train-1911",
@@ -1445,7 +1539,19 @@
             },
             "systems": [
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "southern-pacific-three-car-electric-train-1911/aa578166",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    2421,
+                    1027
+                ]
+            }
         },
         {
             "id": "southern-pacific-electric-car-shops-west-alameda-1911",
@@ -1475,7 +1581,19 @@
             },
             "systems": [
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "southern-pacific-electric-car-shops-west-alameda-1911/17064e12",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    2412,
+                    1119
+                ]
+            }
         },
         {
             "id": "steam-train-local-trolley-and-key-route-train",
@@ -1519,7 +1637,19 @@
             "systems": [
                 "key-system",
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "steam-train-local-trolley-and-key-route-train/dd1cf2bc",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    2540,
+                    1968
+                ]
+            }
         },
         {
             "id": "derailed-southern-pacific-electric-train-east-oakland-1928",
@@ -1549,7 +1679,19 @@
             },
             "systems": [
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "derailed-southern-pacific-electric-train-east-oakland-1928/ad8751ff",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    7793,
+                    3419
+                ]
+            }
         },
         {
             "id": "key-route-pier-from-the-shore",
@@ -1581,7 +1723,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "key-route-pier-from-the-shore/6d1ea9af",
+                "widths": [
+                    480,
+                    960,
+                    1000
+                ],
+                "pixels": [
+                    1000,
+                    635
+                ]
+            }
         },
         {
             "id": "key-route-inn-station-rear-view",
@@ -1611,7 +1765,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "key-route-inn-station-rear-view/7a77b53e",
+                "widths": [
+                    480,
+                    960,
+                    1600
+                ],
+                "pixels": [
+                    1600,
+                    1009
+                ]
+            }
         },
         {
             "id": "chestnut-street-station-alameda-with-a-local-train",
@@ -1641,7 +1807,19 @@
             },
             "systems": [
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "chestnut-street-station-alameda-with-a-local-train/199d8314",
+                "widths": [
+                    480,
+                    960,
+                    1573
+                ],
+                "pixels": [
+                    1573,
+                    1049
+                ]
+            }
         },
         {
             "id": "shattuck-avenue-and-the-old-wooden-berkeley-station",
@@ -1687,7 +1865,19 @@
             "systems": [
                 "southern-pacific",
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "shattuck-avenue-and-the-old-wooden-berkeley-station/df099dad",
+                "widths": [
+                    480,
+                    960,
+                    1163
+                ],
+                "pixels": [
+                    1163,
+                    731
+                ]
+            }
         },
         {
             "id": "street-scene-berkeley-steam-train-and-streetcar-tracks",
@@ -1732,7 +1922,19 @@
             "systems": [
                 "key-system",
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "street-scene-berkeley-steam-train-and-streetcar-tracks/8888dabe",
+                "widths": [
+                    480,
+                    960,
+                    1086
+                ],
+                "pixels": [
+                    1086,
+                    687
+                ]
+            }
         },
         {
             "id": "washington-street-oakland-with-two-streetcars",
@@ -1771,7 +1973,18 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "washington-street-oakland-with-two-streetcars/07de74e9",
+                "widths": [
+                    480,
+                    821
+                ],
+                "pixels": [
+                    821,
+                    521
+                ]
+            }
         },
         {
             "id": "car-track-in-the-grass-beside-haywards-boulevard",
@@ -1802,7 +2015,18 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-track-in-the-grass-beside-haywards-boulevard/fd355610",
+                "widths": [
+                    480,
+                    827
+                ],
+                "pixels": [
+                    827,
+                    522
+                ]
+            }
         },
         {
             "id": "key-route-pier-and-ferry-terminal",
@@ -1833,7 +2057,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "key-route-pier-and-ferry-terminal/14cc5d71",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    3304,
+                    2408
+                ]
+            }
         },
         {
             "id": "southern-pacific-oakland-pier-the-mole",
@@ -1865,7 +2101,19 @@
             },
             "systems": [
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "southern-pacific-oakland-pier-the-mole/cff3e96c",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    3304,
+                    2408
+                ]
+            }
         },
         {
             "id": "railroad-mole-and-ferry-terminal-from-the-air",
@@ -1896,7 +2144,19 @@
             },
             "systems": [
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "railroad-mole-and-ferry-terminal-from-the-air/62d25314",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    3304,
+                    2408
+                ]
+            }
         },
         {
             "id": "east-approach-to-the-bay-bridge-under-construction",
@@ -1928,7 +2188,19 @@
             "systems": [
                 "key-system",
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "east-approach-to-the-bay-bridge-under-construction/d3fb02a8",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    3552,
+                    2768
+                ]
+            }
         },
         {
             "id": "bridge-railway-yard-and-bay-bridge-approach-ramps",
@@ -1958,7 +2230,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "bridge-railway-yard-and-bay-bridge-approach-ramps/9c6a9a9f",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    3552,
+                    2768
+                ]
+            }
         },
         {
             "id": "downtown-oakland-from-the-air-1930",
@@ -1992,7 +2276,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "downtown-oakland-from-the-air-1930/cbbdb7eb",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    3552,
+                    2768
+                ]
+            }
         },
         {
             "id": "broadway-from-the-railroad-station-looking-north-oakland",
@@ -2038,7 +2334,19 @@
             "systems": [
                 "southern-pacific",
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "broadway-from-the-railroad-station-looking-north-oakland/3663bcae",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    4096,
+                    3304
+                ]
+            }
         },
         {
             "id": "broadway-oakland-1906",
@@ -2079,7 +2387,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "broadway-oakland-1906/5655b620",
+                "widths": [
+                    480,
+                    960,
+                    1536
+                ],
+                "pixels": [
+                    1536,
+                    1066
+                ]
+            }
         },
         {
             "id": "12th-and-broadway-streets-oakland-1923-postcard",
@@ -2130,7 +2450,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "12th-and-broadway-streets-oakland-1923-postcard/94efd4ec",
+                "widths": [
+                    480,
+                    960,
+                    1410
+                ],
+                "pixels": [
+                    1410,
+                    2165
+                ]
+            }
         },
         {
             "id": "shattuck-avenue-berkeley-1924-postcard",
@@ -2174,7 +2506,19 @@
             "systems": [
                 "key-system",
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "shattuck-avenue-berkeley-1924-postcard/c7e717a3",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    2241,
+                    1703
+                ]
+            }
         },
         {
             "id": "oakland-city-hall-and-the-broadway-san-pablo",
@@ -2220,7 +2564,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "oakland-city-hall-and-the-broadway-san-pablo/8dd96886",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    2174,
+                    1423
+                ]
+            }
         },
         {
             "id": "city-hall-oakland-1923-postcard",
@@ -2250,7 +2606,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "city-hall-oakland-1923-postcard/74cc659d",
+                "widths": [
+                    480,
+                    960,
+                    1818
+                ],
+                "pixels": [
+                    1818,
+                    2816
+                ]
+            }
         },
         {
             "id": "a-trip-to-berkeley-cal-film-1906",
@@ -2315,7 +2683,18 @@
             "systems": [
                 "east-shore-and-suburban",
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "southern-pacific-station-and-electric-car-transfer-point/601f63d1",
+                "widths": [
+                    480,
+                    800
+                ],
+                "pixels": [
+                    800,
+                    514
+                ]
+            }
         },
         {
             "id": "oakland-san-leandro-and-haywards-electric-railway-car",
@@ -2338,7 +2717,18 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "oakland-san-leandro-and-haywards-electric-railway-car/6c4d166f",
+                "widths": [
+                    480,
+                    800
+                ],
+                "pixels": [
+                    800,
+                    598
+                ]
+            }
         },
         {
             "id": "old-oakland-city-hall-with-a-streetcar",
@@ -2387,7 +2777,18 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "old-oakland-city-hall-with-a-streetcar/8e28cfc0",
+                "widths": [
+                    480,
+                    720
+                ],
+                "pixels": [
+                    720,
+                    556
+                ]
+            }
         },
         {
             "id": "steam-train-on-shattuck-avenue-north-from-kittredge",
@@ -2431,7 +2832,18 @@
             "systems": [
                 "key-system",
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "steam-train-on-shattuck-avenue-north-from-kittredge/637b59ea",
+                "widths": [
+                    480,
+                    800
+                ],
+                "pixels": [
+                    800,
+                    574
+                ]
+            }
         },
         {
             "id": "streetcar-in-elmhurst-16-october-1908",
@@ -2460,7 +2872,18 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "streetcar-in-elmhurst-16-october-1908/f22e9a33",
+                "widths": [
+                    480,
+                    800
+                ],
+                "pixels": [
+                    800,
+                    519
+                ]
+            }
         },
         {
             "id": "shattuck-hotel-and-the-tracks-on-shattuck-avenue",
@@ -2504,7 +2927,18 @@
             "systems": [
                 "key-system",
                 "southern-pacific"
-            ]
+            ],
+            "image": {
+                "path": "shattuck-hotel-and-the-tracks-on-shattuck-avenue/6a83d02c",
+                "widths": [
+                    480,
+                    800
+                ],
+                "pixels": [
+                    800,
+                    514
+                ]
+            }
         },
         {
             "id": "key-route-ferry-pier-with-a-ferry",
@@ -2604,7 +3038,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "trams-on-the-trestle-at-trestle-glen/c5620468",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1171
+                ]
+            }
         },
         {
             "id": "tram-on-the-trestle-above-old-boilers-trestle-glen",
@@ -2631,7 +3077,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "tram-on-the-trestle-above-old-boilers-trestle-glen/f76b01f7",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1166
+                ]
+            }
         },
         {
             "id": "oakland-cable-car-no-1",
@@ -2652,7 +3110,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "oakland-cable-car-no-1/c87b7ccb",
+                "widths": [
+                    480,
+                    960,
+                    1536
+                ],
+                "pixels": [
+                    1536,
+                    1024
+                ]
+            }
         },
         {
             "id": "washington-street-from-city-hall-oakland-1880s",
@@ -2690,7 +3160,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "washington-street-from-city-hall-oakland-1880s/621e6c41",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1100
+                ]
+            }
         },
         {
             "id": "oakland-consolidated-car-9-before-a-row-of-houses",
@@ -2710,7 +3192,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "oakland-consolidated-car-9-before-a-row-of-houses/e6c8c986",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1178
+                ]
+            }
         },
         {
             "id": "oakland-consolidated-car-on-the-eighth-street-branch",
@@ -2736,7 +3230,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "oakland-consolidated-car-on-the-eighth-street-branch/f67066bb",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1116
+                ]
+            }
         },
         {
             "id": "piedmont-and-mountain-view-railway-car-114",
@@ -2756,7 +3262,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "piedmont-and-mountain-view-railway-car-114/e0ded4b4",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1142
+                ]
+            }
         },
         {
             "id": "open-car-for-piedmont-under-the-eucalyptus",
@@ -2776,7 +3294,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "open-car-for-piedmont-under-the-eucalyptus/bc05939e",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1275
+                ]
+            }
         },
         {
             "id": "double-deck-car-for-trestle-glen",
@@ -2796,7 +3326,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "double-deck-car-for-trestle-glen/1b549ff5",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1073
+                ]
+            }
         },
         {
             "id": "east-oakland-double-deck-car-12-with-its-riders",
@@ -2816,7 +3358,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "east-oakland-double-deck-car-12-with-its-riders/13ef4c00",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1200
+                ]
+            }
         },
         {
             "id": "east-oakland-street-railroad-car-8-and-its-crew",
@@ -2836,7 +3390,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "east-oakland-street-railroad-car-8-and-its-crew/9ad3c9db",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1250
+                ]
+            }
         },
         {
             "id": "oakland-railroad-company-cars-and-their-crews",
@@ -2856,7 +3422,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "oakland-railroad-company-cars-and-their-crews/2f47f1ae",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1238
+                ]
+            }
         },
         {
             "id": "horse-car-at-piedmont-and-pleasant-valley-avenues-1882",
@@ -2890,7 +3468,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "horse-car-at-piedmont-and-pleasant-valley-avenues-1882/ae9d1d23",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1241
+                ]
+            }
         },
         {
             "id": "horse-car-line-on-the-twelfth-street-dam-1890",
@@ -2915,7 +3505,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "horse-car-line-on-the-twelfth-street-dam-1890/5481d3ab",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1163
+                ]
+            }
         },
         {
             "id": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue",
@@ -2955,7 +3557,19 @@
             "systems": [
                 "east-shore-and-suburban",
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue/7bf29794",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1137
+                ]
+            }
         },
         {
             "id": "car-leaving-the-macdonald-avenue-subway-richmond",
@@ -2990,7 +3604,19 @@
             "systems": [
                 "east-shore-and-suburban",
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-leaving-the-macdonald-avenue-subway-richmond/bb3538ef",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1144
+                ]
+            }
         },
         {
             "id": "east-shore-and-suburban-car-and-crew-1905",
@@ -3015,7 +3641,19 @@
             },
             "systems": [
                 "east-shore-and-suburban"
-            ]
+            ],
+            "image": {
+                "path": "east-shore-and-suburban-car-and-crew-1905/cbf9de21",
+                "widths": [
+                    480,
+                    960,
+                    1500
+                ],
+                "pixels": [
+                    1500,
+                    1238
+                ]
+            }
         },
         {
             "id": "key-route-signal-bridge-at-san-pablo-avenue",
@@ -3874,7 +4512,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "streetcar-on-park-street-alameda/0403a886",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    633
+                ]
+            }
         },
         {
             "id": "broadway-at-14th-street-oakland",
@@ -3927,7 +4577,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "broadway-at-14th-street-oakland/e5b4d2b4",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    731
+                ]
+            }
         },
         {
             "id": "broadway-at-12th-street-oakland",
@@ -3982,7 +4644,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "broadway-at-12th-street-oakland/7a1c6d00",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    731
+                ]
+            }
         },
         {
             "id": "key-route-inn-broadway-at-22nd-street-oakland",
@@ -4031,7 +4705,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "key-route-inn-broadway-at-22nd-street-oakland/1d9e4b04",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    848
+                ]
+            }
         },
         {
             "id": "streetcars-and-a-key-train-on-shattuck-avenue",
@@ -4068,7 +4754,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "streetcars-and-a-key-train-on-shattuck-avenue/2a2845a6",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    731
+                ]
+            }
         },
         {
             "id": "40th-street-at-piedmont-avenue-oakland",
@@ -4116,7 +4814,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "40th-street-at-piedmont-avenue-oakland/bf38450f",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    731
+                ]
+            }
         },
         {
             "id": "streetcar-in-san-leandro",
@@ -4150,7 +4860,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "streetcar-in-san-leandro/b0a71bef",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    724
+                ]
+            }
         },
         {
             "id": "first-day-of-the-oakland-san-leandro",
@@ -4183,7 +4905,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "first-day-of-the-oakland-san-leandro/9567b943",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "laying-track-in-a-san-leandro-street",
@@ -4218,7 +4952,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "laying-track-in-a-san-leandro-street/e925a3b1",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "decorated-cars-outside-the-oakes-hotel",
@@ -4252,7 +4998,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "decorated-cars-outside-the-oakes-hotel/8a0eb259",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    683
+                ]
+            }
         },
         {
             "id": "car-at-the-gate-of-mountain-view-cemetery",
@@ -4289,7 +5047,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-at-the-gate-of-mountain-view-cemetery/5fea31e6",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    589
+                ]
+            }
         },
         {
             "id": "horse-car-of-the-broadway-and-piedmont-railroad",
@@ -4325,7 +5095,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "horse-car-of-the-broadway-and-piedmont-railroad/ced38877",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    695
+                ]
+            }
         },
         {
             "id": "steam-engine-on-telegraph-avenue-at-temescal-1887",
@@ -4361,7 +5143,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "steam-engine-on-telegraph-avenue-at-temescal-1887/4d79f856",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    998
+                ]
+            }
         },
         {
             "id": "open-car-of-the-oakland-temescal-and-berkeley",
@@ -4389,7 +5183,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "open-car-of-the-oakland-temescal-and-berkeley/123bb8d5",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    693
+                ]
+            }
         },
         {
             "id": "car-2-of-the-oakland-san-leandro",
@@ -4417,7 +5223,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-2-of-the-oakland-san-leandro/c72bd1a5",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    683
+                ]
+            }
         },
         {
             "id": "oakland-traction-car-48-for-san-pablo-avenue",
@@ -4445,7 +5263,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "oakland-traction-car-48-for-san-pablo-avenue/d0a90bec",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    731
+                ]
+            }
         },
         {
             "id": "cable-cars-in-downtown-oakland",
@@ -4479,7 +5309,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "cable-cars-in-downtown-oakland/aed69533",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    683
+                ]
+            }
         },
         {
             "id": "car-outside-the-piedmont-baths",
@@ -4507,7 +5349,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-outside-the-piedmont-baths/d8bdf599",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    683
+                ]
+            }
         },
         {
             "id": "special-car-267-at-a-tile-roofed-entrance",
@@ -4535,7 +5389,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "special-car-267-at-a-tile-roofed-entrance/2ddacea2",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "changing-cars-at-poplar-junction",
@@ -4568,7 +5434,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "changing-cars-at-poplar-junction/299094a1",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    731
+                ]
+            }
         },
         {
             "id": "oakland-traction-motor-1001-with-rock-cars",
@@ -4596,7 +5474,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "oakland-traction-motor-1001-with-rock-cars/c2e5f3e4",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    683
+                ]
+            }
         },
         {
             "id": "car-720-below-a-north-cragmont-billboard",
@@ -4630,7 +5520,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-720-below-a-north-cragmont-billboard/dfb937e6",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "piedmont-car-942-beside-the-h-c-capwell",
@@ -4664,7 +5566,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "piedmont-car-942-beside-the-h-c-capwell/eae91169",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "streetcars-at-the-flatiron-corner-of-broadway-oakland",
@@ -4717,7 +5631,19 @@
             ],
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "streetcars-at-the-flatiron-corner-of-broadway-oakland/953362b4",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    724
+                ]
+            }
         },
         {
             "id": "car-967-on-route-18",
@@ -4745,7 +5671,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-967-on-route-18/40279aa5",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "car-529-of-the-east-bay-transit-company",
@@ -4773,7 +5711,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-529-of-the-east-bay-transit-company/085867e4",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    800
+                ]
+            }
         },
         {
             "id": "car-980-signed-for-the-cemetery-at-night",
@@ -4801,7 +5751,18 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-980-signed-for-the-cemetery-at-night/89059b28",
+                "widths": [
+                    480,
+                    819
+                ],
+                "pixels": [
+                    819,
+                    1024
+                ]
+            }
         },
         {
             "id": "worn-double-track-in-a-neighbourhood-street",
@@ -4829,7 +5790,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "worn-double-track-in-a-neighbourhood-street/7468bf6c",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    801
+                ]
+            }
         },
         {
             "id": "car-house-entrance-under-a-web-of-wire",
@@ -4857,7 +5830,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-house-entrance-under-a-web-of-wire/d8f0357f",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    628
+                ]
+            }
         },
         {
             "id": "alcatraz-local-train-loading-in-the-street",
@@ -4885,7 +5870,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "alcatraz-local-train-loading-in-the-street/5292547f",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    595
+                ]
+            }
         },
         {
             "id": "piedmont-train-led-by-car-547",
@@ -4913,7 +5910,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "piedmont-train-led-by-car-547/b8363c16",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    575
+                ]
+            }
         },
         {
             "id": "car-271-at-rose-street-station-on-line",
@@ -4947,7 +5956,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "car-271-at-rose-street-station-on-line/90f8320a",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    557
+                ]
+            }
         },
         {
             "id": "a-train-in-a-downtown-street",
@@ -4981,7 +6002,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "a-train-in-a-downtown-street/e033e31c",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    724
+                ]
+            }
         },
         {
             "id": "a-train-unit-165-at-night",
@@ -5009,7 +6042,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "a-train-unit-165-at-night/3631b462",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    683
+                ]
+            }
         },
         {
             "id": "motorman-of-an-a-train-bound-for-san",
@@ -5036,7 +6081,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "motorman-of-an-a-train-bound-for-san/7094d49e",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    1986,
+                    2666
+                ]
+            }
         },
         {
             "id": "unit-187-set-aside-for-a-railroad-museum",
@@ -5064,7 +6121,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "unit-187-set-aside-for-a-railroad-museum/4db5c80d",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "yard-full-of-electric-cars-from-above",
@@ -5092,7 +6161,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "yard-full-of-electric-cars-from-above/f6271ff7",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    731
+                ]
+            }
         },
         {
             "id": "train-yard-with-overhead-wire-gantries-and-shops",
@@ -5120,7 +6201,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "train-yard-with-overhead-wire-gantries-and-shops/951ab115",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    796
+                ]
+            }
         },
         {
             "id": "key-system-train-crossing-the-bay-bridge",
@@ -5153,7 +6246,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "key-system-train-crossing-the-bay-bridge/e4504eda",
+                "widths": [
+                    480,
+                    960,
+                    1920
+                ],
+                "pixels": [
+                    5574,
+                    4277
+                ]
+            }
         },
         {
             "id": "train-and-crew-on-the-bay-bridge-railway",
@@ -5186,7 +6291,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "train-and-crew-on-the-bay-bridge-railway/401f1bac",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "train-shed-of-the-san-francisco-oakland-san",
@@ -5219,7 +6336,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "train-shed-of-the-san-francisco-oakland-san/7f4572a9",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "flag-draped-train-at-the-pier-with-two",
@@ -5252,7 +6381,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "flag-draped-train-at-the-pier-with-two/0623e05f",
+                "widths": [
+                    480,
+                    960,
+                    1023
+                ],
+                "pixels": [
+                    1023,
+                    731
+                ]
+            }
         },
         {
             "id": "the-pier-with-the-bay-bridge-going-up",
@@ -5285,7 +6426,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "the-pier-with-the-bay-bridge-going-up/929d9ce7",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    396
+                ]
+            }
         },
         {
             "id": "key-system-pier-terminal-from-the-air",
@@ -5318,7 +6471,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "key-system-pier-terminal-from-the-air/ae9f71e3",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "shipyard-railway-train-at-a-plank-platform",
@@ -5346,7 +6511,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "shipyard-railway-train-at-a-plank-platform/64c71ffe",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    819
+                ]
+            }
         },
         {
             "id": "two-car-train-of-old-elevated-cars-passing",
@@ -5374,7 +6551,19 @@
             },
             "systems": [
                 "key-system"
-            ]
+            ],
+            "image": {
+                "path": "two-car-train-of-old-elevated-cars-passing/84d24572",
+                "widths": [
+                    480,
+                    960,
+                    1024
+                ],
+                "pixels": [
+                    1024,
+                    683
+                ]
+            }
         }
     ]
 }

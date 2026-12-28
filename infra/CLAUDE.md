@@ -4,6 +4,7 @@ OpenTofu config for the campaign's Cloudflare account, EastBayTrams, which holds
 
 ## What it manages
 
+- The two R2 buckets of the old photographs, in `photos.tf`, and the public address of one of them, `photos.eastbaytrams.org`. Attaching that address has Cloudflare make its DNS record and certificate, so no record for it is in `eastbaytrams.tf`. `photos/CLAUDE.md` says what the buckets hold.
 - The DNS records of `eastbaytrams.org`, in `eastbaytrams.tf`. Add a record to `local.eastbaytrams_records`.
 - The zone's transport settings, in the same file: plain HTTP redirects to HTTPS, TLS below 1.2 is refused, and every answer carries a `Strict-Transport-Security` header, which has browsers use HTTPS for the domain and its subdomains for six months. So every name added under the domain must answer over HTTPS.
 - DNSSEC, in the same file: the zone's answers are signed, and Cloudflare Registrar gives the registry the key. Never turn it off casually: while the registry still publishes the key, an unsigned zone fails to resolve.
@@ -43,6 +44,6 @@ A run killed mid-way leaves its lock behind. Remove it with the id the refusal p
 These are made by hand in the Cloudflare dashboard, since the config cannot create what it needs in order to run.
 
 1. **The `opentofu-state` R2 bucket**, which needs R2 turned on for the account.
-2. **The account API token**, made under Manage Account, Account API Tokens, not under the user's profile, since the script verifies it as an account token. Its permissions: DNS Write, Dynamic URL Redirects Write and Zone Settings Write on the account's zones, and Workers R2 Storage Write on the account, which the state needs. It goes in `infra/.env` as `CLOUDFLARE_TERRAFORM_API_TOKEN`; `.env.example` shows the form. A resource of a new kind needs its permission added to the token.
+2. **The account API token**, made under Manage Account, Account API Tokens, not under the user's profile, since the script verifies it as an account token. Its permissions: DNS Write, Dynamic URL Redirects Write and Zone Settings Write on the account's zones, and Workers R2 Storage Write on the account, which the state needs and the photographs' buckets use. It goes in `infra/.env` as `CLOUDFLARE_TERRAFORM_API_TOKEN`; `.env.example` shows the form. A resource of a new kind needs its permission added to the token.
 
 Then `infra/tofu.sh init`, once per checkout.
