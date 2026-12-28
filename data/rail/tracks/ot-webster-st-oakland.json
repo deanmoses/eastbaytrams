@@ -6,7 +6,8 @@
     "from": "8th St",
     "to": "the Webster Street bridge",
     "basis": {
-        "claims": ["gibbs-hill-1911/webster-st", "terminal-railways-1916/webster-st"]
+        "claims": ["gibbs-hill-1911/webster-st", "terminal-railways-1916/webster-st"],
+        "reasoning": "Both the 1911 map and the 1916 map letter Webster Street on the line. Its north end downtown is not clear on them and is put at 8th Street."
     },
     "owners": [
         {
@@ -51,6 +52,7 @@
     "goes on": [
         {
             "at": "the Webster Street bridge",
+            "where": "Over the estuary by the Webster Street bridge, which no record holds, to Webster Street in Alameda.",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }

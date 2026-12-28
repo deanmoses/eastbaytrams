@@ -5,7 +5,12 @@
     "from": "Curtis St",
     "to": "Franklin St",
     "basis": {
-        "claims": ["san-francisco-call/20th-st"]
+        "claims": [
+            "san-francisco-call/20th-st",
+            "san-francisco-call/1912-03-12-two-tracks-from-franklin-to-market",
+            "san-francisco-call/1912-03-12-twentieth-street-division"
+        ],
+        "reasoning": "The San Francisco Call of 12 March 1912 has two single tracks side by side between Market Street and Franklin Street. This is the one on 20th Street, from Curtis Street to Franklin Street. East of San Pablo Avenue today's 20th Street is Thomas L. Berkley Way."
     },
     "owners": [
         {
@@ -47,6 +52,7 @@
     "goes on": [
         {
             "at": "Curtis St",
+            "where": "Across private property to 18th and Market streets, about 200 m, where no street runs today.",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }

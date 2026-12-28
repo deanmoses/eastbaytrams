@@ -5,7 +5,12 @@
     "from": "22nd St",
     "to": "14th St",
     "basis": {
-        "claims": ["san-francisco-call/franklin-st"]
+        "claims": [
+            "san-francisco-call/franklin-st",
+            "san-francisco-call/1912-03-12-twenty-first-street-line",
+            "san-francisco-call/1912-03-12-twentieth-street-division"
+        ],
+        "reasoning": "The San Francisco Call of 12 March 1912 names Franklin Street north of 20th Street, where its two tracks came together. Franklin Street then carried the line south to the station at 14th Street; the blocks south of 20th Street are inferred."
     },
     "owners": [
         {
@@ -47,6 +52,7 @@
     "goes on": [
         {
             "at": "14th St",
+            "where": "To Webster Street, by a way that was not found.",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }

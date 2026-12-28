@@ -6,7 +6,12 @@
     "from": "Lincoln Ave",
     "to": "Central Ave",
     "basis": {
-        "claims": ["san-francisco-call/8th-st"]
+        "claims": [
+            "san-francisco-call/8th-st",
+            "san-francisco-call/1911-10-08-crosstown-line-in-eighth-street",
+            "san-francisco-call/1913-07-25-crosstown-route"
+        ],
+        "reasoning": "The San Francisco Call of 8 October 1911 has the company completing its crosstown line in Eighth Street, to give electric service between Alameda and 14th and Franklin streets in Oakland, with a curve at the south-west corner of Eighth Street and Lincoln Avenue. The route it printed on 25 July 1913 for the tram goes from Mastick junction up Lincoln Avenue to Lincoln Junction and comes back by Encinal Avenue and Eighth Street. So Eighth Street is read, and its ends are inferred: the north at Lincoln Avenue, from the curve, and the south at the Encinal Avenue line, which is held on Central Avenue there. Whether this track stayed in use after 1923 is not known."
     },
     "owners": [
         {
@@ -19,12 +24,14 @@
     "goes on": [
         {
             "at": "Lincoln Ave",
+            "where": "On to the track of the Lincoln Avenue train line, toward Mastick junction and the bridge to Oakland.",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }
         },
         {
             "at": "Central Ave",
+            "where": "On to the track of the Encinal Avenue train line, round Alameda.",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }

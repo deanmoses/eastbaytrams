@@ -6,7 +6,7 @@
     "to": "Webster St",
     "basis": {
         "claims": ["bridge-report-1927/central-ave-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies."
+        "reasoning": "The street is the one that fits where the line lies. West of about Sherman Street the Encinal Avenue line shifts a block to Central Avenue; where it shifts was not made out."
     },
     "owners": [
         {
@@ -55,12 +55,14 @@
     "goes on": [
         {
             "at": "Sherman St",
+            "where": "East to the track on Encinal Avenue, by a shift of a block that was not made out.",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }
         },
         {
             "at": "Webster St",
+            "where": "On to the Alameda pier, by a way that was not made out.",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }

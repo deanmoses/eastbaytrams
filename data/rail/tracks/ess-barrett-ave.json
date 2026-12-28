@@ -5,7 +5,8 @@
     "from": "6th St",
     "to": "8th St",
     "basis": {
-        "claims": ["el-cerrito-chronology/barrett-ave"]
+        "claims": ["el-cerrito-chronology/barrett-ave"],
+        "reasoning": "The El Cerrito chronology has the line opened in January 1905 from 6th and Macdonald by 6th Street, Barrett Avenue and 8th Street to about Lincoln Avenue, in North Richmond. It gives the streets in words and was not checked against a map of the time."
     },
     "owners": [
         {

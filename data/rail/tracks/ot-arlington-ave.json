@@ -5,7 +5,8 @@
     "from": "Marin Ave",
     "to": "Amherst Ave",
     "basis": {
-        "claims": ["terminal-railways-1916/arlington-ave"]
+        "claims": ["terminal-railways-1916/arlington-ave"],
+        "reasoning": "The 1916 map marks the end of track on Arlington Avenue near Amherst."
     },
     "owners": [
         {

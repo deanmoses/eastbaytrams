@@ -5,7 +5,8 @@
     "from": "Telegraph Ave",
     "to": "Franklin St",
     "basis": {
-        "claims": ["san-francisco-call/22nd-st"]
+        "claims": ["san-francisco-call/22nd-st", "san-francisco-call/1912-03-12-twenty-first-street-line"],
+        "reasoning": "The San Francisco Call of 12 March 1912 has the Twenty-first Street track run on 22nd Street between Telegraph Avenue and Franklin Street."
     },
     "owners": [
         {

@@ -5,7 +5,8 @@
     "from": "5th Ave",
     "to": "East 8th Street's west end",
     "basis": {
-        "claims": ["oakland-tribune/e-8th-st"]
+        "claims": ["oakland-tribune/e-8th-st", "oakland-tribune/1931-02-20-fifth-avenue-and-east-eighth-street-line"],
+        "reasoning": "The Oakland Tribune of 20 February 1931 has the company giving up a Fifth Avenue and East Eighth Street line that ran from a street the OCR reads as Franklin to East Fourteenth Street. The track is held from 5th Avenue west to where today's street ends, by the channel from Lake Merritt, a block short of Fallon Street. Its real west end is not settled: Franklin is a street downtown, and the word may be Fallon; the scan was not read."
     },
     "owners": [
         {
@@ -37,6 +38,7 @@
     "goes on": [
         {
             "at": "East 8th Street's west end",
+            "where": "Toward downtown Oakland, by a way that is not known.",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }

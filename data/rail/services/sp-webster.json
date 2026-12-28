@@ -103,6 +103,13 @@
                             }
                         }
                     ],
+                    "basis": {
+                        "claims": [
+                            "san-francisco-call/1911-10-08-crosstown-line-in-eighth-street",
+                            "san-francisco-call/1913-07-25-crosstown-route"
+                        ],
+                        "reasoning": "Eighth Street in Alameda is a run of this service and not a service of its own because the source makes it one: the San Francisco Call calls it part of the company's crosstown line to 14th and Franklin streets, which is the service that ran on Webster Street. Only that service is known to have used it, and the only dates found for it are this service's."
+                    },
                     "goes on": [
                         {
                             "at": "Lincoln Ave",

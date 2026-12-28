@@ -8,9 +8,10 @@
         "claims": [
             "el-cerrito-chronology/carlson-blvd",
             "gibbs-hill-1911/carlson-blvd-unnamed",
-            "railroad-commission-volumes/carlson-blvd"
+            "railroad-commission-volumes/carlson-blvd",
+            "railroad-commission-volumes/1916-10-19-by-potrero-pullman-and-twenty-third"
         ],
-        "reasoning": "The street is the one that fits where the line lies."
+        "reasoning": "The street is the one that fits where the line lies. The El Cerrito chronology has the Pullman line opened on 10 April 1909 south from Macdonald Avenue on 23rd Street and Railroad Avenue, later Pullman Avenue and now Carlson Boulevard, to Potrero Avenue and Stege Junction, which it puts at San Pablo Avenue and Potrero Avenue. It gives the streets in words and was not checked against a map of the time. The 1911 map draws a line from the car barn by way of Pullman Avenue to San Pablo Avenue. A Railroad Commission decision of 19 October 1916 names the same way in words: a line on Potrero Avenue, then Pullman Avenue, then \"Twenty-third avenue\", which is taken to be 23rd Street. By that decision this was the way trams went between San Pablo Avenue and Richmond once the cars on San Pablo Avenue north of Potrero Avenue were suspended that day."
     },
     "owners": [
         {

@@ -5,7 +5,11 @@
     "from": "Hearst Ave",
     "to": "Regal Rd",
     "basis": {
-        "claims": ["terminal-railways-1916/euclid-ave"]
+        "claims": [
+            "terminal-railways-1916/euclid-ave",
+            "railroad-commission-volumes/1912-12-10-euclid-avenue-and-eunice-street"
+        ],
+        "reasoning": "The 1916 map marks the end of track at Regal Road. A Railroad Commission decision of 10 December 1912 has franchises of that year for track on parts of Euclid Avenue and Eunice Street; it does not say whether track was laid on Eunice Street, and no record holds it."
     },
     "owners": [
         {

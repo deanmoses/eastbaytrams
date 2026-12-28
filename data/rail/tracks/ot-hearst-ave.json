@@ -5,7 +5,8 @@
     "from": "Shattuck Ave",
     "to": "Euclid Ave",
     "basis": {
-        "claims": ["terminal-railways-1916/hearst-ave", "gibbs-hill-1911/hearst-ave"]
+        "claims": ["terminal-railways-1916/hearst-ave", "gibbs-hill-1911/hearst-ave"],
+        "reasoning": "The 1911 map brings the line along Hearst Avenue from Shattuck Avenue."
     },
     "owners": [
         {

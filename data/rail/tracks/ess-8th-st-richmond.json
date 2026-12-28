@@ -6,8 +6,12 @@
     "from": "Barrett Ave",
     "to": "Lincoln Ave",
     "basis": {
-        "claims": ["el-cerrito-chronology/8th-st", "railroad-commission-volumes/8th-st-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies."
+        "claims": [
+            "el-cerrito-chronology/8th-st",
+            "railroad-commission-volumes/8th-st-unnamed",
+            "railroad-commission-volumes/1913-04-11-switch-on-eighth-avenue"
+        ],
+        "reasoning": "The street is the one that fits where the line lies. The El Cerrito chronology has the line opened in January 1905 from 6th and Macdonald by 6th Street, Barrett Avenue and 8th Street to about Lincoln Avenue, in North Richmond. It gives the streets in words and was not checked against a map of the time. A Railroad Commission decision of 11 April 1913 has a temporary single-track switch on \"Eighth avenue\" in Richmond, in territory already served; that this is 8th Street on this line is inferred."
     },
     "owners": [
         {

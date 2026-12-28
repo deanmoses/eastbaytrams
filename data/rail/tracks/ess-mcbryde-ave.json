@@ -5,7 +5,12 @@
     "from": "San Pablo Ave",
     "to": "Alvarado Park",
     "basis": {
-        "claims": ["el-cerrito-chronology/mcbryde-ave", "railroad-commission-volumes/mcbryde-ave"]
+        "claims": [
+            "el-cerrito-chronology/mcbryde-ave",
+            "railroad-commission-volumes/mcbryde-ave",
+            "railroad-commission-volumes/1927-12-23-grand-canyon-line"
+        ],
+        "reasoning": "The El Cerrito chronology has the line opened in June 1909 north on San Pablo Avenue from Macdonald Avenue and east on Park Avenue, now McBryde Avenue, to Grand Canyon Park, now Alvarado Park. It gives the streets in words and was not checked against a map of the time. A Railroad Commission decision of 23 December 1927 gives the same streets in words: north along San Pablo Avenue from Macdonald Avenue to McBryde Avenue, then along McBryde Avenue to the city's north boundary and the end of track near Grand Canyon Park. The park end is a point put there by hand."
     },
     "owners": [
         {

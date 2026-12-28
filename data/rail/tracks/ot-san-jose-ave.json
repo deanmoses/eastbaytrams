@@ -5,7 +5,12 @@
     "from": "High St",
     "to": "Grand St",
     "basis": {
-        "claims": ["gibbs-hill-1911/san-jose-ave", "railroad-commission-volumes/san-jose-ave"]
+        "claims": [
+            "gibbs-hill-1911/san-jose-ave",
+            "railroad-commission-volumes/san-jose-ave",
+            "railroad-commission-volumes/1924-05-28-routes-in-alameda"
+        ],
+        "reasoning": "The 1911 map names San Jose Avenue on the line. It draws the line turning toward Santa Clara Avenue at the west end by a street it seems to name King Avenue, which was not made out, so the track is stopped at Grand Street. A Railroad Commission decision of 28 May 1924 has one route over San Antonio Avenue and San Jose Avenue. No record holds San Antonio Avenue: the cross street by which the line reached it from San Jose Avenue, and where it met Webster Street, were not found."
     },
     "owners": [
         {
@@ -37,6 +42,7 @@
     "goes on": [
         {
             "at": "Grand St",
+            "where": "Toward Santa Clara Avenue, by a street the 1911 map seems to name King Avenue, which was not made out.",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }

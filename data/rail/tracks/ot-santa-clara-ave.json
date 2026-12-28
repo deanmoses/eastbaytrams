@@ -5,7 +5,8 @@
     "from": "Webster St",
     "to": "High St",
     "basis": {
-        "claims": ["gibbs-hill-1911/santa-clara-ave", "railroad-commission-volumes/santa-clara-ave"]
+        "claims": ["gibbs-hill-1911/santa-clara-ave", "railroad-commission-volumes/santa-clara-ave"],
+        "reasoning": "The 1911 map names Santa Clara Avenue on the line. That the track ended at High Street, where the San Jose Avenue line is held from, is an assumption."
     },
     "owners": [
         {

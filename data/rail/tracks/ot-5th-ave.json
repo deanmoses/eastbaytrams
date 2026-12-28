@@ -5,7 +5,13 @@
     "from": "E 18th St",
     "to": "E 8th St",
     "basis": {
-        "claims": ["gibbs-hill-1911/5th-ave", "railroad-commission-volumes/5th-ave", "oakland-tribune/5th-ave"]
+        "claims": [
+            "gibbs-hill-1911/5th-ave",
+            "railroad-commission-volumes/5th-ave",
+            "oakland-tribune/5th-ave",
+            "oakland-tribune/1931-02-20-fifth-avenue-and-east-eighth-street-line"
+        ],
+        "reasoning": "The 1911 map letters 5th Avenue on a red line up from East 12th Street. A Railroad Commission decision of 16 June 1916 gave leave to abandon the double track on Fifth Avenue from just south of East 14th Street, today's International Boulevard, north-east along Fifth Avenue to where both tracks joined the East Eighteenth Street line. So the track ran on up 5th Avenue to East 18th Street, and from June 1916 it stopped at East 14th Street. The Oakland Tribune of 20 February 1931 has the company giving up a Fifth Avenue and East Eighth Street line that ran to East Fourteenth Street; that this is the track south of East 14th Street is inferred."
     },
     "stretches": [
         {

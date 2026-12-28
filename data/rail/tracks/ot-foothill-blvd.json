@@ -11,7 +11,8 @@
         {
             "between": ["5th Ave", "14th Ave"],
             "basis": {
-                "claims": ["gibbs-hill-1911/foothill-blvd"]
+                "claims": ["gibbs-hill-1911/foothill-blvd"],
+                "reasoning": "The 1911 map letters East 16th Street, today's Foothill Boulevard, on the line that carries on east from 5th Avenue. Where that line leaves East 16th Street is at a street the map letters 13th Avenue; the track is held to 14th Avenue, where the rest of it begins. A doubt: a Railroad Commission decision of 16 June 1916 has the Fifth Avenue track end at the East 18th Street line and says nothing of track on East 16th Street, so this stretch, which rests on the 1911 map's lettering alone, may be a misreading of the line on East 18th Street."
             }
         },
         {
@@ -65,8 +66,10 @@
     "goes on": [
         {
             "at": "55th Ave",
+            "where": "East to Fleming Avenue, by late 1926.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["railroad-commission-volumes/1926-sixteenth-street-line-to-fleming-avenue"],
+                "reasoning": "A Railroad Commission decision of late 1926 has the Sixteenth Street line, which once ended at 55th Avenue, extended to Fleming Avenue. No record holds that track yet."
             }
         }
     ]

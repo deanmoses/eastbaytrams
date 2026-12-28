@@ -5,8 +5,12 @@
     "from": "Curtis St",
     "to": "Telegraph Ave",
     "basis": {
-        "claims": ["san-francisco-call/21st-st"],
-        "reasoning": "The street is the one that fits where the line lies."
+        "claims": [
+            "san-francisco-call/21st-st",
+            "san-francisco-call/1912-03-12-two-tracks-from-franklin-to-market",
+            "san-francisco-call/1912-03-12-twenty-first-street-line"
+        ],
+        "reasoning": "The street is the one that fits where the line lies. The San Francisco Call of 12 March 1912 has two single tracks side by side between Market Street and Franklin Street. This is the other: on 21st Street from Curtis Street to San Pablo Avenue, then on Jones Street to Telegraph Avenue."
     },
     "stretches": [
         {
@@ -20,7 +24,7 @@
             "basis": {
                 "claims": ["san-francisco-call/21st-st"],
                 "inferred": true,
-                "reasoning": "The old network data marks this stretch as inferred from the source, not read off it."
+                "reasoning": "The old network data marks this stretch as inferred from the source, not read off it. The Call has Jones Street here. Jones Street is taken to be today's 21st Street between San Pablo Avenue and Telegraph Avenue, which is a guess."
             }
         }
     ],
@@ -95,6 +99,7 @@
     "goes on": [
         {
             "at": "Curtis St",
+            "where": "Across private property to 18th and Market streets, about 200 m, where no street runs today.",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }

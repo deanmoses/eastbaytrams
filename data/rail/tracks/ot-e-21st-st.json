@@ -5,7 +5,8 @@
     "from": "14th Ave",
     "to": "25th Ave",
     "basis": {
-        "claims": ["tundria-1932/e-21st-st", "gibbs-hill-1911/e-21st-st"]
+        "claims": ["tundria-1932/e-21st-st", "gibbs-hill-1911/e-21st-st"],
+        "reasoning": "The street is from the 1932 list. The 1911 map shows lines on the same pattern and names East 21st Street on one of them, but at its scale the numbered avenues could not be told apart, so the ends are the list's."
     },
     "owners": [
         {

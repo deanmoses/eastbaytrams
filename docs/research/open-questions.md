@@ -159,7 +159,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Bears on:** nothing drawn but `sp-18th`. `missing-lines.md` has the line.
 - **Known:** from the 16th Street station by 18th Street, then 20th Street or 21st and 22nd streets, Franklin Street, the station at 14th and Franklin streets, Webster Street and the Harrison Street bridge to Mastick junction in Alameda; then a loop by Lincoln Avenue, Encinal Avenue and Eighth Street. Trams from 1 August 1913, as announced, to the night of 26 December 1923.
 - **Looked,** on 27 December 2026: the Railroad Commission's printed volumes, which gave the ends; then the San Francisco Call of 1911 to 1913 and the Oakland Tribune of 26 December 1923 at the California Digital Newspaper Collection, which gave the streets.
-- **Still open:** where the two junctions were; the way from 14th and Franklin streets to Webster Street; the days the track between the stations and the tram service opened, as reports and not forecasts. The search that found these has 30 more items not read.
+- **Still open:** where the two junctions were; the way from 14th and Franklin streets to Webster Street; the days the track between the stations and the tram service opened, as reports and not forecasts. Not known either: whether Eighth Street's track in Alameda stayed in use after 1923. The search that found these has 30 more items not read.
 - **Found and not read,** at the California Digital Newspaper Collection, by the ids that open them there:
     - San Francisco Call: `SFC19110802.2.92.6`, "ELECTRIC CARS ON ALAMEDA MOLE RUN", 2 August 1911; `SFC19111213.2.116.4`, "Electric Railways Weld Cities Together", 13 December 1911; `SFC19111104.2.62.1`, 4 November 1911; `SFC19110624.2.60.1`, "BETTER CAR LINES BOOST REALTY", 24 June 1911.
     - Oakland Tribune pages on the end of the service and the move from Franklin Street to Webster Street: `OT19231010.1.17`, `OT19231015.1.15`, `OT19231028.1.40`, `OT19240828.1.15`, `OT19241012.1.31`, `OT19241014.1.5`, `OT19241015.1.28`.
@@ -236,6 +236,17 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** they were closed on 27 May 1931, by chicagorailfan, with the Commission's leave reported in the Electric Railway Journal. A table on Wikipedia has the line numbered 32 in 1929. No opening was found, so its place in the layer of about 1916 is an assumption.
 - **Looked,** on 27 December 2026: chicagorailfan's page, whose row is "57 40th Street 57 32 - OCSR 1892 5/27/31": one year, 1892, under the Oakland Consolidated Street Railway, with nothing to say whether it is horse or electric cars. The Railroad Commission's printed volumes stop in 1928.
 - **Would settle it:** Sappers; the Commission's decision of 1931.
+
+### Days and years the sources disagree on
+
+- **Bears on:** `key-4`, `key-6`, `key-10`, `key-11`, `key-12` and the Key Route's train lines.
+- **Known:** notes of the old network data gave a second day or year and did not say whose it is, so no claim holds these:
+    - Horse cars on Piedmont Avenue: the data has 1876, from History of Piedmont, and the note "1879 by other sources". chicagorailfan's table is one of them.
+    - Cable cars on Oakland Avenue: the data has 1 August 1890, and the note "17 or 20 August 1890 by other sources".
+    - The last trams of routes 7, 10, 11 and 12: the data has 20 June 1948, announced as the first day of buses, and the note "Other sources give 1, 26 and 27 June". History of Piedmont and chicagorailfan give some of these, and claims hold what the old notes report of them. A photograph's caption gives 26 June for Euclid Avenue; the note does not say whose photograph.
+    - The last trains of the Key System: the data has 20 April 1958, from Wikipedia, and the note "19 April 1958 by some sources". No source of the time was seen.
+- **Looked:** nowhere new. `line-dates-evidence.md` has a row for each source's day, and "Where these sources disagree" there sets them side by side.
+- **Would settle it:** the newspapers of the days themselves.
 
 ### Closings and openings not found
 

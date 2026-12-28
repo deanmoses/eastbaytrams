@@ -164,6 +164,9 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
     - Volume 2, page 192, decision of 11 February 1913, application 379, on Richmond's resolution 418 of 25 November 1912: "a single track switch, with its necessary poles and wires, over, along and upon certain portions of Standard avenue and a private right of way in the city of Richmond".
     - Volume 2, pages 600 to 601, decision of 11 April 1913, application 487, on Richmond's resolution 465 of 17 March 1913: "a temporary railroad single track switch, with its necessary poles and wires, over, along and upon a por- tion of Eighth avenue, in said city of Richmond".
     - Volume 2, page 911, decision of 7 April 1913, application 475: Richmond's ordinances 286 and 287, "both adopted on January 21, 1913", gave the right to "a single or double track street railroad, along and upon certain specified streets in the city of Richmond". The streets are not named. The ordinances themselves would name them.
+- **What the 1911 map draws and no record holds:** west of the Santa Fe tracks, the Macdonald Avenue line on to Point Richmond and round to a ferry or quarry the map names San Pablo; and shorter lines on B Street and Fourth Street. Their streets were not made out on the map. The lines it draws on Ohio Street and Sixth Street, and the one from the car barn by way of Pullman Avenue to San Pablo Avenue, are held from the El Cerrito chronology, which gives their streets in words.
+- **The Ohio Street line's two ends,** by the chronology: west from 3rd and Ohio to the main line on Ashland Avenue, now Garrard Boulevard, in January 1905, and in December 1905 east to 14th Street and south to Potrero Avenue. Only Ohio Avenue is held, as `ess-ohio-ave`: the link west and the line south were not placed on today's streets.
+- **The spur to East Shore Park,** by the chronology: built in spring 1916 south from Potrero Avenue beside 49th Street. No record holds it. The chronology has the Stege line of 1 April 1906, on Potrero Avenue from San Pablo Avenue to about 49th Street, as a shuttle that ended when the Pullman line opened in 1909.
 - **Not found:** how the Ohio Street line got from Ohio Street to the Point, the B Street and Fourth Street lines, the spur to East Shore Park, and the track beyond Standard Avenue to the ferry.
 
 ### Fifth Avenue in Oakland, north of East 14th Street
@@ -214,6 +217,7 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
     - Volume 1, pages 870 to 871, decision of 29 October 1912, application 268: "to construct at grade its line of double track street railroad across the track of the California Railway, at the intersection of Foot- hill boulevard with Courtland avenue", and "the former California Railway is one of the constituent eorporations forming San Franeisco-Oakland Terminal Rail- ways".
     - Volume 29, page 183: "The Sixteenth street car line of the Key System formerly terminated at Fifty-fifth avenue, but now extends to Fleming avenue".
 - **Not known:** how far the track ran on Courtland Avenue.
+- **Not checked:** which of today's streets was called Foothill Boulevard there in 1912. So the decision is not given as a reason for rails in today's Foothill Boulevard.
 
 ### Chestnut Street
 
@@ -235,6 +239,11 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
 - **The Dwight Way line ended at University Avenue and Sixth Street in 1923.** Volume 23, pages 100 to 101, decision 11674 of 16 February 1923: "from its present terminus at the southerly intersection of University avenue with Sixth street". An extension north on Sixth Street was asked for. Bears on `key-24`.
 - **Shattuck Avenue trams in 1927** ran with the Telegraph Avenue trams as far as 49th Street, and a short line called Alcatraz Avenue ran "between Alcatraz avenue and Water street". Volume 29, decision 17925. Water Street is beyond 1st Street, at the foot of Broadway.
 - **Key Route names in 1914:** the North Brae line, the Albany branch "which leaves the North Brae Key Route line a short distance above University avenue", the Twenty-second Street line and the Twelfth Street line "as far as Mel- rose". Volume 5, pages 560 to 561. The data holds no Albany branch and no Twelfth Street line.
+- **What the maps draw and no record holds,** from the notes of the first reading. Each was left out because its streets could not be made out:
+    - On the 1911 map: a loop at the north end of the Shattuck Avenue tram line in Berkeley; a short spur north from the car barn in Elmhurst; the California Railway from the shore up to Leona Heights, east of 38th Avenue; a jog of about a block in the Ashby Avenue line near College Avenue.
+    - On the 1916 map: a branch north of Marin Avenue to an end of track three blocks past Solano Avenue, on The Alameda or Colusa Avenue; the Hopkins Street track in Berkeley going on dotted from McGee Avenue to the Sacramento Street line, which was taken for planned or lifted track; the west end of the Hopkins Street track in Oakland, which curves down by East 37th Street, by the second reading.
+    - On the 1927 map: the Ellsworth Street line carried on a few blocks south of Ashby Avenue and across to Adeline Street.
+    - Of the Key Route: the Sacramento Street line's way across to Adeline Street south of Alcatraz Avenue, and a branch to Westbrae.
 - **Fruitvale Avenue** ended at Hopkins Street in 1925: "the rail line on Fruitvale avenue should be" extended "north of Hopkins street". Volume 26, decision 15290. This agrees with `key-22`.
 
 ### Downtown Oakland in 1925

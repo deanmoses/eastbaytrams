@@ -8,9 +8,10 @@
         "claims": [
             "bridge-report-1927/shattuck-ave-unnamed",
             "railroad-commission-volumes/shattuck-ave",
-            "sanborn-berkeley-1911/shattuck-ave"
+            "sanborn-berkeley-1911/shattuck-ave",
+            "railroad-commission-volumes/decision-15634-station-grounds-between"
         ],
-        "reasoning": "The street is the one that fits where the line lies."
+        "reasoning": "The street is the one that fits where the line lies. Between University Avenue and Center Street the Southern Pacific's two tracks were on the west side of its station grounds, the block in the middle of Shattuck Avenue, by a Railroad Commission decision of 1925 and the Sanborn map of 1911; the Key Route's trains and, it is inferred, the trams were on the east side."
     },
     "owners": [
         {

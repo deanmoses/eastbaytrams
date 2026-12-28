@@ -5,7 +5,7 @@
     "from": "Shattuck Ave",
     "to": "Henry St",
     "basis": {
-        "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+        "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side. Shattuck Avenue and Henry Street do not meet: this block between them is put in so that the line leaves Shattuck Avenue where the 1927 map seems to show it."
     },
     "owners": [
         {
