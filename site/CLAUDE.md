@@ -115,7 +115,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 - **Never link to a development page** from a page a visitor sees. The sitemap leaves out everything under `/dev`.
 - **`/dev`** is the index of the development pages, where the owner starts. Its list is written by hand in `src/routes/dev/+page.svelte`, with a line on what each page shows, so a new development page needs a line there.
 - **`/dev/type`** is a specimen of `src/style.css`. Look at it after changing that file.
-- **`/dev/suspects`** shows where the old network's data needs a second look. A suspect is fixed in `maps/network/`, never here, and not every suspect is a fault: a hill street winds. `src/lib/map/suspects.test.ts` holds the real file to `maps/network/suspects-accepted.json`, so a push of map data with a new shape fault is refused: mend the fault there, or list it with a reason.
+- **`/dev/quality`** shows where the old network's data is weak. `src/lib/rail/quality.ts` works every line of it out from the records, the claims and the built map file as the page is built, so never write a weak spot into the page: a new kind goes in that file, with a case in its test. It also shows the two lists of faults let stand, `maps/network/suspects-accepted.json` and `data/legs-accepted.json`, with their reasons. A shape suspect is fixed in `maps/network/`, never here, and not every suspect is a fault: a hill street winds. `src/lib/map/suspects.test.ts` holds the real file to `maps/network/suspects-accepted.json`, so a push of map data with a new shape fault is refused: mend the fault there, or list it with a reason.
 
 ## The network map
 

@@ -7,8 +7,19 @@ shows. A development page itself: the build leaves it out.
     import { resolve } from '$app/paths';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
 
-    // The history pages, in the order docs/history-pages.md plans them, then the pages that show the map and the type.
+    // The weak spots of the data first, then the history pages, in the order docs/history-pages.md plans them, then
+    // the pages that show the map and the type.
     const groups = [
+        {
+            title: 'The data',
+            pages: [
+                {
+                    href: resolve('/dev/quality'),
+                    name: 'Data quality',
+                    shows: 'Where the old network\u{2019}s data is weak, worked out from the records: what is a guess, what is missing, what has no date, what a source disputes, and where a line\u{2019}s shape looks wrong.',
+                },
+            ],
+        },
         {
             title: 'History pages',
             pages: [
@@ -46,11 +57,6 @@ shows. A development page itself: the build leaves it out.
                     href: resolve('/dev/front-map'),
                     name: 'Front map',
                     shows: 'The candidate for the front page: the map showing one line at a time with a card of its facts, every line and town a link.',
-                },
-                {
-                    href: resolve('/dev/suspects'),
-                    name: 'Suspects',
-                    shows: 'Where the old network\u{2019}s data needs a second look: shapes that look wrong, and lines that rest on a guess.',
                 },
                 {
                     href: resolve('/dev/base'),

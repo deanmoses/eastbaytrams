@@ -16,6 +16,21 @@ declare module '#maps/labels*.json' {
     export default value;
 }
 
+declare module '#maps/suspects-accepted.json' {
+    import type { Fault } from '#lib/map/suspects.ts';
+    import type { Point } from '#lib/map/types.ts';
+
+    /** A shape fault of the built map file that is known and let stand. */
+    const value: { fault: Fault; at: Point; reason: string }[];
+    export default value;
+}
+
+declare module '#data/legs-accepted.json' {
+    /** A corner where a record does not fit today's streets, known and let stand: two streets, or a name on a track. */
+    const value: { fault: string; streets?: [string, string]; track?: string; name?: string; reason: string }[];
+    export default value;
+}
+
 declare module '#buses/overlaps.json' {
     import type { Overlaps } from '#lib/routes/types.ts';
 
