@@ -10,6 +10,7 @@ Dates for the old East Bay network: the Key System's tram routes of 1932, the tr
 - **A news item printed before the day is an announcement.** Most 1948 dates are of that kind.
 - **Last cars and first buses differ by a day.** Cars made their last runs on a Saturday evening and buses began on the Sunday. Sources that disagree by one day usually mean the same event.
 - **Old newspapers were read as OCR text.** A digit can be wrong. The rows say where that matters.
+- **The texts that were read are kept in `reference/research-sources/`,** which git ignores, so the folder may be missing. Its `README.md` says what is where. Everything in it can be fetched again from the addresses given here.
 - **Street names in this file are those the source uses,** which are mostly the names of the time. `street-names.md` gives today's.
 
 ## Sources that carry most of the weight

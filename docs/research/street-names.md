@@ -7,6 +7,7 @@ For every street named in `maps/network/network.json`, in its `routes` and `trac
 - **Most years are brackets, not dates.** Few renamings have an ordinance that can be read online. Most years here come from city directories of the time: the edition where an old name is last used and the edition where the new one first appears. "Between the 1926 and 1927 directories" means that. A directory was compiled some months before the year on its cover and old names linger, so read a bracket as "about".
 - **Two kinds of directory evidence.** A street guide's own cross-reference, such as "MASON, changed to Ashby av", is firm. A count of how often each name appears in residents' addresses, edition by edition, is rougher.
 - **Everything was read as OCR text,** the text the Internet Archive serves for each scan, not the page images. The spelling of a minor name may be an OCR error.
+- **The texts that were read are kept in `reference/research-sources/`,** which git ignores, so the folder may be missing. Its `README.md` says what is where. Everything in it can be fetched again from the addresses given here.
 - **Strength:** `period` is a document of the time: a directory, a newspaper, an ordinance, a dated map. `secondary` is a library, historical society or book. `web` is a wiki or an enthusiast's page. "(not seen)" marks a source that a page cites and that was not itself read.
 - **A row is one old name on one stretch.** A street with several old names has several rows. "Today's name" is the name the data uses.
 
