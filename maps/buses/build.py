@@ -10,8 +10,9 @@ stretches of street they share and what kind of service it is. A line no bus fol
 with an empty list.
 
 How a bus is matched: every old line is cut into short pieces. A piece is followed by a bus route if
-the bus's path passes within NEAR metres of it, heading within TURN degrees of the same way. So a bus
-that only crosses the line does not count. CLAUDE.md in this folder gives each threshold and why.
+the bus's path passes within NEAR metres to one side of it, heading within TURN degrees of the same way. So
+a bus that only crosses the line does not count, and a stretch ends where the bus turns off. CLAUDE.md in
+this folder gives each threshold and why.
 
 Uses only the Python standard library.
 """
@@ -48,7 +49,10 @@ TURN = 30
 BREAK = 40
 # A followed stretch shorter than this is dropped, in metres, so a bus that turns onto the line's street
 # for a block is not a match. Stretches that meet at a corner of the line count as one.
-SHORTEST = 300
+SHORTEST = 270
+# A stretch shorter than this at the end of a run is dropped first, in metres: it is a bus that goes straight
+# on where another street of the line forks off at a narrow angle, and stays within NEAR of the fork's start.
+STUB = 50
 # A stretch is followed both ways if the bus runs each way along at least this share of it. Otherwise the
 # bus uses the street in one direction only, as on one street of a one-way pair.
 BOTH_WAYS = 0.5
@@ -130,12 +134,16 @@ def same_way(a, b):
     return abs((a - b + 180) % 360 - 180) < 90
 
 
-def to_segment(px, py, ax, ay, bx, by):
-    """The distance from a point to a segment."""
+def beside(px, py, ax, ay, bx, by):
+    """The distance from a point to a segment, or None if the point is not beside it but beyond one of its ends.
+
+    So a piece of an old line past the corner where a bus turns off is not near the bus, however close the
+    corner is.
+    """
     dx, dy = bx - ax, by - ay
     span = dx * dx + dy * dy
-    t = 0 if not span else max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / span))
-    return math.hypot(px - ax - t * dx, py - ay - t * dy)
+    t = ((px - ax) * dx + (py - ay) * dy) / span
+    return abs((px - ax) * dy - (py - ay) * dx) / math.sqrt(span) if 0 <= t <= 1 else None
 
 
 def table(operator, name):
@@ -380,13 +388,33 @@ def follow(lines, routes, shapes):
             for i, piece in enumerate(street["pieces"]):
                 for number, ax, ay, bx, by, way in grid.near(piece.x, piece.y):
                     side = 1 if same_way(way, piece.bearing) else 2
-                    if (
-                        not followed[number][i] & side
-                        and apart(way, piece.bearing) <= TURN
-                        and to_segment(piece.x, piece.y, ax, ay, bx, by) <= NEAR
-                    ):
+                    if followed[number][i] & side or apart(way, piece.bearing) > TURN:
+                        continue
+                    off = beside(piece.x, piece.y, ax, ay, bx, by)
+                    if off is not None and off <= NEAR:
                         followed[number][i] |= side
+            # The foot of a piece can fall between two segments of a path on the outside of a bend, so close
+            # short breaks in each direction by itself. Otherwise a street followed both ways reads as one way.
+            for flags in followed.values():
+                for side in (1, 2):
+                    close(flags, street["pieces"], side)
             street["followed"] = dict(followed)
+
+
+def close(flags, pieces, side):
+    """Set a direction on the pieces of each break of BREAK or less between two pieces that have it."""
+    i = 0
+    while i < len(flags):
+        if flags[i] & side:
+            i += 1
+            continue
+        j = i
+        while j < len(flags) and not flags[j] & side:
+            j += 1
+        if 0 < i and j < len(flags) and sum(p.length for p in pieces[i:j]) <= BREAK:
+            for k in range(i, j):
+                flags[k] |= side
+        i = j
 
 
 def stretches(line, number):
@@ -427,6 +455,25 @@ def stretches(line, number):
         s, i, j = stretch
         return sum(p.length for p in line["streets"][s]["pieces"][i : j + 1])
 
+    def meets(a, b):
+        return found[a][0] != found[b][0] and any(
+            math.dist(p, q) <= MEET + STEP for p in ends(found[a]) for q in ends(found[b])
+        )
+
+    # A stub goes, unless it is a short street in the middle of a run: one that meets a stretch at each end.
+    def stub(k):
+        if length(found[k]) >= STUB:
+            return False
+        first, last = (
+            {m for m in range(len(found)) if m != k and found[m][0] != found[k][0] and reaches(p, found[m])}
+            for p in ends(found[k])
+        )
+        return not any(m != n for m in first for n in last)
+
+    def reaches(point, stretch):
+        return any(math.dist(point, q) <= MEET + STEP for q in ends(stretch))
+
+    found = [stretch for k, stretch in enumerate(found) if not stub(k)]
     group = list(range(len(found)))
 
     def top(k):
@@ -436,9 +483,7 @@ def stretches(line, number):
 
     for a in range(len(found)):
         for b in range(a + 1, len(found)):
-            if found[a][0] != found[b][0] and any(
-                math.dist(p, q) <= MEET + STEP for p in ends(found[a]) for q in ends(found[b])
-            ):
+            if meets(a, b):
                 group[top(a)] = top(b)
     total = Counter()
     for k, stretch in enumerate(found):
@@ -662,6 +707,7 @@ def write(lines, routes):
             "turn, degrees": TURN,
             "break closed, metres": BREAK,
             "shortest stretch, metres": SHORTEST,
+            "stub dropped, metres": STUB,
             "both ways, share of stretch": BOTH_WAYS,
             "all-day, midday weekday trips": ALL_DAY_TRIPS,
         },
