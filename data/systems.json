@@ -44,7 +44,7 @@
                 },
                 {
                     "date": "1939-01-15",
-                    "what": "The trains began running over the Bay Bridge to San Francisco.",
+                    "what": "The trains began running over the Bay Bridge to San Francisco, and the ferries from the pier ended.",
                     "source": {
                         "title": "Southern Pacific Bulletin, February 1939",
                         "url": "https://archive.org/details/cscrm_002127"
@@ -81,6 +81,7 @@
                 "The old network was several companies' lines, and most of them were joined in the Key System. Francis \"Borax\" Smith's network of lines in time stretched from Richmond to San Leandro, and the line through San Leandro ran on to Hayward from 1892 until March 10, 1935.",
                 "The trams came with the land. Smith and his partner Frank Havens bought about 13,000 acres, more than 20 square miles, through the Realty Syndicate, and the trams and trains were laid out to serve the neighborhoods to be built on it. By 1912, more than 50,000 house lots had been made close to tram routes in Oakland. The lines brought shopping streets too: Grand Lake, Rockridge, Piedmont Avenue, and stretches of San Pablo Avenue and of East 14th Street, now International Boulevard.",
                 "The company changed its name as it grew. It was the San Francisco, Oakland and San Jose Railway from 1902, the San Francisco-Oakland Terminal Railways from 1912, the Key System Transit Company after a bankruptcy in December 1923, and the Key System from 1938.",
+                "The train lines across the bay were given letters. The Berkeley line became the F, the Piedmont line the C, the Claremont line the E, the Sacramento Street line the H and the 22nd Street line the B. The A, along 12th Street in Oakland, and the G, a shuttle at Westbrae, are not among the lines drawn.",
                 "At their peak in the 1920s, the Key System and the East Bay's other tram companies carried more than 100 million passengers a year.",
                 "From January 1943 to September 1945 the Key System's Shipyard Railway carried workers between Oakland and the Kaiser shipyards in Richmond.",
                 "The trams were dark green and cream at first, and later orange. The trains that crossed the bay were orange with a silver top. Green and yellow came last, from National City Lines, which repainted the fleet after buying the system.",
@@ -89,6 +90,7 @@
             "uncertain": [
                 "The last day of the trams is given as November 27, 1948 by one source and November 28 by another.",
                 "The last day of the trains is given as April 19 or April 20, 1958. No report of the time was found.",
+                "When the train lines were given their letters is not settled. One written list of the routes has the letters adopted in November 1934. Wikipedia has them adopted in 1939, when the trains began to cross the Bay Bridge. A news item of March 1939 uses the letters.",
                 "The numbered tram routes come from one written list of them, which names no sources of its own.",
                 "Three tram lines are known by name and date and are not drawn, because no source read gives their streets: 90th Avenue, the San Lorenzo branch, and East 8th Street and 5th Avenue.",
                 "The trains' line along 12th Street in Oakland is not among the lines drawn, and when it opened was not found."
@@ -109,6 +111,14 @@
                 {
                     "title": "Transit Times, September 1960",
                     "url": "https://www.actransit.org/sites/default/files/2020-08/03-05.pdf"
+                },
+                {
+                    "title": "tundria.com, \"San Francisco 1932\"",
+                    "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml"
+                },
+                {
+                    "title": "The Western Railroader, March 1939",
+                    "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1939-03_2_5"
                 }
             ]
         },
@@ -155,6 +165,14 @@
                     }
                 },
                 {
+                    "date": "1938-12-01",
+                    "what": "The Interurban Electric Railway took over the running of the Southern Pacific's East Bay trains.",
+                    "source": {
+                        "title": "The Western Railroader, May 1956, \"The Big Red Cars\"",
+                        "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1956-05_19_7"
+                    }
+                },
+                {
                     "date": "1939-01-15",
                     "what": "The trains began running over the Bay Bridge to San Francisco.",
                     "source": {
@@ -182,15 +200,17 @@
             ],
             "history": [
                 "Several of the lines were steam railroads first: Seventh Street in Oakland from the 1860s, Lincoln Avenue in Alameda from 1864, Shattuck Avenue in Berkeley from August 16, 1876, and Encinal Avenue in Alameda from June 1, 1878.",
-                "Electric trains took them over between June 1911 and March 1912. The lines on California Street, Ninth Street and Ellsworth Street in Berkeley and on 18th Street in Oakland were built new for the electric trains.",
-                "The Key System's trains took over some of the track. They ran on the California Street line from March 1933, on the Shattuck Avenue line to Hopkins Street from August 1941, and through the Northbrae tunnel from December 1942 until April 1958. Berkeley opened the tunnel to cars on December 15, 1962, as part of Solano Avenue."
+                "Electric trains took them over between June 1911 and March 1912. The lines on California Street, Ninth Street and Ellsworth Street in Berkeley were built new for the electric trains.",
+                "From December 1, 1938 the trains were run by the Interurban Electric Railway, and from January 15, 1939 they crossed the Bay Bridge to San Francisco.",
+                "The Key System's trains took over some of the track. They ran on the California Street line from 1933 or 1934, on the Shattuck Avenue line to Hopkins Street from August 1941, and through the Northbrae tunnel from December 1942 until April 1958. Berkeley opened the tunnel to cars on December 15, 1962, as part of Solano Avenue."
             ],
             "uncertain": [
                 "The last day is given as July 25 or July 26, 1941. The last runs were on the evening of the 25th.",
                 "When electric trains began on the Lincoln Avenue line was not found. They were running by December 1911.",
                 "No opening date was found for the Dutton Avenue line.",
                 "The line drawn on 18th Street in Oakland is from a map of 1927. A reading of a map of 1916 has it on 20th Street.",
-                "The company ran trams of its own from 1912. Sources give 1926 and 1930 for their end, and they are not drawn."
+                "The company ran trams of its own from 1912. Sources give 1926 and 1930 for their end, and they are not drawn.",
+                "When the Key System's trains began to use the California Street track is given as March 1933, as after 1933 and as by 1934."
             ],
             "sources": [
                 {
