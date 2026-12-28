@@ -16,7 +16,6 @@ export interface RouteContent {
     photo?: string;
     /** The Key System's name for the route, every word spelled out. A line of track is named by its street or place. */
     title: string;
-    towns?: string[];
     'other names'?: OtherName[];
     /** The route's story, a paragraph to an entry. */
     history?: string[];

@@ -358,6 +358,49 @@ function streetsOf(
     });
 }
 
+/** A route counts as running through a town that holds this much of it, in metres. */
+const IN_TOWN = 150;
+
+/**
+ * The towns a route ran through, in the order it ran: the cities the map puts enough of its line in. A street's
+ * stretches are taken from the end the route came onto it by, which is the end nearest the street before.
+ */
+function townsOf(listed: ListedRoute, lines: Line[]): string[] {
+    const metres = new Map<string, number>();
+    for (const line of lines) {
+        const { town } = line.properties;
+        if (town !== undefined) metres.set(town, (metres.get(town) ?? 0) + lengthOf(line));
+    }
+    const endsOfLine = (line: Line): Flat[] =>
+        [line.geometry.coordinates[0], line.geometry.coordinates.at(-1)].flatMap((point) =>
+            point === undefined ? [] : [flat(point)],
+        );
+    const nearest = (from: Flat, places: Flat[]): number => Math.min(...places.map((place) => span(from, place)));
+    const towns: string[] = [];
+    for (const run of listed.runs) {
+        const ridden = run.streets
+            .slice(1, -1)
+            .map((street) => lines.filter((line) => line.properties.street === street));
+        for (const [at, own] of ridden.entries()) {
+            const beside = (at > 0 ? ridden[at - 1] : ridden[1])?.flatMap((line) => endsOfLine(line)) ?? [];
+            const ends = own.flatMap((line) => endsOfLine(line));
+            const joint = ends.toSorted((a, b) => nearest(a, beside) - nearest(b, beside))[0];
+            // The first street is taken from its far end, since it is the next street that it meets.
+            const start =
+                at > 0 || joint === undefined ? joint : ends.toSorted((a, b) => span(b, joint) - span(a, joint))[0];
+            const inOrder =
+                start === undefined || beside.length === 0
+                    ? own
+                    : own.toSorted((a, b) => nearest(start, endsOfLine(a)) - nearest(start, endsOfLine(b)));
+            for (const line of inOrder) {
+                const { town } = line.properties;
+                if (town !== undefined && (metres.get(town) ?? 0) >= IN_TOWN && !towns.includes(town)) towns.push(town);
+            }
+        }
+    }
+    return towns;
+}
+
 /** Where a route really ended: the first and last name of each run, apart from the ends it carries on from. */
 function endsOf(listed: ListedRoute): string[] {
     const goesOn = new Set(listed['goes on at']);
@@ -527,7 +570,8 @@ export function routePages(
         const content = contentOf.get(listed.id);
         if (content === undefined) return [];
         const lines = linesOf.get(listed.id) ?? [];
-        const streets = streetsOf(listed, lines, numberOf, list.names, content.towns ?? []);
+        const towns = townsOf(listed, lines);
+        const streets = streetsOf(listed, lines, numberOf, list.names, towns);
         const mixed = (listed.opened ?? []).some((entry) => entry.as !== undefined && entry.as !== 'electric');
         const dated = [
             ...(listed.opened ?? []).map((entry) => ({ what: 'opened' as const, entry })),
@@ -568,7 +612,7 @@ export function routePages(
                 slug: content.slug,
                 heading: headingOf(listed, content.title),
                 title: content.title,
-                towns: content.towns ?? [],
+                towns,
                 otherNames: content['other names'] ?? [],
                 history: content.history ?? [],
                 drawn: listed.drawn ?? 'all',

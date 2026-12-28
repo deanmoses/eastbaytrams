@@ -1,71 +1,64 @@
 {
-    "about": "What the website's route pages say that no build can work out: each route's page address and spelled-out name, its towns, its other names, its history and what the history rests on. Written by hand. CLAUDE.md, beside this file, describes each field. A route is found by `id`, its permanent id in maps/network/network.json: a route of the `routes` layer, or a line of the `track` layer that has a page, a tram line or a train line.",
+    "about": "What the website's route pages say that no build can work out: each route's page address and spelled-out name, its other names, its history and what the history rests on. Written by hand. CLAUDE.md, beside this file, describes each field. A route is found by `id`, its permanent id in maps/network/network.json: a route of the `routes` layer, or a line of the `track` layer that has a page, a tram line or a train line.",
     "routes": [
-        { "id": "key-1", "slug": "1-hayward-richmond", "photo": "streetcar-on-castro-street-hayward", "title": "Hayward to Richmond", "towns": ["Richmond", "El Cerrito", "Albany", "Berkeley", "Emeryville", "Oakland", "San Leandro", "Hayward"] },
-        { "id": "key-2", "slug": "2-san-pablo-ashby", "title": "San Pablo and Ashby", "towns": ["Oakland", "Emeryville", "Berkeley"] },
-        { "id": "key-3", "slug": "3-grove-and-west-8th", "photo": "streetcars-at-the-flatiron-corner-of-broadway-oakland", "title": "Grove and West 8th", "towns": ["Oakland", "Berkeley"] },
-        { "id": "key-4", "slug": "4-shattuck", "photo": "broadway-at-14th-street-oakland", "title": "Shattuck", "towns": ["Oakland", "Berkeley"] },
-        { "id": "key-5", "slug": "5-telegraph", "photo": "broadway-at-12th-street-oakland", "title": "Telegraph", "towns": ["Oakland", "Berkeley"] },
-        { "id": "key-6", "slug": "6-college", "photo": "broadway-oakland-1906", "title": "College", "towns": ["Oakland", "Berkeley"] },
-        { "id": "key-7", "slug": "7-east-16th", "title": "East 16th", "towns": ["Oakland"] },
-        { "id": "key-8", "slug": "8-elmhurst", "photo": "broadway-at-12th-street-oakland", "title": "Elmhurst", "towns": ["Oakland"] },
-        { "id": "key-9", "slug": "9-east-alameda", "title": "East Alameda", "towns": ["Oakland", "Alameda"] },
-        { "id": "key-10", "slug": "10-piedmont-and-hopkins", "photo": "key-route-inn-broadway-at-22nd-street-oakland", "title": "Piedmont and Hopkins", "towns": ["Oakland", "Piedmont"] },
-        { "id": "key-11", "slug": "11-oakland-and-38th", "title": "Oakland and 38th", "towns": ["Oakland"] },
-        { "id": "key-12", "slug": "12-grand-and-hollis", "photo": "broadway-at-14th-street-oakland", "title": "Grand and Hollis", "towns": ["Emeryville", "Oakland"] },
-        { "id": "key-14", "slug": "14-east-18th-and-west-16th", "photo": "broadway-at-12th-street-oakland", "title": "East 18th and West 16th", "towns": ["Oakland"] },
-        { "id": "key-16", "slug": "16-leona-heights", "title": "Leona Heights", "towns": ["Oakland"] },
-        { "id": "key-17", "slug": "17-8th-avenue", "title": "8th Avenue", "towns": ["Oakland"] },
-        { "id": "key-18", "slug": "18-park-boulevard-and-lakeshore", "photo": "oakland-city-hall-and-the-broadway-san-pablo", "title": "Park Boulevard and Lakeshore", "towns": ["Oakland"] },
-        { "id": "key-22", "slug": "22-fruitvale-avenue", "title": "Fruitvale Avenue", "towns": ["Oakland"] },
-        { "id": "key-23", "slug": "23-23rd-avenue", "title": "23rd Avenue", "towns": ["Oakland"] },
+        { "id": "key-1", "slug": "1-hayward-richmond", "photo": "streetcar-on-castro-street-hayward", "title": "Hayward to Richmond" },
+        { "id": "key-2", "slug": "2-san-pablo-ashby", "title": "San Pablo and Ashby" },
+        { "id": "key-3", "slug": "3-grove-and-west-8th", "photo": "streetcars-at-the-flatiron-corner-of-broadway-oakland", "title": "Grove and West 8th" },
+        { "id": "key-4", "slug": "4-shattuck", "photo": "broadway-at-14th-street-oakland", "title": "Shattuck" },
+        { "id": "key-5", "slug": "5-telegraph", "photo": "broadway-at-12th-street-oakland", "title": "Telegraph" },
+        { "id": "key-6", "slug": "6-college", "photo": "broadway-oakland-1906", "title": "College" },
+        { "id": "key-7", "slug": "7-east-16th", "title": "East 16th" },
+        { "id": "key-8", "slug": "8-elmhurst", "photo": "broadway-at-12th-street-oakland", "title": "Elmhurst" },
+        { "id": "key-9", "slug": "9-east-alameda", "title": "East Alameda" },
+        { "id": "key-10", "slug": "10-piedmont-and-hopkins", "photo": "key-route-inn-broadway-at-22nd-street-oakland", "title": "Piedmont and Hopkins" },
+        { "id": "key-11", "slug": "11-oakland-and-38th", "title": "Oakland and 38th" },
+        { "id": "key-12", "slug": "12-grand-and-hollis", "photo": "broadway-at-14th-street-oakland", "title": "Grand and Hollis" },
+        { "id": "key-14", "slug": "14-east-18th-and-west-16th", "photo": "broadway-at-12th-street-oakland", "title": "East 18th and West 16th" },
+        { "id": "key-16", "slug": "16-leona-heights", "title": "Leona Heights" },
+        { "id": "key-17", "slug": "17-8th-avenue", "title": "8th Avenue" },
+        { "id": "key-18", "slug": "18-park-boulevard-and-lakeshore", "photo": "oakland-city-hall-and-the-broadway-san-pablo", "title": "Park Boulevard and Lakeshore" },
+        { "id": "key-22", "slug": "22-fruitvale-avenue", "title": "Fruitvale Avenue" },
+        { "id": "key-23", "slug": "23-23rd-avenue", "title": "23rd Avenue" },
         {
             "id": "key-24",
             "slug": "24-dwight-way",
             "title": "Dwight Way",
-            "towns": ["Berkeley"],
-            "history": [
+                        "history": [
                 "Route 24 crossed Berkeley from west to east: along 6th Street from University Avenue, then along Dwight Way to College Avenue.",
                 "The line opened in February 1909, and the Oakland Tribune called it new that March. It ran for almost 29 years."
             ]
         },
-        { "id": "key-25", "slug": "25-park-avenue-emeryville", "title": "Park Avenue", "towns": ["Emeryville"] },
-        { "id": "key-27", "slug": "27-cemetery", "photo": "horse-car-at-piedmont-and-pleasant-valley-avenues-1882", "title": "Cemetery", "towns": ["Oakland"] },
+        { "id": "key-25", "slug": "25-park-avenue-emeryville", "title": "Park Avenue" },
+        { "id": "key-27", "slug": "27-cemetery", "photo": "horse-car-at-piedmont-and-pleasant-valley-avenues-1882", "title": "Cemetery" },
         {
             "id": "key-31",
             "slug": "31-alcatraz-avenue",
             "title": "Alcatraz Avenue",
-            "towns": ["Berkeley", "Oakland"],
-            "other names": [{ "name": "G", "from": "1934-11" }, { "name": "K" }]
+                        "other names": [{ "name": "G", "from": "1934-11" }, { "name": "K" }]
         },
-        { "id": "key-chestnut", "slug": "chestnut-street", "title": "Chestnut Street", "towns": ["Oakland"] },
-        { "id": "ot-santa-clara", "slug": "santa-clara-avenue", "title": "Santa Clara Avenue", "towns": ["Oakland", "Alameda"] },
-        { "id": "ot-san-jose", "slug": "san-jose-avenue", "title": "San Jose Avenue", "towns": ["Alameda"] },
-        { "id": "ot-ashby", "slug": "ashby-avenue", "title": "Ashby Avenue", "towns": ["Berkeley"] },
-        { "id": "ot-broadway-terrace", "slug": "broadway-terrace", "title": "Broadway Terrace", "towns": ["Oakland"] },
-        { "id": "ot-east-12th", "slug": "east-12th-street", "title": "East 12th Street", "towns": ["Oakland"] },
-        { "id": "ot-hopkins", "slug": "hopkins-street", "title": "Hopkins Street", "towns": ["Berkeley"] },
-        { "id": "ot-shattuck-north", "slug": "north-shattuck", "title": "North Shattuck", "towns": ["Berkeley"] },
-        { "id": "ot-spruce", "slug": "spruce-street", "title": "Spruce Street", "towns": ["Berkeley"] },
-        { "id": "ot-washington", "slug": "washington-street", "photo": "washington-street-oakland-with-two-streetcars", "title": "Washington Street", "towns": ["Oakland"] },
-        { "id": "ess-23rd", "slug": "richmond-23rd-street", "title": "Richmond 23rd Street", "towns": ["Richmond"] },
-        { "id": "ess-sixth", "slug": "richmond-sixth-street", "photo": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue", "title": "Richmond Sixth Street", "towns": ["Richmond"] },
-        { "id": "ess-ohio", "slug": "ohio-street", "title": "Ohio Street", "towns": ["Richmond"] },
-        { "id": "ess-pullman", "slug": "pullman", "title": "Pullman", "towns": ["Richmond", "El Cerrito"] },
-        { "id": "ess-stege", "slug": "east-shore-park", "title": "East Shore Park", "towns": ["Richmond", "El Cerrito"] },
-        { "id": "ess-grand-canyon", "slug": "grand-canyon-park", "title": "Grand Canyon Park", "towns": ["Richmond"] },
-        { "id": "key-40th", "slug": "40th-street", "title": "40th Street", "towns": ["Emeryville", "Oakland"] },
+        { "id": "key-chestnut", "slug": "chestnut-street", "title": "Chestnut Street" },
+        { "id": "ot-santa-clara", "slug": "santa-clara-avenue", "title": "Santa Clara Avenue" },
+        { "id": "ot-san-jose", "slug": "san-jose-avenue", "title": "San Jose Avenue" },
+        { "id": "ot-ashby", "slug": "ashby-avenue", "title": "Ashby Avenue" },
+        { "id": "ot-broadway-terrace", "slug": "broadway-terrace", "title": "Broadway Terrace" },
+        { "id": "ot-east-12th", "slug": "east-12th-street", "title": "East 12th Street" },
+        { "id": "ot-hopkins", "slug": "hopkins-street", "title": "Hopkins Street" },
+        { "id": "ot-shattuck-north", "slug": "north-shattuck", "title": "North Shattuck" },
+        { "id": "ot-spruce", "slug": "spruce-street", "title": "Spruce Street" },
+        { "id": "ot-washington", "slug": "washington-street", "photo": "washington-street-oakland-with-two-streetcars", "title": "Washington Street" },
+        { "id": "ess-23rd", "slug": "richmond-23rd-street", "title": "Richmond 23rd Street" },
+        { "id": "ess-sixth", "slug": "richmond-sixth-street", "photo": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue", "title": "Richmond Sixth Street" },
+        { "id": "ess-ohio", "slug": "ohio-street", "title": "Ohio Street" },
+        { "id": "ess-pullman", "slug": "pullman", "title": "Pullman" },
+        { "id": "ess-stege", "slug": "east-shore-park", "title": "East Shore Park" },
+        { "id": "ess-grand-canyon", "slug": "grand-canyon-park", "title": "Grand Canyon Park" },
+        { "id": "key-40th", "slug": "40th-street", "title": "40th Street" },
         {
             "id": "key-berkeley",
             "slug": "key-route-berkeley",
             "photo": "key-route-train-at-berkeley",
             "title": "Berkeley",
-            "towns": [
-                "Emeryville",
-                "Oakland",
-                "Berkeley"
-            ],
-            "other names": [
+                        "other names": [
                 {
                     "name": "F"
                 }
@@ -125,11 +118,7 @@
             "slug": "key-route-piedmont",
             "photo": "40th-street-at-piedmont-avenue-oakland",
             "title": "Piedmont",
-            "towns": [
-                "Emeryville",
-                "Oakland"
-            ],
-            "other names": [
+                        "other names": [
                 {
                     "name": "C"
                 }
@@ -180,11 +169,7 @@
             "id": "key-claremont",
             "slug": "key-route-claremont",
             "title": "Claremont",
-            "towns": [
-                "Oakland",
-                "Berkeley"
-            ],
-            "other names": [
+                        "other names": [
                 {
                     "name": "E"
                 }
@@ -222,10 +207,7 @@
             "id": "key-sacramento",
             "slug": "key-route-sacramento-street",
             "title": "Sacramento Street",
-            "towns": [
-                "Berkeley"
-            ],
-            "other names": [
+                        "other names": [
                 {
                     "name": "H"
                 }
@@ -284,10 +266,7 @@
             "id": "key-22nd",
             "slug": "key-route-22nd-street",
             "title": "22nd Street",
-            "towns": [
-                "Oakland"
-            ],
-            "other names": [
+                        "other names": [
                 {
                     "name": "B"
                 }
@@ -339,12 +318,7 @@
             "slug": "southern-pacific-shattuck-avenue",
             "photo": "southern-pacific-station-and-berkeley-square-from-above",
             "title": "Shattuck Avenue",
-            "towns": [
-                "Emeryville",
-                "Oakland",
-                "Berkeley"
-            ],
-            "history": [
+                        "history": [
                 "The line began as the Berkeley Branch Railroad, whose steam trains ran from Shellmound to Shattuck Avenue and University Avenue. In 1878 it was carried on north along Shattuck Avenue to Vine Street.",
                 "Electric trains began at 9 on the morning of December 23, 1911, the Oakland Tribune reported that day, on what it called the Shattuck Avenue and Northbrae line. The line now ran on from Vine Street through the Northbrae tunnel to Thousand Oaks, and the paper had the first train stop in the tunnel the afternoon before. Wikipedia’s article on the tunnel has service through it from January 1, 1912. Steam trains were to share the line until the end of the year.",
                 "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
@@ -389,10 +363,7 @@
             "id": "sp-california",
             "slug": "southern-pacific-california-street",
             "title": "California Street",
-            "towns": [
-                "Berkeley"
-            ],
-            "history": [
+                        "history": [
                 "This was a new line, not a steam line made electric. It ran from Thousand Oaks by Colusa Avenue, Monterey Avenue, California Street and Stanford Avenue.",
                 "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other. Sources give its last day as March 26 or March 31, 1933.",
                 "The Key System’s Sacramento Street trains then used its north end, from about Ada Street by Monterey Avenue to Colusa Avenue, until July 1941."
@@ -412,11 +383,7 @@
             "id": "sp-ninth",
             "slug": "southern-pacific-ninth-street",
             "title": "Ninth Street",
-            "towns": [
-                "Albany",
-                "Berkeley"
-            ],
-            "history": [
+                        "history": [
                 "This was a new line, not a steam line made electric. It ran from Thousand Oaks by Solano Avenue, Jackson Street and Ninth Street.",
                 "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
                 "The Western Railroader announced the last runs for the evening of July 25, 1941, and its history of 1956 has the last train on that day. The company’s magazine gives July 26. During the Second World War most of the track on Ninth Street was used by the Shipyard Railway."
@@ -448,10 +415,7 @@
             "id": "sp-ellsworth",
             "slug": "southern-pacific-ellsworth-street",
             "title": "Ellsworth Street",
-            "towns": [
-                "Berkeley"
-            ],
-            "history": [
+                        "history": [
                 "The Oakland Tribune of January 4, 1912 calls this a new line. It ran from Ellsworth Street and Allston Way by Ellsworth Street, Woolsey Street and Adeline Street.",
                 "The East Bay Hills Project writes that it was opened with reluctance, a day before the grant of its right of way ran out. Wikipedia has its first electric trains three days later, on January 3, 1912, and the Oakland Tribune of January 4 has its service begun since the first of the year.",
                 "In 1931 it was cut back to Bancroft Way. It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other."
@@ -476,10 +440,7 @@
             "slug": "southern-pacific-seventh-street",
             "photo": "broadway-from-the-railroad-station-looking-north-oakland",
             "title": "Seventh Street",
-            "towns": [
-                "Oakland"
-            ],
-            "history": [
+                        "history": [
                 "The line began as the San Francisco and Oakland Railroad, whose steam trains ran from the wharf at Oakland Point along 7th Street to Broadway. Sources give its first trains as September 1862 or September 2, 1863.",
                 "Oakland held a celebration in the street on the night of December 30, 1911, for what the Oakland Tribune called the epoch of electricity on 7th Street. The paper of December 19 already had electric trains running over the line. In July 1912 it had them running as far as 55th Avenue, with work begun to carry the line on to San Leandro. From February 1924 every train ran through to Dutton Avenue in San Leandro.",
                 "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco. The first train over the bridge came from Dutton Avenue, and reached the San Francisco terminal at 5:50 that morning.",
@@ -528,10 +489,7 @@
             "id": "sp-18th",
             "slug": "southern-pacific-18th-street",
             "title": "18th Street",
-            "towns": [
-                "Oakland"
-            ],
-            "history": [
+                        "history": [
                 "The San Francisco Call of March 12, 1912 describes the line as new and almost complete. Two single tracks ran side by side from Franklin Street to Market Street, one by 20th Street and one by 21st Street and 22nd Street. They joined at 18th Street and Market Street, and the line went on by 18th Street to the Southern Pacific’s station at 16th Street and Wood Street.",
                 "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other."
             ],
@@ -550,8 +508,7 @@
           "id": "ot-san-lorenzo",
           "slug": "san-lorenzo",
           "title": "San Lorenzo",
-          "towns": ["San Leandro"],
-          "history": [
+                    "history": [
             "The branch left the line to Hayward at East 14th Street and ran along what was then called Telegraph Road to San Lorenzo. In 1927, when the Key System Transit Company asked the Railroad Commission for leave to close it, one car worked by one man ran over it every twenty minutes.",
             "On the last day of 1927 the Oakland Tribune reported from San Lorenzo that the line was gone, and that residents wanted a bus along Telegraph Road in its place."
           ],
@@ -569,15 +526,13 @@
         {
           "id": "ot-90th",
           "slug": "90th-avenue",
-          "title": "90th Avenue",
-          "towns": ["Oakland"]
+          "title": "90th Avenue"
         },
         {
           "id": "sp-webster",
           "slug": "southern-pacific-webster-street",
           "title": "Webster Street",
-          "towns": ["Oakland", "Alameda"],
-          "history": [
+                    "history": [
             "The Southern Pacific ran two services along Webster Street and over the Harrison Street bridge to Alameda. One was a train between its station at 14th Street and Franklin Street and the Alameda pier. The San Francisco Call of June 27, 1911 had its new electric service going into effect that morning.",
             "The other was a tram. In July 1913 the Call reported that from August 1 a crosstown service, stopping at every crossing, would run from the 16th Street station by the 18th Street line to 14th Street and Franklin Street, along Webster Street and over the bridge, and round Alameda by Lincoln Avenue, Encinal Avenue and Eighth Street.",
             "The Oakland Tribune of December 26, 1923 had both services ending that night. The track on Webster Street stayed, and in June 1926 the Railroad Commission let the Key System share it from 6th Street to 20th Street."
@@ -609,10 +564,7 @@
             "id": "sp-lincoln",
             "slug": "southern-pacific-lincoln-avenue",
             "title": "Lincoln Avenue",
-            "towns": [
-                "Alameda"
-            ],
-            "history": [
+                        "history": [
                 "The line began as the San Francisco and Alameda Railroad, whose steam trains ran from its wharf to Park Street, and met its ferry to San Francisco.",
                 "The first day of the electric trains was not found. The Oakland Tribune of December 19, 1911 has them running on Lincoln Avenue.",
                 "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
@@ -641,10 +593,7 @@
             "id": "sp-encinal",
             "slug": "southern-pacific-encinal-avenue",
             "title": "Encinal Avenue",
-            "towns": [
-                "Alameda"
-            ],
-            "history": [
+                        "history": [
                 "The line began as the South Pacific Coast, a narrow-gauge steam railroad to the Alameda mole.",
                 "It was the first of the Southern Pacific’s East Bay lines to go electric, from High Street by Encinal Avenue and Central Avenue to the Alameda pier. The new cars took the place of the steam trains at 8 that morning, the Oakland Tribune reported, and were to come off at 5, with steam trains kept for the rush hours.",
                 "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
@@ -677,11 +626,7 @@
             "id": "sp-dutton",
             "slug": "southern-pacific-dutton-avenue",
             "title": "Dutton Avenue",
-            "towns": [
-                "Oakland",
-                "San Leandro"
-            ],
-            "history": [
+                        "history": [
                 "This was the far end of the Southern Pacific’s Seventh Street line, whose trains ran through East Oakland to Dutton Avenue in San Leandro. Until February 1924 a connecting train ran beyond Havenscourt, and from then every train ran through. When the track first reached Dutton Avenue was not found.",
                 "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco. The first train over the bridge came from Dutton Avenue, and reached the San Francisco terminal at 5:50 that morning."
             ],

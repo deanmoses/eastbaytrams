@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { isLine, strands } from '../map/drawing.ts';
 import type { Network } from '../map/types.ts';
-import { lengthOf, routePages } from '../routes/routes.ts';
+import { routePages } from '../routes/routes.ts';
 import { readSources } from '../routes/read-sources.ts';
 import type { Overlaps, RouteContents, RouteList } from '../routes/types.ts';
 import { cityPages } from './cities.ts';
@@ -60,21 +60,6 @@ test("every line of the file that lies in a city is on that city's page", () => 
     const lines = network.features.filter((feature) => isLine(feature));
     const placed = new Set(lines.flatMap((line) => line.properties.town ?? []));
     assert.deepEqual([...placed].toSorted(), pages.map((city) => city.name).toSorted());
-});
-
-test('the towns a route names are the cities the map puts 150 m or more of it in', () => {
-    const lines = network.features.filter((feature) => isLine(feature));
-    for (const route of routes) {
-        const metres = new Map<string, number>();
-        for (const line of lines) {
-            const { town } = line.properties;
-            const uses = [...(line.properties.routes ?? []), ...(line.properties.track_lines ?? [])];
-            if (town === undefined || uses.every((use) => use.id !== route.id)) continue;
-            metres.set(town, (metres.get(town) ?? 0) + lengthOf(line));
-        }
-        const drawn = [...metres].filter(([, length]) => length >= 150).map(([town]) => town);
-        assert.deepEqual(route.towns.toSorted(), drawn.toSorted(), route.heading);
-    }
 });
 
 test('Berkeley comes out as the files have it', () => {

@@ -65,7 +65,7 @@ A page for each city, which answers "were there trams in Berkeley?" and "what ha
 
 - **Eleven cities get a page:** Richmond, San Pablo, El Cerrito, Albany, Berkeley, Emeryville, Oakland, Piedmont, Alameda, San Leandro and Hayward. Kensington, Ashland and Cherryland are not cities, and wait.
 - **The address is the city's name at the top level,** as `/berkeley`. It is the page shared most, and it matches the local names the campaign uses, such as "Berkeley Trams". A later neighborhood page cannot take a city's name.
-- **A city is the ground inside today's city limits,** as the towns of a route already are in `data/routes.json`, and the page says so. The limits of the trams' time were not the same.
+- **A city is the ground inside today's city limits,** as the towns of a route already are, and the page says so. The limits of the trams' time were not the same.
 - **The page answers the question first.** The heading and the first paragraph say outright that trams ran there and when they stopped, where a source gives it.
 - **What a page holds,** in order: the heading and the answer, with the first and last tram where sourced, how many tram lines ran there and the miles of street that carried rails; the map with the city framed and its lines lit up in the whole network; the routes that ran there, each linked to its page, and the train lines; the streets that carried rails in the city, with their old names; what is left to see; the neighboring cities; the pitch for the whole network; and the sources.
 - **A section shows only when its data exists,** as on a route page. A city with thin research gets its page with the sections it has, and the gaps fill as research lands.
