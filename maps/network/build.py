@@ -235,7 +235,7 @@ def one_roadway(stretches, crossed):
     for i in sorted(dropped):
         beside = {node for j in twins[i] if j not in dropped for node in stretches[j][:2]}
         for node in stretches[i][:2]:
-            if node in stays and node not in beside:
+            if (node in stays or node in crossed) and node not in beside:
                 hanging.setdefault(node, set()).update(beside)
     return kept, hanging
 
@@ -248,9 +248,11 @@ def one_junction(streets, touched, hanging):
     wider than WIDEST. A junction takes the id and the place of its point that the most streets here touch.
     """
     at, short = {}, []
-    for name, stretches in streets.items():
+    for stretches in streets.values():
         for a, b, points in stretches:
             at[a], at[b] = tuple(points[0]), tuple(points[-1])
+    for name, stretches in streets.items():
+        for a, b, points in stretches:
             length = sum(metres(p, q) for p, q in itertools.pairwise(points))
             if a != b and length <= MERGE:
                 short.append((length, a, b))
@@ -272,8 +274,10 @@ def one_junction(streets, touched, hanging):
         # So is a junction that a left-out roadway leaves hanging, to the nearest junction of the roadway kept
         # in its place, which lies up to a roadway's width away.
         for a, kept in sorted(hanging[name].items()):
+            if a not in at:
+                continue  # every street that came to it has left it out
             reach = min(((metres(at[a], at[b]), a, b) for b in kept if b in piece), default=(math.inf,))
-            if reach[0] <= TWIN_TO and piece[a] is not piece[reach[2]]:
+            if reach[0] <= TWIN_TO and (a not in piece or piece[a] is not piece[reach[2]]):
                 short.append(reach)
     group = {node: [node] for node in at}
     for _, a, b in sorted(short):

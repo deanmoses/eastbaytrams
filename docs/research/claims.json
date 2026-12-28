@@ -1665,6 +1665,33 @@
       "seen": "web page",
       "read": "2026-12-27",
       "row": "90th Ave (route 26) | opened / closed | 1911 - 15 Jan 1932"
+    },
+    "san-francisco-call-1911-06-27-opened": {
+      "event": "opened",
+      "about": "The Southern Pacific's electric trains on Webster Street, from the Alameda pier to 14th and Franklin streets",
+      "date": "1911-06-27",
+      "as": "electric",
+      "source": "san-francisco-call",
+      "url": "https://cdnc.ucr.edu/?a=d&d=SFC19110627.2.85.8",
+      "words": "The new electric service on the \"Webster street line of the Southern Pacific, extending from the Alameda mole to the station at Fourteenth and Franklin streets, will go into effect this morning.",
+      "remark": "Dated Oakland, 26 June, and printed on the 27th, so \"this morning\" is the 27th: said beforehand, not a report of the day. The stray quotation mark is the OCR's. Read by the research session as OCR text at the California Digital Newspaper Collection; the session that wrote this claim did not see the scan.",
+      "seen": "OCR text",
+      "read": "2026-12-27",
+      "row": "Oakland via Alameda pier (Webster St.) | electrified | 27 June 1911"
+    },
+    "san-francisco-call-1913-08-01-opened": {
+      "event": "opened",
+      "about": "The Southern Pacific's tram from the 16th Street station in Oakland to Alameda",
+      "date": "1913-08-01",
+      "when": "about",
+      "as": "electric",
+      "source": "san-francisco-call",
+      "url": "https://cdnc.ucr.edu/?a=d&d=SFC19130725.2.58",
+      "words": "beginning August 1, a crosstown streetcar service with stops at every crossing will be instituted between Oakland and Alameda.",
+      "remark": "Part of a sentence in an announcement of 25 July 1913, not a report of the day, so the date is given as about. Read by the research session at the California Digital Newspaper Collection, as a text that readers there had corrected; the session that wrote this claim did not see the scan.",
+      "seen": "OCR text",
+      "read": "2026-12-27",
+      "row": "Trams (16th St. station, 14th and Franklin, Alameda loop) | announced | 1 Aug 1913"
     }
   }
 }

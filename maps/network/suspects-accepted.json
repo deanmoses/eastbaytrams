@@ -72,5 +72,17 @@
       37.8803
     ],
     "reason": "The Census's own line of the roadway the build keeps steps 6 m to the side at one of its junctions here, about 190 m south of Rose Street, where the two roadways pinch together. It is too small to show on any map drawn from the file, and the build cannot tell a 6 m step at a junction from a street that is really offset there. Not the guessed link on Rose Street, which is further north and draws clean. Looked at on 27 December 2026."
+  },
+  {
+    "fault": "step",
+    "street": "20th St",
+    "kinds": [
+      "sp"
+    ],
+    "at": [
+      -122.2765,
+      37.8113
+    ],
+    "reason": "The Census's own line. Today's 20th Street stops here, east of West Street, at the freeway that was cut through after the trains had gone, and the last 50 m of its line bends about 3 m to one side and back on the way to its end. East of that the build carries the line straight over the freeway to where 20th Street starts again. The rails ran straight through; the bend is too small to show on a map drawn from the file. Looked at on 27 December 2026."
   }
 ]
