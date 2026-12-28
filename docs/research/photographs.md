@@ -1,41 +1,43 @@
 # Old photographs
 
-Which old photographs of the trams and trains the campaign may publish, where they were looked for and what was not found. The owner decided on 27 December 2026 to use only photographs in the public domain, and to record why each one is. The photographs themselves are listed in `data/photos.json`, and `data/CLAUDE.md` describes a photograph's entry. This file is the search behind that list. No image file is in the repo: an entry gives the address to fetch its picture from.
+Which old photographs of the trams and trains the campaign may publish, where they were looked for and what was not found. The owner decided on 27 December 2026 to use photographs in the public domain, and photographs under a free license with the credit it asks for, and to record why each one may be used. The photographs themselves are listed in `data/photos.json`, and `data/CLAUDE.md` describes a photograph's entry. This file is the search behind that list.
 
-The survey was made on 27 December 2026 by four searches, one for each group of sources below. Each search looked at every picture it kept.
+The survey was made on 27 December 2026 by seven searches, one for each group of sources below. Each search looked at every picture it kept.
 
-## What counts as public domain
+**No image file is in the repo.** An entry gives the address to fetch its picture from. The 83 pictures fetched from the Bancroft Library are in `photos-originals/` beside the main checkout, which git ignores, named `bancroft-` with the record number and the library's file name. Where the image files will live is not settled: a Cloudflare R2 bucket is proposed, with the originals kept as fetched and copies cut and sized for the web.
 
-These are the rules of United States law the survey went by, as of 27 December 2026. Each entry's `rights` names the one it rests on.
+## What may be published
+
+These are the rules the survey went by, as of 27 December 2026: five of United States law that put a photograph in the public domain, and one for a license. Each entry's `rights` names the one it rests on.
 
 - **Published in the United States before 1931.** A postcard, a stereograph sold on a printed mount, a book, a journal or a newspaper. The year moves on each 1 January: from 1 January 2027 it is before 1932. There has to be a sign that it was published then, such as a publisher's imprint, a card number, a postmark or the issue it was printed in. That a photograph was taken then is not enough.
 - **A work of the United States government,** such as an Army photograph from the air.
 - **Never published, made before 1906, maker unknown.** A work whose maker is not known is protected for 120 years from its making. This year moves on too.
 - **Never published, maker died before 1956.** A work is protected for 70 years after its maker's death.
 - **The holder says it is in the public domain,** in so many words, and nothing speaks against it.
+- **A free license:** one that lets anyone publish and change the picture, as CC BY and CC BY-SA do, asking for credit. Not one that bars selling or changing. The entry carries the license and the credit, and a page that shows the picture must show both. AC Transit's photographs are the only ones so far, under CC BY 2.0 with the credit "AC Transit". A license is only as good as the licensor's right to give it: AC Transit took over the Key System and holds its files, but some of its prints are copies of other photographers' work, and each entry's `evidence` says where that shows. Nearly all of those are old enough to be in the public domain whatever the license says.
 - **Published from 1931 to 1963 with no notice, or not renewed,** is in the public domain too, but each case needs the notice looked for and the renewal records searched. No search was made, so none of these is in the list yet.
 
 A scan gives its maker no new right over a photograph that is in the public domain. A library's terms of use may still ask for credit, and each entry keeps the holder's own statement so that the credit can be given.
 
-**The best photographs of the 1930s and 1940s are out of reach.** They were taken by railway enthusiasts, were mostly never published, and their makers died too recently. Those that archives hold are offered by permission or under a license that asks for credit, as AC Transit's are.
+**The 1930s and 1940s are thin in the public domain.** Photographs of those years were taken by railway enthusiasts, were mostly never published, and their makers died too recently. What there is comes from AC Transit under its license.
 
 ## What was found
 
-`data/photos.json` holds 76 photographs, and one of them is a film.
+`data/photos.json` holds 167 photographs, and one of them is a film.
 
-- **By rule:** 65 were published before 1931, 6 are works of the government, 2 were never published and are older than 1906 with no maker known, 1 is by a maker who died in 1913, and 2 rest on the holder's word.
-- **By town:** Oakland 34, Berkeley 15, Richmond 4, Alameda 4, Emeryville 2, and one each for Piedmont, San Leandro and Hayward. 14 name no place: most are a car or a train with nothing behind it to tell.
-- **By how well the place is known:** 24 to a corner, each with a point, 8 to a street, and 30 only to an area, such as the pier.
-- **By date:** nearly all are of 1904 to 1915. A handful are older than 1900. From 1930 on there are only three photographs from the air.
-- **By line:** 29 of the 79 routes and lines in `maps/network/network.json` have a photograph taken on them. An entry's `lines` are the lines that ran at its place, so a corner in downtown Oakland counts for nine.
+- **By rule:** 95 were published before 1931, 46 are under AC Transit's license, 13 were never published and are older than 1906 with no maker known, 6 are works of the government, 5 are by a maker who died before 1956, and 2 rest on the holder's word.
+- **By town:** Oakland 65, Berkeley 19, Richmond 8, Alameda 6, Emeryville 5, San Leandro 4, Hayward 3 and Piedmont 1. 56 name no place: most are a car or a train with nothing behind it to tell.
+- **By how well the place is known:** 33 to a corner, each with a point, 9 to a street, and 75 only to an area, such as the pier or a street with no cross street named.
+- **By date:** 25 are older than 1900, 94 are of 1900 to 1919, 24 of the 1920s, and 24 of 1930 to 1958, nearly all of those AC Transit's.
+- **By line:** 35 of the 79 routes and lines in `maps/network/network.json` have a photograph taken on them. An entry's `lines` are the lines that ran at its place, so a corner in downtown Oakland counts for nine. Only an entry placed to a corner or a street has `lines`, so a photograph known only to be "on Telegraph Avenue" counts for none.
 
 ## What is missing
 
-- **Lines with no photograph:** every Berkeley line off Shattuck, University, San Pablo and Telegraph avenues; the Oakland lines to Piedmont, on Grand Avenue, Lakeshore Avenue, Park Boulevard, Fruitvale Avenue and 38th Avenue, and in East Oakland beyond one view of Elmhurst; both Alameda lines but Park Street; every Richmond line but Macdonald Avenue; the Key Route's Piedmont, Claremont, Sacramento Street and 22nd Street lines; and six of the Southern Pacific's nine.
+- **Lines with no photograph:** in Berkeley, Grove Street, the Arlington, Shattuck Avenue north of University, Euclid Avenue, Spruce Street, Sixth Street and Dwight Way, Hopkins Street, Ashby Avenue and Alcatraz Avenue; in Oakland, East 12th Street, 14th Avenue and Hopkins Street, Broadway Terrace, Oakland and Linda avenues, Lakeshore Avenue, Park Boulevard, 24th and Market streets, Fruitvale Avenue and 38th Avenue; both Alameda lines but Park Street; every Richmond line but Macdonald Avenue and Sixth Street; the Key Route's Claremont and Sacramento Street lines; and seven of the Southern Pacific's nine.
 - **Towns with none:** Albany, El Cerrito and San Pablo.
-- **Too much of:** the Key Route pier, of which 9 are kept and at least 20 more could be had, and Berkeley station on Shattuck Avenue, of which 7 are kept.
-- **No car house or shop** of the trams. The only good view found, of the Emeryville yard in 1947, is AC Transit's, under a license that asks for credit.
-- **Nothing at street level after 1924.**
+- **Too much of:** the Key Route pier and Berkeley station on Shattuck Avenue. No more of either is wanted.
+- **Street views of the 1920s to 1940s that name their place.** AC Transit's later photographs are mostly of cars and trains with no caption, date or place.
 
 ## Where it was looked
 
@@ -77,23 +79,55 @@ Read on the Internet Archive. 36 photographs are in the list.
 - **California State Library:** searched through, about 130 queries. Its scans are 720 to 800 pixels on the long side, and its records carry no statement of rights. About 5 more would count.
 - **University of Southern California, the California Historical Society's collection:** all 25,718 records listed, of which 122 are of the East Bay and few show rails. Every record says "Public Domain". An address for a picture there runs out, so those entries have no `file`.
 - **Calisphere:** let through a few requests in every quarter hour. Searched for streetcars in Oakland, Berkeley, Richmond and Alameda, Telegraph Avenue, and "key route". Not searched: Hayward, San Leandro, Emeryville, Albany, Piedmont, El Cerrito, Shattuck Avenue, San Pablo Avenue, College Avenue, Idora Park, and the companies by name. It shows the Bancroft Library's pictures at 200 pixels and the Oakland Public Library's at 150.
-- **Could not be read:** the University of California's digital collections, where the Bancroft Library's full scans are; the Oakland Public Library's own site; California Revealed; the San Francisco Public Library; the Online Archive of California; and the state highway department's library.
+- **Could not be read by a script:** the University of California's digital collections, where the Bancroft Library's full scans are, since read in a browser; the Oakland Public Library's own site; California Revealed; the San Francisco Public Library; the Online Archive of California; and the state highway department's library.
+
+### Journals and books, a second pass
+
+28 more photographs are in the list, from the volumes the first pass did not reach.
+
+- **Kept from:** "Greater Oakland, 1911", which has the shops in Emeryville, the car sheds at Hayward and the storage tracks at East Oakland; the Oakland Tribune's souvenir of 1898, `cafrwtm_001846`; the Electric Railway Journal of 22 August 1908, 2 October 1909 and 2 April 1927; Merritt's history of 1928; Baker's of 1914; Munro-Fraser's "History of Contra Costa County" of 1926; and "The Park System of Oakland" of 1910.
+- **Opened and nothing to keep:** `historyofalameda02merr`, `historyofcontrac00hula`, `illustratedalbum00colq`, `keyroutecarmensu00sanfrich`, `alamedacountyit00expogoog`, `alamedacountyede00unse`, which is the 1898 souvenir again at a lower resolution, `albumofoaklandca00unse`, `admissiondaycele00nati`, the Electric Railway Journal of 1927 to 1930 beyond the one article, and the Street Railway Journal volumes 22, 26 and 31.
+- **Still to read:** `historyofstateof00guin_2`, `pastpresentofalam02bake`, `complimentarysou00caliiala`, `mariposamagazine00oakl`, `aplanforcivicim00robigoog`; the Oakland Tribune's own scans, `oakland-tribune-` and a date, and Richmond's newspapers, `cric_`, which are poor halftones and the only print source seen for the towns with none; and still the yearbooks, Sunset, the Overland Monthly, the Architect and Engineer and the Realty Syndicate's brochures, which are the likeliest print source for Piedmont, Lakeshore and Claremont.
+- **The print sources do not cover** Albany, El Cerrito, San Pablo, Piedmont, or most named streets of Oakland and Berkeley.
+
+### The Bancroft Library
+
+17 photographs are in the list. Its site turns away a script, and a person's own browser gets through: the owner's Chrome was driven for this on 27 December 2026.
+
+- **How:** a Calisphere item's page links its record at `digicoll.lib.berkeley.edu/record/` and a number. That page holds the record as JSON-LD, with the picture's address as `contentUrl`. The files are about 1,500 pixels wide.
+- **Fetched:** 83 pictures, all of the Roy D. Graves and Frank B. Rodolph collections that the Calisphere searches below had found by caption.
+- **Kept from Rodolph,** who died in 1923: the trams on the trestle at Trestle Glen, cable car no. 1, and Washington Street from City Hall.
+- **Kept from Graves:** cars lettered for a company that was gone before 1906, the Oakland Consolidated, the Piedmont and Mountain View, the East Oakland Street Railroad and the Oakland Railroad; two horse-car views dated 1882 and 1890 by their captions; an East Shore and Suburban car of 1905; and two views of Richmond by Turrill & Miller with their titles lettered in the negative, Sixth Street at Macdonald Avenue and the Macdonald Avenue subway.
+- **The Graves records give no date and no maker.** A date there is read from the picture, and each entry says how.
+- **Fetched and not kept:** about 30 of the Key Route, which have no date; 10 more car portraits of the same companies; and the views listed under "Not settled".
+- **Not looked for yet:** the rest of the Graves collection, which was reached only through Calisphere's search for a few words. Its albums 41, 46 and 50 hold the street railways, and paging through them would find more.
+
+### AC Transit
+
+46 photographs are in the list, all under CC BY 2.0.
+
+- **How:** its Flickr account is `flickr.com/photos/rideact`. All 7,630 photographs were listed, and every one that is not in color was looked at. Nearly all the rest are of buses today.
+- **Its pages have no caption, date or place.** A title is a scan number. So every date is read from the picture unless the print carries one, and 22 of the 46 have no place.
+- **The file in an entry is 1,024 pixels wide.** Flickr serves the original, 1,800 to 5,500 pixels wide, only to someone signed in. Each entry gives the original's size.
+- **How many more:** about 70. Among them about 15 of the Shipyard Railway's track, 10 of car houses being pulled down, 5 of the bridge yard, and more of the pier.
+- **Two of its rail photographs are on Wikimedia Commons** at full size: "Key System Train (20662869034).jpg" and "Key System train on Bay Bridge s4-002-001-s (12094649463).jpg".
+- **No other holder was found** that gives East Bay photographs of before 1960 under a free license.
 
 ## Leads
 
-These would add the most, and each needs a person at a browser or a visit.
-
-- **The Bancroft Library's Roy D. Graves collection,** BANC PIC 1905.17500: about 35 views of the East Bay's street railways from before 1906 with no maker named, among them the East Oakland Street Railroad on Eighth Street in 1895, Piedmont Avenue in 1882, Oakland Consolidated's electric cars, the Piedmont and Mountain View Railway, a horse car on Fourteenth Street and the horse-car line on Broadway at 40th Street. They count under the rule for an unknown maker. About 30 more, of the Key Route, have no date in their titles.
-- **The Bancroft Library's Frank B. Rodolph collection,** BANC PIC 1905.17161: Rodolph died in 1923, so all of it counts. Oakland streets of the 1880s and 1890s: Twelfth Street, Broadway at 12th, Washington Street, and the trams on the trestle in Trestle Glen, which was seen only at 200 pixels.
+- **The Oakland Public Library** has about 40 strong street views by their captions: East 14th Street, Fruitvale Avenue, College Avenue, Piedmont Avenue. It claims the rights in them and most look like prints never published. The postcards among them would count, and so would a print older than 1906 with no maker. Its own site turns away a script and was not tried in a browser.
 - **Gabriel Moulin's album "Views of Oakland and its vicinity" of 1912,** at the California State Library and not scanned: 36 prints with street scenes in Emeryville, Alameda, San Leandro and Hayward. Moulin died in 1945, so it counts.
-- **The Oakland Public Library** has about 40 strong street views by their captions: East 14th Street, Fruitvale Avenue, College Avenue, Piedmont Avenue. It claims the rights in them and most look like prints never published. The postcards among them would count.
-- **The libraries of Richmond, Berkeley, Hayward and San Leandro** were not searched.
+- **The Richmond Public Library,** on Calisphere: Macdonald Avenue in 1906, 1910, 1914, 1916 and 1918, Pullman Avenue, and Washington Avenue in 1912. Not opened. None is older than 1906 by its caption, so each needs a sign that it was published.
+- **Calisphere in a browser,** searched on 27 December 2026 for a streetcar in Hayward, San Leandro, Emeryville, Albany, El Cerrito and Piedmont, and on San Pablo, Shattuck, College and Fruitvale avenues: nothing of the East Bay.
+- **The libraries of Berkeley, Hayward and San Leandro** were not searched on their own sites.
 
 ## Not settled
 
-These 24 were found and would be worth having. Each is likely in the public domain, and each lacks one thing. None is in `data/photos.json`.
+These were found and would be worth having. Each is likely in the public domain, and each lacks one thing. None is in `data/photos.json`.
 
-- **[East Shore & Suburban car leaving the Macdonald Avenue subway, Richmond](https://commons.wikimedia.org/wiki/File:Richmondunderpass.jpg),** 1907. The caption lettered in white on the negative is the form of a commercially sold view or real-photo postcard, but the page gives no publication record, only the website it was copied from. The automobile in view looks later than the stated 1907.
+- **From the Bancroft Library's Graves collection,** fetched and in `photos-originals/`: Broadway with an electric car and tall buildings, record 211439, and the old City Hall up Washington Street, 211392, which are later than 1906 or cannot be shown older; Shattuck Avenue, 25548, and a street of trams and automobiles, 25574, with no date; three horse-car views with no date, 210967 at 14th and Center streets, 210966 at the Fourteenth Street Railroad's car house and 210937 at 40th Street, which need the year the horse cars stopped; the car to Blair's Park, 216248; the cars at Thirteenth and Grove streets, 211359; "Electric Ry., Richmond Cal.", 210869; and the double-deck car on Eighth Street in 1895, 217033, whose title names "M. Blaisdell", who may be its maker.
+- **Three with a printed caption, cut from a booklet not found:** the Piedmont depot, 210731, a Key Route car, 210709, and the pier's ferry depot, 216233. The booklet may be "Key Route Views", whose cover the collection also has.
+
 - **[Shattuck Avenue at Berkeley Way, about 1893](https://commons.wikimedia.org/wiki/File:Shattuck_Avenue_and_Berkeley_Way.JPG),** about 1893. The library dates the print about 1893 and names no photographer; no publication is recorded. Made well over 120 years ago. Small scan.
 - **[Laying Shipyard Railway track on San Pablo Avenue, 1942](https://commons.wikimedia.org/wiki/File:Shipyard_Railway_track_construction_on_San_Pablo_Avenue,_1942.jpg),** 1942. Printed in the Oakland Tribune of 17 January 1943. The uploader states the paper carried no copyright notice at that time; neither that nor the absence of a renewal has been checked here.
 - **[Key Route pier terminal yard and ferry slips](<https://commons.wikimedia.org/wiki/File:Key_Route_Pier_postcard_(3).jpg>),** after 1915. White-border postcard titled 'The Key Route Pier, San Francisco-Oakland-Berkeley, Cal.'; the page dates it about 1915-1930 from the card style, with no postmark or card number given.
@@ -122,7 +156,6 @@ These 24 were found and would be worth having. Each is likely in the public doma
 
 Good photographs that do not count, so that they are not looked at again.
 
-- **AC Transit's photographs on Wikimedia Commons and Flickr,** such as the Emeryville yard from the air in August 1947 and the Key System's trains on the Bay Bridge: under a license that asks for credit, not in the public domain. This is where the 1930s to 1950s are.
 - **Photographs by California's Toll Bridge Authority and highway department** of the Bay Bridge and its railway, copied into the National Archives and the Historic American Engineering Record: a state's work, which is not free as the federal government's is.
 - **The Southern Pacific's own photographs of the Oakland Mole from after 1906,** in the Historic American Buildings Survey: no sign that they were published.
 - **At the California State Library:** San Leandro at Davis and Washington streets, Melrose, and the Horseshoe Line's track in Alameda, all dated about 1906 or after with no maker and no sign of publication; Washington Street on 4 July 1905 by Walter V. Howe, whose year of death was not found; car 106 of the Oakland Transit Company in 1902 by Henry King Nourse, who died in 1968.

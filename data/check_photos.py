@@ -26,7 +26,10 @@ REASONS = (
     "unpublished, made before 1906, maker unknown",
     "unpublished, maker died before 1956",
     "holder says public domain",
+    "free license",
 )
+# The licenses that let anyone publish and change a picture, some asking for credit. None that bars selling or changing.
+LICENSES = ("CC0 1.0", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0")
 FIELDS = (
     "id",
     "title",
@@ -51,7 +54,7 @@ FIELDS = (
     "kind",
 )
 NEEDED = ("id", "title", "shows", "page", "holder", "date", "rights")
-RIGHTS = ("reason", "evidence", "holder says", "checked")
+RIGHTS = ("reason", "license", "license url", "credit", "evidence", "holder says", "checked")
 PLACE = ("where", "town", "point", "sure", "facing", "from")
 DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 # The East Bay, with room to spare: a point outside it is a slip of the hand.
@@ -64,6 +67,11 @@ def faults() -> list[str]:
     network = json.loads((HERE / "../maps/network/network.json").read_text())
     lines = {line["id"] for layer in ("track", "routes") for line in network[layer]["lines"]}
     towns = {city["name"] for city in json.loads((HERE / "cities.json").read_text())["cities"]}
+    streets = {}
+    for stretch in json.loads((HERE / "../maps/network/data/network.geojson").read_text())["features"]:
+        about = stretch["properties"]
+        if about.get("street") and about.get("town"):
+            streets.setdefault(about["town"], set()).add(about["street"])
     systems = {system["slug"] for system in json.loads((HERE / "systems.json").read_text())["systems"]}
     wrong = []
     seen = set()
@@ -100,6 +108,13 @@ def faults() -> list[str]:
                 fault(f"its rights have `{field}`, which CLAUDE.md does not describe")
         if rights.get("reason") not in REASONS:
             fault(f"its rights rest on `{rights.get('reason')}`, which is not a rule of docs/research/photographs.md")
+        if rights.get("reason") == "free license":
+            if rights.get("license") not in LICENSES:
+                fault(f"its license `{rights.get('license')}` is not one this check knows")
+            if not rights.get("credit") and rights.get("license") != "CC0 1.0":
+                fault("its license asks for credit, and it gives none")
+        elif "license" in rights or "credit" in rights:
+            fault("has a license or a credit, and its rights do not rest on one")
         if not rights.get("evidence"):
             fault("its rights give no evidence")
         if not DATE.fullmatch(rights.get("checked", "")):
@@ -125,6 +140,9 @@ def faults() -> list[str]:
                 fault(f"its line `{line}` is not in maps/network/network.json")
         if photo.get("lines") and place.get("sure") not in ("corner", "street"):
             fault("names lines, and its place is not known to the street")
+        for street in photo.get("streets", []):
+            if street not in streets.get(place.get("town"), ()):
+                fault(f"its street `{street}` is not a street of the network in `{place.get('town')}`")
         for system in photo.get("systems", []):
             if system not in systems:
                 fault(f"its system `{system}` is not in systems.json")

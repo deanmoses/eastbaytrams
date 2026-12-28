@@ -59,7 +59,7 @@ Only what can be seen today goes here. A place of which nothing is left, as Idor
 
 ## A photograph's entry
 
-`photos.json` lists the old photographs the campaign may publish. The owner decided on 27 December 2026 that these are photographs in the public domain only, and that each entry says why it is. `docs/research/photographs.md` gives the rules it goes by, where photographs were looked for, and those whose rights are not settled, which stay out of this file. No page shows a photograph yet, and no image file is in the repo. `check_photos.py`, which `scripts/lint.sh` runs, refuses an entry that lacks its rights or names a line, town or system that is not there.
+`photos.json` lists the old photographs the campaign may publish. The owner decided on 27 December 2026 that these are photographs in the public domain, or under a free license with the credit it asks for, and that each entry says which and why. `docs/research/photographs.md` gives the rules it goes by, where photographs were looked for, and those whose rights are not settled, which stay out of this file. No page shows a photograph yet, and no image file is in the repo. `check_photos.py`, which `scripts/lint.sh` runs, refuses an entry that lacks its rights or names a line, town or system that is not there.
 
 - **`id`** is permanent and readable, as `broadway-oakland-1906`.
 - **`title`** is what a caption calls it. **`shows`** says what is in the picture, written by looking at it and not from the source's caption.
@@ -68,9 +68,10 @@ Only what can be seen today goes here. A place of which nothing is left, as Idor
 - **`pixels`** is the file's width and height, where measured. **`quality`** is a note on a printed photograph: how good the print is and about how wide the photograph is on the page.
 - **`holder`** is the library or archive, with its collection and number where known. **`maker`** is the photographer or publisher, as the source states. Left out where none is named.
 - **`date`** is as `1908`, `1908-05` or `1908-05-24`. **`when`** is `by`, `after` or `about` where the date is not outright: a photograph in a book of 1915 is `by` 1915, whatever year its caption claims. **`date from`** says whose date it is: `source`, `postmark`, or `reading` for a session's own reading of the picture.
-- **`rights`** has four parts:
-    - `reason` is the rule it rests on, one of the five `docs/research/photographs.md` gives: `published before 1931`, `US government work`, `unpublished, made before 1906, maker unknown`, `unpublished, maker died before 1956` or `holder says public domain`.
-    - `evidence` is what shows that the rule holds, such as the imprint and card number, or the issue it was printed in.
+- **`rights`** says why the campaign may publish it:
+    - `reason` is the rule it rests on, one of those `docs/research/photographs.md` gives: `published before 1931`, `US government work`, `unpublished, made before 1906, maker unknown`, `unpublished, maker died before 1956`, `holder says public domain`, or `free license`.
+    - `license`, `license url` and `credit` are for a `free license` only: the license by its short name, as `CC BY 2.0`, the address of its terms, and the credit line it asks for. A page that shows the picture must show the credit and link the license.
+    - `evidence` is what shows that the rule holds, such as the imprint and card number, the issue it was printed in, or where the holder states the license.
     - `holder says` is the holder's own statement of rights, copied exactly, where it makes one. It is kept so that a page can give the credit a holder asks for.
     - `checked` is the day it was looked at.
 - **`place`** is where the picture was taken. Left out where nothing tells.
@@ -78,10 +79,12 @@ Only what can be seen today goes here. A place of which nothing is left, as Idor
     - `sure` is `corner` where it is known to the block, `street` where only the street is, and `area` for anything wider, such as the pier.
     - `point` is the longitude and latitude, only where `sure` is `corner`. It is the corner's point in `maps/addresses/data/`, so it is today's corner, and the camera stood somewhere near it.
     - `facing` is the way the camera looked, where it can be told. `from` says whose place it is: `source`, or `reading`.
-- **`streets`** lists the streets whose rails are in view, as the source names them.
+- **`streets`** lists the streets whose rails are in view, each by its name in `maps/network/data/network.geojson` for the entry's town, as `San Pablo Ave`, so that a street's photographs can be found by the name the map data uses. That is today's name: Castro Street in Hayward is `Mission Blvd`. A street the network data does not have is told in `where` only.
 - **`lines`** lists the routes and lines that ran at the place, by their ids in `maps/network/network.json`. For a `corner` they are those within 40 m of the point. For a `street` they were picked by hand. They say what ran there, at any time, not what the picture shows: a view of 1870 on Broadway lists the electric lines that came later.
 - **`systems`** lists the systems the picture belongs to, by their `slug` in `systems.json`. A picture of a car with no place has this and no `lines`.
 - **`kind`** is `film` for a moving picture. Left out for a photograph.
+
+**To find photographs:** by route or line, `lines`; by city, `place.town`; by street, `streets` with the town; by company, `systems`; by place on the map, `place.point`, which only a `corner` has; by year, `date`.
 
 Add a photograph only when its rights are sure, and say what makes them sure in `evidence`. One that is likely goes in the research doc's "Not settled" until what it lacks is found. Keep the set varied: a ninth view of the pier adds less than a first of a line that has none.
 

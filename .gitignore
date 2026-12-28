@@ -6,6 +6,9 @@ __pycache__/
 # Photos with no confirmed license. Keep out of the public repo.
 /reference/
 
+# The old photographs as their holders serve them, fetched by hand. Where image files live is not settled.
+/photos-originals/
+
 # Each Claude session's own checkout, and settings for this machine alone
 .claude/worktrees/
 .claude/settings.local.json

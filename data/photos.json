@@ -1,5 +1,5 @@
 {
-    "about": "Old photographs of the trams and trains that the campaign may publish, each with where it is held, why it is in the public domain, and where it was taken. Written by hand. CLAUDE.md, beside this file, describes each field, and docs/research/photographs.md says where they were looked for. No image file is in the repo yet.",
+    "about": "Old photographs of the trams and trains that the campaign may publish, each with where it is held, why it may be published, in the public domain or under a license with its credit, and where it was taken. Written by hand. CLAUDE.md, beside this file, describes each field, and docs/research/photographs.md says where they were looked for. No image file is in the repo yet.",
     "photos": [
         {
             "id": "key-route-ferry-depot-and-train-shed-1904",
@@ -118,7 +118,7 @@
                 "from": "source"
             },
             "streets": [
-                "San Pablo Avenue"
+                "San Pablo Ave"
             ],
             "lines": [
                 "key-40th",
@@ -231,7 +231,7 @@
             },
             "streets": [
                 "Broadway",
-                "San Pablo Avenue"
+                "San Pablo Ave"
             ],
             "lines": [
                 "ot-west-oakland",
@@ -280,7 +280,7 @@
             },
             "streets": [
                 "Broadway",
-                "San Pablo Avenue"
+                "San Pablo Ave"
             ],
             "lines": [
                 "ot-west-oakland",
@@ -431,7 +431,7 @@
                 "from": "source"
             },
             "streets": [
-                "Shattuck Avenue"
+                "Shattuck Ave"
             ],
             "lines": [
                 "key-berkeley",
@@ -470,7 +470,7 @@
                 "from": "source"
             },
             "streets": [
-                "Macdonald Avenue"
+                "Macdonald Ave"
             ],
             "lines": [
                 "ess-macdonald",
@@ -506,10 +506,6 @@
                 "sure": "corner",
                 "from": "source"
             },
-            "streets": [
-                "Washington Avenue",
-                "Standard Avenue"
-            ],
             "systems": [
                 "east-shore-and-suburban"
             ],
@@ -538,7 +534,7 @@
                 "from": "reading"
             },
             "streets": [
-                "Park Street"
+                "Park St"
             ],
             "lines": [
                 "ot-park-street",
@@ -601,8 +597,8 @@
                 "from": "source"
             },
             "streets": [
-                "University Avenue",
-                "Oxford Street"
+                "University Ave",
+                "Oxford St"
             ],
             "lines": [
                 "key-3",
@@ -646,7 +642,7 @@
                 "from": "source"
             },
             "streets": [
-                "Telegraph Avenue"
+                "Telegraph Ave"
             ],
             "lines": [
                 "ot-oxford-bancroft",
@@ -689,8 +685,8 @@
                 "from": "source"
             },
             "streets": [
-                "San Pablo Avenue",
-                "University Avenue"
+                "San Pablo Ave",
+                "University Ave"
             ],
             "lines": [
                 "ot-san-pablo",
@@ -792,7 +788,7 @@
                 "from": "source"
             },
             "streets": [
-                "Shattuck Avenue"
+                "Shattuck Ave"
             ],
             "lines": [
                 "key-berkeley",
@@ -836,7 +832,7 @@
             },
             "streets": [
                 "Broadway",
-                "Telegraph Avenue"
+                "Telegraph Ave"
             ],
             "lines": [
                 "ot-college",
@@ -903,9 +899,6 @@
                 "sure": "street",
                 "from": "source"
             },
-            "streets": [
-                "East Fourteenth Street"
-            ],
             "lines": [
                 "ot-east-14th",
                 "key-1"
@@ -913,7 +906,10 @@
             "systems": [
                 "key-system"
             ],
-            "file is": "the whole page"
+            "file is": "the whole page",
+            "streets": [
+                "International Blvd"
+            ]
         },
         {
             "id": "first-electric-cars-from-oakland-to-hayward-1892",
@@ -1165,15 +1161,15 @@
                 "sure": "street",
                 "from": "source"
             },
-            "streets": [
-                "Castro Street"
-            ],
             "lines": [
                 "ot-east-14th",
                 "key-1"
             ],
             "systems": [
                 "key-system"
+            ],
+            "streets": [
+                "Mission Blvd"
             ]
         },
         {
@@ -1205,7 +1201,7 @@
                 "from": "source"
             },
             "streets": [
-                "Macdonald Avenue"
+                "Macdonald Ave"
             ],
             "lines": [
                 "ess-macdonald",
@@ -1277,7 +1273,7 @@
                 "from": "source"
             },
             "streets": [
-                "Shattuck Avenue"
+                "Shattuck Ave"
             ],
             "lines": [
                 "key-berkeley",
@@ -1323,7 +1319,7 @@
                 "from": "reading"
             },
             "streets": [
-                "Shattuck Avenue"
+                "Shattuck Ave"
             ],
             "lines": [
                 "key-berkeley",
@@ -1512,7 +1508,7 @@
                 "from": "source"
             },
             "streets": [
-                "Shattuck Avenue"
+                "Shattuck Ave"
             ],
             "lines": [
                 "key-berkeley",
@@ -1680,7 +1676,7 @@
                 "from": "reading"
             },
             "streets": [
-                "Shattuck Avenue"
+                "Shattuck Ave"
             ],
             "lines": [
                 "key-berkeley",
@@ -1725,7 +1721,7 @@
                 "from": "reading"
             },
             "streets": [
-                "Shattuck Avenue"
+                "Shattuck Ave"
             ],
             "lines": [
                 "key-berkeley",
@@ -1767,7 +1763,7 @@
                 "from": "reading"
             },
             "streets": [
-                "Washington Street"
+                "Washington St"
             ],
             "lines": [
                 "ot-washington",
@@ -1804,9 +1800,6 @@
                 "sure": "area",
                 "from": "source"
             },
-            "streets": [
-                "Haywards Boulevard"
-            ],
             "systems": [
                 "key-system"
             ]
@@ -1995,8 +1988,7 @@
                 "from": "reading"
             },
             "streets": [
-                "Broadway",
-                "13th Street"
+                "Broadway"
             ],
             "systems": [
                 "key-system"
@@ -2121,7 +2113,7 @@
             },
             "streets": [
                 "Broadway",
-                "12th Street"
+                "12th St"
             ],
             "lines": [
                 "ot-west-oakland",
@@ -2171,7 +2163,7 @@
                 "from": "reading"
             },
             "streets": [
-                "Shattuck Avenue"
+                "Shattuck Ave"
             ],
             "lines": [
                 "key-berkeley",
@@ -2288,8 +2280,8 @@
                 "from": "source"
             },
             "streets": [
-                "Oxford Street",
-                "Hearst Avenue"
+                "Oxford St",
+                "Hearst Ave"
             ],
             "systems": [
                 "key-system"
@@ -2379,8 +2371,8 @@
                 "from": "source"
             },
             "streets": [
-                "San Pablo Avenue",
-                "14th Street"
+                "San Pablo Ave",
+                "14th St"
             ],
             "lines": [
                 "ot-west-oakland",
@@ -2428,7 +2420,7 @@
                 "from": "source"
             },
             "streets": [
-                "Shattuck Avenue"
+                "Shattuck Ave"
             ],
             "lines": [
                 "key-berkeley",
@@ -2501,7 +2493,7 @@
                 "from": "reading"
             },
             "streets": [
-                "Shattuck Avenue"
+                "Shattuck Ave"
             ],
             "lines": [
                 "key-berkeley",
@@ -2583,6 +2575,2803 @@
                 "key-5",
                 "key-6"
             ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "trams-on-the-trestle-at-trestle-glen",
+            "title": "Trams on the trestle at Trestle Glen",
+            "shows": "A long, high timber trestle crosses a bare valley, with two open electric cars and people standing on it and a framed tower at its far end.",
+            "page": "https://digicoll.lib.berkeley.edu/record/73937",
+            "file": "https://digicoll.lib.berkeley.edu/record/73937/files/I0001437A.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Frank B. Rodolph Photograph Collection, BANC PIC 1905.17161:056--PIC",
+            "maker": "Rodolph, Frank B. (Frank Bequette), 1843-1923",
+            "date": "1893",
+            "when": "after",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, maker died before 1956",
+                "evidence": "The library names the photographer, Frank B. Rodolph, who died in 1923, and dates the print 1893 to 1900.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Trestle Glen, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "tram-on-the-trestle-above-old-boilers-trestle-glen",
+            "title": "Tram on the trestle above old boilers, Trestle Glen",
+            "shows": "An open electric car full of people stands on a timber trestle, seen from below past two large iron boilers lying in the weeds.",
+            "page": "https://digicoll.lib.berkeley.edu/record/74310",
+            "file": "https://digicoll.lib.berkeley.edu/record/74310/files/I0001438A.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Frank B. Rodolph Photograph Collection, BANC PIC 1905.17161:057--PIC",
+            "maker": "Rodolph, Frank B. (Frank Bequette), 1843-1923",
+            "date": "1893",
+            "when": "after",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, maker died before 1956",
+                "evidence": "The library names the photographer, Frank B. Rodolph, who died in 1923, and dates the print 1893 to 1900.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Trestle Glen, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-cable-car-no-1",
+            "title": "Oakland cable car no. 1",
+            "shows": "A cable car with an open front section and a closed rear stands on a dirt street with two men beside it, and low houses and trees behind.",
+            "page": "https://digicoll.lib.berkeley.edu/record/73930",
+            "file": "https://digicoll.lib.berkeley.edu/record/73930/files/I0000728A.jpg",
+            "holder": "UC Berkeley, Bancroft Library, BANC PIC 1905.17150:029--PIC",
+            "maker": "Rodolph, Frank B. (Frank Bequette), 1843-1923",
+            "date": "1891",
+            "when": "about",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, maker died before 1956",
+                "evidence": "The library names the photographer, Frank B. Rodolph, who died in 1923, and dates the print about 1891, with a question mark.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "washington-street-from-city-hall-oakland-1880s",
+            "title": "Washington Street from City Hall, Oakland, 1880s",
+            "shows": "Looking down a broad street with two tracks in its middle, past a tall bay-windowed corner building on the right and a row of trees on the left.",
+            "page": "https://digicoll.lib.berkeley.edu/record/74412",
+            "file": "https://digicoll.lib.berkeley.edu/record/74412/files/I0001442A.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Frank B. Rodolph Photograph Collection, BANC PIC 1905.17161:061--PIC",
+            "maker": "Rodolph, Frank B. (Frank Bequette), 1843-1923",
+            "date": "1880",
+            "when": "after",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, maker died before 1956",
+                "evidence": "The library names the photographer, Frank B. Rodolph, who died in 1923, and dates the print about 1880 to 1895.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Washington Street from City Hall, at 14th Street, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.27246,
+                    37.80482
+                ],
+                "sure": "corner",
+                "facing": "south",
+                "from": "source"
+            },
+            "lines": [
+                "ot-west-oakland",
+                "key-12",
+                "key-3",
+                "ot-washington"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-consolidated-car-9-before-a-row-of-houses",
+            "title": "Oakland Consolidated car 9 before a row of houses",
+            "shows": "A single-truck electric car lettered O.C. St. Ry. Co., with open ends and a closed middle, stands in a street of two-storey houses with bay windows.",
+            "page": "https://digicoll.lib.berkeley.edu/record/211352",
+            "file": "https://digicoll.lib.berkeley.edu/record/211352/files/cubanc_25_3_00402603a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:217--ALB",
+            "date": "1898",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The car is lettered for the Oakland Consolidated Street Railway. Wikipedia's Key System article lists that company among the six merged in 1898, so the picture is older than 1906. No maker is named and nothing shows it was published.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-consolidated-car-on-the-eighth-street-branch",
+            "title": "Oakland Consolidated car on the Eighth Street branch",
+            "shows": "A long electric car with a sign reading Eighth on its end stands under trees with four uniformed men on its step and beside it.",
+            "page": "https://digicoll.lib.berkeley.edu/record/211355",
+            "file": "https://digicoll.lib.berkeley.edu/record/211355/files/cubanc_25_3_00402606a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:220--ALB",
+            "date": "1898",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The library's caption names the Oakland Consolidated Street Railway Company and the Eighth Street branch of the Grove Street line. Wikipedia's Key System article lists that company among the six merged in 1898, so the picture is older than 1906. No maker is named and nothing shows it was published.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Eighth Street branch of the Grove Street line, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "piedmont-and-mountain-view-railway-car-114",
+            "title": "Piedmont and Mountain View Railway car 114",
+            "shows": "An electric car numbered 114 and lettered Pied. & Mt. View Ry. stands with three uniformed men at its rear step.",
+            "page": "https://digicoll.lib.berkeley.edu/record/211415",
+            "file": "https://digicoll.lib.berkeley.edu/record/211415/files/cubanc_25_3_00402643a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:251--ALB",
+            "date": "1898",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The car is lettered for the Piedmont and Mountain View Railway. Wikipedia's Key System article lists that company among the six merged in 1898, so the picture is older than 1906. No maker is named and nothing shows it was published.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "open-car-for-piedmont-under-the-eucalyptus",
+            "title": "Open car for Piedmont under the eucalyptus",
+            "shows": "An open-sided electric car full of passengers, with a board on its end reading This car direct to Piedmont, stands on a dirt road beneath tall eucalyptus trees.",
+            "page": "https://digicoll.lib.berkeley.edu/record/211408",
+            "file": "https://digicoll.lib.berkeley.edu/record/211408/files/cubanc_25_3_00402639a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:247--ALB",
+            "date": "1898",
+            "when": "by",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The library's caption names the Piedmont and Mountain View Railway. Wikipedia's Key System article lists that company among the six merged in 1898, so the picture is older than 1906. No maker is named and nothing shows it was published.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "double-deck-car-for-trestle-glen",
+            "title": "Double-deck car for Trestle Glen",
+            "shows": "A double-deck electric car, its open top crowded with people in hats, carries boards reading Take this car for Trestle Glen and East Oakland St. Railroad Co.",
+            "page": "https://digicoll.lib.berkeley.edu/record/217036",
+            "file": "https://digicoll.lib.berkeley.edu/record/217036/files/cubanc_25_3_00402590a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:201--ALB",
+            "date": "1897",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The car is lettered for the East Oakland Street Railroad Company, which the Oakland LocalWiki says the Realty Syndicate bought and merged in 1897; the dress is of the 1890s. No maker is named and nothing shows it was published.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "east-oakland-double-deck-car-12-with-its-riders",
+            "title": "East Oakland double-deck car 12 with its riders",
+            "shows": "Men in dark suits and bowler hats fill the open upper deck and the stairs of double-deck car 12, which stands on a low timber trestle among eucalyptus.",
+            "page": "https://digicoll.lib.berkeley.edu/record/217035",
+            "file": "https://digicoll.lib.berkeley.edu/record/217035/files/cubanc_25_3_00402589a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:200--ALB",
+            "date": "1897",
+            "when": "about",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The library's caption names the East Oakland Street Railroad Company, which the Oakland LocalWiki says the Realty Syndicate bought and merged in 1897; the dress is of the 1890s. No maker is named and nothing shows it was published.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "east-oakland-street-railroad-car-8-and-its-crew",
+            "title": "East Oakland Street Railroad car 8 and its crew",
+            "shows": "A small electric car numbered 8, with a board for 4th Avenue, Peralta Heights and East Oakland along its roof, stands on a bare hillside with four men posed in front.",
+            "page": "https://digicoll.lib.berkeley.edu/record/217032",
+            "file": "https://digicoll.lib.berkeley.edu/record/217032/files/cubanc_25_3_00402586a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:197--ALB",
+            "date": "1897",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The car is lettered for the East Oakland Street Railroad Company, which the Oakland LocalWiki says the Realty Syndicate bought and merged in 1897. No maker is named and nothing shows it was published.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-railroad-company-cars-and-their-crews",
+            "title": "Oakland Railroad Company cars and their crews",
+            "shows": "Two small cars lettered Oakland Railroad Co. stand end to end under trees, with two men in work clothes leaning on the nearer one.",
+            "page": "https://digicoll.lib.berkeley.edu/record/210995",
+            "file": "https://digicoll.lib.berkeley.edu/record/210995/files/cubanc_25_3_00402560a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:171--ALB",
+            "date": "1901",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The cars are lettered for the Oakland Railroad Company, which the Oakland LocalWiki says the Oakland Transit Company acquired in February 1901. No maker is named and nothing shows it was published.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "horse-car-at-piedmont-and-pleasant-valley-avenues-1882",
+            "title": "Horse car at Piedmont and Pleasant Valley avenues, 1882",
+            "shows": "An open horse car with a striped awning stands behind a board fence, its driver at the front, with a small house and trees beyond.",
+            "page": "https://digicoll.lib.berkeley.edu/record/210935",
+            "file": "https://digicoll.lib.berkeley.edu/record/210935/files/cubanc_25_3_00402529a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:140--ALB",
+            "date": "1882",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The caption typed on the print begins 'Taken 1882'. No maker is named and nothing shows it was published.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Piedmont Avenue at Pleasant Valley Avenue, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.24743,
+                    37.83025
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "lines": [
+                "ot-piedmont",
+                "key-10",
+                "key-27"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "horse-car-line-on-the-twelfth-street-dam-1890",
+            "title": "Horse-car line on the Twelfth Street dam, 1890",
+            "shows": "A muddy road with a single track runs toward a low bridge and a few buildings, with large oaks and a white fence on the left and a pole line beside the track.",
+            "page": "https://digicoll.lib.berkeley.edu/record/216082",
+            "file": "https://digicoll.lib.berkeley.edu/record/216082/files/cubanc_25_3_00397346a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.46:006--ALB",
+            "date": "1890",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The library's caption reads 'Twelfth Street Dam in 1890' and the mount is marked 'ca. 1890'. No maker is named and nothing shows it was published.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Twelfth Street dam at Lake Merritt, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue",
+            "title": "Three car lines meet at Sixth Street and Macdonald Avenue, Richmond",
+            "shows": "Three electric cars stand on different tracks at a wide dirt junction in front of a two-storey corner building with awnings, under a web of overhead wire.",
+            "page": "https://digicoll.lib.berkeley.edu/record/210871",
+            "file": "https://digicoll.lib.berkeley.edu/record/210871/files/cubanc_25_3_00402465a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:043--ALB",
+            "maker": "Turrill & Miller",
+            "date": "1910",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "A view by the San Francisco firm Turrill & Miller with its title lettered in the negative, '6th St. & McDonald Av., Richmond. Junction, Three Electric Car Lines': the form the firm sold its views in. The library's caption names the firm. The cars and the automobile are of about 1910.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Sixth Street at Macdonald Avenue, Richmond",
+                "town": "Richmond",
+                "point": [
+                    -122.36374,
+                    37.9357
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Macdonald Ave"
+            ],
+            "lines": [
+                "ess-sixth",
+                "ess-macdonald",
+                "key-1"
+            ],
+            "systems": [
+                "east-shore-and-suburban",
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-leaving-the-macdonald-avenue-subway-richmond",
+            "title": "Car leaving the Macdonald Avenue subway, Richmond",
+            "shows": "An electric car climbs out of a concrete underpass beneath the railroad, with the Southern Pacific depot on the left, an automobile at the fence and wires overhead.",
+            "page": "https://digicoll.lib.berkeley.edu/record/210870",
+            "file": "https://digicoll.lib.berkeley.edu/record/210870/files/cubanc_25_3_00402464a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:042--ALB",
+            "maker": "Turrill & Miller",
+            "date": "1910",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "A view by the San Francisco firm Turrill & Miller with its title lettered in the negative, 'New 50,000 Dollar Subway under Southern Pacific R.R. Showing S.P. Depot. 20th St. & McDonald Av., Richmond': the form the firm sold its views in. The library's caption names the firm. The cars and the automobile are of about 1910.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Macdonald Avenue subway under the Southern Pacific, at 20th Street, Richmond",
+                "town": "Richmond",
+                "sure": "street",
+                "from": "source"
+            },
+            "streets": [
+                "Macdonald Ave"
+            ],
+            "lines": [
+                "ess-macdonald",
+                "key-1"
+            ],
+            "systems": [
+                "east-shore-and-suburban",
+                "key-system"
+            ]
+        },
+        {
+            "id": "east-shore-and-suburban-car-and-crew-1905",
+            "title": "East Shore and Suburban car and its crew, 1905",
+            "shows": "A single-truck electric car lettered East Shore and Suburban Railway stands beside a board building with a painted sign, two men in uniform in front of it.",
+            "page": "https://digicoll.lib.berkeley.edu/record/216352",
+            "file": "https://digicoll.lib.berkeley.edu/record/216352/files/cubanc_25_3_00397602a_ii.jpg",
+            "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.46:208--ALB",
+            "date": "1905",
+            "date from": "source",
+            "rights": {
+                "reason": "unpublished, made before 1906, maker unknown",
+                "evidence": "The library's caption reads 'East Shore and Suburban Railroad. 1905'. No maker is named and nothing shows it was published. The rule turns on that year: a photograph of 1906 would not count until 2027.",
+                "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Richmond",
+                "town": "Richmond",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "east-shore-and-suburban"
+            ]
+        },
+        {
+            "id": "key-route-signal-bridge-at-san-pablo-avenue",
+            "title": "Key Route signal bridge at San Pablo Avenue, 1911",
+            "shows": "A Key Route electric car passes under a steel signal bridge where two double-track lines come together. Derails and switch rods lie between the rails in the foreground.",
+            "caption": "Signal bridge over the Berkeley and Claremont lines at a point where they verge into the main line at San Pablo Ave. Note derailer system on tracks in foreground positively prohibiting passage of train unless main line tracks are clear",
+            "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 39",
+            "page": "https://archive.org/details/greateroakland1901blak/page/n54",
+            "file": "https://archive.org/download/greateroakland1901blak/page/n54.jpg",
+            "file is": "the whole page",
+            "quality": "good; photograph about 2000 px wide on the 2373 px page",
+            "holder": "The Library of Congress",
+            "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+                "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route main line at San Pablo Avenue, where the Berkeley and Claremont lines join it",
+                "town": "Emeryville",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "San Pablo Ave"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-traction-shops-and-key-route-tower-yerba",
+            "title": "Oakland Traction shops and Key Route tower, Yerba Buena Avenue, 1911",
+            "shows": "A high view over long shop buildings and yards full of materials and stored cars. A Key Route train rounds a curve past an interlocking tower in the foreground.",
+            "caption": "Birdseye view of the Oakland Traction Co. Shops, Material Yards and Storage Yards on Yerba Buena Ave. with Key Route Interlocking Tower No. 2 and Key Route Train rounding curve in foreground",
+            "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 40",
+            "page": "https://archive.org/details/greateroakland1901blak/page/n55",
+            "file": "https://archive.org/download/greateroakland1901blak/page/n55.jpg",
+            "file is": "the whole page",
+            "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1500 px wide",
+            "holder": "The Library of Congress",
+            "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+                "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Oakland Traction Company shops on Yerba Buena Avenue",
+                "town": "Emeryville",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Yerba Buena Ave"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "general-office-of-the-key-route-and-oakland",
+            "title": "General office of the Key Route and Oakland Traction, San Pablo Avenue and Jones Street, 1911",
+            "shows": "A large gabled brick building on a street corner, with three automobiles standing in front and streetcar rails in the street.",
+            "caption": "General Office of the Key Route and Oakland Traction Co., corner San Pablo Ave. and Jones Street, Oakland, Cal.",
+            "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 42",
+            "page": "https://archive.org/details/greateroakland1901blak/page/n57",
+            "file": "https://archive.org/download/greateroakland1901blak/page/n57.jpg",
+            "file is": "the whole page",
+            "quality": "good; photograph about 2300 px wide, the full width of the page",
+            "holder": "The Library of Congress",
+            "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+                "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "San Pablo Avenue at Jones Street",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "San Pablo Ave"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-traction-power-house-and-car-sheds-hayward",
+            "title": "Oakland Traction power house and car sheds, Hayward, 1911",
+            "shows": "An open-sided car shed with streetcars standing in it, beside a power house with tall stacks.",
+            "caption": "Power House, Car Sheds and Headquarters of Oakland Traction Co. at Hayward. Cal.",
+            "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 43",
+            "page": "https://archive.org/details/greateroakland1901blak/page/n58",
+            "file": "https://archive.org/download/greateroakland1901blak/page/n58.jpg",
+            "file is": "the whole page",
+            "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1400 px wide",
+            "holder": "The Library of Congress",
+            "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+                "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Oakland Traction Company power house and car sheds",
+                "town": "Hayward",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "storage-tracks-at-oakland-traction-s-central-station",
+            "title": "Storage tracks at Oakland Traction's Central Station, East Oakland, 1911",
+            "shows": "Rows of streetcars standing on open yard tracks under trolley wires.",
+            "caption": "Storage Tracks at Oakland Traction Co., Central Station in East Oakland",
+            "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 45",
+            "page": "https://archive.org/details/greateroakland1901blak/page/n60",
+            "file": "https://archive.org/download/greateroakland1901blak/page/n60.jpg",
+            "file is": "the whole page",
+            "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1200 px wide",
+            "holder": "The Library of Congress",
+            "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+                "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Oakland Traction Company Central Station, East Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "trolley-wires-on-the-alameda-mole-1911",
+            "title": "Trolley wires on the Alameda Mole, 1911",
+            "shows": "Several tracks run out along the mole under steel bridges that carry the overhead wires for the Southern Pacific electric trains.",
+            "caption": "Trolley Wires, Alameda Mole, Cal.",
+            "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 55",
+            "page": "https://archive.org/details/greateroakland1901blak/page/n70",
+            "file": "https://archive.org/download/greateroakland1901blak/page/n70.jpg",
+            "file is": "the whole page",
+            "quality": "good; photograph about 1600 px wide",
+            "holder": "The Library of Congress",
+            "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+                "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Alameda Mole",
+                "town": "Alameda",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "southern-pacific-electric-train-1911",
+            "title": "Southern Pacific electric train, 1911",
+            "shows": "A three-car Southern Pacific electric train with raised pantographs stands on track beside a road.",
+            "caption": "Southern Pacific Electric Train",
+            "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 60",
+            "page": "https://archive.org/details/greateroakland1901blak/page/n75",
+            "file": "https://archive.org/download/greateroakland1901blak/page/n75.jpg",
+            "file is": "the whole page",
+            "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1250 px wide",
+            "holder": "The Library of Congress",
+            "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+                "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "southern-pacific-electric-cars-1911",
+            "title": "Southern Pacific electric cars, 1911",
+            "shows": "A close view of two coupled Southern Pacific electric cars, the nearer numbered 600, with a pantograph on the roof.",
+            "caption": "Southern Pacific Electric Cars",
+            "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 63",
+            "page": "https://archive.org/details/greateroakland1901blak/page/n78",
+            "file": "https://archive.org/download/greateroakland1901blak/page/n78.jpg",
+            "file is": "the whole page",
+            "quality": "good; photograph about 1600 px wide",
+            "holder": "The Library of Congress",
+            "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+                "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "broadway-oakland-in-the-early-days",
+            "title": "Broadway, Oakland, in the early days",
+            "shows": "A wide dirt street with a large oak tree and a horseman. A railway passenger car stands at the left.",
+            "caption": "Broadway, Oakland, in the Early Days, now the Heart of the Business District",
+            "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 128",
+            "page": "https://archive.org/details/greateroakland1901blak/page/n143",
+            "file": "https://archive.org/download/greateroakland1901blak/page/n143.jpg",
+            "file is": "the whole page",
+            "quality": "good; photograph about 2100 px wide",
+            "holder": "The Library of Congress",
+            "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+                "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-route-inn-22nd-street-and-broadway-1911",
+            "title": "Key Route Inn, 22nd Street and Broadway, 1911",
+            "shows": "A long half-timbered hotel with two automobiles in front. At the right is the covered entrance through which Key Route trains ran.",
+            "caption": "Key Route Inn, 22nd and Broadway",
+            "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 291",
+            "page": "https://archive.org/details/greateroakland1901blak/page/n306",
+            "file": "https://archive.org/download/greateroakland1901blak/page/n306.jpg",
+            "file is": "the whole page",
+            "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1250 px wide",
+            "holder": "The Library of Congress",
+            "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+            "date": "1911",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+                "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "22nd Street at Broadway",
+                "town": "Oakland",
+                "point": [
+                    -122.26717,
+                    37.81094
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway"
+            ],
+            "lines": [
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-6"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "telegraph-avenue-berkeley-1920s",
+            "title": "Telegraph Avenue, Berkeley, 1920s",
+            "shows": "A business street with parked automobiles, an Owl Drug Co. store at the left and a \"Varsity\" sign at the right, under trolley wires. The rails do not show clearly.",
+            "caption": "TELEGRAPH AVENUE, BERKELEY",
+            "printed in": "Frank C. Merritt, History of Alameda County, California, vol. 1 (Chicago: S. J. Clarke, 1928), unnumbered plate, upper photograph",
+            "page": "https://archive.org/details/historyofalameda01merr/page/n586",
+            "file": "https://archive.org/download/historyofalameda01merr/page/n586.jpg",
+            "file is": "the whole page",
+            "quality": "fair; upper of two photographs on the leaf, about 1750 px wide",
+            "holder": "San Francisco Public Library",
+            "date": "1928",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Telegraph Avenue",
+                "town": "Berkeley",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Telegraph Ave"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "coal-bunkers-at-the-foot-of-webster-street",
+            "title": "Coal bunkers at the foot of Webster Street, Oakland, 1896",
+            "shows": "Waterfront coal bunkers with ships' masts behind. An electric streetcar stands at the right edge.",
+            "caption": "COAL BUNKERS, FOOT OF WEBSTER STREET, OAKLAND, 1896",
+            "printed in": "Frank C. Merritt, History of Alameda County, California, vol. 1 (Chicago: S. J. Clarke, 1928), unnumbered plate, middle photograph",
+            "page": "https://archive.org/details/historyofalameda01merr/page/n226",
+            "file": "https://archive.org/download/historyofalameda01merr/page/n226.jpg",
+            "file is": "the whole page",
+            "quality": "fair; middle of three photographs on the leaf, about 1350 px wide",
+            "holder": "San Francisco Public Library",
+            "date": "1928",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "foot of Webster Street",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Webster St"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "looking-up-washington-street-oakland-1898",
+            "title": "Looking up Washington Street, Oakland, 1898",
+            "shows": "A street of Victorian business blocks under trolley wires, with a streetcar in the distance and a man with a handcart in the roadway.",
+            "caption": "LOOKING UP WASHINGTON STREET, OAKLAND.",
+            "printed in": "Alameda County Illustrated: The Eden of the Pacific (Oakland: Oakland Tribune, 1898), p. 38",
+            "page": "https://archive.org/details/cafrwtm_001846/page/n41",
+            "file": "https://archive.org/download/cafrwtm_001846/page/n41.jpg",
+            "file is": "the whole page",
+            "quality": "good; photograph about 3300 px wide on the 600 ppi scan. The same book is also at archive.org/details/alamedacountyede00unse, four leaves later",
+            "holder": "Washington Township Museum of Local History, through California Revealed",
+            "date": "1898",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Alameda County, the Eden of the Pacific, Oakland: Oakland Tribune, 1898",
+                "holder says": "Public Domain. No restrictions on use.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Washington Street",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Washington St"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "twelfth-street-dam-and-lake-merritt-boulevard-1898",
+            "title": "Twelfth Street dam and Lake Merritt boulevard, 1898",
+            "shows": "A double streetcar track with poles and wires runs across the dam at the foot of Lake Merritt.",
+            "caption": "SECTION OF LAKE MERRITT BOULEVARD AND TWELFTH STREET DAM.",
+            "printed in": "Alameda County Illustrated: The Eden of the Pacific (Oakland: Oakland Tribune, 1898), p. 60",
+            "page": "https://archive.org/details/cafrwtm_001846/page/n63",
+            "file": "https://archive.org/download/cafrwtm_001846/page/n63.jpg",
+            "file is": "the whole page",
+            "quality": "good; lower photograph on the page, about 2600 px wide on the 600 ppi scan",
+            "holder": "Washington Township Museum of Local History, through California Revealed",
+            "date": "1898",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Alameda County, the Eden of the Pacific, Oakland: Oakland Tribune, 1898",
+                "holder says": "Public Domain. No restrictions on use.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Twelfth Street dam at the foot of Lake Merritt",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "12th St"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-on-the-road-to-trestle-glen-1898",
+            "title": "Car on the road to Trestle Glen, 1898",
+            "shows": "A double-deck open electric car lettered \"Trestle Glen\", full of passengers, beside a timber trestle.",
+            "caption": "ON THE ROAD TO TRESTLE GLEN.",
+            "printed in": "Alameda County Illustrated: The Eden of the Pacific (Oakland: Oakland Tribune, 1898), p. 68",
+            "page": "https://archive.org/details/cafrwtm_001846/page/n71",
+            "file": "https://archive.org/download/cafrwtm_001846/page/n71.jpg",
+            "file is": "the whole page",
+            "quality": "good; photograph about 3000 px wide on the 600 ppi scan",
+            "holder": "Washington Township Museum of Local History, through California Revealed",
+            "date": "1898",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Alameda County, the Eden of the Pacific, Oakland: Oakland Tribune, 1898",
+                "holder says": "Public Domain. No restrictions on use.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "on the line to Trestle Glen",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "southern-pacific-main-line-depot-oakland-1914",
+            "title": "Southern Pacific main line depot, Oakland, 1914",
+            "shows": "The large stone station building with a curve of streetcar track in the foreground and an electric car standing at the raised upper platform.",
+            "caption": "A MAIN LINE PASSENGER DEPOT OF THE SOUTHERN PACIFIC, OAKLAND",
+            "printed in": "Joseph E. Baker, ed., Past and Present of Alameda County, California, vol. 1 (Chicago: S. J. Clarke, 1914), unnumbered plate, upper photograph",
+            "page": "https://archive.org/details/pastpresentofala001bake/page/n456",
+            "file": "https://archive.org/download/pastpresentofala001bake/page/n456.jpg",
+            "file is": "the whole page",
+            "quality": "fair; upper of two photographs on the leaf, about 1600 px wide",
+            "holder": "Allen County Public Library Genealogy Center",
+            "date": "1914",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Past and Present of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1914",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Southern Pacific main line passenger depot",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "southern-pacific"
+            ]
+        },
+        {
+            "id": "macdonald-avenue-richmond-1925",
+            "title": "Macdonald Avenue, Richmond, 1925",
+            "shows": "A business street with a double streetcar track down the middle under trolley wires, with automobiles and lamp standards along the curbs.",
+            "caption": "MACDONALD AVENUE, RICHMOND, 1925",
+            "printed in": "J. P. Munro-Fraser and others, History of Contra Costa County, California (Los Angeles: Historic Record Co., 1926), unnumbered plate, upper photograph",
+            "page": "https://archive.org/details/historyofcontra00munr/page/n111",
+            "file": "https://archive.org/download/historyofcontra00munr/page/n111.jpg",
+            "file is": "the whole page",
+            "quality": "good; upper photograph on the leaf, about 2000 px wide",
+            "holder": "San Francisco Public Library",
+            "date": "1926",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "History of Contra Costa County, California, Los Angeles: Historic Record Co., 1926",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Macdonald Avenue",
+                "town": "Richmond",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Macdonald Ave"
+            ],
+            "systems": [
+                "east-shore-and-suburban",
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-traction-central-division-yards-and-inspection-shed",
+            "title": "Oakland Traction Central Division yards and inspection shed, 1908",
+            "shows": "A fan of yard tracks leads to an open timber inspection shed with a hipped roof. Streetcars stand on the tracks on both sides.",
+            "caption": "Oakland Traction Company—View of Yards and Inspection Shed",
+            "printed in": "Electric Railway Journal, vol. XXXII, no. 12, August 22 1908, p. 509 (article \"Central Division Station of the Oakland Traction Company\")",
+            "page": "https://archive.org/details/electricrailway321908newy/page/n524",
+            "file": "https://archive.org/download/electricrailway321908newy/page/n524.jpg",
+            "file is": "the whole page",
+            "quality": "good; upper of two photographs on the page, about 2400 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1908-08",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., August 22 1908",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Oakland Traction Company Central Division, East 18th Street between Second and Third Avenues (from the plan printed on the same page)",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "E 18th St"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-traction-central-division-headquarters-1908",
+            "title": "Oakland Traction Central Division headquarters, 1908",
+            "shows": "A two-story brick and timber office at the corner of a fenced car yard, with a streetcar at the left edge and rails in the street. The same photograph, trimmed, is in the journal of October 2 1909, plate XXXV.",
+            "caption": "Oakland Traction Company—Central Division Headquarters, with Yards and Inspection Shed",
+            "printed in": "Electric Railway Journal, vol. XXXII, no. 12, August 22 1908, p. 509 (article \"Central Division Station of the Oakland Traction Company\")",
+            "page": "https://archive.org/details/electricrailway321908newy/page/n524",
+            "file": "https://archive.org/download/electricrailway321908newy/page/n524.jpg",
+            "file is": "the whole page",
+            "quality": "good; lower of two photographs on the page, about 2400 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1908-08",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., August 22 1908",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Oakland Traction Company Central Division, East 18th Street between Second and Third Avenues (from the plan printed on the same page)",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "E 18th St"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-traction-wrecking-tool-car-and-crane-1909",
+            "title": "Oakland Traction wrecking tool car and crane, 1909",
+            "shows": "A work car lettered \"Wrecking Tool Car\" and \"Mechanical Dept.\" coupled to a rail crane, outside a shop building.",
+            "caption": "Oakland Electric Railways—Wrecking Tool Car and Crane",
+            "printed in": "Electric Railway Journal, vol. XXXIV, no. 14, October 2 1909, plate XXXV (article on the Oakland electric railways)",
+            "page": "https://archive.org/details/electricrailway341909newy/page/n618",
+            "file": "https://archive.org/download/electricrailway341909newy/page/n618.jpg",
+            "file is": "the whole page",
+            "quality": "good; first of four photographs on the plate, about 2100 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1909-10",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., October 2 1909",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-traction-shops-beside-the-key-route-main",
+            "title": "Oakland Traction shops beside the Key Route main line, Emeryville, 1909",
+            "shows": "A long row of gabled shop buildings behind a fence, with the Key Route tracks in the foreground and eucalyptus trees behind.",
+            "caption": "Oakland Electric Railways—Shops of the Oakland Traction Company Located on the Key Route Main Line in Emeryville",
+            "printed in": "Electric Railway Journal, vol. XXXIV, no. 14, October 2 1909, plate XXXV (article on the Oakland electric railways)",
+            "page": "https://archive.org/details/electricrailway341909newy/page/n618",
+            "file": "https://archive.org/download/electricrailway341909newy/page/n618.jpg",
+            "file is": "the whole page",
+            "quality": "good; third of four photographs on the plate, a wide strip about 2450 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1909-10",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., October 2 1909",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Oakland Traction Company shops on the Key Route main line",
+                "town": "Emeryville",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-route-roadbed-1909",
+            "title": "Key Route roadbed, 1909",
+            "shows": "Ballasted double track runs straight into the distance between rows of poles carrying the trolley and feeder wires, with open land and eucalyptus on both sides.",
+            "caption": "Oakland Electric Railways—Key Route Roadbed",
+            "printed in": "Electric Railway Journal, vol. XXXIV, no. 14, October 2 1909, plate XXXVI (article on the Oakland electric railways)",
+            "page": "https://archive.org/details/electricrailway341909newy/page/n619",
+            "file": "https://archive.org/download/electricrailway341909newy/page/n619.jpg",
+            "file is": "the whole page",
+            "quality": "fair; plate printed sideways (turn 90 degrees), one of four photographs, about 1650 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1909-10",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., October 2 1909",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "interior-of-the-erection-shop-1909",
+            "title": "Interior of the erection shop, 1909",
+            "shows": "Inside a timber-roofed shop, car body frames stand in a row with stacks of lumber and men at work.",
+            "caption": "Oakland Electric Railways—Interior of Erection Shop",
+            "printed in": "Electric Railway Journal, vol. XXXIV, no. 14, October 2 1909, plate XXXVI (article on the Oakland electric railways)",
+            "page": "https://archive.org/details/electricrailway341909newy/page/n619",
+            "file": "https://archive.org/download/electricrailway341909newy/page/n619.jpg",
+            "file is": "the whole page",
+            "quality": "fair; plate printed sideways (turn 90 degrees), one of four photographs, about 1650 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1909-10",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., October 2 1909",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "a-typical-key-route-suburban-station-1909",
+            "title": "A typical Key Route suburban station, 1909",
+            "shows": "A low shingled station shelter among trees beside the track, with houses behind.",
+            "caption": "Oakland Electric Railways—Typical Suburban Station",
+            "printed in": "Electric Railway Journal, vol. XXXIV, no. 14, October 2 1909, plate XXXVII (article on the Oakland electric railways)",
+            "page": "https://archive.org/details/electricrailway341909newy/page/n620",
+            "file": "https://archive.org/download/electricrailway341909newy/page/n620.jpg",
+            "file is": "the whole page",
+            "quality": "fair; small, about 1200 px wide",
+            "holder": "Smithsonian Libraries",
+            "date": "1909-10",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., October 2 1909",
+                "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-system-express-car-and-local-bus-1927",
+            "title": "Key System express car and local bus, 1927",
+            "shows": "A Key System streetcar and a bus stand side by side at the curb beside a tile-roofed building while passengers cross between them. An automobile is parked at the left.",
+            "caption": "Express car and local bus in the co-ordinated service recently established by Key System Transit Company",
+            "printed in": "Electric Railway Journal, vol. 69, no. 14, April 2 1927, p. 607 (George H. Harris, \"Buses and Cars Give Co-ordinated Local and Express Service\")",
+            "page": "https://archive.org/details/electricrailwayj691mcgrrich/page/n554",
+            "file": "https://archive.org/download/electricrailwayj691mcgrrich/page/n554.jpg",
+            "file is": "the whole page",
+            "quality": "good; cut-out photograph with a ragged edge, about 2000 px wide",
+            "holder": "Prelinger Library",
+            "date": "1927-04",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw-Hill Publishing Co., April 2 1927",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "passengers-changing-between-car-and-bus-at-an",
+            "title": "Passengers changing between car and bus at an express stop, 1927",
+            "shows": "A Key System streetcar and a bus stand end to end on a tree-lined street. A woman steps down from the car and people board the bus.",
+            "caption": "Passengers transferring between car and bus at an express stop",
+            "printed in": "Electric Railway Journal, vol. 69, no. 14, April 2 1927, p. 608 (George H. Harris, \"Buses and Cars Give Co-ordinated Local and Express Service\")",
+            "page": "https://archive.org/details/electricrailwayj691mcgrrich/page/n555",
+            "file": "https://archive.org/download/electricrailwayj691mcgrrich/page/n555.jpg",
+            "file is": "the whole page",
+            "quality": "good; lower half of the page, cut-out photograph about 2050 px wide",
+            "holder": "Prelinger Library",
+            "date": "1927-04",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "Electric Railway Journal, New York: McGraw-Hill Publishing Co., April 2 1927",
+                "holder says": "NOT_IN_COPYRIGHT",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "broadway-at-the-mosswood-park-pergola-1910",
+            "title": "Broadway at the Mosswood Park pergola, 1910",
+            "shows": "The park's white pergola and fence seen across Broadway, with streetcar rails in the roadway and a pole line along the curb.",
+            "caption": "PERGOLA AT ENTRANCE MOSSWOOD PARK, BROADWAY SIDE.",
+            "printed in": "The Park System of Oakland, California: Report of Park Commission; Report of Playground Commission (Oakland, 1910), unnumbered plate",
+            "page": "https://archive.org/details/C104717443/page/n44",
+            "file": "https://archive.org/download/C104717443/page/n44.jpg",
+            "file is": "the whole page",
+            "quality": "good; photograph about 2300 px wide",
+            "holder": "Institute of Governmental Studies Library, University of California, Berkeley",
+            "date": "1910",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "The Park System of Oakland, California, Oakland Park Commission, fiscal year ending June 30 1910",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway along Mosswood Park",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "broadway-along-the-mosswood-park-fence-1910",
+            "title": "Broadway along the Mosswood Park fence, 1910",
+            "shows": "The park fence and trees seen along Broadway, with poles and overhead wires above the street.",
+            "caption": "NEW FENCE, MOSSWOOD PARK, BROADWAY SIDE.",
+            "printed in": "The Park System of Oakland, California: Report of Park Commission; Report of Playground Commission (Oakland, 1910), unnumbered plate",
+            "page": "https://archive.org/details/C104717443/page/n48",
+            "file": "https://archive.org/download/C104717443/page/n48.jpg",
+            "file is": "the whole page",
+            "quality": "good; photograph about 2300 px wide",
+            "holder": "Institute of Governmental Studies Library, University of California, Berkeley",
+            "date": "1910",
+            "when": "by",
+            "rights": {
+                "reason": "published before 1931",
+                "evidence": "The Park System of Oakland, California, Oakland Park Commission, fiscal year ending June 30 1910",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway along Mosswood Park",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "streetcar-on-park-street-alameda",
+            "title": "Streetcar on Park Street, Alameda",
+            "shows": "A single streetcar with a star in a circle on its front comes down the middle of a double-track shopping street of Victorian buildings, with horse-drawn wagons at both kerbs and no motor cars. The print is lettered 'PARK STREET, ALAMEDA'.",
+            "page": "https://www.flickr.com/photos/rideact/15607897581/",
+            "file": "https://live.staticflickr.com/3937/15607897581_9df51b669f_b.jpg",
+            "pixels": [
+                1024,
+                633
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3384 by 2093 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1065",
+            "date": "1908",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Park Street, Alameda",
+                "town": "Alameda",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Park St"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "broadway-at-14th-street-oakland",
+            "title": "Broadway at 14th Street, Oakland",
+            "shows": "Streetcar 318 stands in a wide unpaved junction with a second car crossing behind it, a horse cab waiting beside a street clock, and tall office blocks around. The print is lettered 'BROADWAY AT 14TH STREET, OAKLAND'.",
+            "page": "https://www.flickr.com/photos/rideact/15607900751/",
+            "file": "https://live.staticflickr.com/5614/15607900751_5d69c0e7b3_b.jpg",
+            "pixels": [
+                1024,
+                731
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 2100 by 1500 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1051",
+            "date": "1908",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway at 14th Street, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.27114,
+                    37.80431
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway",
+                "14th St"
+            ],
+            "lines": [
+                "ot-west-oakland",
+                "key-12",
+                "key-3",
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-4",
+                "key-5",
+                "key-6"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "broadway-at-12th-street-oakland",
+            "title": "Broadway at 12th Street, Oakland",
+            "shows": "An open-ended streetcar crosses a busy junction while people in long coats and skirts walk over the rails; a second car waits up the street and shop signs read 'Cigars' and 'Real Estate'. The print is lettered 'BROADWAY AT 12TH STREET, OAKLAND'.",
+            "page": "https://www.flickr.com/photos/rideact/15610535675/",
+            "file": "https://live.staticflickr.com/3935/15610535675_a0a1ba63e7_b.jpg",
+            "pixels": [
+                1024,
+                731
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 2100 by 1500 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1023",
+            "date": "1908",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway at 12th Street, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.27203,
+                    37.80293
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway",
+                "12th St"
+            ],
+            "lines": [
+                "ot-west-oakland",
+                "key-1",
+                "key-14",
+                "key-8",
+                "ot-east-oakland",
+                "ot-college",
+                "key-4",
+                "key-5",
+                "key-6",
+                "key-10",
+                "key-18"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-route-inn-broadway-at-22nd-street-oakland",
+            "title": "Key Route Inn, Broadway at 22nd Street, Oakland",
+            "shows": "A streetcar with open end sections passes a large half-timbered hotel with a square tower and a sign reading 'Key Route Inn', on a muddy street with rails. The print is lettered 'BROADWAY AT 22ND STREET, OAKLAND'.",
+            "page": "https://www.flickr.com/photos/rideact/12094587903/",
+            "file": "https://live.staticflickr.com/3761/12094587903_0875fed486_b.jpg",
+            "pixels": [
+                1024,
+                848
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 4278 by 3544 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, s4-039-001-s",
+            "date": "1908",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence. (This one is filed among the company negatives as a copy negative.).",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway at 22nd Street, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.26677,
+                    37.81155
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway"
+            ],
+            "lines": [
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-6",
+                "key-22nd",
+                "ot-grand"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "streetcars-and-a-key-train-on-shattuck-avenue",
+            "title": "Streetcars and a Key train on Shattuck Avenue, Berkeley",
+            "shows": "Seen from an upper floor: two streetcars, one with 'Telegraph' on its side sign, and a three-car electric train with a roof collector curve through a wide junction while people on foot cross the tracks. The print is lettered 'SHATTUCK AVE., BERKELEY'.",
+            "page": "https://www.flickr.com/photos/rideact/15586863976/",
+            "file": "https://live.staticflickr.com/5607/15586863976_0b70913875_b.jpg",
+            "pixels": [
+                1024,
+                731
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 2100 by 1500 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1024",
+            "date": "1908",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Shattuck Avenue, Berkeley",
+                "town": "Berkeley",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Shattuck Ave"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "40th-street-at-piedmont-avenue-oakland",
+            "title": "40th Street at Piedmont Avenue, Oakland",
+            "shows": "A single streetcar track curves across an unpaved junction in the foreground; at the left an electric train with roof collectors stands beside sheds, and two-storey shops line the far side. The print is lettered '40th St at PIEDMONT AVE.'",
+            "page": "https://www.flickr.com/photos/rideact/14989801144/",
+            "file": "https://live.staticflickr.com/3935/14989801144_af17b7d152_b.jpg",
+            "pixels": [
+                1024,
+                731
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3247 by 2319 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1030",
+            "date": "1908",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "40th Street at Piedmont Avenue, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.25344,
+                    37.82572
+                ],
+                "sure": "corner",
+                "from": "source"
+            },
+            "streets": [
+                "40th St",
+                "Piedmont Ave"
+            ],
+            "lines": [
+                "key-40th",
+                "key-piedmont",
+                "ot-piedmont",
+                "key-10"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "streetcar-in-san-leandro",
+            "title": "Streetcar in San Leandro",
+            "shows": "A streetcar approaches on double track with a crossover in a broad unpaved street, a second car further off, a tall flagpole in the middle distance and at the right a hotel whose sign reads 'Estudillo House'; a horse and cart wait at the kerb. The print is lettered 'SAN LEANDRO'; the scan shows the whole print with its white border.",
+            "page": "https://www.flickr.com/photos/rideact/12193077203/",
+            "file": "https://live.staticflickr.com/2823/12193077203_aa88c8a1d8_b.jpg",
+            "pixels": [
+                1024,
+                724
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3508 by 2480 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, Scan 135",
+            "date": "1908",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "outside the Estudillo House, San Leandro",
+                "town": "San Leandro",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "first-day-of-the-oakland-san-leandro",
+            "title": "First day of the Oakland, San Leandro and Haywards line, San Leandro",
+            "shows": "Four small electric cars stand in a row in front of two-storey wooden buildings while a crowd of men poses around them, seen from above across a curved lawn. A typed strip on the print says it is the first day of service of the Oakland, San Leandro & Haywards Electric Railroad Co., taken in San Leandro on May 7, 1892.",
+            "page": "https://www.flickr.com/photos/rideact/15424585267/",
+            "file": "https://live.staticflickr.com/5613/15424585267_b0b95b3c21_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1076",
+            "date": "1892-05",
+            "date from": "source",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "San Leandro",
+                "town": "San Leandro",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "laying-track-in-a-san-leandro-street",
+            "title": "Laying track in a San Leandro street",
+            "shows": "A street is dug out in a long trench with a labourer leaning on a shovel, heaps of crushed rock, loose timbers and a wheelbarrow; palms, a small plaza and a building signed 'Estudillo' stand beyond, with a streetcar in the distance. The print is stamped 'W. J. BULLUS OAKLAND'.",
+            "page": "https://www.flickr.com/photos/rideact/14990437313/",
+            "file": "https://live.staticflickr.com/3946/14990437313_efe2cb272b_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1083",
+            "maker": "W. J. Bullus, Oakland",
+            "date": "1910",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. The print carries a photographer's stamp, W. J. Bullus of Oakland. He may have worked for the traction company or independently; the page does not say. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "near the Estudillo House, San Leandro",
+                "town": "San Leandro",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "decorated-cars-outside-the-oakes-hotel",
+            "title": "Decorated cars outside the Oakes Hotel",
+            "shows": "Four electric cars hung with bunting stand nose to tail in a dirt street in front of a three-storey hotel whose parapet reads 'Oakes Hotel'; the leading car is lettered 'Oakland San Leandro and Haywards' and dozens of men and boys pose beside it.",
+            "page": "https://www.flickr.com/photos/rideact/15423931579/",
+            "file": "https://live.staticflickr.com/3953/15423931579_a1ff99b1a3_b.jpg",
+            "pixels": [
+                1024,
+                683
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1200 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1098",
+            "date": "1892",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "outside the Oakes Hotel, Hayward",
+                "town": "Hayward",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-at-the-gate-of-mountain-view-cemetery",
+            "title": "Car at the gate of Mountain View Cemetery, Oakland",
+            "shows": "A small enclosed car lettered 'Broadway & Piedmont' and 'Mountain View' stands at the end of its track beside a three-arched stone gate carved 'Mountain View Cemetery'; no overhead wire is visible. The print is lettered 'Entrance to Mountain View Cemetery, Oakland, Cal.'",
+            "page": "https://www.flickr.com/photos/rideact/15586924376/",
+            "file": "https://live.staticflickr.com/5613/15586924376_007af3d065_b.jpg",
+            "pixels": [
+                1024,
+                589
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1725 by 993 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1111",
+            "date": "1900",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "entrance to Mountain View Cemetery, head of Piedmont Avenue, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Piedmont Ave"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "horse-car-of-the-broadway-and-piedmont-railroad",
+            "title": "Horse car of the Broadway and Piedmont Railroad on Broadway",
+            "shows": "One horse draws an open car with a fringed canopy, its dash lettered 'Piedmont', with a driver standing at the front and one passenger, past a four-storey institutional building. A typed strip calls it Broadway & Piedmont Railroad horse car number 8 on Broadway at St. Mary's College in 1878.",
+            "page": "https://www.flickr.com/photos/rideact/14989844584/",
+            "file": "https://live.staticflickr.com/5605/14989844584_b3b9d99dbb_b.jpg",
+            "pixels": [
+                1024,
+                695
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1768 by 1200 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1108",
+            "date": "1878",
+            "date from": "source",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway at St. Mary's College, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Broadway"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "steam-engine-on-telegraph-avenue-at-temescal-1887",
+            "title": "Steam engine on Telegraph Avenue at Temescal, 1887",
+            "shows": "A small steam locomotive stands on track laid in an unpaved street, with men beside it, wooden buildings on both sides and a fence advertising 'Old Judge Cigarettes'; in the foreground two tracks cross a plank bridge. A typed sheet below says it is the Temescal terminus in 1887, the planking is the bridge over the creek, and horse car barns stand beyond the bridge at the right.",
+            "page": "https://www.flickr.com/photos/rideact/20662849254/",
+            "file": "https://live.staticflickr.com/710/20662849254_736ba4d5c9_b.jpg",
+            "pixels": [
+                1024,
+                998
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 5571 by 5427 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr",
+            "date": "1887",
+            "date from": "source",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Telegraph Avenue at Temescal Creek, Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "source"
+            },
+            "streets": [
+                "Telegraph Ave"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "open-car-of-the-oakland-temescal-and-berkeley",
+            "title": "Open car of the Oakland, Temescal and Berkeley line",
+            "shows": "An open-sided electric car with a trolley pole and a letterboard reading 'Oakland, Temescal and Berkeley' stands with two uniformed crewmen posing at its ends and passengers on the cross benches, in front of a picket fence and a house. Handwriting on the print reads '1892 - 1893 Telegraph Ave car'.",
+            "page": "https://www.flickr.com/photos/rideact/15607895861/",
+            "file": "https://live.staticflickr.com/3948/15607895861_47a0821fa7_b.jpg",
+            "pixels": [
+                1024,
+                693
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2030 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1072",
+            "date": "1892",
+            "when": "about",
+            "date from": "source",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-2-of-the-oakland-san-leandro",
+            "title": "Car 2 of the Oakland, San Leandro and Haywards Electric Railway",
+            "shows": "A small four-wheel electric car numbered 2, lettered 'Oakland San Leandro and Haywards' above the windows and 'Electric Railway' below, with a conductor and a motorman standing in front and men sitting on the end platform; a bare hillside and a house are behind.",
+            "page": "https://www.flickr.com/photos/rideact/15424978670/",
+            "file": "https://live.staticflickr.com/5597/15424978670_140f8fbda5_b.jpg",
+            "pixels": [
+                1024,
+                683
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1200 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1068",
+            "date": "1892",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-traction-car-48-for-san-pablo-avenue",
+            "title": "Oakland Traction car 48 for San Pablo Avenue",
+            "shows": "A short single-truck car numbered 48 with a tall roller collector on its roof instead of a trolley pole, a '40th St.' roof sign and a round dash sign reading 'Oakland Traction Co. San Pablo Ave.'; two crewmen stand beside it on ballasted double track next to a lumber yard.",
+            "page": "https://www.flickr.com/photos/rideact/15586908276/",
+            "file": "https://live.staticflickr.com/5606/15586908276_dbafa7e95c_b.jpg",
+            "pixels": [
+                1024,
+                731
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 2100 by 1500 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1052",
+            "date": "1908",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "cable-cars-in-downtown-oakland",
+            "title": "Cable cars in downtown Oakland",
+            "shows": "A cable car with an open front stands in the foreground of a street of brick blocks, a second car beyond it, with a wall sign for 'Abrahamson Dry Goods' and a clock-towered public building closing the view; horse wagons and people in long coats share the street.",
+            "page": "https://www.flickr.com/photos/rideact/15424574427/",
+            "file": "https://live.staticflickr.com/3939/15424574427_cc771a7077_b.jpg",
+            "pixels": [
+                1024,
+                683
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1200 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1057",
+            "date": "1898",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "downtown Oakland, looking toward the clock tower of the old City Hall",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-outside-the-piedmont-baths",
+            "title": "Car outside the Piedmont Baths",
+            "shows": "A single-truck car with open end platforms stands in front of a long brick building with signs reading 'To the Piedmont Baths' and 'Hammam'; a web of overhead wires crosses above.",
+            "page": "https://www.flickr.com/photos/rideact/15423927699/",
+            "file": "https://live.staticflickr.com/3941/15423927699_6273a09c5f_b.jpg",
+            "pixels": [
+                1024,
+                683
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1200 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1050",
+            "date": "1900",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "special-car-267-at-a-tile-roofed-entrance",
+            "title": "Special car 267 at a tile-roofed entrance",
+            "shows": "Streetcar 267, showing 'Special' on its roof sign and a key-shaped company emblem on its front, has stopped in an unpaved street while women in long dresses and men in hats walk toward a tile-roofed, mission-style entrance building hung with posters and a flag.",
+            "page": "https://www.flickr.com/photos/rideact/15423926879/",
+            "file": "https://live.staticflickr.com/5599/15423926879_e88aabcc7a_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1056",
+            "date": "1912",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "changing-cars-at-poplar-junction",
+            "title": "Changing cars at Poplar Junction",
+            "shows": "A crowd of men in dark coats changes between a Key Route train at the left and streetcar 345 at the right, beside a small shelter whose board reads 'Poplar Junction'; the streetcar carries a 'Key Route' roof sign and a placard saying it stops only for San Francisco passengers.",
+            "page": "https://www.flickr.com/photos/rideact/14990452333/",
+            "file": "https://live.staticflickr.com/3944/14990452333_34fb80ecc9_b.jpg",
+            "pixels": [
+                1024,
+                731
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3175 by 2268 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1131",
+            "date": "1908",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Poplar Junction",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "oakland-traction-motor-1001-with-rock-cars",
+            "title": "Oakland Traction motor 1001 with rock cars at a hillside car barn",
+            "shows": "A steeple-cab electric locomotive lettered 'Oakland Traction Co.' and numbered 1001 heads a string of open cars loaded with rock, on track fanning out from a two-stall wooden car barn set among wooded hills.",
+            "page": "https://www.flickr.com/photos/rideact/15424590047/",
+            "file": "https://live.staticflickr.com/3954/15424590047_c2c2f99507_b.jpg",
+            "pixels": [
+                1024,
+                683
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1200 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1125",
+            "date": "1908",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-720-below-a-north-cragmont-billboard",
+            "title": "Car 720 below a North Cragmont billboard",
+            "shows": "Streetcar 720, with a letter 'D' on its roof and a dash sign reading 'Thousand Oaks' and 'Northbrae', rounds a curve at the foot of a bare grassy hill; a billboard beside the track advertises 'North Cragmont' lots with prices 'slashed 60%'.",
+            "page": "https://www.flickr.com/photos/rideact/15611369302/",
+            "file": "https://live.staticflickr.com/5601/15611369302_c4076128d0_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1022",
+            "date": "1930",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "below North Cragmont in the north Berkeley hills",
+                "town": "Berkeley",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "piedmont-car-942-beside-the-h-c-capwell",
+            "title": "Piedmont car 942 beside the H. C. Capwell store",
+            "shows": "Streetcar 942, with '10' on its roof and 'Piedmont' on its front sign, stands in a wide downtown street as a woman boards and a couple cross in front; behind it is a big department store signed 'The H. C. Capwell Co.', with signs for 'Smith Brothers Stationers' and 'Latham Square' further off and motor cars of the 1920s at the kerb.",
+            "page": "https://www.flickr.com/photos/rideact/15607916411/",
+            "file": "https://live.staticflickr.com/5601/15607916411_85b02b7505_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1120",
+            "date": "1925",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "beside the H. C. Capwell store, downtown Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "streetcars-at-the-flatiron-corner-of-broadway-oakland",
+            "title": "Streetcars at the flatiron corner of Broadway, Oakland",
+            "shows": "A busy downtown fork seen from above the street: a tall flatiron office block in the centre, a 'Kahn's' sign to its left, the tower of City Hall beyond, streetcars lined up at the left and another coming down the middle among 1920s motor cars and crowded pavements. A photographer's stamp is at the lower right, too faint to read; the scan shows the whole print with its border.",
+            "page": "https://www.flickr.com/photos/rideact/12192917985/",
+            "file": "https://live.staticflickr.com/2844/12192917985_ca96aa40be_b.jpg",
+            "pixels": [
+                1024,
+                724
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3508 by 2480 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, Scan 388",
+            "date": "1922",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. The print carries a photographer's stamp at the lower right, illegible at this size, so it is the work of a commercial photographer and not of AC Transit or the Key System.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Broadway at San Pablo Avenue and 14th Street, Oakland",
+                "town": "Oakland",
+                "point": [
+                    -122.27114,
+                    37.80431
+                ],
+                "sure": "corner",
+                "from": "reading"
+            },
+            "streets": [
+                "Broadway",
+                "San Pablo Ave"
+            ],
+            "lines": [
+                "ot-west-oakland",
+                "key-12",
+                "key-3",
+                "ot-college",
+                "key-10",
+                "key-18",
+                "key-4",
+                "key-5",
+                "key-6"
+            ],
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-967-on-route-18",
+            "title": "Car 967 on route 18",
+            "shows": "A side view of streetcar 967 in a two-tone paint scheme with a winged emblem under the windows and '18' on a roof sign, standing on a paved street beside an iron fence, with gabled houses behind.",
+            "page": "https://www.flickr.com/photos/rideact/15611416202/",
+            "file": "https://live.staticflickr.com/3941/15611416202_725615de6a_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1099",
+            "date": "1948",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-529-of-the-east-bay-transit-company",
+            "title": "Car 529 of the East Bay Transit Company",
+            "shows": "Four men, one in a motorman's cap, stand talking beside streetcar 529, which carries a winged emblem lettered 'East Bay Transit Company' and window cards reading 'Oakland Transit First Aid Club' and 'Chartered'.",
+            "page": "https://www.flickr.com/photos/rideact/12094526693/",
+            "file": "https://live.staticflickr.com/3688/12094526693_042f765048_b.jpg",
+            "pixels": [
+                1024,
+                800
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 5581 by 4362 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, s4-076-001",
+            "date": "1948",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Scan of a large-format negative from the numbered company files (title is a stack-sheet-frame number), so most likely Key System company photography that passed to AC Transit in 1960. Least doubtful group, but no maker is named.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-980-signed-for-the-cemetery-at-night",
+            "title": "Car 980 signed for the Cemetery, at night",
+            "shows": "A flash photograph of the front of streetcar 980 at night, its sign reading 'Cemetery' and a '5' on the roof; an elderly woman in a hat stands at the controls and a man on the ground raises his hat to her.",
+            "page": "https://www.flickr.com/photos/rideact/14989833554/",
+            "file": "https://live.staticflickr.com/3936/14989833554_fba7b3b9a0_b.jpg",
+            "pixels": [
+                819,
+                1024
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 2400 by 3000 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1089",
+            "date": "1948",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "worn-double-track-in-a-neighbourhood-street",
+            "title": "Worn double track in a neighbourhood street",
+            "shows": "Double streetcar track in broken paving runs down the middle of a tree-lined street of houses and a corner store; a streetcar is small in the distance and a bread delivery van and 1930s cars are parked at the right.",
+            "page": "https://www.flickr.com/photos/rideact/12094591903/",
+            "file": "https://live.staticflickr.com/7367/12094591903_484725b5b6_b.jpg",
+            "pixels": [
+                1024,
+                801
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 5544 by 4339 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, s4-033-006-s",
+            "date": "1948",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Scan of a large-format negative from the numbered company files (title is a stack-sheet-frame number), so most likely Key System company photography that passed to AC Transit in 1960. Least doubtful group, but no maker is named.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-house-entrance-under-a-web-of-wire",
+            "title": "Car house entrance under a web of wire",
+            "shows": "A shingled two-storey office with a square tower stands at the gate of a car house; a streetcar waits under an open-sided shed behind it, a round sign reading 'Electric Switch' hangs among the overhead wires, a flag flies, and a sedan of about 1940 is parked at the left.",
+            "page": "https://www.flickr.com/photos/rideact/15424432448/",
+            "file": "https://live.staticflickr.com/3939/15424432448_dc8c866a1b_b.jpg",
+            "pixels": [
+                1024,
+                629
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1105 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1046",
+            "date": "1948",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "alcatraz-local-train-loading-in-the-street",
+            "title": "Alcatraz Local train loading in the street",
+            "shows": "A train of wooden electric cars led by car 530, with 'Alcatraz Local' on its front, has stopped in the middle of a street while women in 1920s dresses and men in hats walk out to board; an open touring car waits behind.",
+            "page": "https://www.flickr.com/photos/rideact/14990445893/",
+            "file": "https://live.staticflickr.com/3938/14990445893_f6ae803736_b.jpg",
+            "pixels": [
+                1024,
+                595
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1046 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1113",
+            "date": "1925",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "piedmont-train-led-by-car-547",
+            "title": "Piedmont train led by car 547",
+            "shows": "A long train of wooden electric cars led by car 547, its front sign reading 'C Piedmont', comes round a curve on track in the street, the motorman visible at the window; wooden poles line the street and a late-1930s sedan is parked at the right.",
+            "page": "https://www.flickr.com/photos/rideact/15424486168/",
+            "file": "https://live.staticflickr.com/5606/15424486168_9ccca5bd42_b.jpg",
+            "pixels": [
+                1024,
+                575
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1701 by 955 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1127",
+            "date": "1938",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "car-271-at-rose-street-station-on-line",
+            "title": "Car 271 at Rose Street station on line H",
+            "shows": "Car 271, showing 'Special', with a large roller collector on its roof, stands on a single weedy track beside a small wooden shelter; a sign on the lamp post reads 'Key System / Rose Street Station / Line H' and low hills rise behind.",
+            "page": "https://www.flickr.com/photos/rideact/15424953970/",
+            "file": "https://live.staticflickr.com/3945/15424953970_9ca0dd8e5d_b.jpg",
+            "pixels": [
+                1024,
+                557
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3991 by 2170 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1036",
+            "date": "1940",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Rose Street station, Key System line H",
+                "town": "Berkeley",
+                "sure": "area",
+                "from": "source"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "a-train-in-a-downtown-street",
+            "title": "A train in a downtown street",
+            "shows": "Seen from an upper window: a two-unit articulated train, number 175 with a letter 'A' on its front and a diamond-shaped collector on the roof, runs down the middle of a shopping street past 'The Owl Drug Co.' and a shoe repair shop, with a single streetcar further up the street and 1930s cars parked on both sides. The scan shows the whole print with its border.",
+            "page": "https://www.flickr.com/photos/rideact/12193248694/",
+            "file": "https://live.staticflickr.com/3667/12193248694_9a5ded1880_b.jpg",
+            "pixels": [
+                1024,
+                724
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3508 by 2480 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, Scan 128",
+            "date": "1940",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "downtown Oakland",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "a-train-unit-165-at-night",
+            "title": "A train unit 165 at night",
+            "shows": "A flash photograph at night of articulated unit 165, with a letter 'A' on its front, stopped on track in a street with its lights on and passengers at the windows while a woman steps up into the middle door; cars of the mid-1950s are parked either side.",
+            "page": "https://www.flickr.com/photos/rideact/15424591127/",
+            "file": "https://live.staticflickr.com/3937/15424591127_3f13cb772c_b.jpg",
+            "pixels": [
+                1024,
+                683
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1200 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1122",
+            "date": "1957",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "motorman-of-an-a-train-bound-for-san",
+            "title": "Motorman of an A train bound for San Francisco",
+            "shows": "A close view of the riveted front of an articulated unit with 'San Francisco' on its sign and a large 'A' plate; the motorman leans out of his side window and passengers look out of the windows behind him. It is dark or indoors and lit by flash.",
+            "page": "https://commons.wikimedia.org/wiki/File:Key_System_Train_(20662869034).jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/7/71/Key_System_Train_%2820662869034%29.jpg",
+            "pixels": [
+                1986,
+                2666
+            ],
+            "holder": "AC Transit, on Flickr",
+            "date": "1958",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "unit-187-set-aside-for-a-railroad-museum",
+            "title": "Unit 187 set aside for a railroad museum",
+            "shows": "Two men in dark suits look up at articulated unit 187, which shows 'Special' and an 'A' plate; a notice in its end door reads 'No vandalism please! This equipment being saved for railroad museum', and a freight car stands on the next track.",
+            "page": "https://www.flickr.com/photos/rideact/15424437948/",
+            "file": "https://live.staticflickr.com/3941/15424437948_f70455e906_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1028",
+            "date": "1958",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "yard-full-of-electric-cars-from-above",
+            "title": "Yard full of electric cars from above",
+            "shows": "Looking down on a storage yard where a dozen tracks are packed end to end with electric cars with arched roofs and rows of small upper windows; trees and apartment blocks stand beyond and a wooden shed is in the foreground.",
+            "page": "https://www.flickr.com/photos/rideact/15586916316/",
+            "file": "https://live.staticflickr.com/3940/15586916316_8a64f40cda_b.jpg",
+            "pixels": [
+                1024,
+                731
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 2100 by 1500 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1081",
+            "date": "1958",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "train-yard-with-overhead-wire-gantries-and-shops",
+            "title": "Train yard with overhead wire gantries and shops",
+            "shows": "Tracks fan out under steel gantries carrying overhead wire; articulated trains are lined up in front of a long shop building with a saw-tooth roof, and a single unit stands further off at the left.",
+            "page": "https://www.flickr.com/photos/rideact/12094931036/",
+            "file": "https://live.staticflickr.com/2825/12094931036_e2d9753e61_b.jpg",
+            "pixels": [
+                1024,
+                796
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 5563 by 4325 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, s4-053-005-s",
+            "date": "1958",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Scan of a large-format negative from the numbered company files (title is a stack-sheet-frame number), so most likely Key System company photography that passed to AC Transit in 1960. Least doubtful group, but no maker is named.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-system-train-crossing-the-bay-bridge",
+            "title": "Key System train crossing the Bay Bridge, from below",
+            "shows": "Looking up from the shore at a steel through-truss span of the Bay Bridge on tall braced towers; a two-unit electric train is crossing on the lower deck, small against the girders, with the saw-tooth roof of a building in the bottom corner.",
+            "page": "https://commons.wikimedia.org/wiki/File:Key_System_train_on_Bay_Bridge_s4-002-001-s_(12094649463).jpg",
+            "file": "https://upload.wikimedia.org/wikipedia/commons/9/91/Key_System_train_on_Bay_Bridge_s4-002-001-s_%2812094649463%29.jpg",
+            "pixels": [
+                5574,
+                4277
+            ],
+            "holder": "AC Transit, on Flickr, s4-002-001-s",
+            "date": "1958",
+            "when": "by",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Scan of a large-format negative from the numbered company files (title is a stack-sheet-frame number), so most likely Key System company photography that passed to AC Transit in 1960. Least doubtful group, but no maker is named.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "east span of the San Francisco-Oakland Bay Bridge, seen from the Oakland shore",
+                "town": "Oakland",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "train-and-crew-on-the-bay-bridge-railway",
+            "title": "Train and crew on the Bay Bridge railway",
+            "shows": "An articulated train stands on the bridge railway beneath the riveted steel of the upper deck, with seven men, some in overalls and some in suits, posed on the track in front; a second track with a covered third rail curves alongside and the bay shows through the railings.",
+            "page": "https://www.flickr.com/photos/rideact/15607896391/",
+            "file": "https://live.staticflickr.com/3949/15607896391_3441be8e12_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, aCT1069",
+            "date": "1939",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "lower deck of the San Francisco-Oakland Bay Bridge",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "train-shed-of-the-san-francisco-oakland-san",
+            "title": "Train shed of the San Francisco, Oakland & San Jose Railway",
+            "shows": "Two electric trains, cars 501 and 513, stand on planked track at the mouth of a wide train shed whose gable carries a large key and the words 'San Francisco Oakland & San Jose Railway'; a man stands on the roof of car 501 beside its collector. The initials 'RLS' are inked on the print.",
+            "page": "https://www.flickr.com/photos/rideact/15611410602/",
+            "file": "https://live.staticflickr.com/5597/15611410602_fcef3ca308_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1064",
+            "date": "1905",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence. The inked initials 'RLS' may be a photographer's or collector's mark.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route pier terminal",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "flag-draped-train-at-the-pier-with-two",
+            "title": "Flag-draped train at the pier, with two soldiers",
+            "shows": "A wooden electric train hung with American flags and bunting stands outside a train shed whose sign begins 'San Franc...'; two soldiers in First World War uniform pose beside it and a second car at the right shows 'Claremont' on its front.",
+            "page": "https://www.flickr.com/photos/rideact/15611420422/",
+            "file": "https://live.staticflickr.com/5615/15611420422_0d31230982_b.jpg",
+            "pixels": [
+                1024,
+                731
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 2100 by 1500 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1082",
+            "date": "1918",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key Route pier terminal",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "the-pier-with-the-bay-bridge-going-up",
+            "title": "The pier with the Bay Bridge going up",
+            "shows": "A wide, narrow view along the pier: tracks curve out past signal masts to low sheds at the pier end, a ferry lies alongside, the steel of a bridge span is being built out on tall towers at the right, and across the water are an island and the towers of a suspension bridge with no deck yet.",
+            "page": "https://www.flickr.com/photos/rideact/15423902659/",
+            "file": "https://live.staticflickr.com/3951/15423902659_8ba50faf4a_b.jpg",
+            "pixels": [
+                1024,
+                396
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 2000 by 773 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1026",
+            "date": "1935",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key System pier",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "key-system-pier-terminal-from-the-air",
+            "title": "Key System pier terminal from the air",
+            "shows": "An aerial view of the pier end: a terminal building with a dark domed roof and a ferry slip, trains standing at four long platform canopies, a curving road on a rock-edged fill, a water tank at the right and open bay all round.",
+            "page": "https://www.flickr.com/photos/rideact/15610576285/",
+            "file": "https://live.staticflickr.com/5613/15610576285_44a1042b5c_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1062",
+            "date": "1936",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "place": {
+                "where": "Key System pier terminal",
+                "sure": "area",
+                "from": "reading"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "shipyard-railway-train-at-a-plank-platform",
+            "title": "Shipyard Railway train at a plank platform",
+            "shows": "A train of old wooden cars with open gated end platforms, each fitted with a tall collector on the roof and lettered 'Shipyard Railway' along the side, stands at a long plank platform with building materials and bare hills behind.",
+            "page": "https://www.flickr.com/photos/rideact/15607898721/",
+            "file": "https://live.staticflickr.com/3936/15607898721_35e81d848f_b.jpg",
+            "pixels": [
+                1024,
+                819
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1061",
+            "date": "1943",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
+            "systems": [
+                "key-system"
+            ]
+        },
+        {
+            "id": "two-car-train-of-old-elevated-cars-passing",
+            "title": "Two-car train of old elevated cars passing a church",
+            "shows": "Two wooden cars with open gated end platforms and a collector on the roof run along track at the side of a paved street, past a small wooden church with a steeple and a row of bungalows.",
+            "page": "https://www.flickr.com/photos/rideact/15610595985/",
+            "file": "https://live.staticflickr.com/5607/15610595985_9998971480_b.jpg",
+            "pixels": [
+                1024,
+                683
+            ],
+            "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1200 pixels and needs a Flickr sign-in to fetch.",
+            "holder": "AC Transit, on Flickr, ACT1104",
+            "date": "1943",
+            "when": "about",
+            "date from": "reading",
+            "rights": {
+                "reason": "free license",
+                "license": "CC BY 2.0",
+                "license url": "https://creativecommons.org/licenses/by/2.0/",
+                "credit": "AC Transit",
+                "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+                "holder says": "Some rights reserved",
+                "checked": "2026-12-27"
+            },
             "systems": [
                 "key-system"
             ]

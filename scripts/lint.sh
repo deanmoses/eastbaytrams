@@ -154,7 +154,7 @@ check node site/check-docs.ts
 echo -n "Data: each line's dates are in the research... "
 check python3 maps/network/check_dates.py
 
-# A photograph is published only if it is in the public domain, and an entry with no reason given would go out on trust.
+# A photograph is published only if it is in the public domain or under a free license, and an entry with no reason given would go out on trust.
 echo -n "Data: each photograph says why it may be published... "
 check python3 data/check_photos.py
 
