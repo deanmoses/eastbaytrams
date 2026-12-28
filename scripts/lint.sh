@@ -110,7 +110,7 @@ prettier_from_site() {
 }
 
 # The site's own files are the site's lint's, which formats them with the same config.
-DOCS=('*.md' '*.yml' 'data/rail/*.json' 'data/evidence/*.json' 'data/schemas/*.json' ':!site')
+DOCS=('*.md' '*.yml' 'data/rail/*.json' 'data/evidence/*.json' 'data/schemas/*.json' 'data/legs-accepted.json' ':!site')
 SHELL_SCRIPTS=('*.sh' .githooks/pre-push)
 # Ruff is always handed its files. Left to find them, it also formats the Python in a Markdown file's code blocks.
 PYTHON=('*.py')
@@ -166,6 +166,10 @@ check python3 maps/network/check_moved.py
 # A leg names its track and two cross streets by hand, and nothing else holds the names to the street.
 echo -n "Data: each leg lies on its track, and each track's ends meet its street... "
 check python3 data/check_legs.py
+
+# The records as they are have few faults, so on them alone the check could stop seeing one and still pass.
+echo -n "Test: the check of legs against their tracks... "
+check python3 data/test_check_legs.py
 
 # A photograph is published only if it is in the public domain or under a free license, and an entry with no reason given would go out on trust.
 echo -n "Data: each photograph says why it may be published... "

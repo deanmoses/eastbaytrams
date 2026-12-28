@@ -81,20 +81,31 @@ def along(a, b, share):
     return (a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share)
 
 
+def read(path):
+    return json.loads(path.read_text())
+
+
 class Streets:
     """Today's streets, by the Census's name: each a set of blocks, and each block two junctions."""
 
-    def __init__(self):
-        self.blocks = defaultdict(set)
-        for place in json.loads((ADDRESSES / "places.json").read_text()):
-            file = json.loads((ADDRESSES / place["file"]).read_text())
-            for name, blocks in file["streets"].items():
-                for block in blocks:
-                    self.blocks[name].add((file["place"], (block[0], block[1]), (block[2], block[3])))
-        network = json.loads(NETWORK.read_text())
-        self.also = network["also called"]
-        self.places = network["places"]
+    def __init__(self, blocks, also, places):
+        """`blocks` is each name's set of (place, one end, other end), `also` each street's other names, and
+        `places` each place's point."""
+        self.blocks = blocks
+        self.also = also
+        self.places = places
         self.laid = {}
+
+    @classmethod
+    def read(cls):
+        blocks = defaultdict(set)
+        for place in read(ADDRESSES / "places.json"):
+            file = read(ADDRESSES / place["file"])
+            for name, its in file["streets"].items():
+                for block in its:
+                    blocks[name].add((file["place"], (block[0], block[1]), (block[2], block[3])))
+        network = read(NETWORK)
+        return cls(blocks, network["also called"], network["places"])
 
     def of(self, name, town=None):
         """The blocks of a street, with those the Census files under its other names, in one town or in all."""
@@ -185,37 +196,43 @@ class Street:
 
 
 class Check:
-    def __init__(self):
-        self.streets = Streets()
-        self.tracks = {track["id"]: track for track in map(read, sorted((HERE / "rail/tracks").glob("*.json")))}
-        self.services = [read(path) for path in sorted((HERE / "rail/services").glob("*.json"))]
-        self.accepted = json.loads(ACCEPTED.read_text())
+    def __init__(self, streets, tracks, services, accepted):
+        self.streets = streets
+        self.tracks = {track["id"]: track for track in tracks}
+        self.services = services
+        self.accepted = accepted
         self.used = set()
         self.wrong = []
         self.placed = {}
+
+    @classmethod
+    def read(cls):
+        tracks = [read(path) for path in sorted((HERE / "rail/tracks").glob("*.json"))]
+        services = [read(path) for path in sorted((HERE / "rail/services").glob("*.json"))]
+        return cls(Streets.read(), tracks, services, read(ACCEPTED))
+
+    def say(self, text):
+        """Records what is wrong, once however many legs come upon it."""
+        if text not in self.wrong:
+            self.wrong.append(text)
 
     def fault(self, fault, track, name, text):
         """Records a fault, unless the list of those let stand has it. Says whether it is let stand.
 
         Two streets that stand apart are one entry for both, whichever track's street each is.
         """
-        street = self.tracks[track]["street"]
+        streets = sorted([self.tracks[track]["street"], name])
         for at, entry in enumerate(self.accepted):
             if entry.get("fault") != fault:
                 continue
-            if (
-                sorted(entry.get("streets", [])) == sorted([street, name])
-                if fault == "apart"
-                else (
-                    entry.get("track"),
-                    entry.get("name"),
-                )
-                == (track, name)
-            ):
+            if fault == "apart":
+                same = sorted(entry.get("streets", [])) == streets
+            else:
+                same = (entry.get("track"), entry.get("name")) == (track, name)
+            if same:
                 self.used.add(at)
                 return True
-        if text not in self.wrong:
-            self.wrong.append(text)
+        self.say(text)
         return False
 
     def spots(self, track, name):
@@ -229,12 +246,12 @@ class Check:
         if name in self.streets.places:
             off, piece, far, at = street.nearest(self.streets.places[name])
             if off > PLACE:
-                self.wrong.append(f"track {track['id']}: the place `{name}` is {off:.0f} m from {where}")
+                self.say(f"track {track['id']}: the place `{name}` is {off:.0f} m from {where}")
                 return None
             return [(piece, far, at, False)]
         cross = self.streets.of(name)
         if not cross:
-            self.wrong.append(
+            self.say(
                 f"track {track['id']}: `{name}` is no street of maps/addresses/data/ and no place of "
                 "maps/network/network.json"
             )
@@ -270,7 +287,7 @@ class Check:
         street = self.streets.lay(track["street"], track.get("town"))
         if not street.blocks:
             town = f" in {track['town']}" if "town" in track else ""
-            self.wrong.append(f"track {track['id']}: maps/addresses/data/ has no street `{track['street']}`{town}")
+            self.say(f"track {track['id']}: maps/addresses/data/ has no street `{track['street']}`{town}")
             return
         start, end = self.spots(track, track["from"]), self.spots(track, track["to"])
         if start is None or end is None:
@@ -281,7 +298,7 @@ class Check:
         if len(ways) != 1:
             text = self.several(track, start, end, ways)
             if not ways:
-                self.wrong.append(text)
+                self.say(text)
                 return
             # Let stand, the nearer is taken, as the map build takes the shortest run.
             if not self.fault("several spots", track["id"], several, text):
@@ -310,7 +327,7 @@ class Check:
         piece, start, end = self.placed[track_id]
         low, high = min(start, end) - SLACK, max(start, end) + SLACK
         ends = f"`{track['from']}` to `{track['to']}`"
-        found = []
+        choices = []
         for name in pair:
             spots = self.spots(track, name)
             if spots is None:
@@ -331,7 +348,9 @@ class Check:
                 if far is None or not self.fault("beyond", track_id, name, text):
                     return None
                 inside = [min(on_piece, key=lambda spot: min(abs(spot[1] - start), abs(spot[1] - end)))]
-            found.append(inside[0])
+            choices.append(inside)
+        # Where a name let stand has several spots, the two that lie nearest each other, as a track's ends are taken.
+        found = min(((a, b) for a in choices[0] for b in choices[1]), key=lambda two: abs(two[0][1] - two[1][1]))
         if abs(found[0][1] - found[1][1]) < SPOT:
             text = f"{whose}: `{pair[0]}` and `{pair[1]}` are one spot on track {track_id}"
             self.fault("one spot", track_id, pair[1], text)
@@ -347,7 +366,7 @@ class Check:
                 found = self.between(track["id"], entry["between"], f"track {track['id']}: a `use` entry")
                 _, start, end = self.placed.get(track["id"], (None, 0, 0))
                 if found and (found[1][1] - found[0][1]) * (end - start) < 0:
-                    self.wrong.append(
+                    self.say(
                         f"track {track['id']}: its `use` between `{entry['between'][0]}` and "
                         f"`{entry['between'][1]}` runs against its `from` and `to`"
                     )
@@ -379,20 +398,16 @@ class Check:
             what = " and ".join(entry.get("streets", [])) or f"`{entry.get('name')}` on {entry.get('track')}"
             name = f"legs-accepted.json: the entry for {what}"
             if entry.get("fault") not in FAULTS:
-                self.wrong.append(f"{name} has a `fault` that is none of: {', '.join(FAULTS)}")
+                self.say(f"{name} has a `fault` that is none of: {', '.join(FAULTS)}")
             elif not str(entry.get("reason", "")).strip():
-                self.wrong.append(f"{name} has no reason")
+                self.say(f"{name} has no reason")
             elif at not in self.used:
-                self.wrong.append(f"{name} matches no fault any more: take it out")
+                self.say(f"{name} matches no fault any more: take it out")
         return self.wrong
 
 
-def read(path):
-    return json.loads(path.read_text())
-
-
 if __name__ == "__main__":
-    check = Check()
+    check = Check.read()
     found = check.run()
     for line in found:
         print(line)

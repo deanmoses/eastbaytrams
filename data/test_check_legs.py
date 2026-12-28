@@ -1,0 +1,141 @@
+"""Test the check of legs against their tracks on a small town of its own, so that a change to its figures
+cannot quietly stop it seeing a track cut short.
+
+    python3 data/test_check_legs.py
+
+Standard library only. `scripts/lint.sh` runs it. The town is one long street, `Main St`, with six cross
+streets about 111 m apart, `0th St` to `5th St`; `Side St`, which runs beside it 88 m to the east from
+`1st St` to `3rd St` and never meets it; `Loop Rd`, which leaves it at `0th St` and comes back at `4th St`;
+and `Far St`, in two pieces with a gap of 222 m.
+"""
+
+import unittest
+from collections import defaultdict
+
+import check_legs
+
+WEST, EAST, FAR = -122.301, -122.3, -122.299
+
+
+def north(blocks):
+    """How far north a cross street is: 111 m to a block."""
+    return 37.8 + blocks / 1000
+
+
+def streets():
+    blocks = defaultdict(set)
+
+    def block(name, a, b):
+        blocks[name].add(("Town", a, b))
+
+    for at in range(5):
+        block("Main St", (WEST, north(at)), (WEST, north(at + 1)))
+    for at in range(6):
+        block(f"{at}th St" if at != 1 else "1st St", (WEST, north(at)), (EAST, north(at)))
+    for at in (1, 2):
+        block("Side St", (EAST, north(at)), (EAST, north(at + 1)))
+    block("Loop Rd", (WEST, north(0)), (-122.303, north(2)))
+    block("Loop Rd", (-122.303, north(2)), (WEST, north(4)))
+    block("Far St", (FAR, north(0)), (FAR, north(1)))
+    block("Far St", (FAR, north(3)), (FAR, north(4)))
+    block("0th St", (EAST, north(0)), (FAR, north(0)))
+    block("4th St", (EAST, north(4)), (FAR, north(4)))
+    return check_legs.Streets(blocks, {}, {"the north end": (WEST, north(5.5)), "nowhere": (WEST, north(20))})
+
+
+def track(id, street, start, end, **more):
+    return {"id": id, "street": street, "from": start, "to": end} | more
+
+
+def service(*legs):
+    return {"id": "service", "routings": [{"runs": [{"legs": [{"track": t, "between": list(b)} for t, b in legs]}]}]}
+
+
+class LegsTest(unittest.TestCase):
+    def wrong(self, tracks, services=(), accepted=()):
+        return check_legs.Check(streets(), tracks, list(services), list(accepted)).run()
+
+    def assertOne(self, found, words):
+        self.assertEqual(len(found), 1, found)
+        self.assertIn(words, found[0])
+
+    def test_a_leg_on_its_track(self):
+        main = track("main", "Main St", "0th St", "5th St", use=[{"between": ["1st St", "3th St"]}])
+        legs = service(("main", ("4th St", "1st St")))
+        self.assertEqual(self.wrong([main], [legs]), [])
+
+    def test_a_track_cut_short(self):
+        main = track("main", "Main St", "0th St", "3th St")
+        found = self.wrong([main], [service(("main", ("0th St", "4th St")))])
+        self.assertOne(found, "`4th St` is not on track main")
+        self.assertIn("111 m beyond its end", found[0])
+
+    def test_a_track_cut_short_in_a_use_and_a_stub(self):
+        main = track("main", "Main St", "0th St", "3th St", use=[{"between": ["0th St", "5th St"]}])
+        stub = {"id": "stub", "stub": {"tracks": [{"track": "main", "between": ["2th St", "5th St"]}]}}
+        found = self.wrong([main], [stub])
+        self.assertEqual(len(found), 2, found)
+        self.assertIn("a `use` entry", found[0])
+        self.assertIn("its stub on main", found[1])
+
+    def test_an_end_that_never_meets_the_street(self):
+        found = self.wrong([track("side", "Side St", "1st St", "Main St")])
+        self.assertOne(found, "`Main St` does not meet `Side St`: they come no nearer than 88 m")
+
+    def test_a_name_that_is_no_street(self):
+        main = track("main", "Main St", "0th St", "9th St")
+        self.assertOne(self.wrong([main]), "`9th St` is no street")
+
+    def test_an_end_that_meets_the_street_twice(self):
+        found = self.wrong([track("main", "Main St", "Loop Rd", "5th St")])
+        self.assertOne(found, "which mark 2 stretches of it and not one")
+
+    def test_two_ends_at_one_spot(self):
+        found = self.wrong([track("main", "Main St", "0th St", "0th St")])
+        self.assertOne(found, "meet `Main St` at one spot")
+
+    def test_a_use_against_the_tracks_order(self):
+        main = track("main", "Main St", "0th St", "5th St", use=[{"between": ["3th St", "1st St"]}])
+        self.assertOne(self.wrong([main]), "runs against its `from` and `to`")
+
+    def test_legs_that_join_by_name_and_not_on_the_ground(self):
+        tracks = [track("main", "Main St", "0th St", "5th St"), track("side", "Side St", "1st St", "3th St")]
+        legs = service(("main", ("0th St", "2th St")), ("side", ("2th St", "3th St")))
+        self.assertOne(self.wrong(tracks, [legs]), "begins 88 m from where the leg before it")
+
+    def test_a_gap_in_a_street_is_bridged(self):
+        far = track("far", "Far St", "0th St", "4th St")
+        self.assertEqual(self.wrong([far]), [])
+
+    def test_a_place_is_its_streets_nearest_point(self):
+        main = track("main", "Main St", "0th St", "the north end")
+        self.assertEqual(self.wrong([main], [service(("main", ("5th St", "0th St")))]), [])
+        self.assertOne(self.wrong([track("main", "Main St", "0th St", "nowhere")]), "the place `nowhere` is")
+
+    def test_a_fault_said_once(self):
+        main = track("main", "Main St", "0th St", "5th St")
+        legs = service(("main", ("0th St", "9th St")), ("main", ("9th St", "5th St")))
+        self.assertOne(self.wrong([main], [legs]), "`9th St` is no street")
+
+    def test_a_fault_let_stand(self):
+        side = track("side", "Side St", "1st St", "Main St")
+        entry = {"fault": "apart", "streets": ["Main St", "Side St"], "reason": "Made up."}
+        self.assertEqual(self.wrong([side], accepted=[entry]), [])
+
+    def test_an_entry_with_no_fault_or_no_reason(self):
+        main = track("main", "Main St", "0th St", "5th St")
+        entry = {"fault": "apart", "streets": ["Main St", "Side St"], "reason": "Made up."}
+        self.assertOne(self.wrong([main], accepted=[entry]), "matches no fault any more")
+        side = track("side", "Side St", "1st St", "Main St")
+        self.assertOne(self.wrong([side], accepted=[entry | {"reason": " "}]), "has no reason")
+
+    def test_several_spots_let_stand_take_the_nearer(self):
+        main = track("main", "Main St", "Loop Rd", "5th St")
+        entry = {"fault": "several spots", "track": "main", "name": "Loop Rd", "reason": "Made up."}
+        # The nearer meeting is at 4th St, so 3rd St is beyond the track's end by a block.
+        found = self.wrong([main], [service(("main", ("3th St", "5th St")))], [entry])
+        self.assertOne(found, "`3th St` is not on track main")
+
+
+if __name__ == "__main__":
+    unittest.main()
