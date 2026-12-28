@@ -1,0 +1,27 @@
+{
+    "id": "key-webster-st-oakland",
+    "name": "Webster Street",
+    "street": "Webster St",
+    "town": "Oakland",
+    "from": "14th St",
+    "to": "Grand Ave",
+    "basis": {
+        "claims": ["tundria-1932/route-12"],
+        "reasoning": "No map read so far shows track here: it rests on the route that rode it."
+    },
+    "beside": ["sp-webster-st-oakland"],
+    "owners": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-12"],
+                "reasoning": "The route list of that day is of the Key System's routes, and no source says another company's rails carried this one."
+            }
+        }
+    ]
+}

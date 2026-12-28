@@ -24,7 +24,7 @@ test('route 4 fits the schema of a service, and reads as its type', () => {
     assert.ok(run !== undefined && 'legs' in run);
     assert.deepEqual(
         run.legs.slice(0, 3).map((leg) => leg.track),
-        ['ot-broadway', 'ot-telegraph', 'ot-shattuck-south'],
+        ['ot-broadway', 'ot-telegraph-ave', 'ot-shattuck-ave-south'],
     );
     assert.deepEqual(run.legs[0]?.between, ['2nd St', 'Telegraph Ave']);
 });

@@ -55,7 +55,7 @@
                 {
                     "legs": [
                         {
-                            "track": "ess-macdonald",
+                            "track": "ess-macdonald-ave",
                             "between": ["Garrard Blvd", "San Pablo Ave"],
                             "basis": {
                                 "claims": ["tundria-1932/macdonald-ave-unnamed"],
@@ -67,7 +67,7 @@
                             "between": ["Macdonald Ave", "Central Ave"]
                         },
                         {
-                            "track": "ot-san-pablo",
+                            "track": "ot-san-pablo-ave",
                             "between": ["Central Ave", "downtown Oakland"]
                         }
                     ],

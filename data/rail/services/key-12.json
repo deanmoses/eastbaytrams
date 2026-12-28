@@ -67,7 +67,7 @@
                             "between": ["Yerba Buena Ave", "24th St"]
                         },
                         {
-                            "track": "ot-24th-st-west-oakland",
+                            "track": "ot-24th-st-west",
                             "between": ["Adeline St", "Market St"]
                         },
                         {
@@ -79,11 +79,11 @@
                             "between": ["Market St", "Webster St"]
                         },
                         {
-                            "track": "key-webster-st",
+                            "track": "key-webster-st-oakland",
                             "between": ["14th St", "Grand Ave"]
                         },
                         {
-                            "track": "ot-grand",
+                            "track": "ot-grand-ave",
                             "between": ["Webster St", "Harrison St"]
                         }
                     ],

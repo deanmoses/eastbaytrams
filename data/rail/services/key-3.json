@@ -59,11 +59,11 @@
                             "between": ["7th St", "8th St"]
                         },
                         {
-                            "track": "ot-8th-st",
+                            "track": "ot-8th-st-oakland",
                             "between": ["Pine St", "Washington St"]
                         },
                         {
-                            "track": "ot-washington",
+                            "track": "ot-washington-st",
                             "between": ["8th St", "14th St"]
                         },
                         {
@@ -74,23 +74,23 @@
                             }
                         },
                         {
-                            "track": "ot-san-pablo",
+                            "track": "ot-san-pablo-ave",
                             "between": ["14th St", "Martin Luther King Jr Way"]
                         },
                         {
-                            "track": "ot-grove",
+                            "track": "ot-martin-luther-king-jr-way",
                             "between": ["San Pablo Ave", "University Ave"]
                         },
                         {
-                            "track": "ot-university",
+                            "track": "ot-university-ave",
                             "between": ["Martin Luther King Jr Way", "Oxford St"]
                         },
                         {
-                            "track": "ot-oxford",
+                            "track": "ot-oxford-st",
                             "between": ["University Ave", "Hearst Ave"]
                         },
                         {
-                            "track": "ot-hearst",
+                            "track": "ot-hearst-ave",
                             "between": ["Oxford St", "Arch St"]
                         }
                     ],

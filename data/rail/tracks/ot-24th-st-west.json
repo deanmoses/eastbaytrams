@@ -1,0 +1,63 @@
+{
+    "id": "ot-24th-st-west",
+    "name": "24th Street in West Oakland",
+    "street": "24th St",
+    "from": "Adeline St",
+    "to": "Market St",
+    "basis": {
+        "claims": ["tundria-1932/24th-st", "tundria-1932/route-12"],
+        "reasoning": "The 1911 map shows a tram line from the Key Route shops by way of 24th Street; the streets are those of route 12 of the 1932 list, which has it on 24th Street between Adeline Street and Market Street. Made on 28 December 2026 as a track of its own. Until then route 12 was put on the track in 24th Street between Broadway and Harrison Street, which does not reach here, and nothing read shows rails in 24th Street between Market Street and Broadway to make the two one track."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "horse",
+            "part": "Market Street, 24th Street, Adeline Street and Hollis Street",
+            "when": {
+                "from": {
+                    "date": "1881",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1878-opened"],
+                        "reasoning": "On to Park Avenue in Emeryville in 1886. Not placed, and likely not this track's day: the research has the line of 1881 on Market Street from 1st Street to 14th Street, and the way north by Market and 24th streets only in 1886."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1893",
+                    "basis": {
+                        "claims": ["chicagorailfan/1893-opened"],
+                        "reasoning": "Running under a new franchise by 23 September 1905. Before that it was a horse line. The table names the line Hollis and gives no streets. The research has that line on 24th Street, so the day is held for the whole track."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "about 1935-10-20",
+                    "basis": {
+                        "claims": ["east-bay-labor-journal/1935-10-20-closed"],
+                        "reasoning": "'About' the 20th, in a paper of 4 October 1935. The 1932 list has 20 October. The words read are an announcement and do not name Hollis Street. The old data has the part closed run from Yerba Buena Avenue to Market Street, which takes in all of this track."
+                    }
+                }
+            }
+        }
+    ]
+}

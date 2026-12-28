@@ -1,0 +1,77 @@
+{
+    "id": "ot-martin-luther-king-jr-way",
+    "name": "Grove Street",
+    "street": "Martin Luther King Jr Way",
+    "from": "Hopkins St",
+    "to": "San Pablo Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/martin-luther-king-jr-way"],
+        "reasoning": "Grove Street is today's Martin Luther King Jr Way."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "between": ["Center St", "San Pablo Ave"],
+            "when": {
+                "from": {
+                    "date": "1891-05-12",
+                    "basis": {
+                        "claims": ["oakland-tribune/1891-05-14-three-days"],
+                        "reasoning": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way. So in this street it ran from this track's south end to Center Street."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "between": ["Hopkins St", "University Ave"],
+            "when": {
+                "from": {
+                    "date": "by 1908-03-15",
+                    "basis": {
+                        "claims": ["oakland-tribune/1908-03-15-opened"],
+                        "reasoning": "The advertisement names no street. That the cars came by Grove Street north of University Avenue is the research's reading."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["University Ave", "San Pablo Ave"],
+            "when": {
+                "to": {
+                    "date": "1948-11-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. Routes 3 and 5 were joined early in 1946 as the Telegraph and Grove line. Route 3 left Grove Street at University Avenue."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Hopkins St", "University Ave"],
+            "when": {
+                "to": {
+                    "date": "1948-06-20",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                        "reasoning": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June. The announcement names the routes and no streets. That this is Grove Street north of University Avenue is the old data's reading."
+                    }
+                }
+            }
+        }
+    ]
+}

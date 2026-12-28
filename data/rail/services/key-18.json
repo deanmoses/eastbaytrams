@@ -55,7 +55,7 @@
                 {
                     "legs": [
                         {
-                            "track": "ot-park-boulevard",
+                            "track": "ot-park-blvd",
                             "between": ["the Leimert bridge", "E 18th St"]
                         }
                     ],
@@ -71,11 +71,11 @@
                             "between": ["12th St", "Grand Ave"]
                         },
                         {
-                            "track": "ot-grand",
+                            "track": "ot-grand-ave",
                             "between": ["Broadway", "Lakeshore Ave"]
                         },
                         {
-                            "track": "ot-lakeshore",
+                            "track": "ot-lakeshore-ave",
                             "between": ["Grand Ave", "Walavista Ave"]
                         }
                     ],

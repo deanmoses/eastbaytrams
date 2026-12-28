@@ -39,7 +39,7 @@
                 {
                     "legs": [
                         {
-                            "track": "sp-lincoln",
+                            "track": "sp-lincoln-ave",
                             "between": ["Webster St", "Tilden Way"],
                             "basis": {
                                 "claims": ["bridge-report-1927/lincoln-ave-unnamed"],

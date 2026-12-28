@@ -18,14 +18,14 @@
     "stub": {
         "tracks": [
             {
-                "track": "ess-6th-st",
+                "track": "ess-6th-st-richmond",
                 "between": ["Macdonald Ave", "Barrett Ave"]
             },
             {
                 "track": "ess-barrett-ave"
             },
             {
-                "track": "ess-8th-st"
+                "track": "ess-8th-st-richmond"
             }
         ],
         "basis": {

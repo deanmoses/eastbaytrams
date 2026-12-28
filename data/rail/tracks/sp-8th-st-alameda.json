@@ -1,0 +1,19 @@
+{
+    "id": "sp-8th-st-alameda",
+    "name": "8th Street",
+    "street": "8th St",
+    "town": "Alameda",
+    "from": "Lincoln Ave",
+    "to": "Central Ave",
+    "basis": {
+        "claims": ["san-francisco-call/8th-st"]
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ]
+}

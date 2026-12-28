@@ -1,0 +1,50 @@
+{
+    "id": "ot-grand-ave",
+    "name": "Grand Avenue",
+    "street": "Grand Ave",
+    "from": "Broadway",
+    "to": "Wildwood Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/grand-ave"],
+        "reasoning": "The 1911 map stops the line at the Piedmont boundary; Wildwood Avenue stands in for that."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1905",
+                    "basis": {
+                        "claims": ["chicagorailfan/1905-opened"],
+                        "reasoning": "The only source found. It began as a shuttle from Wildwood Avenue."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-06",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                        "reasoning": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -59,26 +59,26 @@
                             "between": ["2nd St", "Telegraph Ave"]
                         },
                         {
-                            "track": "ot-telegraph",
+                            "track": "ot-telegraph-ave",
                             "between": ["Broadway", "Bancroft Way"]
                         },
                         {
-                            "track": "ot-bancroft",
+                            "track": "ot-bancroft-way",
                             "between": ["Telegraph Ave", "Fulton St"]
                         },
                         {
-                            "track": "ot-fulton",
+                            "track": "ot-fulton-st",
                             "between": ["Bancroft Way", "Oxford St"],
                             "basis": {
                                 "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
                             }
                         },
                         {
-                            "track": "ot-oxford",
+                            "track": "ot-oxford-st",
                             "between": ["Fulton St", "University Ave"]
                         },
                         {
-                            "track": "ot-university",
+                            "track": "ot-university-ave",
                             "between": ["Oxford St", "University Avenue at Third Street"]
                         }
                     ],

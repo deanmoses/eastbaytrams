@@ -55,7 +55,7 @@
                 {
                     "legs": [
                         {
-                            "track": "ot-24th-st-oakland",
+                            "track": "ot-24th-st-east",
                             "between": ["Broadway", "Harrison St"]
                         },
                         {
@@ -75,7 +75,7 @@
                 {
                     "legs": [
                         {
-                            "track": "ot-38th",
+                            "track": "ot-38th-ave",
                             "between": ["Macarthur Blvd", "International Blvd"]
                         }
                     ],

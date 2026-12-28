@@ -1,0 +1,42 @@
+{
+    "id": "ot-kala-bagai-way",
+    "name": "Shattuck Avenue, east side",
+    "street": "Kala Bagai Way",
+    "from": "Center St",
+    "to": "University Ave",
+    "basis": {
+        "claims": [
+            "railroad-commission-volumes/decision-15634-tracks-at-addison",
+            "railroad-commission-volumes/decision-15634-key-system-east-side"
+        ],
+        "reasoning": "Between University Avenue and Center Street the avenue had two sides, with the Southern Pacific's station between them. The east side, once Stanford Place, is today's Kala Bagai Way. The decision puts the Key System's train track there and does not say which side its tram track was on. A franchise of April 1900 routes the trams by Stanford Place, so they are put on the east side."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "when": {
+                "to": {
+                    "date": "1948-11-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                        "reasoning": "Buses began on Sunday, November 28, so the last cars ran the evening before. This block was part of Shattuck Avenue then."
+                    }
+                }
+            }
+        }
+    ],
+    "beside": ["key-kala-bagai-way"]
+}

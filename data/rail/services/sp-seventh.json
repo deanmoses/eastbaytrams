@@ -39,7 +39,7 @@
                 {
                     "legs": [
                         {
-                            "track": "sp-seventh",
+                            "track": "sp-7th-st",
                             "between": ["Pine St", "Fallon St"],
                             "basis": {
                                 "claims": ["bridge-report-1927/7th-st-unnamed"],

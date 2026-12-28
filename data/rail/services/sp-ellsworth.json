@@ -39,7 +39,7 @@
                 {
                     "legs": [
                         {
-                            "track": "sp-ellsworth",
+                            "track": "sp-ellsworth-st",
                             "between": ["Bancroft Way", "Ashby Ave"],
                             "basis": {
                                 "claims": ["bridge-report-1927/ellsworth-st-unnamed"],

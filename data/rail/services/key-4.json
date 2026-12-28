@@ -59,31 +59,31 @@
                             "between": ["2nd St", "Telegraph Ave"]
                         },
                         {
-                            "track": "ot-telegraph",
+                            "track": "ot-telegraph-ave",
                             "between": ["Broadway", "Shattuck Ave"]
                         },
                         {
-                            "track": "ot-shattuck-south",
+                            "track": "ot-shattuck-ave-south",
                             "between": ["Telegraph Ave", "Center St"]
                         },
                         {
-                            "track": "ot-kala-bagai",
+                            "track": "ot-kala-bagai-way",
                             "between": ["Center St", "University Ave"],
                             "basis": {
                                 "claims": ["railroad-commission-volumes/decision-15634-tracks-at-addison"],
-                                "reasoning": "The list has Shattuck Avenue all the way. Between Center Street and University Avenue the trams are put on the avenue's east side, today's Kala Bagai Way, on the track ot-kala-bagai."
+                                "reasoning": "The list has Shattuck Avenue all the way. Between Center Street and University Avenue the trams are put on the avenue's east side, today's Kala Bagai Way, on the track ot-kala-bagai-way."
                             }
                         },
                         {
-                            "track": "ot-university",
+                            "track": "ot-university-ave",
                             "between": ["Kala Bagai Way", "Oxford St"]
                         },
                         {
-                            "track": "ot-oxford",
+                            "track": "ot-oxford-st",
                             "between": ["University Ave", "Hearst Ave"]
                         },
                         {
-                            "track": "ot-hearst",
+                            "track": "ot-hearst-ave",
                             "between": ["Oxford St", "Euclid Ave"],
                             "basis": {
                                 "claims": ["terminal-railways-1916/hearst-ave"],
@@ -91,7 +91,7 @@
                             }
                         },
                         {
-                            "track": "ot-euclid",
+                            "track": "ot-euclid-ave",
                             "between": ["Hearst Ave", "Regal Rd"]
                         }
                     ],

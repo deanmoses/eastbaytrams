@@ -55,7 +55,7 @@
                 {
                     "legs": [
                         {
-                            "track": "ot-alcatraz",
+                            "track": "ot-alcatraz-ave",
                             "between": ["Adeline St", "College Ave"]
                         },
                         {
@@ -63,7 +63,7 @@
                             "between": ["Alcatraz Ave", "Bancroft Way"]
                         },
                         {
-                            "track": "ot-bancroft",
+                            "track": "ot-bancroft-way",
                             "between": ["College Ave", "Telegraph Ave"]
                         }
                     ],

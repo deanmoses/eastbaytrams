@@ -1,0 +1,31 @@
+{
+    "id": "sp-bancroft-ave",
+    "name": "Dutton Avenue line",
+    "street": "Bancroft Ave",
+    "from": "Havenscourt Blvd",
+    "to": "Dutton Ave",
+    "basis": {
+        "claims": ["bridge-report-1927/bancroft-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. From the 1927 map, which draws the line curving north from Fruitvale on its own right of way and then running straight east to the edge of the map. The straight part is taken to be Bancroft Avenue. The part on its own right of way is not drawn."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "when": {
+                "to": {
+                    "date": "1941-03-22",
+                    "basis": {
+                        "claims": ["sp-bulletin/1941-03-22-closed"]
+                    }
+                }
+            }
+        }
+    ]
+}

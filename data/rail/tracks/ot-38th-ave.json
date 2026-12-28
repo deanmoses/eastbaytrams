@@ -1,0 +1,50 @@
+{
+    "id": "ot-38th-ave",
+    "name": "38th Avenue",
+    "street": "38th Ave",
+    "from": "Macarthur Blvd",
+    "to": "International Blvd",
+    "basis": {
+        "claims": ["gibbs-hill-1911/38th-ave-unnamed", "tundria-1932/38th-ave"],
+        "reasoning": "The street is the one that fits where the line lies. The 1911 map shows a line north from East 14th Street, east of Fruitvale Avenue, to a street it names Idaho. It is taken to be the 38th Avenue of the 1932 list. Further east the map shows the California Railway running from the shore up to Leona Heights; its streets were not made out and it is not drawn."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1907",
+                    "basis": {
+                        "claims": ["chicagorailfan/1907-opened-2"],
+                        "reasoning": "Of: 38th Avenue. The only source found."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1946-03-30",
+                    "basis": {
+                        "claims": ["chicagorailfan/1907-opened-2"],
+                        "reasoning": "Of: 38th Avenue. 31 March 1946 by Wikipedia."
+                    }
+                }
+            }
+        }
+    ]
+}

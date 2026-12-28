@@ -1,0 +1,55 @@
+{
+    "id": "sp-7th-st",
+    "name": "Seventh Street line",
+    "street": "7th St",
+    "from": "Pine St",
+    "to": "Fallon St",
+    "basis": {
+        "claims": ["bridge-report-1927/7th-st-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. West of Pine Street the trains ran out to the Oakland pier, and east of Fallon Street along the main line to East Oakland; neither is drawn."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "steam",
+            "when": {
+                "from": {
+                    "date": "1862",
+                    "basis": {
+                        "claims": ["wikipedia/1862-opened"],
+                        "reasoning": "2 September 1863 by the El Cerrito Historical Society's chronology."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1911-12-19",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-12-19-opened"],
+                        "reasoning": "The paper of that day has electric trains running over the line, and does not say when they began. Oakland held a street celebration for them on the night of 30 December 1911, which Wikipedia gives as the first day. Before that it was a steam line."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1941-03-22",
+                    "basis": {
+                        "claims": ["sp-bulletin/1941-03-22-closed"]
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -32,7 +32,7 @@
                 {
                     "legs": [
                         {
-                            "track": "sp-dutton",
+                            "track": "sp-bancroft-ave",
                             "between": ["Havenscourt Blvd", "Dutton Ave"],
                             "basis": {
                                 "claims": ["bridge-report-1927/bancroft-ave-unnamed"],

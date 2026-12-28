@@ -152,6 +152,10 @@ for (const [id, track] of tracks) {
         }
     }
 }
+// A track and a service never share an id: a service's id is what the pages join on.
+for (const id of tracks.keys()) {
+    if (services.has(id)) problems.push(`track ${id}: a service has this id, so the track needs another`);
+}
 // A street name that is in two cities says which on every track that has it.
 const towns = new Map<string, Set<unknown>>();
 for (const track of tracks.values()) {

@@ -1,0 +1,52 @@
+{
+    "id": "ot-shattuck-ave-south",
+    "name": "Shattuck Avenue, south",
+    "street": "Shattuck Ave",
+    "from": "Telegraph Ave",
+    "to": "Center St",
+    "basis": {
+        "claims": ["tundria-1932/route-4"],
+        "reasoning": "The 1911 map has the Key Route's trains on Shattuck Avenue here, and tram track could not be told apart from theirs. So the street rests on the route list of 1932. The tram track left the avenue for its east side, today's Kala Bagai Way, at Center Street."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "between": ["47th St", "Dwight Way"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "about 1891-05-12",
+                    "basis": {
+                        "claims": ["oakland-tribune/1891-05-14-three-days"],
+                        "reasoning": "The paper of May 14 says the cars had run three days, which is May 11 or 12. The research has the branch of 1891 by 47th Street, Shattuck Avenue and Dwight Way, so in this street it ran between those two."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-11-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                        "reasoning": "Buses began on Sunday, November 28, so the last cars ran the evening before."
+                    }
+                }
+            }
+        }
+    ],
+    "beside": ["key-shattuck-ave", "sp-shattuck-ave"]
+}

@@ -45,7 +45,7 @@
                 {
                     "legs": [
                         {
-                            "track": "key-22nd",
+                            "track": "key-grand-ave",
                             "between": ["Adeline St", "Broadway"],
                             "basis": {
                                 "claims": ["gibbs-hill-1911/grand-ave"]

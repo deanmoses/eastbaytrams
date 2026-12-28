@@ -18,14 +18,14 @@
     "stub": {
         "tracks": [
             {
-                "track": "ot-oxford",
+                "track": "ot-oxford-st",
                 "between": ["Hearst Ave", "Rose St"]
             },
             {
-                "track": "ot-rose"
+                "track": "ot-rose-st"
             },
             {
-                "track": "ot-spruce"
+                "track": "ot-spruce-st"
             }
         ],
         "basis": {

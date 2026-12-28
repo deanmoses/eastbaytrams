@@ -1,0 +1,39 @@
+{
+    "id": "ot-ashby-ave",
+    "name": "Ashby Avenue",
+    "street": "Ashby Ave",
+    "from": "San Pablo Ave",
+    "to": "Claremont Ave",
+    "basis": {
+        "claims": ["gibbs-hill-1911/ashby-ave"],
+        "reasoning": "The 1911 map draws one red line from San Pablo Avenue to the Claremont Hotel, lettered Ashby near its west end, with a jog of about a block near College Avenue that is not drawn. The 1916 map shows track on it only from about Grove Street to Ellsworth Street and from College Avenue east to Claremont Avenue and Domingo Avenue; between Ellsworth Street and College Avenue, and west of Grove Street, no track could be made out on that soft scan, and Telegraph Avenue names Ashby Avenue only as a cross street. So the middle and the west end rest on the 1911 map alone. The second reading took the part east of College Avenue for Russell Street: it leaves College Avenue where Ashby Avenue does, one street after Russell."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "about 1909-03",
+                    "basis": {
+                        "claims": ["oakland-tribune/1909-03-opened"],
+                        "reasoning": "Between 28 February, when it was 'soon to begin operation', and 13 March 1909. Nothing was found on the part east of College Avenue."
+                    }
+                }
+            }
+        }
+    ]
+}

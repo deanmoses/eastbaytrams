@@ -55,7 +55,7 @@
                 {
                     "legs": [
                         {
-                            "track": "ot-6th-st",
+                            "track": "ot-6th-st-berkeley",
                             "between": ["University Ave", "Dwight Way"]
                         },
                         {

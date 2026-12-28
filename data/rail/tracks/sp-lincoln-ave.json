@@ -1,0 +1,55 @@
+{
+    "id": "sp-lincoln-ave",
+    "name": "Lincoln Avenue line",
+    "street": "Lincoln Ave",
+    "from": "Webster St",
+    "to": "Tilden Way",
+    "basis": {
+        "claims": ["bridge-report-1927/lincoln-ave-unnamed"],
+        "reasoning": "The street is the one that fits where the line lies. From the 1927 map, which names Lincoln Avenue beside the line. West of here the line ran on to the Alameda pier, and east over the Fruitvale bridge to Oakland; neither is drawn."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "steam",
+            "when": {
+                "from": {
+                    "date": "1864",
+                    "basis": {
+                        "claims": ["wikipedia/1864-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1911-12-19",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-12-19-opened"],
+                        "reasoning": "The first electric day was not found. Before that it was a steam line."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1941-01-18",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-01-18-closed"],
+                        "reasoning": "The last trains ran just after midnight that Saturday."
+                    }
+                }
+            }
+        }
+    ]
+}

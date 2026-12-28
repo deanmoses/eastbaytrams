@@ -39,7 +39,7 @@
                 {
                     "legs": [
                         {
-                            "track": "sp-webster-st",
+                            "track": "sp-webster-st-oakland",
                             "between": ["20th St", "6th St"],
                             "basis": {
                                 "claims": ["railroad-commission-volumes/webster-st", "san-francisco-call/webster-st"]
@@ -50,7 +50,7 @@
                 {
                     "legs": [
                         {
-                            "track": "sp-8th-st",
+                            "track": "sp-8th-st-alameda",
                             "between": ["Lincoln Ave", "Central Ave"],
                             "basis": {
                                 "claims": ["san-francisco-call/8th-st"]

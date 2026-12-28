@@ -1,0 +1,62 @@
+{
+    "id": "ot-fruitvale-ave",
+    "name": "Fruitvale Avenue",
+    "street": "Fruitvale Ave",
+    "from": "E 12th St",
+    "to": "Macarthur Blvd",
+    "basis": {
+        "claims": ["gibbs-hill-1911/fruitvale-ave"],
+        "reasoning": "The 1911 map names Fruitvale Avenue on the line. Its ends are the 1932 list's."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "horse",
+            "when": {
+                "from": {
+                    "date": "1891",
+                    "basis": {
+                        "claims": ["localwiki/1891-opened"],
+                        "reasoning": "1882 by chicagorailfan."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1893-04-01",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1893-04-01-opened"],
+                        "reasoning": "Of: Fruitvale Avenue. Before that it was a horse line."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1937-03-01",
+                    "basis": {
+                        "claims": ["tundria-1932/1937-03-01-closed"],
+                        "reasoning": "Of: the whole line. A Railroad Commission decision of 11 January 1937 allows it, read as a snippet. The last day was not found in a source of the time."
+                    }
+                }
+            }
+        }
+    ]
+}

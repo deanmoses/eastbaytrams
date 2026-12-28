@@ -1,0 +1,49 @@
+{
+    "id": "key-grand-ave",
+    "name": "22nd Street line",
+    "street": "Grand Ave",
+    "from": "Adeline St",
+    "to": "Broadway",
+    "basis": {
+        "claims": ["gibbs-hill-1911/grand-ave"],
+        "reasoning": "22nd Street is today's West Grand Avenue. The way from the main line to 22nd Street was not made out."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1906-05-16",
+                    "basis": {
+                        "claims": ["oakland-tribune/1906-05-16-key-route-company"]
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+{
+    "id": "ot-university-ave",
+    "name": "University Avenue",
+    "street": "University Ave",
+    "from": "Oxford St",
+    "to": "University Avenue at Third Street",
+    "basis": {
+        "claims": ["gibbs-hill-1911/university-ave"],
+        "reasoning": "The 1916 map marks the end of track at Third Street."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "between": ["Shattuck Ave", "University Avenue at Third Street"],
+            "power": "horse",
+            "when": {
+                "from": {
+                    "date": "1891-05",
+                    "basis": {
+                        "claims": ["mshhig/1891-05-opened"],
+                        "reasoning": "The East Berkeley station was at Shattuck Avenue and the West Berkeley station at Third Street."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Shattuck Ave", "University Avenue at Third Street"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1903-05-07",
+                    "basis": {
+                        "claims": ["oakland-tribune/1903-05-07-opened"],
+                        "reasoning": "Before that it was a horse line."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Oxford St", "Shattuck Ave"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "about 1900-06",
+                    "basis": {
+                        "claims": ["hanson-1959-03/oxford-and-spruce-loop"],
+                        "reasoning": "June or July 1900. No source of the time confirms it."
+                    }
+                }
+            }
+        },
+        {
+            "part": "University Avenue, to Third Street",
+            "when": {
+                "to": {
+                    "date": "1937-02-01",
+                    "basis": {
+                        "claims": ["tundria-1932/1937-02-01-closed"],
+                        "reasoning": "A Railroad Commission decision of 4 January 1937 allows it between Grove and Third streets, read as a snippet. The last day was not found in a source of the time. Where on the avenue the closed part began is not placed: the old data had Oxford Street, the decision has Grove Street, and route 4 rode the avenue east of Shattuck Avenue until 1948."
+                    }
+                }
+            }
+        }
+    ]
+}
