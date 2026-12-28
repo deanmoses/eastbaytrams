@@ -26,6 +26,9 @@ on one too narrow to hold it, the card goes under the map.
 
 <div class={['card', { closes: onclose !== undefined }]} data-corner={corner} aria-live={live} bind:offsetHeight={tall}>
     <h3><a href={card.href}>{card.heading}</a></h3>
+    {#if card.years !== undefined}
+        <p class="years">{card.years}</p>
+    {/if}
     <dl>
         {#each card.facts as fact (fact.label)}
             <div>
@@ -76,6 +79,10 @@ on one too narrow to hold it, the card goes under the map.
         position: absolute;
         inset: 0;
         content: '';
+    }
+
+    .years {
+        margin: 0;
     }
 
     .more {

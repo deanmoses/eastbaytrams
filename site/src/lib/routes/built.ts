@@ -28,16 +28,22 @@ export const pages = routePages(contents, list, lines, overlaps, sources);
 export const { credit } = overlaps;
 
 /** A card of facts for every line that has a page, for a map that shows one when its line is clicked. */
-export const cards: Card[] = pages.map((page) => ({
-    id: page.id,
-    href: resolve('/dev/routes/[slug]', { slug: page.slug }),
-    heading: page.heading,
-    facts: [
-        { label: 'Ran through', text: page.towns.join(', ') },
-        ...page.span.map((event) => ({ label: event.label, text: event.when })),
-        { label: 'Length', text: `${inMiles(page.metres)} miles` },
-        ...(page.buses.length > 0
-            ? [{ label: 'Today', text: `Bus ${page.buses.map((bus) => bus.route).join(', ')}` }]
-            : []),
-    ],
-}));
+export const cards: Card[] = pages.map((page) => {
+    // Years only, to keep the card small: the page has the days.
+    const years = page.span.map((event) => event.date.slice(0, 4));
+    const [from, to] = years;
+    return {
+        id: page.id,
+        href: resolve('/dev/routes/[slug]', { slug: page.slug }),
+        heading: page.heading,
+        ...(from !== undefined && to !== undefined ? { years: `${from}–${to}` } : {}),
+        facts: [
+            { label: 'Ran through', text: page.towns.join(', ') },
+            ...(to === undefined ? page.span.map((event, at) => ({ label: event.label, text: years[at] ?? '' })) : []),
+            { label: 'Length', text: `${inMiles(page.metres)} miles` },
+            ...(page.buses.length > 0
+                ? [{ label: 'Today', text: `Bus ${page.buses.map((bus) => bus.route).join(', ')}` }]
+                : []),
+        ],
+    };
+});

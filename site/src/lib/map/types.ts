@@ -235,6 +235,8 @@ export interface Card {
     href: string;
     /** What it is called: "Route 6, the College line". */
     heading: string;
+    /** The years it ran, such as "1905–1948", where both are known. */
+    years?: string;
     /** A few short facts about it, each a label and what it holds. */
     facts: { label: string; text: string }[];
 }
