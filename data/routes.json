@@ -533,10 +533,14 @@
                 "Oakland"
             ],
             "history": [
-                "Wikipedia gives its way as from the station at 14th Street and Franklin Street by Franklin Street to 20th Street, by 20th Street, alternating with 21st Street, to West Street, from there by a right of way of its own to 18th Street, and by 18th Street to the 16th Street station.",
+                "The San Francisco Call of March 12, 1912 describes the line as new and almost complete. Two single tracks ran side by side from Franklin Street to Market Street, one by 20th Street and one by 21st Street and 22nd Street. They joined at 18th Street and Market Street, and the line went on by 18th Street to the Southern Pacific’s station at 16th Street and Wood Street.",
                 "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other."
             ],
             "sources": [
+                {
+                    "title": "San Francisco Call, March 12, 1912",
+                    "url": "https://cdnc.ucr.edu/?a=d&d=SFC19120312.2.108.25"
+                },
                 {
                     "title": "Wikipedia, “East Bay Electric Lines”",
                     "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"

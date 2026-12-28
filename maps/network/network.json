@@ -1399,7 +1399,7 @@
         "company": "Southern Pacific",
         "note": "The 1927 map draws this as a Key System line; Wikimedia Commons notes that as an error. South of Ashby Avenue, where Ellsworth Street ends today, the map carries the line on a few blocks and across to Adeline Street; that part is not drawn.",
         "opened": [
-          {"part": "the whole line", "claim": "east-bay-hills-project-1911-12-31-opened", "date": "1911-12-31", "as": "electric", "source": "east-bay-hills-project", "url": "https://eastbayhillsproject.org/gallery/a-ride-from-the-pier-to-halcyon-court-on-the-elusive-sp-ellsworth-st-line", "note": "3 January 1912 by Wikipedia."}
+          {"part": "the whole line", "claim": "east-bay-hills-project-1911-12-31-opened", "date": "1911-12-31", "as": "electric", "source": "east-bay-hills-project", "url": "https://eastbayhillsproject.org/gallery/a-ride-from-the-pier-to-halcyon-court-on-the-elusive-sp-ellsworth-st-line", "note": "3 January 1912 by Wikipedia. The Oakland Tribune of 4 January 1912 has the service begun since the first of the year."}
         ],
         "closed": [
           {"part": "the whole line", "claim": "wikipedia-1933-03-closed", "date": "1933-03", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines", "note": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."}
@@ -1422,7 +1422,7 @@
         "note": "West of Pine Street the trains ran out to the Oakland pier, and east of Fallon Street along the main line to East Oakland; neither is drawn.",
         "opened": [
           {"part": "the whole line", "claim": "wikipedia-1862-opened", "date": "1862", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Oakland_Railroad", "note": "2 September 1863 by the El Cerrito Historical Society's chronology."},
-          {"part": "the whole line", "claim": "oakland-tribune-1911-12-30-opened", "date": "1911-12-30", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-31"}
+          {"part": "the whole line", "claim": "oakland-tribune-1911-12-19-opened", "date": "1911-12-19", "when": "by", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-19", "note": "The paper of that day has electric trains running over the line, and does not say when they began. Oakland held a street celebration for them on the night of 30 December 1911, which Wikipedia gives as the first day."}
         ],
         "closed": [
           {"part": "the whole line", "claim": "sp-bulletin-1941-03-22-closed", "date": "1941-03-22", "source": "sp-bulletin", "url": "https://archive.org/details/cscrm_002153"}
@@ -1520,7 +1520,7 @@
         "note": "From the 1927 map, which names Lincoln Avenue beside the line. West of here the line ran on to the Alameda pier, and east over the Fruitvale bridge to Oakland; neither is drawn.",
         "opened": [
           {"part": "the whole line", "claim": "wikipedia-1864-opened", "date": "1864", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Alameda_Railroad"},
-          {"part": "the whole line", "claim": "oakland-tribune-1911-12-19-opened", "date": "1911-12-19", "when": "by", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-19", "note": "Read as a search snippet. The first electric day was not found."}
+          {"part": "the whole line", "claim": "oakland-tribune-1911-12-19-opened", "date": "1911-12-19", "when": "by", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-19", "note": "The first electric day was not found."}
         ],
         "closed": [
           {"part": "the whole line", "claim": "western-railroader-news-1941-01-18-closed", "date": "1941-01-18", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-01_4_2", "note": "The last trains ran just after midnight that Saturday."}

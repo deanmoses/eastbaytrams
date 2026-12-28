@@ -213,20 +213,33 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** `line-dates.md` lists them under "Not found", and `line-dates-evidence.md` under its three "Not found" sections and under "Leads not followed", "Other places to look" and "Looked for and not found". They were written on 27 December 2026 and are not repeated here. Among them: the closings of the Ohio Street, Stege and Pullman lines and of San Jose Avenue; the first days of College Avenue, Euclid Avenue and The Alameda; and a document for the Hollis Street closing of 20 October 1935, which rests on an announcement that does not name the street.
 - **When one of them is worked on,** give it a question of its own here and take it out of those lists.
 
-### Train line dates that a check of the route pages found to correct
+### When did the Southern Pacific's Ellsworth Street line open?
 
-- **Bears on:** `sp-seventh`, `sp-dutton`, `sp-ellsworth`, `sp-18th`, `key-piedmont`, `key-sacramento`, and rows of `line-dates-evidence.md` and `line-dates.md`.
-- **Where this comes from:** a session that checked the 14 train lines' histories on 27 December 2026 reported these. They are that session's readings. None was read again here, so no claim or row was changed: each needs its source opened first.
-- **Reported:**
-    - The Oakland Tribune of 19 December 1911 has the Southern Pacific's electric service from mole to mole "in full operation today" on Seventh Street and Lincoln Avenue. The data has Seventh Street electric from 30 December 1911, and `line-dates-evidence.md` lists that first day as not found.
-    - The Tribune of 27 July 1912, which the evidence calls not seen, is on the Internet Archive: trains "are now running to Fifty-fifth avenue", and the extension to San Leandro was begun. That bears on `sp-dutton`'s opening.
-    - The Tribune of 4 January 1912 has service on Ellsworth and California streets begun "since the first of the year", which sides with 3 January over 31 December 1911 for `sp-ellsworth`.
-    - History of Piedmont, quoting Sappers: the Southern Pacific's trains stopped using the Webster Street track on 26 March 1933 and began on 7 November 1926; and a Key Route service from Piedmont Station began on 2 November 1924, where the data has 21 November.
-    - The East Bay Hills Project dates a photograph 24 July 1941 as "two days prior to abandonment of the H line", which makes the closing 26 July, not 25 July.
-    - The Ellsworth Street line's cut-back of 1931 has a source at the East Bay Hills Project, where the evidence has Wikipedia alone.
-    - Rows said to overstate their source: the train letters as "November 1934", the 18th Street line as a "new line", and the Shipyard Railway's years as "1942 to 1945".
-- **Would settle it:** reading each source named, then changing the claim, the row and the data as this folder's guide says.
+- **Bears on:** `sp-ellsworth`.
+- **Known:** three days. The East Bay Hills Project has 31 December 1911, a day before the grant of the right of way ran out, and the data follows it. Wikipedia has 3 January 1912, citing the Berkeley Gazette of 4 January, not seen. The Oakland Tribune of 4 January 1912 has service on Ellsworth and California streets begun "since the first of the year".
+- **Looked:** the Tribune of 23 December 1911 and of 4 January 1912, as OCR text, on 27 December 2026. The first expects the service by the new year.
+- **Would settle it:** the Berkeley Gazette of 1 to 4 January 1912; Ford's _Red Trains in the East Bay_, which the East Bay Hills Project follows.
+
+### Smaller doubts on the train lines' days
+
+- **Bears on:** `key-piedmont`, `key-sacramento`, `sp-18th`, `sp-lincoln`, `sp-dutton`.
+- **Known,** each from a source read on 27 December 2026 and written into its row of `line-dates-evidence.md`:
+    - The Piedmont line's extension is 21 November 1924 in the data. A chronology from Sappers that History of Piedmont prints has a Key Route service from Piedmont Station from 2 November 1924, which may be the same event.
+    - The Sacramento Street line's last day is 25 July 1941, from an announcement. The East Bay Hills Project counts its abandonment as 26 July.
+    - The 18th Street line's trains left the Webster Street track on 26 March 1933, by the same chronology. The data has March 1933.
+    - The Oakland Tribune of 19 December 1911 may give the first day of the Southern Pacific's mole-to-mole electric service. The first day of electric trains on Lincoln Avenue is still not found.
+    - The Tribune of 27 July 1912 has the Seventh Street line's extension from Melrose begun and trains to 55th Avenue. When track reached Dutton Avenue is still not found.
+- **Would settle it:** Sappers and Demoro; the Tribune of the days themselves.
 
 ## Settled
 
-Nothing yet.
+### When did electric trains begin on the Southern Pacific's Seventh Street line?
+
+- **Bore on:** `sp-seventh`.
+- **Settled on 28 December 2026,** as far as the papers on the Internet Archive go. The data had 30 December 1911, from the Oakland Tribune of 31 December. That paper reports a street celebration on the night of the 30th and does not say when the trains began. The Tribune of 19 December 1911 has electric trains "running over the Seventh street line". The data now has "by 19 December 1911", on the claim the Lincoln Avenue line already rested on.
+- **Still not known:** the first day itself.
+
+### What a check of the train lines' route pages found
+
+- **Bore on:** rows of `line-dates-evidence.md` and `line-dates.md`.
+- **Settled on 28 December 2026** by the session that had read the sources: the rows now say that trains ran "to 55th Avenue" in July 1912 and not on the first day, that the Ellsworth Street line's cut-back of 1931 has a source at the East Bay Hills Project, that November 1934 for the trains' letters rests on the 1932 list alone, and that no source gives years for the Shipyard Railway on Ninth Street. What stayed in doubt has the two questions above "Settled".
