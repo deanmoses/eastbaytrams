@@ -349,6 +349,7 @@ export function servicePages(
                 otherNames: content.otherNames,
                 history: content.history,
                 drawn: held.drawn,
+                stub: records.services.some((one) => one.id === id && one.stub !== undefined),
                 caveat: content.caveat,
                 events,
                 span: spanOf(events),

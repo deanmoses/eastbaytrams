@@ -10,6 +10,7 @@ it, under "Service pages".
     import CellNote from '#lib/blocks/CellNote.svelte';
     import DateInWords from '#lib/blocks/DateInWords.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import Notice from '#lib/blocks/Notice.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
@@ -115,8 +116,8 @@ it, under "Service pages".
         above={{ href: resolve('/dev/services'), text: 'The tram and train lines' }}
     >
         <p class="lead">
-            {opening} was a {train ? 'train' : 'tram'}
-            {thing} that ran{length}{between}{service.towns.length > 0 ? ' through' : '.'}
+            {#if service.stub}Rails lay here{:else}{opening} was a {train ? 'train' : 'tram'}
+                {thing} that ran{/if}{length}{between}{service.towns.length > 0 ? ' through' : '.'}
             {#each service.towns as town, at (town)}
                 {#if data.cities[town] === undefined}{town}{:else}<a
                         href={resolve('/dev/cities/[slug]', { slug: data.cities[town] })}
@@ -124,7 +125,7 @@ it, under "Service pages".
                         {town}
                     </a>{/if}{after(at)}
             {/each}
-            It was run by
+            {service.stub ? 'The rails were owned by' : 'It was run by'}
             {#if data.companyPage === undefined}{company}{:else}<a
                     href={resolve('/dev/companies/[slug]', { slug: data.companyPage })}
                 >
@@ -133,6 +134,13 @@ it, under "Service pages".
             {#if service.otherNames.length > 0}Also known as {names}.{/if}
         </p>
     </PageTitle>
+
+    {#if service.stub}
+        <Notice label="Provisional article">
+            We know rails lay here, but not what service ran on them. No route number or name nor service dates have
+            been found yet.
+        </Notice>
+    {/if}
 
     {#if data.map}
         <MapFigure>

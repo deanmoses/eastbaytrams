@@ -147,6 +147,8 @@ export interface ServicePage {
     /** What lights it up on the network map: its service, by id. */
     lit: { ids: string[] };
     drawn: 'all' | 'part';
+    /** Whether it is known only from the rails it ran on, with no routing of its own. */
+    stub: boolean;
     /** What of the service is not drawn or not certain, in the data's words for a visitor. */
     caveat: string | undefined;
     /** Its openings and closings, earliest first. */
