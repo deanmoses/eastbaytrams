@@ -3,7 +3,7 @@
 A page's old photographs, as a section of it that runs wider than the text, and nothing where there are none. One is
 shown large with its caption, and under it is a row of small squares, one for each. A click on a
 square puts that photograph in the large one's place. The first few squares are shown, and the last of their row is
-"more", which brings the rest. The large picture is a link to its widest copy, and with scripts off so is each square.
+"more", which brings the rest and then, as "Show fewer" after the last of them, takes them away again. The large picture is a link to its widest copy, and with scripts off so is each square.
 The pictures are not the site's own files: they come from the campaign's photograph store, so they are plain `<img>`
 elements, not `<enhanced:img>`.
 -->
@@ -35,6 +35,11 @@ elements, not `<enhanced:img>`.
         // On a phone the large picture may be off the top of the screen: bring it back.
         if (figure !== undefined && figure.getBoundingClientRect().top < 0)
             figure.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /** After "Show fewer" the squares are a row or two again: keep the reader at them, not far down the page. */
+    function closed(event: Event & { currentTarget: HTMLInputElement }): void {
+        if (!event.currentTarget.checked) event.currentTarget.closest('li')?.scrollIntoView({ block: 'nearest' });
     }
 
     function keyed(event: KeyboardEvent): void {
@@ -88,23 +93,18 @@ elements, not `<enhanced:img>`.
             </figure>
 
             {#if photos.length > 1}
-                <!-- "More" is a checkbox, so that it works with scripts off: ticked, it goes and the rest of the squares
-                     come. -->
+                <!-- "More" is a checkbox, so that it works with scripts off: ticked, the rest of the squares come and
+                     it reads "Show fewer". It is after them, so it ends the first row until they come. -->
                 <ul role="list">
-                    {#each photos.slice(0, shown) as photo, index (photo.id)}{@render square(
-                            photo,
-                            index,
-                            false,
-                        )}{/each}
+                    {#each photos as photo, index (photo.id)}{@render square(photo, index, index >= shown)}{/each}
                     {#if photos.length > shown}
                         <li class="more">
-                            <label><input type="checkbox" /><span>+{photos.length - shown} more</span></label>
+                            <label>
+                                <input type="checkbox" onchange={closed} />
+                                <span class="closed">+{photos.length - shown} more</span>
+                                <span class="opened">Show fewer</span>
+                            </label>
                         </li>
-                        {#each photos.slice(shown) as photo, index (photo.id)}{@render square(
-                                photo,
-                                index + shown,
-                                true,
-                            )}{/each}
                     {/if}
                 </ul>
             {/if}
@@ -170,8 +170,10 @@ elements, not `<enhanced:img>`.
         }
     }
 
+    /* A square as the photographs are, also when it stands in a row alone. */
     .more {
         position: relative;
+        aspect-ratio: 1;
     }
 
     .extra {
@@ -182,8 +184,13 @@ elements, not `<enhanced:img>`.
         display: block;
     }
 
-    ul:has(:checked) .more {
+    .opened,
+    ul:has(:checked) .closed {
         display: none;
+    }
+
+    ul:has(:checked) .opened {
+        display: inline;
     }
 
     li a {
