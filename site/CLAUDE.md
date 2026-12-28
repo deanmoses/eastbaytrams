@@ -160,12 +160,13 @@ A page for each old system, a company's trams or trains with the companies it gr
 
 ## Photographs
 
-A route's page shows the old photographs taken where it ran. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
+A route's page shows the old photographs taken where it ran, a city's those taken in it, and a system's those that name it. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
 
-- **One leads the page, picked by hand:** the `photo` of the route's entry in `data/routes.json`. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
+- **One leads the page, picked by hand:** the `photo` of the page's entry in `data/routes.json`, `data/cities.json` or `data/systems.json`. The build stops when it names one the page does not show. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
 - **A photograph under a license shows its credit and names the license,** which the license asks for.
 - **The pictures are plain `<img>` elements from `photos.eastbaytrams.org`,** the one exception to the rule that a picture is an `<enhanced:img>`. The content security policy in `vite.config.ts` names that host.
-- **Not done:** a photograph placed only to an area has no `lines`, so it is on no page; and the city pages, the system pages and the map show none.
+- **A page writes `<Photographs photos={data.photos} />` and nothing round it.** The block is its own section and draws nothing where there are none.
+- **Not done:** a photograph placed only to an area has no `lines`, so it is on no route's page; one with no town is on no city's; and the map shows none.
 
 ## Street lookup
 

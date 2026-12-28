@@ -31,6 +31,8 @@ export interface CityContent {
     name: string;
     /** The page's address. */
     slug: string;
+    /** The photograph that leads the page, by its id in data/photos.json, picked by hand. */
+    photo?: string;
     first?: CityDate;
     last?: CityDate;
     /** The city's story, a paragraph to an entry. */

@@ -4,6 +4,7 @@
         {
             "name": "Richmond",
             "slug": "richmond",
+            "photo": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue",
             "first": {
                 "date": "1904-07-28",
                 "what": "The East Shore and Suburban Railway opened along Macdonald Avenue, joining the old town of Richmond and the new.",
@@ -122,6 +123,7 @@
         {
             "name": "Berkeley",
             "slug": "berkeley",
+            "photo": "streetcars-and-a-key-train-on-shattuck-avenue",
             "first": {
                 "date": "1873",
                 "what": "The horse car line on Telegraph Avenue from Oakland was extended to the university campus.",
@@ -156,6 +158,7 @@
         {
             "name": "Emeryville",
             "slug": "emeryville",
+            "photo": "key-route-station-at-san-pablo-avenue-1904",
             "first": {
                 "date": "1886-11-19",
                 "when": "by",
@@ -186,6 +189,7 @@
         {
             "name": "Oakland",
             "slug": "oakland",
+            "photo": "streetcars-at-the-flatiron-corner-of-broadway-oakland",
             "first": {
                 "date": "1869",
                 "what": "A horse car began carrying passengers along Telegraph Avenue and Broadway.",
@@ -230,6 +234,7 @@
         {
             "name": "Piedmont",
             "slug": "piedmont",
+            "photo": "early-piedmont-street-car-with-its-passengers-1887",
             "first": {
                 "date": "1890-08",
                 "what": "The Piedmont Cable Company's cable cars began running up Oakland Avenue to Piedmont. Sources give August 1, 17 and 20.",
@@ -259,6 +264,7 @@
         {
             "name": "Alameda",
             "slug": "alameda",
+            "photo": "streetcar-on-park-street-alameda",
             "first": {
                 "date": "1875",
                 "what": "Horse cars began running on Santa Clara Avenue, by the one source found. Electric trams followed on May 7, 1893.",
@@ -293,6 +299,7 @@
         {
             "name": "San Leandro",
             "slug": "san-leandro",
+            "photo": "first-day-of-the-oakland-san-leandro",
             "first": {
                 "date": "1892-05-07",
                 "what": "The Oakland, San Leandro and Haywards Electric Railway opened, from Hayward through San Leandro to East Oakland.",
@@ -327,6 +334,7 @@
         {
             "name": "Hayward",
             "slug": "hayward",
+            "photo": "decorated-cars-outside-the-oakes-hotel",
             "first": {
                 "date": "1892-05-07",
                 "what": "The Oakland, San Leandro and Haywards Electric Railway opened.",

@@ -12,6 +12,7 @@ docs/history-pages.md plans it, under "System pages".
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
+    import Photographs from '#lib/blocks/Photographs.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles } from '#lib/routes/routes.ts';
     import type { PageProps } from './$types';
@@ -98,6 +99,8 @@ docs/history-pages.md plans it, under "System pages".
             />
         </MapFigure>
     {/if}
+
+    <Photographs photos={data.photos} />
 
     {#if system.lines.length > 0}
         <section>

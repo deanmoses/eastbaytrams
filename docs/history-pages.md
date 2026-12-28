@@ -57,7 +57,7 @@ A page for each old streetcar route, with historical photos and generated maps.
 - **A line that came and went before about 1911** may be in neither the data nor the research. "Every tram line" means every one found.
 - **To answer:** when a tram route ended its life as a transbay line, as the 31 did as the K, which page is the canonical one.
 - **To answer:** whether a route's page goes live before its facts are checked in print. The 1932 list comes from one compilation that names no sources.
-- **A route's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/photos.json` lists 167 the project can publish, each with the lines that ran at its place. 100 have copies sized for the web at `photos.eastbaytrams.org`, which `photos/CLAUDE.md` describes, and 64 more wait for a crop. The route pages show them, 19 of them so far, as `site/CLAUDE.md` says under "Photographs". Not built: photographs on the city and system pages, and on the map.
+- **A route's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/photos.json` lists those the project can publish, each with the lines that ran at its place, and `photos/CLAUDE.md` says where their copies for the web are. `site/CLAUDE.md` says how a page shows them, under "Photographs". The city and system pages show them too. Not built: photographs on the map.
 
 ### City pages
 
@@ -97,7 +97,7 @@ A page for each old system: a company's trams or trains, with the companies it g
 - **It is made the way a city page is.** A systems file in `data/`, written by hand, holds each system's address, names, companies, dates and prose. A module in `site/src/lib/`, with a test of its own, joins it to the built files. `site/CLAUDE.md` describes them, under "System pages".
 - **Route and city pages do not link to a system's page yet.**
 - **To answer:** whether the Southern Pacific's page is named for the red trains or for the East Bay Electric Lines, the company's own name for them. No source read says the trains were red: the name is from the title of a book that was not read.
-- **Left off for want of research:** how many cars or riders each system had, its fares, its car houses and shops, the ferries the trains met, and any photo. The Southern Pacific's own trams, of 1912 to 1926 or 1930, are told as not certain and are not drawn.
+- **Left off for want of research:** how many cars or riders each system had, its fares, its car houses and shops, and the ferries the trains met. The Southern Pacific's own trams, of 1912 to 1926 or 1930, are told as not certain and are not drawn.
 
 ### Street lookup
 

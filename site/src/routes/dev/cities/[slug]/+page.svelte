@@ -12,6 +12,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
+    import Photographs from '#lib/blocks/Photographs.svelte';
     import type { RouteHere } from '#lib/cities/types.ts';
     import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles, wasCalled } from '#lib/routes/routes.ts';
@@ -89,6 +90,8 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
             />
         </MapFigure>
     {/if}
+
+    <Photographs photos={data.photos} />
 
     {#if events.length > 0}
         <section>

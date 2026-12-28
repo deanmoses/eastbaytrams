@@ -3,6 +3,7 @@
     "systems": [
         {
             "slug": "key-system",
+            "photo": "piedmont-car-942-beside-the-h-c-capwell",
             "name": "Key System",
             "title": "The Key System",
             "companies": ["Key System", "Oakland Traction", "Key Route"],
@@ -124,6 +125,7 @@
         },
         {
             "slug": "southern-pacific",
+            "photo": "seven-car-southern-pacific-electric-train-on-an",
             "name": "Southern Pacific",
             "title": "The Southern Pacific's red trains",
             "companies": ["Southern Pacific"],
@@ -229,6 +231,7 @@
         },
         {
             "slug": "east-shore-and-suburban",
+            "photo": "east-shore-and-suburban-car-and-crew-1905",
             "name": "East Shore and Suburban",
             "title": "The East Shore and Suburban",
             "companies": ["East Shore and Suburban"],

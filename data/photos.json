@@ -3467,8 +3467,7 @@
                 "from": "source"
             },
             "systems": [
-                "east-shore-and-suburban",
-                "southern-pacific"
+                "east-shore-and-suburban"
             ],
             "image": {
                 "path": "southern-pacific-station-and-electric-car-transfer-point/601f63d1",
@@ -7796,6 +7795,7 @@
             },
             "place": {
                 "where": "Key Route pier terminal",
+                "town": "Oakland",
                 "sure": "area",
                 "from": "reading"
             },
@@ -7841,6 +7841,7 @@
             },
             "place": {
                 "where": "Key Route pier terminal",
+                "town": "Oakland",
                 "sure": "area",
                 "from": "reading"
             },
@@ -7886,6 +7887,7 @@
             },
             "place": {
                 "where": "Key System pier",
+                "town": "Oakland",
                 "sure": "area",
                 "from": "reading"
             },
@@ -7931,6 +7933,7 @@
             },
             "place": {
                 "where": "Key System pier terminal",
+                "town": "Oakland",
                 "sure": "area",
                 "from": "reading"
             },

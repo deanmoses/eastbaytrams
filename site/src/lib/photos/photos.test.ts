@@ -3,13 +3,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import type { RouteContents } from '../routes/types.ts';
-import { PHOTO_HOST, photosOf } from './photos.ts';
-import type { PhotoEntry, PhotoFile, Ran } from './types.ts';
+import type { CityContents } from '../cities/types.ts';
+import type { SystemContents } from '../systems/types.ts';
+import { PHOTO_HOST, photosBy, photosIn, photosOf } from './photos.ts';
+import type { Fleet, PhotoEntry, PhotoFile, Ran } from './types.ts';
 
 const repo = new URL('../../../../', import.meta.url);
 const read = (name: string): unknown => JSON.parse(readFileSync(new URL(name, repo), 'utf8'));
 const file = read('data/photos.json') as PhotoFile;
 const contents = read('data/routes.json') as RouteContents;
+const cities = read('data/cities.json') as CityContents;
+const systems = read('data/systems.json') as SystemContents;
 
 /** A tram service of the Key System and the company it grew out of, which ran for as long as is asked. */
 const tram = (id: string, from?: string, to?: string): Ran => ({
@@ -120,4 +124,64 @@ test('a photograph under a license carries its credit, and one in the public dom
 
 test('a service with no photograph shows none', () => {
     assert.deepEqual(photosOf(file, tram('no-such-service')), []);
+});
+
+test('a city shows the photographs taken in it, of every year and car, oldest first behind its lead', () => {
+    const made: PhotoFile = {
+        photos: [
+            entry('later', { date: '1940', place: { where: 'a yard', town: 'Albany' } }),
+            entry('a-train', { date: '1920', place: { where: 'a station', town: 'Albany' } }),
+            entry('early', { date: '1880', place: { where: 'a street', town: 'Albany' } }),
+            entry('elsewhere', { place: { where: 'a street', town: 'Berkeley' } }),
+            entry('nowhere', {}),
+        ],
+    };
+    const shown = (lead?: string): string[] => photosIn(made, 'Albany', lead).map((photo) => photo.id);
+    assert.deepEqual(shown(), ['early', 'a-train', 'later']);
+    assert.deepEqual(shown('later'), ['later', 'early', 'a-train']);
+    assert.throws(() => shown('elsewhere'));
+});
+
+test("a system shows the photographs that name it, less those of another's cars or another time", () => {
+    const system: Fleet = {
+        slug: 'southern-pacific',
+        types: ['train'],
+        from: 'about 1862',
+        to: '1941-07-25',
+        companies: ['southern-pacific'],
+    };
+    const mine = { systems: ['key-system', 'southern-pacific'] };
+    const made: PhotoFile = {
+        photos: [
+            entry('its-train', { ...mine, date: '1911', cars: [{ type: 'train', power: 'electric' }] }),
+            entry('no-cars-told', { ...mine, date: '1905' }),
+            entry('empty', { ...mine, date: '1900', cars: [] }),
+            entry('a-tram', { ...mine, cars: [{ type: 'tram', power: 'electric' }] }),
+            entry('a-key-train', { ...mine, cars: [{ type: 'train', power: 'electric', company: 'key-system' }] }),
+            entry('after-it-ended', { ...mine, date: '1950' }),
+            entry('not-named', { systems: ['key-system'] }),
+        ],
+    };
+    assert.deepEqual(
+        photosBy(made, system).map((photo) => photo.id),
+        ['empty', 'no-cars-told', 'its-train'],
+    );
+    assert.throws(() => photosBy(made, system, 'a-tram'));
+});
+
+test('every lead picked in data/cities.json and data/systems.json is a photograph of that page', () => {
+    const picked = cities.cities.filter((city) => city.photo !== undefined);
+    assert.ok(picked.length > 0);
+    for (const city of picked) assert.equal(photosIn(file, city.name, city.photo)[0]?.id, city.photo);
+    for (const system of systems.systems) {
+        // The tag alone: the page's own check, with the system's dates, kinds and companies, runs in the build.
+        const all: Fleet = {
+            slug: system.slug,
+            types: ['tram', 'train'],
+            from: undefined,
+            to: undefined,
+            companies: ['key-system', 'oakland-traction', 'east-shore-and-suburban', 'southern-pacific'],
+        };
+        assert.equal(photosBy(file, all, system.photo)[0]?.id, system.photo);
+    }
 });

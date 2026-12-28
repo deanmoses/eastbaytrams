@@ -52,6 +52,7 @@ Everything else on a route's page comes from files other folders build: the stre
 
 - **`name`** is the city's name as `maps/network/data/towns.json` has it. Files join on it. Every city of that file has one entry here, in its order, north to south.
 - **`slug`** is the page's address: the name in lower case, with hyphens, as `san-pablo`.
+- **`photo`** is the photograph that leads the page, by its `id` in `photos.json`, picked by hand. It has to be one whose `place.town` is this city and that has an `image`, or the site's build stops. Left out where the city has no photograph.
 - **`first`** and **`last`** are the first and the last day a tram ran in the city. Each has a `date`, as `1892-05-07`, `1892-05` or `1892`; `when`, which is `by`, `after` or `about` where the source does not give the date outright; `what`, a sentence for a visitor on what happened that day; and `source`, a `title` and a `url`. Left out where no source gives one. A build cannot work them out: a line's dates in `maps/network/network.json` are for parts of it told in words, and Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram. A train of the Key Route or the Southern Pacific is not a tram: its dates go in `history`.
 - **`history`** is the city's story, a paragraph to an entry. Left out where there is nothing sourced to say.
 - **`sources`** lists what `history` rests on, each a `title` and a `url`.
@@ -63,6 +64,7 @@ Everything else on a route's page comes from files other folders build: the stre
 - **`slug`** is the page's address: the name in lower case, with hyphens, as `key-system`.
 - **`name`** is the system's name in a list or a caption, with no article: `Key System`. **`title`** is the page's heading: `The Key System`.
 - **`companies`** lists the `company` values of `maps/network/network.json` whose routes and lines are this system's. It is the whole join: a line belongs to the system that names its company. Every company of that file is in one system and no more, and the site's build stops when one is in none or in two, or when a system names a company no line has. So a new company in the network file needs a system here in the same change.
+- **`photo`** is the photograph that leads the page, by its `id` in `photos.json`, picked by hand. It has to be one the page shows, as `systems` under "A photograph's entry" says, or the site's build stops.
 - **`into`** is the `slug` of the system this one was merged into. Left out for a system that was not.
 - **`summary`** says what the system was, in a sentence or two. It goes under the page's heading.
 - **`dates`** lists what happened to the system and when. Each has a `date`, as `1904-07-28`, `1933-11` or `1904`; `when`, which is `by`, `after` or `about` where the source does not give the date outright; `what`, a sentence for a visitor; and `source`, a `title` and a `url`. One with a `label`, such as `Last tram`, is also among the facts at the head of the page, under that name. A line's own openings and closings are in `maps/network/network.json`: give here only the dates of the system as a whole.
@@ -87,7 +89,7 @@ Only what can be seen today goes here. A place of which nothing is left, as Idor
 
 ## A photograph's entry
 
-`photos.json` lists the old photographs the campaign may publish. The owner decided on 27 December 2026 that these are photographs in the public domain, or under a free license with the credit it asks for, and that each entry says which and why. `docs/research/photographs.md` gives the rules it goes by, where photographs were looked for, and those whose rights are not settled, which stay out of this file. No page shows a photograph yet, and no image file is in the repo. `check_photos.py`, which `scripts/lint.sh` runs, refuses an entry that lacks its rights or names a line, town or system that is not there.
+`photos.json` lists the old photographs the campaign may publish. The owner decided on 27 December 2026 that these are photographs in the public domain, or under a free license with the credit it asks for, and that each entry says which and why. `docs/research/photographs.md` gives the rules it goes by, where photographs were looked for, and those whose rights are not settled, which stay out of this file. No image file is in the repo. `check_photos.py`, which `scripts/lint.sh` runs, refuses an entry that lacks its rights or names a line, town or system that is not there.
 
 - **`id`** is permanent and readable, as `broadway-oakland-1906`.
 - **`title`** is what a caption calls it. **`shows`** says what is in the picture, written by looking at it and not from the source's caption.
@@ -104,14 +106,14 @@ Only what can be seen today goes here. A place of which nothing is left, as Idor
     - `holder says` is the holder's own statement of rights, copied exactly, where it makes one. It is kept so that a page can give the credit a holder asks for.
     - `checked` is the day it was looked at.
 - **`place`** is where the picture was taken. Left out where nothing tells.
-    - `where` says it in words, and `town` is the city, by its `name` in `cities.json`.
+    - `where` says it in words, and `town` is the city, by its `name` in `cities.json`. A city's page shows every photograph with its `town`. The Key Route's pier is given to Oakland.
     - `sure` is `corner` where it is known to the block, `street` where only the street is, and `area` for anything wider, such as the pier.
     - `point` is the longitude and latitude, only where `sure` is `corner`. It is the corner's point in `maps/addresses/data/`, so it is today's corner, and the camera stood somewhere near it.
     - `facing` is the way the camera looked, where it can be told. `from` says whose place it is: `source`, or `reading`.
 - **`cars`** lists the cars in view, one entry for each kind of car, and is an empty list where the street is empty. Every photograph with `lines` and an `image` has it, since a service's page leaves out a photograph whose every car is surely another service's. An entry has `type`, `tram` or `train`, and `power`, `horse`, `cable`, `steam` or `electric`. It has `company`, an id in `data/rail/companies/`, only where the car or the date settles it, and `service`, an id in `data/rail/services/`, only where a sign on the car or the place settles it: a steam train at Berkeley station is the Southern Pacific's Shattuck Avenue service, and a tram at a corner ten services used is left with none. `number` is the car's number where it can be read.
 - **`streets`** lists the streets whose rails are in view, each by its name in `maps/network/data/network.geojson` for the entry's town, as `San Pablo Ave`, so that a street's photographs can be found by the name the map data uses. That is today's name: Castro Street in Hayward is `Mission Blvd`. A street the network data does not have is told in `where` only.
 - **`lines`** lists the routes and lines that ran at the place, by their ids in `maps/network/network.json`. For a `corner` they are those within 40 m of the point. For a `street` they were picked by hand. They say what ran there, at any time, not what the picture shows: a view of 1870 on Broadway lists the electric lines that came later.
-- **`systems`** lists the systems the picture belongs to, by their `slug` in `systems.json`. A picture of a car with no place has this and no `lines`.
+- **`systems`** lists the systems the picture belongs to, by their `slug` in `systems.json`. A picture of a car with no place has this and no `lines`. A system's page shows every photograph that names it, unless the date puts it outside the system's years or `cars` says every car in view is another system's. So where a place had two systems' rails and the cars are one's, say so in `cars`.
 - **`kind`** is `film` for a moving picture. Left out for a photograph.
 
 **To find photographs:** by route or line, `lines`; by city, `place.town`; by street, `streets` with the town; by company, `systems`; by place on the map, `place.point`, which only a `corner` has; by year, `date`.

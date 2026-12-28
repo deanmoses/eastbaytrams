@@ -1,7 +1,7 @@
 // Picks the old photographs a page shows from data/photos.json. It reads no file, so a page and the test both hand
 // it the file's contents. site/CLAUDE.md says more, under "Photographs".
 import { inWords } from '../routes/routes.ts';
-import type { Car, Photo, PhotoEntry, PhotoFile, Ran } from './types.ts';
+import type { Car, Fleet, Photo, PhotoEntry, PhotoFile, Ran } from './types.ts';
 
 /** Where the copies for the web are served from: the photos-derived bucket, as photos/CLAUDE.md describes. */
 export const PHOTO_HOST = 'https://photos.eastbaytrams.org';
@@ -53,8 +53,8 @@ function span(text: string, about: number): [number, number] {
     return how === 'about' ? [start - about, end + about] : [start, end];
 }
 
-/** Whether the photograph was surely taken before the service began or after it ended. */
-function outside(entry: PhotoEntry, service: Ran): boolean {
+/** Whether the photograph was surely taken before the service or system began or after it ended. */
+function outside(entry: PhotoEntry, service: Pick<Ran, 'from' | 'to'>): boolean {
     const [earliest, latest] = span(`${entry.when ?? ''} ${entry.date}`.trim(), ABOUT_PHOTO);
     const [began] = service.from === undefined ? [-Infinity] : span(service.from, ABOUT_SERVICE);
     const [, ended] = service.to === undefined ? [0, Infinity] : span(service.to, ABOUT_SERVICE);
@@ -118,5 +118,45 @@ export function photosOf(file: PhotoFile, service: Ran, lead?: string): Photo[] 
         lead,
         `data/routes.json gives ${service.id}`,
         'it must have a copy, be taken where and while the service ran, and not show only another service\u{2019}s cars',
+    );
+}
+
+/** Oldest first, which is how a city's page and a system's page show theirs. */
+const oldestFirst = (a: PhotoEntry, b: PhotoEntry): number => a.date.localeCompare(b.date) || a.id.localeCompare(b.id);
+
+/**
+ * The photographs taken in a city, by its name, and only those with copies for the web. Every year and every car
+ * is the city's, so none is left out. `lead` is the id of the one picked by hand, which comes first. The rest are
+ * oldest first.
+ */
+export function photosIn(file: PhotoFile, town: string, lead?: string): Photo[] {
+    const here = copied(file)
+        .filter((entry) => entry.place?.town === town)
+        .toSorted(oldestFirst);
+    return led(here, lead, `data/cities.json gives ${town}`, 'it must have a copy and be taken in the city');
+}
+
+/**
+ * The photographs of a system, and only those with copies for the web: those that name it, taken while it ran, as
+ * far as the date tells. One whose every car is surely another system's, by its company or its kind, is left out,
+ * and the empty street is kept. `lead` is the id of the one picked by hand, which comes first. The rest are oldest
+ * first.
+ */
+export function photosBy(file: PhotoFile, system: Fleet, lead?: string): Photo[] {
+    const own = (car: Car): boolean =>
+        system.types.includes(car.type) && (car.company === undefined || system.companies.includes(car.company));
+    const its = copied(file)
+        .filter(
+            (entry) =>
+                entry.systems?.includes(system.slug) === true &&
+                !outside(entry, system) &&
+                (entry.cars === undefined || entry.cars.length === 0 || entry.cars.some((car) => own(car))),
+        )
+        .toSorted(oldestFirst);
+    return led(
+        its,
+        lead,
+        `data/systems.json gives ${system.slug}`,
+        'it must have a copy, name the system, be taken while it ran, and not show only another system\u{2019}s cars',
     );
 }

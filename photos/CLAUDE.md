@@ -42,4 +42,4 @@ An entry's `crop` cuts the picture out of its file: the left, top, right and bot
 
 - **Nothing takes a copy away.** A web copy whose entry has changed or gone stays in the bucket until someone deletes it.
 - **AC Transit's files are the 1,024-pixel ones.** Its originals need a Flickr sign-in. Save one into the folder under the entry's `id` and the next run stores it and makes new copies.
-- **The site does not show a photograph yet.** A page that shows one under a license must show its `credit` and name the license.
+- **A page that shows a photograph under a license must show its `credit` and name the license.**

@@ -25,6 +25,8 @@ export interface SystemContent {
     title: string;
     /** The `company` values of `maps/network/network.json` whose lines are this system's. */
     companies: string[];
+    /** The photograph that leads the page, by its id in data/photos.json, picked by hand. */
+    photo?: string;
     /** The system it was merged into, by its address. */
     into?: string;
     /** What it was, in a sentence or two under the heading. */
