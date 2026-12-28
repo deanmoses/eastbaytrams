@@ -6,6 +6,7 @@
             "date": "1876",
             "basis": {
                 "claims": ["history-of-piedmont/1876-opened"],
+                "against": ["chicagorailfan/1879-piedmont-avenue"],
                 "reasoning": "The earliest opening held for any street of the route: Piedmont Avenue. That the cars there were this service from then is not shown. 1879 by other sources."
             }
         },

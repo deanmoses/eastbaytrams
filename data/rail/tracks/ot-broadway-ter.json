@@ -5,7 +5,10 @@
     "from": "Broadway",
     "to": "Clarewood Dr",
     "basis": {
-        "claims": ["terminal-railways-1916/broadway-ter"],
+        "claims": [
+            "terminal-railways-1916/broadway-ter",
+            "railroad-commission-volumes/1915-12-08-rockridge-shuttle-on-grand-street"
+        ],
         "reasoning": "The 1916 map marks an end of track well up Broadway Terrace; where exactly was not made out, and the track is stopped at Clarewood Drive as a guess. A doubt not resolved: the decision of 8 December 1915 also has a Rockridge line, a shuttle on \"Grand street\" from the meeting of Grand Street, Broadway and College Avenue to McAdam Street. Which of today's streets those were was not found; this track may be that line under today's names, which is a guess."
     },
     "owners": [
@@ -29,14 +32,20 @@
                 "from": {
                     "date": "1907",
                     "basis": {
-                        "claims": ["chicagorailfan/1907-opened"],
+                        "claims": [
+                            "chicagorailfan/1907-opened",
+                            "oakland-tribune/1907-12-24-broadway-terrace-franchise"
+                        ],
                         "reasoning": "A franchise was published on 24 December 1907."
                     }
                 },
                 "to": {
                     "date": "1928-01-29",
                     "basis": {
-                        "claims": ["chicagorailfan/1907-opened"],
+                        "claims": [
+                            "chicagorailfan/1907-opened",
+                            "railroad-commission-volumes/1927-28-rockridge-line-in-the-index"
+                        ],
                         "reasoning": "The Railroad Commission's index for 1927-28 lists a 90-day suspension and then a closing of the 'Rockridge' line."
                     }
                 }

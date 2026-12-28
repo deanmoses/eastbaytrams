@@ -42,7 +42,10 @@
                 "to": {
                     "date": "1937-02-01",
                     "basis": {
-                        "claims": ["hanson-1958/1937-02-01-closed"],
+                        "claims": [
+                            "hanson-1958/1937-02-01-closed",
+                            "railroad-commission/1937-01-18-east-14th-street-to-dutton-avenue"
+                        ],
                         "reasoning": "Cut back to Durant Avenue in 1936 first. A Railroad Commission decision of 18 January 1937 allows it, read as a snippet. So the part closed that day lay between 105th Avenue and Durant Avenue."
                     }
                 }
@@ -54,7 +57,10 @@
                 "to": {
                     "date": "1948-11-27",
                     "basis": {
-                        "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                        "claims": [
+                            "western-railroader-news/1948-11-buses-november-28",
+                            "hanson-1958/1948-11-27-last-car-on-route-1"
+                        ],
                         "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th. From February 1937 the line ended at 105th Avenue."
                     }
                 }

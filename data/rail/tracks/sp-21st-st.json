@@ -47,7 +47,8 @@
                         "claims": [
                             "oakland-tribune/1912-03-21-loop-line",
                             "oakland-tribune/1912-03-24-loop-line",
-                            "wikipedia/1912-03-opened"
+                            "wikipedia/1912-03-opened",
+                            "san-francisco-call/1912-03-12-trial-run"
                         ],
                         "reasoning": "The newspaper has the line start that morning with one car, and full service to follow within days."
                     }
@@ -76,7 +77,8 @@
                         "claims": [
                             "oakland-tribune/1912-03-21-loop-line",
                             "oakland-tribune/1912-03-24-loop-line",
-                            "wikipedia/1912-03-opened"
+                            "wikipedia/1912-03-opened",
+                            "san-francisco-call/1912-03-12-trial-run"
                         ],
                         "reasoning": "The newspaper has the line start that morning with one car, and full service to follow within days."
                     }
@@ -101,7 +103,9 @@
             "at": "Curtis St",
             "where": "Across private property to 18th and Market streets, about 200 m, where no street runs today.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["san-francisco-call/1912-03-12-twenty-first-street-line"],
+                "against": ["wikipedia/18th-street-line-right-of-way-at-west-street"],
+                "reasoning": "The San Francisco Call of 12 March 1912 has the track leave the street at Curtis Street and cross private property. Wikipedia has the line leave the streets at West Street, a block east of Curtis Street; the newspaper of the time is followed."
             }
         }
     ]

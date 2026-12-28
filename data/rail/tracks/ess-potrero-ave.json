@@ -6,6 +6,7 @@
     "to": "San Pablo Ave",
     "basis": {
         "claims": ["el-cerrito-chronology/potrero-ave", "railroad-commission-volumes/potrero-ave"],
+        "against": ["oakland-tribune/1905-07-17-stege-branch"],
         "reasoning": "The El Cerrito chronology has a line opened on 1 April 1906 from San Pablo Avenue west on Potrero Avenue to about 49th Street, a shuttle that ended when the Pullman line opened in 1909. It gives the streets in words and was not checked against a map of the time. The Oakland Tribune of 17 July 1905 has service on a Stege branch already; how the two relate was not found."
     },
     "owners": [

@@ -41,7 +41,7 @@
                 "to": {
                     "date": "1928-10-30",
                     "basis": {
-                        "claims": ["chicagorailfan/1928-10-30-closed"],
+                        "claims": ["chicagorailfan/1928-10-30-closed", "wikipedia/1928-10-30-santa-clara-avenue"],
                         "reasoning": "Of: Santa Clara Avenue and Webster Street. Wikipedia has the same day, citing a book that was not seen."
                     }
                 }

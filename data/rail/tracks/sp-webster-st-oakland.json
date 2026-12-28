@@ -6,7 +6,12 @@
     "from": "20th St",
     "to": "6th St",
     "basis": {
-        "claims": ["railroad-commission-volumes/webster-st", "san-francisco-call/webster-st"],
+        "claims": [
+            "railroad-commission-volumes/webster-st",
+            "san-francisco-call/webster-st",
+            "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge",
+            "railroad-commission-volumes/1926-joint-use-of-webster-street"
+        ],
         "reasoning": "A Railroad Commission decision of 1926 gives the Southern Pacific's Webster Street track as from Sixth Street to Twentieth Street. A decision of December 1923 has two of its services on it and over the Harrison Street bridge: a suburban train between the station at 14th and Franklin streets and the Alameda pier, and a tram from the 16th Street station into Alameda. Oakland Traction's trams ran on Webster Street too, and whether on the same rails before 1926 is not known."
     },
     "owners": [
@@ -26,6 +31,7 @@
                     "date": "1911-06-27",
                     "basis": {
                         "claims": ["san-francisco-call/1911-06-27-opened"],
+                        "against": ["wikipedia/1911-06-29-webster-street-electric"],
                         "reasoning": "Printed that morning as going into effect that day. Wikipedia has 29 June 1911, citing a paper that was not seen. A local service over the bridge is said to have run since 1898. Not placed: how the trains got from the station at 14th and Franklin streets to Webster Street was not found, so where on this track they ran from is not known."
                     }
                 }
@@ -39,6 +45,10 @@
                     "date": "about 1913-08-01",
                     "basis": {
                         "claims": ["san-francisco-call/1913-08-01-opened"],
+                        "against": [
+                            "san-francisco-call/1912-01-04-crosstown-cars-forecast",
+                            "wikipedia/1912-southern-pacific-trams"
+                        ],
                         "reasoning": "Announced on 25 July 1913 for that day; no report of the day was found. A paper of January 1912 forecast cars from 20 January 1912, and Wikipedia has trams from 1912. The track on Eighth Street in Alameda was being finished in October 1911. Not placed: the announced route comes by 14th and Franklin streets, and where it joined Webster Street was not found."
                     }
                 }
@@ -50,7 +60,10 @@
                 "to": {
                     "date": "after 1923-12-27",
                     "basis": {
-                        "claims": ["railroad-commission-volumes/1923-12-27-closed"],
+                        "claims": [
+                            "railroad-commission-volumes/1923-12-27-closed",
+                            "oakland-tribune/1923-12-26-southern-pacific-services-end-tonight"
+                        ],
                         "reasoning": "The Commission's leave to stop on or after that day. The Oakland Tribune of 26 December 1923 has both services ending that night. The track on Webster Street stayed, and the Key System shared it from June 1926. Not placed: where on this track the two services ran from was not found."
                     }
                 }

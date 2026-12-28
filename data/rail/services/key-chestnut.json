@@ -5,14 +5,14 @@
         "from": {
             "date": "1918",
             "basis": {
-                "claims": ["chicagorailfan/1918-opened"],
+                "claims": ["chicagorailfan/1918-opened", "oakland-tribune/1918-06-20-chestnut-street-line-being-built"],
                 "reasoning": "The earliest opening held for any street of the route: the whole route. That the cars there were this service from then is not shown. Being built on 20 June 1918, by the Oakland Tribune. The first day was not found."
             }
         },
         "to": {
             "date": "1935-06-19",
             "basis": {
-                "claims": ["tundria-1932/1935-06-19-closed"],
+                "claims": ["tundria-1932/1935-06-19-closed", "railroad-commission/1935-05-13-chestnut-street"],
                 "reasoning": "The last part of the route to close: the whole route. The Railroad Commission allowed it on 13 May 1935, between Second and Eighth streets, in decision 27963. The last day was not found in a source of the time."
             }
         }
@@ -68,7 +68,10 @@
                         }
                     ],
                     "basis": {
-                        "claims": ["tundria-1932/route-cs"],
+                        "claims": [
+                            "tundria-1932/route-cs",
+                            "railroad-commission-volumes/1925-04-17-chestnut-street-track"
+                        ],
                         "reasoning": "The list ends it at First Street, by the shipyards; a Railroad Commission decision of May 1935 has Second Street. Until 27 December 2026 it was drawn only to 3rd Street, where today's Chestnut Street ends. A Railroad Commission decision of 17 April 1925, which a research session read as OCR text, has a single track on Chestnut Street from the double track on 8th Street to a terminal at First Street, 2,176 feet, with a turnout between 7th and 3rd streets. It is now drawn to where today's street ends, a block south of 3rd Street and about 560 m from 8th Street. The last 100 m or so to First Street, on what is now railroad and port land, is not drawn. At the 8th Street end the line follows today's street, which the Census bends west into Adeline Street just short of 8th Street; the street of the time ran straight."
                     },
                     "goes on": [

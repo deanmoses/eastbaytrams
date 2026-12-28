@@ -24,6 +24,7 @@
                     "date": "1862",
                     "basis": {
                         "claims": ["wikipedia/1862-opened"],
+                        "against": ["el-cerrito-chronology/1863-09-02-seventh-street"],
                         "reasoning": "2 September 1863 by the El Cerrito Historical Society's chronology."
                     }
                 }
@@ -36,6 +37,7 @@
                     "date": "by 1911-12-19",
                     "basis": {
                         "claims": ["oakland-tribune/1911-12-19-opened"],
+                        "against": ["wikipedia/1911-12-30-seventh-street-electric"],
                         "reasoning": "The paper of that day has electric trains running over the line, and does not say when they began. Oakland held a street celebration for them on the night of 30 December 1911, which Wikipedia gives as the first day. Before that it was a steam line."
                     }
                 }

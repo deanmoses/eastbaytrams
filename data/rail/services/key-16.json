@@ -6,13 +6,14 @@
             "date": "1888",
             "basis": {
                 "claims": ["wikipedia/1888-opened"],
+                "against": ["localwiki/1888-08-laundry-farm"],
                 "reasoning": "The earliest opening held for any street of the route: the whole route. That the cars there were this service from then is not shown. 19 May 1888 by this source; August 1888 by Oakland LocalWiki."
             }
         },
         "to": {
             "date": "1936-04-01",
             "basis": {
-                "claims": ["hanson-1954/1936-04-01-closed"],
+                "claims": ["hanson-1954/1936-04-01-closed", "railroad-commission/1936-03-02-leona-line"],
                 "reasoning": "The last part of the route to close: the whole route. A Railroad Commission decision of 2 March 1936 allows it, read as a snippet."
             }
         }

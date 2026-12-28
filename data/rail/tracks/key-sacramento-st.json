@@ -5,7 +5,11 @@
     "from": "Hopkins St",
     "to": "Alcatraz Ave",
     "basis": {
-        "claims": ["terminal-railways-1916/sacramento-st", "gibbs-hill-1911/sacramento-st-unnamed"],
+        "claims": [
+            "terminal-railways-1916/sacramento-st",
+            "gibbs-hill-1911/sacramento-st-unnamed",
+            "chicagorailfan/sacramento-street-row"
+        ],
         "reasoning": "The street is the one that fits where the line lies. A table of routes on the web has local trams, route 33, on this track from 1926 to 28 February 1932; which part of it they ran on is not said."
     },
     "owners": [

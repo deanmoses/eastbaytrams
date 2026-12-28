@@ -30,6 +30,7 @@
                     "date": "1896-07-04",
                     "basis": {
                         "claims": ["hanson-1959-03/1896-07-04-opened"],
+                        "against": ["chicagorailfan/1895-park-boulevard", "localwiki/1893-fourth-avenue-line"],
                         "reasoning": "1893 by Oakland LocalWiki and 1895 by chicagorailfan. The outer end closed in 1898."
                     }
                 }

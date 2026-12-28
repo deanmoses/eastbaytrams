@@ -12,7 +12,10 @@
         "to": {
             "date": "1948-11-27",
             "basis": {
-                "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                "claims": [
+                    "western-railroader-news/1948-11-buses-november-28",
+                    "hanson-1958/1948-11-27-last-car-on-route-1"
+                ],
                 "reasoning": "The last part of the route to close: East 14th Street in Oakland. Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th."
             }
         }
@@ -79,6 +82,10 @@
                     ],
                     "basis": {
                         "claims": ["tundria-1932/route-1"],
+                        "against": [
+                            "railroad-commission-volumes/1921-12-31-san-pablo-avenue-suspended-again",
+                            "railroad-commission-volumes/1916-10-19-by-potrero-pullman-and-twenty-third"
+                        ],
                         "reasoning": "Not drawn: the end at the San Rafael ferry, west of Garrard Boulevard. Assumed: Macdonald Avenue through Richmond, the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. East 14th Street is now International Boulevard in Oakland and Mission Boulevard in Hayward. The two halves were joined into one route on 1 October 1932, nine weeks before the list's date. A doubt not resolved: the list puts the route on San Pablo Avenue all the way to Macdonald Avenue, but the Railroad Commission's decisions, which a research session read as OCR text, have no cars on San Pablo Avenue between Potrero Avenue and Macdonald Avenue from 19 October 1916, with service suspended for five years and then for ten more from 31 December 1921, and the El Cerrito chronology has that stretch given up in 1918. The way to Richmond then was by Potrero Avenue, Carlson Boulevard and 23rd Street. Whether cars were back on San Pablo Avenue here by 1932 was not found, and the run is left as the list has it."
                     },
                     "goes on": [

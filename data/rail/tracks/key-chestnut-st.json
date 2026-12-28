@@ -29,7 +29,10 @@
                 "from": {
                     "date": "1918",
                     "basis": {
-                        "claims": ["chicagorailfan/1918-opened"],
+                        "claims": [
+                            "chicagorailfan/1918-opened",
+                            "oakland-tribune/1918-06-20-chestnut-street-line-being-built"
+                        ],
                         "reasoning": "Being built on 20 June 1918, by the Oakland Tribune. The first day was not found."
                     }
                 }
@@ -40,7 +43,7 @@
                 "to": {
                     "date": "1935-06-19",
                     "basis": {
-                        "claims": ["tundria-1932/1935-06-19-closed"],
+                        "claims": ["tundria-1932/1935-06-19-closed", "railroad-commission/1935-05-13-chestnut-street"],
                         "reasoning": "The Railroad Commission allowed it on 13 May 1935, between Second and Eighth streets, in decision 27963, which is taken as this track. The last day was not found in a source of the time."
                     }
                 }

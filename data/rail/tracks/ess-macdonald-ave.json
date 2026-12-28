@@ -5,7 +5,11 @@
     "from": "Garrard Blvd",
     "to": "San Pablo Ave",
     "basis": {
-        "claims": ["gibbs-hill-1911/macdonald-ave", "railroad-commission-volumes/macdonald-ave"],
+        "claims": [
+            "gibbs-hill-1911/macdonald-ave",
+            "railroad-commission-volumes/macdonald-ave",
+            "railroad-commission-volumes/1914-03-30-one-track-in-the-macdonald-avenue-underpass"
+        ],
         "reasoning": "The 1911 map names Macdonald Avenue on the line. The Railroad Commission's decisions name a line on Macdonald Avenue in 1916 and one track in the south half of the Southern Pacific underpass in 1914. West of the Santa Fe tracks the map draws the line on to Point Richmond, by streets that were not made out."
     },
     "owners": [
@@ -48,6 +52,7 @@
                             "oakland-tribune/1905-05-08-bay-view-park",
                             "oakland-tribune/1905-05-09-bay-view-park"
                         ],
+                        "against": ["wikipedia/1905-04-29-to-the-county-line"],
                         "reasoning": "October 1905 by the chronology, 29 April 1905 by Wikipedia, citing a newspaper that was not seen. The Oakland Tribune's advertisement has cars running on San Pablo Avenue near Stege by 9 May 1905. The chronology has this part run east from the depot at 18th Street."
                     }
                 }
@@ -58,8 +63,8 @@
                 "to": {
                     "date": "1933-11-07",
                     "basis": {
-                        "claims": ["richmond-record-herald/1933-11-07-closed"],
-                        "reasoning": "Of: north of Ashby Avenue. Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."
+                        "claims": ["richmond-record-herald/1933-11-07-closed", "chicagorailfan/richmond-ferry-row"],
+                        "reasoning": "Of: north of Ashby Avenue. Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th. A table of routes on the web has the line to the Richmond ferry as route 30, ended that day."
                     }
                 }
             }

@@ -31,6 +31,7 @@
                     "date": "1893-03-11",
                     "basis": {
                         "claims": ["hanson-1959-02/1893-03-11-opened"],
+                        "against": ["chicagorailfan/1936-02-12-closed"],
                         "reasoning": "1892 by chicagorailfan. On to Pine and 7th streets in March 1898. Not placed: the source names the West 8th Street line and not its ends, and the research has 8th Street reach Pine Street only in March 1898."
                     }
                 }
@@ -42,7 +43,10 @@
                 "to": {
                     "date": "1936-02-12",
                     "basis": {
-                        "claims": ["chicagorailfan/1936-02-12-closed"],
+                        "claims": [
+                            "chicagorailfan/1936-02-12-closed",
+                            "railroad-commission/1935-12-27-eighth-street-and-pine-street"
+                        ],
                         "reasoning": "A Railroad Commission decision of 27 December 1935 allows it, read as a snippet. The decision is of 8th Street and Pine Street between Washington Street and 7th Street."
                     }
                 }

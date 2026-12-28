@@ -14,7 +14,8 @@
         {
             "name": "40th Street trams",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it. A table on Wikipedia has it numbered 32 in 1929, which no claim here holds yet."
+                "claims": ["wikipedia/40th-street-numbered-32"],
+                "reasoning": "The old network data's name for the line. No source is named for it. A table on Wikipedia has it numbered 32 in 1929."
             }
         }
     ],

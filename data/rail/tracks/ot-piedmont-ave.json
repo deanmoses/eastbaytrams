@@ -31,6 +31,7 @@
                     "date": "1876",
                     "basis": {
                         "claims": ["history-of-piedmont/1876-opened"],
+                        "against": ["chicagorailfan/1879-piedmont-avenue"],
                         "reasoning": "1879 by other sources."
                     }
                 }
@@ -55,6 +56,7 @@
                     "date": "1895",
                     "basis": {
                         "claims": ["hanson-1959-03/1895-opened"],
+                        "against": ["history-of-piedmont/1895-06-piedmont-avenue-electric"],
                         "reasoning": "Spring 1895 by this source; June 1895 by History of Piedmont. Before that it was a cable line."
                     }
                 }
@@ -66,7 +68,14 @@
                 "to": {
                     "date": "1948-06",
                     "basis": {
-                        "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                        "claims": [
+                            "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                            "railroad-commission/1948-05-25-buses-on-route-10"
+                        ],
+                        "against": [
+                            "chicagorailfan/1948-06-01-piedmont-avenue",
+                            "history-of-piedmont/1948-06-01-piedmont-line-abandoned"
+                        ],
                         "reasoning": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."
                     }
                 }

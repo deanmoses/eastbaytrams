@@ -41,6 +41,7 @@
                     "date": "1946-03-30",
                     "basis": {
                         "claims": ["chicagorailfan/1907-opened-2"],
+                        "against": ["wikipedia/1946-03-31-38th-avenue"],
                         "reasoning": "Of: 38th Avenue. 31 March 1946 by Wikipedia."
                     }
                 }

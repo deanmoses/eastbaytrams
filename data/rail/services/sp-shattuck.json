@@ -13,6 +13,7 @@
             "date": "1941-07-25",
             "basis": {
                 "claims": ["western-railroader-news/1941-07-25-closed-2"],
+                "against": ["sp-bulletin/1941-07-26-service-discontinued"],
                 "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. The last runs were that evening. The company's magazine gives 26 July."
             }
         }

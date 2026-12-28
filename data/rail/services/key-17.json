@@ -6,6 +6,7 @@
             "date": "1896-12",
             "basis": {
                 "claims": ["hanson-1959-03/1896-12-opened"],
+                "against": ["chicagorailfan/1895-8th-avenue"],
                 "reasoning": "The earliest opening held for any street of the route: 8th Avenue. That the cars there were this service from then is not shown. 1895 by chicagorailfan."
             }
         },

@@ -32,9 +32,10 @@
                         "claims": [
                             "oakland-tribune/1900-06-20-berkeley-station",
                             "oakland-tribune/1900-05-25-bancroft-way",
-                            "hanson-1959-03/bancroft-way-extension"
+                            "hanson-1959-03/bancroft-way-extension",
+                            "hanson-1959-03/1900-05-26-opened"
                         ],
-                        "reasoning": "The day the first car ran, on trial; regular service had begun by 20 June. The track was finished on 26 May. The Telegraph line met Bancroft Way at Telegraph Avenue, and the extension ran west from there. This track holds it only as far as Fulton Street."
+                        "reasoning": "The day the first car ran, on trial; regular service had begun by 20 June. The track was finished on 26 May, by the Western Railroader of March 1959. The Telegraph line met Bancroft Way at Telegraph Avenue, and the extension ran west from there. This track holds it only as far as Fulton Street."
                     }
                 }
             }

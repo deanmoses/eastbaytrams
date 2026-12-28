@@ -6,7 +6,12 @@
     "from": "Ohio Ave",
     "to": "Barrett Ave",
     "basis": {
-        "claims": ["contra-costa-independent/6th-st", "el-cerrito-chronology/6th-st", "gibbs-hill-1911/6th-st"],
+        "claims": [
+            "contra-costa-independent/6th-st",
+            "el-cerrito-chronology/6th-st",
+            "gibbs-hill-1911/6th-st",
+            "contra-costa-independent/1910-10-02-ohio-street-cars-from-macdonald-avenue"
+        ],
         "reasoning": "The El Cerrito chronology has the line opened in January 1905 from 6th and Macdonald by 6th Street to Barrett Avenue, and extended in December 1905 south of Macdonald Avenue to meet the Ohio Street line. It gives the streets in words and was not checked against a map of the time. The 1911 map draws a short line it names Sixth Street. The Contra Costa Independent of 2 October 1910 has the Ohio Street cars turn out of Macdonald Avenue at 6th Street. No first day is held south of Macdonald Avenue: the chronology's two openings of January 1905 are of Ohio Street and of the line north from 6th and Macdonald, and no claim yet holds its words on the extension of December 1905."
     },
     "stretches": [

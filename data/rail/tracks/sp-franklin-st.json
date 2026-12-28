@@ -30,7 +30,8 @@
                         "claims": [
                             "oakland-tribune/1912-03-21-loop-line",
                             "oakland-tribune/1912-03-24-loop-line",
-                            "wikipedia/1912-03-opened"
+                            "wikipedia/1912-03-opened",
+                            "san-francisco-call/1912-03-12-trial-run"
                         ],
                         "reasoning": "The newspaper has the line start that morning with one car, and full service to follow within days."
                     }

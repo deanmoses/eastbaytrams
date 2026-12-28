@@ -12,7 +12,7 @@
         "to": {
             "date": "1937-03-27",
             "basis": {
-                "claims": ["tundria-1932/1937-03-27-closed"],
+                "claims": ["tundria-1932/1937-03-27-closed", "railroad-commission/1937-02-19-park-avenue"],
                 "reasoning": "The last part of the route to close: the whole route. The Railroad Commission allowed it on 19 February 1937, in decision 29557. The last day was not found in a source of the time."
             }
         }

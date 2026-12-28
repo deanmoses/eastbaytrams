@@ -35,6 +35,7 @@
                     "date": "1941-07-25",
                     "basis": {
                         "claims": ["western-railroader-news/1941-07-25-closed-2"],
+                        "against": ["sp-bulletin/1941-07-26-service-discontinued"],
                         "reasoning": "The last runs were that evening. The company's magazine gives 26 July."
                     }
                 }

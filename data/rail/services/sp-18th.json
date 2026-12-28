@@ -5,7 +5,11 @@
         "from": {
             "date": "1912-03-21",
             "basis": {
-                "claims": ["oakland-tribune/1912-03-21-loop-line", "wikipedia/1912-03-opened"],
+                "claims": [
+                    "oakland-tribune/1912-03-21-loop-line",
+                    "wikipedia/1912-03-opened",
+                    "san-francisco-call/1912-03-12-trial-run"
+                ],
                 "reasoning": "The earliest opening held for any part of the line: the whole line. The newspaper has the line start that morning with one car, and full service to follow within days."
             }
         },

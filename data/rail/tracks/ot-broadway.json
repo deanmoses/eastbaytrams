@@ -5,7 +5,10 @@
     "from": "2nd St",
     "to": "Broadway Ter",
     "basis": {
-        "claims": ["gibbs-hill-1911/broadway"],
+        "claims": [
+            "gibbs-hill-1911/broadway",
+            "railroad-commission-volumes/1915-12-08-broadway-line-extension-refused"
+        ],
         "reasoning": "The map names Broadway from downtown to College Avenue. North of College Avenue it draws a line that Broadway fits and does not name the street. A Railroad Commission decision of 8 December 1915 has a Broadway line that ended at Broadway Terrace, and refused an extension along Broadway north-west of Broadway Terrace, so the track ends there."
     },
     "stretches": [

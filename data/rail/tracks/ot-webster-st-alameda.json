@@ -6,7 +6,12 @@
     "from": "Atlantic Ave",
     "to": "Central Ave",
     "basis": {
-        "claims": ["gibbs-hill-1911/webster-st", "railroad-commission-volumes/webster-st"],
+        "claims": [
+            "gibbs-hill-1911/webster-st",
+            "railroad-commission-volumes/webster-st",
+            "railroad-commission-volumes/1915-12-15-webster-street-line-in-alameda",
+            "railroad-commission-volumes/1928-santa-clara-avenue-cars-on-the-webster-street-bridge"
+        ],
         "reasoning": "The 1911 map names Webster Street on the line. From Santa Clara Avenue to Central Avenue it rests on a Railroad Commission decision of 15 December 1915, which counts the houses between Buena Vista Avenue and Central Avenue as served by the company's tram line on Webster Street: so the track ran at least that far, the extent is inferred, and how the cars went on from Central Avenue is not known. A decision of 1928 has the Santa Clara Avenue cars still crossing the estuary by the Webster Street bridge."
     },
     "stretches": [
@@ -59,7 +64,7 @@
                 "to": {
                     "date": "1928-10-30",
                     "basis": {
-                        "claims": ["chicagorailfan/1928-10-30-closed"],
+                        "claims": ["chicagorailfan/1928-10-30-closed", "wikipedia/1928-10-30-santa-clara-avenue"],
                         "reasoning": "Of: Santa Clara Avenue and Webster Street. Wikipedia has the same day, citing a book that was not seen."
                     }
                 }
@@ -84,7 +89,7 @@
                 "to": {
                     "date": "1928-10-30",
                     "basis": {
-                        "claims": ["chicagorailfan/1928-10-30-closed"],
+                        "claims": ["chicagorailfan/1928-10-30-closed", "wikipedia/1928-10-30-santa-clara-avenue"],
                         "reasoning": "Of: Santa Clara Avenue and Webster Street. Wikipedia has the same day, citing a book that was not seen."
                     }
                 }

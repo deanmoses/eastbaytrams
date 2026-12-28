@@ -6,13 +6,21 @@
             "date": "after 1875",
             "basis": {
                 "claims": ["localwiki/1875-opened"],
+                "against": ["chicagorailfan/hopkins-street-row"],
                 "reasoning": "The earliest opening held for any street of the route: Hopkins Street, now MacArthur Boulevard. That the cars there were this service from then is not shown. The page has the company formed and its franchise asked for in 1875, and gives no opening. chicagorailfan has the line opened in 1878."
             }
         },
         "to": {
             "date": "1948-06",
             "basis": {
-                "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                "claims": [
+                    "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                    "railroad-commission/1948-05-25-buses-on-route-10"
+                ],
+                "against": [
+                    "chicagorailfan/1948-06-01-piedmont-avenue",
+                    "history-of-piedmont/1948-06-01-piedmont-line-abandoned"
+                ],
                 "reasoning": "The last part of the route to close: Piedmont Avenue to Piedmont. The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."
             }
         }

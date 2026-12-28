@@ -43,8 +43,12 @@
                 "from": {
                     "date": "1899-07-03",
                     "basis": {
-                        "claims": ["oakland-tribune/1899-07-05-san-pablo-avenue", "hanson-1959-03/1899-opened"],
-                        "reasoning": "The newspaper gives the Monday before its issue of 5 July. The other source has the cars from the fall and is later. Before that it was a cable line. Not placed: Golden Gate, as far as the paper has the cars run, is a district and not a street."
+                        "claims": [
+                            "oakland-tribune/1899-07-05-san-pablo-avenue",
+                            "hanson-1959-03/1899-opened",
+                            "hanson-1959-03/1899-05-21-last-cable-car"
+                        ],
+                        "reasoning": "The newspaper gives the Monday before its issue of 5 July. The other source has the cars from the fall and is later. Before that it was a cable line, whose last car ran on 21 May 1899 by the Western Railroader of March 1959. Not placed: Golden Gate, as far as the paper has the cars run, is a district and not a street."
                     }
                 }
             }

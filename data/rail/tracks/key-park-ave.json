@@ -41,7 +41,7 @@
                 "from": {
                     "date": "1897",
                     "basis": {
-                        "claims": ["chicagorailfan/1887-opened"],
+                        "claims": ["chicagorailfan/1887-opened", "oakland-tribune/1913-04-25-park-avenue-car"],
                         "reasoning": "The only source found, from the same row of the table. In service by 25 April 1913."
                     }
                 }
@@ -52,7 +52,7 @@
                 "to": {
                     "date": "1937-03-27",
                     "basis": {
-                        "claims": ["tundria-1932/1937-03-27-closed"],
+                        "claims": ["tundria-1932/1937-03-27-closed", "railroad-commission/1937-02-19-park-avenue"],
                         "reasoning": "The Railroad Commission allowed it on 19 February 1937, in decision 29557, on Park Avenue between San Pablo Avenue and Halleck Street, which is this track. The last day was not found in a source of the time."
                     }
                 }
