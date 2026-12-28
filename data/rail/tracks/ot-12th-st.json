@@ -25,13 +25,13 @@
     "use": [
         {
             "power": "electric",
-            "part": "West 12th Street and Wood Street",
+            "between": ["Wood St", "Broadway"],
             "when": {
                 "from": {
                     "date": "1893-07-19",
                     "basis": {
                         "claims": ["hanson-1959-02/1893-07-19-opened"],
-                        "reasoning": "Wood Street to the 16th Street station after March 1898."
+                        "reasoning": "Wood Street to the 16th Street station after March 1898. The research has the line of 1893 from 12th Street and Broadway by 12th Street to Wood Street."
                     }
                 }
             }

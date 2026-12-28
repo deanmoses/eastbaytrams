@@ -25,25 +25,26 @@
     "use": [
         {
             "power": "electric",
-            "part": "Macdonald Avenue, from the refinery to the Southern Pacific depot",
+            "between": ["Garrard Blvd", "18th St"],
             "when": {
                 "from": {
                     "date": "1904-07-28",
                     "basis": {
-                        "claims": ["oakland-tribune/1904-07-28-opened"]
+                        "claims": ["oakland-tribune/1904-07-28-opened"],
+                        "reasoning": "The depot was at 18th Street, by the El Cerrito chronology, and the refinery lay west of this track's end at Garrard Boulevard."
                     }
                 }
             }
         },
         {
             "power": "electric",
-            "part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line",
+            "between": ["18th St", "San Pablo Ave"],
             "when": {
                 "from": {
                     "date": "1905",
                     "basis": {
                         "claims": ["el-cerrito-chronology/1905-opened"],
-                        "reasoning": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."
+                        "reasoning": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen. The source has this part run east from the depot at 18th Street."
                     }
                 }
             }

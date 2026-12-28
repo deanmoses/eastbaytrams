@@ -41,25 +41,25 @@
         },
         {
             "power": "electric",
-            "part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line",
+            "between": ["Central Ave", "Macdonald Ave"],
             "when": {
                 "from": {
                     "date": "1905",
                     "basis": {
                         "claims": ["el-cerrito-chronology/1905-opened"],
-                        "reasoning": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."
+                        "reasoning": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen. The source has it south from Macdonald Avenue to the county line, which is taken as this track's south end at Central Avenue."
                     }
                 }
             }
         },
         {
-            "part": "north of Ashby Avenue",
+            "between": ["Central Ave", "Potrero Ave"],
             "when": {
                 "to": {
                     "date": "1933-11-07",
                     "basis": {
                         "claims": ["richmond-record-herald/1933-11-07-closed"],
-                        "reasoning": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."
+                        "reasoning": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th. The words are of all Richmond's cars. The day is placed south of Potrero Avenue only: between Potrero Avenue and Macdonald Avenue the Railroad Commission's decisions have no cars from 19 October 1916, and no source read says cars still ran north of Macdonald Avenue in 1933."
                     }
                 }
             }

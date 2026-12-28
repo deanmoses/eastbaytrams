@@ -36,13 +36,13 @@
             }
         },
         {
-            "part": "23rd Avenue north of East 14th Street",
+            "between": ["E 27th St", "International Blvd"],
             "when": {
                 "to": {
                     "date": "1933-06-21",
                     "basis": {
                         "claims": ["tundria-1932/1933-06-21-closed"],
-                        "reasoning": "The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."
+                        "reasoning": "The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time. The decision has route 23 from East 27th Street along 23rd Avenue to East 14th Street, today's International Boulevard."
                     }
                 }
             }

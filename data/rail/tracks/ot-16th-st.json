@@ -25,25 +25,24 @@
     "use": [
         {
             "power": "electric",
-            "part": "West 16th Street",
             "when": {
                 "from": {
                     "date": "1892-11",
                     "basis": {
                         "claims": ["hanson-1959-02/1893-03-11-opened"],
-                        "reasoning": "1893 by chicagorailfan."
+                        "reasoning": "1893 by chicagorailfan. The source names the 16th Street line and not its ends, so the day is held for the whole track."
                     }
                 }
             }
         },
         {
-            "part": "West 16th Street",
+            "between": ["Wood St", "Market St"],
             "when": {
                 "to": {
                     "date": "1948-06-27",
                     "basis": {
                         "claims": ["chicagorailfan/1948-06-27-closed"],
-                        "reasoning": "As the west end of route 12."
+                        "reasoning": "As the west end of route 12. A Railroad Commission decision of 25 May 1948 has route 12 on 16th Street from Market Street to the station near Wood Street."
                     }
                 }
             }

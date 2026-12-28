@@ -24,25 +24,26 @@
     "use": [
         {
             "power": "horse",
-            "part": "West 14th Street",
+            "between": ["Peralta St", "Washington St"],
             "when": {
                 "from": {
                     "date": "1878",
                     "basis": {
-                        "claims": ["history-of-piedmont/1878-opened"]
+                        "claims": ["history-of-piedmont/1878-opened"],
+                        "reasoning": "The research has the horse line on 14th Street between Washington Street and Peralta Street."
                     }
                 }
             }
         },
         {
             "power": "electric",
-            "part": "West 14th Street",
+            "between": ["Peralta St", "Washington St"],
             "when": {
                 "from": {
                     "date": "1892-11-02",
                     "basis": {
                         "claims": ["hanson-1959-02/1892-11-02-opened"],
-                        "reasoning": "Before that it was a horse line."
+                        "reasoning": "Before that it was a horse line. The research has the electric line on 14th Street between Peralta Street and Washington Street."
                     }
                 }
             }

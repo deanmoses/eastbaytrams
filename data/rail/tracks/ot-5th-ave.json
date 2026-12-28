@@ -23,13 +23,13 @@
     ],
     "use": [
         {
-            "part": "5th Avenue north of East 14th Street",
+            "between": ["E 18th St", "International Blvd"],
             "when": {
                 "to": {
                     "date": "after 1916-06-16",
                     "basis": {
                         "claims": ["railroad-commission-volumes/1916-06-16-closed"],
-                        "reasoning": "The Commission's leave to abandon the track, decision 3425; the last day of cars was not found."
+                        "reasoning": "The Commission's leave to abandon the track, decision 3425; the last day of cars was not found. The decision has the track from just south of East 14th Street, today's International Boulevard, to where it joined the East 18th Street line."
                     }
                 }
             }

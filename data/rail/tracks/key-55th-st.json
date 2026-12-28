@@ -25,7 +25,6 @@
     "use": [
         {
             "power": "electric",
-            "part": "55th Street, as a shuttle",
             "when": {
                 "from": {
                     "date": "1906-08-01",
