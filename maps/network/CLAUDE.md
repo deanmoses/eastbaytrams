@@ -14,7 +14,7 @@ This folder draws nothing. The website's map component, `site/src/lib/map/Networ
 - `network.json` — the network, in two layers of lines written the same way. Written by hand.
     - `track` is streets that had rails, by kind, with every source that shows them. It does not say which numbered route ran where. Today it holds track about 1916 from Richmond to Hayward: Berkeley and Oakland read closely, and Richmond, East Oakland, Alameda and the line to Hayward from the small 1911 map.
     - `routes` is the numbered services of one date, each as the streets it ran along. Today it holds the Key System's tram routes of 5 December 1932.
-- `sources.json` — the sources `network.json` cites, by id: title, maker, address, rights and `strength` (`period`, `secondary` or `web`). A map or route list also has `shows`, the date of the network it depicts, and is what most runs' evidence cites. The rest are cited for dates, and two for streets they give in words: a claim in the geometry files that cites one of those has no `shows`. Written by hand.
+- `sources.py` — reads the sources `network.json` cites, by id, for `build.py` and `check_dates.py`. The sources themselves are in `data/evidence/sources/`, one file each, and `data/schemas/source.schema.json` says what one holds. A new source is a new file there.
 - `labels.json`, `labels-1916.json` — a framing of each layer for the website's map, the routes of 1932 and the track of about 1916: the `frame` of the world it shows, its `width`, the lettering and the title plate. Written by hand. `site/src/lib/map/types.ts` has their shape, as `Picture`.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `suspects-accepted.json` — the shape faults in `data/network.geojson` that are known and let stand, each with a reason. Written by hand. "Shape faults" below.
@@ -45,7 +45,7 @@ A route has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern
     - **`date`** is a year, a year and month, or a day: `1905`, `1909-03`, `1891-05-12`. **`when`** qualifies it: `by` for no later than, `after` for no earlier than, `about`. Without `when` the source gives that date outright.
     - **`as`**, on an opening, is `horse`, `cable`, `steam` or `electric`. A street that had horse cars and then electric ones has an entry for each. **`from`** on the later one names what it replaced, so `"as": "electric", "from": "horse"` is a change of cars on rails already there, not new track. The route pages session asked for it on 27 December 2026, to stop telling a change by matching the words of `part`. The build refuses a `from` with no earlier opening of that kind on the line. The two entries' `part` need not match: Telegraph Avenue had horse cars only as far as 36th Street.
     - **`claim`** is the id of the claim the date rests on, in `docs/research/claims.json`. "Dates against the research" below.
-    - **`source`** is an id from `sources.json`, **`url`** the issue or page it was read in where the source is a run of them, and **`note`** what else the research found: the other dates sources give, or that a paper was read only as a snippet.
+    - **`source`** is the id of a source in `data/evidence/sources/`, **`url`** the issue or page it was read in where the source is a run of them, and **`note`** what else the research found: the other dates sources give, or that a paper was read only as a snippet.
     - **`streets`** lists the streets the date holds for from end to end, as this line rides them. The build copies an entry onto those stretches in `data/network.geojson`. Leave it out when the date covers only part of a street, as most do: then the entry says so in `part` and stays in `network.json`.
     - **A closing in the 1930s mostly rests on the 1932 list alone.** The research found the Railroad Commission's leave for most, a few weeks before, but the last day in a source of the time for only four. The notes say which.
 - **The 1932 list was checked and three things changed.** Route 8 is named Elmhurst and ends at 96th Avenue, after a history of 1958, where the list has Arlington and Hayward. Route 14 closed in 1948, not 1943, and route 27 after October 1937, not that March. Smaller differences are in each route's `note`.
@@ -77,7 +77,7 @@ The website's code has a finder of shape faults in `data/network.geojson`, in `s
 - **One entry for each old name on each stretch:** `name`, `town`, `where` in words, `until`, `source` and `strength`. `until` is read with `when`, as a line's dates are. An entry without `until` means the date was not found.
 - **`where` is words, not geometry.** Grove Street was the whole of today's Martin Luther King Jr Way, but Main Street was only Albany's part of Solano Avenue. Nothing ties an old name to a stretch of the geometry, so a page that shows one has to show `where` with it.
 - **Only names a tram or train could have run under.** Names that went before any rails, spellings, and streets that are only cross streets here are left in the research file. So are its nine streets not researched.
-- **`source` is in the research file's short names,** such as `D1926` for a city directory, not ids from `sources.json`.
+- **`source` is in the research file's short names,** such as `D1926` for a city directory, not ids of the sources in `data/evidence/sources/`.
 - **The build copies the entries into `data/network.geojson`,** under `names` at the top, and stops if one is for a street no line is drawn on.
 
 ## The geometry files
@@ -108,7 +108,7 @@ Each is GeoJSON, with longitude and latitude from the Census street data.
 
 - **A line** in a layer file is one street that one route or line ran along. Its properties are `id`, `route` (the number, or the name where there is none), `name`, `kind`, `street` (today's name), `evidence` (the entries that cover this street, each a `basis` and, unless guessed, a `source`) and the line's `opened` and `closed` lists, whole.
 - **A point** marks an end of a run where the line really ended. Its `end` property is the cross street or place. An end listed in `goes on at` gets no point.
-- **At the top,** beside `features`: `about`, the `date` of the routes file, and `sources`, a copy of the entries in `sources.json` that the file cites, so the file can be read on its own.
+- **At the top,** beside `features`: `about`, the `date` of the routes file, and `sources`, a copy of the sources in `data/evidence/sources/` that the file cites, so the file can be read on its own.
 
 One line of the file is one feature, so a change to a route shows as a small diff.
 
@@ -120,7 +120,7 @@ Every street a run rides must have evidence, and the build refuses a file where 
 - **`inferred`** — the `source` shows a line there without naming the street, and the street was chosen as the one that fits.
 - **`guessed`** — no source shows this stretch. It joins two known stretches, and has no `source`.
 
-A street may have more than one entry, when two sources bear on it. The date a source shows is in `sources.json`, not repeated on each entry. So a stretch in the `track` layer whose only evidence is the 1911 or 1927 map, or the 1932 list, is an assumption about 1916: the layer's `about` says so.
+A street may have more than one entry, when two sources bear on it. The date a source shows is its `temporal`, in its own file, not repeated on each entry. So a stretch in the `track` layer whose only evidence is the 1911 or 1927 map, or the 1932 list, is an assumption about 1916: the layer's `about` says so.
 
 When adding a stretch, be strict about `read`: a street picked because a line on a small scan lies about there is `inferred`.
 

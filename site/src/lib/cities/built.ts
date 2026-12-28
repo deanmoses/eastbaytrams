@@ -7,7 +7,7 @@ import { cityPages } from '#lib/cities/cities.ts';
 import { lines, pages as routes } from '#lib/routes/built.ts';
 import towns from '#maps/data/towns.json';
 import list from '#maps/network.json';
-import sources from '#maps/sources.json';
+import { sources } from '#lib/routes/built-sources.ts';
 
 /** Every city's page, north to south. */
 export const pages = cityPages(contents, remnants, towns, list, lines, routes, sources);

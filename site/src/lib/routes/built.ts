@@ -9,7 +9,7 @@ import type { Card, Network } from '#lib/map/types.ts';
 import { inMiles, routePages } from '#lib/routes/routes.ts';
 import network from '#maps/data/network.geojson?raw';
 import list from '#maps/network.json';
-import sources from '#maps/sources.json';
+import { sources } from '#lib/routes/built-sources.ts';
 
 /** The geometry file's contents. */
 function parsed(text: string): Network {

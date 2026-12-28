@@ -16,6 +16,15 @@
             "type": "string",
             "pattern": "^https?://"
         },
+        "issued": {
+            "description": "The date of the issue it was read in, where the source is a run of issues.",
+            "$ref": "common.schema.json#/$defs/date"
+        },
+        "locator": {
+            "description": "Where in the source it is: the page, the sheet, the volume or the decision's number, as `volume 27, pages 191 to 200`.",
+            "type": "string",
+            "minLength": 1
+        },
         "quote": {
             "description": "The source's own words, copied exactly and kept to a sentence or two. Words read as OCR keep the OCR's misread letters. Left out where the source has no words to copy, as a line drawn on a map.",
             "type": "string",

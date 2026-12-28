@@ -1,0 +1,13 @@
+{
+    "id": "san-francisco-call",
+    "type": "newspaper",
+    "primary": true,
+    "title": "San Francisco Call",
+    "creator": "San Francisco Call",
+    "url": "https://cdnc.ucr.edu/",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "The articles cited are of 1911 to 1913."
+    },
+    "reliability": "Read at the California Digital Newspaper Collection, which has it cut into articles, some corrected by readers and the rest raw OCR. docs/research/missing-lines.md gives each article's id there."
+}

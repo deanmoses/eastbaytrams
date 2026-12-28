@@ -1,0 +1,58 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "source.schema.json",
+    "title": "Source",
+    "description": "A work that claims are read from: a map, a newspaper, an article, a website. It describes the work and says nothing of what the work says, which is in the claims. Where a field has a Dublin Core term, it takes that term's name.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "$ref": "common.schema.json#/$defs/id"
+        },
+        "type": {
+            "description": "What kind of work it is. A `newspaper` or a `magazine` is a run of issues, and an `article` is one piece in one issue.",
+            "enum": ["map", "newspaper", "magazine", "article", "government record", "report", "website"]
+        },
+        "primary": {
+            "description": "True where it was made at the time of what it reports, and false where it was written later, looking back.",
+            "type": "boolean"
+        },
+        "title": {
+            "description": "Its name, as it gives it.",
+            "type": "string",
+            "minLength": 1
+        },
+        "creator": {
+            "description": "Who made it: the author, the mapmaker, the publisher or the body that issued it.",
+            "type": "string",
+            "minLength": 1
+        },
+        "isPartOf": {
+            "description": "The publication it appeared in, where it is one piece of a larger work.",
+            "type": "string",
+            "minLength": 1
+        },
+        "issued": {
+            "description": "When it was published. Left out for a run of issues, where each claim gives its own issue's date.",
+            "$ref": "common.schema.json#/$defs/date"
+        },
+        "temporal": {
+            "description": "The date of the state of things it depicts, not the date it was made: a map of the lines as they stood in July 1911 has `1911-07`. Only for a work that records one moment, as a map or a list of routes.",
+            "$ref": "common.schema.json#/$defs/date"
+        },
+        "url": {
+            "description": "Where it can be read. For a run of issues, a page that leads to them; a claim gives the page it was read on.",
+            "type": "string",
+            "pattern": "^https?://"
+        },
+        "rights": {
+            "$ref": "common.schema.json#/$defs/rights"
+        },
+        "reliability": {
+            "description": "How far to trust it and why: what it is good for, where it is weak, and what it rests on.",
+            "type": "string",
+            "minLength": 1
+        }
+    },
+    "required": ["id", "type", "primary", "title", "creator", "url", "rights"],
+    "additionalProperties": false
+}

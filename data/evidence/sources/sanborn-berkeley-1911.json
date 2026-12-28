@@ -1,0 +1,15 @@
+{
+    "id": "sanborn-berkeley-1911",
+    "type": "map",
+    "primary": true,
+    "title": "Insurance Maps of Berkeley, including Albany, California, volume one",
+    "creator": "Sanborn Map Company",
+    "issued": "1911",
+    "temporal": "1911",
+    "url": "https://www.loc.gov/item/sanborn00419_002/",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Published by the Sanborn Map Company in 1911. The Library of Congress's page would not open on 2026-12-28, so its own statement of rights is not copied here."
+    },
+    "reliability": "A fire insurance map at 50 feet to the inch, 101 sheets, with a key map of the sheets first. It letters a railway's track with its owner's initials. It was read for sheet 73 only, Shattuck Avenue from University Avenue to Allston Way, and that sheet draws no tram track in the street, so do not count on it for trams. Volume two covers south Berkeley."
+}

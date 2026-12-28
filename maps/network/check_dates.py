@@ -18,6 +18,8 @@ import re
 import sys
 from pathlib import Path
 
+from sources import load as sources_by_id
+
 HERE = Path(__file__).parent
 CLAIMS = HERE / "../../docs/research/claims.json"
 EVIDENCE = HERE / "../../docs/research/line-dates-evidence.md"
@@ -34,7 +36,7 @@ NEEDED = ("event", "about", "date", "source", "words", "seen", "read")
 def faults() -> list[str]:
     """Everything wrong between the data, the claims and the sources, one line each."""
     claims = json.loads(CLAIMS.read_text())["claims"]
-    sources = json.loads((HERE / "sources.json").read_text())["sources"]
+    sources = sources_by_id()
     network = json.loads((HERE / "network.json").read_text())
     evidence = re.sub(r"\s+", " ", EVIDENCE.read_text())
     wrong = []
@@ -49,7 +51,7 @@ def faults() -> list[str]:
         if claim["event"] not in ("opened", "closed"):
             wrong.append(f"claim {name}: `event` is opened or closed")
         if claim["source"] not in sources:
-            wrong.append(f"claim {name}: no source {claim['source']!r} in sources.json")
+            wrong.append(f"claim {name}: no source {claim['source']!r} in data/evidence/sources/")
         if claim["seen"] not in SEEN:
             wrong.append(f"claim {name}: `seen` is one of {', '.join(SEEN)}")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", claim["read"]):

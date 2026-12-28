@@ -6,7 +6,7 @@ What has been found out about the old network, the towns and other cities' syste
 
 `claims.json` holds what one source says about one event, in the source's own words. Every opening and closing date in `maps/network/network.json` names the claim it rests on, and `maps/network/check_dates.py`, which `scripts/lint.sh` runs, refuses a push where the two differ.
 
-- **A claim has** an `event` (`opened` or `closed`), `about` (which line or part, in words), a `date` and where needed `when`, `as` and `from`, all written as `maps/network/CLAUDE.md` says for a line's dates; a `source`, an id from `maps/network/sources.json`, and the `url` it was read at; `words`; `seen`; and `read`, the day it was read.
+- **A claim has** an `event` (`opened` or `closed`), `about` (which line or part, in words), a `date` and where needed `when`, `as` and `from`, all written as `maps/network/CLAUDE.md` says for a line's dates; a `source`, the id of a source in `data/evidence/sources/`, and the `url` it was read at; `words`; `seen`; and `read`, the day it was read.
 - **`words` is the source's own words,** copied exactly and kept to a sentence. Never a summary. Words read as OCR keep the OCR's misread letters, so read the scan before any go in front of a visitor. `remark` holds anything to say about them: that they are part of a sentence, or that they do not quite give the date.
 - **`seen`** is how the source was read: `scan`, `OCR text`, `reader's OCR text`, `PDF text`, `web page`, `search snippet` or `not opened`. A claim whose source was not opened has no words.
 - **`row`** is the first three cells of the claim's row in `line-dates-evidence.md`, where the same words are, among the rows for events the data does not use. The check finds a claim's words in that file.

@@ -2,6 +2,9 @@
 // folder describes it: data/CLAUDE.md, maps/network/CLAUDE.md and maps/buses/CLAUDE.md. Nothing checks these types
 // against the files but the build and routes.test.ts, which read every one.
 import type { Frame, Kind, Label, Point } from '../map/types.ts';
+import type { Source } from './sources.ts';
+
+export type { Source, Sources } from './sources.ts';
 
 /** What the page says of a route that no build can work out: an entry of `data/routes.json`. */
 export interface RouteContent {
@@ -56,7 +59,7 @@ export interface Dated {
     as?: Power;
     /** On an opening that changed the cars on rails already there: what ran before. */
     from?: Power;
-    /** An id of `maps/network/sources.json`. */
+    /** The id of a source in `data/evidence/sources/`. */
     source: string;
     /** The issue or page the date was read in, where the source is a run of them. */
     url?: string;
@@ -114,22 +117,6 @@ export interface RouteList {
     };
     /** The track of about 1916, a line to each stretch of rails. One that no route of 1932 ran on has a page. */
     track: { lines: ListedRoute[] };
-}
-
-/** A source that the network data cites: an entry of `maps/network/sources.json`. */
-export interface Source {
-    title: string;
-    maker: string;
-    /** The date of the network it shows. A source cited only for a date of opening or closing has none. */
-    shows?: string;
-    url: string;
-    /** Whether it is of the time, a later history, or a website. */
-    strength: 'period' | 'secondary' | 'web';
-}
-
-/** `maps/network/sources.json`. */
-export interface Sources {
-    sources: Record<string, Source>;
 }
 
 /** How often a bus route runs, as `maps/buses/CLAUDE.md` works it out. */

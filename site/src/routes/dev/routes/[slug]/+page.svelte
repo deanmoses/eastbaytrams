@@ -14,6 +14,7 @@ it, under "Route pages".
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles, inWords, wasCalled } from '#lib/routes/routes.ts';
+    import { kindOf } from '#lib/routes/sources.ts';
     import type { BusNow, RouteMet } from '#lib/routes/types.ts';
     import type { PageProps } from './$types';
 
@@ -27,7 +28,6 @@ it, under "Route pages".
 
     /** "Route 24" at the head of a sentence, and "This line" for a route with no number. */
     const named = $derived(/^\d+$/v.test(route.route) ? `Route ${route.route}` : 'This line');
-    const kinds = { period: 'A record of the time.', secondary: 'A later history.', web: 'A website.' };
 
     /** What the page is about, in a sentence: a numbered route, or a line that had no number. */
     const thing = $derived(route.kind === 'route' ? 'route' : 'line');
@@ -280,9 +280,11 @@ it, under "Route pages".
                 {/each}
                 {#each route.sources as source (source.url)}
                     <li>
-                        <a href={source.url}>{source.title}</a>, {source.maker}.
-                        {kinds[source.strength]}
-                        {#if source.shows !== undefined}Shows the lines of <DateInWords date={source.shows} />.{/if}
+                        <a href={source.url}>{source.title}</a>, {source.creator}{#if source.isPartOf !== undefined}, in {source.isPartOf}{/if}.
+                        {kindOf(source)}
+                        {#if source.temporal !== undefined}Shows the lines of <DateInWords
+                                date={source.temporal}
+                            />.{/if}
                     </li>
                 {/each}
             </ul>

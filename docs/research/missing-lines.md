@@ -12,7 +12,7 @@ What sources say about lines of the old network that `maps/network/network.json`
 
 ## The sources
 
-Most of what is here comes from one source, new to the research: the printed _Decisions of the Railroad Commission of the State of California_, volumes 1 to 31, which cover 1911 to June 1928. The Internet Archive has all 31 as scans with OCR text, open to read without an account, at addresses of the form `https://archive.org/details/california-railroad-commission-decisions_30`, where the number is the volume. `maps/network/sources.json` has them as `railroad-commission-volumes`.
+Most of what is here comes from one source, new to the research: the printed _Decisions of the Railroad Commission of the State of California_, volumes 1 to 31, which cover 1911 to June 1928. The Internet Archive has all 31 as scans with OCR text, open to read without an account, at addresses of the form `https://archive.org/details/california-railroad-commission-decisions_30`, where the number is the volume. `data/evidence/sources/` has them as `railroad-commission-volumes`.
 
 - **How they were read,** on 27 December 2026: as the OCR text of each volume, in the owner's browser. Every heading that names the San Francisco-Oakland Terminal Railways, the Key System Transit Company, the Oakland Traction Company or the East Shore and Suburban was listed, and those about track were read. Then each volume was searched for about twenty street and line names near a company's name, and the hits were read.
 - **The volumes print only some decisions.** Others are listed as "not printed" at the end of a volume. The closings of the Broadway Terrace, Ashby Avenue and Santa Clara Avenue lines in 1928 are not printed in volume 31.
@@ -26,7 +26,7 @@ The second source is newspapers of the time at the California Digital Newspaper 
 - **Words quoted from it are OCR text** and keep its misread letters. An article of the Call that readers have corrected is close to the print; a page of the Tribune or the Independent is rough. Read the scan before any go in front of a visitor.
 - **Its search wants every word of a query on the page,** so a long query finds nothing. Two or three words and a span of years work.
 - **What was searched** is listed in `open-questions.md`. Most of what the collection holds on these lines was not read: the Richmond company's name alone finds 274 items.
-- **`maps/network/sources.json`** has the papers as `san-francisco-call`, `contra-costa-independent` and `oakland-tribune`.
+- **`data/evidence/sources/`** has the papers as `san-francisco-call`, `contra-costa-independent` and `oakland-tribune`.
 
 ## Lines the data does not hold
 
@@ -136,7 +136,7 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
     - A condition of the order: "eliminate all southbound movements of interurban trains over tracks of the Key System Transit Company on the easterly side of Shattuck avenue (Stanford place) across Addison street."
     - "that certain thirty-five foot strip in Shattuck avenue, Berkeley, California, reserved to the Southern Расте Railroad Company for railroad purposes".
 
-- **A map agrees, for 1911.** The Sanborn fire insurance map of Berkeley of 1911, volume one, sheet 73, at the Library of Congress, was read as a scan on 27 December 2026. It draws the block between University Avenue and Center Street with the "SOUTHERN PACIFIC R.R. STATION" on it. West of the station it draws tracks lettered "S. P. R. R." along Shattuck Avenue. East of the block it draws one line lettered "K. R. L. (ELECTRIC)", and a "KEY ROUTE DEPOT" stands on the east side of that roadway, north of Addison Street. Both are `read`, as labels on the lines. The sheet draws no separate tram track. The sheet's address is `https://www.loc.gov/item/sanborn00419_002/`, and `maps/network/sources.json` has it as `sanborn-berkeley-1911`.
+- **A map agrees, for 1911.** The Sanborn fire insurance map of Berkeley of 1911, volume one, sheet 73, at the Library of Congress, was read as a scan on 27 December 2026. It draws the block between University Avenue and Center Street with the "SOUTHERN PACIFIC R.R. STATION" on it. West of the station it draws tracks lettered "S. P. R. R." along Shattuck Avenue. East of the block it draws one line lettered "K. R. L. (ELECTRIC)", and a "KEY ROUTE DEPOT" stands on the east side of that roadway, north of Addison Street. Both are `read`, as labels on the lines. The sheet draws no separate tram track. The sheet's address is `https://www.loc.gov/item/sanborn00419_002/`, and `data/evidence/sources/` has it as `sanborn-berkeley-1911`.
 
 ### The East Shore and Suburban's lines in Richmond
 

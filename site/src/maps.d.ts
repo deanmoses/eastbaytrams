@@ -22,13 +22,6 @@ declare module '#maps/network.json' {
     export default value;
 }
 
-declare module '#maps/sources.json' {
-    import type { Sources } from '#lib/routes/types.ts';
-
-    const value: Sources;
-    export default value;
-}
-
 declare module '#buses/overlaps.json' {
     import type { Overlaps } from '#lib/routes/types.ts';
 

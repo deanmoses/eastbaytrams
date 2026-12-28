@@ -7,7 +7,8 @@ import type { CityContents, Remnants, Town } from '../cities/types.ts';
 import { isLine, strands } from '../map/drawing.ts';
 import type { Network } from '../map/types.ts';
 import { routePages } from '../routes/routes.ts';
-import type { Overlaps, RouteContents, RouteList, Sources } from '../routes/types.ts';
+import { readSources } from '../routes/read-sources.ts';
+import type { Overlaps, RouteContents, RouteList } from '../routes/types.ts';
 import { systemOf, systemPages } from './systems.ts';
 import type { SystemContents } from './types.ts';
 
@@ -17,7 +18,7 @@ const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, re
 const contents = read('data/systems.json') as SystemContents;
 const list = read('maps/network/network.json') as RouteList;
 const network = read('maps/network/data/network.geojson') as Network;
-const sources = read('maps/network/sources.json') as Sources;
+const sources = readSources();
 const routes = routePages(
     read('data/routes.json') as RouteContents,
     list,

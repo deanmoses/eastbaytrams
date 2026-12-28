@@ -132,7 +132,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 A page for each old tram line and train line, which `docs/history-pages.md` plans under "Route pages". All are development pages, with an index at `/dev/routes`. **No route page is live:** the owner has not yet approved the layout, and a route page holds a map.
 
-- **A page holds no fact of its own.** `src/lib/routes/routes.ts` joins it from `data/routes.json`, `maps/network/` and `maps/buses/overlaps.json`, on a route's permanent id. The site only reads those. A new route in the list and in `data/routes.json` gets a page with no change here: look at it after, since a route's map and wording are only as good as its data.
+- **A page holds no fact of its own.** `src/lib/routes/routes.ts` joins it from `data/routes.json`, `maps/network/` and `maps/buses/overlaps.json`, on a route's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A new route in the list and in `data/routes.json` gets a page with no change here: look at it after, since a route's map and wording are only as good as its data.
 - **A section with no data is left off the page.** Never fill one in.
 - **The pages are of track lines, not of the lettered services.** The data has no A, B, C, E, F or H. A letter is told only as another name in `data/routes.json`, where the research ties that line to it.
 - **A train's page says "train" and never "tram".** Trains and trams did not share rails.

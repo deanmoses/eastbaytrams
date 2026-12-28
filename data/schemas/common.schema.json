@@ -140,6 +140,57 @@
         "power": {
             "description": "What moved the cars.",
             "enum": ["horse", "cable", "steam", "electric"]
+        },
+        "rights": {
+            "title": "Rights",
+            "description": "Whether the campaign may reproduce a work, and why. A `free license` needs `license`, `license url` and `credit`, and every reason but `in copyright` needs `evidence`.",
+            "type": "object",
+            "properties": {
+                "reason": {
+                    "description": "The rule it rests on. `in copyright` is for a work in copyright or not shown to be free: we state its facts and reproduce nothing of it. docs/research/photographs.md explains the others.",
+                    "enum": [
+                        "published before 1931",
+                        "US government work",
+                        "unpublished, made before 1906, maker unknown",
+                        "unpublished, maker died before 1956",
+                        "holder says public domain",
+                        "free license",
+                        "in copyright"
+                    ]
+                },
+                "evidence": {
+                    "description": "What shows that the rule holds, such as the imprint, the issue it was printed in, or where the holder states the license.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "holder says": {
+                    "description": "The holder's own statement of rights, copied exactly, where it makes one.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "license": {
+                    "description": "The license by its short name, as `CC BY 2.0`.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "license url": {
+                    "description": "The address of the license's terms.",
+                    "type": "string",
+                    "pattern": "^https?://"
+                },
+                "credit": {
+                    "description": "The credit line the license asks for.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "checked": {
+                    "description": "The day the rights were looked at, as 2026-12-28. Left out where they were not looked at afresh.",
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+            },
+            "required": ["reason"],
+            "additionalProperties": false
         }
     }
 }

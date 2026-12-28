@@ -6,7 +6,8 @@ import { test } from 'node:test';
 import { strands } from '../map/drawing.ts';
 import type { Network } from '../map/types.ts';
 import { inMiles, inWords, routePages, spelledOut, wasCalled } from './routes.ts';
-import type { Overlaps, RouteContents, RouteList, Sources } from './types.ts';
+import { readSources } from './read-sources.ts';
+import type { Overlaps, RouteContents, RouteList } from './types.ts';
 
 const repo = new URL('../../../../', import.meta.url);
 /** A file of the repo. src/lib/routes/types.ts says which file has which type. */
@@ -16,7 +17,7 @@ const contents = read('data/routes.json') as RouteContents;
 const list = read('maps/network/network.json') as RouteList;
 const network = read('maps/network/data/network.geojson') as Network;
 const overlaps = read('maps/buses/overlaps.json') as Overlaps;
-const sources = read('maps/network/sources.json') as Sources;
+const sources = readSources();
 
 const pages = routePages(contents, list, network, overlaps, sources);
 const page = (route: string) => {

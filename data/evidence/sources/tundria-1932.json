@@ -1,0 +1,13 @@
+{
+    "id": "tundria-1932",
+    "type": "website",
+    "primary": false,
+    "title": "San Francisco 1932: written list of Key System routes",
+    "creator": "tundria.com",
+    "temporal": "1932-12-05",
+    "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "One enthusiast's compilation that names no sources. Gives each route as a list of streets, and closing dates up to 1944. docs/research/line-dates.md checks it against sources of the time: most of what could be checked held, and the closing dates of routes 14 and 27, the name and end of route 8 and a few streets did not."
+}

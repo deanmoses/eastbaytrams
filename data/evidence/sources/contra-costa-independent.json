@@ -1,0 +1,13 @@
+{
+    "id": "contra-costa-independent",
+    "type": "newspaper",
+    "primary": true,
+    "title": "Contra Costa Independent",
+    "creator": "Contra Costa Independent, Richmond",
+    "url": "https://cdnc.ucr.edu/",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "The collection it was read in holds it for about 1910 to 1915."
+    },
+    "reliability": "A Richmond daily, at the California Digital Newspaper Collection for about 1910 to 1915 as whole pages of rough OCR. Read for one item only; the collection finds 274 that name the East Shore and Suburban."
+}

@@ -1,0 +1,15 @@
+{
+    "id": "gibbs-hill-1911",
+    "type": "map",
+    "primary": true,
+    "title": "Map of Oakland and Vicinity, showing lines of Oakland Traction Co., San Francisco, Oakland and San Jose Consolidated Railway, East Shore & Sub. Ry. Co.",
+    "creator": "Gibbs & Hill, consulting engineers",
+    "temporal": "1911-07",
+    "url": "https://commons.wikimedia.org/wiki/File:1911_Key_System_map.jpg",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Wikimedia Commons tags its scan as published before 1 January 1931. It dates the map 1911 and names no publisher.",
+        "checked": "2026-12-28"
+    },
+    "reliability": "Colors each company's lines differently, so trams and Key Route trains can be told apart. Names only the main streets, and the scan is small, so many streets are inferred from where a line lies."
+}

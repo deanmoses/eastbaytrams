@@ -5,7 +5,8 @@ import { test } from 'node:test';
 import { isLine, strands } from '../map/drawing.ts';
 import type { Network } from '../map/types.ts';
 import { lengthOf, routePages } from '../routes/routes.ts';
-import type { Overlaps, RouteContents, RouteList, Sources } from '../routes/types.ts';
+import { readSources } from '../routes/read-sources.ts';
+import type { Overlaps, RouteContents, RouteList } from '../routes/types.ts';
 import { cityPages } from './cities.ts';
 import type { CityContents, Remnants, Town } from './types.ts';
 
@@ -17,7 +18,7 @@ const remnants = read('data/remnants.json') as Remnants;
 const towns = read('maps/network/data/towns.json') as Town[];
 const list = read('maps/network/network.json') as RouteList;
 const network = read('maps/network/data/network.geojson') as Network;
-const sources = read('maps/network/sources.json') as Sources;
+const sources = readSources();
 const routes = routePages(
     read('data/routes.json') as RouteContents,
     list,

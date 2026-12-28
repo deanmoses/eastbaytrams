@@ -1,6 +1,6 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there. The schemas
 // in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that every claim, company and source it names exists, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a work's rights are given in full, that every claim, company and source it names exists, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -10,10 +10,15 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { DATA, validator } from './data-schemas.ts';
 
-const ROOT = path.dirname(DATA);
+/** What a work's rights have to give beside the reason, where that is not the evidence alone. */
+const NEEDED_BY_REASON = new Map([
+    ['free license', ['evidence', 'license', 'license url', 'credit']],
+    ['in copyright', []],
+]);
 
 /** Each folder of records under data/, and the schema its files fit. */
 const FOLDERS = {
+    'evidence/sources': 'source.schema.json',
     'evidence/claims': 'claim.schema.json',
     'rail/companies': 'company.schema.json',
     'rail/tracks': 'track.schema.json',
@@ -88,13 +93,12 @@ const companies = loaded.get('rail/companies') ?? new Map<string, Json>();
 const tracks = loaded.get('rail/tracks') ?? new Map<string, Json>();
 const services = loaded.get('rail/services') ?? new Map<string, Json>();
 
-const register = read(path.join(ROOT, 'maps', 'network', 'sources.json'));
-const sources = new Set(isRecord(register) && isRecord(register['sources']) ? Object.keys(register['sources']) : []);
+const sources = loaded.get('evidence/sources') ?? new Map<string, Json>();
 
 for (const [id, claim] of claims) {
     const { source } = claim;
     if (typeof source !== 'string') continue;
-    if (!sources.has(source)) problems.push(`claim ${id}: no source ${source} in maps/network/sources.json`);
+    if (!sources.has(source)) problems.push(`claim ${id}: no source ${source} in data/evidence/sources/`);
     if (!id.startsWith(`${source}/`)) problems.push(`claim ${id}: its id has to start with its source, ${source}`);
 }
 
@@ -109,6 +113,16 @@ for (const [kind, all] of [
         for (const company of held(record, 'company')) {
             if (typeof company === 'string' && !companies.has(company)) {
                 problems.push(`${kind} ${id}: no company ${company} in data/rail/companies/`);
+            }
+        }
+        // A work's rights: a license has to be named in full, and any reason but copyright needs its evidence.
+        const rights = record['rights'];
+        if (isRecord(rights)) {
+            const needed = NEEDED_BY_REASON.get(String(rights['reason'])) ?? ['evidence'];
+            for (const field of needed) {
+                if (rights[field] === undefined) {
+                    problems.push(`${kind} ${id}: rights of "${String(rights['reason'])}" need \`${field}\``);
+                }
             }
         }
         for (const name of records(record['names'])) {

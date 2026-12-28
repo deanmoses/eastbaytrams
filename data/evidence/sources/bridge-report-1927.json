@@ -1,0 +1,16 @@
+{
+    "id": "bridge-report-1927",
+    "type": "map",
+    "primary": true,
+    "title": "Suburban Lines of the Southern Pacific Co. and Key System Transit Co., to Accompany Report on Transbay Bridge",
+    "creator": "City of San Francisco, Board of Engineers",
+    "issued": "1927-05",
+    "temporal": "1927-05",
+    "url": "https://commons.wikimedia.org/wiki/File:1927_East_Bay_Electric_Lines_and_Key_System_map.jpg",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Wikimedia Commons tags its scan as published before 1 January 1931. It dates the map May 1927 and says it was made as part of a report on the bridge.",
+        "checked": "2026-12-28"
+    },
+    "reliability": "Trains only, over a full street grid. Draws the Ellsworth Street line as Key System; it was Southern Pacific."
+}

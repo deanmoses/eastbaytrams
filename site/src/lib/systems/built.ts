@@ -6,7 +6,7 @@ import { pages as cities } from '#lib/cities/built.ts';
 import { lines, pages as routes } from '#lib/routes/built.ts';
 import { systemPages } from '#lib/systems/systems.ts';
 import list from '#maps/network.json';
-import sources from '#maps/sources.json';
+import { sources } from '#lib/routes/built-sources.ts';
 
 /** Every system's page, in the order of the systems file. */
 export const pages = systemPages(contents, list, lines, routes, cities, sources);

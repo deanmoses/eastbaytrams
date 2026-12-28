@@ -1,0 +1,17 @@
+{
+    "id": "localwiki",
+    "type": "website",
+    "primary": false,
+    "title": "Oakland LocalWiki",
+    "creator": "Oakland LocalWiki's editors",
+    "url": "https://localwiki.org/oakland/",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 4.0",
+        "license url": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Oakland LocalWiki's editors",
+        "evidence": "The site's footer: \"Except where otherwise noted, this content is licensed under a Creative Commons Attribution License\", linked to version 4.0.",
+        "checked": "2026-12-28"
+    },
+    "reliability": "The clippings a page cites were not seen."
+}

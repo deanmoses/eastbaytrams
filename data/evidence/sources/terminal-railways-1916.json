@@ -1,0 +1,17 @@
+{
+    "id": "terminal-railways-1916",
+    "type": "map",
+    "primary": true,
+    "title": "San Francisco-Oakland Terminal Railways system map showing lines and cross streets",
+    "creator": "San Francisco-Oakland Terminal Railways",
+    "issued": "1916-04-06",
+    "temporal": "1916-04-06",
+    "url": "https://purl.stanford.edu/qt187pd3309",
+    "rights": {
+        "reason": "holder says public domain",
+        "evidence": "Stanford University Libraries' page for the item, under \"Use and reproduction\", with the Public Domain Mark 1.0.",
+        "holder says": "This item is in the public domain.",
+        "checked": "2026-12-28"
+    },
+    "reliability": "Names every cross street and marks ends of track. Does not tell trams from trains. Seen as the base of a map of town boundaries that Stanford dates 1918, which are drawn over it."
+}

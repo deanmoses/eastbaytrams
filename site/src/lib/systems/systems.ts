@@ -152,7 +152,7 @@ export function systemPages(
             ...(system.sources ?? []),
             ...Object.entries(sources.sources)
                 .filter(([id]) => read.has(id))
-                .map(([, source]) => ({ title: `${source.title}, ${source.maker}`, url: source.url })),
+                .map(([, source]) => ({ title: `${source.title}, ${source.creator}`, url: source.url })),
         ];
         return {
             slug: system.slug,

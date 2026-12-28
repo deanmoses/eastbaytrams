@@ -1,0 +1,13 @@
+{
+    "id": "railroad-commission",
+    "type": "government record",
+    "primary": true,
+    "title": "Decisions of the Railroad Commission of the State of California",
+    "creator": "California Railroad Commission; from 1946 the Public Utilities Commission",
+    "url": "https://archive.org/details/california-railroad-commission-decisions_31",
+    "rights": {
+        "reason": "in copyright",
+        "evidence": "Decisions of a state body. Whether they are free to reproduce was not worked out, so they are held not to be."
+    },
+    "reliability": "A decision gives the day a closing was allowed, not the last day a car ran. An entry with an address was read in full from the Wayback Machine; one without was read only as a search engine's snippet."
+}

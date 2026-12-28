@@ -2,7 +2,7 @@
 
     python build.py
 
-Reads network.json (the lines, as lists of street names), sources.json and
+Reads network.json (the lines, as lists of street names), the sources in data/evidence/sources/, and
 data/streets.json and data/towns.json (the base data that fetch.py extracts).
 Writes the GeoJSON files in data/, and prints any run it could not trace.
 Standard library only. The website's map component draws the files.
@@ -14,6 +14,8 @@ import json
 import math
 import re
 from pathlib import Path
+
+from sources import load as sources_by_id
 
 HERE = Path(__file__).parent
 # Two streets with no junction in common still count as meeting if they come this close, in metres.
@@ -89,7 +91,7 @@ def cited_as(source, sources):
     """What a claim says of its source: the id, and the date of the network it shows if it is a map or a list."""
     if not source:
         return {}
-    shows = sources[source].get("shows")
+    shows = sources[source].get("temporal")
     return {"source": source, **({"shows": shows} if shows else {})}
 
 
@@ -552,7 +554,7 @@ def geometry(network, layer, streets):
     be traced, and the list of what went wrong.
     """
     routes = network[layer]
-    sources = json.loads((HERE / "sources.json").read_text())["sources"]
+    sources = sources_by_id()
     places = {name: tuple(point) for name, point in network["places"].items()}
     failed = unsupported(routes)
     features, cited = [], set()
@@ -685,7 +687,7 @@ def combined(network, traced):
     ran there, on what evidence, and which numbered routes used it. Neighboring stretches with the same
     claims are then joined into one line.
     """
-    sources = json.loads((HERE / "sources.json").read_text())["sources"]
+    sources = sources_by_id()
     towns = Towns(json.loads((HERE / "data" / "towns.json").read_text()))
     stretches, ends, carried_on = {}, {}, {}
     dated = {}  # (line id, street) -> its dates of opening and closing that hold for the whole street
@@ -839,10 +841,10 @@ def combined(network, traced):
 def unsupported(routes):
     """What is wrong with the evidence in a routes file, as a list of messages.
 
-    Every street a run rides needs evidence: a source from sources.json that it was read or inferred from, or the plain
-    admission that it was guessed.
+    Every street a run rides needs evidence: a source from data/evidence/sources/ that it was read or inferred from,
+    or the plain admission that it was guessed.
     """
-    sources = json.loads((HERE / "sources.json").read_text())["sources"]
+    sources = sources_by_id()
     wrong = []
     for route in routes["lines"]:
         name = route.get("no") or route["name"]
@@ -857,7 +859,7 @@ def unsupported(routes):
         ridden = {street for run in route["runs"] for street in run["streets"][1:-1]}
         for part in [part for which in DATES for part in route.get(which, [])]:
             if part["source"] not in sources:
-                wrong.append(f"{name}: no source {part['source']!r} in sources.json")
+                wrong.append(f"{name}: no source {part['source']!r} in data/evidence/sources/")
             if not re.fullmatch(r"\d{4}(-\d\d(-\d\d)?)?", part.get("date", "")):
                 wrong.append(f"{name}: {part['part']}: a date is a year, a year and month, or a day")
             if part.get("when", WHENS[0]) not in WHENS or part.get("as", POWERS[0]) not in POWERS:
@@ -877,7 +879,7 @@ def unsupported(routes):
                 if (entry["basis"] == "guessed") == ("source" in entry):
                     wrong.append(f"{name}: a guess has no source, and anything else needs one")
                 if entry.get("source", next(iter(sources))) not in sources:
-                    wrong.append(f"{name}: no source {entry['source']!r} in sources.json")
+                    wrong.append(f"{name}: no source {entry['source']!r} in data/evidence/sources/")
                 stray = set(entry["streets"]) - set(run["streets"][1:-1])
                 if stray:
                     wrong.append(f"{name}: evidence for {', '.join(sorted(stray))}, which the run does not ride")

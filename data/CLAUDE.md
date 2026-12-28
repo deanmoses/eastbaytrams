@@ -4,9 +4,10 @@ Two kinds of file are here. The page content, which the rest of this file descri
 
 ## Records with a schema
 
-The start of the old rail network as records that follow `docs/domain-model.md`. **It is a proof of the shape, holding one service,** route 4, with the five tracks it ran on. Nothing reads it yet. The website, the map and the buses still read `maps/network/`, which stays the place to change the network until the owner says the move is on.
+The start of the old rail network as records that follow `docs/domain-model.md`. **It is a proof of the shape, holding one service,** route 4, with the five tracks it ran on. Nothing reads the services, tracks, companies or claims yet. The website, the map and the buses still read `maps/network/`, which stays the place to change the network until the owner says the move is on.
 
 - `rail/services/`, `rail/tracks/`, `rail/companies/` — one record to a file, named by its id.
+- `evidence/sources/` — the works that claims are read from, one to a file. **These are read:** the network's build and date check and the website's pages cite them by id, so a source's id never changes.
 - `evidence/claims/` — what one source says about one thing, in a folder for each source. A claim's id is its path there.
 - `schemas/` — what each kind of record may hold, as JSON Schema. **A field is described there and nowhere else:** never describe one in a `CLAUDE.md`.
 
@@ -15,7 +16,6 @@ What no schema and no check can hold:
 - **A record holds what we conclude, and a claim what a source says.** A fact's `basis` names its claims, and gives the reasoning wherever the fact says more or other than they do. A fact with no claim is a guess, and its reasoning says so.
 - **A claim is never changed to fit a fact.** Its `quote` is the source's own words and its `statement` says no more than they do.
 - **What is not known is left out.** No empty value, no placeholder.
-- **A source is an entry of `maps/network/sources.json`,** until the old files go.
 
 The check and the types:
 

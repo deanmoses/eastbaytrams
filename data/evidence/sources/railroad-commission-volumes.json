@@ -1,0 +1,13 @@
+{
+    "id": "railroad-commission-volumes",
+    "type": "government record",
+    "primary": true,
+    "title": "Decisions of the Railroad Commission of the State of California, volumes 1 to 31",
+    "creator": "California Railroad Commission",
+    "url": "https://archive.org/details/california-railroad-commission-decisions_30",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "The printed volumes run from 1911 to June 1928."
+    },
+    "reliability": "The printed volumes, as scans with OCR text on the Internet Archive; the number at the end of the address is the volume. A decision on track recites its streets in words. Only some decisions are printed, and nothing after June 1928 is there. Read as OCR text, which misreads letters and some decision numbers. docs/research/missing-lines.md has what was read, by volume and page."
+}

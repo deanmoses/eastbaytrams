@@ -585,7 +585,7 @@ export function routePages(
                 sources: Object.entries(sources.sources)
                     .filter(([id]) => cited.has(id))
                     .map(([, source]): Source => source)
-                    .toSorted((a, b) => (a.shows ?? '').localeCompare(b.shows ?? '')),
+                    .toSorted((a, b) => (a.temporal ?? '').localeCompare(b.temporal ?? '')),
                 // A source the dates or the lines already cite is listed once.
                 storySources: (content.sources ?? []).filter((source) =>
                     Object.entries(sources.sources).every(([id, held]) => !cited.has(id) || held.url !== source.url),
