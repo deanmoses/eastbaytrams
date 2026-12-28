@@ -1692,6 +1692,30 @@
       "seen": "OCR text",
       "read": "2026-12-27",
       "row": "Trams (16th St. station, 14th and Franklin, Alameda loop) | announced | 1 Aug 1913"
+    },
+    "railroad-commission-volumes-1916-06-16-closed": {
+      "event": "closed",
+      "about": "The track on Fifth Avenue in Oakland north of East 14th Street",
+      "date": "1916-06-16",
+      "when": "after",
+      "source": "railroad-commission-volumes",
+      "url": "https://archive.org/details/california-railroad-commission-decisions_10",
+      "words": "permission to abandon a portion of its double track street railroad on Fifth avenue in the eity of Oakland",
+      "remark": "Part of a sentence of decision 3425, in volume 10 at page 332: the Commission's leave to abandon, not a last day. The date is from the decision's foot, \"this 16th day of June, 1916\"; its heading has \"Decided June 16, 1910\", which is the OCR's. \"eity\" is the OCR's misreading of \"city\". Read by the research session as OCR text; the session that wrote this claim did not see the scan.",
+      "seen": "OCR text",
+      "read": "2026-12-27",
+      "row": "5th Ave north of E 14th St | authorised to abandon | 16 June 1916"
+    },
+    "chicagorailfan-1931-03-09-closed": {
+      "event": "closed",
+      "about": "The East 8th Street and 5th Avenue line",
+      "date": "1931-03-09",
+      "source": "chicagorailfan",
+      "words": "96 E. 8th St.-5th Ave. 14 - - EOSR 1892 3/ 9/31",
+      "remark": "A row of the table; the last column is \"Streetcars Disc./Buses Introduced\". Read by the research session as a web page.",
+      "seen": "web page",
+      "read": "2026-12-27",
+      "row": "E 8th St - 5th Ave | closed | 9 Mar 1931"
     }
   }
 }

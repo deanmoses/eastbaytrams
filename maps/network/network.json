@@ -10,7 +10,8 @@
     "Alvarado Park": [-122.3180, 37.9518],
     "Ohio Avenue's west end": [-122.3690, 37.93085],
     "the Webster Street bridge": [-122.2741, 37.7943],
-    "the end of the San Lorenzo branch": [-122.1300, 37.6848]
+    "the end of the San Lorenzo branch": [-122.1300, 37.6848],
+    "East 8th Street's west end": [-122.2614, 37.7937]
   },
   "also called": {
     "International Blvd": ["E 14th St", "E 14th"],
@@ -431,13 +432,32 @@
         "name": "East 12th Street and 5th Avenue",
         "kind": "tram",
         "company": "Oakland Traction",
-        "note": "Added on 27 December 2026 after the second reading found it. The 1911 map letters East 12th Street and 5th Avenue on a red line from the 12th Street dam to 5th Avenue and up it, and East 16th Street, today's Foothill Boulevard, on the line that carries on east. Where that line leaves East 16th Street is at a street the map letters 13th Avenue; it is drawn to 14th Avenue, where the track already drawn begins.",
-        "caveat": "A map of 1911 is the only source for where this line ran. Its east end is drawn to 14th Avenue, where the map seems to show it turning a block sooner, at 13th Avenue.",
+        "note": "Added on 27 December 2026 after the second reading found it. The 1911 map letters East 12th Street and 5th Avenue on a red line from the 12th Street dam to 5th Avenue and up it, and East 16th Street, today's Foothill Boulevard, on the line that carries on east. Where that line leaves East 16th Street is at a street the map letters 13th Avenue; it is drawn to 14th Avenue, where the track already drawn begins. Two stretches of 5th Avenue and East 8th Street were added on 27 December 2026 from words a research session read as OCR text; docs/research/missing-lines.md has them. First, a Railroad Commission decision of 16 June 1916 gave leave to abandon the double track on Fifth Avenue from just south of East 14th Street, today's International Boulevard, north-east along Fifth Avenue to where both tracks joined the East Eighteenth Street line. So the track ran on up 5th Avenue to East 18th Street, which is drawn from that, and from June 1916 it stopped at East 14th Street; the last day of cars there was not found. Second, the Oakland Tribune of 20 February 1931 has the company giving up 'the Fifth avenue and East Eighth street line, from Franklin to East Fourteenth street', which is the East 8th Street and 5th Avenue line that chicagorailfan closes on 9 March 1931; that it is this track south of East 14th Street is the research session's inference. East 8th Street is drawn from 5th Avenue west to where today's street ends, by the channel from Lake Merritt, a block short of Fallon Street. Its real west end is not settled: the Tribune's word reads Franklin in the OCR, which is a street downtown, and may be Fallon; the scan was not read. How the cars went on downtown is not known. A doubt the decision raises and does not settle: it has the Fifth Avenue track ending at the East 18th Street line and says nothing of track on East 16th Street, so the stretch drawn here on Foothill Boulevard from 5th Avenue to 14th Avenue, which rests on the 1911 map's lettering alone, may be a misreading of the line on East 18th Street. It is left as it was.",
+        "caveat": "This line is drawn from a map of 1911, a Railroad Commission decision of 1916 and a newspaper of 1931. The track on 5th Avenue north of East 14th Street, today's International Boulevard, was given up in June 1916. Where East 8th Street's track ended in the west is not known, and the stretch on Foothill Boulevard from 5th Avenue to 14th Avenue rests on the map alone and is in doubt.",
+        "closed": [
+          {"part": "5th Avenue north of East 14th Street", "claim": "railroad-commission-volumes-1916-06-16-closed", "date": "1916-06-16", "when": "after", "source": "railroad-commission-volumes", "url": "https://archive.org/details/california-railroad-commission-decisions_10", "note": "The Commission's leave to abandon the track, decision 3425; the last day of cars was not found."},
+          {"part": "East 8th Street, and 5th Avenue south of East 14th Street", "claim": "chicagorailfan-1931-03-09-closed", "date": "1931-03-09", "source": "chicagorailfan", "streets": ["E 8th St"], "note": "The company's letter giving up the franchise was of 20 February 1931, by the Oakland Tribune of that day, which has buses to follow. No report of the last day was read."}
+        ],
+        "goes on at": ["East 8th Street's west end"],
         "runs": [
           {
             "streets": ["1st Ave", "E 12th St", "5th Ave", "Foothill Blvd", "14th Ave"],
             "evidence": [
-              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["E 12th St", "5th Ave", "Foothill Blvd"]}
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["E 12th St", "5th Ave", "Foothill Blvd"]},
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["5th Ave"]},
+              {"basis": "read", "source": "oakland-tribune", "streets": ["5th Ave"]}
+            ]
+          },
+          {
+            "streets": ["Foothill Blvd", "5th Ave", "E 18th St"],
+            "evidence": [
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["5th Ave"]}
+            ]
+          },
+          {
+            "streets": ["E 12th St", "5th Ave", "E 8th St", "East 8th Street's west end"],
+            "evidence": [
+              {"basis": "read", "source": "oakland-tribune", "streets": ["5th Ave", "E 8th St"]}
             ]
           }
         ]
