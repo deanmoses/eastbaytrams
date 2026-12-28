@@ -36,7 +36,7 @@ An entry's `crop` cuts the picture out of its file: the left, top, right and bot
 - **An entry whose `file is` `the whole page` gets no web copy until it has a `crop`.** Its original is stored all the same. Every one has a crop now.
 - **The Bancroft Library's scans show a color bar and the album page** around the print, so each needs a `crop` too.
 - **Look at a crop before keeping it.** It holds the photograph alone: no caption, page margin, printed rule or neighboring picture.
-- **Nothing turns a picture.** 11 plates are printed sideways on their pages, as their `quality` says, and their web copies lie sideways too.
+- **An entry's `turn` turns the cut picture upright,** by 90, 180 or 270 degrees clockwise, for a plate printed sideways on its page. The `crop` is still read on the file as it is, before the turn.
 
 ## Not done
 

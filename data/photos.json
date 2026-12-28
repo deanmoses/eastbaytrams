@@ -934,16 +934,17 @@
                 0.9187,
                 0.9028
             ],
+            "turn": 90,
             "image": {
-                "path": "park-street-business-district-alameda-about-1911/2684eced",
+                "path": "park-street-business-district-alameda-about-1911/055236b9",
                 "widths": [
                     480,
                     960,
                     1920
                 ],
                 "pixels": [
-                    2262,
-                    3720
+                    3720,
+                    2262
                 ]
             }
         },
@@ -1056,16 +1057,17 @@
                 0.8838,
                 0.9024
             ],
+            "turn": 90,
             "image": {
-                "path": "streetcar-on-university-avenue-at-oxford-street-berkeley/0618ff3d",
+                "path": "streetcar-on-university-avenue-at-oxford-street-berkeley/a768075d",
                 "widths": [
                     480,
                     960,
-                    1772
+                    1920
                 ],
                 "pixels": [
-                    1772,
-                    2950
+                    2950,
+                    1772
                 ]
             }
         },
@@ -1124,16 +1126,17 @@
                 0.894,
                 0.9024
             ],
+            "turn": 90,
             "image": {
-                "path": "telegraph-avenue-toward-sather-gate-from-bancroft-way/3b40ebb5",
+                "path": "telegraph-avenue-toward-sather-gate-from-bancroft-way/b91ff8ec",
                 "widths": [
                     480,
                     960,
-                    1731
+                    1920
                 ],
                 "pixels": [
-                    1731,
-                    2945
+                    2945,
+                    1731
                 ]
             }
         },
@@ -1191,16 +1194,17 @@
                 0.8883,
                 0.9034
             ],
+            "turn": 90,
             "image": {
-                "path": "streetcar-at-san-pablo-and-university-avenues-west/67aecb7e",
+                "path": "streetcar-at-san-pablo-and-university-avenues-west/bd0f8a42",
                 "widths": [
                     480,
                     960,
-                    1737
+                    1920
                 ],
                 "pixels": [
-                    1737,
-                    2945
+                    2945,
+                    1737
                 ]
             }
         },
@@ -5103,6 +5107,7 @@
                 0.8584,
                 0.8509
             ],
+            "turn": 90,
             "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1500 px wide",
             "holder": "The Library of Congress",
             "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
@@ -5134,15 +5139,15 @@
                 "key-system"
             ],
             "image": {
-                "path": "oakland-traction-shops-and-key-route-tower-yerba/65c7882f",
+                "path": "oakland-traction-shops-and-key-route-tower-yerba/4a6d1fa1",
                 "widths": [
                     480,
                     960,
-                    1584
+                    1920
                 ],
                 "pixels": [
-                    1584,
-                    2397
+                    2397,
+                    1584
                 ]
             }
         },
@@ -5218,6 +5223,7 @@
                 0.686,
                 0.878
             ],
+            "turn": 90,
             "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1400 px wide",
             "holder": "The Library of Congress",
             "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
@@ -5246,15 +5252,15 @@
                 "key-system"
             ],
             "image": {
-                "path": "oakland-traction-power-house-and-car-sheds-hayward/4339d8dd",
+                "path": "oakland-traction-power-house-and-car-sheds-hayward/d84a6527",
                 "widths": [
                     480,
                     960,
-                    1026
+                    1920
                 ],
                 "pixels": [
-                    1026,
-                    2775
+                    2775,
+                    1026
                 ]
             }
         },
@@ -5273,6 +5279,7 @@
                 0.7846,
                 0.8208
             ],
+            "turn": 90,
             "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1200 px wide",
             "holder": "The Library of Congress",
             "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
@@ -5301,15 +5308,15 @@
                 "key-system"
             ],
             "image": {
-                "path": "storage-tracks-at-oakland-traction-s-central-station/a8d1b203",
+                "path": "storage-tracks-at-oakland-traction-s-central-station/fd2ef633",
                 "widths": [
                     480,
                     960,
-                    1574
+                    1920
                 ],
                 "pixels": [
-                    1574,
-                    2380
+                    2380,
+                    1574
                 ]
             }
         },
@@ -5377,6 +5384,7 @@
                 0.8282,
                 0.8401
             ],
+            "turn": 90,
             "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1250 px wide",
             "holder": "The Library of Congress",
             "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
@@ -5399,15 +5407,15 @@
                 "southern-pacific"
             ],
             "image": {
-                "path": "southern-pacific-electric-train-1911/d1139709",
+                "path": "southern-pacific-electric-train-1911/a56a3285",
                 "widths": [
                     480,
                     960,
-                    1566
+                    1920
                 ],
                 "pixels": [
-                    1566,
-                    2394
+                    2394,
+                    1566
                 ]
             }
         },
@@ -5536,6 +5544,7 @@
                 0.7943,
                 0.801
             ],
+            "turn": 90,
             "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1250 px wide",
             "holder": "The Library of Congress",
             "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
@@ -5571,15 +5580,15 @@
                 "key-system"
             ],
             "image": {
-                "path": "key-route-inn-22nd-street-and-broadway-1911/c0ef2156",
+                "path": "key-route-inn-22nd-street-and-broadway-1911/b2068537",
                 "widths": [
                     480,
                     960,
-                    1596
+                    1920
                 ],
                 "pixels": [
-                    1596,
-                    2388
+                    2388,
+                    1596
                 ]
             }
         },
@@ -6214,6 +6223,7 @@
                 0.4291,
                 0.4711
             ],
+            "turn": 90,
             "quality": "fair; plate printed sideways (turn 90 degrees), one of four photographs, about 1650 px wide",
             "holder": "Smithsonian Libraries",
             "date": "1909-10",
@@ -6229,15 +6239,15 @@
                 "key-system"
             ],
             "image": {
-                "path": "key-route-roadbed-1909/b394b0e0",
+                "path": "key-route-roadbed-1909/c895fa39",
                 "widths": [
                     480,
                     960,
-                    1041
+                    1649
                 ],
                 "pixels": [
-                    1041,
-                    1649
+                    1649,
+                    1041
                 ]
             }
         },
@@ -6256,6 +6266,7 @@
                 0.9036,
                 0.9387
             ],
+            "turn": 90,
             "quality": "fair; plate printed sideways (turn 90 degrees), one of four photographs, about 1650 px wide",
             "holder": "Smithsonian Libraries",
             "date": "1909-10",
@@ -6271,15 +6282,15 @@
                 "key-system"
             ],
             "image": {
-                "path": "interior-of-the-erection-shop-1909/3a2711a1",
+                "path": "interior-of-the-erection-shop-1909/7fcb1499",
                 "widths": [
                     480,
                     960,
-                    1069
+                    1642
                 ],
                 "pixels": [
-                    1069,
-                    1642
+                    1642,
+                    1069
                 ]
             }
         },

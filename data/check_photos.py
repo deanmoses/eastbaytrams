@@ -41,6 +41,7 @@ FIELDS = (
     "file is",
     "pixels",
     "crop",
+    "turn",
     "image",
     "quality",
     "holder",
@@ -106,6 +107,8 @@ def faults() -> list[str]:
             and crop[1] < crop[3]
         ):
             fault("its `crop` is not left, top, right and bottom, each from 0 to 1")
+        if photo.get("turn", 90) not in (90, 180, 270):
+            fault(f"its `turn` is `{photo['turn']}`, not 90, 180 or 270")
         image = photo.get("image")
         if image is not None:
             # photos/publish.py writes this, and a page builds a picture's address from it.

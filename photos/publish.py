@@ -118,14 +118,17 @@ def original(photo: dict, folder: Path) -> Path | None:
     return path
 
 
-def copies(data: bytes, crop: list[float] | None) -> tuple[tuple[int, int], dict[int, bytes]]:
-    """The picture's size after the cut, and its web copies by width."""
+def copies(data: bytes, crop: list[float] | None, turn: int = 0) -> tuple[tuple[int, int], dict[int, bytes]]:
+    """The picture's size after the cut and the turn, and its web copies by width."""
     picture = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
     if picture.mode not in ("RGB", "L"):
         picture = picture.convert("RGB")
     if crop:
         w, h = picture.size
         picture = picture.crop((round(crop[0] * w), round(crop[1] * h), round(crop[2] * w), round(crop[3] * h)))
+    if turn:
+        # A plate printed sideways is turned upright: `turn` is in degrees clockwise, and Pillow counts the other way.
+        picture = picture.rotate(-turn, expand=True)
     w, h = picture.size
     widths = [width for width in WIDTHS if width < w]
     if w <= WIDTHS[-1]:
@@ -168,13 +171,16 @@ def main() -> None:
         if photo.get("file is") == "the whole page" and not crop:
             waiting.append(photo["id"])
             continue
-        mark = hashlib.sha256(data + json.dumps([crop, WIDTHS, QUALITY, RECIPE]).encode()).hexdigest()[:8]
+        turn = photo.get("turn", 0)
+        # The turn is part of the name only where there is one, so that no other copy's name changes.
+        recipe = [crop, WIDTHS, QUALITY, RECIPE] + ([turn] if turn else [])
+        mark = hashlib.sha256(data + json.dumps(recipe).encode()).hexdigest()[:8]
         stem = f"{photo['id']}/{mark}"
         image = photo.get("image")
         if image and image["path"] == stem and all(f"{stem}-{w}.webp" in have[PUBLIC] for w in image["widths"]):
             shown += 1
             continue
-        size, made = copies(data, crop)
+        size, made = copies(data, crop, turn)
         for width, body in made.items():
             if not args.dry_run:
                 client.put_object(
