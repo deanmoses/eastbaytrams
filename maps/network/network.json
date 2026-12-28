@@ -984,7 +984,8 @@
         "name": "East Shore and Suburban: San Pablo Avenue",
         "kind": "tram",
         "company": "East Shore and Suburban",
-        "note": "The East Shore and Suburban Railway, which the 1911 map draws in its own color. The map names San Pablo Avenue on the line. The north end, in the town of San Pablo, is a guess at where the map's line stops.",
+        "note": "The East Shore and Suburban Railway, which the 1911 map draws in its own color. The map names San Pablo Avenue on the line. The north end, in the town of San Pablo, is a guess at where the map's line stops. Between Potrero Avenue and Macdonald Avenue the rails carried no cars from 19 October 1916, by the Railroad Commission's decisions, which a research session read as OCR text: the track there was single, 4,435 feet from Richmond's south boundary to Potrero Avenue; service was suspended for five years from that day and for ten more from 31 December 1921; the company asked in 1916 to lift the rails, and on 15 February 1917 had leave to take up 57.5 feet where the Santa Fe's tracks cross. The El Cerrito chronology has the stretch given up in 1918. The run is left as it was, since the rails were there about 1916; whether they were ever lifted was not found.",
+        "caveat": "Between Potrero Avenue and Macdonald Avenue in Richmond the rails were there about 1916, but no tram ran on them from October 19, 1916, when the state's Railroad Commission let the company stop the service. Trams between Oakland and Richmond then went by Potrero Avenue, Carlson Boulevard and 23rd Street. Whether the rails were later lifted is not known.",
         "opened": [
           {"part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line", "claim": "el-cerrito-chronology-1905-opened", "date": "1905", "as": "electric", "source": "el-cerrito-chronology", "note": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."}
         ],
@@ -996,7 +997,8 @@
           {
             "streets": ["Central Ave", "San Pablo Ave", "Church Ln"],
             "evidence": [
-              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["San Pablo Ave"]}
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["San Pablo Ave"]},
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["San Pablo Ave"]}
             ]
           }
         ]
@@ -1006,7 +1008,7 @@
         "name": "East Shore and Suburban: Macdonald Avenue",
         "kind": "tram",
         "company": "East Shore and Suburban",
-        "note": "The 1911 map names Macdonald Avenue on the line. West of the Santa Fe tracks it draws the line on to Point Richmond and round to a ferry or quarry it names San Pablo, and it draws shorter lines on Ohio Street, Sixth Street, B Street and Fourth Street, and one from the car barn by way of Pullman Avenue to San Pablo Avenue. Their streets were not made out on the map. The Sixth Street, Ohio Street and Pullman lines are drawn as lines of their own, from a chronology that gives their streets in words; B Street, Fourth Street and the line to Point Richmond are not drawn.",
+        "note": "The 1911 map names Macdonald Avenue on the line. West of the Santa Fe tracks it draws the line on to Point Richmond and round to a ferry or quarry it names San Pablo, and it draws shorter lines on Ohio Street, Sixth Street, B Street and Fourth Street, and one from the car barn by way of Pullman Avenue to San Pablo Avenue. Their streets were not made out on the map. The Sixth Street, Ohio Street and Pullman lines are drawn as lines of their own, from a chronology that gives their streets in words; B Street, Fourth Street and the line to Point Richmond are not drawn. The Railroad Commission's decisions, which a research session read as OCR text, name a line on Macdonald Avenue in 1916 and one track in the south half of the Southern Pacific underpass in 1914. They also have a single-track switch of 1912 on Standard Avenue and a private right of way, in territory the company already served, and the San Francisco Call of 13 June 1911 has the company double tracking to the Standard Oil works. So the line to Point Richmond was on Standard Avenue, which is still not drawn: how far along it the track ran, and how it got there from Macdonald Avenue, was not found. A table of routes on the web has the line to the Richmond ferry as route 30, ended on 7 November 1933.",
         "opened": [
           {"part": "Macdonald Avenue, from the refinery to the Southern Pacific depot", "claim": "oakland-tribune-1904-07-28-opened", "date": "1904-07-28", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1904-07-29"},
           {"part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line", "claim": "el-cerrito-chronology-1905-opened", "date": "1905", "as": "electric", "source": "el-cerrito-chronology", "note": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."}
@@ -1019,7 +1021,8 @@
           {
             "streets": ["Garrard Blvd", "Macdonald Ave", "San Pablo Ave"],
             "evidence": [
-              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Macdonald Ave"]}
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Macdonald Ave"]},
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["Macdonald Ave"]}
             ]
           }
         ]
@@ -1052,7 +1055,7 @@
         "name": "East Shore and Suburban: Sixth Street",
         "kind": "tram",
         "company": "East Shore and Suburban",
-        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in January 1905 from 6th and Macdonald by 6th Street, Barrett Avenue and 8th Street to about Lincoln Avenue, in North Richmond, and extended in December 1905 south of Macdonald Avenue to meet the Ohio Street line. The 1911 map draws a short line it names Sixth Street.",
+        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in January 1905 from 6th and Macdonald by 6th Street, Barrett Avenue and 8th Street to about Lincoln Avenue, in North Richmond, and extended in December 1905 south of Macdonald Avenue to meet the Ohio Street line. The 1911 map draws a short line it names Sixth Street. A Railroad Commission decision of 11 April 1913, which a research session read as OCR text, has a temporary single-track switch on \"Eighth avenue\" in Richmond, in territory already served; that this is 8th Street on this line is inferred. The Contra Costa Independent of 2 October 1910 has the Ohio Street cars turn out of Macdonald Avenue at 6th Street.",
         "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. It ends the line at about Lincoln Avenue, so the north end is approximate.",
         "opened": [
           {"part": "6th Street, Barrett Avenue and 8th Street", "claim": "el-cerrito-chronology-1905-01-opened", "date": "1905-01", "as": "electric", "source": "el-cerrito-chronology"}
@@ -1065,13 +1068,15 @@
             "streets": ["Macdonald Ave", "6th St", "Barrett Ave", "8th St", "Lincoln Ave"],
             "evidence": [
               {"basis": "read", "source": "el-cerrito-chronology", "streets": ["6th St", "Barrett Ave", "8th St"]},
-              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["6th St"]}
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["6th St"]},
+              {"basis": "inferred", "source": "railroad-commission-volumes", "streets": ["8th St"]}
             ]
           },
           {
             "streets": ["Macdonald Ave", "6th St", "Ohio Ave"],
             "evidence": [
-              {"basis": "read", "source": "el-cerrito-chronology", "streets": ["6th St"]}
+              {"basis": "read", "source": "el-cerrito-chronology", "streets": ["6th St"]},
+              {"basis": "read", "source": "contra-costa-independent", "streets": ["6th St"]}
             ]
           }
         ]
@@ -1110,7 +1115,7 @@
         "name": "East Shore and Suburban: Pullman",
         "kind": "tram",
         "company": "East Shore and Suburban",
-        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened on 10 April 1909 south from Macdonald Avenue on 23rd Street and Railroad Avenue, later Pullman Avenue and now Carlson Boulevard, to Potrero Avenue and Stege Junction, which it puts at San Pablo Avenue and Potrero Avenue. Its closing was not found. The 1911 map draws a line from the car barn by way of Pullman Avenue to San Pablo Avenue.",
+        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened on 10 April 1909 south from Macdonald Avenue on 23rd Street and Railroad Avenue, later Pullman Avenue and now Carlson Boulevard, to Potrero Avenue and Stege Junction, which it puts at San Pablo Avenue and Potrero Avenue. Its closing was not found. The 1911 map draws a line from the car barn by way of Pullman Avenue to San Pablo Avenue. A Railroad Commission decision of 19 October 1916, which a research session read as OCR text, names the same way in words: a line on Potrero Avenue, then Pullman Avenue, then \"Twenty-third avenue\", which is taken to be 23rd Street. By that decision this was the way trams went between San Pablo Avenue and Richmond once the cars on San Pablo Avenue north of Potrero Avenue were suspended that day.",
         "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. Carlson Boulevard was Railroad Avenue and then Pullman Avenue.",
         "opened": [
           {"part": "the Pullman line by 23rd Street", "claim": "el-cerrito-chronology-1909-04-10-opened", "date": "1909-04-10", "as": "electric", "source": "el-cerrito-chronology"}
@@ -1120,7 +1125,9 @@
             "streets": ["Macdonald Ave", "23rd St", "Carlson Blvd", "Potrero Ave", "San Pablo Ave"],
             "evidence": [
               {"basis": "read", "source": "el-cerrito-chronology", "streets": ["23rd St", "Carlson Blvd", "Potrero Ave"]},
-              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Carlson Blvd"]}
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Carlson Blvd"]},
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["Carlson Blvd", "Potrero Ave"]},
+              {"basis": "inferred", "source": "railroad-commission-volumes", "streets": ["23rd St"]}
             ]
           }
         ]
@@ -1149,7 +1156,7 @@
         "name": "East Shore and Suburban: Grand Canyon Park",
         "kind": "tram",
         "company": "East Shore and Suburban",
-        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in June 1909 north on San Pablo Avenue from Macdonald Avenue and east on Park Avenue, now McBryde Avenue, to Grand Canyon Park, now Alvarado Park. The research has it cut back on 1 February 1928. The park end is a point put there by hand.",
+        "note": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in June 1909 north on San Pablo Avenue from Macdonald Avenue and east on Park Avenue, now McBryde Avenue, to Grand Canyon Park, now Alvarado Park. The research has it cut back on 1 February 1928. The park end is a point put there by hand. A Railroad Commission decision of 23 December 1927, which a research session read as OCR text, gives the same streets in words: north along San Pablo Avenue from Macdonald Avenue to McBryde Avenue, then along McBryde Avenue to the city's north boundary and the end of track near Grand Canyon Park. The research has that decision give leave to close this part, to take effect 20 days later. No closing is entered here: the words of the leave were not copied out, and the chronology's day has no words either.",
         "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. Grand Canyon Park is today's Alvarado Park, and McBryde Avenue was Park Avenue. Where the line ended at the park is approximate.",
         "opened": [
           {"part": "Grand Canyon Park", "claim": "el-cerrito-chronology-1909-06-opened", "date": "1909-06", "as": "electric", "source": "el-cerrito-chronology"}
@@ -1158,7 +1165,8 @@
           {
             "streets": ["Macdonald Ave", "San Pablo Ave", "McBryde Ave", "Alvarado Park"],
             "evidence": [
-              {"basis": "read", "source": "el-cerrito-chronology", "streets": ["San Pablo Ave", "McBryde Ave"]}
+              {"basis": "read", "source": "el-cerrito-chronology", "streets": ["San Pablo Ave", "McBryde Ave"]},
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["San Pablo Ave", "McBryde Ave"]}
             ]
           }
         ]
@@ -1580,8 +1588,8 @@
         "kind": "tram",
         "company": "Key System",
         "drawn": "part",
-        "note": "Not drawn: the end at the San Rafael ferry, west of Garrard Boulevard. Assumed: Macdonald Avenue through Richmond, the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. East 14th Street is now International Boulevard in Oakland and Mission Boulevard in Hayward. The two halves were joined into one route on 1 October 1932, nine weeks before the list's date.",
-        "caveat": "The end at the San Rafael ferry, west of Garrard Boulevard in Richmond, is not drawn. The sources do not name the streets through Richmond, past Lake Merritt or at the Hayward end: those are drawn on a best reading.",
+        "note": "Not drawn: the end at the San Rafael ferry, west of Garrard Boulevard. Assumed: Macdonald Avenue through Richmond, the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. East 14th Street is now International Boulevard in Oakland and Mission Boulevard in Hayward. The two halves were joined into one route on 1 October 1932, nine weeks before the list's date. A doubt not resolved: the list puts the route on San Pablo Avenue all the way to Macdonald Avenue, but the Railroad Commission's decisions, which a research session read as OCR text, have no cars on San Pablo Avenue between Potrero Avenue and Macdonald Avenue from 19 October 1916, with service suspended for five years and then for ten more from 31 December 1921, and the El Cerrito chronology has that stretch given up in 1918. The way to Richmond then was by Potrero Avenue, Carlson Boulevard and 23rd Street. Whether cars were back on San Pablo Avenue here by 1932 was not found, and the run is left as the list has it.",
+        "caveat": "The end at the San Rafael ferry, west of Garrard Boulevard in Richmond, is not drawn. The sources do not name the streets through Richmond, past Lake Merritt or at the Hayward end: those are drawn on a best reading. Between Potrero Avenue and Macdonald Avenue in Richmond the trams on San Pablo Avenue were stopped from October 1916, and in 1921 for ten years more, so the route of 1932 may have gone by Potrero Avenue, Carlson Boulevard and 23rd Street; it is drawn as a route list of December 1932 gives it.",
         "opened": [
           {"part": "East 14th Street, from Hayward to 13th Avenue in East Oakland", "claim": "hanson-1958-1892-05-07-opened", "date": "1892-05-07", "as": "electric", "source": "hanson-1958", "streets": ["Mission Blvd"]},
           {"part": "East 14th Street, from 13th Avenue into central Oakland", "claim": "hanson-1958-1893-03-29-opened", "date": "1893-03-29", "as": "electric", "source": "hanson-1958"},
