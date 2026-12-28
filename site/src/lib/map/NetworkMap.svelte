@@ -367,6 +367,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         --map-water: var(--teal);
         --map-tram: var(--brick);
         --map-ink: var(--green);
+        --map-train: var(--color-landscape-bay-blue);
         --map-on-water: var(--cream);
         --map-band: var(--gold);
         --map-freeway: var(--khaki);
@@ -396,17 +397,17 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         stroke-width: 8;
     }
 
-    /* Trams in brick. Trains in the ink green: the Southern Pacific's solid, the Key Route's dashed. */
+    /* Trams in brick. Trains in blue: the Southern Pacific's solid, the Key Route's dashed. */
     .line.tram {
         stroke: var(--map-tram);
     }
 
     .line.sp {
-        stroke: var(--map-ink);
+        stroke: var(--map-train);
     }
 
     .line.key {
-        stroke: var(--map-ink);
+        stroke: var(--map-train);
         stroke-linecap: butt;
         stroke-dasharray: 9 5;
     }

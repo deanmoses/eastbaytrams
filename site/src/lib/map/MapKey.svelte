@@ -84,7 +84,7 @@ NetworkMap.svelte draws the lines.
 
     .sp,
     .key {
-        stroke: var(--green);
+        stroke: var(--color-landscape-bay-blue);
     }
 
     .key {
