@@ -2,6 +2,7 @@
     "id": "ot-webster-st-alameda",
     "name": "Webster Street",
     "street": "Webster St",
+    "town": "Alameda",
     "from": "Atlantic Ave",
     "to": "Central Ave",
     "basis": {

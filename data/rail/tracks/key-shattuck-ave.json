@@ -3,7 +3,7 @@
     "name": "Shattuck Avenue",
     "street": "Shattuck Ave",
     "from": "Adeline St",
-    "to": "Kala Bagai Way",
+    "to": "Center St",
     "basis": {
         "claims": ["gibbs-hill-1911/shattuck-ave-unnamed"],
         "reasoning": "The street is the one that fits where the line lies."

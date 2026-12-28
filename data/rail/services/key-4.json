@@ -64,11 +64,11 @@
                         },
                         {
                             "track": "ot-shattuck-south",
-                            "between": ["Telegraph Ave", "Kala Bagai Way"]
+                            "between": ["Telegraph Ave", "Center St"]
                         },
                         {
                             "track": "ot-kala-bagai",
-                            "between": ["Shattuck Ave", "University Ave"],
+                            "between": ["Center St", "University Ave"],
                             "basis": {
                                 "claims": ["railroad-commission-volumes/decision-15634-tracks-at-addison"],
                                 "reasoning": "The list has Shattuck Avenue all the way. Between Center Street and University Avenue the trams are put on the avenue's east side, today's Kala Bagai Way, on the track ot-kala-bagai."

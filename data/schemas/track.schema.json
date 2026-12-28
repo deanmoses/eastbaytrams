@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "track.schema.json",
     "title": "Track",
-    "description": "One company's rails in one street, from where they began to where they ended. It is never cut for a date: a fact about part of it says between which cross streets.",
+    "description": "One set of rails in one street, from where they began to where they ended. Rails that passed from one company to the next are one track, and `owners` says who held them when; two companies' rails side by side are two tracks. It is never cut for a date: a fact about part of it says between which cross streets.",
     "type": "object",
     "properties": {
         "id": {
@@ -15,6 +15,11 @@
         },
         "street": {
             "description": "The street the rails lay in, by today's name as the Census spells it: `Telegraph Ave`.",
+            "type": "string",
+            "minLength": 1
+        },
+        "town": {
+            "description": "The city the street is in, by today's limits, where another track's street has the same name in another city: `8th St` is three streets, in Richmond, Oakland and Alameda.",
             "type": "string",
             "minLength": 1
         },

@@ -2,6 +2,7 @@
     "id": "ess-8th-st",
     "name": "8th Street",
     "street": "8th St",
+    "town": "Richmond",
     "from": "Barrett Ave",
     "to": "Lincoln Ave",
     "basis": {

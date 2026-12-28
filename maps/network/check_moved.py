@@ -28,6 +28,7 @@ RAIL = HERE.parents[1] / "data" / "rail"
 # Records written by hand whose days differ from the line's, each with why.
 HAND = {
     ("tracks", "ot-shattuck-south"): "The 1891 opening is held as about May 12: the paper says three days, not a day.",
+    ("tracks", "key-40th"): "The 1931 closing is the trams' last day, held on the service: the trains ran on.",
 }
 
 

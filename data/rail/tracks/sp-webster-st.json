@@ -2,6 +2,7 @@
     "id": "sp-webster-st",
     "name": "Webster Street",
     "street": "Webster St",
+    "town": "Oakland",
     "from": "20th St",
     "to": "6th St",
     "basis": {
@@ -56,5 +57,5 @@
             }
         }
     ],
-    "beside": ["ot-webster-st-oakland"]
+    "beside": ["key-webster-st", "ot-webster-st-oakland"]
 }

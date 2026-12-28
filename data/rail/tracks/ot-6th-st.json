@@ -2,6 +2,7 @@
     "id": "ot-6th-st",
     "name": "6th Street",
     "street": "6th St",
+    "town": "Berkeley",
     "from": "University Ave",
     "to": "Dwight Way",
     "basis": {

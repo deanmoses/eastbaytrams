@@ -2,6 +2,7 @@
     "id": "ot-8th-st",
     "name": "8th Street",
     "street": "8th St",
+    "town": "Oakland",
     "from": "Pine St",
     "to": "Broadway",
     "basis": {

@@ -54,7 +54,7 @@
                         },
                         {
                             "track": "key-shattuck-ave",
-                            "between": ["Adeline St", "Kala Bagai Way"],
+                            "between": ["Adeline St", "Center St"],
                             "basis": {
                                 "claims": ["gibbs-hill-1911/shattuck-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
@@ -62,7 +62,7 @@
                         },
                         {
                             "track": "key-kala-bagai-way",
-                            "between": ["Shattuck Ave", "University Ave"],
+                            "between": ["Center St", "University Ave"],
                             "basis": {
                                 "claims": [
                                     "railroad-commission-volumes/kala-bagai-way",

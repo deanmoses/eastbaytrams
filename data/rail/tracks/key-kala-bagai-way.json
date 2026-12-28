@@ -2,7 +2,7 @@
     "id": "key-kala-bagai-way",
     "name": "Kala Bagai Way",
     "street": "Kala Bagai Way",
-    "from": "Shattuck Ave",
+    "from": "Center St",
     "to": "University Ave",
     "basis": {
         "claims": ["railroad-commission-volumes/kala-bagai-way", "sanborn-berkeley-1911/kala-bagai-way"]

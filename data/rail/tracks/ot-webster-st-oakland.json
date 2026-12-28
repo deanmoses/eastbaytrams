@@ -2,6 +2,7 @@
     "id": "ot-webster-st-oakland",
     "name": "Webster Street",
     "street": "Webster St",
+    "town": "Oakland",
     "from": "8th St",
     "to": "the Webster Street bridge",
     "basis": {

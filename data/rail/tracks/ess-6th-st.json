@@ -2,6 +2,7 @@
     "id": "ess-6th-st",
     "name": "6th Street",
     "street": "6th St",
+    "town": "Richmond",
     "from": "Ohio Ave",
     "to": "Barrett Ave",
     "basis": {

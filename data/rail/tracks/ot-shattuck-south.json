@@ -3,7 +3,7 @@
     "name": "Shattuck Avenue, south",
     "street": "Shattuck Ave",
     "from": "Telegraph Ave",
-    "to": "Kala Bagai Way",
+    "to": "Center St",
     "basis": {
         "claims": ["tundria-1932/route-4"],
         "reasoning": "The 1911 map has the Key Route's trains on Shattuck Avenue here, and tram track could not be told apart from theirs. So the street rests on the route list of 1932. The tram track left the avenue for its east side, today's Kala Bagai Way, at Center Street."

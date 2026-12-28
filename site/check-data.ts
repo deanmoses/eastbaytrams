@@ -143,9 +143,25 @@ for (const [id, track] of tracks) {
     for (const other of strings(track['beside'])) {
         const beside = tracks.get(other);
         if (beside === undefined) problems.push(`track ${id}: no track ${other} in data/rail/tracks/`);
-        else if (!strings(beside['beside']).includes(id) || beside['street'] !== track['street']) {
+        else if (
+            !strings(beside['beside']).includes(id) ||
+            beside['street'] !== track['street'] ||
+            beside['town'] !== track['town']
+        ) {
             problems.push(`track ${id}: it is beside ${other}, which is not in its street or does not name it back`);
         }
+    }
+}
+// A street name that is in two cities says which on every track that has it.
+const towns = new Map<string, Set<unknown>>();
+for (const track of tracks.values()) {
+    const street = String(track['street']);
+    towns.set(street, (towns.get(street) ?? new Set()).add(track['town']));
+}
+for (const [id, track] of tracks) {
+    const cities = towns.get(String(track['street']));
+    if (cities !== undefined && cities.size > 1 && track['town'] === undefined) {
+        problems.push(`track ${id}: another track in a street of its name has a \`town\`, so it needs one`);
     }
 }
 // A run of legs names its tracks. Each leg ends where the next begins: at the next track's street, the next leg

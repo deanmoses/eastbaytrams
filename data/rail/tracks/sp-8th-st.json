@@ -2,6 +2,7 @@
     "id": "sp-8th-st",
     "name": "8th Street",
     "street": "8th St",
+    "town": "Alameda",
     "from": "Lincoln Ave",
     "to": "Central Ave",
     "basis": {
