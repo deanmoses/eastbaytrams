@@ -3,10 +3,10 @@
     "name": "Piedmont Avenue",
     "street": "Piedmont Ave",
     "from": "Broadway",
-    "to": "Pleasant Valley Ave",
+    "to": "Piedmont Avenue's north end",
     "basis": {
-        "claims": ["gibbs-hill-1911/piedmont-ave-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. The streets beyond Piedmont Avenue are those assumed for route 10 in the routes layer."
+        "claims": ["gibbs-hill-1911/piedmont-ave-unnamed", "tundria-1932/route-27"],
+        "reasoning": "The street is the one that fits where the line lies. The streets beyond Piedmont Avenue are those assumed for route 10 in the routes layer. The stretch from Pleasant Valley Avenue to the avenue's north end, at Mountain View Cemetery, was added on 28 December 2026 and rests on route 27 alone: the 1932 list has that route on Piedmont Avenue from Pleasant Valley Avenue to the cemetery, and the 1911 map was not read for it."
     },
     "owners": [
         {
@@ -60,12 +60,25 @@
             }
         },
         {
+            "between": ["Broadway", "Pleasant Valley Ave"],
             "when": {
                 "to": {
                     "date": "1948-06",
                     "basis": {
                         "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
                         "reasoning": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Pleasant Valley Ave", "Piedmont Avenue's north end"],
+            "when": {
+                "to": {
+                    "date": "after 1937-10-11",
+                    "basis": {
+                        "claims": ["railroad-commission/1937-10-11-closed"],
+                        "reasoning": "Route 27 is the last service known on this stretch. The company applied to close the line on 11 September 1937 and was allowed on 11 October, in decision 30213, read as a snippet. The last day was not found."
                     }
                 }
             }
