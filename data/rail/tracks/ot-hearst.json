@@ -23,14 +23,14 @@
     ],
     "use": [
         {
-            "part": "Hearst Avenue, to Euclid Avenue",
+            "between": ["Oxford St", "Euclid Ave"],
             "power": "electric",
             "when": {
                 "from": {
                     "date": "after 1902-12-27",
                     "basis": {
                         "claims": ["oakland-tribune/1902-12-27-hearst-and-euclid"],
-                        "reasoning": "The line was about to be built on that day. The first day was not found."
+                        "reasoning": "The line was about to be built on that day. The first day was not found. The research reads the paper's route as coming to Hearst Avenue from Oxford Street."
                     }
                 }
             }

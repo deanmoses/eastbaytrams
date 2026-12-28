@@ -25,12 +25,12 @@
     "use": [
         {
             "power": "electric",
-            "part": "Grove Street north of University Avenue, and The Alameda",
             "when": {
                 "from": {
                     "date": "by 1908-03-15",
                     "basis": {
-                        "claims": ["oakland-tribune/1908-03-15-opened"]
+                        "claims": ["oakland-tribune/1908-03-15-opened"],
+                        "reasoning": "The advertisement names no street. That the centre of the tract is The Alameda as far as Marin Avenue is the research's reading."
                     }
                 }
             }

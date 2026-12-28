@@ -25,36 +25,37 @@
     "use": [
         {
             "power": "electric",
-            "part": "East 14th Street, from 13th Avenue into central Oakland",
+            "between": ["1st Ave", "13th Ave"],
             "when": {
                 "from": {
                     "date": "1893-03-29",
                     "basis": {
-                        "claims": ["hanson-1958/1893-03-29-opened"]
+                        "claims": ["hanson-1958/1893-03-29-opened"],
+                        "reasoning": "The research has the extension of 1893 from 13th Avenue into central Oakland, and this track begins at 1st Avenue."
                     }
                 }
             }
         },
         {
-            "part": "East 14th Street in San Leandro, back to 105th Avenue",
+            "between": ["105th Ave", "Durant Ave"],
             "when": {
                 "to": {
                     "date": "1937-02-01",
                     "basis": {
                         "claims": ["hanson-1958/1937-02-01-closed"],
-                        "reasoning": "Cut back to Durant Avenue in 1936 first. A Railroad Commission decision of 18 January 1937 allows it, read as a snippet."
+                        "reasoning": "Cut back to Durant Avenue in 1936 first. A Railroad Commission decision of 18 January 1937 allows it, read as a snippet. So the part closed that day lay between 105th Avenue and Durant Avenue."
                     }
                 }
             }
         },
         {
-            "part": "East 14th Street in Oakland",
+            "between": ["1st Ave", "105th Ave"],
             "when": {
                 "to": {
                     "date": "1948-11-27",
                     "basis": {
                         "claims": ["western-railroader-news/1948-11-buses-november-28"],
-                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th."
+                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th. From February 1937 the line ended at 105th Avenue."
                     }
                 }
             }

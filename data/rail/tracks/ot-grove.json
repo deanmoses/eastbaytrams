@@ -25,49 +25,50 @@
     "use": [
         {
             "power": "electric",
-            "part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley",
+            "between": ["Center St", "San Pablo Ave"],
             "when": {
                 "from": {
                     "date": "1891-05-12",
                     "basis": {
                         "claims": ["oakland-tribune/1891-05-14-three-days"],
-                        "reasoning": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."
+                        "reasoning": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way. So in this street it ran from this track's south end to Center Street."
                     }
                 }
             }
         },
         {
             "power": "electric",
-            "part": "Grove Street north of University Avenue, and The Alameda",
+            "between": ["Hopkins St", "University Ave"],
             "when": {
                 "from": {
                     "date": "by 1908-03-15",
                     "basis": {
-                        "claims": ["oakland-tribune/1908-03-15-opened"]
+                        "claims": ["oakland-tribune/1908-03-15-opened"],
+                        "reasoning": "The advertisement names no street. That the cars came by Grove Street north of University Avenue is the research's reading."
                     }
                 }
             }
         },
         {
-            "part": "Grove Street south of University Avenue",
+            "between": ["University Ave", "San Pablo Ave"],
             "when": {
                 "to": {
                     "date": "1948-11-27",
                     "basis": {
                         "claims": ["western-railroader-news/1948-11-buses-november-28"],
-                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. Routes 3 and 5 were joined early in 1946 as the Telegraph and Grove line."
+                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. Routes 3 and 5 were joined early in 1946 as the Telegraph and Grove line. Route 3 left Grove Street at University Avenue."
                     }
                 }
             }
         },
         {
-            "part": "Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7",
+            "between": ["Hopkins St", "University Ave"],
             "when": {
                 "to": {
                     "date": "1948-06-20",
                     "basis": {
                         "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
-                        "reasoning": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."
+                        "reasoning": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June. The announcement names the routes and no streets. That this is Grove Street north of University Avenue is the old data's reading."
                     }
                 }
             }

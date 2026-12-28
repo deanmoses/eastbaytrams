@@ -24,14 +24,14 @@
     ],
     "use": [
         {
-            "part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley",
+            "between": ["47th St", "Dwight Way"],
             "power": "electric",
             "when": {
                 "from": {
                     "date": "about 1891-05-12",
                     "basis": {
                         "claims": ["oakland-tribune/1891-05-14-three-days"],
-                        "reasoning": "The paper of May 14 says the cars had run three days, which is May 11 or 12."
+                        "reasoning": "The paper of May 14 says the cars had run three days, which is May 11 or 12. The research has the branch of 1891 by 47th Street, Shattuck Avenue and Dwight Way, so in this street it ran between those two."
                     }
                 }
             }

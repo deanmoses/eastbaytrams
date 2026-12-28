@@ -24,12 +24,13 @@
     "use": [
         {
             "power": "electric",
-            "part": "East 18th Street to 14th Avenue",
+            "between": ["5th Ave", "14th Ave"],
             "when": {
                 "from": {
                     "date": "1892-11-01",
                     "basis": {
-                        "claims": ["hanson-1959-03/1892-11-01-opened"]
+                        "claims": ["hanson-1959-03/1892-11-01-opened"],
+                        "reasoning": "The research has the line of 1892 by 8th Street to 5th Avenue and by East 18th Street to 14th Avenue, so in this street it began at 5th Avenue."
                     }
                 }
             }

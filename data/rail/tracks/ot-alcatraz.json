@@ -24,24 +24,26 @@
     "use": [
         {
             "power": "electric",
-            "part": "Alcatraz Avenue, from Telegraph Avenue to Lorin",
+            "between": ["Adeline St", "Telegraph Ave"],
             "when": {
                 "from": {
                     "date": "1892-12-21",
                     "basis": {
-                        "claims": ["hanson-1959-03/1892-12-21-opened"]
+                        "claims": ["hanson-1959-03/1892-12-21-opened"],
+                        "reasoning": "The research has the branch from Telegraph Avenue to Lorin. Lorin is taken as the station on Adeline Street, where this track ends: no source read here says so."
                     }
                 }
             }
         },
         {
             "power": "electric",
-            "part": "Alcatraz Avenue east to College Avenue",
+            "between": ["Telegraph Ave", "College Ave"],
             "when": {
                 "from": {
                     "date": "by 1906-10-02",
                     "basis": {
-                        "claims": ["oakland-tribune/1906-10-02-opened"]
+                        "claims": ["oakland-tribune/1906-10-02-opened"],
+                        "reasoning": "The paper names the line and no streets. The branch of 1892 ended at Telegraph Avenue, so the newer part is taken as the rest of the track."
                     }
                 }
             }
