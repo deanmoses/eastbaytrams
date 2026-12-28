@@ -1448,7 +1448,7 @@
         {
             "id": "early-piedmont-street-car-with-its-passengers-1887",
             "title": "Early Piedmont street car with its passengers, 1887",
-            "shows": "A small open car with a flat canopy roof and a tall frame above it, crowded with men in hats, stands on track on open ground.",
+            "shows": "A small open electric car with a flat canopy roof and a tall frame above it to take the current, crowded with men in hats, stands on track on open ground.",
             "caption": "OVERHEAD CABLE CAR, ONE OF THE FIRST STREET CARS IN PIEDMONT\nThis picture was taken in 1887 between Moraga Road and Bonita Avenue. Walter Blair is wearing the silk hat and Mark Requa is sitting near him",
             "printed in": "Frank C. Merritt, History of Alameda County, California, vol. 1 (Chicago: S. J. Clarke, 1928), unnumbered plate facing p. 535",
             "page": "https://archive.org/details/historyofalameda01merr/page/n540",
@@ -2417,7 +2417,7 @@
         {
             "id": "loading-station-at-the-key-route-pier-terminal",
             "title": "Loading station at the Key Route pier terminal",
-            "shows": "Inside the open timber-trussed train shed at the pier: one train, its lead car numbered 506, stands at the platform beside ticket gates, and two more trains wait on the tracks to the right. Arc lamps hang from the roof.",
+            "shows": "Inside the open timber-trussed train shed at the pier: one train, its lead car numbered 502, stands at the platform beside ticket gates, and two more trains, one led by car 504, wait on the tracks to the right. Arc lamps hang from the roof.",
             "page": "https://commons.wikimedia.org/wiki/File:Key_Pier_(cropped).jpg",
             "file": "https://upload.wikimedia.org/wikipedia/commons/7/78/Key_Pier_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
             "pixels": [
@@ -3256,7 +3256,7 @@
         {
             "id": "bridge-railway-yard-and-bay-bridge-approach-ramps",
             "title": "Bridge railway yard and Bay Bridge approach ramps, Oakland, 1941",
-            "shows": "Near-vertical view of the bridge approach: a curving concrete highway viaduct crosses over a railway yard where rows of light-coloured electric trains stand on storage tracks beside a long shop building. More tracks run along the shore.",
+            "shows": "Near-vertical view of the bridge approach: a curving concrete highway viaduct crosses over a railway yard where rows of light-coloured Key System trains, jointed in pairs, stand on storage tracks beside a long shop building. More tracks run along the shore.",
             "page": "https://catalog.archives.gov/id/23934715",
             "file": "https://catalog.archives.gov/medialz/stillpix/018-aa/Box_19/Folder_188/18-AA-19-010.jpg",
             "pixels": [
@@ -3282,7 +3282,8 @@
             "cars": [
                 {
                     "type": "train",
-                    "power": "electric"
+                    "power": "electric",
+                    "company": "key-system"
                 }
             ],
             "systems": [
@@ -4512,7 +4513,7 @@
         {
             "id": "open-car-for-piedmont-under-the-eucalyptus",
             "title": "Open car for Piedmont under the eucalyptus",
-            "shows": "An open-sided electric car full of passengers, with a board on its end reading This car direct to Piedmont, stands on a dirt road beneath tall eucalyptus trees.",
+            "shows": "An open-sided cable car full of passengers, with a board on its end reading This car direct to Piedmont, stands on a dirt road beneath tall eucalyptus trees.",
             "page": "https://digicoll.lib.berkeley.edu/record/211408",
             "file": "https://digicoll.lib.berkeley.edu/record/211408/files/cubanc_25_3_00402639a_ii.jpg",
             "crop": [
@@ -5463,7 +5464,7 @@
         {
             "id": "broadway-oakland-in-the-early-days",
             "title": "Broadway, Oakland, in the early days",
-            "shows": "A wide dirt street with a large oak tree and a horseman. A railway passenger car stands at the left.",
+            "shows": "A wide dirt street with a large oak tree and a horseman. A long low building with a signboard under its eave stands at the left.",
             "caption": "Broadway, Oakland, in the Early Days, now the Heart of the Business District",
             "printed in": "Evarts I. Blake, ed., Greater Oakland, 1911 (Oakland: Pacific Publishing Co., 1911), p. 128",
             "page": "https://archive.org/details/greateroakland1901blak/page/n143",
@@ -5868,7 +5869,7 @@
         {
             "id": "southern-pacific-main-line-depot-oakland-1914",
             "title": "Southern Pacific main line depot, Oakland, 1914",
-            "shows": "The large stone station building with a curve of streetcar track in the foreground and an electric car standing at the raised upper platform.",
+            "shows": "The large stone station building with a curve of track in the foreground, and an electric train car standing on it at ground level.",
             "caption": "A MAIN LINE PASSENGER DEPOT OF THE SOUTHERN PACIFIC, OAKLAND",
             "printed in": "Joseph E. Baker, ed., Past and Present of Alameda County, California, vol. 1 (Chicago: S. J. Clarke, 1914), unnumbered plate, upper photograph",
             "page": "https://archive.org/details/pastpresentofala001bake/page/n456",
@@ -7502,8 +7503,8 @@
         },
         {
             "id": "cable-cars-in-downtown-oakland",
-            "title": "Cable cars in downtown Oakland",
-            "shows": "A cable car with an open front stands in the foreground of a street of brick blocks, a second car beyond it, with a wall sign for 'Abrahamson Dry Goods' and a clock-towered public building closing the view; horse wagons and people in long coats share the street.",
+            "title": "Streetcars in downtown Oakland",
+            "shows": "An electric streetcar signed for West 8th Street stands in the foreground of a street of brick blocks, a second car beyond it, with a wall sign for 'Abrahamson Dry Goods' and a clock-towered public building closing the view; horse wagons and people in long coats share the street.",
             "page": "https://www.flickr.com/photos/rideact/15424574427/",
             "file": "https://live.staticflickr.com/3939/15424574427_cc771a7077_b.jpg",
             "pixels": [
@@ -7999,8 +8000,8 @@
         },
         {
             "id": "car-529-of-the-east-bay-transit-company",
-            "title": "Car 529 of the East Bay Transit Company",
-            "shows": "Four men, one in a motorman's cap, stand talking beside streetcar 529, which carries a winged emblem lettered 'East Bay Transit Company' and window cards reading 'Oakland Transit First Aid Club' and 'Chartered'.",
+            "title": "Bus 529 of the East Bay Transit Company",
+            "shows": "Four men, one in a motorman's cap, stand talking beside motor bus 529, which carries a winged emblem lettered 'East Bay Transit Company' and window cards reading 'Oakland Transit First Aid Club' and 'Chartered'.",
             "page": "https://www.flickr.com/photos/rideact/12094526693/",
             "file": "https://live.staticflickr.com/3688/12094526693_042f765048_b.jpg",
             "pixels": [
@@ -8708,7 +8709,7 @@
         {
             "id": "train-and-crew-on-the-bay-bridge-railway",
             "title": "Train and crew on the Bay Bridge railway",
-            "shows": "An articulated train stands on the bridge railway beneath the riveted steel of the upper deck, with seven men, some in overalls and some in suits, posed on the track in front; a second track with a covered third rail curves alongside and the bay shows through the railings.",
+            "shows": "A Southern Pacific electric train, its lead car with three round end windows, stands on the bridge railway beneath the riveted steel of the upper deck, with seven men, some in overalls and some in suits, posed on the track in front; a second track with a covered third rail curves alongside and the bay shows through the railings.",
             "page": "https://www.flickr.com/photos/rideact/15607896391/",
             "file": "https://live.staticflickr.com/3949/15607896391_3441be8e12_b.jpg",
             "pixels": [
@@ -8742,7 +8743,7 @@
                 }
             ],
             "systems": [
-                "key-system"
+                "southern-pacific"
             ],
             "image": {
                 "path": "train-and-crew-on-the-bay-bridge-railway/401f1bac",
