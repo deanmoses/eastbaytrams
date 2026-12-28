@@ -2,6 +2,7 @@
 import { error } from '@sveltejs/kit';
 import { pages } from '#lib/cities/built.ts';
 import { pageMap } from '#lib/routes/map.ts';
+import { pages as systems } from '#lib/systems/built.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () => pages.map((page) => ({ slug: page.slug }));
@@ -12,5 +13,9 @@ export const load: PageServerLoad = ({ params }) => {
     return {
         page,
         map: pageMap(page.frame, { labels: page.labels }),
+        /** The systems that ran in the city, each with its page's address, in the order of the systems file. */
+        systems: systems
+            .filter((system) => system.cities.some((city) => city.slug === page.slug))
+            .map(({ slug, name }) => ({ slug, name })),
     };
 };

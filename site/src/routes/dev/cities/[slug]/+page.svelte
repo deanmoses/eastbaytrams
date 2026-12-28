@@ -29,7 +29,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     /** The answer to "were there trams here?", in a sentence. */
     const answer = $derived(
         city.metres.tram > 0
-            ? `Yes. Trams ran along ${inMiles(city.metres.tram)} miles of ${city.name}\u{2019}s streets.`
+            ? `Trams ran along ${inMiles(city.metres.tram)} miles of ${city.name}\u{2019}s streets.`
             : `No tram line is drawn inside ${city.name}\u{2019}s limits of today.`,
     );
     /** The first and the last tram, where a source gives them. */
@@ -43,6 +43,17 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         ...(city.routes.length > 0 ? [{ label: 'Tram lines', text: String(city.routes.length) }] : []),
         ...(city.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(city.metres.tram)} miles` }] : []),
         ...(city.metres.train > 0 ? [{ label: 'Train streets', text: `${inMiles(city.metres.train)} miles` }] : []),
+        ...(data.systems.length > 0
+            ? [
+                  {
+                      label: 'Run by',
+                      links: data.systems.map((system) => ({
+                          text: system.name,
+                          href: resolve('/dev/systems/[slug]', { slug: system.slug }),
+                      })),
+                  },
+              ]
+            : []),
     ]);
     const description = $derived(
         `Were there trams in ${city.name}? ${answer} The map, the routes, the streets and what is left to see.`,

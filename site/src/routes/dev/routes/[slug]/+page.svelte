@@ -109,7 +109,11 @@ it, under "Route pages".
 {/snippet}
 
 <main>
-    <PageTitle title={route.heading} under={years} above={{ href: resolve('/dev/routes'), text: 'The tram routes' }}>
+    <PageTitle
+        title={route.heading}
+        under={years}
+        above={{ href: resolve('/dev/routes'), text: 'The tram and train lines' }}
+    >
         <p class="lead">
             {opening} was a {train ? 'train' : 'tram'}
             {thing} that ran{length}{between}{route.towns.length > 0 ? ' through' : '.'}

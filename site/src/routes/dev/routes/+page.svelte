@@ -78,7 +78,7 @@ with a link to its page. The trains are a set of their own, last, split by compa
 </script>
 
 <svelte:head>
-    <title>The tram routes · East Bay Trams</title>
+    <title>The tram and train lines · East Bay Trams</title>
     <meta
         name="description"
         content="The East Bay's tram routes and the trains beside them, on a map and with a page for each. The oldest tram line opened in {years[0]} and the last closed in {years[1]}."
@@ -86,7 +86,7 @@ with a link to its page. The trains are a set of their own, last, split by compa
 </svelte:head>
 
 <main>
-    <PageTitle title="The tram routes" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
+    <PageTitle title="The tram and train lines" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
         <p>
             The East Bay&rsquo;s tram routes, and the trains that ran beside them. The oldest tram line opened in {years[0]}
             and the last closed in {years[1]}.
