@@ -6,7 +6,7 @@
     "to": "University Ave",
     "basis": {
         "claims": ["gibbs-hill-1911/shattuck-ave-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. The 1911 map shows a loop at the north end, not drawn."
+        "reasoning": "The street is the one that fits where the line lies. The 1911 map shows a loop at the north end."
     },
     "owners": [
         {

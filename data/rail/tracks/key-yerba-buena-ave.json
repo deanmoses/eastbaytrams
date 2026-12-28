@@ -6,7 +6,7 @@
     "to": "Adeline St",
     "basis": {
         "claims": ["railroad-commission-volumes/yerba-buena-ave", "gibbs-hill-1911/yerba-buena-ave-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. West of Hollis Street the trains ran out to the ferry pier in the bay, which is not drawn. The Oakland, Antioch and Eastern's trains, later the San Francisco-Sacramento Railroad's, ran over this track to the pier from a junction at 40th Street and Shafter Avenue, under an agreement of 30 January 1911: a Railroad Commission decision of December 1924 gives their way as 40th Street to Spring Street, across Adeline Street, a right of way across San Pablo Avenue, and Yerba Buena Avenue. They are not drawn as a line of their own, since the rails were the Key Route's; that company's own line north of 40th Street is not in the data."
+        "reasoning": "The street is the one that fits where the line lies. The Oakland, Antioch and Eastern's trains, later the San Francisco-Sacramento Railroad's, ran over this track to the pier under an agreement of 30 January 1911: a Railroad Commission decision of December 1924 gives their way as 40th Street to Spring Street, across Adeline Street, a right of way across San Pablo Avenue, and Yerba Buena Avenue. West of Hollis Street the trains ran out to the ferry pier."
     },
     "owners": [
         {

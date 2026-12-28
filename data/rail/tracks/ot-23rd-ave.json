@@ -6,7 +6,7 @@
     "to": "29th Ave",
     "basis": {
         "claims": ["tundria-1932/23rd-ave", "gibbs-hill-1911/23rd-ave-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. The 1911 map names the line Park Avenue in Oakland and Park Street in Alameda. The streets in Oakland are those assumed for route 9 in the routes layer."
+        "reasoning": "The street is the one that fits where the line lies. The 1911 map names the line Park Avenue in Oakland and Park Street in Alameda. The street in Oakland is the one assumed for route 9 of the 1932 list."
     },
     "owners": [
         {

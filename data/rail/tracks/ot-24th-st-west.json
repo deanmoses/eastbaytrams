@@ -6,7 +6,7 @@
     "to": "Market St",
     "basis": {
         "claims": ["tundria-1932/24th-st", "tundria-1932/route-12"],
-        "reasoning": "The 1911 map shows a tram line from the Key Route shops by way of 24th Street; the streets are those of route 12 of the 1932 list, which has it on 24th Street between Adeline Street and Market Street. Made on 28 December 2026 as a track of its own. Until then route 12 was put on the track in 24th Street between Broadway and Harrison Street, which does not reach here, and nothing read shows rails in 24th Street between Market Street and Broadway to make the two one track."
+        "reasoning": "Route 12 of the 1932 list has 24th Street between Adeline Street and Market Street, and the 1911 map shows a tram line from the Key Route shops by way of 24th Street. Nothing read shows rails in 24th Street between Market Street and Broadway, so this and the track between Broadway and Harrison Street are two."
     },
     "owners": [
         {

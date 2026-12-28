@@ -6,7 +6,7 @@
     "to": "McGee Ave",
     "basis": {
         "claims": ["terminal-railways-1916/hopkins-st"],
-        "reasoning": "Added on 27 December 2026 after the second reading found it. The 1916 map letters Hopkins Street along track from the junction at The Alameda west to McGee Avenue, with Josephine Street and Grant Avenue as cross streets. Beyond McGee Avenue it goes on dotted to the Sacramento Street line, which was taken for planned or lifted track and is not drawn. The 1911 map does not show it, and the 1916 map draws trams and Key Route trains alike, so that these were trams is an assumption."
+        "reasoning": "The 1916 map letters Hopkins Street along track from the junction at The Alameda west to McGee Avenue, with Josephine Street and Grant Avenue as cross streets. Beyond McGee Avenue it goes on dotted to the Sacramento Street line, which was taken for planned or lifted track. The 1911 map does not show it, and the 1916 map draws trams and Key Route trains alike, so whose cars ran here is an assumption."
     },
     "owners": [
         {

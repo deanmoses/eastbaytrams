@@ -6,7 +6,7 @@
     "to": "Webster St",
     "basis": {
         "claims": ["gibbs-hill-1911/14th-st", "tundria-1932/route-12"],
-        "reasoning": "The 1911 map shows the line west from Broadway. The stretch from Broadway to Webster Street was added on 28 December 2026 and rests on route 12 alone: the 1932 list has that route on 14th Street between Market Street and Webster Street, and no map read so far shows track there."
+        "reasoning": "The 1911 map shows the line west from Broadway. From Broadway to Webster Street it rests on route 12 alone: the 1932 list has that route on 14th Street between Market Street and Webster Street, and no map read so far shows track there."
     },
     "owners": [
         {

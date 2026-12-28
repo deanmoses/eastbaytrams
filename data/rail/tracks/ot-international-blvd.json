@@ -6,7 +6,7 @@
     "to": "Mission Blvd",
     "basis": {
         "claims": ["gibbs-hill-1911/international-blvd", "tundria-1932/international-blvd"],
-        "reasoning": "The 1911 map names East 14th Street on the line as far as San Leandro and draws it on through Hayward. The end at A Street is the 1932 list's. The map also shows a branch to San Lorenzo, leaving the line between San Leandro and Hayward, and a short spur north from the car barn in Elmhurst; their streets were not made out, so neither is drawn."
+        "reasoning": "The 1911 map names East 14th Street on the line as far as San Leandro and draws it on through Hayward. The end at A Street is the 1932 list's."
     },
     "owners": [
         {

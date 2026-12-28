@@ -6,7 +6,7 @@
     "to": "Marin Ave",
     "basis": {
         "claims": ["terminal-railways-1916/the-alameda-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. The 1916 map marks the end of track on Arlington Avenue near Amherst. It also shows a branch north of Marin Avenue to an end of track three blocks past Solano Avenue; whether that is on The Alameda or Colusa Avenue was not made out, so it is not drawn."
+        "reasoning": "The street is the one that fits where the line lies. The 1916 map also shows a branch north of Marin Avenue to an end of track three blocks past Solano Avenue; whether that is on The Alameda or Colusa Avenue was not made out."
     },
     "owners": [
         {

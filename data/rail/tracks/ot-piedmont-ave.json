@@ -6,7 +6,7 @@
     "to": "Piedmont Avenue's north end",
     "basis": {
         "claims": ["gibbs-hill-1911/piedmont-ave-unnamed", "tundria-1932/route-27"],
-        "reasoning": "The street is the one that fits where the line lies. The streets beyond Piedmont Avenue are those assumed for route 10 in the routes layer. The stretch from Pleasant Valley Avenue to the avenue's north end, at Mountain View Cemetery, was added on 28 December 2026 and rests on route 27 alone: the 1932 list has that route on Piedmont Avenue from Pleasant Valley Avenue to the cemetery, and the 1911 map was not read for it."
+        "reasoning": "The street is the one that fits where the 1911 map's line lies. From Pleasant Valley Avenue to the avenue's north end, at Mountain View Cemetery, it rests on route 27 alone: the 1932 list has that route there, and the 1911 map was not read for it."
     },
     "owners": [
         {

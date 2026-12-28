@@ -6,7 +6,7 @@
     "to": "San Jose Ave",
     "basis": {
         "claims": ["gibbs-hill-1911/high-st", "railroad-commission-volumes/high-st"],
-        "reasoning": "Parted on 27 December 2026 from ot-alameda, an id now retired. The 1911 map names High Street and San Jose Avenue on the line. It draws San Jose Avenue's line turning toward Santa Clara Avenue at the west end by a street it seems to name King Avenue, which was not made out, so the line is stopped at Grand Street. A Railroad Commission decision of 28 May 1924, which a research session read as OCR text, has one route over San Antonio Avenue and San Jose Avenue, and a stub around High Street and Santa Clara Avenue that met the Park Street line where Santa Clara Avenue and San Jose Avenue join. San Antonio Avenue is not drawn: the cross street by which the line reached it from San Jose Avenue, and where it met Webster Street, were not found."
+        "reasoning": "The 1911 map names High Street on the line. A Railroad Commission decision of 28 May 1924 has a stub around High Street and Santa Clara Avenue that met the Park Street line where Santa Clara Avenue and San Jose Avenue join."
     },
     "owners": [
         {

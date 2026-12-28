@@ -6,7 +6,7 @@
     "to": "Adeline St",
     "basis": {
         "claims": ["tundria-1932/yerba-buena-ave-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. The 1911 map shows a tram line from the Key Route shops by way of 24th Street; the streets are those of route 12 in the routes layer."
+        "reasoning": "The street is the one that fits where the line lies. The 1911 map shows a tram line from the Key Route shops by way of 24th Street; the street is one of route 12's in the 1932 list."
     },
     "owners": [
         {
