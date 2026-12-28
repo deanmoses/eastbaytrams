@@ -4,46 +4,210 @@
 --   duckdb -init data/views.sql -c "from dates where track = 'ot-euclid'"
 --
 -- Dates that rest on one source alone, or on none:
---   from dates where len(claims) < 2
+--   select track, event, date, part from dates where sources < 2
+-- Dates no source of the time gives:
+--   select track, event, date, claims from dates where primary_sources = 0
 -- What a date rests on, in the source's words:
---   select d.track, d.event, d.date, c.id, c.quote, c.url from dates d join claims c on list_contains(d.claims, c.id)
--- Dates read only from a web page or a search snippet:
---   select d.track, d.event, d.date, c.source from dates d join claims c on list_contains(d.claims, c.id)
---   where c.medium in ('web page', 'search snippet')
+--   select event, date, claim, quote, statement, url from evidence where track = 'ot-euclid'
 -- Every claim that names a place, cited or not:
 --   select id, coalesce(quote, statement) from claims where concat_ws(' ', id, quote, statement, context) ilike '%euclid%'
 -- Claims that no record rests on, which may disagree with what the data says:
---   from claims where id not in (select claim from cites)
+--   from claims where not cited
+-- Services sure to have been running on a day:
+--   select id, began.date, ended.date from services where began.latest <= '1915-06-01' and ended.earliest >= '1915-06-01'
+-- Those that may have been, which counts each whose first or last day is not known:
+--   select id from services where (began.earliest > '1915-06-01') is not true and (ended.latest < '1915-06-01') is not true
+-- Every service that rode a track:
+--   select distinct service from legs where track = 'ot-telegraph'
+--
+-- There are three layers, and each reads only the one before it:
+--   raw       a row for each file, with the record as JSON. It names no field.
+--   staging   a view for each kind of thing. It alone knows the records' shape: a field is picked out, named and typed
+--             here and nowhere else, so when a schema changes this is the one place to change.
+--   main      the views to ask, above. They read staging's columns, never JSON.
+-- A field is read by its path, as '$.quote', which gives null where no record has it. A column DuckDB infers from the
+-- files is an error as soon as the last record to use it stops. data/check_views.py holds each path to the schemas.
 
-create view claims as
-from read_json('data/evidence/claims/*/*.json', union_by_name = true);
+create schema raw;
+create schema staging;
 
-create view sources as
-from read_json('data/evidence/sources/*.json', union_by_name = true);
+-- raw
 
-create view tracks as
-from read_json('data/rail/tracks/*.json', union_by_name = true);
+create view raw.claims as
+select filename, json as record from read_json_objects('data/evidence/claims/*/*.json', filename = true);
+create view raw.sources as
+select filename, json as record from read_json_objects('data/evidence/sources/*.json', filename = true);
+create view raw.companies as
+select filename, json as record from read_json_objects('data/rail/companies/*.json', filename = true);
+create view raw.services as
+select filename, json as record from read_json_objects('data/rail/services/*.json', filename = true);
+create view raw.tracks as
+select filename, json as record from read_json_objects('data/rail/tracks/*.json', filename = true);
 
-create view services as
-from read_json('data/rail/services/*.json', union_by_name = true);
+-- staging: dates
+-- A date is text, as `1905`, `1909-03`, `about 1891-05-12`, `by 1903` or `after 1902-12-27`, which neither sorts nor
+-- compares. `earliest` and `latest` are the first and last day it can mean, and null is no limit: `by 1903` has no
+-- earliest. `about` keeps the days of the date it is about, so look at `date` before leaning on those.
 
--- Each first and last day of a track's use, with the part it holds for and the claims it rests on. It reads the
--- entries as JSON, since a field that no record has at the moment is not a column, and naming it would be an error.
-create view dates as
-with uses as (select id as track, unnest(use)::json as u from tracks),
-ends as (
-    select track, u, 'opened' as event, u->'$.when.from' as fact from uses
-    union all
-    select track, u, 'closed', u->'$.when.to' from uses
+create macro staging.plain(d) as regexp_replace(d, '^(about|by|after) ', '');
+create macro staging.first_day(d) as try_cast(left(staging.plain(d) || '-01-01', 10) as date);
+create macro staging.final_day(d) as case length(staging.plain(d))
+    when 4 then try_cast(staging.plain(d) || '-12-31' as date)
+    when 7 then last_day(try_cast(staging.plain(d) || '-01' as date))
+    else try_cast(staging.plain(d) as date)
+end;
+create macro staging.earliest(d) as case when d not like 'by %' then staging.first_day(d) end;
+create macro staging.latest(d) as case when d not like 'after %' then staging.final_day(d) end;
+-- A `moment` of the schemas: a date with a basis of its own.
+create macro staging.moment(j) as {
+    'date': j->>'$.date',
+    'earliest': staging.earliest(j->>'$.date'),
+    'latest': staging.latest(j->>'$.date'),
+    'claims': coalesce(j->>'$.basis.claims[*]', []),
+    'reasoning': j->>'$.basis.reasoning'
+};
+
+-- staging: one view for each kind of thing
+
+create view staging.claims as
+select
+    record->>'$.id' as id, record->>'$.source' as source, record->>'$.url' as url, record->>'$.issued' as issued,
+    staging.earliest(record->>'$.issued') as issued_earliest, staging.latest(record->>'$.issued') as issued_latest,
+    record->>'$.locator' as locator, record->>'$.quote' as quote, record->>'$.statement' as statement,
+    record->>'$.medium' as medium, try_cast(record->>'$.accessed' as date) as accessed, record->>'$.context' as context
+from raw.claims;
+
+create view staging.sources as
+select
+    record->>'$.id' as id, record->>'$.type' as type, (record->>'$.primary')::boolean as is_primary,
+    record->>'$.title' as title, record->>'$.creator' as creator, record->>'$.isPartOf' as part_of,
+    record->>'$.issued' as issued, record->>'$.temporal' as shows_time, record->>'$.url' as url,
+    record->>'$.rights.reason' as rights, record->>'$.reliability' as reliability
+from raw.sources;
+
+create view staging.companies as
+select
+    record->>'$.id' as id, record->>'$.name' as name,
+    staging.moment(record->'$.when.on') as known_on,
+    staging.moment(record->'$.when.from') as began, staging.moment(record->'$.when.to') as ended,
+    record->>'$.successor.company' as successor
+from raw.companies;
+
+create view staging.tracks as
+select
+    record->>'$.id' as id, record->>'$.name' as name, record->>'$.street' as street, record->>'$.town' as town,
+    record->>'$.from' as starts_at, record->>'$.to' as ends_at,
+    coalesce(record->>'$.basis.claims[*]', []) as claims, record->>'$.basis.reasoning' as reasoning
+from raw.tracks;
+
+create view staging.track_owners as
+select
+    track, o->>'$.company' as company, staging.moment(o->'$.when.on') as known_on,
+    staging.moment(o->'$.when.from') as began, staging.moment(o->'$.when.to') as ended,
+    coalesce(o->>'$.basis.claims[*]', []) as claims, o->>'$.basis.reasoning' as reasoning
+from (select record->>'$.id' as track, unnest(record->'$.owners[*]') as o from raw.tracks);
+
+create view staging.track_uses as
+select
+    track, u->>'$.power' as power, u->>'$.part' as part,
+    u->>'$.between[0]' as between_start, u->>'$.between[1]' as between_end, staging.moment(u->'$.when.on') as known_on,
+    staging.moment(u->'$.when.from') as began, staging.moment(u->'$.when.to') as ended
+from (select record->>'$.id' as track, unnest(record->'$.use[*]') as u from raw.tracks);
+
+create view staging.services as
+select
+    record->>'$.id' as id, record->>'$.type' as type, staging.moment(record->'$.when.on') as known_on,
+    staging.moment(record->'$.when.from') as began, staging.moment(record->'$.when.to') as ended,
+    -- A stub is known only from its rails.
+    coalesce(json_exists(record, '$.stub'), false) as is_stub
+from raw.services;
+
+create view staging.service_names as
+select
+    service, n->>'$.number' as number, n->>'$.name' as name, staging.moment(n->'$.when.on') as known_on,
+    staging.moment(n->'$.when.from') as began, staging.moment(n->'$.when.to') as ended,
+    coalesce(n->>'$.basis.claims[*]', []) as claims
+from (select record->>'$.id' as service, unnest(record->'$.names[*]') as n from raw.services);
+
+create view staging.service_operators as
+select
+    service, o->>'$.company' as company, staging.moment(o->'$.when.on') as known_on,
+    staging.moment(o->'$.when.from') as began, staging.moment(o->'$.when.to') as ended,
+    coalesce(o->>'$.basis.claims[*]', []) as claims
+from (select record->>'$.id' as service, unnest(record->'$.operators[*]') as o from raw.services);
+
+-- The tracks a service rode, in order within a run. `routing` and `run` count from 1 within the service.
+create view staging.service_legs as
+with routings as (
+    select record->>'$.id' as service, unnest(record->'$.routings[*]') as r,
+        generate_subscripts(record->'$.routings[*]', 1) as routing
+    from raw.services
+),
+runs as (
+    select service, routing, r, unnest(r->'$.runs[*]') as n, generate_subscripts(r->'$.runs[*]', 1) as run from routings
+),
+legs as (
+    select service, routing, run, r, unnest(n->'$.legs[*]') as l, generate_subscripts(n->'$.legs[*]', 1) as leg from runs
 )
 select
-    track, event, fact->>'$.date' as date, u->>'$.power' as power,
-    coalesce(u->>'$.part', nullif(array_to_string(u->>'$.between[*]', ' to '), '')) as part,
-    coalesce(fact->>'$.basis.claims[*]', []) as claims, fact->>'$.basis.reasoning' as reasoning
-from ends
-where fact->>'$.date' is not null;
+    service, routing, run, leg, l->>'$.track' as track,
+    l->>'$.between[0]' as between_start, l->>'$.between[1]' as between_end, staging.moment(r->'$.when.on') as known_on,
+    staging.moment(r->'$.when.from') as began, staging.moment(r->'$.when.to') as ended
+from legs;
 
--- Each claim a record in data/rail/ names, anywhere in it.
-create view cites as
-select distinct regexp_extract(filename, '([^/]+)\.json$', 1) as record, unnest(regexp_extract_all(content, '"([a-z0-9-]+/[a-z0-9-]+)"', 1)) as claim
-from read_text('data/rail/*/*.json');
+-- The tracks a stub stands for.
+create view staging.stub_tracks as
+select service, t->>'$.track' as track, t->>'$.between[0]' as between_start, t->>'$.between[1]' as between_end
+from (select record->>'$.id' as service, unnest(record->'$.stub.tracks[*]') as t from raw.services);
+
+-- Each claim a record in data/rail/ rests on, wherever in the record it is named.
+create view staging.cites as
+select distinct kind, record->>'$.id' as record, unnest(record->>'$..claims[*]') as claim
+from (
+    select 'company' as kind, record from raw.companies
+    union all select 'service', record from raw.services
+    union all select 'track', record from raw.tracks
+);
+
+-- main
+
+create view sources as from staging.sources;
+create view companies as from staging.companies;
+create view tracks as from staging.tracks;
+create view cites as from staging.cites;
+create view legs as from staging.service_legs;
+
+create view claims as
+select c.*, s.type as source_type, s.is_primary, c.id in (select claim from staging.cites) as cited
+from staging.claims c left join staging.sources s on s.id = c.source;
+
+create view services as
+select
+    s.*,
+    (select list(distinct concat_ws(' ', n.number, n.name)) from staging.service_names n where n.service = s.id) as names,
+    (select list(distinct o.company) from staging.service_operators o where o.service = s.id) as operators
+from staging.services s;
+
+-- Each first and last day of a track's use, with the part it holds for, null where that is the whole track. `sources`
+-- counts the works its claims come from, and `primary_sources` those made at the time.
+create view dates as
+with ends as (
+    select track, 'opened' as event, power, part, between_start, between_end, unnest(began) from staging.track_uses
+    union all
+    select track, 'closed', power, part, between_start, between_end, unnest(ended) from staging.track_uses
+)
+select
+    track, event, date, earliest, latest, power,
+    coalesce(part, between_start || ' to ' || between_end) as part, claims, reasoning,
+    (select count(distinct c.source) from claims c where list_contains(ends.claims, c.id)) as sources,
+    (select count(distinct c.source) from claims c where list_contains(ends.claims, c.id) and c.is_primary)
+        as primary_sources
+from ends
+where date is not null;
+
+-- Each date with each claim it rests on.
+create view evidence as
+select
+    d.track, d.event, d.date, d.part, d.reasoning, c.id as claim, c.source, c.source_type, c.is_primary, c.medium,
+    c.issued, c.quote, c.statement, c.context, c.url
+from (select *, unnest(claims) as claim_id from dates) d left join claims c on c.id = d.claim_id;

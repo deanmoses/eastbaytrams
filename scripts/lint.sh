@@ -167,7 +167,7 @@ check python3 maps/network/check_moved.py
 echo -n "Data: each photograph says why it may be published... "
 check python3 data/check_photos.py
 
-# The views read the records by their shape, which nothing else holds them to.
+# A view that reads a field no schema has gives an empty column and no error.
 echo -n "Data: the DuckDB views still read the records... "
 if require uv; then
     check uv run --locked --quiet python data/check_views.py
