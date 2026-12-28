@@ -2,16 +2,76 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "company.schema.json",
     "title": "Company",
-    "description": "An enterprise as the public knew it, which owned track or operated a service. docs/domain-model.md says when a company is the same company.",
+    "description": "An enterprise as the public knew it, which owned track or operated a service. docs/domain-model.md says when a company is the same company: a change of legal name the public did not see is not a new one. Its `when` is its life, from the day it first ran a service or owned track to the day it stopped.",
     "type": "object",
     "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "id": {
+            "$ref": "common.schema.json#/$defs/id"
+        },
         "name": {
-            "description": "Its name with no article, as `Key System`.",
+            "description": "The name it is best known by, with no article, as `Key System`. It is what a page calls the company.",
             "type": "string",
             "minLength": 1
+        },
+        "when": {
+            "$ref": "common.schema.json#/$defs/when"
+        },
+        "names": {
+            "description": "What the public called it, each for the time a source shows the name in use.",
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/named"
+            },
+            "minItems": 1
+        },
+        "legal names": {
+            "description": "The names of the legal bodies behind it, as a source of the time writes them.",
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/named"
+            },
+            "minItems": 1
+        },
+        "successor": {
+            "description": "The company its track and services passed to when it ended, by that company's id.",
+            "type": "object",
+            "properties": {
+                "company": {
+                    "$ref": "common.schema.json#/$defs/id"
+                },
+                "when": {
+                    "$ref": "common.schema.json#/$defs/when"
+                },
+                "basis": {
+                    "$ref": "common.schema.json#/$defs/basis"
+                }
+            },
+            "required": ["company", "basis"],
+            "additionalProperties": false
         }
     },
     "required": ["id", "name"],
-    "additionalProperties": false
+    "additionalProperties": false,
+    "$defs": {
+        "named": {
+            "title": "Named",
+            "description": "A name, and when it was in use.",
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "The name as the source writes it.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "when": {
+                    "$ref": "common.schema.json#/$defs/when"
+                },
+                "basis": {
+                    "$ref": "common.schema.json#/$defs/basis"
+                }
+            },
+            "required": ["name", "basis"],
+            "additionalProperties": false
+        }
+    }
 }

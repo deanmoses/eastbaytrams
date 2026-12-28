@@ -1,0 +1,26 @@
+{
+    "id": "ac-transit",
+    "name": "AC Transit",
+    "when": {
+        "from": {
+            "date": "1960-10-01",
+            "basis": {
+                "claims": ["transit-times/1960-09-take-over-on-october-1", "transit-times/1960-10-change-over"]
+            }
+        }
+    },
+    "legal names": [
+        {
+            "name": "Alameda-Contra Costa Transit District",
+            "when": {
+                "on": {
+                    "date": "1960-10"
+                }
+            },
+            "basis": {
+                "claims": ["transit-times/1960-10-change-over"],
+                "reasoning": "The same page names the district in full."
+            }
+        }
+    ]
+}

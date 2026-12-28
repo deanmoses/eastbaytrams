@@ -103,6 +103,8 @@ for (const [id, claim] of claims) {
 }
 
 for (const [kind, all] of [
+    ['source', sources],
+    ['company', companies],
     ['track', tracks],
     ['service', services],
 ] as const) {

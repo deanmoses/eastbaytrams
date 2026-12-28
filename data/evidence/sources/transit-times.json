@@ -1,0 +1,13 @@
+{
+    "id": "transit-times",
+    "type": "magazine",
+    "primary": true,
+    "title": "Transit Times",
+    "creator": "Alameda-Contra Costa Transit District",
+    "url": "https://www.actransit.org/sites/default/files/2020-08/03-06.pdf",
+    "rights": {
+        "reason": "in copyright",
+        "evidence": "A public district's own newsletter, of 1960. Whether it is free to reproduce was not worked out, so it is held not to be."
+    },
+    "reliability": "The district's newsletter, on its own take-over of the Key System. Read as page scans on the district's website, where the last part of an issue's address is its volume and number."
+}

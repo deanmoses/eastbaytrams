@@ -1,4 +1,98 @@
 {
     "id": "key-system",
-    "name": "Key System"
+    "name": "Key System",
+    "when": {
+        "from": {
+            "date": "1903-10-26",
+            "basis": {
+                "claims": ["wikipedia/key-system-transbay-service-began"],
+                "reasoning": "The first train to the ferry is taken for the company's first day. No report of the time was found legible."
+            }
+        },
+        "to": {
+            "date": "1960-09-30",
+            "basis": {
+                "claims": ["transit-times/1960-09-take-over-on-october-1", "transit-times/1960-10-change-over"],
+                "reasoning": "The district was to begin on October 1, and its next issue says the change had gone through, so the company's last day is taken to be the day before."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Key Route",
+            "when": {
+                "from": {
+                    "date": "by 1906-05-16"
+                },
+                "to": {
+                    "date": "after 1914"
+                }
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1906-05-16-key-route-company",
+                    "railroad-commission-volumes/decision-1863-key-route-line"
+                ],
+                "reasoning": "The two are the first and last uses of the name among the claims held, not the first and last there were."
+            }
+        },
+        {
+            "name": "Key System",
+            "when": {
+                "on": {
+                    "date": "1948-06"
+                }
+            },
+            "basis": {
+                "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"]
+            }
+        }
+    ],
+    "legal names": [
+        {
+            "name": "San Francisco, Oakland and San Jose Consolidated Railway",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "Of the map's three companies this is the one whose trains ran to the ferry."
+            }
+        },
+        {
+            "name": "Key System Transit Company",
+            "when": {
+                "on": {
+                    "date": "1925-11-13"
+                }
+            },
+            "basis": {
+                "claims": ["railroad-commission-volumes/decision-15634-key-system-east-side"]
+            }
+        },
+        {
+            "name": "Key System Transit Lines",
+            "when": {
+                "on": {
+                    "date": "1960-09"
+                }
+            },
+            "basis": {
+                "claims": ["transit-times/1960-09-take-over-on-october-1"]
+            }
+        }
+    ],
+    "successor": {
+        "company": "ac-transit",
+        "when": {
+            "on": {
+                "date": "1960-10-01"
+            }
+        },
+        "basis": {
+            "claims": ["transit-times/1960-09-take-over-on-october-1", "transit-times/1960-10-change-over"]
+        }
+    }
 }
