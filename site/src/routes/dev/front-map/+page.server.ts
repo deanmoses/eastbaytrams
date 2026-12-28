@@ -5,6 +5,7 @@ import { baseFor } from '#lib/map/base.ts';
 import type { Frame } from '#lib/map/types.ts';
 import { slugs } from '#lib/cities/built.ts';
 import { cards } from '#lib/routes/built.ts';
+import { townNames } from '#lib/routes/towns.ts';
 import { isNetwork } from '#lib/map/drawing.ts';
 import type { Network } from '#lib/map/types.ts';
 import type { PageServerLoad } from './$types';
@@ -28,6 +29,8 @@ export const load: PageServerLoad = () => ({
     base: baseFor(SHOW_FRAME),
     /** A card of facts for every line that has a page. */
     cards,
+    /** The towns' names, placed as on every other map. */
+    towns: townNames(SHOW_FRAME),
     /** Each city's page address, by the city's name. */
     cities: slugs,
 });

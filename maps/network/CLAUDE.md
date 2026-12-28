@@ -140,7 +140,7 @@ The build stops and says which run failed when two streets do not meet or a stre
 - **The Southern Pacific trains are from the 1927 map,** the only one that draws them. They are assumed to have run on the same streets in 1916. Only their street running is drawn: in Berkeley and west Oakland, on Lincoln, Encinal and Central avenues and Fernside Boulevard in Alameda, and on Bancroft Avenue to Dutton Avenue. Not drawn: the main line along the shore, the piers, the Fruitvale bridge, and the stretches on their own right of way.
 - **Trains are drawn in the ink color,** under the trams, with a key in the title plate: the Southern Pacific's solid, the Key Route's dashed. `STROKES` in `build.py` sets this.
 - **A street shows only one line.** Where a tram and a train shared a street, as on Shattuck Avenue and Adeline Street, the tram covers the train, and the Southern Pacific covers the Key Route. So the picture shows fewer lines than there were.
-- **Town names lie under the lines,** all the same size, inked lightly. The owner asked for one weight for every town. Names under the lines was a question the owner raised and has not yet settled. A label with `"under": true` is drawn this way.
+- **A label with `"under": true`** is drawn under the lines.
 
 ## Decisions so far
 

@@ -223,7 +223,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     {#if label.href === undefined}
         {@render letters(label)}
     {:else}
-        <a href={label.href}>{@render letters(label)}</a>
+        <!-- The group tells Svelte the link is SVG's: at a snippet's top it would make an HTML one. -->
+        <g><a href={label.href}>{@render letters(label)}</a></g>
     {/if}
 {/snippet}
 
