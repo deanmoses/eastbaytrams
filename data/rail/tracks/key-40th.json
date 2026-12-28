@@ -1,0 +1,44 @@
+{
+    "id": "key-40th",
+    "name": "40th Street trams",
+    "runs": [
+        {
+            "start": "San Pablo Ave",
+            "along": ["40th St"],
+            "end": "Piedmont Ave",
+            "basis": {
+                "reasoning": "Added on 27 December 2026. Trams ran on the Key Route's Piedmont line track on 40th Street: the Electric Railway Journal of 1931 has the Railroad Commission letting the company stop streetcars on 40th Street and the right of way from 41st and Piedmont to 40th and San Pablo, with a bus in their place. A table on Wikipedia has it numbered 32 in 1929. When trams began there was not found, so that they ran about 1916 is an assumption."
+            },
+            "street basis": [
+                {
+                    "streets": ["40th St"],
+                    "basis": {
+                        "claims": ["electric-railway-journal-1931/40th-st"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "streets": ["40th St"],
+            "when": {
+                "to": {
+                    "date": "1931-05-27",
+                    "basis": {
+                        "claims": ["chicagorailfan/1931-05-27-closed"],
+                        "reasoning": "Of: 40th Street. The Electric Railway Journal of 1931 has the Railroad Commission's leave, without a day."
+                    }
+                }
+            }
+        }
+    ]
+}

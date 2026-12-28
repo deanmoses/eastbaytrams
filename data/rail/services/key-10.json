@@ -1,0 +1,83 @@
+{
+    "id": "key-10",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "after 1875",
+            "basis": {
+                "claims": ["localwiki/1875-opened"],
+                "reasoning": "The earliest opening held for any street of the route: Hopkins Street, now MacArthur Boulevard. That the cars there were this service from then is not shown. The page has the company formed and its franchise asked for in 1875, and gives no opening. chicagorailfan has the line opened in 1878."
+            }
+        },
+        "to": {
+            "date": "1948-06",
+            "basis": {
+                "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                "reasoning": "The last part of the route to close: Piedmont Avenue to Piedmont. The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "10",
+            "name": "Piedmont & Hopkins",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-10"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-10"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "12th St",
+                    "along": ["Broadway", "Piedmont Ave", "Pleasant Valley Ave", "Moraga Ave", "Highland Ave"],
+                    "end": "Highland Avenue near Crocker Avenue",
+                    "basis": {
+                        "claims": ["tundria-1932/route-10"],
+                        "reasoning": "Runs with route 14 between downtown and 14th Avenue. Hopkins Street is now MacArthur Boulevard. Assumed: Pleasant Valley and Moraga avenues between Piedmont Avenue and Highland Avenue."
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["Pleasant Valley Ave", "Moraga Ave"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "start": "E 18th St",
+                    "along": ["14th Ave", "Macarthur Blvd"],
+                    "end": "35th Ave",
+                    "basis": {
+                        "claims": ["tundria-1932/route-10"]
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,75 @@
+{
+    "id": "key-18",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1896-07-04",
+            "basis": {
+                "claims": ["hanson-1959-03/1896-07-04-opened"],
+                "reasoning": "The earliest opening held for any street of the route: Park Boulevard. That the cars there were this service from then is not shown. 1893 by Oakland LocalWiki and 1895 by chicagorailfan. The outer end closed in 1898."
+            }
+        },
+        "to": {
+            "date": "1948-03-27",
+            "basis": {
+                "claims": ["western-railroader-news/1948-03-27-closed"],
+                "reasoning": "The last part of the route to close: the whole route. The last cars ran that Saturday evening."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "18",
+            "name": "Park Blvd. & Lakeshore",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-18"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-18"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "the Leimert bridge",
+                    "along": ["Park Blvd"],
+                    "end": "E 18th St",
+                    "basis": {
+                        "claims": ["tundria-1932/route-18"],
+                        "reasoning": "Not drawn: the end at Oakmore Road, beyond the Leimert bridge."
+                    }
+                },
+                {
+                    "start": "12th St",
+                    "along": ["Broadway", "Grand Ave", "Lakeshore Ave"],
+                    "end": "Walavista Ave",
+                    "basis": {
+                        "claims": ["tundria-1932/route-18"]
+                    }
+                }
+            ]
+        }
+    ]
+}

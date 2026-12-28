@@ -1,0 +1,75 @@
+{
+    "id": "key-8",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1892-05-07",
+            "basis": {
+                "claims": ["hanson-1958/1892-05-07-opened"],
+                "reasoning": "The earliest opening held for any street of the route: East 14th Street, from Hayward to 13th Avenue in East Oakland. That the cars there were this service from then is not shown."
+            }
+        },
+        "to": {
+            "date": "1935-01-10",
+            "basis": {
+                "claims": ["hanson-1958/1935-01-10-closed"],
+                "reasoning": "The last part of the route to close: the whole route."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "8",
+            "name": "Elmhurst",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-8"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-8"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "Jefferson St",
+                    "along": ["12th St", "Lake Merritt Blvd", "1st Ave", "International Blvd"],
+                    "end": "96th Ave",
+                    "basis": {
+                        "claims": ["tundria-1932/route-8"],
+                        "reasoning": "The 1932 list calls it Arlington and runs it to Hayward on the streets of route 1. A history of 1958 has route 8 cut back to 96th Avenue on 11 October 1932 as the Elmhurst line, eight weeks before the list's date, and ended on 10 January 1935; Arlington was a Berkeley line. The history is followed here: the name, and the end at 96th Avenue. Assumed, as for route 1: the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street."
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["Lake Merritt Blvd", "1st Ave"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

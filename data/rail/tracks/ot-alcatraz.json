@@ -1,0 +1,71 @@
+{
+    "id": "ot-alcatraz",
+    "name": "Alcatraz Avenue",
+    "runs": [
+        {
+            "start": "Adeline St",
+            "along": ["Alcatraz Ave"],
+            "end": "College Ave",
+            "street basis": [
+                {
+                    "streets": ["Alcatraz Ave"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/alcatraz-ave"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "Alcatraz Avenue, from Telegraph Avenue to Lorin",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1892-12-21",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1892-12-21-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "part": "Alcatraz Avenue east to College Avenue",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1906-10-02",
+                    "basis": {
+                        "claims": ["oakland-tribune/1906-10-02-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "streets": ["Alcatraz Ave"],
+            "when": {
+                "to": {
+                    "date": "1946-09-30",
+                    "basis": {
+                        "claims": ["western-railroader-news/1946-10-lines-6-and-k"],
+                        "reasoning": "Of: the whole line. As the K line."
+                    }
+                }
+            }
+        }
+    ]
+}

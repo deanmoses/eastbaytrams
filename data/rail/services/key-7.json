@@ -1,0 +1,75 @@
+{
+    "id": "key-7",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "by 1912-12-27",
+            "basis": {
+                "claims": ["oakland-tribune/1912-12-27-opened"],
+                "reasoning": "The earliest opening held for any street of the route: East 16th Street, now Foothill Boulevard, to 55th Avenue. That the cars there were this service from then is not shown. Complete and running on the 27th, with a celebration on the 29th. On to Fleming Avenue by December 1926."
+            }
+        },
+        "to": {
+            "date": "1938-07-31",
+            "basis": {
+                "claims": ["western-railroader-news/1938-07-31-closed"],
+                "reasoning": "The last part of the route to close: East 16th Street, now Foothill Boulevard. Announced as the day buses took over."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "7",
+            "name": "E 16th",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-7"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-7"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "E 18th St",
+                    "along": ["14th Ave", "Foothill Blvd", "Ygnacio Ave", "55th Ave"],
+                    "end": "Fleming Ave",
+                    "basis": {
+                        "claims": ["tundria-1932/route-7"],
+                        "reasoning": "Runs with route 14 from downtown to 14th Avenue. East 16th Street is now Foothill Boulevard. Assumed: 14th Avenue between East 18th Street and Foothill. The list ends it downtown at Jefferson Street; a Railroad Commission decision of May 1935 has it looping in West Oakland on 12th and 13th streets, and in July 1938 it reached the 16th Street station. A Railroad Commission decision of late 1926, which a research session read as OCR text, has the line formerly ending at 55th Avenue and by then extended to Fleming Avenue, on a complaint filed in 1921, so that end dates from between 1921 and 1926."
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["14th Ave"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "id": "ot-san-jose",
+    "name": "High Street and San Jose Avenue",
+    "runs": [
+        {
+            "start": "Santa Clara Ave",
+            "along": ["High St", "San Jose Ave"],
+            "end": "Grand St",
+            "basis": {
+                "reasoning": "Parted on 27 December 2026 from ot-alameda, an id now retired. The 1911 map names High Street and San Jose Avenue on the line. It draws San Jose Avenue's line turning toward Santa Clara Avenue at the west end by a street it seems to name King Avenue, which was not made out, so the line is stopped at Grand Street. A Railroad Commission decision of 28 May 1924, which a research session read as OCR text, has one route over San Antonio Avenue and San Jose Avenue, and a stub around High Street and Santa Clara Avenue that met the Park Street line where Santa Clara Avenue and San Jose Avenue join. San Antonio Avenue is not drawn: the cross street by which the line reached it from San Jose Avenue, and where it met Webster Street, were not found."
+            },
+            "street basis": [
+                {
+                    "streets": ["High St"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/high-st", "railroad-commission-volumes/high-st"]
+                    }
+                },
+                {
+                    "streets": ["San Jose Ave"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/san-jose-ave", "railroad-commission-volumes/san-jose-ave"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "High Street and San Jose Avenue",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1893-08",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1893-08-opened"]
+                    }
+                }
+            }
+        }
+    ]
+}

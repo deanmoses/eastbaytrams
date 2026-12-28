@@ -1,0 +1,50 @@
+{
+    "id": "east-shore-and-suburban",
+    "name": "East Shore and Suburban",
+    "when": {
+        "to": {
+            "date": "1912",
+            "basis": {
+                "reasoning": "docs/research/line-dates-evidence.md has two days for the merger into the San Francisco-Oakland Terminal Railways: March 21, 1912, from the El Cerrito chronology, and April 2, 1912, from Hanson's history of 1958. Neither source's own words were copied, so no claim is named and only the year is held."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "East Shore and Suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The map shortens the name. The research writes it in full."
+            }
+        }
+    ],
+    "legal names": [
+        {
+            "name": "East Shore & Sub. Ry. Co.",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"]
+            }
+        }
+    ],
+    "successor": {
+        "company": "key-system",
+        "when": {
+            "on": {
+                "date": "1912"
+            }
+        },
+        "basis": {
+            "reasoning": "docs/research/line-dates-evidence.md has two days for the merger into the San Francisco-Oakland Terminal Railways: March 21, 1912, from the El Cerrito chronology, and April 2, 1912, from Hanson's history of 1958. Neither source's own words were copied, so no claim is named and only the year is held. That the merged company is the Key System under an earlier legal name is docs/domain-model.md's reading."
+        }
+    }
+}

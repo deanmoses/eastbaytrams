@@ -1,0 +1,67 @@
+{
+    "id": "ot-sixth-dwight",
+    "name": "Sixth Street and Dwight Way",
+    "runs": [
+        {
+            "start": "University Ave",
+            "along": ["6th St", "Dwight Way"],
+            "end": "College Ave",
+            "street basis": [
+                {
+                    "streets": ["6th St"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/6th-st"]
+                    }
+                },
+                {
+                    "streets": ["Dwight Way"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/dwight-way-unnamed"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "streets": ["6th St", "Dwight Way"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1909-02-25",
+                    "basis": {
+                        "claims": ["mshhig/1909-02-25-opened"],
+                        "reasoning": "Of: the whole line. 'New' in the Oakland Tribune of 14 March 1909, which on 21 February had the work held up by rain."
+                    }
+                }
+            }
+        },
+        {
+            "streets": ["6th St", "Dwight Way"],
+            "when": {
+                "to": {
+                    "date": "1938-02-01",
+                    "basis": {
+                        "claims": ["tundria-1932/1938-02-01-closed"],
+                        "reasoning": "Of: the whole line. A Railroad Commission decision of 10 January 1938 allows it, read as a snippet. The last day was not found in a source of the time."
+                    }
+                }
+            }
+        }
+    ]
+}

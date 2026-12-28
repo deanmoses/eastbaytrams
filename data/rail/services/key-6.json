@@ -1,0 +1,99 @@
+{
+    "id": "key-6",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "by 1905-11-11",
+            "basis": {
+                "claims": ["oakland-tribune/1905-11-11-college-avenue-car"],
+                "reasoning": "The earliest opening held for any street of the route: College Avenue. That the cars there were this service from then is not shown. The first mention of a College Avenue car. The franchise was sold in May 1905."
+            }
+        },
+        "to": {
+            "date": "1948-06-20",
+            "basis": {
+                "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                "reasoning": "The last part of the route to close: Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7. Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "6",
+            "name": "College",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-6"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-6"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "8th St",
+                    "along": [
+                        "Broadway",
+                        "College Ave",
+                        "Bancroft Way",
+                        "Fulton St",
+                        "Oxford St",
+                        "University Ave",
+                        "Martin Luther King Jr Way",
+                        "The Alameda",
+                        "Marin Ave",
+                        "Arlington Ave"
+                    ],
+                    "end": "Amherst Ave",
+                    "basis": {
+                        "claims": ["tundria-1932/route-6"],
+                        "reasoning": "Not drawn: the Thousand Oaks branch. The Kensington end at Amherst Avenue is read from the 1916 map."
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["Fulton St"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "streets": ["Marin Ave"],
+                            "basis": {
+                                "claims": ["terminal-railways-1916/marin-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "streets": ["Arlington Ave"],
+                            "basis": {
+                                "claims": ["terminal-railways-1916/arlington-ave"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

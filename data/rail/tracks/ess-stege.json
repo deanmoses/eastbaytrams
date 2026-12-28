@@ -1,0 +1,50 @@
+{
+    "id": "ess-stege",
+    "name": "East Shore and Suburban: East Shore Park",
+    "runs": [
+        {
+            "start": "San Pablo Ave",
+            "along": ["Potrero Ave"],
+            "end": "49th St",
+            "basis": {
+                "reasoning": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has a line opened on 1 April 1906 from San Pablo Avenue at Potrero Avenue west on Potrero Avenue to about 49th Street, a shuttle that ended when the Pullman line opened in 1909, and a spur built in spring 1916 south from Potrero Avenue beside 49th Street to East Shore Park, which is not drawn. The Oakland Tribune of 17 July 1905 has service on a Stege branch already; how the two relate was not found. Its closing was not found."
+            },
+            "street basis": [
+                {
+                    "streets": ["Potrero Ave"],
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/potrero-ave"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "east-shore-and-suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "Potrero Avenue to East Shore Park (Stege)",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1906-04-01",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1906-04-01-opened"]
+                    }
+                }
+            }
+        }
+    ]
+}

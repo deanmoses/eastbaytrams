@@ -1,0 +1,67 @@
+{
+    "id": "key-22",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1891",
+            "basis": {
+                "claims": ["localwiki/1891-opened"],
+                "reasoning": "The earliest opening held for any street of the route: Fruitvale Avenue. That the cars there were this service from then is not shown. 1882 by chicagorailfan."
+            }
+        },
+        "to": {
+            "date": "1937-03-01",
+            "basis": {
+                "claims": ["tundria-1932/1937-03-01-closed"],
+                "reasoning": "The last part of the route to close: the whole route. A Railroad Commission decision of 11 January 1937 allows it, read as a snippet. The last day was not found in a source of the time."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "22",
+            "name": "Fruitvale Av.",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-22"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-22"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "E 12th St",
+                    "along": ["Fruitvale Ave"],
+                    "end": "Macarthur Blvd",
+                    "basis": {
+                        "claims": ["tundria-1932/route-22"],
+                        "reasoning": "The list starts it at East 11th Street; a Railroad Commission decision of January 1937, read as a snippet, has East 10th Street, from about 31st Avenue."
+                    }
+                }
+            ]
+        }
+    ]
+}

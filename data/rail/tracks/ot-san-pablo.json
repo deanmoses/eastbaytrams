@@ -1,0 +1,84 @@
+{
+    "id": "ot-san-pablo",
+    "name": "San Pablo Avenue",
+    "runs": [
+        {
+            "start": "Central Ave",
+            "along": ["San Pablo Ave"],
+            "end": "downtown Oakland",
+            "street basis": [
+                {
+                    "streets": ["San Pablo Ave"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/san-pablo-ave"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "San Pablo Avenue, from Oakland to Emeryville",
+            "power": "cable",
+            "when": {
+                "from": {
+                    "date": "1886-11-19",
+                    "basis": {
+                        "claims": ["wikipedia/1886-11-19-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "part": "San Pablo Avenue, from Oakland to Emeryville",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1899",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1899-opened"],
+                        "reasoning": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled. Before that it was a cable line."
+                    }
+                }
+            }
+        },
+        {
+            "part": "north of Ashby Avenue",
+            "when": {
+                "to": {
+                    "date": "1933-11-07",
+                    "basis": {
+                        "claims": ["richmond-record-herald/1933-11-07-closed"],
+                        "reasoning": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."
+                    }
+                }
+            }
+        },
+        {
+            "part": "San Pablo Avenue south of Ashby Avenue",
+            "when": {
+                "to": {
+                    "date": "1948-11-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."
+                    }
+                }
+            }
+        }
+    ]
+}

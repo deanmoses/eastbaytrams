@@ -1,0 +1,66 @@
+{
+    "id": "key-31",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1892-12-21",
+            "basis": {
+                "claims": ["hanson-1959-03/1892-12-21-opened"],
+                "reasoning": "The earliest opening held for any street of the route: Alcatraz Avenue, from Telegraph Avenue to Lorin. That the cars there were this service from then is not shown."
+            }
+        },
+        "to": {
+            "date": "1946-09-30",
+            "basis": {
+                "claims": ["western-railroader-news/1946-10-lines-6-and-k"],
+                "reasoning": "The last part of the route to close: the whole route. As the K line."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "31",
+            "name": "Alcatraz Av.",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-31"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-31"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "Adeline St",
+                    "along": ["Alcatraz Ave", "College Ave", "Bancroft Way"],
+                    "end": "Telegraph Ave",
+                    "basis": {
+                        "claims": ["tundria-1932/route-31"]
+                    }
+                }
+            ]
+        }
+    ]
+}

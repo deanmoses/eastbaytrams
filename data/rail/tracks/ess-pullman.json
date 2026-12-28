@@ -1,0 +1,68 @@
+{
+    "id": "ess-pullman",
+    "name": "East Shore and Suburban: Pullman",
+    "runs": [
+        {
+            "start": "Macdonald Ave",
+            "along": ["23rd St", "Carlson Blvd", "Potrero Ave"],
+            "end": "San Pablo Ave",
+            "basis": {
+                "reasoning": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened on 10 April 1909 south from Macdonald Avenue on 23rd Street and Railroad Avenue, later Pullman Avenue and now Carlson Boulevard, to Potrero Avenue and Stege Junction, which it puts at San Pablo Avenue and Potrero Avenue. Its closing was not found. The 1911 map draws a line from the car barn by way of Pullman Avenue to San Pablo Avenue. A Railroad Commission decision of 19 October 1916, which a research session read as OCR text, names the same way in words: a line on Potrero Avenue, then Pullman Avenue, then \"Twenty-third avenue\", which is taken to be 23rd Street. By that decision this was the way trams went between San Pablo Avenue and Richmond once the cars on San Pablo Avenue north of Potrero Avenue were suspended that day."
+            },
+            "street basis": [
+                {
+                    "streets": ["23rd St"],
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/23rd-st", "railroad-commission-volumes/23rd-st-unnamed"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                },
+                {
+                    "streets": ["Carlson Blvd"],
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/carlson-blvd",
+                            "gibbs-hill-1911/carlson-blvd-unnamed",
+                            "railroad-commission-volumes/carlson-blvd"
+                        ],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                },
+                {
+                    "streets": ["Potrero Ave"],
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/potrero-ave", "railroad-commission-volumes/potrero-ave"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "east-shore-and-suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "the Pullman line by 23rd Street",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1909-04-10",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1909-04-10-opened"]
+                    }
+                }
+            }
+        }
+    ]
+}

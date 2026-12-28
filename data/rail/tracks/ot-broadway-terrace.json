@@ -1,0 +1,70 @@
+{
+    "id": "ot-broadway-terrace",
+    "name": "Broadway Terrace",
+    "runs": [
+        {
+            "start": "College Ave",
+            "along": ["Broadway", "Broadway Ter"],
+            "end": "Clarewood Dr",
+            "basis": {
+                "reasoning": "The 1916 map marks an end of track well up Broadway Terrace; where exactly was not made out, and the line is stopped at Clarewood Drive as a guess. A doubt not resolved: a Railroad Commission decision of 8 December 1915, which a research session read as OCR text, has two things here, a Broadway line that ended at Broadway Terrace, and a Rockridge line, a shuttle on \"Grand street\" from the meeting of Grand Street, Broadway and College Avenue to McAdam Street. Which of today's streets were Grand Street and McAdam Street was not found; this run may be the Rockridge line under today's names, if Grand Street is now part of Broadway Terrace, which is a guess. The same decision refused an extension along Broadway north-west of Broadway Terrace to Ocean View Drive, so Broadway had no track there in 1915. The runs are left as they were."
+            },
+            "street basis": [
+                {
+                    "streets": ["Broadway"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/broadway"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                },
+                {
+                    "streets": ["Broadway Ter"],
+                    "basis": {
+                        "claims": ["terminal-railways-1916/broadway-ter"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "Broadway Terrace",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1907",
+                    "basis": {
+                        "claims": ["chicagorailfan/1907-opened"],
+                        "reasoning": "A franchise was published on 24 December 1907."
+                    }
+                }
+            }
+        },
+        {
+            "streets": ["Broadway Ter"],
+            "when": {
+                "to": {
+                    "date": "1928-01-29",
+                    "basis": {
+                        "claims": ["chicagorailfan/1907-opened"],
+                        "reasoning": "Of: Broadway Terrace. The Railroad Commission's index for 1927-28 lists a 90-day suspension and then a closing of the 'Rockridge' line."
+                    }
+                }
+            }
+        }
+    ]
+}

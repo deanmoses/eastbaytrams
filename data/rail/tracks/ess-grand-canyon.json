@@ -1,0 +1,56 @@
+{
+    "id": "ess-grand-canyon",
+    "name": "East Shore and Suburban: Grand Canyon Park",
+    "runs": [
+        {
+            "start": "Macdonald Ave",
+            "along": ["San Pablo Ave", "McBryde Ave"],
+            "end": "Alvarado Park",
+            "basis": {
+                "reasoning": "Added on 27 December 2026 from the El Cerrito Historical Society's chronology, which gives the streets in words and was not checked against a map of the time. It has the line opened in June 1909 north on San Pablo Avenue from Macdonald Avenue and east on Park Avenue, now McBryde Avenue, to Grand Canyon Park, now Alvarado Park. The research has it cut back on 1 February 1928. The park end is a point put there by hand. A Railroad Commission decision of 23 December 1927, which a research session read as OCR text, gives the same streets in words: north along San Pablo Avenue from Macdonald Avenue to McBryde Avenue, then along McBryde Avenue to the city's north boundary and the end of track near Grand Canyon Park. The research has that decision give leave to close this part, to take effect 20 days later. No closing is entered here: the words of the leave were not copied out, and the chronology's day has no words either."
+            },
+            "street basis": [
+                {
+                    "streets": ["San Pablo Ave"],
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/san-pablo-ave", "railroad-commission-volumes/san-pablo-ave"]
+                    }
+                },
+                {
+                    "streets": ["McBryde Ave"],
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/mcbryde-ave", "railroad-commission-volumes/mcbryde-ave"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "east-shore-and-suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "Grand Canyon Park",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1909-06",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1909-06-opened"]
+                    }
+                }
+            }
+        }
+    ]
+}

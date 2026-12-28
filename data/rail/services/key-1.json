@@ -1,0 +1,92 @@
+{
+    "id": "key-1",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1886-11-19",
+            "basis": {
+                "claims": ["wikipedia/1886-11-19-opened"],
+                "reasoning": "The earliest opening held for any street of the route: San Pablo Avenue, from Oakland to Emeryville. That the cars there were this service from then is not shown."
+            }
+        },
+        "to": {
+            "date": "1948-11-27",
+            "basis": {
+                "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                "reasoning": "The last part of the route to close: East 14th Street in Oakland. Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "1",
+            "name": "Hayward - Richmond",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-1"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-1"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "Garrard Blvd",
+                    "along": ["Macdonald Ave", "San Pablo Ave"],
+                    "end": "downtown Oakland",
+                    "basis": {
+                        "claims": ["tundria-1932/route-1"],
+                        "reasoning": "Not drawn: the end at the San Rafael ferry, west of Garrard Boulevard. Assumed: Macdonald Avenue through Richmond, the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. East 14th Street is now International Boulevard in Oakland and Mission Boulevard in Hayward. The two halves were joined into one route on 1 October 1932, nine weeks before the list's date. A doubt not resolved: the list puts the route on San Pablo Avenue all the way to Macdonald Avenue, but the Railroad Commission's decisions, which a research session read as OCR text, have no cars on San Pablo Avenue between Potrero Avenue and Macdonald Avenue from 19 October 1916, with service suspended for five years and then for ten more from 31 December 1921, and the El Cerrito chronology has that stretch given up in 1918. The way to Richmond then was by Potrero Avenue, Carlson Boulevard and 23rd Street. Whether cars were back on San Pablo Avenue here by 1932 was not found, and the run is left as the list has it."
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["Macdonald Ave"],
+                            "basis": {
+                                "claims": ["tundria-1932/macdonald-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "start": "Jefferson St",
+                    "along": ["12th St", "Lake Merritt Blvd", "1st Ave", "International Blvd", "Mission Blvd"],
+                    "end": "A St",
+                    "basis": {
+                        "claims": ["tundria-1932/route-1"]
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["Lake Merritt Blvd", "1st Ave"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

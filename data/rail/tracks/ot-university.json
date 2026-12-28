@@ -1,0 +1,75 @@
+{
+    "id": "ot-university",
+    "name": "University Avenue",
+    "runs": [
+        {
+            "start": "Shattuck Ave",
+            "along": ["University Ave"],
+            "end": "University Avenue at Third Street",
+            "basis": {
+                "reasoning": "The 1916 map marks the end of track at Third Street."
+            },
+            "street basis": [
+                {
+                    "streets": ["University Ave"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/university-ave"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "University Avenue to West Berkeley",
+            "power": "horse",
+            "when": {
+                "from": {
+                    "date": "1891-05",
+                    "basis": {
+                        "claims": ["mshhig/1891-05-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "part": "University Avenue to West Berkeley",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1903-05-07",
+                    "basis": {
+                        "claims": ["oakland-tribune/1903-05-07-opened"],
+                        "reasoning": "Before that it was a horse line."
+                    }
+                }
+            }
+        },
+        {
+            "part": "University Avenue, from Oxford Street to Third Street",
+            "when": {
+                "to": {
+                    "date": "1937-02-01",
+                    "basis": {
+                        "claims": ["tundria-1932/1937-02-01-closed"],
+                        "reasoning": "A Railroad Commission decision of 4 January 1937 allows it between Grove and Third streets, read as a snippet. The last day was not found in a source of the time."
+                    }
+                }
+            }
+        }
+    ]
+}

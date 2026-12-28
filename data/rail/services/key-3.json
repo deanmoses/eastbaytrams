@@ -1,0 +1,85 @@
+{
+    "id": "key-3",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1891-05-12",
+            "basis": {
+                "claims": ["oakland-tribune/1891-05-14-three-days"],
+                "reasoning": "The earliest opening held for any street of the route: Grove Street and Shattuck Avenue, from Oakland to Berkeley. That the cars there were this service from then is not shown. By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."
+            }
+        },
+        "to": {
+            "date": "1948-11-27",
+            "basis": {
+                "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                "reasoning": "The last part of the route to close: Grove Street south of University Avenue. Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. Routes 3 and 5 were joined early in 1946 as the Telegraph and Grove line."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "3",
+            "name": "Grove & W 8th",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-3"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-3"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "7th St",
+                    "along": [
+                        "Pine St",
+                        "8th St",
+                        "Washington St",
+                        "14th St",
+                        "San Pablo Ave",
+                        "Martin Luther King Jr Way",
+                        "University Ave",
+                        "Oxford St",
+                        "Hearst Ave"
+                    ],
+                    "end": "Arch St",
+                    "basis": {
+                        "claims": ["tundria-1932/route-3"],
+                        "reasoning": "Not drawn: the end north of Hearst Avenue. The source puts it on Arch Street; the 1916 map shows track on Spruce Street, ending near Arch Street. Assumed: 14th Street between Washington Street and San Pablo Avenue. Two Railroad Commission decisions of December 1931 and December 1932, which could not be opened, are indexed as letting the company stop route 3 north of Hearst Avenue, so that end may have gone just before or just after the list's date."
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["14th St"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

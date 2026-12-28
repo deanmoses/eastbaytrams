@@ -1,6 +1,6 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there. The schemas
 // in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a work's rights are given in full, that every claim, company and source it names exists, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a work's rights are given in full, that every claim, company and source it names exists, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -62,8 +62,9 @@ const loaded = new Map<string, Map<string, Json>>();
 // A folder of records that FOLDERS does not name would never be checked. So a JSON file in a folder of data/ has to be
 // in one that it names, or be a schema.
 const known = [...Object.keys(FOLDERS), 'schemas'];
+const loose = new Set([path.join('rail', 'off-track.json')]);
 for (const file of filesUnder(DATA).filter((name) => name.includes(path.sep))) {
-    if (known.every((folder) => !file.startsWith(folder + path.sep))) {
+    if (!loose.has(file) && known.every((folder) => !file.startsWith(folder + path.sep))) {
         problems.push(`data/${file}: no schema is named for its folder in FOLDERS, in site/check-data.ts`);
     }
 }
@@ -96,6 +97,9 @@ const services = loaded.get('rail/services') ?? new Map<string, Json>();
 const sources = loaded.get('evidence/sources') ?? new Map<string, Json>();
 
 for (const [id, claim] of claims) {
+    if (claim['quote'] === undefined && claim['statement'] === undefined) {
+        problems.push(`claim ${id}: it has neither a quote nor a statement`);
+    }
     const { source } = claim;
     if (typeof source !== 'string') continue;
     if (!sources.has(source)) problems.push(`claim ${id}: no source ${source} in data/evidence/sources/`);
@@ -159,12 +163,24 @@ for (const [kind, all] of [
 
 const along = (record: Json): string[] => records(record['runs']).flatMap((run) => strings(run['along']));
 const rails = new Set([...tracks.values()].flatMap((track) => along(track)));
+// A routing on a street no track rides is refused, but for those data/rail/off-track.json lists with a reason. An
+// entry there that is no longer one is refused too, so the list cannot go stale.
+const listed = read(path.join(DATA, 'rail', 'off-track.json'));
+const accepted = new Set(
+    Object.entries(isRecord(listed) && isRecord(listed['accepted']) ? listed['accepted'] : {}).flatMap(
+        ([service, streets]) =>
+            isRecord(streets) ? Object.keys(streets).map((street) => `${service}: ${street}`) : [],
+    ),
+);
 for (const [id, service] of services) {
-    for (const street of records(service['routings']).flatMap((routing) => along(routing))) {
-        if (!rails.has(street))
+    for (const street of new Set(records(service['routings']).flatMap((routing) => along(routing)))) {
+        if (rails.has(street)) continue;
+        if (!accepted.delete(`${id}: ${street}`)) {
             problems.push(`service ${id}: a routing rides ${street}, which no track in data/rail/tracks/ has`);
+        }
     }
 }
+for (const entry of accepted) problems.push(`data/rail/off-track.json lists ${entry}, which is not off track`);
 
 for (const problem of problems) console.log(problem);
 const count = loaded.values().reduce((sum, all) => sum + all.size, 0);

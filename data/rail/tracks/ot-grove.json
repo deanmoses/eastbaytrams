@@ -1,0 +1,87 @@
+{
+    "id": "ot-grove",
+    "name": "Grove Street",
+    "runs": [
+        {
+            "start": "Hopkins St",
+            "along": ["Martin Luther King Jr Way"],
+            "end": "San Pablo Ave",
+            "basis": {
+                "reasoning": "Grove Street is today's Martin Luther King Jr Way."
+            },
+            "street basis": [
+                {
+                    "streets": ["Martin Luther King Jr Way"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/martin-luther-king-jr-way"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1891-05-12",
+                    "basis": {
+                        "claims": ["oakland-tribune/1891-05-14-three-days"],
+                        "reasoning": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."
+                    }
+                }
+            }
+        },
+        {
+            "part": "Grove Street north of University Avenue, and The Alameda",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1908-03-15",
+                    "basis": {
+                        "claims": ["oakland-tribune/1908-03-15-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "part": "Grove Street south of University Avenue",
+            "when": {
+                "to": {
+                    "date": "1948-11-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. Routes 3 and 5 were joined early in 1946 as the Telegraph and Grove line."
+                    }
+                }
+            }
+        },
+        {
+            "part": "Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7",
+            "when": {
+                "to": {
+                    "date": "1948-06-20",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                        "reasoning": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,106 @@
+{
+    "id": "ot-east-14th",
+    "name": "East 14th Street to Hayward",
+    "runs": [
+        {
+            "start": "29th Ave",
+            "along": ["International Blvd", "Mission Blvd"],
+            "end": "A St",
+            "basis": {
+                "reasoning": "The 1911 map names East 14th Street on the line as far as San Leandro and draws it on through Hayward. The end at A Street is the 1932 list's. The map also shows a branch to San Lorenzo, leaving the line between San Leandro and Hayward, and a short spur north from the car barn in Elmhurst; their streets were not made out, so neither is drawn."
+            },
+            "street basis": [
+                {
+                    "streets": ["International Blvd"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/international-blvd", "tundria-1932/international-blvd"]
+                    }
+                },
+                {
+                    "streets": ["Mission Blvd"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/mission-blvd-unnamed"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "streets": ["Mission Blvd"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1892-05-07",
+                    "basis": {
+                        "claims": ["hanson-1958/1892-05-07-opened"],
+                        "reasoning": "Of: East 14th Street, from Hayward to 13th Avenue in East Oakland."
+                    }
+                }
+            }
+        },
+        {
+            "part": "East 14th Street, from 13th Avenue into central Oakland",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1893-03-29",
+                    "basis": {
+                        "claims": ["hanson-1958/1893-03-29-opened"]
+                    }
+                }
+            }
+        },
+        {
+            "streets": ["Mission Blvd"],
+            "when": {
+                "to": {
+                    "date": "1935-03-10",
+                    "basis": {
+                        "claims": ["east-bay-labor-journal/1935-03-10-closed"],
+                        "reasoning": "Of: San Leandro to Hayward. Buses began that Sunday. Read as a search snippet."
+                    }
+                }
+            }
+        },
+        {
+            "part": "East 14th Street in San Leandro, back to 105th Avenue",
+            "when": {
+                "to": {
+                    "date": "1937-02-01",
+                    "basis": {
+                        "claims": ["hanson-1958/1937-02-01-closed"],
+                        "reasoning": "Cut back to Durant Avenue in 1936 first. A Railroad Commission decision of 18 January 1937 allows it, read as a snippet."
+                    }
+                }
+            }
+        },
+        {
+            "part": "East 14th Street in Oakland",
+            "when": {
+                "to": {
+                    "date": "1948-11-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. A later history gives the last car on route 1 at 8:06 pm on the 27th."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,63 @@
+{
+    "id": "ess-san-pablo",
+    "name": "East Shore and Suburban: San Pablo Avenue",
+    "runs": [
+        {
+            "start": "Central Ave",
+            "along": ["San Pablo Ave"],
+            "end": "Church Ln",
+            "basis": {
+                "reasoning": "The East Shore and Suburban Railway, which the 1911 map draws in its own color. The map names San Pablo Avenue on the line. The north end, in the town of San Pablo, is a guess at where the map's line stops. Between Potrero Avenue and Macdonald Avenue the rails carried no cars from 19 October 1916, by the Railroad Commission's decisions, which a research session read as OCR text: the track there was single, 4,435 feet from Richmond's south boundary to Potrero Avenue; service was suspended for five years from that day and for ten more from 31 December 1921; the company asked in 1916 to lift the rails, and on 15 February 1917 had leave to take up 57.5 feet where the Santa Fe's tracks cross. The El Cerrito chronology has the stretch given up in 1918. The run is left as it was, since the rails were there about 1916; whether they were ever lifted was not found."
+            },
+            "street basis": [
+                {
+                    "streets": ["San Pablo Ave"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/san-pablo-ave", "railroad-commission-volumes/san-pablo-ave"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "east-shore-and-suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "Macdonald Avenue east of the depot and San Pablo Avenue to the county line",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1905",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1905-opened"],
+                        "reasoning": "October 1905 by this source; 29 April 1905 by Wikipedia, citing a newspaper that was not seen."
+                    }
+                }
+            }
+        },
+        {
+            "part": "north of Ashby Avenue",
+            "when": {
+                "to": {
+                    "date": "1933-11-07",
+                    "basis": {
+                        "claims": ["richmond-record-herald/1933-11-07-closed"],
+                        "reasoning": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."
+                    }
+                }
+            }
+        }
+    ]
+}

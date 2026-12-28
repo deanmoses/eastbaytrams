@@ -1,0 +1,66 @@
+{
+    "id": "key-24",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1909-02-25",
+            "basis": {
+                "claims": ["mshhig/1909-02-25-opened"],
+                "reasoning": "The earliest opening held for any street of the route: the whole route. That the cars there were this service from then is not shown. 'New' in the Oakland Tribune of 14 March 1909, which on 21 February had the work held up by rain."
+            }
+        },
+        "to": {
+            "date": "1938-02-01",
+            "basis": {
+                "claims": ["tundria-1932/1938-02-01-closed"],
+                "reasoning": "The last part of the route to close: the whole route. A Railroad Commission decision of 10 January 1938 allows it, read as a snippet. The last day was not found in a source of the time."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "24",
+            "name": "Dwight Way",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-24"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-24"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "University Ave",
+                    "along": ["6th St", "Dwight Way"],
+                    "end": "College Ave",
+                    "basis": {
+                        "claims": ["tundria-1932/route-24"]
+                    }
+                }
+            ]
+        }
+    ]
+}

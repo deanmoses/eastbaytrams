@@ -1,0 +1,64 @@
+{
+    "id": "ess-23rd",
+    "name": "East Shore and Suburban: 23rd Street",
+    "runs": [
+        {
+            "start": "Macdonald Ave",
+            "along": ["23rd St"],
+            "end": "Rheem Ave",
+            "basis": {
+                "reasoning": "The 1911 map draws a line north from Macdonald Avenue along a road it names Road No. 14, to the town of San Pablo. It is taken to be 23rd Street. Where it ended was not made out."
+            },
+            "street basis": [
+                {
+                    "streets": ["23rd St"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/23rd-st-unnamed"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "east-shore-and-suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "streets": ["23rd St"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1906-02",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1906-02-opened"],
+                        "reasoning": "Of: the whole line."
+                    }
+                }
+            }
+        },
+        {
+            "streets": ["23rd St"],
+            "when": {
+                "to": {
+                    "date": "1932-08-01",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1932-08-01-closed"],
+                        "reasoning": "Of: the whole line."
+                    }
+                }
+            }
+        }
+    ]
+}

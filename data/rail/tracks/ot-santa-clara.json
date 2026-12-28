@@ -1,0 +1,96 @@
+{
+    "id": "ot-santa-clara",
+    "name": "Webster Street and Santa Clara Avenue",
+    "runs": [
+        {
+            "start": "Atlantic Ave",
+            "along": ["Webster St", "Santa Clara Ave"],
+            "end": "High St",
+            "basis": {
+                "reasoning": "Until 27 December 2026 this and the San Jose Avenue line were one line, ot-alameda, an id now retired; they were parted when the route pages session asked for ids a page could rest on. The 1911 map names Webster Street and Santa Clara Avenue on the line. It draws the line running further down Webster Street and coming back to Santa Clara Avenue by another street, which was not made out. Webster Street on the Oakland side, lettered on both the 1911 and 1916 maps, was added on 27 December 2026 after the second reading found it; its north end downtown is not clear and is put at 8th Street. The bridge over the estuary itself is not drawn. That the line ended at High Street, where the San Jose Avenue line is drawn from, is an assumption. Webster Street from Santa Clara Avenue to Central Avenue was added on 27 December 2026 from a Railroad Commission decision of 15 December 1915, which a research session read as OCR text: it counts the houses between Buena Vista Avenue and Central Avenue as served by the company's tram line on Webster Street, so the line ran at least that far; the extent is inferred, and how the cars went on from Central Avenue is not known. The same decision has no tram west of Webster Street in Alameda in 1915. A decision of 1928 has the Santa Clara Avenue cars still crossing the estuary on the Webster Street bridge, and the company asking to give up the bridge and Webster Street for a bus through the new tube."
+            },
+            "street basis": [
+                {
+                    "streets": ["Webster St"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/webster-st", "railroad-commission-volumes/webster-st"]
+                    }
+                },
+                {
+                    "streets": ["Santa Clara Ave"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/santa-clara-ave", "railroad-commission-volumes/santa-clara-ave"]
+                    }
+                }
+            ]
+        },
+        {
+            "start": "Santa Clara Ave",
+            "along": ["Webster St"],
+            "end": "Central Ave",
+            "street basis": [
+                {
+                    "streets": ["Webster St"],
+                    "basis": {
+                        "claims": ["railroad-commission-volumes/webster-st", "gibbs-hill-1911/webster-st"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                }
+            ]
+        },
+        {
+            "start": "8th St",
+            "along": ["Webster St"],
+            "end": "the Webster Street bridge",
+            "street basis": [
+                {
+                    "streets": ["Webster St"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/webster-st", "terminal-railways-1916/webster-st"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "streets": ["Santa Clara Ave", "Webster St"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1893-05-07",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1893-05-07-opened"],
+                        "reasoning": "Of: Santa Clara Avenue and Webster Street."
+                    }
+                }
+            }
+        },
+        {
+            "streets": ["Santa Clara Ave", "Webster St"],
+            "when": {
+                "to": {
+                    "date": "1928-10-30",
+                    "basis": {
+                        "claims": ["chicagorailfan/1928-10-30-closed"],
+                        "reasoning": "Of: Santa Clara Avenue and Webster Street. Wikipedia has the same day, citing a book that was not seen."
+                    }
+                }
+            }
+        }
+    ]
+}

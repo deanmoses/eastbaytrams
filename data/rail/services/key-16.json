@@ -1,0 +1,75 @@
+{
+    "id": "key-16",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1888",
+            "basis": {
+                "claims": ["wikipedia/1888-opened"],
+                "reasoning": "The earliest opening held for any street of the route: the whole route. That the cars there were this service from then is not shown. 19 May 1888 by this source; August 1888 by Oakland LocalWiki."
+            }
+        },
+        "to": {
+            "date": "1936-04-01",
+            "basis": {
+                "claims": ["hanson-1954/1936-04-01-closed"],
+                "reasoning": "The last part of the route to close: the whole route. A Railroad Commission decision of 2 March 1936 allows it, read as a snippet."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "16",
+            "name": "Leona Heights",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-16"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-16"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "E 18th St",
+                    "along": ["14th Ave", "International Blvd", "High St"],
+                    "end": "Macarthur Blvd",
+                    "basis": {
+                        "claims": ["tundria-1932/route-16"],
+                        "reasoning": "Not drawn: from MacArthur Boulevard up to Leona Heights, whose streets are not known. Runs with route 14 from 12th and Poplar to 14th Avenue."
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["International Blvd"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

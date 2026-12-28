@@ -1,0 +1,66 @@
+{
+    "id": "key-27",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1876",
+            "basis": {
+                "claims": ["history-of-piedmont/1876-opened"],
+                "reasoning": "The earliest opening held for any street of the route: Piedmont Avenue. That the cars there were this service from then is not shown. 1879 by other sources."
+            }
+        },
+        "to": {
+            "date": "after 1937-10-11",
+            "basis": {
+                "claims": ["railroad-commission/1937-10-11-closed"],
+                "reasoning": "The last part of the route to close: the whole route. The company applied to close the line on 11 September 1937 and was allowed on 11 October, in decision 30213, read as a snippet. The last day was not found. The 1932 list's 31 March 1937 is wrong against this."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "27",
+            "name": "Cemetery",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-27"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-27"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "Pleasant Valley Ave",
+                    "along": ["Piedmont Ave"],
+                    "end": "Piedmont Avenue's north end",
+                    "basis": {
+                        "claims": ["tundria-1932/route-27"]
+                    }
+                }
+            ]
+        }
+    ]
+}

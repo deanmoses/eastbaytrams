@@ -1,0 +1,63 @@
+{
+    "id": "ot-spruce",
+    "name": "Spruce Street",
+    "runs": [
+        {
+            "start": "Hearst Ave",
+            "along": ["Oxford St", "Rose St", "Spruce St"],
+            "end": "Arch St",
+            "basis": {
+                "reasoning": "The 1916 map marks the end of track where Arch Street meets Spruce. It draws track on Oxford Street north from Hearst Avenue, lettered, and on Spruce Street, lettered, from the end of track south to about Cedar Street, the two side by side for some three blocks. The cross street that joins them could not be made out: Rose Street is where the Oxford Street track starts, and is the second reading's choice too. Until 27 December 2026 this line was drawn on Spruce Street all the way from Hearst Avenue, which the map does not show."
+            },
+            "street basis": [
+                {
+                    "streets": ["Oxford St"],
+                    "basis": {
+                        "claims": ["terminal-railways-1916/oxford-st"]
+                    }
+                },
+                {
+                    "streets": ["Rose St"],
+                    "basis": {
+                        "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                    }
+                },
+                {
+                    "streets": ["Spruce St"],
+                    "basis": {
+                        "claims": ["terminal-railways-1916/spruce-st"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "Oxford Street and the Spruce Street loop",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "about 1900-06",
+                    "basis": {
+                        "claims": ["hanson-1959-03/oxford-and-spruce-loop"],
+                        "reasoning": "June or July 1900. No source of the time confirms it."
+                    }
+                }
+            }
+        }
+    ]
+}

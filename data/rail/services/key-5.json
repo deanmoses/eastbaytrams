@@ -1,0 +1,74 @@
+{
+    "id": "key-5",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1869",
+            "basis": {
+                "claims": ["wikipedia/oakland-railroad-service-began"],
+                "reasoning": "The earliest opening held for any street of the route: Telegraph Avenue, to 36th Street. That the cars there were this service from then is not shown. To Temescal Creek in 1870 and the university in 1873."
+            }
+        },
+        "to": {
+            "date": "1948-11-27",
+            "basis": {
+                "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                "reasoning": "The last part of the route to close: Telegraph Avenue. Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "5",
+            "name": "Telegraph",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-5"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-5"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "2nd St",
+                    "along": ["Broadway", "Telegraph Ave", "Bancroft Way", "Fulton St", "Oxford St", "University Ave"],
+                    "end": "University Avenue at Third Street",
+                    "basis": {
+                        "claims": ["tundria-1932/route-5"]
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["Fulton St"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

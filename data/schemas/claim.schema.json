@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "claim.schema.json",
     "title": "Claim",
-    "description": "What one source says about one thing. It holds nothing of ours but the plain statement of what the source says: what we conclude from it is on the service, track or company that cites it. Its `source` is the source's id in the register of sources, and is the first part of the claim's id.",
+    "description": "What one source says about one thing. It holds nothing of ours but the plain statement of what the source says: what we conclude from it is on the service, track or company that cites it. It has a `quote`, a `statement` or both. Its `source` is the source's id, and is the first part of the claim's id.",
     "type": "object",
     "properties": {
         "id": {
@@ -31,7 +31,7 @@
             "minLength": 1
         },
         "statement": {
-            "description": "What the source says, in our plain words, and no more than it says.",
+            "description": "What the source says, in our plain words, and no more than it says. Needed where there is no quote, as for a line drawn on a map. Left out where the quote says it plainly enough, or where nobody has yet put it in plain words.",
             "type": "string",
             "minLength": 1
         },
@@ -50,6 +50,6 @@
             "minLength": 1
         }
     },
-    "required": ["id", "source", "url", "statement"],
+    "required": ["id", "source", "url"],
     "additionalProperties": false
 }

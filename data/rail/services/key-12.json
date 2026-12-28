@@ -1,0 +1,84 @@
+{
+    "id": "key-12",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1881",
+            "basis": {
+                "claims": ["history-of-piedmont/1878-opened"],
+                "reasoning": "The earliest opening held for any street of the route: Market Street, 24th Street, Adeline Street and Hollis Street. That the cars there were this service from then is not shown. On to Park Avenue in Emeryville in 1886."
+            }
+        },
+        "to": {
+            "date": "1948-06",
+            "basis": {
+                "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                "reasoning": "The last part of the route to close: Grand Avenue. The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "12",
+            "name": "Grand & Hollis",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-12"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-12"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "Yerba Buena Avenue at Hollis Street",
+                    "along": [
+                        "Yerba Buena Ave",
+                        "Adeline St",
+                        "24th St",
+                        "Market St",
+                        "14th St",
+                        "Webster St",
+                        "Grand Ave"
+                    ],
+                    "end": "Harrison St",
+                    "basis": {
+                        "claims": ["tundria-1932/route-12"],
+                        "reasoning": "Not drawn: the end on Oakland Avenue, with route 11."
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["Yerba Buena Ave"],
+                            "basis": {
+                                "claims": ["tundria-1932/yerba-buena-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

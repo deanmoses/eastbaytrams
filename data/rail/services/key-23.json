@@ -1,0 +1,66 @@
+{
+    "id": "key-23",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1893",
+            "basis": {
+                "claims": ["chicagorailfan/1893-opened-2"],
+                "reasoning": "The earliest opening held for any street of the route: 23rd Avenue. That the cars there were this service from then is not shown."
+            }
+        },
+        "to": {
+            "date": "1933-06-21",
+            "basis": {
+                "claims": ["tundria-1932/1933-06-21-closed"],
+                "reasoning": "The last part of the route to close: 23rd Avenue north of East 14th Street. The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "23",
+            "name": "23rd Av.",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-23"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-23"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "International Blvd",
+                    "along": ["23rd Ave"],
+                    "end": "E 27th St",
+                    "basis": {
+                        "claims": ["tundria-1932/route-23"]
+                    }
+                }
+            ]
+        }
+    ]
+}

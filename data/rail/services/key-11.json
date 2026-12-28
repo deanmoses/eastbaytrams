@@ -1,0 +1,75 @@
+{
+    "id": "key-11",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1890-08-01",
+            "basis": {
+                "claims": ["localwiki/1890-08-01-opened"],
+                "reasoning": "The earliest opening held for any street of the route: Oakland Avenue. That the cars there were this service from then is not shown. 17 or 20 August 1890 by other sources."
+            }
+        },
+        "to": {
+            "date": "1948-06",
+            "basis": {
+                "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                "reasoning": "The last part of the route to close: Oakland Avenue and Linda Avenue. The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "11",
+            "name": "Oakland & 38th",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-11"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-11"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "Broadway",
+                    "along": ["24th St", "Harrison St", "Oakland Ave"],
+                    "end": "Monte Vista Ave",
+                    "basis": {
+                        "claims": ["tundria-1932/route-11"],
+                        "reasoning": "Not drawn: the end from Oakland Avenue to Piedmont Avenue at Rio Vista, whose streets are not known."
+                    }
+                },
+                {
+                    "start": "Macarthur Blvd",
+                    "along": ["38th Ave"],
+                    "end": "International Blvd",
+                    "basis": {
+                        "claims": ["tundria-1932/route-11"]
+                    }
+                }
+            ]
+        }
+    ]
+}

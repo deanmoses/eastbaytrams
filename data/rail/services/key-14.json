@@ -1,0 +1,85 @@
+{
+    "id": "key-14",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1892-11-01",
+            "basis": {
+                "claims": ["hanson-1959-03/1892-11-01-opened"],
+                "reasoning": "The earliest opening held for any street of the route: East 18th Street to 14th Avenue. That the cars there were this service from then is not shown."
+            }
+        },
+        "to": {
+            "date": "1948-03-27",
+            "basis": {
+                "claims": ["western-railroader-news/1948-03-27-closed"],
+                "reasoning": "The last part of the route to close: the whole route. The last cars ran that Saturday evening. The 1932 list's 26 September 1943 for the part east of 13th and Jefferson streets is wrong against this."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "14",
+            "name": "E 18th & W 16th",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-14"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-14"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "16th St",
+                    "along": [
+                        "Wood St",
+                        "12th St",
+                        "Lake Merritt Blvd",
+                        "1st Ave",
+                        "E 18th St",
+                        "14th Ave",
+                        "E 21st St",
+                        "25th Ave",
+                        "26th Ave",
+                        "E 27th St"
+                    ],
+                    "end": "Fruitvale Ave",
+                    "basis": {
+                        "claims": ["tundria-1932/route-14"]
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["Lake Merritt Blvd"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

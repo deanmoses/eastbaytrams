@@ -1,0 +1,67 @@
+{
+    "id": "key-17",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1896-12",
+            "basis": {
+                "claims": ["hanson-1959-03/1896-12-opened"],
+                "reasoning": "The earliest opening held for any street of the route: 8th Avenue. That the cars there were this service from then is not shown. 1895 by chicagorailfan."
+            }
+        },
+        "to": {
+            "date": "1933-06-21",
+            "basis": {
+                "claims": ["tundria-1932/1933-06-21-closed"],
+                "reasoning": "The last part of the route to close: 8th Avenue. The Railroad Commission allowed it on 12 June 1933, in decision 26059. The last day was not found in a source of the time."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "17",
+            "name": "8th Av.",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-17"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-17"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "E 18th St",
+                    "along": ["8th Ave", "E 28th St"],
+                    "end": "13th Ave",
+                    "basis": {
+                        "claims": ["tundria-1932/route-17"],
+                        "reasoning": "Runs with route 14 from downtown to 8th Avenue. The list marks it peak hours only. By a Railroad Commission decision of June 1933 the base route, from East 28th Street and 13th Avenue to East 18th Street, ran all day, and only the through trips downtown ran at peak hours."
+                    }
+                }
+            ]
+        }
+    ]
+}
