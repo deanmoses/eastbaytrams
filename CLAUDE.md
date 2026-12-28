@@ -12,7 +12,7 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 - `style/` — the campaign colors as design tokens
 - `fonts/northbrae/` — the campaign typeface, Northbrae
 - `models/tram_car/` — the tram: paint definitions, front and side drawings and a 3D viewer. Draw the tram from these everywhere, so the car is the same in every piece
-- `maps/network/` — maps of the old tram network, drawn by a script from lists of routes: the whole network of 1932, and Berkeley and Oakland about 1916. First cuts, not yet on the website
+- `maps/network/` — the old tram network as data, traced by a script from lists of routes: the routes of 1932, and the track of about 1916 with the trains. The website's map component draws it. First readings, on development pages only
 - `maps/buses/` — which of today's bus routes, AC Transit's and the Emery Go-Round's, run along the streets of each old line, worked out by a script from the operators' timetable feeds and written to `overlaps.json`. The website's route pages read it
 - `maps/shoreline/` — the bay shore of the tram era as data, built by a script from government surveys: the water, the ferry piers and the track on them, for 1931 and 1920. Not yet used by the maps in `maps/network/`, which still draw today's shore
 - `maps/base/` — today's East Bay as data, for a faint base under the old lines: the streets, classed as freeway, major or minor, and a few landmarks, built by a script from the Census Bureau's files. The website's map draws it on a development page

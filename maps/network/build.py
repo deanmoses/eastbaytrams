@@ -1,16 +1,11 @@
-"""Trace the old tram network along the streets, write it as geometry and draw the pictures.
+"""Trace the old tram network along the streets and write it as geometry.
 
     python build.py
 
-Reads network.json (the lines, as lists of street names), sources.json, a
-labels file for each picture (its lettering, title plate and frame),
-data/streets.json and data/water.json (the base data that fetch.py extracts)
-and the colors in style/colors.tokens.json. Writes the GeoJSON files in data/
-and the SVG pictures, and prints any run it could not trace.
-
-Needs fonttools, to turn the lettering into outlines of the Northbrae
-typeface: an SVG shown as a picture cannot load the page's fonts. See
-requirements.txt.
+Reads network.json (the lines, as lists of street names), sources.json and
+data/streets.json and data/towns.json (the base data that fetch.py extracts).
+Writes the GeoJSON files in data/, and prints any run it could not trace.
+Standard library only. The website's map component draws the files.
 """
 
 import heapq
@@ -20,27 +15,9 @@ import math
 import re
 from pathlib import Path
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
-
 HERE = Path(__file__).parent
-ROOT = HERE.parent.parent
-TOKENS = json.loads((ROOT / "style" / "colors.tokens.json").read_text())
-FONTS = ROOT / "fonts" / "northbrae" / "fonts"
-
-# The pictures to draw, each from its own file of lettering. That file also names the layer of network.json
-# the picture is drawn from, the part of the world it shows and the file it is written to.
-PICTURES = ["labels.json", "labels-1916.json"]
 # Two streets with no junction in common still count as meeting if they come this close, in metres.
 NEAR = 170
-# Water with one of these in its name is left out: the reservoirs and lakes in the hills, which only clutter.
-# "Lk Merritt" stays.
-INLAND = ("Reservoir", "Chabot", "Don Castro", "Crk")
-# The end of a line gets a dot only if no other line comes this close, in metres.
-CLEAR = 45
-# A street's name is set this far off its line, in px. A negative lift in labels.json sets it on the other side.
-LIFT = 7
 # Two pieces of one street are joined across a gap up to this long, in metres.
 GAP = 420
 # A divided street: two stretches of one street that run side by side between these distances apart, in metres,
@@ -64,8 +41,6 @@ KINK, JOG = 40, 10
 M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
 M_SQUASH = math.cos(math.radians(37.8))
-# How strongly a town's name is inked when it lies under the lines.
-UNDER = 0.2
 # How a street in a run is known: read off a source, inferred from a source that shows a line there
 # without naming the street, or guessed to join two known stretches.
 BASES = ("read", "inferred", "guessed")
@@ -108,8 +83,6 @@ TOWN_STEP = 10
 # A piece of a line shorter than this many metres, with more of the line on both sides of it, is counted with the
 # piece before it. A street that runs along a city limit would otherwise be cut wherever the two drawings of it cross.
 SLIVER = 100
-# Set for each picture by frame().
-FRAME = WIDTH = HEIGHT = SQUASH = SCALE = None
 
 
 def cited_as(source, sources):
@@ -118,35 +91,6 @@ def cited_as(source, sources):
         return {}
     shows = sources[source].get("shows")
     return {"source": source, **({"shows": shows} if shows else {})}
-
-
-def frame(box, width):
-    """Set the part of the world a picture shows, as west, south, east, north, and its width in px."""
-    global FRAME, WIDTH, HEIGHT, SQUASH, SCALE
-    FRAME, WIDTH = tuple(box), width
-    SQUASH = math.cos(math.radians((box[1] + box[3]) / 2))  # a degree of longitude is shorter than one of latitude
-    SCALE = width / ((box[2] - box[0]) * SQUASH)  # px per degree of latitude
-    HEIGHT = round((box[3] - box[1]) * SCALE)
-
-
-def color(path):
-    node = TOKENS
-    for key in path.split("."):
-        node = node[key]
-    return node["$value"]["hex"]
-
-
-PAPER = color("color.lettering.paper")
-WATER = color("color.livery.bay-teal")
-LINE = color("color.lettering.brick-square")
-INK = color("color.lettering.letter-green")
-ON_WATER = color("color.livery.car-cream")
-BAND = color("color.lettering.border-gold")
-
-
-def xy(point):
-    lon, lat = point
-    return ((lon - FRAME[0]) * SQUASH * SCALE, (FRAME[3] - lat) * SCALE)
 
 
 def metres(a, b):
@@ -890,77 +834,6 @@ def combined(network, traced):
     return lines, len(features) - lines
 
 
-# ---------------------------------------------------------------------------
-# Lettering
-
-
-class Lettering:
-    def __init__(self):
-        self.fonts = {}
-
-    def path(self, text, style, size, x, y, angle=0, spacing=0, anchor="middle"):
-        """The outlines of a line of text as SVG path data. Spacing is extra space between letters, in em."""
-        if style not in self.fonts:
-            font = TTFont(FONTS / f"Northbrae-{style}.otf")
-            self.fonts[style] = (font.getGlyphSet(), font.getBestCmap(), font["head"].unitsPerEm)
-        glyphs, cmap, em = self.fonts[style]
-        names = [cmap[ord(ch)] for ch in text]
-        k = size / em
-        width = sum(glyphs[n].width for n in names) * k + spacing * size * (len(names) - 1)
-        start = {"start": 0, "middle": -width / 2, "end": -width}[anchor]
-        cos, sin = math.cos(math.radians(angle)), math.sin(math.radians(angle))
-        pen = SVGPathPen(glyphs, lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
-        for name in names:
-            # Font units have y up and SVG has y down. Turn by the angle, then move to the place.
-            glyphs[name].draw(
-                TransformPen(pen, (k * cos, k * sin, k * sin, -k * cos, x + start * cos, y + start * sin))
-            )
-            start += glyphs[name].width * k + spacing * size
-        return pen.getCommands()
-
-
-# ---------------------------------------------------------------------------
-# The drawing
-
-
-def off_line(point, points):
-    """How far a point is from a line, in metres."""
-    px, py = point[0] * M_SQUASH, point[1]
-    best = math.inf
-    for (ax, ay), (bx, by) in itertools.pairwise(points):
-        ax, bx = ax * M_SQUASH, bx * M_SQUASH
-        dx, dy = bx - ax, by - ay
-        along = ((px - ax) * dx + (py - ay) * dy) / ((dx * dx + dy * dy) or 1e-18)
-        along = min(1, max(0, along))
-        best = min(best, math.hypot(px - ax - along * dx, py - ay - along * dy))
-    return best * M_PER_DEG
-
-
-def beside(street, point, streets):
-    """The slope of a street where it passes nearest a point, in degrees clockwise.
-
-    Kept between -90 and 90 so text reads upright.
-    """
-    best = (math.inf, 0)
-    for links in streets.links[street].values():
-        for _, _, points in links:
-            for a, b in itertools.pairwise(points):
-                d = off_line(point, [a, b])
-                if d < best[0]:
-                    (ax, ay), (bx, by) = xy(a), xy(b)
-                    best = (d, math.degrees(math.atan2(by - ay, bx - ax)))
-    angle = best[1]
-    if angle > 90:
-        angle -= 180
-    if angle <= -90:
-        angle += 180
-    return angle
-
-
-def line_data(points):
-    return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in map(xy, points))
-
-
 def unsupported(routes):
     """What is wrong with the evidence in a routes file, as a list of messages.
 
@@ -1013,133 +886,6 @@ def unsupported(routes):
     return wrong
 
 
-# How each kind of line is drawn, in the order they are laid down.
-STROKES = {
-    "sp": f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
-    "key": f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-dasharray="9 5"',
-    "tram": f'stroke="{LINE}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
-}
-
-
-def letter(label, lettering, streets, extra=""):
-    """One piece of lettering from a labels file, as an SVG path."""
-    x, y = label["px"] if "px" in label else xy(label["at"])
-    angle = label.get("angle", 0)
-    if "beside" in label:
-        # Set along the street, with the foot of the letters a little clear of the line.
-        angle = beside(label["beside"], label["at"], streets)
-        lift = label.get("lift", LIFT)
-        x += lift * math.sin(math.radians(angle))
-        y -= lift * math.cos(math.radians(angle))
-    d = lettering.path(
-        label["text"],
-        label.get("style", "Regular"),
-        label["size"],
-        x,
-        y,
-        angle,
-        label.get("spacing", 0),
-        label.get("anchor", "middle"),
-    )
-    inks = {"ink": INK, "water": ON_WATER, "line": LINE}
-    if label.get("halo"):
-        extra += f' stroke="{PAPER}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"'
-    return f'<path fill="{inks[label.get("ink", "ink")]}"{extra} d="{d}"/>'
-
-
-def draw(picture, traced, streets):
-    labels = json.loads((HERE / picture).read_text())
-    routes, failed = traced[labels["layer"]]
-    frame(labels["frame"], labels["width"])
-    water = json.loads((HERE / "data" / "water.json").read_text())
-    lettering = Lettering()
-
-    lines, ends, kinds = [], [], []
-    for route in routes["lines"]:
-        for run, legs in route["traced"]:
-            run = run["streets"]
-            points = joined(legs)
-            lines.append(points)
-            kinds.append(route.get("kind", "tram"))
-            # An end gets a dot unless the route goes on from there, off this map or along a part not yet drawn.
-            ends += [
-                (len(lines) - 1, point)
-                for point, name in ((points[0], run[0]), (points[-1], run[-1]))
-                if name not in route.get("goes on at", [])
-            ]
-
-    out = [
-        (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" '
-            f'role="img" aria-label="{labels["alt"]}">'
-        ),
-        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="{PAPER}"/>',
-    ]
-    shapes = []
-    for body in water:
-        if any(word in body["name"] for word in INLAND):
-            continue
-        rings = [r for r in body["rings"]]
-        box = [xy(p) for r in rings for p in r]
-        if max(x for x, _ in box) < 0 or min(x for x, _ in box) > WIDTH:
-            continue
-        if max(y for _, y in box) < 0 or min(y for _, y in box) > HEIGHT:
-            continue
-        shapes.append("".join(line_data(r) + "Z" for r in rings))
-    # The thin edge in the same color closes the hairline seams between neighboring bodies of water.
-    out.append(f'<path fill="{WATER}" stroke="{WATER}" stroke-width="1.5" fill-rule="evenodd" d="{"".join(shapes)}"/>')
-
-    # Lettering marked "under" lies beneath the lines, inked lightly: the town names of a close picture.
-    for label in labels["labels"]:
-        if label.get("under"):
-            out.append(letter(label, lettering, streets, f' fill-opacity="{UNDER}"'))
-
-    # The lines: a paper edge underneath, so a line stays clear where it runs beside the water.
-    # Trains go under the trams, in the ink color: the Southern Pacific's solid, the Key Route's dashed.
-    d = "".join(line_data(points) for points in lines)
-    out.append(
-        f'<path fill="none" stroke="{PAPER}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>'
-    )
-    for kind, stroke in STROKES.items():
-        d = "".join(line_data(points) for points, k in zip(lines, kinds) if k == kind)
-        if d:
-            out.append(f'<path fill="none" {stroke} d="{d}"/>')
-
-    # A dot at each end of a line, unless another line passes through the spot.
-    dots = set()
-    for own, p in ends:
-        if all(i == own or off_line(p, points) > CLEAR for i, points in enumerate(lines)):
-            dots.add(tuple(round(v, 1) for v in xy(p)))
-    for x, y in sorted(dots):
-        out.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{PAPER}" stroke="{LINE}" stroke-width="3"/>')
-
-    plate = labels["plate"]
-    out.append(
-        f'<rect x="{plate["x"]}" y="{plate["y"]}" width="{plate["w"]}" height="{plate["h"]}" rx="4" '
-        f'fill="{PAPER}" stroke="{INK}" stroke-width="2"/>'
-    )
-    for key in labels.get("key", []):
-        x, y = key["px"]
-        out.append(f'<path fill="none" {STROKES[key["kind"]]} d="M{x} {y}h{key["length"]}"/>')
-    for label in labels["labels"]:
-        if not label.get("under"):
-            out.append(letter(label, lettering, streets))
-
-    out.append(
-        f'<rect x="6" y="6" width="{WIDTH - 12}" height="{HEIGHT - 12}" fill="none" stroke="{BAND}" stroke-width="12"/>'
-    )
-    out.append(
-        f'<rect x="16" y="16" width="{WIDTH - 32}" height="{HEIGHT - 32}" fill="none" stroke="{INK}" stroke-width="2"/>'
-    )
-    out.append("</svg>")
-    (HERE / labels["out"]).write_text("\n".join(out) + "\n")
-
-    for message in failed:
-        print("NOT DRAWN:", message)
-    print(f"{labels['out']}: {len(lines)} runs drawn, {len(failed)} not drawn, {WIDTH} x {HEIGHT}")
-    return not failed
-
-
 if __name__ == "__main__":
     streets = Streets(json.loads((HERE / "data" / "streets.json").read_text()))
     network = json.loads((HERE / "network.json").read_text())
@@ -1149,6 +895,8 @@ if __name__ == "__main__":
         raise SystemExit("two lines share an id: " + ", ".join(twice))
     traced = {layer: geometry(network, layer, streets) for layer in LAYERS}
     print("data/network.geojson: {} lines, {} ends".format(*combined(network, traced)))
-    # A list, so that every picture is drawn even after one fails.
-    if not all([draw(picture, traced, streets) for picture in PICTURES]):  # noqa: C419
+    failed = [message for layer in LAYERS for message in traced[layer][1]]
+    for message in failed:
+        print("NOT TRACED:", message)
+    if failed:
         raise SystemExit(1)

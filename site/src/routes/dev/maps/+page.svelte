@@ -71,8 +71,8 @@ The network map component, drawing the combined geometry file in several ways. A
 
     <h2>The track of about 1916</h2>
     <p>
-        <code>show={`{{ layers: ['track'] }}`}</code>, framed and lettered as the Python build's picture. Where a street
-        carried more than one kind of line, they run side by side.
+        <code>show={`{{ layers: ['track'] }}`}</code>, framed and lettered by <code>labels-1916.json</code>. Where a
+        street carried more than one kind of line, they run side by side.
     </p>
     <NetworkMap
         network={data.network}
@@ -88,7 +88,7 @@ The network map component, drawing the combined geometry file in several ways. A
     />
 
     <h2>The tram routes of 1932</h2>
-    <p><code>show={`{{ layers: ['routes'] }}`}</code>, framed and lettered as the Python build's picture.</p>
+    <p><code>show={`{{ layers: ['routes'] }}`}</code>, framed and lettered by <code>labels.json</code>.</p>
     <NetworkMap
         network={data.network}
         water={data.water}

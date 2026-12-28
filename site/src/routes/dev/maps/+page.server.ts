@@ -1,5 +1,5 @@
-// The map data, read at build time from maps/network/, which builds and commits it. The pictures' frames and
-// lettering are borrowed from the labels files the Python build draws from, so the two drawings can be compared.
+// The map data, read at build time from maps/network/, which builds and commits it. The frames and lettering of
+// the two whole maps are in that folder's labels files.
 import network from '#maps/data/network.geojson?raw';
 import water from '#maps/data/water.json';
 import labels1916 from '#maps/labels-1916.json';
@@ -18,7 +18,7 @@ function parsed(text: string): Network {
 }
 
 /**
- * A picture of the Python build with its own plate, key and street names, and the towns named as every map of the
+ * A map of a labels file with its own plate, key and street names, and the towns named as every map of the
  * site names them: a town's name in the labels file is set in the world, level, in bold.
  */
 function lettered(picture: Picture): Label[] {

@@ -139,7 +139,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 - **Dots mark the ends of the rails.** With the whole network drawn, a dot goes at each point the file marks `last`. With only some of it drawn `last` no longer answers, since a line may end where one that is not drawn went on: then a dot goes at each point of the file where one drawn stretch ends and no other comes within 45 m. A point the file marks `goes_on`, where the line carried on beyond what is drawn, never gets a dot.
 - **Its test** is `drawing.test.ts`: every kind of line on every stretch of the file is drawn, in one unbroken chain, shared stretches apart and the rest down the middle, and the layer and track-line filters find what the file holds. Nothing tests the SVG the component writes: look at `/dev/maps` after a change.
 - **Two lines of one kind side by side on a street are a fault in the data,** not something to work around here. `maps/network/CLAUDE.md` says where to look, under "A divided street is traced along one roadway".
-- **The frames and lettering** of the Python build's two pictures are in `maps/network/labels*.json`, which `/dev/maps` borrows, less their town names.
+- **The frames and lettering** of the two whole maps are in `maps/network/labels.json` and `maps/network/labels-1916.json`, which `/dev/maps` draws from, less their town names.
 - **Town names** come from `townNames(frame)` in `src/lib/routes/towns.ts`. Their places were set by eye on the city pages and the indexes: look at those after moving one.
 
 ## Route pages
