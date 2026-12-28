@@ -63,7 +63,7 @@ COMBINED_ABOUT = (
     "read from a source, inferred from one or guessed, the source, and the date of the network that source shows. "
     "Its `layers` say which layers of network.json claim it, "
     "and its `track_lines` are the lines of the track layer on it, "
-    "each with its permanent `id`, its name and its kind; `track` repeats the names alone and will go. "
+    "each with its permanent `id`, its name and its kind. "
     "Its `routes` are the numbered routes that used it on the date given. "
     "A track line or a route there has `opened` and `closed` where a date is known for the whole of that street: "
     "each is a list, since horse, cable and electric cars began on different days, `from` on an opening names "
@@ -73,7 +73,7 @@ COMBINED_ABOUT = (
     "where it crosses them; a line outside every city of data/towns.json has none. "
     "`names`, at the top, gives what each street was called then, by today's name. "
     "A point is where a line of track or a route really ended: `end` is the cross street or place, "
-    "`track` and `routes` say what ended there, and `last` is true where nothing drawn goes on from the point. "
+    "`track_lines` and `routes` say what ended there, and `last` is true where nothing drawn goes on from the point. "
     "The street geometry is from the US Census Bureau's TIGER/Line files."
 )
 # The layers of network.json, each a list of lines.
@@ -780,7 +780,6 @@ def combined(network, traced):
                 "evidence": [{"kind": k, "basis": b, **cited_as(s, sources)} for k, b, s in evidence],
             }
             if track:
-                properties["track"] = [name for _, name, _ in track]
                 properties["track_lines"] = [
                     {"id": i, "name": name, "kind": k, **dates(i, street)} for i, name, k in track
                 ]
@@ -811,7 +810,6 @@ def combined(network, traced):
         else:
             properties = {"end": end["at"], "kinds": sorted(end["kinds"]), "goes_on": True}
         if end["track"]:
-            properties["track"] = [name for _, name, _ in sorted(end["track"])]
             properties["track_lines"] = [{"id": i, "name": name, "kind": k} for i, name, k in sorted(end["track"])]
         if end["routes"]:
             properties["routes"] = [

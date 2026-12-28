@@ -71,6 +71,14 @@ declare module '#data/systems.json' {
     export default value;
 }
 
+declare module '#base/base.json' {
+    import type { Frame } from '#lib/map/types.ts';
+
+    /** The whole frame of the base map, and its closer one: Berkeley, Emeryville and Oakland. */
+    const value: { frame: Frame; close: Frame };
+    export default value;
+}
+
 declare module '#base/data/streets.json' {
     import type { Street } from '#lib/map/types.ts';
 

@@ -1,5 +1,7 @@
 {
   "about": "Written by hand: which streets are major, and which landmarks are kept. build.py reads it. CLAUDE.md says how.",
+  "frame": [-122.4, 37.652, -122.062, 37.957],
+  "close": [-122.307, 37.793, -122.23, 37.898],
   "regions": {
     "north": [-122.4, 37.893, -122.26, 37.957],
     "berkeley": [-122.33, 37.846, -122.22, 37.912],

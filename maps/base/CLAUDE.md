@@ -6,7 +6,7 @@ The water is not here. Today's is in `maps/network/data/water.json` and the tram
 
 ## Files
 
-- `base.json` — which streets are major, and which landmarks are kept. Written by hand.
+- `base.json` — the two frames, which streets are major, and which landmarks are kept. Written by hand. The website's checking page reads the frames from it too.
 - `sources.json` — the sources, by id: title, maker, address and rights. Written by hand.
 - `build.py` — downloads the Census files and writes everything below. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `data/streets.json` — built. A list of lines, each `{"class", "name", "points"}`: `class` is `freeway`, `major` or `minor`, `name` is the Census's name for the street, and `points` is longitude and latitude to five decimal places. Sorted by class, then name. One line of the file is one line on the map.
@@ -16,7 +16,7 @@ Never edit a built file by hand. To rebuild: `python3 build.py`. It takes a few 
 
 ## The frame
 
-Everything is cut to the frame of the network map, `FRAME` in `build.py`: 122.4 to 122.062 west, 37.652 to 37.957 north. A street that crosses the edge is cut there. A landmark's ring is not cut. The part the website shows closest is `CLOSE`, Berkeley, Emeryville and Oakland, and the build reports sizes for it too.
+Everything is cut to the frame of the network map, `frame` in `base.json`: 122.4 to 122.062 west, 37.652 to 37.957 north. A street that crosses the edge is cut there. A landmark's ring is not cut. The part the website shows closest is `close`, Berkeley, Emeryville and Oakland, and the build reports sizes for it too.
 
 ## The source
 

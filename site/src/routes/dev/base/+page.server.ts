@@ -1,5 +1,6 @@
 // Today's streets and landmarks, read at build time from maps/base/data/, which builds and commits them, and drawn
 // here as path data, so that the page holds two drawings and not the 5,000 lines of the streets file.
+import spec from '#base/base.json';
 import landmarks from '#base/data/landmarks.json';
 import streets from '#base/data/streets.json';
 import water from '#maps/data/water.json';
@@ -7,9 +8,6 @@ import { projection, waterPath, type View } from '#lib/map/drawing.ts';
 import type { Frame, Pixel, Point, Street } from '#lib/map/types.ts';
 import type { PageServerLoad } from './$types';
 
-// The whole frame of the base map, and Berkeley, Emeryville and Oakland: FRAME and CLOSE in maps/base/build.py.
-const WHOLE: Frame = [-122.4, 37.652, -122.062, 37.957];
-const CLOSE: Frame = [-122.307, 37.793, -122.23, 37.898];
 const WIDTH = 1400;
 // A main street is named only where its longest line is longer than this, in metres.
 const NAMED_FROM = 400;
@@ -149,7 +147,10 @@ function drawing(title: string, frame: Frame, names: boolean) {
 }
 
 export const load: PageServerLoad = () => ({
-    drawings: [drawing('The whole frame', WHOLE, false), drawing('Berkeley, Emeryville and Oakland', CLOSE, true)],
+    drawings: [
+        drawing('The whole frame', spec.frame, false),
+        drawing('Berkeley, Emeryville and Oakland', spec.close, true),
+    ],
     counts: (['freeway', 'major', 'minor'] as const).map((kind) => ({
         kind,
         lines: streets.filter((street) => street.class === kind).length,

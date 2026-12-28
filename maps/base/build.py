@@ -33,10 +33,12 @@ STATE = "06"  # California, whose landmarks the Census files as one layer
 # Alameda, Contra Costa, and the two across the bay that the frame's west edge takes in: San Francisco and San Mateo.
 COUNTIES = ["06001", "06013", "06075", "06081"]
 
+# What is written by hand: the two frames, which streets are major and which landmarks are kept.
+SPEC = json.loads((HERE / "base.json").read_text())
 # West, south, east, north. The frame of the network map: nothing outside it is kept.
-FRAME = (-122.4, 37.652, -122.062, 37.957)
+FRAME = tuple(SPEC["frame"])
 # Berkeley, Emeryville and Oakland, the part the website shows closest. Sizes are reported for it too.
-CLOSE = (-122.307, 37.793, -122.23, 37.898)
+CLOSE = tuple(SPEC["close"])
 
 # The Census's kinds of road that are kept: primary roads, secondary roads, and local streets.
 PRIMARY, SECONDARY, LOCAL = "S1100", "S1200", "S1400"
@@ -444,7 +446,7 @@ def report(found):
 
 
 def main():
-    spec = json.loads((HERE / "base.json").read_text())
+    spec = SPEC
     DATA.mkdir(exist_ok=True)
     roads = census_roads()
     found, short = streets(roads, spec)

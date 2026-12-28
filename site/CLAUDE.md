@@ -119,7 +119,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 - **The site only reads `maps/network/`,** through the `#maps` alias. Never edit it from here.
 - **A new page's map is two calls:** `pageMap(frame)` from `src/lib/routes/map.ts` in its `+page.server.ts`, and `PickMap.svelte` to draw what that returns. The look comes with them, so a page sets none of its own. `/dev/maps` shows the component's other uses.
 - **It draws at build time,** so the map is in the page's HTML and shows without JavaScript. Keep it so.
-- **Filters take ids, and a reader sees numbers and names.** `maps/network/CLAUDE.md` says how the ids are made, under "How a route is written". The component reads a stretch's `track_lines` and not the older `track`, the list of bare names.
+- **Filters take ids, and a reader sees numbers and names.** `maps/network/CLAUDE.md` says how the ids are made, under "How a route is written".
 - **Two lines of one kind side by side on a street are a fault in the data,** not something to work around here. `maps/network/CLAUDE.md` says where to look, under "A divided street is traced along one roadway".
 - **`src/lib/map/types.ts` holds the shapes of the map data files,** written by hand from `maps/network/CLAUDE.md`. Nothing checks them against the files but the build and the test. A file of a new shape needs its type there and a line in `src/maps.d.ts`.
 - **The base map and the links cost page weight,** some hundreds of kilobytes a page, which a live page would need brought down.
