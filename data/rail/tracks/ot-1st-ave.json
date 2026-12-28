@@ -25,8 +25,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/1st-ave-unnamed"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A red line runs north from the east end of the lines across the foot of the lake, along the lake's east side. The street is the one that fits where the line lies."
             }
         }
     ]

@@ -13,12 +13,15 @@
             "company": "key-system",
             "when": {
                 "on": {
-                    "date": "1911-07"
+                    "date": "1911"
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+                "claims": [
+                    "sanborn-berkeley-1911/kala-bagai-way",
+                    "railroad-commission-volumes/decision-15634-key-system-east-side"
+                ],
+                "reasoning": "The Sanborn map of 1911 letters the line as the Key Route's, and the decision of 1925 puts the Key System Transit Company's train track on this side of the avenue."
             }
         }
     ],

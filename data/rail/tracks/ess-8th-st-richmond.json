@@ -22,8 +22,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+                "claims": ["gibbs-hill-1911/8th-st-richmond-unnamed"],
+                "reasoning": "The map of 1911 draws the East Shore and Suburban's lines in green. Its line lettered 6 St steps aside at its north end and runs on north in green, as the chronology has the line go by Barrett Avenue to 8th Street. The street is the one that fits where the line lies."
             }
         }
     ],

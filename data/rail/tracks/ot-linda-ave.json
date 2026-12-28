@@ -17,8 +17,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/linda-ave-unnamed", "oakland-tribune/1905-05-16-linda-avenue-franchise"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A short red line runs east from the Piedmont Avenue line to the line that climbs into Piedmont. The street is the one that fits where the line lies. The franchise for a street railroad on Linda Avenue was sold to the Oakland Traction Consolidated in 1905."
             }
         }
     ],

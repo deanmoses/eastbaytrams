@@ -20,8 +20,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/euclid-ave-unnamed"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A red line runs north from the east end of the line along the north side of the university grounds, to an end some blocks on. The street is the one that fits where the line lies. The track north of Rose Street opened in December 1912, after the map."
             }
         }
     ],

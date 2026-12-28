@@ -10,8 +10,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+                "claims": ["gibbs-hill-1911/san-pablo-ave", "gibbs-hill-1911/mcbryde-ave-unnamed"],
+                "reasoning": "The map of 1911 draws the East Shore and Suburban's lines in green. One runs along San Pablo Avenue, and a short one leaves it for the hills where the line to Grand Canyon Park ran."
             }
         }
     ],

@@ -18,8 +18,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+                "claims": ["gibbs-hill-1911/potrero-ave-unnamed"],
+                "reasoning": "The map of 1911 draws the East Shore and Suburban's lines in green. A green line runs from San Pablo Avenue across to the line lettered Pullman Ave, where the Pullman line ran. The street is the one that fits where the line lies."
             }
         }
     ],

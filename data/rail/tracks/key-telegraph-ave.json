@@ -7,20 +7,6 @@
     "basis": {
         "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side. Between Telegraph Avenue and Claremont Avenue the trains had their own right of way, and the streets nearest it are held in its place."
     },
-    "owners": [
-        {
-            "company": "key-system",
-            "when": {
-                "on": {
-                    "date": "1911-07"
-                }
-            },
-            "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
-            }
-        }
-    ],
     "use": [
         {
             "when": {

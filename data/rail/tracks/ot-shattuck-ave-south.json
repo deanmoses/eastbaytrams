@@ -10,15 +10,15 @@
     },
     "owners": [
         {
-            "company": "oakland-traction",
+            "company": "key-system",
             "when": {
                 "on": {
-                    "date": "1911-07"
+                    "date": "1932-12-05"
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["tundria-1932/route-4"],
+                "reasoning": "The route list of that day is of the Key System's routes, and no source says another company's rails carried this one. On the map of 1911 a tram track could not be told from the Key Route's trains here."
             }
         }
     ],

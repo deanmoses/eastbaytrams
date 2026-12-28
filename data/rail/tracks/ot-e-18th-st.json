@@ -16,8 +16,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/e-18th-st-unnamed"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A red line runs east from 5th Avenue to 14th Avenue. Its lettering reads E. 16 St or E. 18 St, and this street is the one that fits. The map shows no line here between 1st Avenue and 5th Avenue."
             }
         }
     ],

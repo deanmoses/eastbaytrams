@@ -17,8 +17,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/rose-st-unnamed"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A narrow red loop ends the line that runs north from the west side of the university grounds. This street is taken for the loop's far end, as a history has the loop go by Cedar, Spruce, Rose and Oxford streets."
             }
         }
     ],

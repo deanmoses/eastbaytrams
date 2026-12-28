@@ -17,8 +17,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/e-8th-st-unnamed"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A red line runs west from the foot of the 5th Avenue line. The street is the one that fits where the line lies."
             }
         }
     ],

@@ -16,8 +16,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/harrison-st-unnamed"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A red line runs north toward Piedmont from a short link off Broadway. This street is taken for its lower part. The street is the one that fits where the line lies."
             }
         }
     ],

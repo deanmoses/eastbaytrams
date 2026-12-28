@@ -13,12 +13,12 @@
             "company": "oakland-traction",
             "when": {
                 "on": {
-                    "date": "1911-07"
+                    "date": "1908-03"
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["oakland-tribune/1908-03-15-opened"],
+                "reasoning": "An advertisement for the Northbrae tract says the Oakland Traction Company's cars already ran to the centre of the tract, which the research reads as this street. The map of 1911 draws a red line on north from the end of the Grove Street line, which may be this track: the street could not be told."
             }
         }
     ],

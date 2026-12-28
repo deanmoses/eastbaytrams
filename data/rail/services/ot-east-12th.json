@@ -10,8 +10,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/e-12th-st", "gibbs-hill-1911/5th-ave", "gibbs-hill-1911/e-8th-st-unnamed"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. It has red lines on East 12th Street and 5th Avenue, and one west from the foot of 5th Avenue, where these rails lay."
             }
         }
     ],

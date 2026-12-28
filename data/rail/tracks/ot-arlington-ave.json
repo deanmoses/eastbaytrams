@@ -10,15 +10,15 @@
     },
     "owners": [
         {
-            "company": "oakland-traction",
+            "company": "key-system",
             "when": {
                 "on": {
-                    "date": "1911-07"
+                    "date": "1912-06-23"
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["oakland-tribune/1912-06-opened", "terminal-railways-1916/arlington-ave"],
+                "reasoning": "The newspaper calls it the new line of the San Francisco-Oakland Terminal Railways, which is the Key System under an earlier name. That company's own map of 1916 shows it."
             }
         }
     ],

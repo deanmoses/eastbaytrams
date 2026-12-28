@@ -3,15 +3,15 @@
     "type": "tram",
     "operators": [
         {
-            "company": "oakland-traction",
+            "company": "key-system",
             "when": {
                 "on": {
-                    "date": "1911-07"
+                    "date": "1916-04-06"
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["terminal-railways-1916/hopkins-st"],
+                "reasoning": "The map of 1916 is the San Francisco-Oakland Terminal Railways' map of its own lines, and that company is the Key System under an earlier name. It letters Hopkins Street along track. The map of 1911 does not show these rails, so nothing says whose they were before."
             }
         }
     ],
@@ -27,8 +27,8 @@
             }
         ],
         "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+            "claims": ["terminal-railways-1916/hopkins-st"],
+            "reasoning": "Cars ran on these rails, so a service did. That it was a tram service is a best reading: the map of 1916 draws trams and Key Route trains alike."
         }
     }
 }

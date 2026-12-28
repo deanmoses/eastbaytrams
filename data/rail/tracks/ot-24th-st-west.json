@@ -17,8 +17,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/24th-st"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. It letters 24 St along a red line that comes from the shops in Emeryville."
             }
         }
     ],

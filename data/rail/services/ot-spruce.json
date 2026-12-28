@@ -10,8 +10,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/oxford-st", "gibbs-hill-1911/rose-st-unnamed"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A red line runs north from the west side of the university grounds and ends in a narrow loop, where the rails of Oxford Street and Rose Street lay. The rails in Spruce Street north of the loop are first seen on the map of 1916, after the merger, as the Key System's."
             }
         }
     ],

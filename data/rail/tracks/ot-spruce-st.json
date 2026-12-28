@@ -10,15 +10,15 @@
     },
     "owners": [
         {
-            "company": "oakland-traction",
+            "company": "key-system",
             "when": {
                 "on": {
-                    "date": "1911-07"
+                    "date": "1916-04-06"
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["terminal-railways-1916/spruce-st"],
+                "reasoning": "The map of 1916 is the San Francisco-Oakland Terminal Railways' map of its own lines, and that company is the Key System under an earlier name. It letters this street along track. The map of 1911 shows the loop to the south and no line north of it, so nothing says whose these rails were before."
             }
         }
     ]

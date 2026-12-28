@@ -10,8 +10,8 @@
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+                "claims": ["gibbs-hill-1911/broadway", "gibbs-hill-1911/broadway-ter-unnamed"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. One leaves Broadway near College Avenue and climbs to the north-east, lettered Grand Ave, where these rails lay."
             }
         }
     ],
