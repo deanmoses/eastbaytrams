@@ -185,8 +185,8 @@ function broken(landmark: Landmark): string[] {
 }
 
 /**
- * Where a landmark's name may go, the best place first: that is where maps/base/build.py letters it in its checking
- * pictures. A point's name has other places to fall back on, round its dot.
+ * Where a landmark's name may go, the best place first: that is where the checking page, /dev/base, letters it. A
+ * point's name has other places to fall back on, round its dot.
  */
 function placeNames(landmark: Landmark, view: View): PlaceName[] {
     const { name } = landmark;
