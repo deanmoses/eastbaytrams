@@ -10,7 +10,7 @@
         { "id": "key-7", "slug": "7-east-16th", "title": "East 16th", "towns": ["Oakland"] },
         { "id": "key-8", "slug": "8-elmhurst", "photo": "broadway-at-12th-street-oakland", "title": "Elmhurst", "towns": ["Oakland"] },
         { "id": "key-9", "slug": "9-east-alameda", "title": "East Alameda", "towns": ["Oakland", "Alameda"] },
-        { "id": "key-10", "slug": "10-piedmont-and-hopkins", "photo": "40th-street-at-piedmont-avenue-oakland", "title": "Piedmont and Hopkins", "towns": ["Oakland", "Piedmont"] },
+        { "id": "key-10", "slug": "10-piedmont-and-hopkins", "photo": "key-route-inn-broadway-at-22nd-street-oakland", "title": "Piedmont and Hopkins", "towns": ["Oakland", "Piedmont"] },
         { "id": "key-11", "slug": "11-oakland-and-38th", "title": "Oakland and 38th", "towns": ["Oakland"] },
         { "id": "key-12", "slug": "12-grand-and-hollis", "photo": "broadway-at-14th-street-oakland", "title": "Grand and Hollis", "towns": ["Emeryville", "Oakland"] },
         { "id": "key-14", "slug": "14-east-18th-and-west-16th", "photo": "broadway-at-12th-street-oakland", "title": "East 18th and West 16th", "towns": ["Oakland"] },
@@ -54,7 +54,7 @@
         { "id": "ess-pullman", "slug": "pullman", "title": "Pullman", "towns": ["Richmond", "El Cerrito"] },
         { "id": "ess-stege", "slug": "east-shore-park", "title": "East Shore Park", "towns": ["Richmond", "El Cerrito"] },
         { "id": "ess-grand-canyon", "slug": "grand-canyon-park", "title": "Grand Canyon Park", "towns": ["Richmond"] },
-        { "id": "key-40th", "slug": "40th-street", "photo": "40th-street-at-piedmont-avenue-oakland", "title": "40th Street", "towns": ["Emeryville", "Oakland"] },
+        { "id": "key-40th", "slug": "40th-street", "title": "40th Street", "towns": ["Emeryville", "Oakland"] },
         {
             "id": "key-berkeley",
             "slug": "key-route-berkeley",
@@ -283,7 +283,6 @@
         {
             "id": "key-22nd",
             "slug": "key-route-22nd-street",
-            "photo": "key-route-inn-broadway-at-22nd-street-oakland",
             "title": "22nd Street",
             "towns": [
                 "Oakland"

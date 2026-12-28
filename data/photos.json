@@ -1165,6 +1165,12 @@
                 "ot-east-14th",
                 "key-1"
             ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric"
+                }
+            ],
             "systems": [
                 "key-system"
             ],
@@ -1219,6 +1225,7 @@
                 "ess-macdonald",
                 "key-1"
             ],
+            "cars": [],
             "systems": [
                 "east-shore-and-suburban",
                 "key-system"
@@ -1317,6 +1324,18 @@
                 "sp-shattuck",
                 "key-4"
             ],
+            "cars": [
+                {
+                    "type": "train",
+                    "power": "electric",
+                    "company": "key-system",
+                    "service": "key-berkeley"
+                },
+                {
+                    "type": "tram",
+                    "power": "electric"
+                }
+            ],
             "systems": [
                 "key-system",
                 "southern-pacific"
@@ -1373,6 +1392,15 @@
                 "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
+            ],
+            "cars": [
+                {
+                    "type": "train",
+                    "power": "steam",
+                    "company": "southern-pacific",
+                    "service": "sp-shattuck",
+                    "number": "2122"
+                }
             ],
             "systems": [
                 "southern-pacific",
@@ -1634,6 +1662,24 @@
                 "sp-shattuck",
                 "key-4"
             ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric"
+                },
+                {
+                    "type": "train",
+                    "power": "electric",
+                    "company": "key-system",
+                    "service": "key-berkeley"
+                },
+                {
+                    "type": "train",
+                    "power": "steam",
+                    "company": "southern-pacific",
+                    "service": "sp-shattuck"
+                }
+            ],
             "systems": [
                 "key-system",
                 "southern-pacific"
@@ -1862,6 +1908,7 @@
                 "sp-shattuck",
                 "key-4"
             ],
+            "cars": [],
             "systems": [
                 "southern-pacific",
                 "key-system"
@@ -1919,6 +1966,15 @@
                 "sp-shattuck",
                 "key-4"
             ],
+            "cars": [
+                {
+                    "type": "train",
+                    "power": "steam",
+                    "company": "southern-pacific",
+                    "service": "sp-shattuck",
+                    "number": "2142"
+                }
+            ],
             "systems": [
                 "key-system",
                 "southern-pacific"
@@ -1970,6 +2026,12 @@
             "lines": [
                 "ot-washington",
                 "key-3"
+            ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric"
+                }
             ],
             "systems": [
                 "key-system"
@@ -2331,6 +2393,7 @@
                 "key-4",
                 "key-5"
             ],
+            "cars": [],
             "systems": [
                 "southern-pacific",
                 "key-system"
@@ -2385,6 +2448,7 @@
                 "key-4",
                 "key-5"
             ],
+            "cars": [],
             "systems": [
                 "key-system"
             ],
@@ -2448,6 +2512,7 @@
                 "key-10",
                 "key-18"
             ],
+            "cars": [],
             "systems": [
                 "key-system"
             ],
@@ -2502,6 +2567,12 @@
                 "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
+            ],
+            "cars": [
+                {
+                    "type": "train",
+                    "power": "electric"
+                }
             ],
             "systems": [
                 "key-system",
@@ -2561,6 +2632,13 @@
                 "key-4",
                 "key-5",
                 "key-6"
+            ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric",
+                    "company": "key-system"
+                }
             ],
             "systems": [
                 "key-system"
@@ -2775,6 +2853,12 @@
                 "key-5",
                 "key-6"
             ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric"
+                }
+            ],
             "systems": [
                 "key-system"
             ],
@@ -2828,6 +2912,14 @@
                 "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
+            ],
+            "cars": [
+                {
+                    "type": "train",
+                    "power": "steam",
+                    "company": "southern-pacific",
+                    "service": "sp-shattuck"
+                }
             ],
             "systems": [
                 "key-system",
@@ -2924,6 +3016,7 @@
                 "sp-shattuck",
                 "key-4"
             ],
+            "cars": [],
             "systems": [
                 "key-system",
                 "southern-pacific"
@@ -3158,6 +3251,7 @@
                 "key-3",
                 "ot-washington"
             ],
+            "cars": [],
             "systems": [
                 "key-system"
             ],
@@ -3466,6 +3560,12 @@
                 "key-10",
                 "key-27"
             ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "horse"
+                }
+            ],
             "systems": [
                 "key-system"
             ],
@@ -3554,6 +3654,13 @@
                 "ess-macdonald",
                 "key-1"
             ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric",
+                    "company": "east-shore-and-suburban"
+                }
+            ],
             "systems": [
                 "east-shore-and-suburban",
                 "key-system"
@@ -3600,6 +3707,13 @@
             "lines": [
                 "ess-macdonald",
                 "key-1"
+            ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric",
+                    "company": "east-shore-and-suburban"
+                }
             ],
             "systems": [
                 "east-shore-and-suburban",
@@ -4575,6 +4689,14 @@
                 "key-5",
                 "key-6"
             ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric",
+                    "company": "oakland-traction",
+                    "number": "318"
+                }
+            ],
             "systems": [
                 "key-system"
             ],
@@ -4642,6 +4764,13 @@
                 "key-10",
                 "key-18"
             ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric",
+                    "company": "oakland-traction"
+                }
+            ],
             "systems": [
                 "key-system"
             ],
@@ -4702,6 +4831,13 @@
                 "key-6",
                 "key-22nd",
                 "ot-grand"
+            ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric",
+                    "company": "oakland-traction"
+                }
             ],
             "systems": [
                 "key-system"
@@ -4811,6 +4947,13 @@
                 "key-piedmont",
                 "ot-piedmont",
                 "key-10"
+            ],
+            "cars": [
+                {
+                    "type": "train",
+                    "power": "electric",
+                    "company": "key-system"
+                }
             ],
             "systems": [
                 "key-system"
@@ -5628,6 +5771,13 @@
                 "key-4",
                 "key-5",
                 "key-6"
+            ],
+            "cars": [
+                {
+                    "type": "tram",
+                    "power": "electric",
+                    "company": "key-system"
+                }
             ],
             "systems": [
                 "key-system"

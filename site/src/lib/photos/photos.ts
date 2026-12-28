@@ -1,7 +1,7 @@
 // Picks the old photographs a page shows from data/photos.json. It reads no file, so a page and the test both hand
 // it the file's contents. site/CLAUDE.md says more, under "Photographs".
 import { inWords } from '../routes/routes.ts';
-import type { PagePhotos, Photo, PhotoEntry, PhotoFile } from './types.ts';
+import type { Car, PagePhotos, Photo, PhotoEntry, PhotoFile, Ran } from './types.ts';
 
 /** Where the copies for the web are served from: the photos-derived bucket, as photos/CLAUDE.md describes. */
 export const PHOTO_HOST = 'https://photos.eastbaytrams.org';
@@ -38,16 +38,61 @@ function shown(entry: PhotoEntry): Photo | undefined {
     };
 }
 
+/** How far out a date told as `about` may be, in years: a photograph's, then a service's. */
+const ABOUT_PHOTO = 5;
+const ABOUT_SERVICE = 1;
+
+/** The earliest and latest a date can be, in years: `by 1906` is any time to the end of 1906. */
+function span(text: string, about: number): [number, number] {
+    const [, how, year, month] = /^(about|by|after)? ?(\d{4})(?:-(\d{2}))?/v.exec(text) ?? [];
+    if (year === undefined) return [-Infinity, Infinity];
+    const start = Number(year) + (month === undefined ? 0 : (Number(month) - 1) / 12);
+    const end = start + (month === undefined ? 1 : 1 / 12);
+    if (how === 'by') return [-Infinity, end];
+    if (how === 'after') return [start, Infinity];
+    return how === 'about' ? [start - about, end + about] : [start, end];
+}
+
+/** Whether the photograph was surely taken before the service began or after it ended. */
+function outside(entry: PhotoEntry, service: Ran): boolean {
+    const [earliest, latest] = span(`${entry.when ?? ''} ${entry.date}`.trim(), ABOUT_PHOTO);
+    const [began] = service.from === undefined ? [-Infinity] : span(service.from, ABOUT_SERVICE);
+    const [, ended] = service.to === undefined ? [0, Infinity] : span(service.to, ABOUT_SERVICE);
+    return latest < began || earliest > ended;
+}
+
+/** Whether a car could be the service's: not one of another service, another kind or another company. */
+const could = (car: Car, service: Ran): boolean =>
+    (car.service === undefined || car.service === service.id) &&
+    car.type === service.type &&
+    (car.company === undefined || service.companies.includes(car.company));
+
+/** How well a photograph suits the service: its own car, a car that may be its own, or the empty street. */
+function rank(entry: PhotoEntry, service: Ran): number {
+    const cars = entry.cars ?? [];
+    if (cars.some((car) => car.service === service.id)) return 0;
+    return cars.length > 0 ? 1 : 2;
+}
+
 /**
- * The photographs taken where a route or line ran, and only those with copies for the web. `lead` is the id of the
- * one picked by hand to lead the page. The rest come closest first: a photograph of a place few lines passed is more
- * likely to show this one than a photograph of a corner that ten did. Then oldest first.
+ * The photographs of a service, and only those with copies for the web: taken where it ran and while it ran, as
+ * far as the date tells, and showing the empty street or a car that could be its own. One whose every car is
+ * another service's is left out. `lead` is the id of the one picked by hand to lead the page. The rest come with
+ * the service's own cars first, then closest first: a photograph of a place few services passed is more likely
+ * to show this one than a photograph of a corner that ten did. Then oldest first.
  */
-export function photosOf(file: PhotoFile, line: string, lead?: string): PagePhotos {
+export function photosOf(file: PhotoFile, service: Ran, lead?: string): PagePhotos {
     const here = file.photos
-        .filter((entry) => entry.lines?.includes(line) === true && entry.image !== undefined)
+        .filter(
+            (entry) =>
+                entry.lines?.includes(service.id) === true &&
+                entry.image !== undefined &&
+                !outside(entry, service) &&
+                (entry.cars === undefined || entry.cars.length === 0 || entry.cars.some((car) => could(car, service))),
+        )
         .toSorted(
             (a, b) =>
+                rank(a, service) - rank(b, service) ||
                 (a.lines?.length ?? 0) - (b.lines?.length ?? 0) ||
                 a.date.localeCompare(b.date) ||
                 a.id.localeCompare(b.id),
@@ -55,7 +100,7 @@ export function photosOf(file: PhotoFile, line: string, lead?: string): PagePhot
     const first = here.find((entry) => entry.id === lead);
     if (lead !== undefined && first === undefined)
         throw new Error(
-            `data/routes.json gives ${line} the photograph ${lead}, which has no copy or was not taken there.`,
+            `data/routes.json gives ${service.id} the photograph ${lead}, which is not one of its photographs: it has no copy, was not taken where or while the service ran, or shows only another service's cars.`,
         );
     return {
         lead: first === undefined ? undefined : shown(first),

@@ -52,12 +52,15 @@ FIELDS = (
     "place",
     "streets",
     "lines",
+    "cars",
     "systems",
     "kind",
 )
 NEEDED = ("id", "title", "shows", "page", "holder", "date", "rights")
 RIGHTS = ("reason", "license", "license url", "credit", "evidence", "holder says", "checked")
+CAR = ("type", "power", "company", "service", "number")
 PLACE = ("where", "town", "point", "sure", "facing", "from")
+RAIL = HERE / "rail"
 DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 # The East Bay, with room to spare: a point outside it is a slip of the hand.
 WEST, SOUTH, EAST, NORTH = -122.45, 37.55, -121.95, 38.05
@@ -158,6 +161,20 @@ def faults() -> list[str]:
                 fault(f"its line `{line}` is not in maps/network/network.json")
         if photo.get("lines") and place.get("sure") not in ("corner", "street"):
             fault("names lines, and its place is not known to the street")
+        if photo.get("lines") and image and "cars" not in photo:
+            fault("is shown on pages and has no `cars`, which is an empty list where no car is in view")
+        for car in photo.get("cars", []):
+            for field in car:
+                if field not in CAR:
+                    fault(f"a car of it has `{field}`, which CLAUDE.md does not describe")
+            if car.get("type") not in ("tram", "train"):
+                fault(f"a car of it is a `{car.get('type')}`, not a tram or a train")
+            if car.get("power") not in ("horse", "cable", "steam", "electric"):
+                fault(f"a car of it is moved by `{car.get('power')}`")
+            if "company" in car and not (RAIL / "companies" / f"{car['company']}.json").exists():
+                fault(f"a car of it is of `{car['company']}`, which is not in data/rail/companies/")
+            if "service" in car and not (RAIL / "services" / f"{car['service']}.json").exists():
+                fault(f"a car of it is of `{car['service']}`, which is not in data/rail/services/")
         for street in photo.get("streets", []):
             if street not in streets.get(place.get("town"), ()):
                 fault(f"its street `{street}` is not a street of the network in `{place.get('town')}`")
