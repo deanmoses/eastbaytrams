@@ -310,6 +310,23 @@ Many questions below end at the same few sources, none of which a session can re
     - The Tribune of 27 July 1912 has the Seventh Street line's extension from Melrose begun and trains to 55th Avenue. When track reached Dutton Avenue is still not found.
 - **Would settle it:** Sappers and Demoro; the Tribune of the days themselves.
 
+### Claims no record cites yet
+
+- **Bears on:** eleven claims in `data/evidence/claims/` that support or dispute no fact a record holds. Each is something to read when the thing it tells of is taken up. `site/check-data.ts` refuses a claim that no record cites and no file here names, so a claim leaves this list when a record cites it.
+- **Lines and track no record holds:**
+    - `data/evidence/claims/railroad-commission/1935-09-03-portions-of-lines.json` and `data/evidence/claims/tundria-1932/1935-09-09-closed.json`: the Thousand Oaks branch of route 6, which `key-6` marks as left out. The decision's streets were not seen, so that it is this branch is only a fit of the days.
+    - `data/evidence/claims/railroad-commission-volumes/1912-10-29-foothill-boulevard-and-courtland-avenue.json`: track on Courtland Avenue. `missing-lines.md` has it under "Foothill Boulevard and Courtland Avenue".
+    - `data/evidence/claims/railroad-commission-volumes/1913-02-11-switch-on-standard-avenue.json` and `data/evidence/claims/san-francisco-call/1911-06-13-double-track-to-the-standard-oil-works.json`: the line to Point Richmond on Standard Avenue. "The East Shore and Suburban's lines in Richmond" above has it.
+    - `data/evidence/claims/railroad-commission-volumes/1924-12-31-sacramento-trains-over-the-key-route.json`: the San Francisco-Sacramento Railroad's trains over the Key Route's track. `missing-lines.md` has them under "The Oakland, Antioch and Eastern's trains over the Key Route".
+    - `data/evidence/claims/railroad-commission-volumes/1915-12-15-no-cars-west-of-webster-street.json`: that Alameda west of Webster Street had no tram in 1915, which bears on "The west end of the Alameda lines" above.
+- **Days no record holds:**
+    - `data/evidence/claims/hanson-1954/1910-01-10-through-to-downtown.json`: the Leona cars running through to downtown Oakland. `key-16` holds no such change.
+    - `data/evidence/claims/history-of-piedmont/1943-09-26-route-10-split.json`: route 10 split in two, the Hopkins Street half becoming route 15. No service holds route 15.
+- **Street claims the move from the old data wrote, with none of the source's words, and a later change stopped citing:**
+    - `data/evidence/claims/tundria-1932/shattuck-ave.json`: the track on Shattuck Avenue cites the list's route 4 for it.
+    - `data/evidence/claims/railroad-commission-volumes/kala-bagai-way-unnamed.json`: the two tracks on Kala Bagai Way cite the claims that hold decision 15634's words.
+- **Would settle it:** for each, the work on the line or day it names. The two street claims can go once nothing is to be learned from them: their sources have claims with words.
+
 ## Settled
 
 ### Did the Key Route's Sacramento Street line open on 11 or 15 November 1911?

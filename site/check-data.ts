@@ -1,7 +1,7 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
 // when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
 // a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a work's rights are given in full, that every claim, company and source it names exists, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -104,6 +104,26 @@ for (const [id, claim] of claims) {
     if (typeof source !== 'string') continue;
     if (!sources.has(source)) problems.push(`claim ${id}: no source ${source} in data/evidence/sources/`);
     if (!id.startsWith(`${source}/`)) problems.push(`claim ${id}: its id has to start with its source, ${source}`);
+}
+
+// A claim has to be cited by a record, in `claims` or `against`, or named in the research, where it is something to read.
+const cited = new Set<string>();
+for (const all of [sources, companies, tracks, services]) {
+    for (const record of all.values()) {
+        for (const claim of [...held(record, 'claims'), ...held(record, 'against')].flatMap((list) => strings(list))) {
+            cited.add(claim);
+        }
+    }
+}
+const researchFolder = path.join(DATA, '..', 'docs', 'research');
+const research = readdirSync(researchFolder)
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => readFileSync(path.join(researchFolder, name), 'utf8'))
+    .join('\n');
+for (const id of claims.keys()) {
+    if (!cited.has(id) && !research.includes(`data/evidence/claims/${id}.json`)) {
+        problems.push(`claim ${id}: no record cites it and no file in docs/research/ names it`);
+    }
 }
 
 for (const [kind, all] of [
