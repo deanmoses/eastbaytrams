@@ -82,9 +82,15 @@ on one too narrow to hold it, the card goes under the map.
         content: '';
     }
 
-    .years,
+    /* The years read as part of the heading, in the labels' lettering. */
+    .years {
+        margin: 0 0 var(--space-xs);
+        font-family: var(--display);
+        color: var(--green);
+    }
+
     .ran {
-        margin: 0;
+        margin: 0 0 var(--space-xs);
     }
 
     .more {
@@ -97,6 +103,10 @@ on one too narrow to hold it, the card goes under the map.
         margin: 0 0 var(--space-xs);
         font-size: var(--size-body);
         line-height: var(--leading-heading);
+    }
+
+    h3:has(+ .years) {
+        margin-bottom: 0;
     }
 
     /* The button lies over the link that covers the card, in the corner the heading keeps clear of. */
