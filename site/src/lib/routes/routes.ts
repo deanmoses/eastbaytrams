@@ -87,6 +87,17 @@ export function spelledOut(street: string): string {
         .replace('Macarthur', 'MacArthur');
 }
 
+/**
+ * A street's name for the map's lettering: spelled out but for its last word, which stays `Ave`, `St` or `Blvd`, and
+ * with `MLK` for Martin Luther King.
+ */
+function lettered(street: string): string {
+    const short = street.split(' ').at(-1);
+    const words = spelledOut(street).split(' ');
+    const name = words.length > 1 && short !== undefined ? [...words.slice(0, -1), short].join(' ') : words.join(' ');
+    return name.replace('Martin Luther King', 'MLK');
+}
+
 const MONTHS = [
     'January',
     'February',
@@ -256,7 +267,7 @@ function namingSpots(lines: Line[], [west, south, east, north]: Frame): { line: 
 export function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
     // A street the route did not run on gives way to a town's name: the map component leaves it out where they meet.
     const lettering = (line: Line, at: Point, size: number): Label => ({
-        text: spelledOut(line.properties.street),
+        text: lettered(line.properties.street),
         size,
         style: 'Bold',
         at,
@@ -271,7 +282,7 @@ export function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
         const [fromX, fromY] = flat(points[0] ?? at);
         const [toX, toY] = flat(points.at(-1) ?? at);
         const length = Math.hypot(toX - fromX, toY - fromY) || 1;
-        const half = (spelledOut(line.properties.street).length * size * LETTER_WIDE * metresPerPx) / 2;
+        const half = (lettered(line.properties.street).length * size * LETTER_WIDE * metresPerPx) / 2;
         const [x, y] = flat(at);
         const along = [((toX - fromX) / length) * half, ((toY - fromY) / length) * half] as const;
         return [
