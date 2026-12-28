@@ -52,6 +52,11 @@ shows. A development page itself: the build leaves it out.
                     name: 'Suspects',
                     shows: 'Where the old network\u{2019}s data needs a second look: shapes that look wrong, and lines that rest on a guess.',
                 },
+                {
+                    href: resolve('/dev/base'),
+                    name: 'Base map',
+                    shows: 'Today\u{2019}s streets and landmarks at full strength, the main streets named, to check the base data by eye.',
+                },
             ],
         },
         {

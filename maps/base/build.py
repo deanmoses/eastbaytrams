@@ -3,7 +3,7 @@
     python3 build.py
 
 Writes data/streets.json and data/landmarks.json, for the website's map to draw under the old tram
-lines, and two pictures for checking, base.svg and base-berkeley-oakland.svg.
+lines. To check them by eye, look at /dev/base on the site's dev server.
 
 The streets are the US Census Bureau's TIGER/Line roads of Alameda and Contra Costa counties and of
 the two counties whose shore the frame takes in. The Census classes freeways and state highways but
@@ -11,10 +11,8 @@ not the other main streets, so base.json lists those by name, by hand. The landm
 Census's own landmark files, picked by name in base.json, and two places worked out from the streets.
 CLAUDE.md says how each step works and how far to trust it.
 
-Needs fonttools, pinned in requirements.txt, to turn the pictures' lettering into outlines of the
-Northbrae typeface, as maps/network/build.py does: an SVG shown as a picture cannot load the page's
-fonts. Downloads are kept in .cache/, which git ignores. TIGER/Line files are a work of the US
-government and are in the public domain.
+Standard library only. Downloads are kept in .cache/, which git ignores. TIGER/Line files are a work
+of the US government and are in the public domain.
 """
 
 import json
@@ -26,15 +24,9 @@ from collections import defaultdict
 from itertools import pairwise
 from pathlib import Path
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.ttLib import TTFont
-
 HERE = Path(__file__).parent
 CACHE = HERE / ".cache"
 DATA = HERE / "data"
-TODAY = HERE.parent / "network" / "data" / "water.json"
-TOKENS = json.loads((HERE.parent.parent / "style" / "colors.tokens.json").read_text())
-FONT = HERE.parent.parent / "fonts" / "northbrae" / "fonts" / "Northbrae-Regular.otf"
 YEAR = 2024
 URL = "https://www2.census.gov/geo/tiger/TIGER{year}/{kind}/tl_{year}_{area}_{name}.zip"
 STATE = "06"  # California, whose landmarks the Census files as one layer
@@ -59,22 +51,6 @@ NEAR = 150
 EARTH = 6371008.8
 MY = EARTH * math.radians(1)  # metres to a degree of latitude
 MX = MY * math.cos(math.radians((FRAME[1] + FRAME[3]) / 2))
-
-
-def color(path):
-    node = TOKENS
-    for key in path.split("."):
-        node = node[key]
-    return node["$value"]["hex"]
-
-
-# The pictures' colors: the paper, water and ink of the maps in maps/network/, whose tram lines are brick. The base
-# is meant to lie faintly under those, so the streets are the ink thinned out, and nothing here is brick.
-PAPER = color("color.lettering.paper")
-WATER = color("color.livery.bay-teal")
-INK = color("color.lettering.letter-green")
-FREEWAY = color("color.lettering.outline-khaki")
-PARK = color("color.landscape.meadow-green")
 
 
 # ---------------------------------------------------------------- reading the Census files
@@ -145,18 +121,6 @@ def distance(a, b):
 
 def length(points):
     return sum(distance(a, b) for a, b in pairwise(points))
-
-
-def halfway(points):
-    """The point half way along a line."""
-    left = length(points) / 2
-    for a, b in pairwise(points):
-        step = distance(a, b)
-        if step >= left:
-            t = left / step
-            return a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])
-        left -= step
-    return points[-1]
 
 
 def within(p, box):
@@ -479,115 +443,6 @@ def report(found):
         print(f"{label:24}" + "   ".join(cells))
 
 
-def picture(path, frame, title, found, marks, water, names):
-    """Draw the streets and landmarks over the water, to check by eye."""
-    w, s, e, n = frame
-    width = 1400
-    kx = width / (e - w)
-    ky = kx / math.cos(math.radians((s + n) / 2))
-    height = int((n - s) * ky)
-    font = TTFont(FONT)
-    glyphs, cmap, em = font.getGlyphSet(), font.getBestCmap(), font["head"].unitsPerEm
-
-    def xy(p):
-        return (p[0] - w) * kx, (n - p[1]) * ky
-
-    def ring_path(ring):
-        return "M" + "L".join("{:.0f} {:.0f}".format(*xy(p)) for p in ring) + "Z"
-
-    def line_path(points):
-        return "M" + "L".join("{:.0f} {:.0f}".format(*xy(p)) for p in points)
-
-    used = {}
-
-    def text(p, words, size, anchor="middle", dy=0, x=None):
-        """A line of lettering in Northbrae, with an edge of paper round it. Each letter's outline is written once."""
-        px, py = xy(p)
-        px, py, k = (px if x is None else x), py + dy, size / em
-        names = [cmap[ord(ch)] for ch in words]
-        width = sum(glyphs[name].width for name in names) * k
-        left = px - {"start": 0, "middle": width / 2, "end": width}[anchor]
-        letters, at = [], 0
-        for name in names:
-            if name not in used:
-                pen = SVGPathPen(glyphs)
-                glyphs[name].draw(pen)
-                used[name] = (len(used), pen.getCommands())
-            if used[name][1]:
-                letters.append(f'<use href="#g{used[name][0]}" x="{at}"/>')
-            at += glyphs[name].width
-        # Font units have y up and SVG has y down.
-        return (
-            f'<g transform="translate({left:.1f} {py:.1f}) scale({k:.4f} {-k:.4f})" stroke-width="{2.5 / k:.0f}">'
-            + "".join(letters)
-            + "</g>"
-        )
-
-    out = [
-        (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
-            f'role="img" aria-label="{title}">'
-        ),
-        f'<rect width="{width}" height="{height}" fill="{PAPER}"/>',
-    ]
-    d = "".join(ring_path(r) for b in water if touches(b["rings"][0], frame) for r in b["rings"])
-    # The Census cuts the bay along the county lines. An edge of the water's own color hides the seams.
-    out.append(f'<path fill="{WATER}" stroke="{WATER}" stroke-width="1.5" fill-rule="evenodd" d="{d}"/>')
-    d = "".join(ring_path(m["ring"]) for m in marks if m["kind"] == "area" and touches(m["ring"], frame))
-    out.append(f'<path fill="{PARK}" fill-opacity="0.35" d="{d}"/>')
-    shown = inside(found, frame)
-    for cls, ink, thick, strength in (("minor", INK, 0.5, 0.3), ("freeway", FREEWAY, 4, 1), ("major", INK, 1.3, 0.6)):
-        d = "".join(line_path(s["points"]) for s in shown if s["class"] == cls)
-        out.append(f'<path fill="none" stroke="{ink}" stroke-width="{thick}" stroke-opacity="{strength}" d="{d}"/>')
-    if names:  # each major street's name once, at the middle of its longest line, to check the classing by
-        longest = {}
-        for s in shown:
-            if s["class"] != "minor" and length(s["points"]) > length(longest.get(s["name"], {"points": []})["points"]):
-                longest[s["name"]] = s
-        for name, s in sorted(longest.items()):
-            if length(s["points"]) > 400:
-                out.append(text(s["points"][len(s["points"]) // 2], name, 10))
-    for m in marks:
-        if m["kind"] == "area" and touches(m["ring"], frame):
-            xs, ys = [p[0] for p in m["ring"]], [p[1] for p in m["ring"]]
-            middle = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
-            lines = m.get("lines", [m["name"]])
-            for i, words in enumerate(lines):
-                # The 4.5 is half the height of a capital, so the lettering's middle is on the point, not its foot.
-                out.append(text(m.get("label", middle), words, 13, dy=14 * i - 7 * (len(lines) - 1) + 4.5))
-        elif m["kind"] == "line" and touches(m["points"], frame):
-            out.append(f'<path fill="none" stroke="{INK}" stroke-width="3" d="{line_path(m["points"])}"/>')
-            out.append(text(halfway(m["points"]), m["name"], 13, dy=-8))
-        elif m["kind"] == "point" and within(m["at"], frame):
-            x, y = xy(m["at"])
-            out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="4" fill="{INK}"/>')
-            if m.get("place") == "below":  # under the point, on two lines
-                for i, words in enumerate(m.get("lines", m["name"].split(" ", 1))):
-                    out.append(text(m["at"], words, 13, dy=18 + 14 * i))
-            else:
-                out.append(text(m["at"], m["name"], 13, anchor="start", dy=-7))
-    out.append(text((w, n), title, 20, anchor="start", dy=30, x=16))
-    out.append(
-        text(
-            (w, n),
-            "Khaki: freeways. Dark: major streets. Pale: minor streets. Green: landmark areas, lines and points. "
-            "Teal: today's water, from maps/network.",
-            14,
-            anchor="start",
-            dy=52,
-            x=16,
-        )
-    )
-    out.append("</svg>")
-    shapes = "".join(f'<path id="g{i}" d="{d}"/>' for i, d in sorted(used.values()))
-    out.insert(1, f"<defs>{shapes}</defs>")
-    lettering = f'<g fill="{INK}" stroke="{PAPER}" stroke-linejoin="round" paint-order="stroke">'
-    first = next(i for i, line in enumerate(out) if line.startswith("<g transform"))
-    out.insert(first, lettering)
-    out.insert(-1, "</g>")
-    path.write_text("\n".join(out) + "\n")
-
-
 def main():
     spec = json.loads((HERE / "base.json").read_text())
     DATA.mkdir(exist_ok=True)
@@ -596,17 +451,6 @@ def main():
     marks = landmarks(roads, spec)
     (DATA / "streets.json").write_text(lines_of_json(found))
     (DATA / "landmarks.json").write_text(lines_of_json(marks))
-    water = json.loads(TODAY.read_text())
-    picture(HERE / "base.svg", FRAME, "Today's streets and landmarks: the whole frame", found, marks, water, False)
-    picture(
-        HERE / "base-berkeley-oakland.svg",
-        CLOSE,
-        "Today's streets and landmarks: Berkeley, Emeryville and Oakland",
-        found,
-        marks,
-        water,
-        True,
-    )
     print(f"{len(found)} lines, {len(marks)} landmarks, {short} minor streets under {SHORTEST_MINOR} m left out")
     report(found)
 

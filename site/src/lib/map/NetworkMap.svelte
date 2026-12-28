@@ -523,7 +523,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         fill-opacity: 0.2;
     }
 
-    /* Today's East Bay, in the colors of the checking pictures of maps/base/: brick is left for the tram lines. */
+    /* Today's East Bay, in the colors of the checking page, /dev/base: brick is left for the tram lines. */
     .area {
         fill: var(--map-park);
         fill-opacity: 0.35;
