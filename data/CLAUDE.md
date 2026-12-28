@@ -17,12 +17,14 @@ What no schema and no check can hold:
 - **A record holds what we conclude, and a claim what a source says.** A fact's `basis` names its claims, and gives the reasoning wherever the fact says more or other than they do. A fact with no claim is a guess, and its reasoning says so.
 - **A claim is never changed to fit a fact.** Its `quote` is the source's own words and its `statement` says no more than they do.
 - **What is not known is left out.** No empty value, no placeholder.
+- **Track is being remade, and route 4 is the proof.** A track in the new shape is one company's rails in one street, `from` one end `to` the other, and is never cut for a date: a fact about part of it says `between` which two cross streets, or stays in `part`, in words, until a source places it. A routing in the new shape is `legs`, each a track and the cross streets the service rode between. The 14 tracks of route 4's streets and their neighbors are in the new shape. The rest hold `runs`, a bundle of streets as the old data grouped them, and their services name streets alone. Write a new track or routing in the new shape. `maps/network/check_moved.py` lists, in `REMADE`, which tracks each old line became.
+- **Nothing checks that a cross street meets its track.** The map build's street file holds only the streets a line rides, so `36th St` or `Hilgard Ave` in a `between` is taken on trust. The check does hold each leg to begin where the one before it ends.
 - **Most records were moved from `maps/network/` by a script, and read like it.** Route 4, its five tracks and the companies were written by hand. In a moved record a service's first day is the earliest opening of any of its streets, which its reasoning says; a train line is one track and one service with the same streets and days, as the old data has it, though the Webster Street track carried a train and a tram; a tram line with a page and no route is a service that copies its track, since no source says what ran there; a street's claim from a source that is not a map holds no words of the source; and a dated claim has a quote and no statement. Better any of these when the source is next read.
 
 The check and the types:
 
 - **`node site/check-data.ts`,** which `scripts/lint.sh` runs, refuses a record that does not fit its schema, and what no schema can say: a folder of records it has no schema for, an id that is not its file's name, a claim, company or source that is not there, a street of a run with no basis, and a routing on a street no track has.
-- **It matches a routing to track by the street's name alone,** so it passes a routing on a block of a street the track does not reach. Route 4 has one: Oxford Street between University Avenue and Hearst Avenue.
+- **A routing not yet moved to legs is matched to track by the street's name alone,** so the check passes it on a block of a street the track does not reach, and on the wrong one of two tracks in a street.
 - **`site/schema-types.ts` makes a TypeScript type from each schema,** into `site/src/built/schemas/`, which git ignores. Never write such a type by hand.
 
 ## Page content

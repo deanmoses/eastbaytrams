@@ -21,9 +21,12 @@ test('route 4 fits the schema of a service, and reads as its type', () => {
     assert.equal(life.from.date, 'about 1891-05-12');
     assert.equal(life.to?.date, '1948-11-27');
     const [run] = record.routings?.[0]?.runs ?? [];
-    assert.ok(run);
-    assert.deepEqual(run.along.slice(0, 3), ['Broadway', 'Telegraph Ave', 'Shattuck Ave']);
-    assert.equal(run['street basis']?.length, 2);
+    assert.ok(run !== undefined && 'legs' in run);
+    assert.deepEqual(
+        run.legs.slice(0, 3).map((leg) => leg.track),
+        ['ot-broadway', 'ot-telegraph', 'ot-shattuck-south'],
+    );
+    assert.deepEqual(run.legs[0]?.between, ['2nd St', 'Telegraph Ave']);
 });
 
 test('a service the schema refuses is not taken for one', () => {

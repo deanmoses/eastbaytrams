@@ -1,27 +1,12 @@
 {
     "id": "ot-euclid",
     "name": "Euclid Avenue",
-    "runs": [
-        {
-            "start": "Shattuck Ave",
-            "along": ["Hearst Ave", "Euclid Ave"],
-            "end": "Regal Rd",
-            "street basis": [
-                {
-                    "streets": ["Hearst Ave"],
-                    "basis": {
-                        "claims": ["terminal-railways-1916/hearst-ave", "gibbs-hill-1911/hearst-ave"]
-                    }
-                },
-                {
-                    "streets": ["Euclid Ave"],
-                    "basis": {
-                        "claims": ["terminal-railways-1916/euclid-ave"]
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Euclid Ave",
+    "from": "Hearst Ave",
+    "to": "Regal Rd",
+    "basis": {
+        "claims": ["terminal-railways-1916/euclid-ave"]
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -38,7 +23,7 @@
     ],
     "use": [
         {
-            "part": "Hearst Avenue and Euclid Avenue to Hilgard Avenue",
+            "between": ["Hearst Ave", "Hilgard Ave"],
             "power": "electric",
             "when": {
                 "from": {
@@ -51,7 +36,7 @@
             }
         },
         {
-            "part": "Euclid Avenue, from Rose Street to Regal Road",
+            "between": ["Rose St", "Regal Rd"],
             "power": "electric",
             "when": {
                 "from": {
@@ -64,7 +49,6 @@
             }
         },
         {
-            "streets": ["Euclid Ave"],
             "when": {
                 "to": {
                     "date": "1948-06-20",

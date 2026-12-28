@@ -1,28 +1,13 @@
 {
-    "id": "ot-college",
-    "name": "College Avenue and Broadway",
-    "runs": [
-        {
-            "start": "Bancroft Way",
-            "along": ["College Ave", "Broadway"],
-            "end": "2nd St",
-            "street basis": [
-                {
-                    "streets": ["College Ave"],
-                    "basis": {
-                        "claims": ["gibbs-hill-1911/college-ave"],
-                        "reasoning": "The street is the one that fits where the line lies."
-                    }
-                },
-                {
-                    "streets": ["Broadway"],
-                    "basis": {
-                        "claims": ["gibbs-hill-1911/broadway"]
-                    }
-                }
-            ]
-        }
-    ],
+    "id": "ot-college-ave",
+    "name": "College Avenue",
+    "street": "College Ave",
+    "from": "Bancroft Way",
+    "to": "Broadway",
+    "basis": {
+        "claims": ["gibbs-hill-1911/college-ave"],
+        "reasoning": "The street is the one that fits where the line lies."
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -39,7 +24,6 @@
     ],
     "use": [
         {
-            "streets": ["College Ave"],
             "power": "electric",
             "when": {
                 "from": {

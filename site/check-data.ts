@@ -161,8 +161,46 @@ for (const [kind, all] of [
     }
 }
 
+// A track is one street with its two ends, or, where it is not yet moved to that shape, a bundle of runs.
+for (const [id, track] of tracks) {
+    const one = ['street', 'from', 'to', 'basis'].filter((field) => track[field] !== undefined);
+    if (track['runs'] === undefined ? one.length < 4 : one.length > 0) {
+        problems.push(`track ${id}: it holds either \`runs\`, or all of \`street\`, \`from\`, \`to\` and \`basis\``);
+    }
+    for (const entry of records(track['use'])) {
+        const given = track['runs'] === undefined ? entry['streets'] : entry['between'];
+        if (given !== undefined) problems.push(`track ${id}: its use names a place in the other shape's way`);
+    }
+}
+// A run of legs names its tracks. Each leg ends where the next begins: at the next track's street, the next leg
+// starting from this one's, or at a place both name. Whether a cross street really meets the track is not checked.
+for (const [id, service] of services) {
+    for (const run of records(service['routings']).flatMap((routing) => records(routing['runs']))) {
+        const legs = records(run['legs']).map((leg) => {
+            const track = tracks.get(String(leg['track']));
+            const [start, end] = strings(leg['between']);
+            if (track === undefined)
+                problems.push(`service ${id}: no track ${String(leg['track'])} in data/rail/tracks/`);
+            else if (typeof track['street'] !== 'string') {
+                problems.push(`service ${id}: a leg rides ${String(leg['track'])}, which is not yet one street`);
+            }
+            if (run['basis'] === undefined && leg['basis'] === undefined) {
+                problems.push(`service ${id}: its leg on ${String(leg['track'])} has no basis`);
+            }
+            return { track: String(leg['track']), street: String(track?.['street']), start, end };
+        });
+        for (const [at, leg] of legs.slice(1).entries()) {
+            const before = legs[at];
+            const turns = before?.end === leg.street && leg.start === before.street;
+            if (!turns && before?.end !== leg.start) {
+                problems.push(`service ${id}: its leg on ${leg.track} does not begin where the leg before it ends`);
+            }
+        }
+    }
+}
+
 const along = (record: Json): string[] => records(record['runs']).flatMap((run) => strings(run['along']));
-const rails = new Set([...tracks.values()].flatMap((track) => along(track)));
+const rails = new Set([...tracks.values()].flatMap((track) => [...along(track), ...strings([track['street']])]));
 // A routing on a street no track rides is refused, but for those data/rail/off-track.json lists with a reason. An
 // entry there that is no longer one is refused too, so the list cannot go stale.
 const listed = read(path.join(DATA, 'rail', 'off-track.json'));

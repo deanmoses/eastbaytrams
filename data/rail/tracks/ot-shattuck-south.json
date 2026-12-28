@@ -1,32 +1,13 @@
 {
     "id": "ot-shattuck-south",
     "name": "Shattuck Avenue, south",
-    "runs": [
-        {
-            "start": "University Ave",
-            "along": ["Kala Bagai Way", "Shattuck Ave"],
-            "end": "Telegraph Ave",
-            "street basis": [
-                {
-                    "streets": ["Shattuck Ave"],
-                    "basis": {
-                        "claims": ["tundria-1932/route-4"],
-                        "reasoning": "The 1911 map has the Key Route's trains on Shattuck Avenue here, and tram track could not be told apart from theirs. So the street rests on the route list of 1932."
-                    }
-                },
-                {
-                    "streets": ["Kala Bagai Way"],
-                    "basis": {
-                        "claims": [
-                            "railroad-commission-volumes/decision-15634-tracks-at-addison",
-                            "railroad-commission-volumes/decision-15634-key-system-east-side"
-                        ],
-                        "reasoning": "Between University Avenue and Center Street the avenue had two sides, with the Southern Pacific's station between them. The east side, once Stanford Place, is today's Kala Bagai Way. The decision puts the Key System's train track there and does not say which side its tram track was on. A franchise of April 1900 routes the trams by Stanford Place, so they are put on the east side."
-                    }
-                }
-            ]
-        }
-    ],
+    "street": "Shattuck Ave",
+    "from": "Telegraph Ave",
+    "to": "Kala Bagai Way",
+    "basis": {
+        "claims": ["tundria-1932/route-4"],
+        "reasoning": "The 1911 map has the Key Route's trains on Shattuck Avenue here, and tram track could not be told apart from theirs. So the street rests on the route list of 1932. The tram track left the avenue for its east side, today's Kala Bagai Way, at Center Street."
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -56,7 +37,6 @@
             }
         },
         {
-            "part": "Shattuck Avenue",
             "when": {
                 "to": {
                     "date": "1948-11-27",

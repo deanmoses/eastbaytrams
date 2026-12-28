@@ -1,0 +1,39 @@
+{
+    "id": "ot-rose",
+    "name": "Rose Street",
+    "street": "Rose St",
+    "from": "Oxford St",
+    "to": "Spruce St",
+    "basis": {
+        "claims": ["hanson-1959-03/oxford-and-spruce-loop"],
+        "reasoning": "No map was read for this street. The 1900 loop went by Cedar, Spruce, Rose and Oxford streets."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "about 1900-06",
+                    "basis": {
+                        "claims": ["hanson-1959-03/oxford-and-spruce-loop"],
+                        "reasoning": "June or July 1900. No source of the time confirms it."
+                    }
+                }
+            }
+        }
+    ]
+}

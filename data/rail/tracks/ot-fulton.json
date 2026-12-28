@@ -1,0 +1,24 @@
+{
+    "id": "ot-fulton",
+    "name": "Fulton Street",
+    "street": "Fulton St",
+    "from": "Oxford St",
+    "to": "Bancroft Way",
+    "basis": {
+        "reasoning": "No source shows this stretch. It joins two known stretches."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ]
+}

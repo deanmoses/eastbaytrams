@@ -1,16 +1,12 @@
 {
     "id": "ot-telegraph",
     "name": "Telegraph Avenue",
-    "runs": [
-        {
-            "start": "Bancroft Way",
-            "along": ["Telegraph Ave"],
-            "end": "Broadway",
-            "basis": {
-                "claims": ["gibbs-hill-1911/telegraph-ave"]
-            }
-        }
-    ],
+    "street": "Telegraph Ave",
+    "from": "Broadway",
+    "to": "Bancroft Way",
+    "basis": {
+        "claims": ["gibbs-hill-1911/telegraph-ave"]
+    },
     "owners": [
         {
             "company": "oakland-traction",
@@ -27,20 +23,19 @@
     ],
     "use": [
         {
-            "part": "Telegraph Avenue, to 36th Street",
+            "between": ["Broadway", "36th St"],
             "power": "horse",
             "when": {
                 "from": {
                     "date": "1869",
                     "basis": {
                         "claims": ["wikipedia/oakland-railroad-service-began"],
-                        "reasoning": "That these were horse cars on Telegraph Avenue as far as 36th Street is from the same article, not from the sentence quoted."
+                        "reasoning": "That these were horse cars on Telegraph Avenue as far as 36th Street is from the same article, not from the sentence quoted. As far as 36th Street is taken to be from the Oakland end, at Broadway."
                     }
                 }
             }
         },
         {
-            "streets": ["Telegraph Ave"],
             "power": "electric",
             "when": {
                 "from": {
