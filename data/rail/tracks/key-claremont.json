@@ -1,0 +1,76 @@
+{
+    "id": "key-claremont",
+    "name": "Claremont line",
+    "runs": [
+        {
+            "start": "Adeline St",
+            "along": ["55th St", "Telegraph Ave", "Claremont Ave"],
+            "end": "Ashby Ave",
+            "basis": {
+                "reasoning": "Between Telegraph Avenue and Claremont Avenue the trains had their own right of way; the streets nearest it are drawn."
+            },
+            "street basis": [
+                {
+                    "streets": ["55th St"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/55th-st"]
+                    }
+                },
+                {
+                    "streets": ["Telegraph Ave"],
+                    "basis": {
+                        "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                    }
+                },
+                {
+                    "streets": ["Claremont Ave"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/claremont-ave-unnamed"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "55th Street, as a shuttle",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1906-08-01",
+                    "basis": {
+                        "claims": ["wikipedia/1906-08-01-opened"],
+                        "reasoning": "Down Claremont Avenue in 1907, with through trains from 10 May 1910."
+                    }
+                }
+            }
+        },
+        {
+            "part": "the whole line",
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ]
+}

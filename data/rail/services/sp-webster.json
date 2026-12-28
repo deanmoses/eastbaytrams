@@ -1,0 +1,68 @@
+{
+    "id": "sp-webster",
+    "type": "train",
+    "when": {
+        "from": {
+            "date": "1911-06-27",
+            "basis": {
+                "claims": ["san-francisco-call/1911-06-27-opened"],
+                "reasoning": "The earliest opening held for any part of the line: the train from 14th and Franklin streets to the Alameda pier. The old data holds the line as one thing, track and service, so the service's day is the line's. Printed that morning as going into effect that day. Wikipedia has 29 June 1911, citing a paper that was not seen. A local service over the bridge is said to have run since 1898."
+            }
+        },
+        "to": {
+            "date": "after 1923-12-27",
+            "basis": {
+                "claims": ["railroad-commission-volumes/1923-12-27-closed"],
+                "reasoning": "The last part of the line to close: the services over the Harrison Street bridge. The old data holds the line as one thing, track and service, so the service's day is the line's. The Commission's leave to stop on or after that day. The Oakland Tribune of 26 December 1923 has both services ending that night. The track on Webster Street stayed, and the Key System shared it from June 1926."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Webster Street line",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "20th St",
+                    "along": ["Webster St"],
+                    "end": "6th St",
+                    "street basis": [
+                        {
+                            "streets": ["Webster St"],
+                            "basis": {
+                                "claims": ["railroad-commission-volumes/webster-st", "san-francisco-call/webster-st"]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "start": "Lincoln Ave",
+                    "along": ["8th St"],
+                    "end": "Central Ave",
+                    "street basis": [
+                        {
+                            "streets": ["8th St"],
+                            "basis": {
+                                "claims": ["san-francisco-call/8th-st"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

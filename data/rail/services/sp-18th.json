@@ -1,0 +1,114 @@
+{
+    "id": "sp-18th",
+    "type": "train",
+    "when": {
+        "from": {
+            "date": "1912-03",
+            "basis": {
+                "claims": ["wikipedia/1912-03-opened"],
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. The day was not found."
+            }
+        },
+        "to": {
+            "date": "1933-03",
+            "basis": {
+                "claims": ["wikipedia/1933-03-closed"],
+                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "18th Street line",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "Wood St",
+                    "along": ["18th St"],
+                    "end": "Market St",
+                    "street basis": [
+                        {
+                            "streets": ["18th St"],
+                            "basis": {
+                                "claims": ["san-francisco-call/18th-st", "bridge-report-1927/18th-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "start": "Curtis St",
+                    "along": ["20th St"],
+                    "end": "Franklin St",
+                    "street basis": [
+                        {
+                            "streets": ["20th St"],
+                            "basis": {
+                                "claims": ["san-francisco-call/20th-st"]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "start": "Curtis St",
+                    "along": ["21st St"],
+                    "end": "San Pablo Ave",
+                    "street basis": [
+                        {
+                            "streets": ["21st St"],
+                            "basis": {
+                                "claims": ["san-francisco-call/21st-st"]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "start": "San Pablo Ave",
+                    "along": ["21st St", "Telegraph Ave", "22nd St", "Franklin St"],
+                    "end": "14th St",
+                    "street basis": [
+                        {
+                            "streets": ["21st St"],
+                            "basis": {
+                                "claims": ["san-francisco-call/21st-st"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "streets": ["Telegraph Ave"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "streets": ["22nd St"],
+                            "basis": {
+                                "claims": ["san-francisco-call/22nd-st"]
+                            }
+                        },
+                        {
+                            "streets": ["Franklin St"],
+                            "basis": {
+                                "claims": ["san-francisco-call/franklin-st"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

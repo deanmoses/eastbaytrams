@@ -1,0 +1,74 @@
+{
+    "id": "key-claremont",
+    "type": "train",
+    "when": {
+        "from": {
+            "date": "1906-08-01",
+            "basis": {
+                "claims": ["wikipedia/1906-08-01-opened"],
+                "reasoning": "The earliest opening held for any part of the line: 55th Street, as a shuttle. The old data holds the line as one thing, track and service, so the service's day is the line's. Down Claremont Avenue in 1907, with through trains from 10 May 1910."
+            }
+        },
+        "to": {
+            "date": "1958-04-20",
+            "basis": {
+                "claims": ["wikipedia/1958-04-20-closed"],
+                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. 19 April 1958 by some sources. No source of the time was seen."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Claremont line",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "Adeline St",
+                    "along": ["55th St", "Telegraph Ave", "Claremont Ave"],
+                    "end": "Ashby Ave",
+                    "street basis": [
+                        {
+                            "streets": ["55th St"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/55th-st"]
+                            }
+                        },
+                        {
+                            "streets": ["Telegraph Ave"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "streets": ["Claremont Ave"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/claremont-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

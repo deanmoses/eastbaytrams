@@ -1,0 +1,56 @@
+{
+    "id": "sp-seventh",
+    "type": "train",
+    "when": {
+        "from": {
+            "date": "1862",
+            "basis": {
+                "claims": ["wikipedia/1862-opened"],
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. 2 September 1863 by the El Cerrito Historical Society's chronology."
+            }
+        },
+        "to": {
+            "date": "1941-03-22",
+            "basis": {
+                "claims": ["sp-bulletin/1941-03-22-closed"],
+                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Seventh Street line",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "Pine St",
+                    "along": ["7th St"],
+                    "end": "Fallon St",
+                    "street basis": [
+                        {
+                            "streets": ["7th St"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/7th-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "id": "sp-lincoln",
+    "type": "train",
+    "when": {
+        "from": {
+            "date": "1864",
+            "basis": {
+                "claims": ["wikipedia/1864-opened"],
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's."
+            }
+        },
+        "to": {
+            "date": "1941-01-18",
+            "basis": {
+                "claims": ["western-railroader-news/1941-01-18-closed"],
+                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. The last trains ran just after midnight that Saturday."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Lincoln Avenue line",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "Webster St",
+                    "along": ["Lincoln Ave"],
+                    "end": "Tilden Way",
+                    "street basis": [
+                        {
+                            "streets": ["Lincoln Ave"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/lincoln-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

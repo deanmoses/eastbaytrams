@@ -1,0 +1,76 @@
+{
+    "id": "sp-encinal",
+    "type": "train",
+    "when": {
+        "from": {
+            "date": "1878-06-01",
+            "basis": {
+                "claims": ["wikipedia/1878-06-01-opened"],
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's."
+            }
+        },
+        "to": {
+            "date": "1941-01-18",
+            "basis": {
+                "claims": ["western-railroader-news/1941-01-18-closed"],
+                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. The last trains ran just after midnight that Saturday."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Encinal Avenue line",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "Tilden Way",
+                    "along": ["Fernside Blvd", "Encinal Ave"],
+                    "end": "Sherman St",
+                    "street basis": [
+                        {
+                            "streets": ["Fernside Blvd"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/fernside-blvd"]
+                            }
+                        },
+                        {
+                            "streets": ["Encinal Ave"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/encinal-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "start": "Sherman St",
+                    "along": ["Central Ave"],
+                    "end": "Webster St",
+                    "street basis": [
+                        {
+                            "streets": ["Central Ave"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/central-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

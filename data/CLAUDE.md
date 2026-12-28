@@ -4,7 +4,7 @@ Two kinds of file are here. The page content, which the rest of this file descri
 
 ## Records with a schema
 
-The start of the old rail network as records that follow `docs/domain-model.md`. **The move is part done:** it holds the 23 routes of the 1932 list as services and the 44 tram track lines as tracks, and not yet the trains or the tram lines no route of 1932 ran on. Nothing reads the services, tracks, companies or claims yet. The website, the map and the buses still read `maps/network/`, which stays the place to change the network until the owner says the move is on.
+The start of the old rail network as records that follow `docs/domain-model.md`. **The move is part done:** it holds every track line of the old data as a track, and as services the 23 routes of the 1932 list and the 15 train lines, and not yet the tram lines no route of 1932 ran on. Nothing reads the services, tracks, companies or claims yet. The website, the map and the buses still read `maps/network/`, which stays the place to change the network until the owner says the move is on.
 
 - `rail/services/`, `rail/tracks/`, `rail/companies/` — one record to a file, named by its id.
 - `rail/off-track.json` — the streets a service's routing rides that no track record rides, each with why it stands. The check refuses any other.
@@ -17,7 +17,7 @@ What no schema and no check can hold:
 - **A record holds what we conclude, and a claim what a source says.** A fact's `basis` names its claims, and gives the reasoning wherever the fact says more or other than they do. A fact with no claim is a guess, and its reasoning says so.
 - **A claim is never changed to fit a fact.** Its `quote` is the source's own words and its `statement` says no more than they do.
 - **What is not known is left out.** No empty value, no placeholder.
-- **Most records were moved from `maps/network/` by a script, and read like it.** Route 4, its five tracks and the companies were written by hand. In a moved record a service's first day is the earliest opening of any of its streets, which its reasoning says; a street's claim from a source that is not a map holds no words of the source; and a dated claim has a quote and no statement. Better any of these when the source is next read.
+- **Most records were moved from `maps/network/` by a script, and read like it.** Route 4, its five tracks and the companies were written by hand. In a moved record a service's first day is the earliest opening of any of its streets, which its reasoning says; a train line is one track and one service with the same streets and days, as the old data has it, though the Webster Street track carried a train and a tram; a street's claim from a source that is not a map holds no words of the source; and a dated claim has a quote and no statement. Better any of these when the source is next read.
 
 The check and the types:
 

@@ -1,0 +1,49 @@
+{
+    "id": "sp-dutton",
+    "type": "train",
+    "when": {
+        "to": {
+            "date": "1941-03-22",
+            "basis": {
+                "claims": ["sp-bulletin/1941-03-22-closed"],
+                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Dutton Avenue line",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "Havenscourt Blvd",
+                    "along": ["Bancroft Ave"],
+                    "end": "Dutton Ave",
+                    "street basis": [
+                        {
+                            "streets": ["Bancroft Ave"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/bancroft-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,64 @@
+{
+    "id": "key-sacramento",
+    "name": "Sacramento Street line",
+    "runs": [
+        {
+            "start": "Hopkins St",
+            "along": ["Sacramento St"],
+            "end": "Alcatraz Ave",
+            "basis": {
+                "reasoning": "South of Alcatraz Avenue the line cut across to Adeline Street; that part and the branch to Westbrae are not drawn. A table of routes on the web has local trams, route 33, on this track from 1926 to 28 February 1932; which part of it they ran on is not said, and they are not drawn as a line."
+            },
+            "street basis": [
+                {
+                    "streets": ["Sacramento St"],
+                    "basis": {
+                        "claims": ["terminal-railways-1916/sacramento-st", "gibbs-hill-1911/sacramento-st-unnamed"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "the whole line",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1911-11-11",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/1911-11-11-opened"],
+                        "reasoning": "15 November 1911 by the Oakland Tribune of 4 January 1912, read as poor OCR."
+                    }
+                }
+            }
+        },
+        {
+            "streets": ["Sacramento St"],
+            "when": {
+                "to": {
+                    "date": "1941-07-25",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed"],
+                        "reasoning": "Of: the whole line. The last day."
+                    }
+                }
+            }
+        }
+    ]
+}

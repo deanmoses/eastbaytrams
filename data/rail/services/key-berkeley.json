@@ -1,0 +1,78 @@
+{
+    "id": "key-berkeley",
+    "type": "train",
+    "when": {
+        "from": {
+            "date": "1903-10-26",
+            "basis": {
+                "claims": ["wikipedia/key-system-transbay-service-began"],
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. No report of the time could be read."
+            }
+        },
+        "to": {
+            "date": "1958-04-20",
+            "basis": {
+                "claims": ["wikipedia/1958-04-20-closed"],
+                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. 19 April 1958 by some sources. No source of the time was seen."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Berkeley line",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the Key Route's. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "40th St",
+                    "along": ["Adeline St", "Shattuck Ave", "Kala Bagai Way"],
+                    "end": "University Ave",
+                    "street basis": [
+                        {
+                            "streets": ["Adeline St"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "streets": ["Shattuck Ave"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/shattuck-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "streets": ["Kala Bagai Way"],
+                            "basis": {
+                                "claims": [
+                                    "railroad-commission-volumes/kala-bagai-way",
+                                    "sanborn-berkeley-1911/kala-bagai-way"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

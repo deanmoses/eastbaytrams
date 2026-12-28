@@ -1,0 +1,72 @@
+{
+    "id": "sp-california",
+    "name": "California Street line",
+    "runs": [
+        {
+            "start": "Stanford Ave",
+            "along": ["California St", "Monterey Ave", "Colusa Ave"],
+            "end": "Solano Ave",
+            "basis": {
+                "reasoning": "At its south end the line joined the Shattuck Avenue line near Stanford Avenue; the last few blocks are not drawn. The 1927 map brings the line round from California Street to Solano Avenue near Colusa Avenue; Monterey and Colusa avenues are the streets that fit and were not read off the map by name."
+            },
+            "street basis": [
+                {
+                    "streets": ["California St"],
+                    "basis": {
+                        "claims": ["bridge-report-1927/california-st-unnamed"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                },
+                {
+                    "streets": ["Monterey Ave"],
+                    "basis": {
+                        "claims": ["bridge-report-1927/monterey-ave-unnamed"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                },
+                {
+                    "streets": ["Colusa Ave"],
+                    "basis": {
+                        "claims": ["bridge-report-1927/colusa-ave-unnamed"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "the whole line",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1912-01-04",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-01-04-opened"],
+                        "reasoning": "A partial service. 3 January by Wikipedia."
+                    }
+                }
+            }
+        },
+        {
+            "part": "the whole line",
+            "when": {
+                "to": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/1933-03-closed"],
+                        "reasoning": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                    }
+                }
+            }
+        }
+    ]
+}

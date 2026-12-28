@@ -1,0 +1,30 @@
+{
+    "id": "southern-pacific",
+    "name": "Southern Pacific",
+    "names": [
+        {
+            "name": "Southern Pacific",
+            "when": {
+                "on": {
+                    "date": "1925-11-13"
+                }
+            },
+            "basis": {
+                "claims": ["railroad-commission-volumes/decision-15634-tracks-at-addison"]
+            }
+        }
+    ],
+    "legal names": [
+        {
+            "name": "Southern Pacific Company",
+            "when": {
+                "on": {
+                    "date": "1925-11-13"
+                }
+            },
+            "basis": {
+                "claims": ["railroad-commission-volumes/decision-15634-tracks-at-addison"]
+            }
+        }
+    ]
+}

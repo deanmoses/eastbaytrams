@@ -1,0 +1,109 @@
+{
+    "id": "sp-shattuck",
+    "type": "train",
+    "when": {
+        "from": {
+            "date": "1876-08-16",
+            "basis": {
+                "claims": ["wikipedia/1876-08-16-opened"],
+                "reasoning": "The earliest opening held for any part of the line: Shattuck Avenue to University Avenue. The old data holds the line as one thing, track and service, so the service's day is the line's. North to Vine Street in 1878."
+            }
+        },
+        "to": {
+            "date": "1941-07-25",
+            "basis": {
+                "claims": ["western-railroader-news/1941-07-25-closed-2"],
+                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. The last runs were that evening. The company's magazine gives 26 July."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Shattuck Avenue line",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "reasoning": "The old network data gives this company and no date or source for it."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "Hollis St",
+                    "along": [
+                        "Stanford Ave",
+                        "Adeline St",
+                        "Shattuck Ave",
+                        "Rose St",
+                        "Henry St",
+                        "Sutter St",
+                        "Solano Ave"
+                    ],
+                    "end": "The Alameda",
+                    "street basis": [
+                        {
+                            "streets": ["Stanford Ave"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/stanford-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "streets": ["Adeline St"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/adeline-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "streets": ["Shattuck Ave"],
+                            "basis": {
+                                "claims": [
+                                    "bridge-report-1927/shattuck-ave-unnamed",
+                                    "railroad-commission-volumes/shattuck-ave",
+                                    "sanborn-berkeley-1911/shattuck-ave"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "streets": ["Rose St"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "streets": ["Henry St"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/henry-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "streets": ["Sutter St"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/sutter-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "streets": ["Solano Ave"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/solano-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
