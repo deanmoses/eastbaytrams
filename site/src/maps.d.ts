@@ -59,13 +59,6 @@ declare module '#data/remnants.json' {
     export default value;
 }
 
-declare module '#data/systems.json' {
-    import type { SystemContents } from '#lib/systems/types.ts';
-
-    const value: SystemContents;
-    export default value;
-}
-
 declare module '#base/base.json' {
     import type { Frame } from '#lib/map/types.ts';
 

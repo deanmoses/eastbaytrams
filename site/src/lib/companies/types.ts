@@ -1,0 +1,87 @@
+// The shape of a company page's facts once they are joined. What the page says that no build can work out is the
+// `page` of the company's record, whose type is made from data/schemas/company.schema.json.
+import type { Cited } from '../cities/types.ts';
+import type { Frame, Kind, Label, Selection } from '../map/types.ts';
+
+/** A date of a company, in words for a page. */
+interface CompanyEvent {
+    /** The date as the data has it. */
+    date: string;
+    /** The date in words, such as `July 28, 1904` or `about 1862`. */
+    when: string;
+    label: string | undefined;
+    what: string;
+    source: Cited;
+}
+
+/** A service of a company: a tram with a number, a tram with none, or a train. */
+export interface CompanyService {
+    /** Its permanent id, such as `key-24` or `sp-ellsworth`. */
+    id: string;
+    /** Its page's address. A service with no page has none: it is named and not linked. */
+    slug: string | undefined;
+    /** As its page's heading names it, or for a service with no page, by the tracks it is known from. */
+    heading: string;
+    /** A tram with a number in the list of 1932, a tram with none, or a train. */
+    group: 'numbered' | 'tram' | 'train';
+    kind: Kind;
+    /** The length of it that is drawn. */
+    metres: number;
+    /** The years of its first opening and its last closing, where the data has them. */
+    opened: string | undefined;
+    closed: string | undefined;
+    /** For a tram with no page: the pages of another company's numbered trams that ran on its rails, where it is told. */
+    told: { slug: string; heading: string }[];
+}
+
+/** A city a company ran in. */
+export interface CompanyCity {
+    name: string;
+    /** Its page's address. */
+    slug: string;
+    /** The length of the company's streets inside the city's limits of today. */
+    metres: number;
+}
+
+/** Another company with a page. */
+interface CompanyLink {
+    slug: string;
+    title: string;
+}
+
+/** Everything a company's page shows, joined from the files. */
+export interface CompanyPage {
+    /** The company's id in data/rail/companies/. */
+    id: string;
+    slug: string;
+    /** The company's name in a list or a link, with no article: `Key System`. */
+    name: string;
+    /** The page's heading: "The Key System". */
+    title: string;
+    summary: string;
+    /** Every service the company operated, by id: what a service's page finds it by. */
+    ids: string[];
+    /** Its dates, earliest first. */
+    events: CompanyEvent[];
+    history: string[];
+    uncertain: string[];
+    /** Its services: the numbered trams, then the other trams, then the trains. */
+    services: CompanyService[];
+    /** The cities it ran in, north to south. */
+    cities: CompanyCity[];
+    /** The year the first of its services opened and the year the last of them closed, as the records have them. */
+    ran: { opened: string | undefined; closed: string | undefined };
+    /** The length of the streets that carried its trams, and of those that carried its trains. */
+    metres: { tram: number; train: number };
+    /** The company its track and services passed to, and those whose track and services passed to it. */
+    into: CompanyLink | undefined;
+    tookIn: CompanyLink[];
+    /** What the map lights up: every service that is the company's, by id. */
+    lit: Selection;
+    /** The part of the world a map of it shows, and nothing where none of its services is drawn. */
+    frame: Frame | undefined;
+    /** The street names of that map. */
+    labels: Label[];
+    /** What its dates and history rest on, then the maps and lists its services were read from. */
+    sources: Cited[];
+}

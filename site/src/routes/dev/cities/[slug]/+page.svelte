@@ -44,13 +44,13 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         ...(city.trams.length > 0 ? [{ label: 'Tram lines', text: String(city.trams.length) }] : []),
         ...(city.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(city.metres.tram)} miles` }] : []),
         ...(city.metres.train > 0 ? [{ label: 'Train streets', text: `${inMiles(city.metres.train)} miles` }] : []),
-        ...(data.systems.length > 0
+        ...(data.companies.length > 0
             ? [
                   {
                       label: 'Run by',
-                      links: data.systems.map((system) => ({
-                          text: system.name,
-                          href: resolve('/dev/systems/[slug]', { slug: system.slug }),
+                      links: data.companies.map((company) => ({
+                          text: company.name,
+                          href: resolve('/dev/companies/[slug]', { slug: company.slug }),
                       })),
                   },
               ]

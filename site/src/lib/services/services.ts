@@ -6,11 +6,21 @@ import type { OldNames } from '../map/network.ts';
 import { between, frameOf, labelsOf, lengthOf, flat, segments, span } from '../map/measure.ts';
 import type { Flat } from '../map/measure.ts';
 import type { Kind, Line, Network } from '../map/types.ts';
-import { companyOf, kindOf, sourcesOf } from '../rail/records.ts';
+import { calledOf, companyOf, kindOf, operatorOf, sourcesOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
 import type { Dated, Told } from '../rail/told.ts';
 import { formerNames, inWords, spelledOut } from '../words.ts';
-import type { BusNow, Event, Overlaps, ServiceMet, ServicePage, Source, Sources, StreetRidden } from './types.ts';
+import type {
+    BusNow,
+    Event,
+    Listed,
+    Overlaps,
+    ServiceMet,
+    ServicePage,
+    Source,
+    Sources,
+    StreetRidden,
+} from './types.ts';
 
 // Two services met where their streets come this close, in metres. A street the Census draws as two roadways can set
 // one up to 20 m off the middle, and the next street over is 60 m away or more.
@@ -356,4 +366,59 @@ export function servicePages(
             },
         ];
     });
+}
+
+/**
+ * Every service of the records, for the index: those with a page in the order of the pages, then those with none, by
+ * name. A service with no page is known only from its rails, so its towns and its length are those of the stretches
+ * the map has it on.
+ */
+export function listOf(told: Told[], network: Network, records: Records, pages: ServicePage[]): Listed[] {
+    const stretches = network.features.filter((feature) => isLine(feature));
+    const year = (dates: Dated[], which: 'first' | 'last'): string | undefined => {
+        const years = dates.map((dated) => dated.date.slice(0, 4)).toSorted();
+        return which === 'first' ? years[0] : years.at(-1);
+    };
+    const paged = pages.flatMap((page): Listed[] => {
+        const service = records.services.find((one) => one.id === page.id);
+        if (service === undefined) return [];
+        // The head of a page tells an opening, a closing or both: `spanOf()` labels each.
+        const yearOf = (word: string): string | undefined =>
+            page.span.find((fact) => fact.label.includes(word))?.date.slice(0, 4);
+        return [
+            {
+                id: page.id,
+                slug: page.slug,
+                name: /^\d+$/v.test(page.number ?? '') ? `${page.number ?? ''} · ${page.title}` : page.title,
+                type: page.type,
+                company: operatorOf(service),
+                towns: page.towns,
+                metres: page.metres,
+                drawn: page.drawn,
+                opened: yearOf('pened'),
+                closed: yearOf('losed'),
+            },
+        ];
+    });
+    const held = new Set(pages.map((page) => page.id));
+    const unpaged = records.services
+        .filter((service) => !held.has(service.id))
+        .map((service): Listed => {
+            const ridden = stretches.filter((stretch) => servicesOn(stretch).includes(service.id));
+            const dates = told.find((one) => one.id === service.id);
+            return {
+                id: service.id,
+                slug: undefined,
+                name: calledOf(records, service).name,
+                type: kindOf(service) === 'tram' ? 'tram' : 'train',
+                company: operatorOf(service),
+                towns: [...new Set(ridden.flatMap((stretch) => stretch.properties.town ?? []))],
+                metres: Math.round(ridden.reduce((sum, stretch) => sum + lengthOf(stretch), 0)),
+                drawn: dates?.drawn ?? 'part',
+                opened: year(dates?.opened ?? [], 'first'),
+                closed: year(dates?.closed ?? [], 'last'),
+            };
+        })
+        .toSorted((a, b) => byNumber(a.name, b.name));
+    return [...paged, ...unpaged];
 }

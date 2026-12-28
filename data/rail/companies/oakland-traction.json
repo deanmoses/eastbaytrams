@@ -45,5 +45,10 @@
         "basis": {
             "reasoning": "docs/research/line-dates-evidence.md has two days for the merger into the San Francisco-Oakland Terminal Railways: March 21, 1912, from the El Cerrito chronology, and April 2, 1912, from Hanson's history of 1958. Neither source's own words were copied, so no claim is named and only the year is held. That the merged company is the Key System under an earlier legal name is docs/domain-model.md's reading."
         }
+    },
+    "page": {
+        "slug": "oakland-traction",
+        "title": "Oakland Traction",
+        "summary": "Oakland Traction ran the trams of Oakland, Berkeley and the towns beside them on the map of 1911. In 1912 it was merged into the company that became the Key System."
     }
 }

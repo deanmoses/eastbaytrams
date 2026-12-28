@@ -22,7 +22,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/lib/sources/` — the sources in `data/evidence/sources/`, by id, for every page that cites one.
 - `src/lib/words.ts` — how a page puts the data in words: a street's name spelled out, a date, a length.
 - `src/lib/cities/` — the same for a city page. "City pages" below.
-- `src/lib/systems/` — the same for a system page. "System pages" below.
+- `src/lib/companies/` — the same for a company page. "Company pages" below.
 - `src/lib/photos/` — picks the old photographs a page shows. "Photographs" below.
 - `src/lib/rail/` — reads the records under `data/rail/` and the claims under `data/evidence/claims/`, for every page that needs a service, a track or a company. "The network map" and "Service pages" below.
 - `src/lib/lookup/` — street lookup's code. "Street lookup" below.
@@ -139,7 +139,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 ## Service pages
 
-A page for each old service that has one, a tram or a train, which `docs/history-pages.md` plans under "Service pages". All are development pages, with an index at `/dev/services`. **No service page is live:** the owner has not yet approved the layout, and a service page holds a map.
+A page for each old service that has one, a tram or a train, which `docs/history-pages.md` plans under "Service pages". All are development pages. `/dev/services` is their index: every service of the records under the company that operated it, trams and trains together, and one with no page named without a link. **No service page is live:** the owner has not yet approved the layout, and a service page holds a map.
 
 - **A page holds no fact of its own.** `src/lib/services/services.ts` joins it from the records in `data/rail/`, the built map file and `maps/buses/overlaps.json`, on a service's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A service whose record has a `page` gets a page with no change here: look at it after, since a page's map and wording are only as good as its data.
 - **Everything a page says of a service is worked out from the records,** by `toldOf()` in `src/lib/rail/told.ts`: its number, its page's words, its streets in order, its ends and its dates. No file under `site/` reads a list of services written by hand, and none may again.
@@ -161,21 +161,22 @@ A page for each of the 11 cities the old network ran in, which `docs/history-pag
 - **No count of the numbered routes alone is given.** Those are the routes of the 1932 list, which was not the network's peak.
 - **To go live,** a city page needs what a service page does, and a move to its address at the top level, as `/berkeley`, which `docs/history-pages.md` gives.
 
-## System pages
+## Company pages
 
-A page for each old system, a company's trams or trains with the companies it grew out of, which `docs/history-pages.md` plans under "System pages". All are development pages, with an index at `/dev/systems`. **No system page is live,** for the reasons no service page is. `src/lib/systems/` makes them, and what "Service pages" above rules holds here too.
+A page for each company that operated a service, which `docs/history-pages.md` plans under "Company pages". All are development pages, with an index at `/dev/companies`. **No company page is live,** for the reasons no service page is. `src/lib/companies/` makes them, and what "Service pages" above rules holds here too.
 
-- **A service belongs to a system by its company's name,** which a system's `companies` in `data/systems.json` name. The name is what the public called the company on the day the service's first operator is known, so a Key System train of 1911 is the `Key Route`'s: `companyOf()` in `src/lib/rail/records.ts`. The build stops at a company no system names.
-- **Rails one company laid and only another's service is known on are that other's line here.** The East Shore and Suburban's Macdonald Avenue is the Key System's route 1 alone, until a service of its own rides those tracks in `data/rail/`.
-- **No page says a company ran a line after it was merged away in 1912.** The years beside a line are the line's own, whoever ran it.
-- **Read the systems from `src/lib/systems/built.ts` in a page's `+page.server.ts`,** not in `src/lib/services/built.ts` or `src/lib/cities/built.ts`, which it imports.
-- **To go live,** a system page needs what a service page does, and an address, which is not decided: `docs/history-pages.md` says so.
+- **A service is on the page of the company that operated it,** the first `operators` entry of its record: `operatorOf()` in `src/lib/rail/records.ts`. A company gets a page when its record in `data/rail/companies/` has a `page`, and the build stops at a service whose company has none.
+- **A company's page lists its own services only.** One it took over has a page of its own, and each links to the other by the record's `successor`.
+- **Rails one company laid and only another's service is known on are that other's here.** The East Shore and Suburban's Macdonald Avenue is the Key System's route 1 alone, until a service of its own rides those tracks in `data/rail/`.
+- **No page says a company ran a service after it was merged away in 1912.** The years beside a service are its own, whoever ran it.
+- **Read the companies from `src/lib/companies/built.ts` in a page's `+page.server.ts`,** not in `src/lib/services/built.ts` or `src/lib/cities/built.ts`, which it imports.
+- **To go live,** a company page needs what a service page does, and an address, which is not decided: `docs/history-pages.md` says so.
 
 ## Photographs
 
-A service's page shows the old photographs taken where it ran, a city's those taken in it, and a system's those that name it. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
+A service's page shows the old photographs taken where it ran, a city's those taken in it, and a company's those that name it. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
 
-- **One leads the page, picked by hand:** the `photo` of the `page` in a service's record, or of the page's entry in `data/cities.json` or `data/systems.json`. The build stops when it names one the page does not show. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
+- **One leads the page, picked by hand:** the `photo` of the `page` in a service's record, or of a company's record, or of the page's entry in `data/cities.json`. The build stops when it names one the page does not show. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
 - **A photograph under a license shows its credit and names the license,** which the license asks for.
 - **The pictures are plain `<img>` elements from `photos.eastbaytrams.org`,** the one exception to the rule that a picture is an `<enhanced:img>`. The content security policy in `vite.config.ts` names that host.
 - **A page writes `<Photographs photos={data.photos} />` and nothing round it.** The block is its own section and draws nothing where there are none.

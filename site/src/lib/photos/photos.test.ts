@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { readRecords } from '../rail/read-records.ts';
 import type { CityContents } from '../cities/types.ts';
-import type { SystemContents } from '../systems/types.ts';
 import { PHOTO_HOST, photosBy, photosIn, photosOf } from './photos.ts';
 import type { Fleet, PhotoEntry, PhotoFile, Ran } from './types.ts';
 
@@ -13,7 +12,7 @@ const read = (name: string): unknown => JSON.parse(readFileSync(new URL(name, re
 const file = read('data/photos.json') as PhotoFile;
 const { services } = readRecords();
 const cities = read('data/cities.json') as CityContents;
-const systems = read('data/systems.json') as SystemContents;
+const records = readRecords();
 
 /** A tram service of the Key System and the company it grew out of, which ran for as long as is asked. */
 const tram = (id: string, from?: string, to?: string): Ran => ({
@@ -144,15 +143,14 @@ test('a city shows the photographs taken in it, of every year and car, oldest fi
     assert.throws(() => shown('elsewhere'));
 });
 
-test("a system shows the photographs that name it, less those of another's cars or another time", () => {
-    const system: Fleet = {
-        slug: 'southern-pacific',
+test("a company shows the photographs that name it, less those of another's cars or another time", () => {
+    const fleet: Fleet = {
+        company: 'southern-pacific',
         types: ['train'],
         from: 'about 1862',
         to: '1941-07-25',
-        companies: ['southern-pacific'],
     };
-    const mine = { systems: ['key-system', 'southern-pacific'] };
+    const mine = { companies: ['key-system', 'southern-pacific'] };
     const made: PhotoFile = {
         photos: [
             entry('its-train', { ...mine, date: '1911', cars: [{ type: 'train', power: 'electric' }] }),
@@ -161,29 +159,24 @@ test("a system shows the photographs that name it, less those of another's cars 
             entry('a-tram', { ...mine, cars: [{ type: 'tram', power: 'electric' }] }),
             entry('a-key-train', { ...mine, cars: [{ type: 'train', power: 'electric', company: 'key-system' }] }),
             entry('after-it-ended', { ...mine, date: '1950' }),
-            entry('not-named', { systems: ['key-system'] }),
+            entry('not-named', { companies: ['key-system'] }),
         ],
     };
     assert.deepEqual(
-        photosBy(made, system).map((photo) => photo.id),
+        photosBy(made, fleet).map((photo) => photo.id),
         ['empty', 'no-cars-told', 'its-train'],
     );
-    assert.throws(() => photosBy(made, system, 'a-tram'));
+    assert.throws(() => photosBy(made, fleet, 'a-tram'));
 });
 
-test('every lead picked in data/cities.json and data/systems.json is a photograph of that page', () => {
+test('every lead picked in data/cities.json and in a company\u{2019}s record is a photograph of that page', () => {
     const picked = cities.cities.filter((city) => city.photo !== undefined);
     assert.ok(picked.length > 0);
     for (const city of picked) assert.equal(photosIn(file, city.name, city.photo)[0]?.id, city.photo);
-    for (const system of systems.systems) {
-        // The tag alone: the page's own check, with the system's dates, kinds and companies, runs in the build.
-        const all: Fleet = {
-            slug: system.slug,
-            types: ['tram', 'train'],
-            from: undefined,
-            to: undefined,
-            companies: ['key-system', 'oakland-traction', 'east-shore-and-suburban', 'southern-pacific'],
-        };
-        assert.equal(photosBy(file, all, system.photo)[0]?.id, system.photo);
+    for (const company of records.companies) {
+        if (company.page?.photo === undefined) continue;
+        // The tag and the cars' company: the page's own check, with the company's dates and kinds, runs in the build.
+        const all: Fleet = { company: company.id, types: ['tram', 'train'], from: undefined, to: undefined };
+        assert.equal(photosBy(file, all, company.page.photo)[0]?.id, company.page.photo);
     }
 });

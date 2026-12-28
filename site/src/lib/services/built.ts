@@ -8,7 +8,7 @@ import type { Card } from '#lib/map/types.ts';
 import { claims, records } from '#lib/rail/built.ts';
 import { toldOf } from '#lib/rail/told.ts';
 import { inMiles } from '#lib/words.ts';
-import { servicePages } from '#lib/services/services.ts';
+import { listOf, servicePages } from '#lib/services/services.ts';
 import { sources } from '#lib/sources/built.ts';
 
 /** What the records tell of every service: its dates, its streets in order and its page's own words. */
@@ -16,6 +16,9 @@ export const told = toldOf(records, file, claims);
 
 /** Every service's page: the numbered trams, then the trams with no number, then the trains. */
 export const pages = servicePages(told, lines, names, records, overlaps, sources);
+
+/** Every service of the records, with a page or without: what the index lists. */
+export const list = listOf(told, lines, records, pages);
 
 /** The credit the bus operators ask for wherever their data is shown. */
 export const { credit } = overlaps;

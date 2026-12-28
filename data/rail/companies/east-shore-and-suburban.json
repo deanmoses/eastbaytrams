@@ -46,5 +46,70 @@
         "basis": {
             "reasoning": "docs/research/line-dates-evidence.md has two days for the merger into the San Francisco-Oakland Terminal Railways: March 21, 1912, from the El Cerrito chronology, and April 2, 1912, from Hanson's history of 1958. Neither source's own words were copied, so no claim is named and only the year is held. That the merged company is the Key System under an earlier legal name is docs/domain-model.md's reading."
         }
+    },
+    "page": {
+        "slug": "east-shore-and-suburban",
+        "title": "The East Shore and Suburban",
+        "photo": "east-shore-and-suburban-car-and-crew-1905",
+        "summary": "The East Shore and Suburban Railway built the tram lines of Richmond, San Pablo and El Cerrito. In 1912 it was merged into the company that became the Key System.",
+        "dates": [
+            {
+                "date": "1904-07-28",
+                "label": "First tram",
+                "what": "The railway opened along Macdonald Avenue, joining the old town of Richmond and the new.",
+                "source": {
+                    "title": "Oakland Tribune, July 29, 1904",
+                    "url": "https://archive.org/details/oakland-tribune-1904-07-29"
+                }
+            },
+            {
+                "date": "1905",
+                "what": "A line opened east along Macdonald Avenue to San Pablo Avenue, and south along San Pablo Avenue to the county line.",
+                "source": {
+                    "title": "East Shore & Suburban Railway & other El Cerrito Railroad Chronology, El Cerrito Historical Society, 2012",
+                    "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+                }
+            },
+            {
+                "date": "1912-03-21",
+                "label": "Merged",
+                "what": "The railway was merged with Oakland Traction and the Key Route into the San Francisco-Oakland Terminal Railways.",
+                "source": {
+                    "title": "East Shore & Suburban Railway & other El Cerrito Railroad Chronology, El Cerrito Historical Society, 2012",
+                    "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+                }
+            },
+            {
+                "date": "1933-11",
+                "label": "Last tram on its lines",
+                "what": "Buses replaced the trams in Richmond, on the last of the lines the railway had built.",
+                "source": {
+                    "title": "Richmond Record-Herald, November 7, 1933",
+                    "url": "https://archive.org/details/cric_006542"
+                }
+            }
+        ],
+        "history": [
+            "The East Shore and Suburban Railway began running trams on July 28, 1904. Lines followed along Sixth Street to North Richmond and along Ohio Street in January 1905, along 23rd Street to San Pablo in February 1906, to Pullman on April 10, 1909, and to Grand Canyon Park, today's Alvarado Park, in June 1909.",
+            "Oakland Traction gained control of the company in 1910. On March 21, 1912 it was merged into the San Francisco-Oakland Terminal Railways, and from then on its lines were part of what became the Key System.",
+            "The lines met the ferries. A quarter mile of track to the Marin ferry at Point Orient opened on May 1, 1915, and a line to the San Rafael ferry at Point Castro ran from September 2, 1924 to October 1, 1932.",
+            "The line along Sixth Street closed on July 3, 1932, and the line along 23rd Street on August 1, 1932. The last, along Macdonald Avenue and San Pablo Avenue, went over to buses in November 1933.",
+            "AC Transit's bus yard in Richmond was the trams' Northern Carhouse."
+        ],
+        "uncertain": [
+            "The streets of five of the lines are from a local history society's chronology of 2012, not from a map of the time.",
+            "When the lines on Ohio Street, to Pullman and to East Shore Park closed was not found.",
+            "The line along San Pablo Avenue to the county line opened on April 29, 1905 by one source and in October 1905 by another."
+        ],
+        "sources": [
+            {
+                "title": "Wikipedia, East Shore and Suburban Railway",
+                "url": "https://en.wikipedia.org/wiki/East_Shore_and_Suburban_Railway"
+            },
+            {
+                "title": "Wikipedia, Key System",
+                "url": "https://en.wikipedia.org/wiki/Key_System"
+            }
+        ]
     }
 }

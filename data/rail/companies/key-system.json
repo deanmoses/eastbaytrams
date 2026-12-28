@@ -94,5 +94,125 @@
         "basis": {
             "claims": ["transit-times/1960-09-take-over-on-october-1", "transit-times/1960-10-change-over"]
         }
+    },
+    "page": {
+        "slug": "key-system",
+        "title": "The Key System",
+        "photo": "piedmont-car-942-beside-the-h-c-capwell",
+        "summary": "The Key System ran most of the East Bay's trams, and the trains that crossed the bay to San Francisco. It grew out of older companies, Oakland Traction and the Key Route among them.",
+        "dates": [
+            {
+                "date": "1869",
+                "label": "Oldest line",
+                "what": "A horse-drawn rail car began carrying passengers along Telegraph Avenue and Broadway in Oakland, on a line that Oakland Traction later ran.",
+                "source": {
+                    "title": "UC Berkeley Graduate School of Journalism, on AC Transit's history",
+                    "url": "https://projects.journalism.berkeley.edu/actransit/conis_feature.html"
+                }
+            },
+            {
+                "date": "1891-05-12",
+                "what": "Oakland's first electric line opened, up Grove Street, now Martin Luther King Jr. Way, to Berkeley.",
+                "source": {
+                    "title": "Oakland LocalWiki, Oakland Consolidated Street Railway",
+                    "url": "https://localwiki.org/oakland/Oakland_Consolidated_Street_Railway"
+                }
+            },
+            {
+                "date": "1903-10-26",
+                "label": "First train",
+                "what": "The first Key Route train ran, on the Berkeley line along Adeline Street and Shattuck Avenue.",
+                "source": {
+                    "title": "Wikipedia, Key System",
+                    "url": "https://en.wikipedia.org/wiki/Key_System"
+                }
+            },
+            {
+                "date": "1912-03-21",
+                "what": "Oakland Traction, the Key Route and Richmond's East Shore and Suburban were merged into one company, the San Francisco-Oakland Terminal Railways.",
+                "source": {
+                    "title": "East Shore & Suburban Railway & other El Cerrito Railroad Chronology, El Cerrito Historical Society, 2012",
+                    "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+                }
+            },
+            {
+                "date": "1939-01-15",
+                "what": "The trains began running over the Bay Bridge to San Francisco, and the ferries from the pier ended.",
+                "source": {
+                    "title": "Southern Pacific Bulletin, February 1939",
+                    "url": "https://archive.org/details/cscrm_002127"
+                }
+            },
+            {
+                "date": "1948-11",
+                "label": "Last tram",
+                "what": "The last trams ran, and buses took their place.",
+                "source": {
+                    "title": "Wikipedia, Key System",
+                    "url": "https://en.wikipedia.org/wiki/Key_System"
+                }
+            },
+            {
+                "date": "1958-04-20",
+                "label": "Last train",
+                "what": "The last train across the bay ran.",
+                "source": {
+                    "title": "Wikipedia, Key System",
+                    "url": "https://en.wikipedia.org/wiki/Key_System"
+                }
+            },
+            {
+                "date": "1960-10-01",
+                "what": "The Alameda-Contra Costa Transit District, AC Transit, took the system over.",
+                "source": {
+                    "title": "Transit Times, October 1960",
+                    "url": "https://www.actransit.org/sites/default/files/2020-08/03-06.pdf"
+                }
+            }
+        ],
+        "history": [
+            "The old network was several companies' lines, and most of them were joined in the Key System. Francis \"Borax\" Smith's network of lines in time stretched from Richmond to San Leandro, and the line through San Leandro ran on to Hayward from 1892 until March 10, 1935.",
+            "The trams came with the land. Smith and his partner Frank Havens bought about 13,000 acres, more than 20 square miles, through the Realty Syndicate, and the trams and trains were laid out to serve the neighborhoods to be built on it. By 1912, more than 50,000 house lots had been made close to tram routes in Oakland. The lines brought shopping streets too: Grand Lake, Rockridge, Piedmont Avenue, and stretches of San Pablo Avenue and of East 14th Street, now International Boulevard.",
+            "The company changed its name as it grew. It was the San Francisco, Oakland and San Jose Railway from 1902, the San Francisco-Oakland Terminal Railways from 1912, the Key System Transit Company after a bankruptcy in December 1923, and the Key System from 1938.",
+            "The train lines across the bay were given letters. The Berkeley line became the F, the Piedmont line the C, the Claremont line the E, the Sacramento Street line the H and the 22nd Street line the B. The A, along 12th Street in Oakland, and the G, a shuttle at Westbrae, are not among the lines drawn.",
+            "At their peak in the 1920s, the Key System and the East Bay's other tram companies carried more than 100 million passengers a year.",
+            "From January 1943 to September 1945 the Key System's Shipyard Railway carried workers between Oakland and the Kaiser shipyards in Richmond.",
+            "The trams were dark green and cream at first, and later orange. The trains that crossed the bay were orange with a silver top. Green and yellow came last, from National City Lines, which repainted the fleet after buying the system.",
+            "In September 1960 the state's utilities commission let Key System Transit Lines sell its property to the Alameda-Contra Costa Transit District. The price was $7,500,000."
+        ],
+        "uncertain": [
+            "The last day of the trams is given as November 27, 1948 by one source and November 28 by another.",
+            "The last day of the trains is given as April 19 or April 20, 1958. No report of the time was found.",
+            "When the train lines were given their letters is not settled. One written list of the routes has the letters adopted in November 1934. Wikipedia has them adopted in 1939, when the trains began to cross the Bay Bridge. A news item of March 1939 uses the letters.",
+            "The numbered tram routes come from one written list of them, which names no sources of its own.",
+            "Three tram lines are known by name and date and are not drawn, because no source read gives their streets: 90th Avenue, the San Lorenzo branch, and East 8th Street and 5th Avenue.",
+            "The trains' line along 12th Street in Oakland is not among the lines drawn, and when it opened was not found."
+        ],
+        "sources": [
+            {
+                "title": "KQED, The Rise and Fall of the Bay Area's Streetcar Transit System",
+                "url": "https://www.kqed.org/news/12073762/the-rise-and-fall-of-bay-area-streetcar-transit-system"
+            },
+            {
+                "title": "Hayward Area Historical Society, History of the Electric Railway",
+                "url": "https://www.haywardareahistory.org/history-of-the-electric-railway"
+            },
+            {
+                "title": "Western Railway Museum, Key System 561",
+                "url": "https://www.wrm.org/visit/car-roster/passenger-cars/interurban/item/66-key-system-561"
+            },
+            {
+                "title": "Transit Times, September 1960",
+                "url": "https://www.actransit.org/sites/default/files/2020-08/03-05.pdf"
+            },
+            {
+                "title": "tundria.com, \"San Francisco 1932\"",
+                "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml"
+            },
+            {
+                "title": "The Western Railroader, March 1939",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1939-03_2_5"
+            }
+        ]
     }
 }

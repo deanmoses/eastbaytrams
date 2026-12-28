@@ -125,8 +125,8 @@ it, under "Service pages".
                     </a>{/if}{after(at)}
             {/each}
             It was run by
-            {#if data.system === undefined}{company}{:else}<a
-                    href={resolve('/dev/systems/[slug]', { slug: data.system })}
+            {#if data.companyPage === undefined}{company}{:else}<a
+                    href={resolve('/dev/companies/[slug]', { slug: data.companyPage })}
                 >
                     {company}
                 </a>{/if}{companyYear === undefined ? '' : ` ${companyYear}`}.

@@ -9,7 +9,7 @@ import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
 import { calledOf, companyOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { inMiles, inWords, spelledOut, wasCalled } from '../words.ts';
-import { servicePages } from './services.ts';
+import { listOf, servicePages } from './services.ts';
 import { readSources } from '../sources/read-sources.ts';
 import type { Overlaps } from './types.ts';
 
@@ -346,4 +346,25 @@ test('a source the story cites is not listed twice on a page', () => {
         const urls = [...candidate.sources, ...candidate.storySources].map((source) => source.url);
         assert.equal(new Set(urls).size, urls.length, candidate.id);
     }
+});
+
+test('the index lists every service of the records once, with a page or without', () => {
+    const list = listOf(told, network, records, pages);
+    assert.deepEqual(
+        list.map((listed) => listed.id).toSorted(),
+        records.services.map((service) => service.id).toSorted(),
+    );
+    for (const listed of list) {
+        const own = pages.find((candidate) => candidate.id === listed.id);
+        assert.equal(listed.slug, own?.slug, listed.id);
+        assert.ok(listed.metres > 0, listed.id);
+        assert.ok(
+            records.companies.some((company) => company.id === listed.company),
+            listed.id,
+        );
+    }
+    // A service with no page is named by the tracks it is known from, and is not linked.
+    const sixteenth = list.find((listed) => listed.id === 'ot-16th');
+    assert.deepEqual([sixteenth?.name, sixteenth?.slug, sixteenth?.type], ['16th Street', undefined, 'tram']);
+    assert.equal(list.find((listed) => listed.id === 'key-24')?.name, '24 · Dwight Way');
 });

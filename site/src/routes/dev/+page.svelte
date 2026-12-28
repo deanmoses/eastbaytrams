@@ -26,7 +26,7 @@ shows. A development page itself: the build leaves it out.
                 {
                     href: resolve('/dev/services'),
                     name: 'Services',
-                    shows: 'A page for each old service: the numbered trams, the trams with no number and the trains. Each has its map, streets, dates, buses of today and sources.',
+                    shows: 'Every old service, tram or train, listed by its company, and a page for each that has one. Each has its map, streets, dates, buses of today and sources.',
                 },
                 {
                     href: resolve('/dev/cities'),
@@ -34,9 +34,9 @@ shows. A development page itself: the build leaves it out.
                     shows: 'A page for each of the 11 cities: whether trams ran there and when, its lines, its streets and what is left to see.',
                 },
                 {
-                    href: resolve('/dev/systems'),
-                    name: 'Systems',
-                    shows: 'A page for each company\u{2019}s system: the Key System, the Southern Pacific\u{2019}s red trains and the East Shore and Suburban, each with its lines, cities and dates.',
+                    href: resolve('/dev/companies'),
+                    name: 'Companies',
+                    shows: 'A page for each company: the Key System, Oakland Traction, the Southern Pacific and the East Shore and Suburban, each with its services, cities and dates.',
                 },
                 {
                     href: resolve('/dev/near'),

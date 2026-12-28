@@ -53,7 +53,7 @@ function span(text: string, about: number): [number, number] {
     return how === 'about' ? [start - about, end + about] : [start, end];
 }
 
-/** Whether the photograph was surely taken before the service or system began or after it ended. */
+/** Whether the photograph was surely taken before the service or company began or after it ended. */
 function outside(entry: PhotoEntry, service: Pick<Ran, 'from' | 'to'>): boolean {
     const [earliest, latest] = span(`${entry.when ?? ''} ${entry.date}`.trim(), ABOUT_PHOTO);
     const [began] = service.from === undefined ? [-Infinity] : span(service.from, ABOUT_SERVICE);
@@ -121,7 +121,7 @@ export function photosOf(file: PhotoFile, service: Ran, lead?: string): Photo[] 
     );
 }
 
-/** Oldest first, which is how a city's page and a system's page show theirs. */
+/** Oldest first, which is how a city's page and a company's page show theirs. */
 const oldestFirst = (a: PhotoEntry, b: PhotoEntry): number => a.date.localeCompare(b.date) || a.id.localeCompare(b.id);
 
 /**
@@ -137,26 +137,26 @@ export function photosIn(file: PhotoFile, town: string, lead?: string): Photo[] 
 }
 
 /**
- * The photographs of a system, and only those with copies for the web: those that name it, taken while it ran, as
- * far as the date tells. One whose every car is surely another system's, by its company or its kind, is left out,
+ * The photographs of a company, and only those with copies for the web: those that name it, taken while it ran, as
+ * far as the date tells. One whose every car is surely another company's, or of a kind it never ran, is left out,
  * and the empty street is kept. `lead` is the id of the one picked by hand, which comes first. The rest are oldest
  * first.
  */
-export function photosBy(file: PhotoFile, system: Fleet, lead?: string): Photo[] {
+export function photosBy(file: PhotoFile, fleet: Fleet, lead?: string): Photo[] {
     const own = (car: Car): boolean =>
-        system.types.includes(car.type) && (car.company === undefined || system.companies.includes(car.company));
+        fleet.types.includes(car.type) && (car.company === undefined || car.company === fleet.company);
     const its = copied(file)
         .filter(
             (entry) =>
-                entry.systems?.includes(system.slug) === true &&
-                !outside(entry, system) &&
+                entry.companies?.includes(fleet.company) === true &&
+                !outside(entry, fleet) &&
                 (entry.cars === undefined || entry.cars.length === 0 || entry.cars.some((car) => own(car))),
         )
         .toSorted(oldestFirst);
     return led(
         its,
         lead,
-        `data/systems.json gives ${system.slug}`,
-        'it must have a copy, name the system, be taken while it ran, and not show only another system\u{2019}s cars',
+        `data/rail/companies/${fleet.company}.json gives its page`,
+        'it must have a copy, name the company, be taken while it ran, and not show only another company\u{2019}s cars',
     );
 }

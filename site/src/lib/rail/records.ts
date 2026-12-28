@@ -89,6 +89,13 @@ export function sourcesOf(service: Service): string[] {
     return [...new Set(claims.map((claim) => claim.slice(0, claim.indexOf('/'))))];
 }
 
+/** The company that operated a service, by its id: the first operator its record names. It fails on one with none. */
+export function operatorOf(service: Service): string {
+    const company = service.operators?.[0]?.company;
+    if (company === undefined) throw new Error(`data/rail/services/${service.id}.json names no operator.`);
+    return company;
+}
+
 /**
  * The name a page gives the company that ran a service: what the public called the company on the day the service's
  * first operator is known on, as `Key Route` in 1911, else the company's own name. It fails on a service with no

@@ -4,7 +4,7 @@ Two kinds of file are here. The page content, which the rest of this file descri
 
 ## Records with a schema
 
-The old rail network as records that follow `docs/domain-model.md`: every line of track as tracks of one street each, and the services that rode them. **This is the network's data, and the one place to change it.** `maps/network/build.py` traces the map from it, `maps/buses/` matches today's buses to it, and the website's route, city and system pages, its photograph picker and its street lookup read it. So a change here can change a page or the map, or stop the build: after one, run `python3 maps/network/build.py` and commit the map file with it.
+The old rail network as records that follow `docs/domain-model.md`: every line of track as tracks of one street each, and the services that rode them. **This is the network's data, and the one place to change it.** `maps/network/build.py` traces the map from it, `maps/buses/` matches today's buses to it, and the website's service, city and company pages, its photograph picker and its street lookup read it. So a change here can change a page or the map, or stop the build: after one, run `python3 maps/network/build.py` and commit the map file with it.
 
 - `rail/services/`, `rail/tracks/`, `rail/companies/` — one record to a file, named by its id.
 - `evidence/sources/` — the works that claims are read from, one to a file. **These are read:** the network's build and date check and the website's pages cite them by id, so a source's id never changes.
@@ -47,7 +47,7 @@ The check and the types:
 
 ## Page content
 
-Four files hold what the website's history pages say that no build can work out, and a service's `page` in `data/rail/services/` holds it for the service pages: `cities.json` for the city pages, `systems.json` for the system pages, `remnants.json` for what is left to see and `photos.json` for the old photographs. All are written by hand, from the research in `docs/research/`.
+Three files hold what the website's history pages say that no build can work out, and the `page` of a service's or a company's record in `data/rail/` holds it for the service and company pages: `cities.json` for the city pages, `remnants.json` for what is left to see and `photos.json` for the old photographs. All are written by hand, from the research in `docs/research/`.
 
 ## A service's page
 
@@ -74,18 +74,16 @@ Everything else on the page is worked out: its number and name from the service'
 - **`history`** is the city's story, a paragraph to an entry. Left out where there is nothing sourced to say.
 - **`sources`** lists what `history` rests on, each a `title` and a `url`.
 
-## A system's entry
+## A company's page
 
-`systems.json` holds what a system's page says that no build can work out. A system is a company's trams or trains, with the companies it grew out of. `docs/history-pages.md` plans the pages, under "System pages", and `site/CLAUDE.md` says how the site reads this file, under "System pages". A system's lines, its cities and its length of track come from `maps/network/`. Do not repeat them here.
+A company's `page`, in its record under `rail/companies/`, is what its page on the site says that no build can work out. A company has a page when it operated a service: the site's build stops at a service whose company has none. `docs/history-pages.md` plans the pages, under "Company pages", and `site/CLAUDE.md` says how the site reads them, under "Company pages". A company's services, its cities and its length of street come from the records and `maps/network/`. Do not repeat them here. The company's name on the page is the record's `name`, and the company it was merged into is the record's `successor`.
 
 - **`slug`** is the page's address: the name in lower case, with hyphens, as `key-system`.
-- **`name`** is the system's name in a list or a caption, with no article: `Key System`. **`title`** is the page's heading: `The Key System`.
-- **`companies`** lists the companies whose services in `data/rail/services/` are this system's, each by the name its record in `data/rail/companies/` gives. It is the whole join: a line belongs to the system that names its company. Every company that operates a service is in one system and no more, and the site's build stops when one is in none or in two, or when a system names a company no line has. So a new company that operates a service needs a system here in the same change.
-- **`photo`** is the photograph that leads the page, by its `id` in `photos.json`, picked by hand. It has to be one the page shows, as `systems` under "A photograph's entry" says, or the site's build stops.
-- **`into`** is the `slug` of the system this one was merged into. Left out for a system that was not.
-- **`summary`** says what the system was, in a sentence or two. It goes under the page's heading.
-- **`dates`** lists what happened to the system and when. Each has a `date`, as `1904-07-28`, `1933-11` or `1904`; `when`, which is `by`, `after` or `about` where the source does not give the date outright; `what`, a sentence for a visitor; and `source`, a `title` and a `url`. One with a `label`, such as `Last tram`, is also among the facts at the head of the page, under that name. A line's own openings and closings are in its tracks and its service, in `data/rail/`: give here only the dates of the system as a whole.
-- **`history`** is the system's story, a paragraph to an entry. Left out where there is nothing sourced to say.
+- **`title`** is the page's heading: `The Key System`.
+- **`photo`** is the photograph that leads the page, by its `id` in `photos.json`, picked by hand. It has to be one the page shows, as `companies` under "A photograph's entry" says, or the site's build stops.
+- **`summary`** says what the company was, in a sentence or two. It goes under the page's heading.
+- **`dates`** lists what happened to the company and when. Each has a `date`, as `1904-07-28`, `1933-11` or `1904`; `when`, which is `by`, `after` or `about` where the source does not give the date outright; `what`, a sentence for a visitor; and `source`, a `title` and a `url`. One with a `label`, such as `Last tram`, is also among the facts at the head of the page, under that name. A service's own openings and closings are in its tracks and its record: give here only the dates of the company as a whole.
+- **`history`** is the company's story, a paragraph to an entry. Left out where there is nothing sourced to say.
 - **`uncertain`** lists what is not known or not settled, a sentence or two to an entry, from the research's own notes of what sources disagree on or what was not found. Left out where there is nothing.
 - **`sources`** lists what `history` rests on, each a `title` and a `url`.
 
@@ -106,7 +104,7 @@ Only what can be seen today goes here. A place of which nothing is left, as Idor
 
 ## A photograph's entry
 
-`photos.json` lists the old photographs the campaign may publish. The owner decided on 27 December 2026 that these are photographs in the public domain, or under a free license with the credit it asks for, and that each entry says which and why. `docs/research/photographs.md` gives the rules it goes by, where photographs were looked for, and those whose rights are not settled, which stay out of this file. No image file is in the repo. `check_photos.py`, which `scripts/lint.sh` runs, refuses an entry that lacks its rights or names a line, town or system that is not there.
+`photos.json` lists the old photographs the campaign may publish. The owner decided on 27 December 2026 that these are photographs in the public domain, or under a free license with the credit it asks for, and that each entry says which and why. `docs/research/photographs.md` gives the rules it goes by, where photographs were looked for, and those whose rights are not settled, which stay out of this file. No image file is in the repo. `check_photos.py`, which `scripts/lint.sh` runs, refuses an entry that lacks its rights or names a line, town or company that is not there.
 
 - **`id`** is permanent and readable, as `broadway-oakland-1906`.
 - **`title`** is what a caption calls it. **`shows`** says what is in the picture, written by looking at it and not from the source's caption.
@@ -130,10 +128,10 @@ Only what can be seen today goes here. A place of which nothing is left, as Idor
 - **`cars`** lists the cars in view, one entry for each kind of car, and is an empty list where the street is empty. Every photograph with `lines` and an `image` has it, since a service's page leaves out a photograph whose every car is surely another service's. An entry has `type`, `tram` or `train`, and `power`, `horse`, `cable`, `steam` or `electric`. It has `company`, an id in `data/rail/companies/`, only where the car or the date settles it, and `service`, an id in `data/rail/services/`, only where a sign on the car or the place settles it: a steam train at Berkeley station is the Southern Pacific's Shattuck Avenue service, and a tram at a corner ten services used is left with none. `number` is the car's number where it can be read.
 - **`streets`** lists the streets whose rails are in view, each by its name in `maps/network/data/network.geojson` for the entry's town, as `San Pablo Ave`, so that a street's photographs can be found by the name the map data uses. That is today's name: Castro Street in Hayward is `Mission Blvd`. A street the network data does not have is told in `where` only.
 - **`lines`** lists the services that ran at the place, by their ids in `data/rail/services/`. For a `corner` they are those the built map has within 40 m of the point. For a `street` they were picked by hand. They say what ran there, at any time, not what the picture shows: a view of 1870 on Broadway lists the electric lines that came later.
-- **`systems`** lists the systems the picture belongs to, by their `slug` in `systems.json`. A picture of a car with no place has this and no `lines`. A picture of a bus with no tram or train in it belongs to no system: the systems are of trams and trains, and a system's page shows its photographs. One with both, as a tram beside the bus that met it, keeps its system. A system's page shows every photograph that names it, unless the date puts it outside the system's years or `cars` says every car in view is another system's. So where a place had two systems' rails and the cars are one's, say so in `cars`.
+- **`companies`** lists the companies the picture belongs to, by their `id` in `rail/companies/`. A picture of a car with no place has this and no `lines`. A picture of a bus with no tram or train in it belongs to no company here: the pages are of trams and trains, and a company's page shows its photographs. One with both, as a tram beside the bus that met it, keeps its company. A company's page shows every photograph that names it, unless the date puts it outside the company's years or `cars` says every car in view is another company's. So where a place had two companies' rails and the cars are one's, say so in `cars`. A picture of an Oakland Traction car names Oakland Traction, not the Key System that took it over.
 - **`kind`** is `film` for a moving picture. Left out for a photograph.
 
-**To find photographs:** by route or line, `lines`; by city, `place.town`; by street, `streets` with the town; by company, `systems`; by place on the map, `place.point`, which only a `corner` has; by year, `date`.
+**To find photographs:** by route or line, `lines`; by city, `place.town`; by street, `streets` with the town; by company, `companies`; by place on the map, `place.point`, which only a `corner` has; by year, `date`.
 
 Add a photograph only when its rights are sure, and say what makes them sure in `evidence`. One that is likely goes in the research doc's "Not settled" until what it lacks is found. Keep the set varied: a ninth view of the pier adds less than a first of a line that has none.
 

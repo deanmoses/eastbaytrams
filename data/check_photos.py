@@ -2,7 +2,7 @@
 
 The campaign publishes only photographs in the public domain, and an entry with no reason
 given would be published on trust. This checks that each entry has its rights, that its
-fields are ones `CLAUDE.md` describes, and that the lines, town and systems it names exist.
+fields are ones `CLAUDE.md` describes, and that the lines, town and companies it names exist.
 
 Run it from anywhere after changing `photos.json`:
 
@@ -54,7 +54,7 @@ FIELDS = (
     "streets",
     "lines",
     "cars",
-    "systems",
+    "companies",
     "kind",
 )
 NEEDED = ("id", "title", "shows", "page", "holder", "date", "rights")
@@ -77,7 +77,7 @@ def faults() -> list[str]:
         about = stretch["properties"]
         if about.get("street") and about.get("town"):
             streets.setdefault(about["town"], set()).add(about["street"])
-    systems = {system["slug"] for system in json.loads((HERE / "systems.json").read_text())["systems"]}
+    companies = {path.stem for path in (RAIL / "companies").glob("*.json")}
     wrong = []
     seen = set()
     for photo in photos:
@@ -180,9 +180,9 @@ def faults() -> list[str]:
         for street in photo.get("streets", []):
             if street not in streets.get(place.get("town"), ()):
                 fault(f"its street `{street}` is not a street of the network in `{place.get('town')}`")
-        for system in photo.get("systems", []):
-            if system not in systems:
-                fault(f"its system `{system}` is not in systems.json")
+        for company in photo.get("companies", []):
+            if company not in companies:
+                fault(f"its company `{company}` has no record in rail/companies/")
     return wrong
 
 

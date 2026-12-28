@@ -16,8 +16,8 @@ export interface PhotoEntry {
     place?: { where: string; town?: string };
     /** The routes and lines that ran at the place. */
     lines?: string[];
-    /** The systems it belongs to, by their slugs in data/systems.json. */
-    systems?: string[];
+    /** The companies it belongs to, by their ids in data/rail/companies/. */
+    companies?: string[];
     /** The cars in view, one entry for each kind: none where the street is empty. */
     cars?: Car[];
     /** Where its copies for the web are, which photos/publish.py writes. One with none is not shown. */
@@ -46,16 +46,15 @@ export interface Ran {
     companies: string[];
 }
 
-/** What picking a system's photographs needs to know of the system. */
+/** What picking a company's photographs needs to know of the company. */
 export interface Fleet {
-    slug: string;
+    /** Its id in data/rail/companies/. */
+    company: string;
     /** The kinds of car it ran: `tram`, `train` or both. */
     types: string[];
     /** Its first and last day, each written as a service's is. */
     from: string | undefined;
     to: string | undefined;
-    /** Its companies, by their ids in data/rail/companies/. */
-    companies: string[];
 }
 
 export interface PhotoFile {

@@ -48,6 +48,117 @@
             },
             "required": ["company", "basis"],
             "additionalProperties": false
+        },
+        "page": {
+            "description": "What the website's page about the company says that is written for a reader and is no fact of its own: copy, with no basis. Everything outside `page` is a fact. A company has a page only when it operated a service.",
+            "type": "object",
+            "properties": {
+                "slug": {
+                    "description": "The page's address, in lower case with hyphens: `key-system`. Once the page is live it does not change without a redirect.",
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "title": {
+                    "description": "The page's heading, as `The Key System`.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "photo": {
+                    "description": "The photograph that leads the page, by its id in data/photos.json.",
+                    "$ref": "common.schema.json#/$defs/id"
+                },
+                "summary": {
+                    "description": "What the company was, in a sentence or two under the heading.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "dates": {
+                    "description": "What happened to the company and when, for a reader. A service's own openings and closings are in the records, and are not repeated here.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "date": {
+                                "description": "A year, a year and month, or a day: `1904`, `1933-11`, `1904-07-28`.",
+                                "type": "string",
+                                "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+                            },
+                            "when": {
+                                "description": "How to read the date where the source does not give it outright.",
+                                "enum": ["by", "after", "about"]
+                            },
+                            "label": {
+                                "description": "What the date is called among the facts at the head of the page, such as `Last tram`. Most have none.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "what": {
+                                "description": "What happened, in a sentence for a visitor.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "source": {
+                                "type": "object",
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "url": {
+                                        "type": "string",
+                                        "pattern": "^https?://"
+                                    }
+                                },
+                                "required": ["title", "url"],
+                                "additionalProperties": false
+                            }
+                        },
+                        "required": ["date", "what", "source"],
+                        "additionalProperties": false
+                    }
+                },
+                "history": {
+                    "description": "The company's story, a paragraph to an entry.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "uncertain": {
+                    "description": "What is not known or not settled, a sentence or two to an entry.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "sources": {
+                    "description": "What the history rests on, as the page lists it.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "title": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "url": {
+                                "type": "string",
+                                "pattern": "^https?://"
+                            }
+                        },
+                        "required": ["title", "url"],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "required": ["slug", "title", "summary"],
+            "additionalProperties": false
         }
     },
     "required": ["id", "name"],

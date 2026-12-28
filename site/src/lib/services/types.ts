@@ -103,6 +103,26 @@ export interface BusNow {
     stretches: { street: string; from: string | undefined; to: string | undefined }[];
 }
 
+/** A service as the index lists it: every service of the records, with a page or without one. */
+export interface Listed {
+    id: string;
+    /** Its page's address. A service with no page has none: it is named and not linked. */
+    slug: string | undefined;
+    /** What the index calls it: its number and its page's title, or what its record calls it. */
+    name: string;
+    type: 'tram' | 'train';
+    /** The company that operated it, by its id in data/rail/companies/. */
+    company: string;
+    /** The towns it ran through: in the order it ran where it has a page, and as the map has them where not. */
+    towns: string[];
+    /** The length of what is drawn. */
+    metres: number;
+    drawn: 'all' | 'part';
+    /** The years of its first opening and its last closing, where the records have them. */
+    opened: string | undefined;
+    closed: string | undefined;
+}
+
 /** Everything a service's page shows, joined from the files. */
 export interface ServicePage {
     /** Its permanent id, such as `key-24`: what the map lights it up by. */

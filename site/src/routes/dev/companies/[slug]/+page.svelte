@@ -1,9 +1,9 @@
 <!--
 @component
-The page of one old system, a company's trams or trains: what it was and when, its lines lit up on the map of the
-whole network, the lines themselves, the cities it ran in, its story, what is not certain and its sources. Everything
+The page of one old company: what it was and when, its services lit up on the map of the
+whole network, the services themselves, the cities it ran in, its story, what is not certain and its sources. Everything
 on it comes from data, and a section with no data is left off. A development page for now: the build leaves it out.
-docs/history-pages.md plans it, under "System pages".
+docs/history-pages.md plans it, under "Company pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -18,58 +18,60 @@ docs/history-pages.md plans it, under "System pages".
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
-    const system = $derived(data.page);
+    const company = $derived(data.page);
 
     /** A length for a table: one too short to show as a tenth of a mile says so. */
     const miles = (metres: number): string => (metres < 80 ? 'under 0.1' : inMiles(metres));
-    // The lines in the groups the page lists them in. One with no line is left off.
+    // The services in the groups the page lists them in. A group with none is left off.
     const groups = $derived(
         [
-            { group: 'route', title: 'Numbered tram routes', column: 'Route' },
+            { group: 'numbered', title: 'Numbered tram routes', column: 'Route' },
             { group: 'tram', title: 'Tram lines', column: 'Line' },
             { group: 'train', title: 'Train lines', column: 'Line' },
         ]
-            .map((each) => ({ ...each, lines: system.lines.filter((line) => line.group === each.group) }))
-            .filter((each) => each.lines.length > 0),
+            .map((each) => ({ ...each, services: company.services.filter((service) => service.group === each.group) }))
+            .filter((each) => each.services.length > 0),
     );
     /** The facts at the head of the page. One with nothing to say is left out. */
     const facts: Fact[] = $derived([
-        ...system.events.flatMap((event) =>
+        ...company.events.flatMap((event) =>
             event.label === undefined ? [] : [{ label: event.label, text: event.when, date: event.date }],
         ),
-        ...(system.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(system.metres.tram)} miles` }] : []),
-        ...(system.metres.train > 0 ? [{ label: 'Train streets', text: `${inMiles(system.metres.train)} miles` }] : []),
-        ...(system.cities.length > 0
+        ...(company.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(company.metres.tram)} miles` }] : []),
+        ...(company.metres.train > 0
+            ? [{ label: 'Train streets', text: `${inMiles(company.metres.train)} miles` }]
+            : []),
+        ...(company.cities.length > 0
             ? [
                   {
                       label: 'Ran in',
-                      links: system.cities.map((city) => ({
+                      links: company.cities.map((city) => ({
                           text: city.name,
                           href: resolve('/dev/cities/[slug]', { slug: city.slug }),
                       })),
                   },
               ]
             : []),
-        ...(system.into === undefined
+        ...(company.into === undefined
             ? []
             : [
                   {
                       label: 'Became part of',
                       links: [
                           {
-                              text: system.into.title,
-                              href: resolve('/dev/systems/[slug]', { slug: system.into.slug }),
+                              text: company.into.title,
+                              href: resolve('/dev/companies/[slug]', { slug: company.into.slug }),
                           },
                       ],
                   },
               ]),
-        ...(system.tookIn.length > 0
+        ...(company.tookIn.length > 0
             ? [
                   {
                       label: 'Took in',
-                      links: system.tookIn.map((other) => ({
+                      links: company.tookIn.map((other) => ({
                           text: other.title,
-                          href: resolve('/dev/systems/[slug]', { slug: other.slug }),
+                          href: resolve('/dev/companies/[slug]', { slug: other.slug }),
                       })),
                   },
               ]
@@ -78,13 +80,13 @@ docs/history-pages.md plans it, under "System pages".
 </script>
 
 <svelte:head>
-    <title>{system.title} · East Bay Trams</title>
-    <meta name="description" content="{system.summary} The map, the lines, the cities and the dates." />
+    <title>{company.title} · East Bay Trams</title>
+    <meta name="description" content="{company.summary} The map, the lines, the cities and the dates." />
 </svelte:head>
 
 <main>
-    <PageTitle title={system.title} above={{ href: resolve('/dev/systems'), text: 'The old systems' }}>
-        <p>{system.summary}</p>
+    <PageTitle title={company.title} above={{ href: resolve('/dev/companies'), text: 'The companies' }}>
+        <p>{company.summary}</p>
         <Facts {facts} />
     </PageTitle>
 
@@ -92,17 +94,17 @@ docs/history-pages.md plans it, under "System pages".
         <MapFigure>
             <PickMap
                 map={data.map}
-                lit={system.lit}
-                strong={new Set(system.lines.map((line) => line.kind)).size === 1}
+                lit={company.lit}
+                strong={new Set(company.services.map((service) => service.kind)).size === 1}
                 rest={['Other trams', 'Other trains']}
-                alt="The lines of the {system.name}, lit up on a map of the East Bay's old tram and train lines."
+                alt="The lines of the {company.name}, lit up on a map of the East Bay's old tram and train lines."
             />
         </MapFigure>
     {/if}
 
     <Photographs photos={data.photos} />
 
-    {#if system.lines.length > 0}
+    {#if company.services.length > 0}
         <section>
             <h2>Its lines</h2>
             {#each groups as each (each.group)}
@@ -116,28 +118,28 @@ docs/history-pages.md plans it, under "System pages".
                         </tr>
                     </thead>
                     <tbody>
-                        {#each each.lines as line (line.id)}
+                        {#each each.services as service (service.id)}
                             <tr>
                                 <th scope="row">
-                                    {#if line.slug === undefined}
-                                        {line.heading}
+                                    {#if service.slug === undefined}
+                                        {service.heading}
                                     {:else}
-                                        <a href={resolve('/dev/services/[slug]', { slug: line.slug })}>
-                                            {line.heading}
+                                        <a href={resolve('/dev/services/[slug]', { slug: service.slug })}>
+                                            {service.heading}
                                         </a>
                                     {/if}
                                 </th>
-                                <td>{miles(line.metres)}</td>
-                                <td>{line.opened}</td>
+                                <td>{miles(service.metres)}</td>
+                                <td>{service.opened}</td>
                                 <td>
-                                    {line.closed}
-                                    {#if line.told.length > 0}
+                                    {service.closed}
+                                    {#if service.told.length > 0}
                                         <CellNote>
                                             Its rails later carried
-                                            {#each line.told as route, index (route.slug)}
-                                                {#if index > 0}{index === line.told.length - 1 ? ' and ' : ', '}{/if}
-                                                <a href={resolve('/dev/services/[slug]', { slug: route.slug })}>
-                                                    {route.heading}
+                                            {#each service.told as other, index (other.slug)}
+                                                {#if index > 0}{index === service.told.length - 1 ? ' and ' : ', '}{/if}
+                                                <a href={resolve('/dev/services/[slug]', { slug: other.slug })}>
+                                                    {other.heading}
                                                 </a>{/each}.
                                         </CellNote>
                                     {/if}
@@ -157,7 +159,7 @@ docs/history-pages.md plans it, under "System pages".
         </section>
     {/if}
 
-    {#if system.cities.length > 0}
+    {#if company.cities.length > 0}
         <section>
             <h2>Its cities</h2>
             <table>
@@ -165,7 +167,7 @@ docs/history-pages.md plans it, under "System pages".
                     <tr><th scope="col">City</th><th scope="col">Miles of streets</th></tr>
                 </thead>
                 <tbody>
-                    {#each system.cities as city (city.slug)}
+                    {#each company.cities as city (city.slug)}
                         <tr>
                             <th scope="row">
                                 <a href={resolve('/dev/cities/[slug]', { slug: city.slug })}>{city.name}</a>
@@ -179,17 +181,17 @@ docs/history-pages.md plans it, under "System pages".
         </section>
     {/if}
 
-    {#if system.events.length > 0 || system.history.length > 0}
+    {#if company.events.length > 0 || company.history.length > 0}
         <section>
             <h2>Its story</h2>
-            {#each system.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
-            {#if system.events.length > 0}
+            {#each company.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+            {#if company.events.length > 0}
                 <table>
                     <thead>
                         <tr><th scope="col">Date</th><th scope="col">What</th></tr>
                     </thead>
                     <tbody>
-                        {#each system.events as event (event.date + event.what)}
+                        {#each company.events as event (event.date + event.what)}
                             <tr>
                                 <th scope="row"><DateInWords date={event.date} words={event.when} capital /></th>
                                 <td>
@@ -204,11 +206,11 @@ docs/history-pages.md plans it, under "System pages".
         </section>
     {/if}
 
-    {#if system.uncertain.length > 0}
+    {#if company.uncertain.length > 0}
         <section>
             <h2>What is not certain</h2>
             <ul>
-                {#each system.uncertain as doubt (doubt)}<li>{doubt}</li>{/each}
+                {#each company.uncertain as doubt (doubt)}<li>{doubt}</li>{/each}
             </ul>
         </section>
     {/if}
@@ -219,11 +221,11 @@ docs/history-pages.md plans it, under "System pages".
         <p><a href={resolve('/')}>East Bay Trams</a> is a campaign to bring that network back.</p>
     </section>
 
-    {#if system.sources.length > 0}
+    {#if company.sources.length > 0}
         <section>
             <h2>Sources</h2>
             <ul>
-                {#each system.sources as source (source.url)}
+                {#each company.sources as source (source.url)}
                     <li><a href={source.url}>{source.title}</a></li>
                 {/each}
             </ul>
