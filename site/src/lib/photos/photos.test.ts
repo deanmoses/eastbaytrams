@@ -40,7 +40,9 @@ const entry = (id: string, more: Partial<PhotoEntry>): PhotoEntry => ({
 
 test('a service shows the photographs taken where it ran that have copies', () => {
     const rest = photosOf(file, tram('key-12'));
-    const wanted = file.photos.filter((one) => one.services?.includes('key-12') === true && one.image !== undefined);
+    const wanted = file.photos.filter(
+        (one) => one.services?.includes('key-12') === true && one.image !== undefined && one.weak === undefined,
+    );
     assert.ok(rest.length > 0);
     assert.equal(rest.length, wanted.length);
     for (const photo of rest) {
@@ -84,8 +86,16 @@ test('a photograph surely taken before a service began or after it ended is left
     assert.deepEqual(shown.toSorted(), ['by-a-later-year', 'during', 'maybe-before']);
 });
 
+test('a photograph an editor found weak is on no page, and stays in the data', () => {
+    const weak = file.photos.filter((one) => one.weak !== undefined && one.image !== undefined);
+    assert.ok(weak.length > 0);
+    const repeat = 'steam-train-on-shattuck-avenue-north-from-kittredge';
+    assert.ok(weak.some((one) => one.id === repeat));
+    assert.ok(!ids(train('sp-shattuck', 'southern-pacific')).includes(repeat));
+});
+
 test("the steam trains on Shattuck Avenue are on the train service's page and not the tram's", () => {
-    const steam = 'steam-train-on-shattuck-avenue-north-from-kittredge';
+    const steam = 'steam-local-train-at-berkeley-station-1898';
     assert.ok(ids(train('sp-shattuck', 'southern-pacific')).includes(steam));
     assert.ok(!ids(tram('key-4')).includes(steam));
 });

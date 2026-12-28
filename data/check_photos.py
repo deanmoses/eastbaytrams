@@ -30,10 +30,15 @@ REASONS = (
 )
 # The licenses that let anyone publish and change a picture, some asking for credit. None that bars selling or changing.
 LICENSES = ("CC0 1.0", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0")
+# What an editor may find weak in a photograph. The site says which of these keep one off a page.
+WEAK = {"repeat", "nothing to see", "engineering plate", "poor print"}
+
 FIELDS = (
     "id",
     "title",
     "shows",
+    "weak",
+    "repeat of",
     "caption",
     "printed in",
     "page",
@@ -108,6 +113,13 @@ def faults() -> list[str]:
             fault("its `crop` is not left, top, right and bottom, each from 0 to 1")
         if photo.get("turn", 90) not in (90, 180, 270):
             fault(f"its `turn` is `{photo['turn']}`, not 90, 180 or 270")
+        weak = photo.get("weak")
+        if weak is not None and weak not in WEAK:
+            fault(f"its `weak` is `{weak}`, not one of {', '.join(sorted(WEAK))}")
+        if (weak == "repeat") != ("repeat of" in photo):
+            fault("a `repeat` names the photograph it repeats in `repeat of`, and no other has one")
+        if "repeat of" in photo and not any(other["id"] == photo["repeat of"] for other in photos):
+            fault(f"its `repeat of`, `{photo['repeat of']}`, is no photograph")
         image = photo.get("image")
         if image is not None:
             # photos/publish.py writes this, and a page builds a picture's address from it.

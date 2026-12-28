@@ -20,6 +20,8 @@ export interface PhotoEntry {
     companies?: string[];
     /** The cars in view, one entry for each kind: none where the street is empty. */
     cars?: Car[];
+    /** What an editor found weak in it. The picking code says which of these keep it off a page. */
+    weak?: string;
     /** Where its copies for the web are, which photos/publish.py writes. One with none is not shown. */
     image?: { path: string; widths: number[]; pixels: number[] };
 }

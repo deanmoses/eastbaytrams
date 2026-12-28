@@ -74,8 +74,12 @@ function rank(entry: PhotoEntry, service: Ran): number {
     return cars.length > 0 ? 1 : 2;
 }
 
-/** The photographs with copies for the web: one with none is on no page. */
-const copied = (file: PhotoFile): PhotoEntry[] => file.photos.filter((entry) => entry.image !== undefined);
+/** The weaknesses that keep a photograph off every page. A page that wants a kind back leaves it out of here. */
+const SKIPPED: ReadonlySet<string> = new Set(['repeat', 'nothing to see', 'engineering plate', 'poor print']);
+
+/** The photographs with copies for the web and no weakness a page skips. */
+const copied = (file: PhotoFile): PhotoEntry[] =>
+    file.photos.filter((entry) => entry.image !== undefined && (entry.weak === undefined || !SKIPPED.has(entry.weak)));
 
 /**
  * A page's photographs as it shows them: the one picked by hand to lead it first, then the rest in their order.
