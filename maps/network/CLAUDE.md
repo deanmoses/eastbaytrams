@@ -20,6 +20,7 @@ This folder draws nothing. The website's map component, `site/src/lib/map/Networ
 - `suspects-accepted.json` — the shape faults in `data/network.geojson` that are known and let stand, each with a reason. Written by hand. "Shape faults" below.
 - `check_dates.py` — checks every opening and closing date of `network.json` against the claim it rests on. Standard library only. "Dates against the research" below.
 - `check_moved.py`, `remade.json` — the check fails when a line here and the records in `data/rail/` differ in streets or dates, and the file lists which tracks there each line of the track layer was remade as. **So a change to a line's streets, dates or ends in `network.json` has to be made in `data/rail/` too,** in its tracks and, where it has one, its service; a new line needs its tracks and a row in `remade.json`. `data/CLAUDE.md` says what is there. `scripts/lint.sh` runs it.
+- `from_records.py`, `compare_records.py` — a proof that the network can be made from the records in `data/rail/`, and the measure of how far it is from this file. Nothing runs either. "The network from the records" below.
 - `data/streets.json`, `data/water.json`, `data/towns.json` — built by `fetch.py`: the streets the lines are traced along, the water, and today's limits of the 11 cities the network ran in, from the Census Bureau's file of places. `TOWNS` in `fetch.py` lists the cities. Never edit them by hand.
 - `build.py` — traces every route along the streets and writes the geometry files. Standard library only.
 - `data/network.geojson`, `data/routes.geojson`, `data/track-1916.geojson` — the geometry files, built by `build.py`: the layers joined, and one for each layer. Never edit them by hand. `docs/history-pages.md` plans for the website's map, street lookup and year slider to read them, so their shape is a contract: change it with care.
@@ -70,6 +71,16 @@ The website's code has a finder of shape faults in `data/network.geojson`, in `s
 - **A test holds the two together:** `site/src/lib/map/suspects.test.ts`, which `scripts/check.sh` runs, fails on a suspect with no entry, on an entry that matches no suspect, and on an empty `reason`. So after a change here that mends or moves a fault, take its entry out in the same commit. To see the suspects before a push, run `npm --prefix site test`, or open `/dev/suspects` in the site's dev server.
 - **It began with ten steps,** and all ten were looked at on 27 December 2026: three were mended in `build.py`, one went when the lines at the Shattuck Avenue station block were put on their own sides, and six stand. A seventh, on 20th Street at the freeway, came with the 18th Street line's streets. Each entry left says what the cause is and why it stands: mostly that the street itself shifts or winds there, in the Census's own line. Mend a fault in preference to listing it, and never list one with a reason that only says it was not looked at.
 - **To look at one,** find the Census's stretches of the street near the place in `data/streets.json`, with which of them `one_roadway` keeps and which points `one_junction` joins, and draw them beside the built line. Change one thing in `build.py`, rebuild, and then measure how far every line of the new `data/network.geojson` lies from the old one, street by street, before believing the fault count: a change to how roadways are chosen moves lines kilometres away.
+
+## The network from the records
+
+`from_records.py` makes the content of `network.json` from the records in `data/rail/` and `data/evidence/`, in the shape `build.py` takes. It is a proof for the move to `data/rail/`, and **nothing runs it:** not the build, not the lint, not the site. The build still reads `network.json`.
+
+- **It takes from `network.json` only what is no network data:** `about`, `places`, `also called`, `names`, each layer's `about` and `geometry`, and the track layer's `date`, which no record holds. The labels files are not its concern.
+- **What the records do not hold it leaves out,** with no default. Its header says which fields those are and how each of the others is made.
+- **To measure it,** run `python3 compare_records.py <folder>` with a folder outside the repo. It compares the adapter's network with `network.json` field by field, traces it with `build.py` into the folder, compares the three geometry files with the committed ones, and writes every difference to `differences.json` there. It writes nothing into the repo.
+- **The records name cross streets that `data/streets.json` lacks,** and `build.py` cannot trace a run that ends at one. So for a full measure give a street file that has them as a second argument: the committed one with those streets added from a `fetch.py` run in another folder. The script's header says how the comparison then goes.
+- **Delete both scripts with `network.json`,** or when the build reads the records itself.
 
 ## Old street names
 
