@@ -44,6 +44,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "9-east-alameda",
+        "title": "East Alameda",
+        "caveat": "The sources do not name the streets from East 14th Street, now International Boulevard, to the Park Street bridge. It is drawn on 23rd and 29th avenues, on a best reading."
+    },
     "routings": [
         {
             "when": {
@@ -78,7 +83,12 @@
                         "reasoning": "Runs with route 1 from downtown to 23rd Avenue. Assumed: 23rd Avenue and 29th Avenue to the Park Street bridge. Downtown the list has Clay Street where a Railroad Commission decision of June 1933 has 8th and Washington streets."
                     }
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "reasoning": "No source read names the streets from International Boulevard to the Park Street bridge. 23rd Avenue and 29th Avenue are a best reading."
+                }
+            }
         }
     ]
 }

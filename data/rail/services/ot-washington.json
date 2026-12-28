@@ -15,6 +15,12 @@
             }
         }
     ],
+    "page": {
+        "slug": "washington-street",
+        "title": "Washington Street",
+        "photo": "washington-street-oakland-with-two-streetcars",
+        "caveat": "A map of 1911 shows this line beside Broadway, but not clearly where it began and ended. It is drawn from 14th Street to 2nd Street, on a best reading."
+    },
     "stub": {
         "tracks": [
             {

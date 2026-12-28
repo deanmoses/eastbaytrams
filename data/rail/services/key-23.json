@@ -44,6 +44,10 @@
             }
         }
     ],
+    "page": {
+        "slug": "23-23rd-avenue",
+        "title": "23rd Avenue"
+    },
     "routings": [
         {
             "when": {

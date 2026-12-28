@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "san-jose-avenue",
+        "title": "San Jose Avenue",
+        "caveat": "A map of 1911 shows the west end of this line turning toward Santa Clara Avenue by a street that could not be made out, so that end is not drawn. A state decision of 1924 has the route go on by San Antonio Avenue, which is not drawn either, since the street that joined the two is not known."
+    },
     "stub": {
         "tracks": [
             {

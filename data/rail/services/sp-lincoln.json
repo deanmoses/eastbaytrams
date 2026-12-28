@@ -33,6 +33,34 @@
             }
         }
     ],
+    "page": {
+        "slug": "southern-pacific-lincoln-avenue",
+        "title": "Lincoln Avenue",
+        "history": [
+            "The line began as the San Francisco and Alameda Railroad, whose steam trains ran from its wharf to Park Street, and met its ferry to San Francisco.",
+            "The first day of the electric trains was not found. The Oakland Tribune of December 19, 1911 has them running on Lincoln Avenue.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
+            "The last trains were to leave Alameda at 12:27 and San Francisco at 1:20 on the morning of Saturday, January 18, 1941, with Key System buses taking over that morning."
+        ],
+        "sources": [
+            {
+                "title": "Wikipedia, “San Francisco and Alameda Railroad”",
+                "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Alameda_Railroad"
+            },
+            {
+                "title": "Oakland Tribune, December 19, 1911",
+                "url": "https://archive.org/details/oakland-tribune-1911-12-19"
+            },
+            {
+                "title": "Southern Pacific Bulletin, February 1939",
+                "url": "https://archive.org/details/cscrm_002127"
+            },
+            {
+                "title": "The Western Railroader, January 1941",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-01_4_2"
+            }
+        ]
+    },
     "routings": [
         {
             "runs": [
@@ -44,6 +72,20 @@
                             "basis": {
                                 "claims": ["bridge-report-1927/lincoln-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Webster St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        },
+                        {
+                            "at": "Tilden Way",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]

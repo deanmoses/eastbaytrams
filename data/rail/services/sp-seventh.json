@@ -33,6 +33,55 @@
             }
         }
     ],
+    "page": {
+        "slug": "southern-pacific-seventh-street",
+        "title": "Seventh Street",
+        "photo": "broadway-from-the-railroad-station-looking-north-oakland",
+        "history": [
+            "The line began as the San Francisco and Oakland Railroad, whose steam trains ran from the wharf at Oakland Point along 7th Street to Broadway. Sources give its first trains as September 1862 or September 2, 1863.",
+            "Oakland held a celebration in the street on the night of December 30, 1911, for what the Oakland Tribune called the epoch of electricity on 7th Street. The paper of December 19 already had electric trains running over the line. In July 1912 it had them running as far as 55th Avenue, with work begun to carry the line on to San Leandro. From February 1924 every train ran through to Dutton Avenue in San Leandro.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco. The first train over the bridge came from Dutton Avenue, and reached the San Francisco terminal at 5:50 that morning.",
+            "When the line closed, the Key System’s A trains were sent out East 14th Street in its place, and from April 4, 1941 they ran over its old track from Melrose to Havenscourt. From September 26, 1943 the Key System’s trams of routes 1 and 3 used 7th Street from Broadway to Pine Street, to reach the Moore shipyard."
+        ],
+        "sources": [
+            {
+                "title": "Wikipedia, “San Francisco and Oakland Railroad”",
+                "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Oakland_Railroad"
+            },
+            {
+                "title": "El Cerrito Historical Society, “East Shore & Suburban Railway & other El Cerrito Railroad Chronology”, 2012",
+                "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+            },
+            {
+                "title": "Oakland Tribune, December 19, 1911",
+                "url": "https://archive.org/details/oakland-tribune-1911-12-19"
+            },
+            {
+                "title": "Oakland Tribune, December 31, 1911",
+                "url": "https://archive.org/details/oakland-tribune-1911-12-31"
+            },
+            {
+                "title": "Oakland Tribune, July 27, 1912",
+                "url": "https://archive.org/details/oakland-tribune-1912-07-27"
+            },
+            {
+                "title": "Wikipedia, “East Bay Electric Lines”",
+                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
+            },
+            {
+                "title": "Southern Pacific Bulletin, February 1939",
+                "url": "https://archive.org/details/cscrm_002127"
+            },
+            {
+                "title": "The Western Railroader, April 1941",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-04_4_5"
+            },
+            {
+                "title": "The Western Railroader, October 1943",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1943-10_6_7"
+            }
+        ]
+    },
     "routings": [
         {
             "runs": [
@@ -44,6 +93,20 @@
                             "basis": {
                                 "claims": ["bridge-report-1927/7th-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Pine St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        },
+                        {
+                            "at": "Fallon St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]

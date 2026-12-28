@@ -33,6 +33,25 @@
             }
         }
     ],
+    "page": {
+        "slug": "southern-pacific-18th-street",
+        "title": "18th Street",
+        "history": [
+            "The San Francisco Call of March 12, 1912 describes the line as new and almost complete. Two single tracks ran side by side from Franklin Street to Market Street, one by 20th Street and one by 21st Street and 22nd Street. They joined at 18th Street and Market Street, and the line went on by 18th Street to the Southern Pacific’s station at 16th Street and Wood Street.",
+            "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other."
+        ],
+        "sources": [
+            {
+                "title": "San Francisco Call, March 12, 1912",
+                "url": "https://cdnc.ucr.edu/?a=d&d=SFC19120312.2.108.25"
+            },
+            {
+                "title": "Wikipedia, “East Bay Electric Lines”",
+                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
+            }
+        ],
+        "caveat": "Between Market Street and Curtis Street the two tracks crossed private land where no street runs today, so the line is drawn with a gap there. That the Jones Street of 1912 is today's 21st Street between San Pablo Avenue and Telegraph Avenue is our reading, not the source's."
+    },
     "routings": [
         {
             "runs": [
@@ -46,6 +65,20 @@
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Wood St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        },
+                        {
+                            "at": "Market St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        }
                     ]
                 },
                 {
@@ -57,6 +90,14 @@
                                 "claims": ["san-francisco-call/20th-st"]
                             }
                         }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Curtis St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        }
                     ]
                 },
                 {
@@ -66,6 +107,14 @@
                             "between": ["Curtis St", "San Pablo Ave"],
                             "basis": {
                                 "claims": ["san-francisco-call/21st-st"]
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Curtis St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]
@@ -99,6 +148,14 @@
                             "between": ["22nd St", "14th St"],
                             "basis": {
                                 "claims": ["san-francisco-call/franklin-st"]
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "14th St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]

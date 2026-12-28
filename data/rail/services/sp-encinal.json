@@ -33,6 +33,38 @@
             }
         }
     ],
+    "page": {
+        "slug": "southern-pacific-encinal-avenue",
+        "title": "Encinal Avenue",
+        "history": [
+            "The line began as the South Pacific Coast, a narrow-gauge steam railroad to the Alameda mole.",
+            "It was the first of the Southern Pacific’s East Bay lines to go electric, from High Street by Encinal Avenue and Central Avenue to the Alameda pier. The new cars took the place of the steam trains at 8 that morning, the Oakland Tribune reported, and were to come off at 5, with steam trains kept for the rush hours.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
+            "The last trains were to leave Alameda at 12:27 and San Francisco at 1:20 on the morning of Saturday, January 18, 1941, with Key System buses taking over that morning."
+        ],
+        "sources": [
+            {
+                "title": "Wikipedia, “Alameda Mole”",
+                "url": "https://en.wikipedia.org/wiki/Alameda_Mole"
+            },
+            {
+                "title": "Wikipedia, “East Bay Electric Lines”",
+                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
+            },
+            {
+                "title": "Oakland Tribune, June 1, 1911",
+                "url": "https://archive.org/details/oakland-tribune-1911-06-01"
+            },
+            {
+                "title": "Southern Pacific Bulletin, February 1939",
+                "url": "https://archive.org/details/cscrm_002127"
+            },
+            {
+                "title": "The Western Railroader, January 1941",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-01_4_2"
+            }
+        ]
+    },
     "routings": [
         {
             "runs": [
@@ -53,6 +85,20 @@
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Tilden Way",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        },
+                        {
+                            "at": "Sherman St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        }
                     ]
                 },
                 {
@@ -63,6 +109,20 @@
                             "basis": {
                                 "claims": ["bridge-report-1927/central-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Sherman St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        },
+                        {
+                            "at": "Webster St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]

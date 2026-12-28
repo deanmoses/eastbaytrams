@@ -33,6 +33,37 @@
             }
         }
     ],
+    "page": {
+        "slug": "southern-pacific-ninth-street",
+        "title": "Ninth Street",
+        "history": [
+            "This was a new line, not a steam line made electric. It ran from Thousand Oaks by Solano Avenue, Jackson Street and Ninth Street.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
+            "The Western Railroader announced the last runs for the evening of July 25, 1941, and its history of 1956 has the last train on that day. The company’s magazine gives July 26. During the Second World War most of the track on Ninth Street was used by the Shipyard Railway."
+        ],
+        "sources": [
+            {
+                "title": "Wikipedia, “East Bay Electric Lines”",
+                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
+            },
+            {
+                "title": "Southern Pacific Bulletin, February 1939",
+                "url": "https://archive.org/details/cscrm_002127"
+            },
+            {
+                "title": "The Western Railroader, May 1956, “The Big Red Cars”",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1956-05_19_7"
+            },
+            {
+                "title": "The Western Railroader, July 1941",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8"
+            },
+            {
+                "title": "Southern Pacific Bulletin, March 1942",
+                "url": "https://archive.org/details/cscrm_002164"
+            }
+        ]
+    },
     "routings": [
         {
             "runs": [
@@ -46,6 +77,14 @@
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "San Pablo Ave",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        }
                     ]
                 },
                 {
@@ -56,6 +95,20 @@
                             "basis": {
                                 "claims": ["bridge-report-1927/9th-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Harrison St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        },
+                        {
+                            "at": "Folger Ave",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]

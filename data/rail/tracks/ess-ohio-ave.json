@@ -38,5 +38,19 @@
                 }
             }
         }
+    ],
+    "goes on": [
+        {
+            "at": "Ohio Avenue's west end",
+            "basis": {
+                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+            }
+        },
+        {
+            "at": "Marina Way S",
+            "basis": {
+                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+            }
+        }
     ]
 }

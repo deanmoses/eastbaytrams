@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "broadway-terrace",
+        "title": "Broadway Terrace",
+        "caveat": "A map of 1916 marks the end of the track well up Broadway Terrace, but not clearly where. It is drawn to Clarewood Drive, on a best reading. A state decision of 1915 describes a shuttle here, the Rockridge line, on streets it calls Grand Street and McAdam Street, and which of today's streets those are is not known."
+    },
     "stub": {
         "tracks": [
             {

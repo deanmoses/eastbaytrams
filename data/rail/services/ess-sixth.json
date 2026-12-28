@@ -15,6 +15,12 @@
             }
         }
     ],
+    "page": {
+        "slug": "richmond-sixth-street",
+        "title": "Richmond Sixth Street",
+        "photo": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue",
+        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. It ends the line at about Lincoln Avenue, so the north end is approximate."
+    },
     "stub": {
         "tracks": [
             {

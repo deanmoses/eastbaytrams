@@ -44,6 +44,12 @@
             }
         }
     ],
+    "page": {
+        "slug": "8-elmhurst",
+        "title": "Elmhurst",
+        "photo": "broadway-at-12th-street-oakland",
+        "caveat": "A route list of December 1932 calls this route Arlington and runs it to Hayward. A history written in 1958 says it was cut back to 96th Avenue on October 11, 1932, as the Elmhurst line, and that is what is drawn."
+    },
     "routings": [
         {
             "when": {

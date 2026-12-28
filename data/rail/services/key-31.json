@@ -29,6 +29,23 @@
             "basis": {
                 "claims": ["tundria-1932/route-31"]
             }
+        },
+        {
+            "name": "G",
+            "when": {
+                "from": {
+                    "date": "1934-11"
+                }
+            },
+            "basis": {
+                "reasoning": "The route pages' file gives this name, from the research's notes on the lettered transbay services, and names no source for it."
+            }
+        },
+        {
+            "name": "K",
+            "basis": {
+                "reasoning": "The route pages' file gives this name, from the research's notes on the lettered transbay services, and names no source for it."
+            }
         }
     ],
     "operators": [
@@ -44,6 +61,10 @@
             }
         }
     ],
+    "page": {
+        "slug": "31-alcatraz-avenue",
+        "title": "Alcatraz Avenue"
+    },
     "routings": [
         {
             "when": {

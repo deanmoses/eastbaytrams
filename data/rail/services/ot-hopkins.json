@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "hopkins-street",
+        "title": "Hopkins Street",
+        "caveat": "A map of 1916 shows this track going on west of McGee Avenue as a dotted line, which is not drawn. That map draws trams and Key Route trains alike, so that trams ran here is a best reading."
+    },
     "stub": {
         "tracks": [
             {

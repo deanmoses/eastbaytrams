@@ -23,6 +23,12 @@
             "basis": {
                 "reasoning": "The old network data's name for the line. No source is named for it."
             }
+        },
+        {
+            "name": "C",
+            "basis": {
+                "reasoning": "The route pages' file gives this name, from the research's notes on the lettered transbay services, and names no source for it."
+            }
         }
     ],
     "operators": [
@@ -39,6 +45,52 @@
             }
         }
     ],
+    "page": {
+        "slug": "key-route-piedmont",
+        "title": "Piedmont",
+        "photo": "40th-street-at-piedmont-avenue-oakland",
+        "history": [
+            "The trains left the Berkeley line at Yerba Buena Avenue and ran along 40th Street to Piedmont Avenue. On the day the line opened, the Oakland Tribune reported that the first train had reached the Piedmont terminal at 10:34 that morning.",
+            "On November 21, 1924 the line was carried on from 41st Street and Piedmont Avenue to Oakland Avenue at Latham Street.",
+            "When the transbay lines were given letters, this one became the C. Sources give 1934 or 1939 for that.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+            "Sources give the last day of the trains as April 20, 1958, and some as April 19. No report of the time has been read. A plaque in Oakland gives the last train from Piedmont Avenue as April 19."
+        ],
+        "sources": [
+            {
+                "title": "Wikipedia, “C (AC Transit)”",
+                "url": "https://en.wikipedia.org/wiki/C_(AC_Transit)"
+            },
+            {
+                "title": "Oakland Tribune, June 1, 1904",
+                "url": "https://archive.org/details/oakland-tribune-1904-06-01"
+            },
+            {
+                "title": "History of Piedmont, “Key System”",
+                "url": "https://www.historyofpiedmont.com/keysystem"
+            },
+            {
+                "title": "tundria.com, “San Francisco 1932”",
+                "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml"
+            },
+            {
+                "title": "The Western Railroader, March 1939",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1939-03_2_5"
+            },
+            {
+                "title": "Southern Pacific Bulletin, February 1939",
+                "url": "https://archive.org/details/cscrm_002127"
+            },
+            {
+                "title": "Wikipedia, “Key System”",
+                "url": "https://en.wikipedia.org/wiki/Key_System"
+            },
+            {
+                "title": "Oakland LocalWiki, “Key Route Plaza”",
+                "url": "https://localwiki.org/oakland/Key_Route_Plaza"
+            }
+        ]
+    },
     "routings": [
         {
             "runs": [
@@ -68,6 +120,14 @@
                             "between": ["Adeline St", "Piedmont Ave"],
                             "basis": {
                                 "claims": ["railroad-commission-volumes/40th-st", "gibbs-hill-1911/40th-st"]
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Yerba Buena Avenue at Hollis Street",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]

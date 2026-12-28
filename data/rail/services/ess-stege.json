@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "east-shore-park",
+        "title": "East Shore Park",
+        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. A spur of 1916 south to East Shore Park is not drawn."
+    },
     "stub": {
         "tracks": [
             {

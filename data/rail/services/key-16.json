@@ -44,6 +44,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "16-leona-heights",
+        "title": "Leona Heights",
+        "caveat": "The climb from MacArthur Boulevard to Leona Heights is not drawn, because its streets are not known."
+    },
     "routings": [
         {
             "when": {
@@ -73,7 +78,15 @@
                     "basis": {
                         "claims": ["tundria-1932/route-16"],
                         "reasoning": "Not drawn: from MacArthur Boulevard up to Leona Heights, whose streets are not known. Runs with route 14 from 12th and Poplar to 14th Avenue."
-                    }
+                    },
+                    "goes on": [
+                        {
+                            "at": "Macarthur Blvd",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        }
+                    ]
                 }
             ]
         }

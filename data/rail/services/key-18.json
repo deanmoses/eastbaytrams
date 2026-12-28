@@ -44,6 +44,12 @@
             }
         }
     ],
+    "page": {
+        "slug": "18-park-boulevard-and-lakeshore",
+        "title": "Park Boulevard and Lakeshore",
+        "photo": "oakland-city-hall-and-the-broadway-san-pablo",
+        "caveat": "The end at Oakmore Road, beyond the Leimert bridge, is not drawn."
+    },
     "routings": [
         {
             "when": {
@@ -62,7 +68,15 @@
                     "basis": {
                         "claims": ["tundria-1932/route-18"],
                         "reasoning": "Not drawn: the end at Oakmore Road, beyond the Leimert bridge."
-                    }
+                    },
+                    "goes on": [
+                        {
+                            "at": "the Leimert bridge",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        }
+                    ]
                 },
                 {
                     "legs": [

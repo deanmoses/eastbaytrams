@@ -15,5 +15,19 @@
                 "reasoning": "The old network data gives this company and no date or source for it."
             }
         }
+    ],
+    "goes on": [
+        {
+            "at": "Lincoln Ave",
+            "basis": {
+                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+            }
+        },
+        {
+            "at": "Central Ave",
+            "basis": {
+                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+            }
+        }
     ]
 }

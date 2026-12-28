@@ -44,6 +44,14 @@
             }
         }
     ],
+    "page": {
+        "slug": "24-dwight-way",
+        "title": "Dwight Way",
+        "history": [
+            "Route 24 crossed Berkeley from west to east: along 6th Street from University Avenue, then along Dwight Way to College Avenue.",
+            "The line opened in February 1909, and the Oakland Tribune called it new that March. It ran for almost 29 years."
+        ]
+    },
     "routings": [
         {
             "when": {

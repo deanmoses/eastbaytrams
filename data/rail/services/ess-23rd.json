@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "richmond-23rd-street",
+        "title": "Richmond 23rd Street",
+        "caveat": "A map of 1911 shows this line running north to the town of San Pablo along a road it calls Road No. 14, taken here to be 23rd Street. Where it ended is not known, so the north end is not drawn."
+    },
     "stub": {
         "tracks": [
             {

@@ -104,6 +104,9 @@
             },
             "minItems": 1,
             "uniqueItems": true
+        },
+        "goes on": {
+            "$ref": "common.schema.json#/$defs/goesOn"
         }
     },
     "required": ["id", "street", "from", "to", "basis"],

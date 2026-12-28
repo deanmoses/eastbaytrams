@@ -107,12 +107,26 @@
                                 },
                                 "basis": {
                                     "$ref": "common.schema.json#/$defs/basis"
+                                },
+                                "goes on": {
+                                    "$ref": "common.schema.json#/$defs/goesOn"
                                 }
                             },
                             "required": ["legs"],
                             "additionalProperties": false
                         },
                         "minItems": 1
+                    },
+                    "incomplete": {
+                        "description": "Held where the routing lacks part of the path, or holds part of it only by assumption, in a way no run's `goes on` says: a branch left out, or streets no source names. Its `basis` says what.",
+                        "type": "object",
+                        "properties": {
+                            "basis": {
+                                "$ref": "common.schema.json#/$defs/basis"
+                            }
+                        },
+                        "required": ["basis"],
+                        "additionalProperties": false
                     }
                 },
                 "required": ["runs"],
@@ -153,6 +167,62 @@
                 }
             },
             "required": ["tracks", "basis"],
+            "additionalProperties": false
+        },
+        "page": {
+            "description": "What the website's page about the service says that is written for a reader and is no fact of its own: copy, with no basis. Everything outside `page` is a fact.",
+            "type": "object",
+            "properties": {
+                "slug": {
+                    "description": "The page's address, in lower case with hyphens: `24-dwight-way`. Once the page is live it does not change without a redirect.",
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "title": {
+                    "description": "The page's heading: the service's name with every word spelled out, or its street or place where it has no name.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "photo": {
+                    "description": "The photograph that leads the page, by its id in data/photos.json.",
+                    "$ref": "common.schema.json#/$defs/id"
+                },
+                "history": {
+                    "description": "The service's story, a paragraph to an entry.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "sources": {
+                    "description": "What the history rests on, as the page lists it.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "title": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "url": {
+                                "type": "string",
+                                "pattern": "^https?://"
+                            }
+                        },
+                        "required": ["title"],
+                        "additionalProperties": false
+                    }
+                },
+                "caveat": {
+                    "description": "One to three plain sentences for a visitor on what of the service is not held and what is uncertain about where it ran.",
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": ["slug", "title"],
             "additionalProperties": false
         }
     },

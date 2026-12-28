@@ -23,6 +23,12 @@
             "basis": {
                 "reasoning": "The old network data's name for the line. No source is named for it."
             }
+        },
+        {
+            "name": "E",
+            "basis": {
+                "reasoning": "The route pages' file gives this name, from the research's notes on the lettered transbay services, and names no source for it."
+            }
         }
     ],
     "operators": [
@@ -39,6 +45,38 @@
             }
         }
     ],
+    "page": {
+        "slug": "key-route-claremont",
+        "title": "Claremont",
+        "history": [
+            "The line began as a shuttle on 55th Street, from the Berkeley line to Telegraph Avenue. In September 1907 it was carried on down Claremont Avenue to College Avenue, and that December to the grounds of the Claremont Hotel. Through trains to the ferry began on May 10, 1910.",
+            "When the transbay lines were given letters, this one became the E. Sources give 1934 or 1939 for that.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+            "Sources give the last day of the Key System’s trains as April 20, 1958. Wikipedia’s article on this line has April 19. No report of the time has been read."
+        ],
+        "sources": [
+            {
+                "title": "Wikipedia, “E (AC Transit)”",
+                "url": "https://en.wikipedia.org/wiki/E_(AC_Transit)"
+            },
+            {
+                "title": "tundria.com, “San Francisco 1932”",
+                "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml"
+            },
+            {
+                "title": "The Western Railroader, March 1939",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1939-03_2_5"
+            },
+            {
+                "title": "Southern Pacific Bulletin, February 1939",
+                "url": "https://archive.org/details/cscrm_002127"
+            },
+            {
+                "title": "Wikipedia, “Key System”",
+                "url": "https://en.wikipedia.org/wiki/Key_System"
+            }
+        ]
+    },
     "routings": [
         {
             "runs": [

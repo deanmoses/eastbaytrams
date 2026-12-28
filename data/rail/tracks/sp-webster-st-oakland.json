@@ -57,5 +57,19 @@
             }
         }
     ],
-    "beside": ["key-webster-st-oakland", "ot-webster-st-oakland"]
+    "beside": ["key-webster-st-oakland", "ot-webster-st-oakland"],
+    "goes on": [
+        {
+            "at": "20th St",
+            "basis": {
+                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+            }
+        },
+        {
+            "at": "6th St",
+            "basis": {
+                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+            }
+        }
+    ]
 }

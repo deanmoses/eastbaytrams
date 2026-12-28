@@ -46,5 +46,13 @@
             }
         }
     ],
-    "beside": ["ot-yerba-buena-ave"]
+    "beside": ["ot-yerba-buena-ave"],
+    "goes on": [
+        {
+            "at": "Yerba Buena Avenue at Hollis Street",
+            "basis": {
+                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+            }
+        }
+    ]
 }

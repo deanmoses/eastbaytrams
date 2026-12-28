@@ -137,6 +137,31 @@
             },
             "required": ["reason"],
             "additionalProperties": false
+        },
+        "goesOn": {
+            "description": "The ends that are no real end: the rails, or the cars, went on from there, onto a private right of way, a pier, or streets no record holds yet. A map draws no end there.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "at": {
+                        "description": "The end, written as the record writes it.",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "where": {
+                        "description": "Where it went on to, in words, where that is known.",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "basis": {
+                        "$ref": "#/$defs/basis"
+                    }
+                },
+                "required": ["at", "basis"],
+                "additionalProperties": false
+            }
         }
     }
 }

@@ -44,6 +44,12 @@
             }
         }
     ],
+    "page": {
+        "slug": "1-hayward-richmond",
+        "title": "Hayward to Richmond",
+        "photo": "streetcar-on-castro-street-hayward",
+        "caveat": "The end at the San Rafael ferry, west of Garrard Boulevard in Richmond, is not drawn. The sources do not name the streets through Richmond, past Lake Merritt or at the Hayward end: those are drawn on a best reading. Between Potrero Avenue and Macdonald Avenue in Richmond the trams on San Pablo Avenue were stopped from October 1916, and in 1921 for ten years more, so the route of 1932 may have gone by Potrero Avenue, Carlson Boulevard and 23rd Street; it is drawn as a route list of December 1932 gives it."
+    },
     "routings": [
         {
             "when": {
@@ -74,7 +80,21 @@
                     "basis": {
                         "claims": ["tundria-1932/route-1"],
                         "reasoning": "Not drawn: the end at the San Rafael ferry, west of Garrard Boulevard. Assumed: Macdonald Avenue through Richmond, the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. East 14th Street is now International Boulevard in Oakland and Mission Boulevard in Hayward. The two halves were joined into one route on 1 October 1932, nine weeks before the list's date. A doubt not resolved: the list puts the route on San Pablo Avenue all the way to Macdonald Avenue, but the Railroad Commission's decisions, which a research session read as OCR text, have no cars on San Pablo Avenue between Potrero Avenue and Macdonald Avenue from 19 October 1916, with service suspended for five years and then for ten more from 31 December 1921, and the El Cerrito chronology has that stretch given up in 1918. The way to Richmond then was by Potrero Avenue, Carlson Boulevard and 23rd Street. Whether cars were back on San Pablo Avenue here by 1932 was not found, and the run is left as the list has it."
-                    }
+                    },
+                    "goes on": [
+                        {
+                            "at": "Garrard Blvd",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        },
+                        {
+                            "at": "downtown Oakland",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        }
+                    ]
                 },
                 {
                     "legs": [

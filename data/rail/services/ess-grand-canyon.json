@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "grand-canyon-park",
+        "title": "Grand Canyon Park",
+        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. Grand Canyon Park is today's Alvarado Park, and McBryde Avenue was Park Avenue. Where the line ended at the park is approximate."
+    },
     "stub": {
         "tracks": [
             {

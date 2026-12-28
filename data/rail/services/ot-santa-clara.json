@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "santa-clara-avenue",
+        "title": "Santa Clara Avenue",
+        "caveat": "The bridge over the estuary between Oakland and Alameda is not drawn. Where the line began in downtown Oakland is not clear, and it is drawn from 8th Street. A map of 1911 shows it running further down Webster Street in Alameda and back to Santa Clara Avenue by another street. Webster Street is drawn as far as Central Avenue, from a state decision of 1915 that counts houses that far down as served by the line; the way back to Santa Clara Avenue is not drawn."
+    },
     "stub": {
         "tracks": [
             {

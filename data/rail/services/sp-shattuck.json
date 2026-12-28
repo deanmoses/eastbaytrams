@@ -33,6 +33,51 @@
             }
         }
     ],
+    "page": {
+        "slug": "southern-pacific-shattuck-avenue",
+        "title": "Shattuck Avenue",
+        "photo": "southern-pacific-station-and-berkeley-square-from-above",
+        "history": [
+            "The line began as the Berkeley Branch Railroad, whose steam trains ran from Shellmound to Shattuck Avenue and University Avenue. In 1878 it was carried on north along Shattuck Avenue to Vine Street.",
+            "Electric trains began at 9 on the morning of December 23, 1911, the Oakland Tribune reported that day, on what it called the Shattuck Avenue and Northbrae line. The line now ran on from Vine Street through the Northbrae tunnel to Thousand Oaks, and the paper had the first train stop in the tunnel the afternoon before. Wikipedia’s article on the tunnel has service through it from January 1, 1912. Steam trains were to share the line until the end of the year.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
+            "The Western Railroader announced the last runs for the evening of July 25, 1941, and its history of 1956 has the last train on that day. The company’s magazine gives July 26. The Key System’s F trains then took over the track on Shattuck Avenue, as far as Hopkins Street from August 6, 1941 and through the tunnel from December 6, 1942."
+        ],
+        "sources": [
+            {
+                "title": "Wikipedia, “Berkeley Branch Railroad”",
+                "url": "https://en.wikipedia.org/wiki/Berkeley_Branch_Railroad"
+            },
+            {
+                "title": "Oakland Tribune, December 23, 1911",
+                "url": "https://archive.org/details/oakland-tribune-1911-12-23"
+            },
+            {
+                "title": "Southern Pacific Bulletin, February 1939",
+                "url": "https://archive.org/details/cscrm_002127"
+            },
+            {
+                "title": "The Western Railroader, May 1956, “The Big Red Cars”",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1956-05_19_7"
+            },
+            {
+                "title": "The Western Railroader, July 1941",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8"
+            },
+            {
+                "title": "Southern Pacific Bulletin, March 1942",
+                "url": "https://archive.org/details/cscrm_002164"
+            },
+            {
+                "title": "The Western Railroader, August and September 1941",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_august-september-1941_4_9"
+            },
+            {
+                "title": "Wikipedia, “Northbrae Tunnel”",
+                "url": "https://en.wikipedia.org/wiki/Northbrae_Tunnel"
+            }
+        ]
+    },
     "routings": [
         {
             "runs": [
@@ -95,6 +140,14 @@
                             "basis": {
                                 "claims": ["bridge-report-1927/solano-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Hollis St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]

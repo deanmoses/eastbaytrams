@@ -40,5 +40,13 @@
                 }
             }
         }
+    ],
+    "goes on": [
+        {
+            "at": "Stanford Ave",
+            "basis": {
+                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+            }
+        }
     ]
 }

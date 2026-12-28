@@ -44,6 +44,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "7-east-16th",
+        "title": "East 16th",
+        "caveat": "The downtown end is drawn as a route list of December 1932 gives it. By May 1935 the route looped through West Oakland."
+    },
     "routings": [
         {
             "when": {

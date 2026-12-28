@@ -44,6 +44,10 @@
             }
         }
     ],
+    "page": {
+        "slug": "17-8th-avenue",
+        "title": "8th Avenue"
+    },
     "routings": [
         {
             "when": {

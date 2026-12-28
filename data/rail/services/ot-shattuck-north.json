@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "north-shattuck",
+        "title": "North Shattuck",
+        "caveat": "A map of 1911 shows a loop at the north end of this line, which is not drawn."
+    },
     "stub": {
         "tracks": [
             {

@@ -44,6 +44,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "27-cemetery",
+        "title": "Cemetery",
+        "photo": "horse-car-at-piedmont-and-pleasant-valley-avenues-1882"
+    },
     "routings": [
         {
             "when": {

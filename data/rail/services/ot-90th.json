@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "90th-avenue",
+        "title": "90th Avenue",
+        "caveat": "A newspaper of 1911 has this line on 90th Avenue from East 14th Street to 'the boulevard'. That the boulevard is the one now called MacArthur Boulevard, then Foothill Boulevard, is our reading, so the upper end is not certain."
+    },
     "stub": {
         "tracks": [
             {

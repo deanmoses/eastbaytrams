@@ -23,6 +23,12 @@
             "basis": {
                 "reasoning": "The old network data's name for the line. No source is named for it."
             }
+        },
+        {
+            "name": "F",
+            "basis": {
+                "reasoning": "The route pages' file gives this name, from the research's notes on the lettered transbay services, and names no source for it."
+            }
         }
     ],
     "operators": [
@@ -39,6 +45,60 @@
             }
         }
     ],
+    "page": {
+        "slug": "key-route-berkeley",
+        "title": "Berkeley",
+        "photo": "key-route-train-at-berkeley",
+        "history": [
+            "This was the Key Route’s first line. Its first train left Shattuck Avenue and University Avenue in Berkeley for the company’s pier in the bay, where the ferry Yerba Buena took its riders on to San Francisco.",
+            "When the transbay lines were given letters, this one became the F. Sources give 1934 or 1939 for that.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+            "When the Southern Pacific gave up its own trains on Shattuck Avenue in July 1941, the F took their place. From August 6, 1941 it ran on the old Southern Pacific track as far as Hopkins Street, and from December 6, 1942 on through the Northbrae tunnel to Solano Avenue and The Alameda.",
+            "Sources give the last day of the trains as April 20, 1958. No report of the time has been read."
+        ],
+        "sources": [
+            {
+                "title": "Wikipedia, “Key System”",
+                "url": "https://en.wikipedia.org/wiki/Key_System"
+            },
+            {
+                "title": "El Cerrito Historical Society, “East Shore & Suburban Railway & other El Cerrito Railroad Chronology”, 2012",
+                "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+            },
+            {
+                "title": "The Western Railroader, supplement of October 1960",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1960-10_23_supplement"
+            },
+            {
+                "title": "tundria.com, “San Francisco 1932”",
+                "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml"
+            },
+            {
+                "title": "Wikipedia, “F (AC Transit)”",
+                "url": "https://en.wikipedia.org/wiki/F_(AC_Transit)"
+            },
+            {
+                "title": "The Western Railroader, March 1939",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1939-03_2_5"
+            },
+            {
+                "title": "Southern Pacific Bulletin, February 1939",
+                "url": "https://archive.org/details/cscrm_002127"
+            },
+            {
+                "title": "The Western Railroader, August and September 1941",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_august-september-1941_4_9"
+            },
+            {
+                "title": "The Western Railroader, May 1956, “The Big Red Cars”",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1956-05_19_7"
+            },
+            {
+                "title": "Wikipedia, “Northbrae Tunnel”",
+                "url": "https://en.wikipedia.org/wiki/Northbrae_Tunnel"
+            }
+        ]
+    },
     "routings": [
         {
             "runs": [
@@ -68,6 +128,14 @@
                                     "railroad-commission-volumes/kala-bagai-way",
                                     "sanborn-berkeley-1911/kala-bagai-way"
                                 ]
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "40th St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]

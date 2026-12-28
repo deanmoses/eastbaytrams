@@ -44,6 +44,12 @@
             }
         }
     ],
+    "page": {
+        "slug": "6-college",
+        "title": "College",
+        "photo": "broadway-oakland-1906",
+        "caveat": "The Thousand Oaks branch is not drawn."
+    },
     "routings": [
         {
             "when": {
@@ -110,7 +116,12 @@
                         "reasoning": "Not drawn: the Thousand Oaks branch. The Kensington end at Amherst Avenue is read from the 1916 map."
                     }
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "reasoning": "The Thousand Oaks branch is not held: its streets are not known."
+                }
+            }
         }
     ]
 }

@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "spruce-street",
+        "title": "Spruce Street",
+        "caveat": "A map of 1916 shows the track on Oxford Street and on Spruce Street, but not clearly which cross street joined them. It is drawn on Rose Street, on a best reading."
+    },
     "stub": {
         "tracks": [
             {

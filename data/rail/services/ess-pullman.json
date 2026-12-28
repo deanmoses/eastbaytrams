@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "pullman",
+        "title": "Pullman",
+        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. Carlson Boulevard was Railroad Avenue and then Pullman Avenue."
+    },
     "stub": {
         "tracks": [
             {

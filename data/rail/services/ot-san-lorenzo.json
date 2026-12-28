@@ -15,6 +15,25 @@
             }
         }
     ],
+    "page": {
+        "slug": "san-lorenzo",
+        "title": "San Lorenzo",
+        "history": [
+            "The branch left the line to Hayward at East 14th Street and ran along what was then called Telegraph Road to San Lorenzo. In 1927, when the Key System Transit Company asked the Railroad Commission for leave to close it, one car worked by one man ran over it every twenty minutes.",
+            "On the last day of 1927 the Oakland Tribune reported from San Lorenzo that the line was gone, and that residents wanted a bus along Telegraph Road in its place."
+        ],
+        "sources": [
+            {
+                "title": "Decisions of the Railroad Commission of the State of California, volume 30",
+                "url": "https://archive.org/details/california-railroad-commission-decisions_30"
+            },
+            {
+                "title": "Oakland Tribune, January 1, 1928",
+                "url": "https://cdnc.ucr.edu/?a=d&d=OT19280101.1.65"
+            }
+        ],
+        "caveat": "The source calls the street Telegraph Road. That this is today's Hesperian Boulevard is our reading, not the source's. The end of the line is placed by the length the source gives, 1.49 miles."
+    },
     "stub": {
         "tracks": [
             {

@@ -10,6 +10,8 @@ or dates here has to be made there too, or the two drift apart. This holds them 
   service there is one of those;
 - a service's legs name the same streets as the line's, end to end, and a stub's tracks lie in the line's streets;
 - a service that is no stub runs from the line's first opening to its last closing.
+- a service's `page` is its entry in data/routes.json with the line's caveat, and its names hold that entry's other
+  names; its runs go on from the ends the line's `goes on at` names, and it is held in part where the line is.
 
 HAND lists the records written by hand that differ on purpose. Delete this file and remade.json with network.json.
 
@@ -69,10 +71,34 @@ def legs_of(run: dict, tracks: dict) -> list[str]:
     return [legs[0]["between"][0], *once, legs[-1]["between"][1]]
 
 
+def page_of(name: str, line: dict, record: dict, entry: dict | None) -> list[str]:
+    """What is wrong between a service's `page` and the route pages' file and the line's caveat."""
+    page = record.get("page")
+    if entry is None or page is None:
+        return [] if entry is None and page is None else [f"services/{name}: a page here or in data/routes.json only"]
+    wrong = [
+        f"services/{name}: its page's `{field}` is not that of data/routes.json"
+        for field in ("slug", "title", "photo", "history", "sources")
+        if page.get(field) != entry.get(field)
+    ]
+    if page.get("caveat") != line.get("caveat"):
+        wrong.append(f"services/{name}: its page's caveat is not the line's in network.json")
+    names = {held.get("name") for held in record.get("names", [])}
+    wrong += [
+        f"services/{name}: data/routes.json has the name {other['name']}, and its names do not"
+        for other in entry.get("other names", [])
+        if other["name"] not in names
+    ]
+    return wrong
+
+
 def faults() -> list[str]:
     """Everything that differs between the old data and the records, one line each."""
     network = json.loads((HERE / "network.json").read_text())
-    paged = {entry["id"] for entry in json.loads((HERE.parents[1] / "data" / "routes.json").read_text())["routes"]}
+    pages = {
+        entry["id"]: entry for entry in json.loads((HERE.parents[1] / "data" / "routes.json").read_text())["routes"]
+    }
+    paged = set(pages)
     lines = {line["id"]: line for line in network["track"]["lines"]}
     rails = {path.stem: json.loads(path.read_text()) for path in sorted((RAIL / "tracks").glob("*.json"))}
     held = {path.stem: json.loads(path.read_text()) for path in sorted((RAIL / "services").glob("*.json"))}
@@ -105,12 +131,24 @@ def faults() -> list[str]:
     ]
     for name in sorted(services.keys() & held.keys()):
         line, record = services[name], held[name]
+        wrong += page_of(name, line, record, pages.get(name))
         if "stub" in record:
             known = {rails[part["track"]]["street"] for part in record["stub"]["tracks"]}
             if known != {street for run in line["runs"] for street in run["streets"][1:-1]}:
                 wrong.append(f"services/{name}: the tracks it is known from are not in the streets network.json has")
             continue
         runs = [legs_of(run, rails) for routing in record["routings"] for run in routing["runs"]]
+        goes = set(line.get("goes on at", []))
+        marked = [
+            sorted(mark["at"] for mark in run.get("goes on", []))
+            for routing in record["routings"]
+            for run in routing["runs"]
+        ]
+        if marked != [sorted({run["streets"][0], run["streets"][-1]} & goes) for run in line["runs"]]:
+            wrong.append(f"services/{name}: the ends its runs go on from are not those network.json has")
+        part = any(marked) or any("incomplete" in routing for routing in record["routings"])
+        if part != (line.get("drawn") == "part" or bool(goes)):
+            wrong.append(f"services/{name}: it is held in part here and in whole in network.json, or the other way")
         if runs != [run["streets"] for run in line["runs"]]:
             wrong.append(f"services/{name}: its legs do not name the streets network.json does")
         if ("services", name) in HAND:

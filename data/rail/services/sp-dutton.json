@@ -26,6 +26,24 @@
             }
         }
     ],
+    "page": {
+        "slug": "southern-pacific-dutton-avenue",
+        "title": "Dutton Avenue",
+        "history": [
+            "This was the far end of the Southern Pacific’s Seventh Street line, whose trains ran through East Oakland to Dutton Avenue in San Leandro. Until February 1924 a connecting train ran beyond Havenscourt, and from then every train ran through. When the track first reached Dutton Avenue was not found.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco. The first train over the bridge came from Dutton Avenue, and reached the San Francisco terminal at 5:50 that morning."
+        ],
+        "sources": [
+            {
+                "title": "Wikipedia, “East Bay Electric Lines”",
+                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
+            },
+            {
+                "title": "Southern Pacific Bulletin, February 1939",
+                "url": "https://archive.org/details/cscrm_002127"
+            }
+        ]
+    },
     "routings": [
         {
             "runs": [
@@ -37,6 +55,14 @@
                             "basis": {
                                 "claims": ["bridge-report-1927/bancroft-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Havenscourt Blvd",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]

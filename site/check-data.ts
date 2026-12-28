@@ -152,6 +152,32 @@ for (const [id, track] of tracks) {
         }
     }
 }
+// An end marked as one the rails or the cars went on from is an end of its track or its run.
+for (const [id, track] of tracks) {
+    for (const mark of records(track['goes on'])) {
+        if (mark['at'] !== track['from'] && mark['at'] !== track['to']) {
+            problems.push(`track ${id}: it goes on at "${String(mark['at'])}", which is neither of its ends`);
+        }
+    }
+}
+const slugs = new Map<string, string>();
+for (const [id, service] of services) {
+    for (const run of records(service['routings']).flatMap((routing) => records(routing['runs']))) {
+        const legs = records(run['legs']);
+        const ends = new Set([strings(legs[0]?.['between'])[0], strings(legs.at(-1)?.['between'])[1]]);
+        for (const mark of records(run['goes on'])) {
+            if (!ends.has(String(mark['at']))) {
+                problems.push(`service ${id}: a run goes on at "${String(mark['at'])}", which is neither of its ends`);
+            }
+        }
+    }
+    const page = service['page'];
+    if (!isRecord(page)) continue;
+    const slug = String(page['slug']);
+    const taken = slugs.get(slug);
+    if (taken !== undefined) problems.push(`service ${id}: its page's slug is service ${taken}'s too`);
+    slugs.set(slug, id);
+}
 // A track and a service never share an id: a service's id is what the pages join on.
 for (const id of tracks.keys()) {
     if (services.has(id)) problems.push(`track ${id}: a service has this id, so the track needs another`);

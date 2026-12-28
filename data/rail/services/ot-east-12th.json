@@ -15,6 +15,11 @@
             }
         }
     ],
+    "page": {
+        "slug": "east-12th-street",
+        "title": "East 12th Street",
+        "caveat": "This line is drawn from a map of 1911, a Railroad Commission decision of 1916 and a newspaper of 1931. The track on 5th Avenue north of East 14th Street, today's International Boulevard, was given up in June 1916. Where East 8th Street's track ended in the west is not known, and the stretch on Foothill Boulevard from 5th Avenue to 14th Avenue rests on the map alone and is in doubt."
+    },
     "stub": {
         "tracks": [
             {

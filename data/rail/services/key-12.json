@@ -44,6 +44,12 @@
             }
         }
     ],
+    "page": {
+        "slug": "12-grand-and-hollis",
+        "title": "Grand and Hollis",
+        "photo": "broadway-at-14th-street-oakland",
+        "caveat": "The end on Oakland Avenue is not drawn."
+    },
     "routings": [
         {
             "when": {
@@ -90,7 +96,15 @@
                     "basis": {
                         "claims": ["tundria-1932/route-12"],
                         "reasoning": "Not drawn: the end on Oakland Avenue, with route 11."
-                    }
+                    },
+                    "goes on": [
+                        {
+                            "at": "Harrison St",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        }
+                    ]
                 }
             ]
         }
