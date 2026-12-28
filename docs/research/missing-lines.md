@@ -6,49 +6,81 @@ What sources say about lines of the old network that `maps/network/network.json`
 
 - **Each section is one line or one stretch,** with its company, its streets in order, its years, and under "Sources say" each source's own words.
 - **Words in quotation marks are the source's own,** copied exactly. Those from the Railroad Commission's volumes are OCR text and keep the OCR's misread letters, such as "eity" for "city". Read the scan before any go in front of a visitor.
-- **`read`** means the source names the street in words. **`inferred`** means the street was worked out from what the source says and is not named there. Nothing here was read from a drawn map.
+- **`read`** means the source names the street in words. **`inferred`** means the street was worked out from what the source says and is not named there. Nothing here was read from a drawn map but the one Sanborn sheet under Shattuck Avenue.
 - **Today's name** is given where it is known. Where it is a guess, the text says so.
 - **No date here has a claim yet** in `claims.json`. The words to make one from are here.
 
-## The source
+## The sources
 
-All but the last section come from one source, new to the research: the printed _Decisions of the Railroad Commission of the State of California_, volumes 1 to 31, which cover 1911 to June 1928. The Internet Archive has all 31 as scans with OCR text, open to read without an account, at addresses of the form `https://archive.org/details/california-railroad-commission-decisions_30`, where the number is the volume. `maps/network/sources.json` has them as `railroad-commission-volumes`.
+Most of what is here comes from one source, new to the research: the printed _Decisions of the Railroad Commission of the State of California_, volumes 1 to 31, which cover 1911 to June 1928. The Internet Archive has all 31 as scans with OCR text, open to read without an account, at addresses of the form `https://archive.org/details/california-railroad-commission-decisions_30`, where the number is the volume. `maps/network/sources.json` has them as `railroad-commission-volumes`.
 
 - **How they were read,** on 27 December 2026: as the OCR text of each volume, in the owner's browser. Every heading that names the San Francisco-Oakland Terminal Railways, the Key System Transit Company, the Oakland Traction Company or the East Shore and Suburban was listed, and those about track were read. Then each volume was searched for about twenty street and line names near a company's name, and the hits were read.
 - **The volumes print only some decisions.** Others are listed as "not printed" at the end of a volume. The closings of the Broadway Terrace, Ashby Avenue and Santa Clara Avenue lines in 1928 are not printed in volume 31.
 - **Nothing after June 1928 is there.** Volumes 32 on, which would hold the closings of the 1930s, were not found on the Internet Archive under this name.
 - **A page number** is the one the OCR shows in the running head. A decision number is given as the OCR has it, with the likely true number where the OCR is plainly wrong.
 
+The second source is newspapers of the time at the California Digital Newspaper Collection, `https://cdnc.ucr.edu/`, read on 27 December 2026 in the owner's browser.
+
+- **What it holds:** the San Francisco Call to 1913 and a little after, cut into articles; the Oakland Tribune for at least 1917 to 1931, as whole pages; and the Contra Costa Independent, a Richmond daily, for about 1910 to 1915, as whole pages. All are open to read without an account. The site shows a check that the reader is a person, which passed by itself.
+- **An address** is `https://cdnc.ucr.edu/?a=d&d=` and then the id given here with each item, as `SFC19130725.2.58`.
+- **Words quoted from it are OCR text** and keep its misread letters. An article of the Call that readers have corrected is close to the print; a page of the Tribune or the Independent is rough. Read the scan before any go in front of a visitor.
+- **Its search wants every word of a query on the page,** so a long query finds nothing. Two or three words and a span of years work.
+- **What was searched** is listed in `open-questions.md`. Most of what the collection holds on these lines was not read: the Richmond company's name alone finds 274 items.
+- **`maps/network/sources.json`** has the papers as `san-francisco-call`, `contra-costa-independent` and `oakland-tribune`.
+
 ## Lines the data does not hold
 
 ### Southern Pacific trams from the 16th Street station to Alameda, and trains from 14th and Franklin streets to the Alameda pier
 
-- **Company:** Southern Pacific. Two services that shared Webster Street and the Harrison Street bridge over the estuary.
-- **Streets, as far as the sources go:**
-    - The 16th Street station to a station at 14th and Franklin streets. `read` for the two ends only. The streets between are not named; `open-questions.md` has the question of 18th Street or 20th Street, which is this same track.
-    - Webster Street from 20th Street to 6th Street. `read`.
-    - The Harrison Street bridge to Alameda. `read`.
-    - In Alameda: not named. One service ran to the Alameda pier and the other "into Alameda".
-- **Years:** running in 1914. Leave to stop "on or after December 27, 1923". The War Department wanted the bridge altered or gone by 31 December 1923. The Webster Street track stayed: from June 1926 the Key System shared it.
+- **Company:** Southern Pacific. Two services that shared Webster Street and the Harrison Street bridge over the estuary: trains from the Alameda pier to a station at 14th and Franklin streets, electric from 27 June 1911, and from 1 August 1913 a tram, called the crosstown line, from the 16th Street station through that station to a loop in Alameda.
+- **The tram's route,** as announced in July 1913, all `read`:
+    - The 16th Street station, at 16th and Wood streets, then "the Eighteenth street line" to 14th and Franklin streets. The streets of that line are below.
+    - Webster Street, and the Harrison Street bridge to Mastick junction in Alameda.
+    - From Mastick junction along Lincoln Avenue to Lincoln Junction, and back by Encinal Avenue and Eighth Street. So in Alameda the trams ran on the track of the Southern Pacific's two train lines, which the data holds as `sp-lincoln` and `sp-encinal`, and on a track in Eighth Street that joined them, which the data does not hold.
+- **Eighth Street in Alameda:** the company was "completing its crosstown line in Eighth street" in October 1911, with a curve "at the southwest corner of Eighth street and Lincoln avenue". `read`. Its south end is `inferred` as Encinal Avenue, from the 1913 route.
+- **The line between the two Oakland stations,** as built by March 1912, all `read`. Two single tracks ran side by side from Franklin Street to Market Street and one line ran on from there:
+    - **The 21st Street track:** Franklin Street north to 22nd Street; 22nd Street to Telegraph Avenue; across private land to Jones Street; Jones Street to San Pablo Avenue; 21st Street to Curtis Street; across private land to 18th and Market streets.
+    - **The 20th Street track:** from Franklin Street along 20th Street to Curtis Street, then to 18th and Market streets.
+    - **Both together:** 18th Street from Market Street to the station at 16th and Wood streets.
+    - South of 20th Street the line ran in Franklin Street to the station at 14th Street. `read` for Franklin Street, `inferred` for the blocks.
+- **What this gives the data:** `sp-18th` is drawn on 18th Street alone. The source has 18th Street only west of Market Street, and east of it two tracks, on 20th Street and on 21st and 22nd streets, joined by Franklin Street. That answers the question of 18th Street or 20th Street in `open-questions.md`: both, each for its part. Today's names for Jones Street and Curtis Street were not looked up.
+- **Years:**
+    - The trains to 14th and Franklin streets went electric on 27 June 1911, the first of the company's Oakland lines to do so. A local service over the bridge is said to have run since 1898.
+    - The track between the two Oakland stations had a trial run on 11 March 1912 and was to open within two weeks. The day it opened was not found.
+    - The tram to Alameda was to begin on 1 August 1913. That is an announcement of 25 July, not a report of the day.
+    - Both services over the bridge ended on the night of 26 December 1923, by a report of that day. The Commission's leave was to stop "on or after December 27, 1923".
+    - The Webster Street track stayed: from June 1926 the Key System shared it.
 - **Sources say:**
+    - San Francisco Call, 25 July 1913, "S.P. TO OPERATE CROSSTOWN CARS", id `SFC19130725.2.58`, a corrected text: "The route to be followed is from Sixteenth street station in Oakland over the Eighteenth street line to Fourteenth and Franklin, -thence along Webster street and across the Harrison street bridge to Mastick junction in Alameda. Prom Mastick junction cars will run up Lincoln avenue to Lincoln Junction and return via Eneinal avenue and Eighth street to Oakland."
+    - The same: "beginning August 1, a crosstown streetcar service with stops at every crossing will be instituted between Oakland and Alameda."
+    - San Francisco Call, 12 March 1912, "CROSSTOWN LINE ALMOST COMPLETED", id `SFC19120312.2.108.25`, dated Oakland, 11 March: "The new line consists of two single track lines which parallel each other from Franklin street to Market, one traversing Twenty-first street and the other Twentieth. The two divisions join at Eighteenth and Market streets and proceed via that thoroughfare to the Sixteenth street depot."
+    - The same: "The Twenty-first street line extends out Franklin street to Twenty-second, thence down Twenty-second to Telegraph, where it crosses private property to Jones, down Jones to San Pablo avenue, thence down Twenty-first street to Curtis, crossing private property to Eighteenth and Market streets."
+    - The same: "The Twentieth street division branches from Franklin street at Twentieth, extending down that street to Curtis, thence to Eighteenth and Market to join the Twenty-first street line. The line then proceeds down Eighteenth street to the Southern Pacific depot at Sixteenth and Wood streets."
+    - The same: the line "was given a trial this morning", and "The lines will be in operation within two week".
+    - San Francisco Call, 8 October 1911, "CROSSTOWN LINE ALMOST COMPLETED", id `SFC19111008.2.37`, dated Alameda, 7 October: "The Southern Pacific company is completing:'its crosstown line in Eighth street, which will afford electric passenger service between this city and Fourteenth and Franklin streets in. Oakland." The curve is "a etfrve at the southwest corner of Eighth street and Lincoln avenue" in the OCR.
+    - San Francisco Call, 4 January 1912, "CROSSTOWN ELECTRIC CARS TO START JANUARY 20", id `SFC19120104.2.122.8`, dated Alameda, 3 January: "The cars will run between this city and Fourteenth and Franklin streets over the Webster street route and the Alice street bridge." It calls the bridge by Alice Street, where the others have Harrison Street. It is a forecast; whether cars ran then was not found.
+    - San Francisco Call, 27 June 1911, "ELECTRIC SERVICE IN EFFECT TODAY", id `SFC19110627.2.85.8`, dated Oakland, 26 June: "The new electric service on the "Webster street line of the Southern Pacific, extending from the Alameda mole to the station at Fourteenth and Franklin streets, will go into effect this morning."
+    - Oakland Tribune, 26 December 1923, page 13, id `OT19231226.1.13`: "Southern Pacific loca! service, connecting Oakland and Alameda,,, which has been operated over the trestle 'ince 1898. will be discontinued tonight, as will alno the train service from Fourteenth and Franklin streets to Alameda pier."
     - Volume 24, pages 213 to 214, decision 12906 of 7 December 1923, case 1911: "Southern Pacific Company operates across the Harrison street bridge a suburban service between Fourteenth street, Oakland, and the Alameda pier, also a street car service from the Sixteenth street station, Oakland, into Alameda."
     - The same: "The franchise under which Southern Pacific Company now operates its cars on Webster street, forming part of both of the above mentioned lines, expires on March 6, 1930."
     - The same, the order: "Southern Pacific Company may cease the operation of the above lines on or after December 27, 1923".
     - Volume 5, pages 560 to 561, decision 1863 of 1914, on the Southern Pacific's fares in Oakland: "The line from Sixteenth street depot to the Fourteenth and Franklin streets depot parallels the Key Route Twenty-second street line as far as Broadway."
     - Volume 29, page 183, a complaint of the City of Oakland against the Southern Pacific, decided about December 1926: "On June 29, 1926, the Commission made its Decision No. 17028 (Application. Хо. 12934) permitting joint use of tracks on Webster street from Sixth street to Twentieth street by Key System Transit Company and Southern Pacifie Company."
-- **Not known:** the streets in Alameda, the streets between the two Oakland stations, and the last day.
+- **Not known:** where Mastick junction and Lincoln Junction were, though the data's two train lines should show them; how the track got from 14th and Franklin streets to Webster Street; the trains' way from Mastick junction to the pier; and the first day of each service.
 
 ### The San Lorenzo branch
 
 - **Company:** Oakland, San Leandro and Haywards Electric Railway; by 1927 the Key System Transit Company.
 - **Streets:** from the Hayward line at East 14th Street and Telegraph Road, south-east along Telegraph Road to the end of track in San Lorenzo, 1.49 miles. `read`.
-- **Today's names:** East 14th Street is there still, in San Leandro. Telegraph Road is probably Hesperian Boulevard, which leaves East 14th Street to the south-east and reaches San Lorenzo; that is this session's guess, from no source. `street-names.md` has a different Telegraph Road, in Oakland.
-- **Years:** built under county ordinances of 1890, 1893 and 1914. Leave to close on 14 October 1927. `line-dates.md` has the last day as 3 November 1927.
+- **Today's names:** East 14th Street is there still, in San Leandro. Telegraph Road is probably Hesperian Boulevard, which leaves East 14th Street to the south-east and reaches San Lorenzo. No source says so in those words, but a paper of 1928 has Telegraph Road running through the middle of San Lorenzo from the Mount Eden road up to East 14th Street, which is Hesperian Boulevard's course: `inferred`. `street-names.md` has a different Telegraph Road, in Oakland.
+- **Years:** built under county ordinances of 1890, 1893 and 1914. Leave to close on 14 October 1927. `line-dates.md` has the last day as 3 November 1927. By 31 December 1927 the line was gone and the town was asking for a bus.
 - **Sources say:**
     - Volume 30, pages 476 to 480, decision 18919 of 14 October 1927, application 18833 as the OCR has it: "The braneh line, herein proposed to be abandoned, extends from a junetion with the Hayward line of applieant at East Fourteenth street and Telegraph road, southeasterly over and along Telegraph road to the end of track in San Lorenzo, a distance of 1.49 miles".
     - The same: "Ordinance No. 27, dated October 20, 1890. Ordinanee No. 47, dated February 20, 1893. Ordinanee No. 187, dated June 29, 1914."
     - The same: "Service over the branch line is given by means of a one-man ear operating on a twenty-minute headway". The junction is called San Lorenzo Junction.
     - The same, the order: leave "to discontinue the maintenance and operation of its San Lorenzo branch street ear line; between the junction of said branch line with the Oakland-Hayward line and the end of the track in San Lorenzo".
+    - Oakland Tribune, 28 July 1927, page 31, id `OT19270728.1.31`, the Commission's notice of a hearing on 5 August 1927 at San Lorenzo: "its San Lorenzo Branch street car service now operating- between San "Lorenzo Junction and East - Fourteenth Street", and "Application No. 13833", where the volume's OCR has 18833.
+    - Oakland Tribune, 1 January 1928, page 65, id `OT19280101.1.65`, dated San Lorenzo, 31 December: residents want "an auto bus serv ice along Telegraph road, which j travelSjthrough the heart of this community", a "transit problem, which was - Intensified with eradication of the Key System Transit company street car line." The bus "wduld "travel from the Mt. Etlen highway, up Telegraph road to the East Fourteenth street highway."
 - **Not known:** where in San Lorenzo the track ended. 1.49 miles along the road from the junction would place it.
 
 ### The Oakland, Antioch and Eastern's trains over the Key Route
@@ -62,12 +94,23 @@ All but the last section come from one source, new to the research: the printed 
     - The same: "an agreement dated January 30, 1911, between San Francisco, Oakland and San Jose Consolidated Railway" and "Oakland and Antioch Railway".
 - **Not known:** Spring Street's name today, and the company's own streets north of 40th Street.
 
+### The 90th Avenue line
+
+- **Company:** Oakland Traction Company; route 26 after 1928.
+- **Streets:** 90th Avenue from East 14th Street to "the boulevard". `read`. East 14th Street is today's International Boulevard. The boulevard is `inferred` to be Foothill Boulevard, called the scenic boulevard in an advertisement of the same year for land at the line's upper end.
+- **Old name:** 90th Avenue was Grand Avenue, in Elmhurst. `read`.
+- **Years:** work was to begin in June 1911, and by 23 September 1911 the line "runs" to Toler Heights. chicagorailfan has it from 1911 to 15 January 1932.
+- **Sources say:**
+    - San Francisco Call, 13 June 1911, "FIRM OBJECTS TO DOWNTOWN SERVICE", id `SFC19110613.2.78`, dated Oakland, 12 June, a company officer's words: "We will also commence work at once on our new line in Ninetieth avenue, formerly Grand avenue, Elmhurst. from lEast Fourteenth street to the .boulevard."
+    - San Francisco Call, 23 September 1911, "REAL ESTATE MEN REPORT ACTIVITY", id `SFC19110923.2.57.1`, on Toler Heights, a tract "right on the beautiful scenic boulevard": "The Ninetieth avenue car line runs to j the main entrance of the property, and I just one block south the Southern /Pa- I cific electric extension from Melrose is j being rushed to completion".
+- **Not known:** the exact upper end, and whether the track was single.
+
 ### Lines known only by name, from chicagorailfan
 
 The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web page on 27 December 2026. It gives no streets. These rows name lines the data does not hold. Each row is the line's name, the bus number of the 1970s, the tram number after 1928 and before it, the first company, the years horse cars and electric cars began, and the day trams ended.
 
 - **Sacramento Street local trams,** route 33: "88 Sacramento St. 88 33 - 1926 2/28/32". The page says of routes 31, 32 and 33: "local streetcar services operating over trans-bay trackage, operationally a separate division." So route 33 ran on the Key Route's Sacramento Street track, which the data holds as `key-sacramento`, from 1926 to 28 February 1932. Which part of it is not said.
-- **90th Avenue,** route 26: "90 90th Ave. 56 26 - 1911 1/15/32". No streets.
+- **90th Avenue,** route 26: "90 90th Ave. 56 26 - 1911 1/15/32". No streets here; the section above has them.
 - **The Richmond routes:** "Routes 28-29-30 were local routes in Richmond." The rows: "76 7th St. (6th St.) 69 28 - ES&S 1905 7/ 3/32", "74 23rd St. 69 29 - ES&S 1905 7/ 3/32" and "72 Richmond (Richmond Ferry) 72 30 - ES&S 1902 11/ 7/33". So the line to the ferry was route 30 and ran to 7 November 1933.
 - **East 8th Street and 5th Avenue:** "96 E. 8th St.-5th Ave. 14 - - EOSR 1892 3/ 9/31". The first company was the East Oakland Street Railway.
 - **West 16th Street:** "W. 16th St. (disc.) 88 12 F OCSR 1893 6/27/48".
@@ -106,6 +149,7 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
 - **Macdonald Avenue under the Southern Pacific,** 1914: one track, in the south half of the underpass. `read`.
 - **Standard Avenue,** 1912: a single-track switch on "Standard avenue and a private right of way", in "territory already served by applicant". So the line to Point Richmond was on Standard Avenue. `read` for the street, `inferred` that it is that line.
 - **"Eighth avenue",** 1913: a temporary single-track switch, again in territory already served. This fits the Sixth Street line's north end, which the data has on 8th Street.
+- **The Ohio Street line's way from Macdonald Avenue,** 1910: its cars left Macdonald Avenue at Sixth Street and went "out Ohio to the Point", which is Point Richmond. `read`. From 1 October 1910 every other car on Macdonald Avenue went that way, so lower Macdonald Avenue, west of Sixth Street, kept a car every twenty minutes. The data has `ess-ohio` and `ess-sixth`; this says the two joined at Sixth Street and Macdonald Avenue and that the Ohio Street cars ran through to the Point.
 - **The four local lines' names in 1927:** the Twenty-third Street line, the Sixth Street line, the Ohio Street line and the Grand Canyon line. The company asked to close all four; the city gave new franchises and only the Grand Canyon part went.
 - **Sources say:**
     - Volume 11, pages 612 to 613, decision 3801 as the OCR has it, which volume 21 calls 3501, of 19 October 1916: "service is available by the line running on Potrero avenue, thence on Pullman avenue and on Twenty-third avenue, also by a line on Macdonald avenue and the portion of the line on San Pablo avenue lying north of Macdonald avenue."
@@ -114,11 +158,13 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
     - Volume 12, page 918, decision 4102 of 15 February 1917: leave to take up "that portion of its single track line of street railway commencing at the southerly boundary line of the limits of the city of Richmond and running thence in a northerly direction along San Pablo avenue to and across the tracks of The Atchison, Topeka and Santa Fe Railway where said tracks cross San Pablo avenue, a distance of fifty-seven and five-tenths (57.5) feet".
     - Volume 30, pages 847 to 849, decision 19150 of 23 December 1927, application 13875: "Commencing in San Pablo avenue, at its interseetion with the center ine of Maedonald avenue, and running thenee northerly along San Pablo avenue to the eenter line of MeBryde avenue; running thence (jasterly along said MeBryde avenue to the northerly boundary of the sity of Richmond and the end of the tracks of applicant at a point near drand Canyon Park."
     - The same, its heading: "ITS TWENTY-THIRD STREET LINE, SIXTH STREET LINE, OHIO STREET LINE AND GRAND CANYON LINE".
+    - Contra Costa Independent, 2 October 1910, page 1, id `RI19101002.1.1`, "STARTS NEW CAR SERVICE": "The long-promised and expected twenty-minute service started through the Atchison section of Richmond via the Ohio street line yesterday morning", and "every other tonminute car on Macdonald turns out Sixth and goes out Ohio to the Point".
+    - San Francisco Call, 13 June 1911, id `SFC19110613.2.78`, a company officer on plans: "double tracking the East Shore and Suburban railroad to the Standard nil works in Richmond. That will give us a through double track service from Water street in Oakland to,the Standard oil plant".
     - Volume 4, pages 919 to 920, decision of 30 March 1914, application 952: "the southerly portion is occupied by a track of the San Francisco- Oakland Terminal Railways."
     - Volume 2, page 192, decision of 11 February 1913, application 379, on Richmond's resolution 418 of 25 November 1912: "a single track switch, with its necessary poles and wires, over, along and upon certain portions of Standard avenue and a private right of way in the city of Richmond".
     - Volume 2, pages 600 to 601, decision of 11 April 1913, application 487, on Richmond's resolution 465 of 17 March 1913: "a temporary railroad single track switch, with its necessary poles and wires, over, along and upon a por- tion of Eighth avenue, in said city of Richmond".
     - Volume 2, page 911, decision of 7 April 1913, application 475: Richmond's ordinances 286 and 287, "both adopted on January 21, 1913", gave the right to "a single or double track street railroad, along and upon certain specified streets in the city of Richmond". The streets are not named. The ordinances themselves would name them.
-- **Not found:** the Ohio Street line's streets, the B Street and Fourth Street lines, the spur to East Shore Park, and the track beyond Standard Avenue to the ferry.
+- **Not found:** how the Ohio Street line got from Ohio Street to the Point, the B Street and Fourth Street lines, the spur to East Shore Park, and the track beyond Standard Avenue to the ferry.
 
 ### Fifth Avenue in Oakland, north of East 14th Street
 
@@ -128,7 +174,10 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
 - **Sources say:**
     - Volume 10, page 332, decision 3425: "permission to abandon a portion of its double track street railroad on Fifth avenue in the eity of Oakland, eounty of Alameda, com- mencing at a point in the westerly track thirty (30) feet distant southerly and in the easterly track one hundred and forty (140) feet distant southerly from the southwesterly property line of East Four- teenth street and running thence northeasterly along Fifth avenue through, to and including the point of connection in a single track connection of both of said tracks with the East Eighteenth street railroad line". The heading's "Decided June 16, 1910" is the OCR's; the foot has "this 16th day of June, 1916".
     - Volume 26, page 309, decision 15290 of 13 August 1925: "Objection was raised by several business and improvement clubs to routing of certain lines via Fifth avenue and Eighth street".
-- **Not known:** East 8th Street's ends.
+    - Oakland Tribune, 20 February 1931, page 42, id `OT19310220.1.42`: the company "Intends to pave the track location in Kast Eighth street and Fifth .ave nue, where the old street car tracks will be abandoned and motor bus service Installed Instead", and "an nounced Intention to abandon the Fifth avenue and East Eighth street line, from Franklin to East F urteenth street, anil to remove all rails, poles and wires along the route."
+- **The line's ends in 1931,** from the Tribune: East 14th Street at one end, which agrees with the decision of 1916, and at the other a street the OCR gives as "Franklin". Franklin Street is downtown, so this may mean the cars' whole run from there by 8th Street, or the word may be Fallon, a street at the lake's outlet; the scan was not read. `read` for East 8th Street, Fifth Avenue and East 14th Street; the west end is not settled.
+- **The day:** the letter giving up the franchise was of 20 February 1931. chicagorailfan has the trams ending on 9 March 1931.
+- **Not known:** East 8th Street's west end, and how the cars went on from it to downtown.
 
 ### The west end of the Alameda lines
 
@@ -148,11 +197,13 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
 
 - **Bears on:** `ot-broadway-terrace`.
 - **What the source says,** as of 1915: the Rockridge line was a shuttle "on Grand street from the intersection of Grand street, Broadway and College avenue along Grand street to McAdam street", run "at infrequent intervals". A separate line, the "present Broadway line", ended at Broadway Terrace, and residents asked for 3,600 feet more "along Broadway in a northwesterly direction to its intersection with Ocean View drive". That was refused on 8 December 1915, so Broadway had no track north-west of Broadway Terrace then. `read`.
+- **McAdam Street** was "the main artery" of Highland Manor, a tract of 31 acres "adjoining the Rockridge Properties", by an advertisement of 1920. `read`. That puts the shuttle's far end in or beside that tract; today's name for the street was not found.
 - **What is not clear:** which of today's streets were Grand Street and McAdam Street. `line-dates-evidence.md` treats the Broadway Terrace line and the Rockridge line as one. The source has a Rockridge line on Grand Street and a Broadway line as two things. The data's run, College Avenue, Broadway, Broadway Terrace to Clarewood Drive, may be the Rockridge line under today's names, if Grand Street is now part of Broadway Terrace; that is a guess.
 - **Sources say,** all from volume 8, pages 682 to 684, decision 2962 of 8 December 1915, case 744:
     - "to extend its pres- ent Broadway line from College avenue north to Ocean View drive".
     - "The car service now available to residents of this district is furnished by the College avenue line of the defendant and by a shuttle car service on Grand street from the intersection of Grand street, Broad- way and College avenue along Grand street to McAdam street, known as the Rockridge line."
     - "an estimate of the cost of construction of the 3,600 feet of single-track railway from Broadway terrace to Ocean View drive".
+- **And** the San Francisco Call, 10 June 1920, page 25, an advertisement, id `SFC19200610.2.287.5`: "Highland Manor, a restricted residential subdivision adjoining the Rockridge Properties", and "The street work was rushed and reached completion on McAdam street, the main artery through the property".
 
 ### Foothill Boulevard and Courtland Avenue
 

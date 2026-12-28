@@ -43,7 +43,7 @@
       "strength": "period",
       "url": "https://archive.org/details/oakland-tribune-1904-06-01",
       "rights": "Public domain where printed before 1929; used only for facts",
-      "note": "Read as the OCR text the Internet Archive serves, which has it for 1874-77 and 1889-1924 only. A digit of a date can be wrong. An entry's own address is the issue it was read in."
+      "note": "Read as the OCR text the Internet Archive serves, which has it for 1874-77 and 1889-1924 only. A digit of a date can be wrong. An entry's own address is the issue it was read in. The California Digital Newspaper Collection, https://cdnc.ucr.edu/, also has it as whole pages of OCR, for at least 1917 to 1931."
     },
     "western-railroader-news": {
       "title": "The Western Railroader: news items",
@@ -108,6 +108,22 @@
       "url": "https://archive.org/details/california-railroad-commission-decisions_30",
       "rights": "Public record",
       "note": "The printed volumes, as scans with OCR text on the Internet Archive; the number at the end of the address is the volume. A decision on track recites its streets in words. Only some decisions are printed, and nothing after June 1928 is there. Read as OCR text, which misreads letters and some decision numbers. docs/research/missing-lines.md has what was read, by volume and page."
+    },
+    "san-francisco-call": {
+      "title": "San Francisco Call",
+      "maker": "San Francisco Call",
+      "strength": "period",
+      "url": "https://cdnc.ucr.edu/",
+      "rights": "Public domain where printed before 1929; used only for facts",
+      "note": "Read at the California Digital Newspaper Collection, which has it cut into articles, some corrected by readers and the rest raw OCR. An entry's own address is the article. docs/research/missing-lines.md gives each article's id there."
+    },
+    "contra-costa-independent": {
+      "title": "Contra Costa Independent",
+      "maker": "Contra Costa Independent, Richmond",
+      "strength": "period",
+      "url": "https://cdnc.ucr.edu/",
+      "rights": "Public domain where printed before 1929; used only for facts",
+      "note": "A Richmond daily, at the California Digital Newspaper Collection for about 1910 to 1915 as whole pages of rough OCR. Read for one item only; the collection finds 274 that name the East Shore and Suburban."
     },
     "east-bay-labor-journal": {
       "title": "East Bay Labor Journal",
