@@ -41,7 +41,7 @@
             "const": true
         },
         "medium": {
-            "description": "How the source was read, which says how far to trust the quote.",
+            "description": "How the source was read, which says how far to trust the quote. It is how whoever read the source read it, which may be an earlier session than the one that wrote the claim: `context` says where a claim's words were taken from research notes and the source was not opened again.",
             "enum": ["scan", "OCR text", "reader's OCR text", "PDF text", "web page", "search snippet", "not opened"]
         },
         "accessed": {

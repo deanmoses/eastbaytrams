@@ -31,6 +31,15 @@
                     "minItems": 1,
                     "uniqueItems": true
                 },
+                "against": {
+                    "description": "The claims that say otherwise, weighed and not followed: a rival date, or a source that has the line elsewhere. The reasoning says why the fact does not follow them.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/claimId"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                },
                 "reasoning": {
                     "description": "How the fact follows, in a sentence or two, wherever it says more or other than the claims do.",
                     "type": "string",
@@ -45,7 +54,8 @@
             "minProperties": 1,
             "additionalProperties": false,
             "dependentRequired": {
-                "inferred": ["claims", "reasoning"]
+                "inferred": ["claims", "reasoning"],
+                "against": ["reasoning"]
             }
         },
         "moment": {

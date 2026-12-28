@@ -112,7 +112,7 @@ for (const [kind, all] of [
     ['service', services],
 ] as const) {
     for (const [id, record] of all) {
-        for (const claim of held(record, 'claims').flatMap((list) => strings(list))) {
+        for (const claim of [...held(record, 'claims'), ...held(record, 'against')].flatMap((list) => strings(list))) {
             if (!claims.has(claim)) problems.push(`${kind} ${id}: no claim ${claim} in data/evidence/claims/`);
         }
         // A fact resting only on claims that do not name the thing is our fit, and has to say how it follows.
