@@ -6,12 +6,6 @@
     "blocks": 4706
   },
   {
-    "name": "North Richmond",
-    "file": "north-richmond.json",
-    "streets": 54,
-    "blocks": 238
-  },
-  {
     "name": "East Richmond Heights",
     "file": "east-richmond-heights.json",
     "streets": 53,
@@ -96,12 +90,6 @@
     "blocks": 733
   },
   {
-    "name": "San Lorenzo",
-    "file": "san-lorenzo.json",
-    "streets": 244,
-    "blocks": 891
-  },
-  {
     "name": "Cherryland",
     "file": "cherryland.json",
     "streets": 92,
@@ -112,12 +100,6 @@
     "file": "castro-valley.json",
     "streets": 818,
     "blocks": 2891
-  },
-  {
-    "name": "Fairview",
-    "file": "fairview.json",
-    "streets": 215,
-    "blocks": 651
   },
   {
     "name": "Hayward",

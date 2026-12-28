@@ -31,7 +31,6 @@ URL = "https://www2.census.gov/geo/tiger/TIGER{year}/{kind}/tl_{year}_{area}_{na
 # them, and after each the places beside it that are no city, which the Census also draws.
 PLACES = [
     "Richmond",
-    "North Richmond",
     "East Richmond Heights",
     "El Sobrante",
     "San Pablo",
@@ -46,10 +45,8 @@ PLACES = [
     "Alameda",
     "San Leandro",
     "Ashland",
-    "San Lorenzo",
     "Cherryland",
     "Castro Valley",
-    "Fairview",
     "Hayward",
 ]
 # The Census's classes of road that are kept: main roads, streets, alleys and private roads. Freeways, ramps, paths and
