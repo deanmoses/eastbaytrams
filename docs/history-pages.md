@@ -37,7 +37,7 @@ A page for each old service, a tram or a train, with historical photos and gener
 - Include Southern Pacific's red trains.
 - **Which bus runs the same streets now.** "The bus you ride is this tram's ghost".
 - **A page is a route: a service, not a street.** A numbered car ran along many streets, and several routes shared one street: College Avenue carried the 6 and the 31. The owner settled this on 27 December 2026. "Were there trams on College Avenue?" is a street question, which street lookup answers.
-- **The address is the number and the name,** as `/services/6-college`. The owner chose the folder `/services/` on 28 December 2026, since the pages are of trains and of trams with no number as well as of numbered routes. The name is the Key System's own name for the service. The number is that of 5 December 1932, the date of the one list of services the records have.
+- **The address is the number and the name,** as `/services/6-college`. The name is the Key System's own name for the service. The number is that of 5 December 1932, the date of the one list of services the records have.
 - **One page covers the route's whole life.** A renumbering, such as the 31 on Alcatraz becoming the G and then the K, is told on that page. The map on it shows one date.
 - **Every other name redirects to the page,** and the page says each name in its text, since a search engine ranks the text and not the redirect. A service's record lists its other names with their dates, and the build writes the redirects, the "also known as" line and the alternate names in the structured data from that list. A name that fits two routes, as G does, gets a small page that links to both. Not built yet. Not checked: how the site's Worker serves a redirect.
 - **What a page holds,** in order: the heading with the ends, towns, length and closing date; the map with the route lit up in the whole network; every street the route ran along, each with the other routes that shared it; a short history; the buses that run there now; what is not known yet; the routes it met; the pitch for the whole network; and the sources.
@@ -53,7 +53,7 @@ A page for each old service, a tram or a train, with historical photos and gener
 - **Sixteen lines are drawn and had no 1932 route,** and each has a page: Santa Clara Avenue and San Jose Avenue in Alameda, Ashby Avenue, Spruce Street, East 12th Street and 5th Avenue, Broadway Terrace, Shattuck Avenue north of University Avenue, Washington Street, Hopkins Street in Berkeley, the trams on 40th Street, and the East Shore and Suburban's lines in Richmond: 23rd Street, Sixth Street, Ohio Street, Pullman, East Shore Park and Grand Canyon Park.
 - **Four lines are partly under a route,** and get no page: Oakland and Linda avenues, Grand Avenue, West Oakland, and San Pablo Avenue in Richmond. What is left over is a route's end that is not drawn yet.
 - **Three more are known from `docs/research/line-dates.md` and not drawn,** because no source read gives their streets: 90th Avenue, the San Lorenzo branch, and East 8th Street and 5th Avenue. Each gets a page when it is drawn.
-- **The index lists every service under the company that operated it,** trams and trains together, in one listing a company and none of the trams alone or the trains alone. The owner chose this on 28 December 2026. A service with no page is listed without a link. Its map draws the trains as well as the trams.
+- **The index lists every service under the company that operated it,** trams and trains together, in one listing a company and none of the trams alone or the trains alone. A service with no page is listed without a link. Its map draws the trains as well as the trams.
 - **A line that came and went before about 1911** may be in neither the data nor the research. "Every tram line" means every one found.
 - **To answer:** when a tram route ended its life as a transbay line, as the 31 did as the K, which page is the canonical one.
 - **To answer:** whether a service's page goes live before its facts are checked in print. The 1932 list comes from one compilation that names no sources.
@@ -84,7 +84,7 @@ It needs these, in order:
 
 ### Company pages
 
-A page for each company that operated a service. It answers "what was the Key System?" and "who ran the red trains?". Built as development pages, at `/dev/companies`. A company is the enterprise as the public knew it, as `docs/domain-model.md` says. The owner chose a page for each company on 28 December 2026, in place of three "systems" that folded Oakland Traction into the Key System: the model has no word for such a grouping.
+A page for each company that operated a service. It answers "what was the Key System?" and "who ran the red trains?". Built as development pages, at `/dev/companies`. A company is the enterprise as the public knew it, as `docs/domain-model.md` says.
 
 - **Four companies have a page:** the Key System, Oakland Traction, the Southern Pacific, and Richmond's East Shore and Suburban.
 - **To answer: the address.** The development pages are at `/dev/companies/key-system` and the like. Where they go when live is not decided: under a folder, or at the top level as the cities are.
