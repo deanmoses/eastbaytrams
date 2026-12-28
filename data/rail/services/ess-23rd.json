@@ -1,0 +1,62 @@
+{
+    "id": "ess-23rd",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1906-02",
+            "basis": {
+                "claims": ["el-cerrito-chronology/1906-02-opened"],
+                "reasoning": "The earliest opening held for any part of the line: the whole line. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's."
+            }
+        },
+        "to": {
+            "date": "1932-08-01",
+            "basis": {
+                "claims": ["el-cerrito-chronology/1932-08-01-closed"],
+                "reasoning": "The last part of the line to close: the whole line. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "23rd Street",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "east-shore-and-suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "Macdonald Ave",
+                    "along": ["23rd St"],
+                    "end": "Rheem Ave",
+                    "street basis": [
+                        {
+                            "streets": ["23rd St"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/23rd-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

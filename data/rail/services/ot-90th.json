@@ -1,0 +1,61 @@
+{
+    "id": "ot-90th",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "by 1911-09-23",
+            "basis": {
+                "claims": ["san-francisco-call/1911-09-23-opened"],
+                "reasoning": "The earliest opening held for any part of the line: the whole line. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's. Running by that day, in an item on land for sale. Work was to begin in June 1911. The first day was not found; chicagorailfan has 1911."
+            }
+        },
+        "to": {
+            "date": "1932-01-15",
+            "basis": {
+                "claims": ["chicagorailfan/1932-01-15-closed"],
+                "reasoning": "The last part of the line to close: the whole line. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's. The only source found. No source of the time was read."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "90th Avenue",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "International Blvd",
+                    "along": ["90th Ave"],
+                    "end": "Macarthur Blvd",
+                    "street basis": [
+                        {
+                            "streets": ["90th Ave"],
+                            "basis": {
+                                "claims": ["san-francisco-call/90th-ave"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

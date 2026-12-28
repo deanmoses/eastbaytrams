@@ -1,0 +1,97 @@
+{
+    "id": "ot-santa-clara",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1893-05-07",
+            "basis": {
+                "claims": ["hanson-1959-03/1893-05-07-opened"],
+                "reasoning": "The earliest opening held for any part of the line: Santa Clara Avenue and Webster Street. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's."
+            }
+        },
+        "to": {
+            "date": "1928-10-30",
+            "basis": {
+                "claims": ["chicagorailfan/1928-10-30-closed"],
+                "reasoning": "The last part of the line to close: Santa Clara Avenue and Webster Street. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's. Wikipedia has the same day, citing a book that was not seen."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Webster Street and Santa Clara Avenue",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "Atlantic Ave",
+                    "along": ["Webster St", "Santa Clara Ave"],
+                    "end": "High St",
+                    "street basis": [
+                        {
+                            "streets": ["Webster St"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/webster-st", "railroad-commission-volumes/webster-st"]
+                            }
+                        },
+                        {
+                            "streets": ["Santa Clara Ave"],
+                            "basis": {
+                                "claims": [
+                                    "gibbs-hill-1911/santa-clara-ave",
+                                    "railroad-commission-volumes/santa-clara-ave"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "start": "Santa Clara Ave",
+                    "along": ["Webster St"],
+                    "end": "Central Ave",
+                    "street basis": [
+                        {
+                            "streets": ["Webster St"],
+                            "basis": {
+                                "claims": ["railroad-commission-volumes/webster-st", "gibbs-hill-1911/webster-st"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "start": "8th St",
+                    "along": ["Webster St"],
+                    "end": "the Webster Street bridge",
+                    "street basis": [
+                        {
+                            "streets": ["Webster St"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/webster-st", "terminal-railways-1916/webster-st"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

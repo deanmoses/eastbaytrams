@@ -1,0 +1,60 @@
+{
+    "id": "ot-san-jose",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1893-08",
+            "basis": {
+                "claims": ["hanson-1959-03/1893-08-opened"],
+                "reasoning": "The earliest opening held for any part of the line: High Street and San Jose Avenue. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "High Street and San Jose Avenue",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "Santa Clara Ave",
+                    "along": ["High St", "San Jose Ave"],
+                    "end": "Grand St",
+                    "street basis": [
+                        {
+                            "streets": ["High St"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/high-st", "railroad-commission-volumes/high-st"]
+                            }
+                        },
+                        {
+                            "streets": ["San Jose Ave"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/san-jose-ave", "railroad-commission-volumes/san-jose-ave"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

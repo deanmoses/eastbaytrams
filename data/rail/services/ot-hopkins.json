@@ -1,0 +1,45 @@
+{
+    "id": "ot-hopkins",
+    "type": "tram",
+    "names": [
+        {
+            "name": "Hopkins Street",
+            "basis": {
+                "reasoning": "The old network data's name for the line. No source is named for it."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "start": "The Alameda",
+                    "along": ["Hopkins St"],
+                    "end": "McGee Ave",
+                    "street basis": [
+                        {
+                            "streets": ["Hopkins St"],
+                            "basis": {
+                                "claims": ["terminal-railways-1916/hopkins-st"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
