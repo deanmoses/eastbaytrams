@@ -46,10 +46,9 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
               ]
             : [0.36, 0.36],
     );
-    // On a page with one subject the card keeps off that too. Where it would lie on a line in every corner, it goes
-    // under the map.
+    // On a page with one subject the card keeps off that too, where it can.
     const corner = $derived(
-        picked ? clearCorner(network, picked.id, frame, share, strong ? lit : undefined, true) : undefined,
+        picked ? clearCorner(network, picked.id, frame, share, strong ? lit : undefined) : undefined,
     );
     const onclose = (): void => {
         picked = undefined;
@@ -82,9 +81,6 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
                 <LineCard bind:tall={high} card={picked} {corner} {onclose} />
             {/if}
         </div>
-        {#if picked && !corner}
-            <LineCard card={picked} {onclose} />
-        {/if}
         <MapKey {kinds} {subject} faint={lit !== undefined} {rest} />
     </div>
 </div>

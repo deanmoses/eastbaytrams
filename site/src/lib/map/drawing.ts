@@ -355,10 +355,10 @@ export type Corner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 const CORNERS: Corner[] = ['top-left', 'bottom-left', 'top-right', 'bottom-right'];
 
 /**
- * The corner of a frame that a route or line of track keeps farthest from, for a card laid over the map there.
- * `box` is the card's width and height as parts of the frame's. A corner is as clear as the line's nearest point is
- * far from the card's box in it. `keep` chooses more lines for the card to keep off, such as a page's own route.
- * With `orNone`, no corner is given where the card would lie on a line in every one.
+ * The corner of a frame for a card laid over the map about a route or line of track. `box` is the card's width and
+ * height as parts of the frame's. A corner is as clear as the line's nearest point is far from the card's box in
+ * it. `keep` chooses more lines for the card to keep off where it can, such as a page's own route: the card's own
+ * line comes first, and the card covers the others before it covers that.
  */
 export function clearCorner(
     network: Network,
@@ -366,10 +366,11 @@ export function clearCorner(
     frame: Frame,
     [wide, tall]: [number, number],
     keep?: Selection,
-    orNone = false,
-): Corner | undefined {
+): Corner {
     const view = projection(frame, 1000);
-    const clear = new Map<Corner, number>(CORNERS.map((corner) => [corner, Infinity]));
+    const fresh = (): Map<Corner, number> => new Map(CORNERS.map((corner) => [corner, Infinity]));
+    const own = fresh();
+    const all = fresh();
     /** How far a spot is from the box in a corner. Inside the box it is below zero, by how deep the spot is in. */
     const away = ([x, y]: Pixel, corner: Corner): number => {
         const across = corner.endsWith('left') ? x - wide * view.width : (1 - wide) * view.width - x;
@@ -379,21 +380,27 @@ export function clearCorner(
     for (const line of network.features) {
         if (!isLine(line)) continue;
         const { routes = [], track_lines: trackLines = [] } = line.properties;
+        const isOwn = [...routes, ...trackLines].some((use) => use.id === id);
         const isKept = keep !== undefined && line.properties.kinds.some((kind) => chosen(line, kind, keep));
-        if (!isKept && [...routes, ...trackLines].every((use) => use.id !== id)) continue;
+        if (!isOwn && !isKept) continue;
         // A spot every 10 px along the way, so that a long straight street is not only its two ends.
         const pixels = line.geometry.coordinates.map((point) => view.xy(point));
         for (const spot of spotsAlong(pixels, 10)) {
             if (spot[0] < 0 || spot[0] > view.width || spot[1] < 0 || spot[1] > view.height) continue;
-            for (const corner of CORNERS) clear.set(corner, Math.min(clear.get(corner) ?? 0, away(spot, corner)));
+            for (const corner of CORNERS) {
+                const far = away(spot, corner);
+                if (isOwn) own.set(corner, Math.min(own.get(corner) ?? 0, far));
+                all.set(corner, Math.min(all.get(corner) ?? 0, far));
+            }
         }
     }
     // A corner has to be clearly better to be taken over one more wanted.
-    const best = CORNERS.reduce((most, corner) =>
-        (clear.get(corner) ?? 0) > (clear.get(most) ?? 0) + 20 ? corner : most,
-    );
-    // A line's casing reaches a few px past its middle.
-    return orNone && (clear.get(best) ?? 0) < 12 ? undefined : best;
+    const best = (clear: Map<Corner, number>, among: Corner[]): Corner =>
+        among.reduce((most, corner) => ((clear.get(corner) ?? 0) > (clear.get(most) ?? 0) + 20 ? corner : most));
+    // The corners off the card's own line, by a line's casing and a little more. Of those, the one clearest of the
+    // others too.
+    const free = CORNERS.filter((corner) => (own.get(corner) ?? 0) >= 12);
+    return free.length > 0 ? best(all, free) : best(own, CORNERS);
 }
 
 /** The kinds of line a selection chooses anywhere in the network, and every kind with no selection. */
