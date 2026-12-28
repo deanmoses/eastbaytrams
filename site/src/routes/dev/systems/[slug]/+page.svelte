@@ -92,7 +92,8 @@ docs/history-pages.md plans it, under "System pages".
             <PickMap
                 map={data.map}
                 lit={system.lit}
-                rest={['Other companies’ trams', 'Other companies’ trains']}
+                strong={new Set(system.lines.map((line) => line.kind)).size === 1}
+                rest={['Other trams', 'Other trains']}
                 alt="The lines of the {system.name}, lit up on a map of the East Bay's old tram and train lines."
             />
         </MapFigure>
