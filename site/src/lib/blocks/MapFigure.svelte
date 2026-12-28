@@ -10,7 +10,7 @@ The map goes in as its content.
         /** The map. */
         children: Snippet;
         /** What the map shows, in a sentence or two. */
-        caption?: string;
+        caption?: string | undefined;
     }
 
     let { children, caption }: Props = $props();

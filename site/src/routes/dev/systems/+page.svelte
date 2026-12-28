@@ -37,7 +37,7 @@ pages".
         </p>
     </PageTitle>
 
-    <MapFigure caption="Trams in red, Key Route trains in dashed green and Southern Pacific trains in solid green.">
+    <MapFigure>
         <PickMap
             map={data.map}
             alt="Map of the East Bay's old tram and train lines, from Richmond through Berkeley and Oakland to Hayward."

@@ -4,7 +4,8 @@ The network map with every line that has a page made a link: the pointer highlig
 of its facts on the map, which leads to the line's page. With scripts off a click on a line leads straight there.
 -->
 <script lang="ts">
-    import { clearCorner } from './drawing.ts';
+    import { clearCorner, kindsIn } from './drawing.ts';
+    import MapKey from './MapKey.svelte';
     import LineCard from './LineCard.svelte';
     import NetworkMap from './NetworkMap.svelte';
     import type { Card, MapData, MapLink, Point, Selection } from './types.ts';
@@ -17,11 +18,16 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
         alt: string;
         /** Places to ring, for a page that points something out. */
         marks?: Point[];
+        /** What the lit lines are in the key, where they are of one kind, such as "Route 6". */
+        subject?: string;
+        /** What the faint lines are in the key, the trams and then the trains, where a plain “Trams” and “Trains” would not do. */
+        rest?: [string, string];
     }
 
-    let { map, lit, strong = false, alt, marks = [] }: Props = $props();
+    let { map, lit, strong = false, alt, marks = [], subject, rest }: Props = $props();
     const { network, water, frame, base, labels, cards } = $derived(map);
 
+    const kinds = $derived(kindsIn(network, lit));
     const links = $derived(cards.map(({ id, href, heading }) => ({ id, href, label: heading })));
     // The line the reader clicked, whose card is on the map.
     let picked = $state<Card | undefined>();
@@ -76,6 +82,7 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
                 }}
             />
         {/if}
+        <MapKey {kinds} {subject} faint={lit !== undefined} {rest} />
     </div>
 </div>
 

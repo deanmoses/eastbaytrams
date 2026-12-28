@@ -41,12 +41,8 @@ it, under "Route pages".
         `${subject} ran along ${list.format(route.streets.map((street) => street.name))}` +
             `${route.towns.length > 0 ? ` in ${list.format(route.towns)}` : ''}. Its map, its streets and the bus there now.`,
     );
-    /** A train's map is lit in the trains' green, and a tram's in the trams' red. */
-    const caption = $derived(
-        train
-            ? 'This line in dark green. The paler lines are the East Bay\u{2019}s other trains and, in red, its trams.'
-            : `${named} in red. The paler lines are the East Bay\u{2019}s other trams and, in green, its trains.`,
-    );
+    /** What the key under the map calls the page's own line. */
+    const inKey = $derived(train ? 'This line' : named);
 
     /** The facts at the head of the page. One with nothing to say is left out. */
     const facts: Fact[] = $derived([
@@ -131,11 +127,12 @@ it, under "Route pages".
     </PageTitle>
 
     {#if data.map}
-        <MapFigure {caption}>
+        <MapFigure>
             <PickMap
                 map={data.map}
                 strong
                 lit={route.lit}
+                subject={inKey}
                 alt="{route.heading}, lit up on a map of the old tram and train lines around it."
             />
         </MapFigure>

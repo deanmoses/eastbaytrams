@@ -32,22 +32,11 @@ docs/history-pages.md plans it, under "System pages".
             .map((each) => ({ ...each, lines: system.lines.filter((line) => line.group === each.group) }))
             .filter((each) => each.lines.length > 0),
     );
-    const kinds = $derived(new Set(system.lines.map((line) => line.kind)));
-    /** What the map shows, for its caption. */
+    /** What the key cannot say of the map. */
     const caption = $derived(
-        [
-            `The lines of the ${system.name}: ${list.format([
-                ...(kinds.has('tram') ? ['trams in red'] : []),
-                ...(kinds.has('key') ? ['Key Route trains in dashed green'] : []),
-                ...(kinds.has('sp') ? ['trains in green'] : []),
-            ])}.`,
-            ...(system.alsoLit.length > 0
-                ? [
-                      `The tram lines of the ${list.format(system.alsoLit)} are lit too: the map cannot yet tell one company\u{2019}s trams from another\u{2019}s.`,
-                  ]
-                : []),
-            'The paler lines are the rest of the East Bay\u{2019}s network.',
-        ].join(' '),
+        system.alsoLit.length > 0
+            ? `The tram lines of the ${list.format(system.alsoLit)} are lit too: the map cannot yet tell one company\u{2019}s trams from another\u{2019}s.`
+            : undefined,
     );
     /** The facts at the head of the page. One with nothing to say is left out. */
     const facts: Fact[] = $derived([
@@ -110,6 +99,7 @@ docs/history-pages.md plans it, under "System pages".
             <PickMap
                 map={data.map}
                 lit={system.lit}
+                rest={['Other companies’ trams', 'Other companies’ trains']}
                 alt="The lines of the {system.name}, lit up on a map of the East Bay's old tram and train lines."
             />
         </MapFigure>

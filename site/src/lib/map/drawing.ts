@@ -390,6 +390,15 @@ export function clearCorner(
     return CORNERS.reduce((best, corner) => ((clear.get(corner) ?? 0) > (clear.get(best) ?? 0) + 20 ? corner : best));
 }
 
+/** The kinds of line a selection chooses anywhere in the network, and every kind with no selection. */
+export function kindsIn(network: Network, selection?: Selection): Kind[] {
+    return KINDS.filter((kind) =>
+        network.features.some(
+            (line) => isLine(line) && line.properties.kinds.includes(kind) && chosen(line, kind, selection),
+        ),
+    );
+}
+
 // The bases of evidence, best first.
 const BASES: Basis[] = ['read', 'inferred', 'guessed'];
 
