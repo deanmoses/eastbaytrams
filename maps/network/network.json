@@ -1278,7 +1278,7 @@
         "company": "Key Route",
         "note": "South of Alcatraz Avenue the line cut across to Adeline Street; that part and the branch to Westbrae are not drawn. A table of routes on the web has local trams, route 33, on this track from 1926 to 28 February 1932; which part of it they ran on is not said, and they are not drawn as a line.",
         "opened": [
-          {"part": "the whole line", "claim": "east-bay-hills-project-1911-11-11-opened", "date": "1911-11-11", "as": "electric", "source": "east-bay-hills-project", "url": "https://eastbayhillsproject.org/gallery/constructing-the-key-route-to-northbrae-and-westbrae/", "note": "15 November 1911 by the Oakland Tribune of 4 January 1912, read as poor OCR."}
+          {"part": "the whole line", "claim": "oakland-tribune-1911-11-15-opened", "date": "1911-11-15", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-11-15", "note": "11 November 1911 by a photograph's caption at the East Bay Hills Project, written later."}
         ],
         "closed": [
           {"part": "the whole line", "claim": "western-railroader-news-1941-07-25-closed", "date": "1941-07-25", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8", "streets": ["Sacramento St"], "note": "The last day."}

@@ -242,13 +242,6 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** `line-dates.md` lists them under "Not found", and `line-dates-evidence.md` under its three "Not found" sections and under "Leads not followed", "Other places to look" and "Looked for and not found". They were written on 27 December 2026 and are not repeated here. Among them: the closings of the Ohio Street, Stege and Pullman lines and of San Jose Avenue; the first days of College Avenue, Euclid Avenue and The Alameda; and a document for the Hollis Street closing of 20 October 1935, which rests on an announcement that does not name the street.
 - **When one of them is worked on,** give it a question of its own here and take it out of those lists.
 
-### Did the Key Route's Sacramento Street line open on 11 or 15 November 1911?
-
-- **Bears on:** `key-sacramento`, `key-sacramento-st`.
-- **Known:** the data has 11 November, from a photograph's caption at the East Bay Hills Project. The Oakland Tribune of 15 November 1911, read as a scan, says that running on the "Sacramento street, Northbrae and Albany lines of the Key Route began this morning". Its issues of 19 November 1911 and 4 January 1912 give the 15th too. The 15th is the better supported; the 11th may have been a ceremony or a trial.
-- **Looked:** the Tribune of 9 to 17 November 1911, as OCR text, on 28 December 2026. Nothing on an opening on the 11th.
-- **Would settle it:** the Berkeley Gazette of 11 to 15 November 1911; what the caption rests on.
-
 ### When did cars first run on Bancroft Way, and on Oxford and Rose streets?
 
 - **Bears on:** `ot-bancroft-way`, `ot-oxford-st`, `ot-rose-st`, `ot-university-ave`.
@@ -301,6 +294,11 @@ Many questions below end at the same few sources, none of which a session can re
 - **Would settle it:** Sappers and Demoro; the Tribune of the days themselves.
 
 ## Settled
+
+### Did the Key Route's Sacramento Street line open on 11 or 15 November 1911?
+
+- **Bore on:** `key-sacramento`, `key-sacramento-st`.
+- **Settled on 28 December 2026:** 15 November 1911. The Oakland Tribune of that day, read as a scan, says that running on the "Sacramento street, Northbrae and Albany lines of the Key Route began this morning", and its issues of 19 November 1911 and 4 January 1912 give the same day. The data had 11 November, from a photograph's caption at the East Bay Hills Project. The Tribune of 9 to 17 November 1911, searched as OCR text, has nothing on an opening on the 11th.
 
 ### When did the Southern Pacific's Ellsworth Street line open?
 

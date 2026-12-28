@@ -1743,6 +1743,19 @@
       "seen": "scan",
       "read": "2026-12-28",
       "row": "Oakland, 18th St. | opened | 21 Mar 1912"
+    },
+    "oakland-tribune-1911-11-15-opened": {
+      "event": "opened",
+      "about": "the whole line",
+      "date": "1911-11-15",
+      "as": "electric",
+      "source": "oakland-tribune",
+      "url": "https://archive.org/details/oakland-tribune-1911-11-15",
+      "words": "Operation of the Sacramento street, Northbrae and Albany lines of the Key Route began this morning, on a special time schedule.",
+      "remark": "Dated Berkeley, 15 November. Single cars ran at first, from Northbrae and Albany to 54th and Adeline streets.",
+      "seen": "scan",
+      "read": "2026-12-28",
+      "row": "Sacramento Street / Northbrae (later H) | opened | 15 Nov 1911"
     }
   }
 }

@@ -3,10 +3,10 @@
     "type": "train",
     "when": {
         "from": {
-            "date": "1911-11-11",
+            "date": "1911-11-15",
             "basis": {
-                "claims": ["east-bay-hills-project/1911-11-11-opened"],
-                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. 15 November 1911 by the Oakland Tribune of 4 January 1912, read as poor OCR."
+                "claims": ["oakland-tribune/1911-11-15-sacramento-street", "east-bay-hills-project/1911-11-11-opened"],
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The newspaper reports the line begun that morning. 11 November is from a photograph's caption, written later."
             }
         },
         "to": {
