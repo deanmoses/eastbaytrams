@@ -121,7 +121,7 @@ The 43 lines this check did not draw have not been looked at since the mending, 
 - **A kink in an old line breaks a match.** Where a line is drawn doubling back at a junction, a bus that runs straight through stops matching there, and a short stretch beyond the kink is dropped. None is known now. `maps/network/CLAUDE.md` says how junctions are drawn, under "A junction is one point".
 - **Two operators only.** The university's shuttles in Berkeley and WestCAT north of Richmond are not matched. A line with no bus here may have one of theirs. The old lines stop at Church Lane in San Pablo, south of WestCAT's area, so WestCAT matters little as they are drawn now.
 - **The Emery Go-Round's feed is old.** The file is dated January 2026, though its calendar runs into 2027. Its routes may have changed since.
-- **A share is of what is drawn.** The old lines are a first reading with ends not drawn and streets assumed, listed in `maps/network/CLAUDE.md`. A bus's share is of the drawn line, not of the line as it was.
+- **A share is of what is drawn.** The old lines are a first reading with ends not drawn and streets assumed, which the records in `data/rail/` say and `/dev/quality` on the site's dev server gathers. A bus's share is of the drawn line, not of the line as it was.
 - **Today's streets, not yesterday's.** Where a street was moved or cut since, as by a freeway, the old line is drawn on today's street and so is the bus.
 - **Running along is not stopping.** A transbay or limited route that runs down the street but stops rarely still counts in full.
 - **One direction counts.** A stretch a bus uses one way only counts toward its share. `ways` says so.

@@ -121,7 +121,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 ## The network map
 
-`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". **No map is approved for the live site:** the owner has not approved one, and the network data is a first reading with known gaps, listed in `maps/network/CLAUDE.md`. Ask the owner before putting the component on a page a visitor sees. When a map is approved, take the test for one out of `scripts/check.sh`, which fails today on any built page that holds a map.
+`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". **No map is approved for the live site:** the owner has not approved one, and the network data is a first reading with known gaps, which `/dev/quality` shows. Ask the owner before putting the component on a page a visitor sees. When a map is approved, take the test for one out of `scripts/check.sh`, which fails today on any built page that holds a map.
 
 - **The site only reads `maps/network/`,** through the `#maps` alias. Never edit it from here.
 - **A new page's map is two calls:** `pageMap(frame)` from `src/lib/map/page-map.ts` in its `+page.server.ts`, and `PickMap.svelte` to draw what that returns. The look comes with them, so a page sets none of its own. `/dev/maps` shows the component's other uses.

@@ -139,11 +139,8 @@ They describe the routes layer and how it is drawn.
 
 ## Known gaps in what is drawn
 
-What is missing or assumed is in each service's routing, as `incomplete` and `goes on`, in its tracks' reasons, and in `docs/research/open-questions.md`. In short:
+What is missing or assumed is in the records, and is not listed here, where a list would go stale:
 
-- **Ends not drawn,** because the streets are not known: route 1 west of Garrard Boulevard to the San Rafael ferry, route 3 north of Hearst Avenue, route 6's Thousand Oaks branch, route 11 from Oakland Avenue to Rio Vista, route 12 on Oakland Avenue, route 16 from MacArthur Boulevard to Leona Heights, and route 18 beyond the Leimert bridge to Oakmore Road.
-- **Route 3's north end** is in doubt. The 1932 list puts it on Arch Street. The 1916 map shows the track on Spruce Street, ending near Arch Street.
-- **Assumed streets,** where the 1932 list names two streets that do not meet or gives only a place: Macdonald Avenue through Richmond, the way from 12th Street to East 14th Street, 14th Avenue up to Foothill, 23rd and 29th avenues to the Park Street bridge, Pleasant Valley and Moraga avenues into Piedmont, and the end at A Street in Hayward.
-- **Downtown Oakland is simplified.** The list gives cars going out on one street and back on the next; one street is drawn.
-- **The 1932 list has been checked against sources of the time,** in `docs/research/line-dates.md`. Most of what could be checked held. The streets of routes 2, 5, 6, 10, 11 and 18 as of 1932 could not be checked. The 1916 map agrees with the list on two points looked at: track on Hearst Avenue between Oxford and Euclid, and an end of track on Arlington Avenue near Amherst.
-- **The East Shore and Suburban lines in Richmond and San Pablo,** which `docs/research/tram-towns.md` says ran until November 1933, are not in the 1932 list beyond route 1, so San Pablo has no line in the routes layer. Three of them are in the `track` layer, from the 1911 map.
+- **In `data/rail/`:** a service's routing says what it lacks as `incomplete` and where it carried on as `goes on`, and a track's or a leg's reasons say what is assumed or guessed.
+- **Gathered in one place:** `/dev/quality` on the site's dev server, which `site/src/lib/rail/quality.ts` works out from the records.
+- **What no record can hold,** as a line nobody has found: `docs/research/open-questions.md` and `docs/research/missing-lines.md`. How the 1932 list checks against sources of the time is in `docs/research/line-dates.md`.
