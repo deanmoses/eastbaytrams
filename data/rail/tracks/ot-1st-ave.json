@@ -3,9 +3,10 @@
     "name": "1st Avenue",
     "street": "1st Ave",
     "from": "Lake Merritt Blvd",
-    "to": "International Blvd",
+    "to": "E 18th St",
     "basis": {
-        "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+        "claims": ["tundria-1932/route-14"],
+        "reasoning": "From Lake Merritt Boulevard to International Boulevard it is a guess, which joins what is known on either side. The stretch from International Boulevard to East 18th Street was added on 28 December 2026 and rests on route 14 alone: the 1932 list has that route on 1st Avenue between 12th Street and East 18th Street, and no map read so far shows track there."
     },
     "owners": [
         {

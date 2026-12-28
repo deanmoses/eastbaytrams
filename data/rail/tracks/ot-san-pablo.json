@@ -3,9 +3,10 @@
     "name": "San Pablo Avenue",
     "street": "San Pablo Ave",
     "from": "Central Ave",
-    "to": "downtown Oakland",
+    "to": "14th St",
     "basis": {
-        "claims": ["gibbs-hill-1911/san-pablo-ave"]
+        "claims": ["gibbs-hill-1911/san-pablo-ave", "tundria-1932/route-3"],
+        "reasoning": "The old data ended this track at a point it calls downtown Oakland, which lies about 110 m short of the avenue's end at 14th Street. On 28 December 2026 the end was written as 14th Street. That last stretch rests on route 3 alone, which the 1932 list has on San Pablo Avenue after Washington Street; that it came to the avenue along 14th Street is a guess."
     },
     "owners": [
         {
