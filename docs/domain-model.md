@@ -7,7 +7,8 @@ This domain model is the terminology we use to discuss the concepts involved in 
 A stretch of rail, in a street or on its own land, such as a private right-of-way or a pier.
 
 - It has the date it was laid and the date it was lifted.
-- It has a mode, which could change: horse, cable, steam, electric tram or electric train. Trams and trains did not share rails.
+- It has a mode, which could change: horse, cable, steam or electric.
+- More than one [service](#service) could use it, and a tram and a train could share it. For example, trams ran on the Key Route's train track on 40th Street, and the Southern Pacific ran both a train and a tram over its track on Webster Street in Oakland.
 - It has an owner, a [Company](#company), which could change.
 
 ## Service
@@ -16,6 +17,7 @@ What a passenger rode: cars running regularly between two ends. A service has a 
 
 - It has names and numbers, each for a span of dates.
 - It has an operator, a [Company](#company), which could change.
+- It is a tram or a train.
 - It has a mode, horse cable steam etc, which could change.
 - Its path is a sequence of [Routings](#routing), which can branch.
 
