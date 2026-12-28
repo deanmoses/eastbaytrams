@@ -27,6 +27,8 @@ export interface Dated {
     as?: Power;
     /** On an opening that changed the cars on rails already there: what ran before. */
     from?: Power;
+    /** On an opening of the rails before the service's own first day: the street's day, and not the service's. */
+    earlier?: true;
     /** The source the date was read in, by its id in `data/evidence/sources/`. Nothing where the date is a guess. */
     source?: string;
     /** The issue or page of that source the date was read in. */
@@ -129,14 +131,22 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         }
     }
 
-    /** Whether a track's dated fact holds where the service rode the track. */
-    const rode = (service: string, track: Track, use: Use): boolean =>
-        use.between === undefined ||
-        (laid.get(track.id) ?? []).some(
+    /** Whether the service rode a track from end to end: every stretch of the map file with the track has it. */
+    const rodeAll = (service: string, track: Track): boolean =>
+        (laid.get(track.id) ?? []).every((here) => here.services.some((riding) => riding.id === service));
+
+    /**
+     * Whether a track's dated fact holds where the service rode the track. A part told only in words is placed
+     * nowhere, so it counts only for a service that rode the whole track.
+     */
+    const rode = (service: string, track: Track, use: Use): boolean => {
+        if (use.between === undefined) return use.part === undefined || rodeAll(service, track);
+        return (laid.get(track.id) ?? []).some(
             (here) =>
                 here.services.some((riding) => riding.id === service) &&
                 (here.use ?? []).some((held) => isUse(held, use)),
         );
+    };
 
     /**
      * Whether a track's dated fact holds on all of the track that the service rode: it is of the whole track, or
@@ -272,7 +282,12 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         });
         const own = what === 'opened' ? life?.from : life?.to;
         const told = own !== undefined && together.some((one) => one.date === plain(own.date));
-        return [...together, ...(own === undefined || told ? [] : [dated(whole, own.date, own.basis?.claims?.[0])])];
+        // Cars ran on some of its rails before the service's own first day: those days are the street's.
+        const first = what === 'opened' ? life?.from?.date : undefined;
+        const marked = together.map((one): Dated =>
+            first !== undefined && order(one.date, plain(first)) < 0 ? { ...one, earlier: true } : one,
+        );
+        return [...marked, ...(own === undefined || told ? [] : [dated(whole, own.date, own.basis?.claims?.[0])])];
     }
 
     /**

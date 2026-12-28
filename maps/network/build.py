@@ -695,6 +695,8 @@ class Network:
         self.sources = folder("evidence", "sources")
         self.towns = Towns(json.loads((HERE / "data" / "towns.json").read_text()))
         self.failed = []
+        # The `stretches` and `use` entries that some block holds, as (track, field, place in the list).
+        self.landed = set()
         self.lines = {}  # track -> its own line from end to end, or None where it cannot be traced
         # (street, junction, junction) -> the block's points, the legs that ride it and the services on it
         self.blocks = {}
@@ -875,14 +877,18 @@ class Network:
     def track_here(self, name, point, services):
         """A track on a block, as the file gives it: its evidence and its dated facts there."""
         track = self.tracks[name]
-        basis = next(
-            (entry["basis"] for entry in track.get("stretches", []) if self.covers(name, entry, point)), track["basis"]
-        )
+        basis = track["basis"]
+        for at, entry in enumerate(track.get("stretches", [])):
+            if self.covers(name, entry, point):
+                self.landed.add((name, "stretches", at))
+                basis = entry["basis"]
+                break
         here = {"id": name, "evidence": self.evidence(basis)}
         use = []
-        for entry in track.get("use", []):
+        for at, entry in enumerate(track.get("use", [])):
             if "part" in entry or not self.covers(name, entry, point):
                 continue
+            self.landed.add((name, "use", at))
             claims = [claim for moment in entry["when"].values() for claim in moment.get("basis", {}).get("claims", [])]
             use.append(
                 {
@@ -925,6 +931,15 @@ class Network:
                 found.setdefault(tuple(near), {"at": at, "tracks": set(), "services": set()})["tracks"].add(name)
 
     # The file
+
+    def unlanded(self):
+        """Fail on a fact told `between` two streets that is on no block: the map would drop it and say nothing."""
+        for name, track in self.tracks.items():
+            for field in ("stretches", "use"):
+                for at, entry in enumerate(track.get(field, [])):
+                    if "between" in entry and "part" not in entry and (name, field, at) not in self.landed:
+                        ends = " and ".join(entry["between"])
+                        self.fail(f"track {name}: its `{field}` entry between {ends} lies on no block of the map")
 
     def features(self):
         towns = self.towns
@@ -988,6 +1003,7 @@ class Network:
             features.append(
                 {"type": "Feature", "properties": properties, "geometry": {"type": "Point", "coordinates": list(point)}}
             )
+        self.unlanded()
         return features, lines
 
     def text(self):

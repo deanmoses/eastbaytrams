@@ -164,7 +164,11 @@ it, under "Route pages".
                     {#each route.events as event (event.what + event.date + event.part)}
                         <tr>
                             <th scope="row"><DateInWords date={event.date} words={event.when} /></th>
-                            <td>{event.did}</td>
+                            <td>
+                                {event.did}{event.earlier
+                                    ? `, before this ${route.kind === 'route' ? 'route' : 'line'}`
+                                    : ''}
+                            </td>
                             <td>
                                 {event.part.charAt(0).toUpperCase() + event.part.slice(1)}
                                 {#if event.cited !== undefined && event.link !== undefined}

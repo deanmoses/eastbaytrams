@@ -464,7 +464,8 @@ function didOf(what: 'opened' | 'closed', entry: Dated, mixed: boolean): string 
  */
 function spanOf(events: Event[]): RoutePage['span'] {
     // A change of what ran is not an opening.
-    const opened = events.filter((event) => event.what === 'opened' && !event.change);
+    // Nor is a day of the rails before the service's own first day: that one is the street's.
+    const opened = events.filter((event) => event.what === 'opened' && !event.change && !event.earlier);
     const closed = events.filter((event) => event.what === 'closed');
     const first = opened[0];
     const last = closed.at(-1);
@@ -606,6 +607,7 @@ export function routePages(
             .map(({ what, entry }) => ({
                 what,
                 change: entry.from !== undefined,
+                earlier: entry.earlier === true,
                 did: didOf(what, entry, mixed),
                 part: entry.part,
                 whole: WHOLE.has(entry.part),

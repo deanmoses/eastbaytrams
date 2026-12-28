@@ -121,13 +121,12 @@ function stretch(street: string, id: string, riding: string[], use: { power?: 'h
 
 const horse = { power: 'horse' as const, when: { from: '1870' } };
 const electric = { power: 'electric' as const, when: { from: 'about 1893-05', to: '1948-11-27' } };
-const siding = { when: { to: '1930' } };
 const map = {
     type: 'FeatureCollection',
     about: 'Made up for the test.',
     features: [
-        stretch('Main St', 'ot-main-st', ['ot-main'], [horse, electric, siding]),
-        stretch('Main St', 'ot-main-st', ['ot-main', 'key-1'], [electric, siding]),
+        stretch('Main St', 'ot-main-st', ['ot-main'], [horse, electric]),
+        stretch('Main St', 'ot-main-st', ['ot-main', 'key-1'], [electric]),
         stretch(
             'Hill Rd',
             'ot-hill-rd',
@@ -163,7 +162,9 @@ test('a run tells its streets and its real ends, and a service that goes on is d
 test('a service has the openings and closings of its rails, where it rode them', () => {
     // No horse car ran where the route rode Main Street, so that opening is not the route's. What ran before the
     // electric cars is asked of the whole track, which they opened as one. The rails closed after the route's own
-    // last day, which is no closing of the route.
+    // last day, which is no closing of the route. A day of the rails before the route's own first day is marked as
+    // the street's. The siding is told only in words, so it is on the page of a service that rode the whole track
+    // and not on the route's, which rode part.
     assert.deepEqual(route?.opened, [
         {
             part: 'Main Street',
@@ -171,14 +172,21 @@ test('a service has the openings and closings of its rails, where it rode them',
             when: 'about',
             as: 'electric',
             from: 'horse',
+            earlier: true,
             source: 'a-paper',
             url: 'https://example.org/1893',
         },
-        { part: 'Hill Road', date: '1905', as: 'electric', source: 'a-paper', url: 'https://example.org/1905' },
+        {
+            part: 'Hill Road',
+            date: '1905',
+            as: 'electric',
+            earlier: true,
+            source: 'a-paper',
+            url: 'https://example.org/1905',
+        },
         { part: 'the whole route', date: '1906', when: 'by', source: 'a-paper', url: 'https://example.org/1905' },
     ]);
     assert.deepEqual(route.closed, [
-        { part: 'the siding at the car barn', date: '1930', source: 'a-paper', url: 'https://example.org/1930' },
         { part: 'the whole route', date: '1940-01-01', source: 'a-paper', url: 'https://example.org/1940' },
     ]);
 });
