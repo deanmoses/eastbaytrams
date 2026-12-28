@@ -358,6 +358,7 @@ const CORNERS: Corner[] = ['top-left', 'bottom-left', 'top-right', 'bottom-right
  * The corner of a frame that a route or line of track keeps farthest from, for a card laid over the map there.
  * `box` is the card's width and height as parts of the frame's. A corner is as clear as the line's nearest point is
  * far from the card's box in it. `keep` chooses more lines for the card to keep off, such as a page's own route.
+ * With `orNone`, no corner is given where the card would lie on a line in every one.
  */
 export function clearCorner(
     network: Network,
@@ -365,7 +366,8 @@ export function clearCorner(
     frame: Frame,
     [wide, tall]: [number, number],
     keep?: Selection,
-): Corner {
+    orNone = false,
+): Corner | undefined {
     const view = projection(frame, 1000);
     const clear = new Map<Corner, number>(CORNERS.map((corner) => [corner, Infinity]));
     /** How far a spot is from the box in a corner. Inside the box it is below zero, by how deep the spot is in. */
@@ -387,7 +389,11 @@ export function clearCorner(
         }
     }
     // A corner has to be clearly better to be taken over one more wanted.
-    return CORNERS.reduce((best, corner) => ((clear.get(corner) ?? 0) > (clear.get(best) ?? 0) + 20 ? corner : best));
+    const best = CORNERS.reduce((most, corner) =>
+        (clear.get(corner) ?? 0) > (clear.get(most) ?? 0) + 20 ? corner : most,
+    );
+    // A line's casing reaches a few px past its middle.
+    return orNone && (clear.get(best) ?? 0) < 12 ? undefined : best;
 }
 
 /** The kinds of line a selection chooses anywhere in the network, and every kind with no selection. */

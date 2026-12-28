@@ -11,8 +11,8 @@ on one too narrow to hold it, the card goes under the map.
 
     interface Props {
         card: Card;
-        /** The corner of the map it lies in. */
-        corner: Corner;
+        /** The corner of the map it lies in. With none it goes under the map. */
+        corner?: Corner | undefined;
         /** Whether a screen reader reads a new card out. */
         live?: 'off' | 'polite';
         /** Given, the card has a button that puts it away. */
@@ -54,6 +54,12 @@ on one too narrow to hold it, the card goes under the map.
         background: var(--paper);
         border: 2px solid var(--green);
         border-radius: 4px;
+    }
+
+    .card:not([data-corner]) {
+        position: relative;
+        width: auto;
+        margin-top: var(--space-s);
     }
 
     .card[data-corner^='top'] {

@@ -138,20 +138,17 @@ The build stops and says which run failed when two streets do not meet or a stre
     - **Still not drawn,** because no source read gives their streets: the 90th Avenue line (1911 to 15 January 1932), the East 8th Street and 5th Avenue line (closed 9 March 1931), which may be the line drawn as `ot-east-12th`, and the San Lorenzo branch (13 May 1893 to 3 November 1927).
 - **Outside Berkeley and Oakland** the track layer is a thinner reading, and most of it lies outside this picture's frame. Richmond, Alameda and the line to Hayward are from the 1911 map, which is small there: only the streets it names were taken, and each line's `note` lists the lines seen but not placed. Those are the East Shore and Suburban's B Street and Fourth Street lines and its line to Point Richmond; the San Lorenzo branch; the California Railway to Leona Heights; and the west end of the Alameda lines. East Oakland keeps the streets of the 1932 list, with the 1911 map's named streets added as evidence.
 - **The Southern Pacific trains are from the 1927 map,** the only one that draws them. They are assumed to have run on the same streets in 1916. Only their street running is drawn: in Berkeley and west Oakland, on Lincoln, Encinal and Central avenues and Fernside Boulevard in Alameda, and on Bancroft Avenue to Dutton Avenue. Not drawn: the main line along the shore, the piers, the Fruitvale bridge, and the stretches on their own right of way.
-- **Trains are drawn in the ink color,** under the trams, with a key in the title plate: the Southern Pacific's solid, the Key Route's dashed. `STROKES` in `build.py` sets this.
 - **A street shows only one line.** Where a tram and a train shared a street, as on Shattuck Avenue and Adeline Street, the tram covers the train, and the Southern Pacific covers the Key Route. So the picture shows fewer lines than there were.
 - **A label with `"under": true`** is drawn under the lines.
 
 ## Decisions so far
 
-Each of these is a working choice by the session that built the first cut, not something the owner has confirmed. They describe `network.svg`.
+They describe `network.svg`.
 
 - **The date is 5 December 1932,** the date of the route list.
 - **Trams only.** The Key System's transbay trains and the Southern Pacific's trains are left off.
 - **Street names are today's,** so a reader can find their own street. The old names are in the data but not on the picture.
 - **The shoreline is today's,** from the Census. The 1932 shore lay further east: the Berkeley Marina, the Emeryville peninsula, Treasure Island, the Oakland airport and much of the Oakland and Alameda waterfront are later fill.
-- **No street grid,** only the lines, the water and names.
-- **North is up,** in a frame a little taller than wide. The hills to the east are empty, and hold the title.
 - **The reservoirs and lakes in the hills are left off.** Lake Merritt stays.
 
 ## Known gaps in what is drawn

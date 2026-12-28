@@ -46,41 +46,44 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
               ]
             : [0.36, 0.36],
     );
-    // On a page with one subject the card keeps off that too.
+    // On a page with one subject the card keeps off that too. Where it would lie on a line in every corner, it goes
+    // under the map.
     const corner = $derived(
-        picked ? clearCorner(network, picked.id, frame, share, strong ? lit : undefined) : undefined,
+        picked ? clearCorner(network, picked.id, frame, share, strong ? lit : undefined, true) : undefined,
     );
+    const onclose = (): void => {
+        picked = undefined;
+    };
 </script>
 
 <!-- The outer box is what the card asks the width of. -->
 <div class="room">
-    <div class="over" bind:clientWidth={wide} bind:clientHeight={tall}>
-        <NetworkMap
-            {network}
-            {water}
-            {frame}
-            {lit}
-            {strong}
-            {labels}
-            {base}
-            {alt}
-            {links}
-            {marks}
-            picked={picked?.id}
-            onpick={(link: MapLink) => {
-                // A second click on a line puts its card away.
-                picked = picked?.id === link.id ? undefined : cards.find((card) => card.id === link.id);
-            }}
-        />
-        {#if picked && corner}
-            <LineCard
-                bind:tall={high}
-                card={picked}
-                {corner}
-                onclose={() => {
-                    picked = undefined;
+    <div class="over">
+        <div class="map" bind:clientWidth={wide} bind:clientHeight={tall}>
+            <NetworkMap
+                {network}
+                {water}
+                {frame}
+                {lit}
+                {strong}
+                {labels}
+                {base}
+                {alt}
+                {links}
+                {marks}
+                picked={picked?.id}
+                onpick={(link: MapLink) => {
+                    // A second click on a line puts its card away.
+                    picked = picked?.id === link.id ? undefined : cards.find((card) => card.id === link.id);
+                    high = 0;
                 }}
             />
+            {#if picked && corner}
+                <LineCard bind:tall={high} card={picked} {corner} {onclose} />
+            {/if}
+        </div>
+        {#if picked && !corner}
+            <LineCard card={picked} {onclose} />
         {/if}
         <MapKey {kinds} {subject} faint={lit !== undefined} {rest} />
     </div>
@@ -92,8 +95,11 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
     }
 
     .over {
-        position: relative;
         width: fit-content;
         margin-inline: auto;
+    }
+
+    .map {
+        position: relative;
     }
 </style>
