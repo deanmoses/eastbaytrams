@@ -3,7 +3,7 @@
 import file from '#data/photos.json';
 import contents from '#data/routes.json';
 import { photosOf } from '#lib/photos/photos.ts';
-import type { PagePhotos, Ran } from '#lib/photos/types.ts';
+import type { Photo, Ran } from '#lib/photos/types.ts';
 
 interface Moment {
     date: string;
@@ -54,6 +54,6 @@ function ran(id: string): Ran {
     };
 }
 
-/** The photographs of a service, by its permanent id. */
-export const photographsOf = (line: string): PagePhotos =>
+/** The photographs of a service, by its permanent id, the one that leads its page first. */
+export const photographsOf = (line: string): Photo[] =>
     photosOf(file, ran(line), contents.routes.find((route) => route.id === line)?.photo);

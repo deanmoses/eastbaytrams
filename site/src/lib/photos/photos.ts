@@ -1,7 +1,7 @@
 // Picks the old photographs a page shows from data/photos.json. It reads no file, so a page and the test both hand
 // it the file's contents. site/CLAUDE.md says more, under "Photographs".
 import { inWords } from '../routes/routes.ts';
-import type { Car, PagePhotos, Photo, PhotoEntry, PhotoFile, Ran } from './types.ts';
+import type { Car, Photo, PhotoEntry, PhotoFile, Ran } from './types.ts';
 
 /** Where the copies for the web are served from: the photos-derived bucket, as photos/CLAUDE.md describes. */
 export const PHOTO_HOST = 'https://photos.eastbaytrams.org';
@@ -74,19 +74,35 @@ function rank(entry: PhotoEntry, service: Ran): number {
     return cars.length > 0 ? 1 : 2;
 }
 
+/** The photographs with copies for the web: one with none is on no page. */
+const copied = (file: PhotoFile): PhotoEntry[] => file.photos.filter((entry) => entry.image !== undefined);
+
+/**
+ * A page's photographs as it shows them: the one picked by hand to lead it first, then the rest in their order.
+ * `lead` is that one's id. `gives` says who picked it, as `data/routes.json gives key-4`, and `must` what a
+ * photograph of the page has to be, for the error that stops the build when the lead is not one of them.
+ */
+function led(chosen: PhotoEntry[], lead: string | undefined, gives: string, must: string): Photo[] {
+    const first = chosen.find((entry) => entry.id === lead);
+    if (lead !== undefined && first === undefined)
+        throw new Error(`${gives} the photograph ${lead}, which is not one of its photographs: ${must}.`);
+    return [...(first === undefined ? [] : [first]), ...chosen.filter((entry) => entry !== first)].flatMap(
+        (entry) => shown(entry) ?? [],
+    );
+}
+
 /**
  * The photographs of a service, and only those with copies for the web: taken where it ran and while it ran, as
  * far as the date tells, and showing the empty street or a car that could be its own. One whose every car is
- * another service's is left out. `lead` is the id of the one picked by hand to lead the page. The rest come with
+ * another service's is left out. `lead` is the id of the one picked by hand, which comes first. The rest come with
  * the service's own cars first, then closest first: a photograph of a place few services passed is more likely
  * to show this one than a photograph of a corner that ten did. Then oldest first.
  */
-export function photosOf(file: PhotoFile, service: Ran, lead?: string): PagePhotos {
-    const here = file.photos
+export function photosOf(file: PhotoFile, service: Ran, lead?: string): Photo[] {
+    const here = copied(file)
         .filter(
             (entry) =>
                 entry.lines?.includes(service.id) === true &&
-                entry.image !== undefined &&
                 !outside(entry, service) &&
                 (entry.cars === undefined || entry.cars.length === 0 || entry.cars.some((car) => could(car, service))),
         )
@@ -97,13 +113,10 @@ export function photosOf(file: PhotoFile, service: Ran, lead?: string): PagePhot
                 a.date.localeCompare(b.date) ||
                 a.id.localeCompare(b.id),
         );
-    const first = here.find((entry) => entry.id === lead);
-    if (lead !== undefined && first === undefined)
-        throw new Error(
-            `data/routes.json gives ${service.id} the photograph ${lead}, which is not one of its photographs: it has no copy, was not taken where or while the service ran, or shows only another service's cars.`,
-        );
-    return {
-        lead: first === undefined ? undefined : shown(first),
-        rest: here.filter((entry) => entry !== first).flatMap((entry) => shown(entry) ?? []),
-    };
+    return led(
+        here,
+        lead,
+        `data/routes.json gives ${service.id}`,
+        'it must have a copy, be taken where and while the service ran, and not show only another service\u{2019}s cars',
+    );
 }

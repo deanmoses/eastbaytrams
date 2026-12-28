@@ -69,9 +69,3 @@ export interface Photo {
     /** The license and the credit it asks for. A photograph in the public domain has neither. */
     license: { name: string; url: string | undefined; credit: string } | undefined;
 }
-
-/** The photographs of one page: the one that leads it, and the rest in the order to show them. */
-export interface PagePhotos {
-    lead: Photo | undefined;
-    rest: Photo[];
-}

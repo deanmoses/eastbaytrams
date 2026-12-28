@@ -1,6 +1,7 @@
 <!--
 @component
-Old photographs: one shown large with its caption, and under it a row of small squares, one for each. A click on a
+A page's old photographs, as a section of it that runs wider than the text, and nothing where there are none. One is
+shown large with its caption, and under it is a row of small squares, one for each. A click on a
 square puts that photograph in the large one's place. The first few squares are shown, and the last of their row is
 "more", which brings the rest. The large picture is a link to its widest copy, and with scripts off so is each square.
 The pictures are not the site's own files: they come from the campaign's photograph store, so they are plain `<img>`
@@ -64,48 +65,60 @@ elements, not `<enhanced:img>`.
     </li>
 {/snippet}
 
-<!-- The arrow keys step through the photographs from any link here. -->
-<!-- svelte-ignore a11y_no_static_element_interactions -->
-<div onkeydown={keyed}>
-    {#if open !== undefined}
-        <figure bind:this={figure}>
-            <a class="frame" href={open.large}>
-                {#key open.id}
-                    <img
-                        class="large"
-                        src={open.src}
-                        srcset={open.srcset}
-                        sizes="(min-width: 52rem) 48rem, 100vw"
-                        width={open.width}
-                        height={open.height}
-                        alt={open.alt}
-                    />
-                {/key}
-            </a>
-            <figcaption aria-live="polite"><PhotoCaption photo={open} /></figcaption>
-        </figure>
-    {/if}
+{#if open !== undefined}
+    <section aria-label="Photographs">
+        <!-- The arrow keys step through the photographs from any link here. -->
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div onkeydown={keyed}>
+            <figure bind:this={figure}>
+                <a class="frame" href={open.large}>
+                    {#key open.id}
+                        <img
+                            class="large"
+                            src={open.src}
+                            srcset={open.srcset}
+                            sizes="(min-width: 52rem) 48rem, 100vw"
+                            width={open.width}
+                            height={open.height}
+                            alt={open.alt}
+                        />
+                    {/key}
+                </a>
+                <figcaption aria-live="polite"><PhotoCaption photo={open} /></figcaption>
+            </figure>
 
-    {#if photos.length > 1}
-        <!-- "More" is a checkbox, so that it works with scripts off: ticked, it goes and the rest of the squares
-             come. -->
-        <ul role="list">
-            {#each photos.slice(0, shown) as photo, index (photo.id)}{@render square(photo, index, false)}{/each}
-            {#if photos.length > shown}
-                <li class="more">
-                    <label><input type="checkbox" /><span>+{photos.length - shown} more</span></label>
-                </li>
-                {#each photos.slice(shown) as photo, index (photo.id)}{@render square(
-                        photo,
-                        index + shown,
-                        true,
-                    )}{/each}
+            {#if photos.length > 1}
+                <!-- "More" is a checkbox, so that it works with scripts off: ticked, it goes and the rest of the squares
+                     come. -->
+                <ul role="list">
+                    {#each photos.slice(0, shown) as photo, index (photo.id)}{@render square(
+                            photo,
+                            index,
+                            false,
+                        )}{/each}
+                    {#if photos.length > shown}
+                        <li class="more">
+                            <label><input type="checkbox" /><span>+{photos.length - shown} more</span></label>
+                        </li>
+                        {#each photos.slice(shown) as photo, index (photo.id)}{@render square(
+                                photo,
+                                index + shown,
+                                true,
+                            )}{/each}
+                    {/if}
+                </ul>
             {/if}
-        </ul>
-    {/if}
-</div>
+        </div>
+    </section>
+{/if}
 
 <style>
+    /* Wider than the text. */
+    section {
+        max-width: 48rem;
+        margin-top: var(--space-xl);
+    }
+
     div {
         container-type: inline-size;
     }

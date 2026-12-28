@@ -20,7 +20,7 @@ const tram = (id: string, from?: string, to?: string): Ran => ({
     companies: ['key-system', 'oakland-traction'],
 });
 const train = (id: string, company: string): Ran => ({ ...tram(id), type: 'train', companies: [company] });
-const ids = (service: Ran): string[] => photosOf(file, service).rest.map((photo) => photo.id);
+const ids = (service: Ran): string[] => photosOf(file, service).map((photo) => photo.id);
 
 /** A photograph of one service's street, as the file would hold it. */
 const entry = (id: string, more: Partial<PhotoEntry>): PhotoEntry => ({
@@ -36,9 +36,8 @@ const entry = (id: string, more: Partial<PhotoEntry>): PhotoEntry => ({
 });
 
 test('a service shows the photographs taken where it ran that have copies', () => {
-    const { lead, rest } = photosOf(file, tram('key-12'));
+    const rest = photosOf(file, tram('key-12'));
     const wanted = file.photos.filter((one) => one.lines?.includes('key-12') === true && one.image !== undefined);
-    assert.equal(lead, undefined);
     assert.ok(rest.length > 0);
     assert.equal(rest.length, wanted.length);
     for (const photo of rest) {
@@ -63,7 +62,7 @@ test("a photograph whose every car is another service's is left out, and the emp
             }),
         ],
     };
-    const shown = photosOf(made, tram('key-4')).rest.map((photo) => photo.id);
+    const shown = photosOf(made, tram('key-4')).map((photo) => photo.id);
     assert.deepEqual(shown, ['both', 'a-tram', 'empty']);
 });
 
@@ -78,7 +77,7 @@ test('a photograph surely taken before a service began or after it ended is left
             entry('after', { date: '1950' }),
         ],
     };
-    const shown = photosOf(made, tram('key-4', '1906-05', '1948-11-27')).rest.map((photo) => photo.id);
+    const shown = photosOf(made, tram('key-4', '1906-05', '1948-11-27')).map((photo) => photo.id);
     assert.deepEqual(shown.toSorted(), ['by-a-later-year', 'during', 'maybe-before']);
 });
 
@@ -88,7 +87,7 @@ test("the steam trains on Shattuck Avenue are on the train service's page and no
     assert.ok(!ids(tram('key-4')).includes(steam));
 });
 
-test('every lead picked in data/routes.json is a photograph of that service, and is not shown twice', () => {
+test('every lead picked in data/routes.json is a photograph of that service, and comes first and once', () => {
     const picked = contents.routes.filter((route) => route.photo !== undefined);
     assert.ok(picked.length > 0);
     for (const route of picked) {
@@ -96,7 +95,7 @@ test('every lead picked in data/routes.json is a photograph of that service, and
         const kind = route.id.startsWith('sp-') || ['key-berkeley', 'key-piedmont'].includes(route.id);
         const companies = ['key-system', 'oakland-traction', 'east-shore-and-suburban', 'southern-pacific'];
         const service = { ...tram(route.id), type: kind ? 'train' : 'tram', companies };
-        const { lead, rest } = photosOf(file, service, route.photo);
+        const [lead, ...rest] = photosOf(file, service, route.photo);
         assert.equal(lead?.id, route.photo);
         assert.ok(rest.every((photo) => photo.id !== route.photo));
     }
@@ -114,11 +113,11 @@ test('a photograph under a license carries its credit, and one in the public dom
             entry('licensed', { rights: { reason: 'free license', license: 'CC BY 2.0', credit: 'AC Transit' } }),
         ],
     };
-    const [free, licensed] = photosOf(made, tram('key-4')).rest;
+    const [free, licensed] = photosOf(made, tram('key-4'));
     assert.equal(free?.license, undefined);
     assert.equal(licensed?.license?.credit, 'AC Transit');
 });
 
 test('a service with no photograph shows none', () => {
-    assert.deepEqual(photosOf(file, tram('no-such-service')), { lead: undefined, rest: [] });
+    assert.deepEqual(photosOf(file, tram('no-such-service')), []);
 });

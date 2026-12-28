@@ -20,8 +20,6 @@ it, under "Route pages".
 
     let { data }: PageProps = $props();
     const route = $derived(data.page);
-    /** The photographs, with the one picked to lead the page first. */
-    const photos = $derived([...(data.photos.lead === undefined ? [] : [data.photos.lead]), ...data.photos.rest]);
 
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
     const percent = (share: number): string => `${String(Math.round(share * 100))}%`;
@@ -146,11 +144,7 @@ it, under "Route pages".
         </MapFigure>
     {/if}
 
-    {#if photos.length > 0}
-        <section class="photographs" aria-label="Photographs">
-            <Photographs {photos} />
-        </section>
-    {/if}
+    <Photographs photos={data.photos} />
 
     {#if route.history.length > 0}
         <section>
@@ -297,12 +291,6 @@ it, under "Route pages".
 </main>
 
 <style>
-    /* The photographs run wider than the text. */
-    .photographs {
-        max-width: 48rem;
-        margin-top: var(--space-xl);
-    }
-
     /* The page's opening sentence, larger than the text under it. */
     .lead {
         font-size: var(--size-lead);
