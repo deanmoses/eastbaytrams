@@ -10,7 +10,7 @@
     "Alvarado Park": [-122.3180, 37.9518],
     "Ohio Avenue's west end": [-122.3690, 37.93085],
     "the Webster Street bridge": [-122.2741, 37.7943],
-    "the end of the San Lorenzo branch": [-122.1300, 37.6848],
+    "Hesperian Boulevard south of Lewelling Boulevard": [-122.1300, 37.6848],
     "East 8th Street's west end": [-122.2614, 37.7937],
     "Chestnut Street's south end": [-122.2885, 37.7997]
   },
@@ -833,7 +833,7 @@
         ],
         "runs": [
           {
-            "streets": ["International Blvd", "Hesperian Blvd", "the end of the San Lorenzo branch"],
+            "streets": ["International Blvd", "Hesperian Blvd", "Hesperian Boulevard south of Lewelling Boulevard"],
             "evidence": [
               {"basis": "inferred", "source": "railroad-commission-volumes", "streets": ["Hesperian Blvd"]},
               {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Hesperian Blvd"]}

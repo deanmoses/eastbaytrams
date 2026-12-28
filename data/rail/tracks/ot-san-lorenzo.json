@@ -5,7 +5,7 @@
         {
             "start": "International Blvd",
             "along": ["Hesperian Blvd"],
-            "end": "the end of the San Lorenzo branch",
+            "end": "Hesperian Boulevard south of Lewelling Boulevard",
             "basis": {
                 "reasoning": "Added on 27 December 2026 from the Railroad Commission's decision 18919 of 14 October 1927, read as OCR text by a research session; docs/research/missing-lines.md has the words. The decision has the branch leaving the Hayward line at East 14th Street and Telegraph Road and running south-east along Telegraph Road for 1.49 miles to the end of track in San Lorenzo. That Telegraph Road is today's Hesperian Boulevard is the research session's guess, from no source, so the street is marked inferred; the end is put 1.49 miles along it. The 1911 map draws the branch but too small to place. A history of 1958 has it opened on 13 May 1893 and abandoned on 3 November 1927; neither has a claim yet, so only the Commission's leave is given as a date."
             },

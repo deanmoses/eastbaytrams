@@ -366,6 +366,6 @@
 {"type":"Feature","properties":{"end":"Macarthur Blvd","kinds":["tram"],"last":true,"track_lines":[{"id":"ot-90th","name":"90th Avenue","kind":"tram"}]},"geometry":{"type":"Point","coordinates":[-122.161392,37.755608]}},
 {"type":"Feature","properties":{"end":"Dutton Ave","kinds":["sp"],"last":true,"track_lines":[{"id":"sp-dutton","name":"Dutton Avenue line","kind":"sp"}]},"geometry":{"type":"Point","coordinates":[-122.151031,37.733635]}},
 {"type":"Feature","properties":{"end":"International Blvd","kinds":["tram"],"last":false,"track_lines":[{"id":"ot-san-lorenzo","name":"San Lorenzo branch","kind":"tram"}]},"geometry":{"type":"Point","coordinates":[-122.129995,37.706338]}},
-{"type":"Feature","properties":{"end":"the end of the San Lorenzo branch","kinds":["tram"],"last":true,"track_lines":[{"id":"ot-san-lorenzo","name":"San Lorenzo branch","kind":"tram"}]},"geometry":{"type":"Point","coordinates":[-122.129837,37.685011]}},
+{"type":"Feature","properties":{"end":"Hesperian Boulevard south of Lewelling Boulevard","kinds":["tram"],"last":true,"track_lines":[{"id":"ot-san-lorenzo","name":"San Lorenzo branch","kind":"tram"}]},"geometry":{"type":"Point","coordinates":[-122.129837,37.685011]}},
 {"type":"Feature","properties":{"end":"A St","kinds":["tram"],"last":true,"track_lines":[{"id":"ot-east-14th","name":"East 14th Street to Hayward","kind":"tram"}],"routes":[{"id":"key-1","route":"1","name":"Hayward - Richmond","date":"1932-12-05"}]},"geometry":{"type":"Point","coordinates":[-122.085089,37.673148]}}
 ]}
