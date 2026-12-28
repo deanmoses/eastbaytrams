@@ -934,20 +934,28 @@
         "name": "Webster Street and Santa Clara Avenue",
         "kind": "tram",
         "company": "Oakland Traction",
-        "note": "Until 27 December 2026 this and the San Jose Avenue line were one line, ot-alameda, an id now retired; they were parted when the route pages session asked for ids a page could rest on. The 1911 map names Webster Street and Santa Clara Avenue on the line. It draws the line running further down Webster Street and coming back to Santa Clara Avenue by another street, which was not made out. Webster Street on the Oakland side, lettered on both the 1911 and 1916 maps, was added on 27 December 2026 after the second reading found it; its north end downtown is not clear and is put at 8th Street. The bridge over the estuary itself is not drawn. That the line ended at High Street, where the San Jose Avenue line is drawn from, is an assumption.",
-        "caveat": "The bridge over the estuary between Oakland and Alameda is not drawn. Where the line began in downtown Oakland is not clear, and it is drawn from 8th Street. A map of 1911 shows it running further down Webster Street in Alameda and back to Santa Clara Avenue by another street, which is not drawn.",
+        "note": "Until 27 December 2026 this and the San Jose Avenue line were one line, ot-alameda, an id now retired; they were parted when the route pages session asked for ids a page could rest on. The 1911 map names Webster Street and Santa Clara Avenue on the line. It draws the line running further down Webster Street and coming back to Santa Clara Avenue by another street, which was not made out. Webster Street on the Oakland side, lettered on both the 1911 and 1916 maps, was added on 27 December 2026 after the second reading found it; its north end downtown is not clear and is put at 8th Street. The bridge over the estuary itself is not drawn. That the line ended at High Street, where the San Jose Avenue line is drawn from, is an assumption. Webster Street from Santa Clara Avenue to Central Avenue was added on 27 December 2026 from a Railroad Commission decision of 15 December 1915, which a research session read as OCR text: it counts the houses between Buena Vista Avenue and Central Avenue as served by the company's tram line on Webster Street, so the line ran at least that far; the extent is inferred, and how the cars went on from Central Avenue is not known. The same decision has no tram west of Webster Street in Alameda in 1915. A decision of 1928 has the Santa Clara Avenue cars still crossing the estuary on the Webster Street bridge, and the company asking to give up the bridge and Webster Street for a bus through the new tube.",
+        "caveat": "The bridge over the estuary between Oakland and Alameda is not drawn. Where the line began in downtown Oakland is not clear, and it is drawn from 8th Street. A map of 1911 shows it running further down Webster Street in Alameda and back to Santa Clara Avenue by another street. Webster Street is drawn as far as Central Avenue, from a state decision of 1915 that counts houses that far down as served by the line; the way back to Santa Clara Avenue is not drawn.",
         "opened": [
           {"part": "Santa Clara Avenue and Webster Street", "claim": "hanson-1959-03-1893-05-07-opened-2", "date": "1893-05-07", "as": "electric", "source": "hanson-1959-03", "streets": ["Santa Clara Ave", "Webster St"]}
         ],
         "closed": [
           {"part": "Santa Clara Avenue and Webster Street", "claim": "chicagorailfan-1928-10-30-closed", "date": "1928-10-30", "source": "chicagorailfan", "streets": ["Santa Clara Ave", "Webster St"], "note": "Wikipedia has the same day, citing a book that was not seen."}
         ],
-        "goes on at": ["Atlantic Ave", "the Webster Street bridge"],
+        "goes on at": ["Atlantic Ave", "the Webster Street bridge", "Central Ave"],
         "runs": [
           {
             "streets": ["Atlantic Ave", "Webster St", "Santa Clara Ave", "High St"],
             "evidence": [
-              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Webster St", "Santa Clara Ave"]}
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["Webster St", "Santa Clara Ave"]},
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["Webster St", "Santa Clara Ave"]}
+            ]
+          },
+          {
+            "streets": ["Santa Clara Ave", "Webster St", "Central Ave"],
+            "evidence": [
+              {"basis": "inferred", "source": "railroad-commission-volumes", "streets": ["Webster St"]},
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Webster St"]}
             ]
           },
           {
@@ -964,8 +972,8 @@
         "name": "High Street and San Jose Avenue",
         "kind": "tram",
         "company": "Oakland Traction",
-        "note": "Parted on 27 December 2026 from ot-alameda, an id now retired. The 1911 map names High Street and San Jose Avenue on the line. It draws San Jose Avenue's line turning toward Santa Clara Avenue at the west end by a street it seems to name King Avenue, which was not made out, so the line is stopped at Grand Street.",
-        "caveat": "A map of 1911 shows the west end of this line turning toward Santa Clara Avenue by a street that could not be made out, so that end is not drawn.",
+        "note": "Parted on 27 December 2026 from ot-alameda, an id now retired. The 1911 map names High Street and San Jose Avenue on the line. It draws San Jose Avenue's line turning toward Santa Clara Avenue at the west end by a street it seems to name King Avenue, which was not made out, so the line is stopped at Grand Street. A Railroad Commission decision of 28 May 1924, which a research session read as OCR text, has one route over San Antonio Avenue and San Jose Avenue, and a stub around High Street and Santa Clara Avenue that met the Park Street line where Santa Clara Avenue and San Jose Avenue join. San Antonio Avenue is not drawn: the cross street by which the line reached it from San Jose Avenue, and where it met Webster Street, were not found.",
+        "caveat": "A map of 1911 shows the west end of this line turning toward Santa Clara Avenue by a street that could not be made out, so that end is not drawn. A state decision of 1924 has the route go on by San Antonio Avenue, which is not drawn either, since the street that joined the two is not known.",
         "opened": [
           {"part": "High Street and San Jose Avenue", "claim": "hanson-1959-03-1893-08-opened", "date": "1893-08", "as": "electric", "source": "hanson-1959-03"}
         ],
@@ -974,7 +982,8 @@
           {
             "streets": ["Santa Clara Ave", "High St", "San Jose Ave", "Grand St"],
             "evidence": [
-              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["High St", "San Jose Ave"]}
+              {"basis": "read", "source": "gibbs-hill-1911", "streets": ["High St", "San Jose Ave"]},
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["High St", "San Jose Ave"]}
             ]
           }
         ]
