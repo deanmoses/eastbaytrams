@@ -11,7 +11,8 @@
     "Ohio Avenue's west end": [-122.3690, 37.93085],
     "the Webster Street bridge": [-122.2741, 37.7943],
     "the end of the San Lorenzo branch": [-122.1300, 37.6848],
-    "East 8th Street's west end": [-122.2614, 37.7937]
+    "East 8th Street's west end": [-122.2614, 37.7937],
+    "Chestnut Street's south end": [-122.2885, 37.7997]
   },
   "also called": {
     "International Blvd": ["E 14th St", "E 14th"],
@@ -266,7 +267,7 @@
         "name": "Euclid Avenue",
         "kind": "tram",
         "company": "Oakland Traction",
-        "note": "The 1911 map brings the line along Hearst Avenue from Shattuck. The 1916 map marks the end of track at Regal Road.",
+        "note": "The 1911 map brings the line along Hearst Avenue from Shattuck. The 1916 map marks the end of track at Regal Road. A Railroad Commission decision of 10 December 1912, which a research session read as OCR text, has franchises of that year for track on parts of Euclid Avenue and Eunice Street. Eunice Street is not drawn: whether track was laid on it is not said.",
         "opened": [
           {"part": "Hearst Avenue and Euclid Avenue to Hilgard Avenue", "claim": "oakland-tribune-1902-12-27-opened", "date": "1902-12-27", "when": "after", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1902-12-27", "note": "'About to be built' on that day, and in service by June 1906. The first day was not found."},
           {"part": "Euclid Avenue, from Rose Street to Regal Road", "claim": "oakland-tribune-1912-12-01-opened", "date": "1912-12-01", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-03"}
@@ -538,8 +539,8 @@
         "name": "Broadway Terrace",
         "kind": "tram",
         "company": "Oakland Traction",
-        "note": "The 1916 map marks an end of track well up Broadway Terrace; where exactly was not made out, and the line is stopped at Clarewood Drive as a guess.",
-        "caveat": "A map of 1916 marks the end of the track well up Broadway Terrace, but not clearly where. It is drawn to Clarewood Drive, on a best reading.",
+        "note": "The 1916 map marks an end of track well up Broadway Terrace; where exactly was not made out, and the line is stopped at Clarewood Drive as a guess. A doubt not resolved: a Railroad Commission decision of 8 December 1915, which a research session read as OCR text, has two things here, a Broadway line that ended at Broadway Terrace, and a Rockridge line, a shuttle on \"Grand street\" from the meeting of Grand Street, Broadway and College Avenue to McAdam Street. Which of today's streets were Grand Street and McAdam Street was not found; this run may be the Rockridge line under today's names, if Grand Street is now part of Broadway Terrace, which is a guess. The same decision refused an extension along Broadway north-west of Broadway Terrace to Ocean View Drive, so Broadway had no track there in 1915. The runs are left as they were.",
+        "caveat": "A map of 1916 marks the end of the track well up Broadway Terrace, but not clearly where. It is drawn to Clarewood Drive, on a best reading. A state decision of 1915 describes a shuttle here, the Rockridge line, on streets it calls Grand Street and McAdam Street, and which of today's streets those are is not known.",
         "opened": [
           {"part": "Broadway Terrace", "claim": "chicagorailfan-1907-opened", "date": "1907", "as": "electric", "source": "chicagorailfan", "note": "A franchise was published on 24 December 1907."}
         ],
@@ -740,7 +741,7 @@
         "name": "East Oakland",
         "kind": "tram",
         "company": "Oakland Traction",
-        "note": "The streets are those of the 1932 list. The 1911 map shows lines on the same pattern and names East 12th, East 14th, East 16th and East 21st streets and Fruitvale Avenue on them, but at its scale the numbered avenues could not be told apart, so only the streets it names are marked as seen on it.",
+        "note": "The streets are those of the 1932 list. The 1911 map shows lines on the same pattern and names East 12th, East 14th, East 16th and East 21st streets and Fruitvale Avenue on them, but at its scale the numbered avenues could not be told apart, so only the streets it names are marked as seen on it. A Railroad Commission decision of 29 October 1912, which a research session read as OCR text, has a franchise for double track on \"Foothill boulevard and Courtland avenue\" and leave to cross the Leona Heights line's track where the two meet. Courtland Avenue is not drawn, since how far the track ran on it is not known, and the decision is not cited as evidence for today's Foothill Boulevard, since which street was called Foothill Boulevard there in 1912 was not checked. A decision of late 1926 has the East 16th Street line, which once ended at 55th Avenue, extended to Fleming Avenue.",
         "opened": [
           {"part": "East 16th Street, now Foothill Boulevard, to 55th Avenue", "claim": "oakland-tribune-1912-12-27-opened", "date": "1912-12-27", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-27", "note": "Complete and running on the 27th, with a celebration on the 29th. On to Fleming Avenue by December 1926."},
           {"part": "East 18th Street to 14th Avenue", "claim": "hanson-1959-03-1892-11-01-opened", "date": "1892-11-01", "as": "electric", "source": "hanson-1959-03"},
@@ -1275,7 +1276,7 @@
         "name": "Key Route: Sacramento Street line",
         "kind": "key",
         "company": "Key Route",
-        "note": "South of Alcatraz Avenue the line cut across to Adeline Street; that part and the branch to Westbrae are not drawn.",
+        "note": "South of Alcatraz Avenue the line cut across to Adeline Street; that part and the branch to Westbrae are not drawn. A table of routes on the web has local trams, route 33, on this track from 1926 to 28 February 1932; which part of it they ran on is not said, and they are not drawn as a line.",
         "opened": [
           {"part": "the whole line", "claim": "east-bay-hills-project-1911-11-11-opened", "date": "1911-11-11", "as": "electric", "source": "east-bay-hills-project", "url": "https://eastbayhillsproject.org/gallery/constructing-the-key-route-to-northbrae-and-westbrae/", "note": "15 November 1911 by the Oakland Tribune of 4 January 1912, read as poor OCR."}
         ],
@@ -1781,7 +1782,7 @@
         "kind": "tram",
         "company": "Key System",
         "drawn": "all",
-        "note": "Runs with route 14 from downtown to 14th Avenue. East 16th Street is now Foothill Boulevard. Assumed: 14th Avenue between East 18th Street and Foothill. The list ends it downtown at Jefferson Street; a Railroad Commission decision of May 1935 has it looping in West Oakland on 12th and 13th streets, and in July 1938 it reached the 16th Street station.",
+        "note": "Runs with route 14 from downtown to 14th Avenue. East 16th Street is now Foothill Boulevard. Assumed: 14th Avenue between East 18th Street and Foothill. The list ends it downtown at Jefferson Street; a Railroad Commission decision of May 1935 has it looping in West Oakland on 12th and 13th streets, and in July 1938 it reached the 16th Street station. A Railroad Commission decision of late 1926, which a research session read as OCR text, has the line formerly ending at 55th Avenue and by then extended to Fleming Avenue, on a complaint filed in 1921, so that end dates from between 1921 and 1926.",
         "caveat": "The downtown end is drawn as a route list of December 1932 gives it. By May 1935 the route looped through West Oakland.",
         "opened": [
           {"part": "East 16th Street, now Foothill Boulevard, to 55th Avenue", "claim": "oakland-tribune-1912-12-27-opened", "date": "1912-12-27", "when": "by", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1912-12-27", "note": "Complete and running on the 27th, with a celebration on the 29th. On to Fleming Avenue by December 1926."}
@@ -2202,8 +2203,10 @@
         "name": "Chestnut St.",
         "kind": "tram",
         "company": "Key System",
-        "drawn": "all",
-        "note": "The list ends it at First Street, by the shipyards; a Railroad Commission decision of May 1935 has Second Street.",
+        "drawn": "part",
+        "note": "The list ends it at First Street, by the shipyards; a Railroad Commission decision of May 1935 has Second Street. Until 27 December 2026 it was drawn only to 3rd Street, where today's Chestnut Street ends. A Railroad Commission decision of 17 April 1925, which a research session read as OCR text, has a single track on Chestnut Street from the double track on 8th Street to a terminal at First Street, 2,176 feet, with a turnout between 7th and 3rd streets. It is now drawn to where today's street ends, a block south of 3rd Street and about 560 m from 8th Street. The last 100 m or so to First Street, on what is now railroad and port land, is not drawn. At the 8th Street end the line follows today's street, which the Census bends west into Adeline Street just short of 8th Street; the street of the time ran straight.",
+        "caveat": "The last 100 m or so at the south end, to First Street, is not drawn: Chestnut Street no longer runs there. A state decision of 1925 gives the track as 2,176 feet from 8th Street to First Street.",
+        "goes on at": ["Chestnut Street's south end"],
         "opened": [
           {"part": "the whole route", "claim": "chicagorailfan-1918-opened", "date": "1918", "as": "electric", "source": "chicagorailfan", "note": "Being built on 20 June 1918, by the Oakland Tribune. The first day was not found."}
         ],
@@ -2212,9 +2215,10 @@
         ],
         "runs": [
           {
-            "streets": ["8th St", "Chestnut St", "3rd St"],
+            "streets": ["8th St", "Chestnut St", "Chestnut Street's south end"],
             "evidence": [
-              {"basis": "read", "source": "tundria-1932", "streets": ["Chestnut St"]}
+              {"basis": "read", "source": "tundria-1932", "streets": ["Chestnut St"]},
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["Chestnut St"]}
             ]
           }
         ]
