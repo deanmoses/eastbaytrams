@@ -93,6 +93,14 @@
       "rights": "Public record",
       "note": "A decision gives the day a closing was allowed, not the last day a car ran. An entry with an address was read in full from the Wayback Machine; one without was read only as a search engine's snippet."
     },
+    "railroad-commission-volumes": {
+      "title": "Decisions of the Railroad Commission of the State of California, volumes 1 to 31",
+      "maker": "California Railroad Commission, 1911 to June 1928",
+      "strength": "period",
+      "url": "https://archive.org/details/california-railroad-commission-decisions_30",
+      "rights": "Public record",
+      "note": "The printed volumes, as scans with OCR text on the Internet Archive; the number at the end of the address is the volume. A decision on track recites its streets in words. Only some decisions are printed, and nothing after June 1928 is there. Read as OCR text, which misreads letters and some decision numbers. docs/research/missing-lines.md has what was read, by volume and page."
+    },
     "east-bay-labor-journal": {
       "title": "East Bay Labor Journal",
       "maker": "East Bay Labor Journal",

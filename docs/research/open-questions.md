@@ -12,6 +12,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Harre Demoro, _The Key Route_ (1985), and Jim Walker, _Key System Album_ (1978).** Not read. `line-dates.md` says both are on the Internet Archive for lending, which needs an account. They would bear on the Key Route trains' dates and the last day of trains in 1958.
 - **Erle C. Hanson's book of 1961 on the East Shore and Suburban.** Not read. The El Cerrito chronology says it rests on it. It would bear on every Richmond line.
 - **A paid newspaper archive.** The Oakland Tribune on the Internet Archive is read as poor OCR, and several items were seen only as search snippets. The Richmond papers are not online there at all.
+- **The Railroad Commission's decisions after June 1928.** The printed volumes 1 to 31, for 1911 to June 1928, are open on the Internet Archive and were read on 27 December 2026; `missing-lines.md` has what they gave. Volumes 32 on were not found there. They would hold the closings of the 1930s with their streets.
 - **A library visit.** Not tried: the Oakland History Center, the Western Railway Museum's archive, the Bancroft Library. A company track map of the 1920s or 1930s would settle most questions of streets.
 
 ## Where a line ran
@@ -34,14 +35,14 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Bears on:** `key-piedmont`, `key-40th`.
 - **Known:** the data has 40th Street to Piedmont Avenue. The second reading of the 1916 map has 41st Street from Broadway, marked as guessed. The Electric Railway Journal of 1931 speaks of "the right of way from 41st & Piedmont to 40th & San Pablo".
-- **Looked:** the 1916 scan, on 27 December 2026: one tile missed the place and it was not read again.
+- **Looked:** the 1916 scan, on 27 December 2026: one tile missed the place and it was not read again. The Railroad Commission's volume 25, the same day: in 1924 the Key System had "double track" on "40th street" from a junction at "40th street and Shafter avenue" west to Spring Street. Shafter Avenue is west of Broadway, so this does not say which street the line took east of Broadway. `missing-lines.md` has the words.
 - **Would settle it:** reading the 1916 scan at Broadway and 40th Street closely; the 1927 map.
 
 ### Did the Southern Pacific run on 18th Street or 20th Street in Oakland?
 
 - **Bears on:** `sp-18th`.
 - **Known:** the data has 18th Street, from the 1927 map. The second reading of the 1916 map has 20th Street. Wikipedia has the line "by Franklin, 20th and 21st, and 18th St. to the 16th Street station", which may reconcile them.
-- **Looked:** the 1927 map; the second reading.
+- **Looked:** the 1927 map; the second reading. The Railroad Commission's volume 5, on 27 December 2026: in 1914 the line ran "from Sixteenth street depot to the Fourteenth and Franklin streets depot" and "parallels the Key Route Twenty-second street line as far as Broadway". It names no street between. The same track carried the Southern Pacific's trams to Alameda until December 1923, which the data does not hold: `missing-lines.md`.
 - **Would settle it:** drawing the line as Wikipedia's words give it and checking that against both maps.
 
 ### What ran on each side of the block in the middle of Shattuck Avenue, south of University Avenue?
@@ -53,8 +54,10 @@ Many questions below end at the same few sources, none of which a session can re
     - **The 1916 scan** at that place. It draws track on Shattuck Avenue as one heavy line passing the block, and is too soft there to show a second roadway or which side the line is on.
     - **The 1911 map,** which is far too small there.
     - **Wikipedia's article on the Southern Pacific's Berkeley station,** as a search engine's summary and not opened: the station stood on Shattuck Avenue between University Avenue and Center Street, on the land that is now Shattuck Square and Berkeley Square. So the block held a train station, the Southern Pacific's. A search found nothing on Stanford Place.
-- **Still open:** which roadway each company's rails were on.
-- **Would settle it:** the 1916 map at Shattuck Avenue between University Avenue and Center Street; a Sanborn fire insurance map of downtown Berkeley; a photograph of the station, such as the one of 1900 with trams in it that the Berkeley Historical Society's online catalog lists.
+    - **The Railroad Commission's decision 15634 of 13 November 1925,** in volume 27 of its printed decisions, read as OCR text. It settles most of this. The block was the Southern Pacific's station grounds. The Southern Pacific's two tracks were on the west side. The Key System's train track was on the east side, which the decision says was "formerly Stanford place". At Addison Street there were also "a single track street ear line of the Key System". `missing-lines.md` has the words.
+- **Settled:** the Southern Pacific on the west roadway, the Key Route trains on the east. The data draws all on the east, so `sp-shattuck` is on the wrong side for these two blocks.
+- **Still open:** which roadway the tram track was on. The decision does not say. The franchise of 1900 routes the trams by Stanford Place, which is the east side, so the east is the likely answer.
+- **Would settle the rest:** a Sanborn fire insurance map of downtown Berkeley; a photograph of the station, such as the one of 1900 with trams in it that the Berkeley Historical Society's online catalog lists.
 
 ### Which cross street joined the track on Oxford Street and Spruce Street?
 
@@ -87,20 +90,26 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Bears on:** nothing drawn.
 - **Known:** the 90th Avenue line, 1911 to 15 January 1932; the East 8th Street and 5th Avenue line, closed 9 March 1931, which may be the line drawn as `ot-east-12th`; the San Lorenzo branch, 13 May 1893 to 3 November 1927. The 1911 map draws the San Lorenzo branch but it could not be placed.
-- **Looked:** chicagorailfan, which gives names and dates only; Hanson's history of 1958.
-- **Would settle it:** the Railroad Commission's decision 18919 of 14 October 1927 for San Lorenzo, which is on the Internet Archive and was not read for streets; Sappers for the others.
+- **Looked:** chicagorailfan, which gives names and dates only; Hanson's history of 1958. On 27 December 2026, the Railroad Commission's printed volumes:
+    - **San Lorenzo: found.** Decision 18919 gives the branch as East 14th Street and Telegraph Road, then Telegraph Road for 1.49 miles to San Lorenzo. `missing-lines.md` has the words. Still open: today's name for Telegraph Road, which is probably Hesperian Boulevard, and the spot where the track ended.
+    - **East 8th Street and 5th Avenue: half found.** Decision 3425 of 16 June 1916 let the company give up 5th Avenue north of East 14th Street, so the line that closed in 1931 was south of there. East 8th Street's ends were not found.
+    - **90th Avenue: nothing.** The volumes stop in June 1928, before it closed, and no decision on its building is printed.
+- **Would settle it:** Sappers for 90th Avenue and East 8th Street; an Oakland street map of the 1920s that shows car lines.
 
 ### The East Shore and Suburban's lines in Richmond
 
 - **Bears on:** `ess-sixth`, `ess-ohio`, `ess-pullman`, `ess-stege`, `ess-grand-canyon`, `ess-23rd`, `ess-macdonald`.
 - **Known:** five lines are drawn from the El Cerrito chronology's words alone. Two ends were put by hand: Ohio Street's east end at Marina Way, taken to be the old 14th Street with no source, and the Grand Canyon line's end at Alvarado Park. Not drawn: Ohio Street's link to Garrard Boulevard and its line south to Potrero Avenue, the spur of 1916 to East Shore Park, the B Street and Fourth Street lines, the line to Point Richmond and the ferry, and where the 23rd Street line ended in San Pablo.
-- **Looked:** the 1911 map, which is too small there; the chronology.
-- **Would settle it:** Hanson's book of 1961; a Richmond street map of the 1910s that shows car lines; a source for 14th Street's renaming.
+- **Looked:** the 1911 map, which is too small there; the chronology. On 27 December 2026, the Railroad Commission's printed volumes, which gave in words: the Pullman line's streets, which agree with the data; the Grand Canyon line's streets and the leave to close it of 23 December 1927; that San Pablo Avenue from Richmond's boundary to Potrero Avenue had no cars from October 1916; one track under the Southern Pacific on Macdonald Avenue; and a switch on Standard Avenue, toward Point Richmond. `missing-lines.md` has the words. They did not give: the Ohio Street line's streets, the B Street and Fourth Street lines, the spur to East Shore Park, the way from Standard Avenue to the ferry, or where the 23rd Street line ended.
+- **A new doubt:** the data and the 1932 list run route 1 along San Pablo Avenue between Potrero Avenue and Macdonald Avenue. The Commission suspended that stretch from 1916 to at least 1931 and the company asked to lift its rails. Either the track was relaid or route 1 went by Potrero Avenue, Carlson Boulevard and 23rd Street.
+- **Would settle it:** Hanson's book of 1961; a Richmond street map of the 1910s that shows car lines; Richmond's ordinances 286 and 287 of 21 January 1913, which name the streets of a franchise; a source for 14th Street's renaming.
 
 ### The west end of the Alameda lines
 
 - **Bears on:** `ot-santa-clara`, `ot-san-jose`.
 - **Known:** the 1911 map shows the Webster Street line running further south and back to Santa Clara Avenue by another street, and the San Jose Avenue line turning toward it by a street it seems to name King Avenue. Neither was made out. That the Santa Clara Avenue line ended at High Street is an assumption.
+- **Looked,** on 27 December 2026: the Railroad Commission's printed volumes. In December 1915 no tram ran west of Webster Street, and the Webster Street line served houses from Buena Vista Avenue to Central Avenue, so it ran south of Santa Clara Avenue at least that far. In 1924 one route ran "over San Antonio avenue and San Jose avenue", which may be the street the 1911 map shows the San Jose Avenue line turning along. `missing-lines.md` has the words.
+- **Still open:** the cross streets, and whether the High Street end is right.
 - **Would settle it:** an Alameda street map of the time.
 
 ### Which lines on the 1916 map were trams and which trains?
@@ -114,6 +123,20 @@ Many questions below end at the same few sources, none of which a session can re
 - **Bears on:** those routes.
 - **Known:** `line-dates.md` could not check them against a source of the time. Each route's `note` lists streets that were assumed.
 - **Would settle it:** Railroad Commission decisions that recite a route, as one of 1948 does for route 12; Sappers.
+
+### Which streets were Grand Street and McAdam Street, where the Rockridge line ran?
+
+- **Bears on:** `ot-broadway-terrace`.
+- **Known:** in 1915 the Rockridge line was a shuttle "on Grand street from the intersection of Grand street, Broadway and College avenue along Grand street to McAdam street", and a separate "Broadway line" ended at Broadway Terrace. The data has one line, on Broadway and Broadway Terrace to Clarewood Drive, and `line-dates-evidence.md` takes the two names for one line.
+- **Looked:** the Railroad Commission's decision 2962 of 8 December 1915, on 27 December 2026. `street-names.md` has neither old name.
+- **Would settle it:** an Oakland directory or street map of about 1915.
+
+### Where did the Southern Pacific's trams run in Alameda, and between its two Oakland stations?
+
+- **Bears on:** nothing drawn. `missing-lines.md` has the line.
+- **Known:** from the 16th Street station by a station at 14th and Franklin streets, Webster Street and the Harrison Street bridge "into Alameda", until December 1923.
+- **Looked:** the Railroad Commission's printed volumes, on 27 December 2026.
+- **Would settle it:** the 1911 map, which colors the Southern Pacific's lines; a Southern Pacific timetable of about 1915.
 
 ## When
 
@@ -141,7 +164,8 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Bears on:** `key-10`.
 - **Known:** the company was formed and asked for its franchise in 1875, by Oakland LocalWiki, which gives no opening. chicagorailfan has 1878, and its words were not recorded. The data has "after 1875".
-- **Would settle it:** reading chicagorailfan's history page for its words; a paper of 1878.
+- **Looked,** on 27 December 2026: chicagorailfan's page, read whole. Its row is "96 MacArthur Blvd. (Hopkins) 15 10 G HP&F 1875 1893 3/27/48", so it has horse cars from 1875, by the Highland Park and Fruitvale Railroad, and electric cars from 1893. The 1878 is in its row for Adeline Street. The page gives years only and names no source.
+- **Would settle it:** a paper of 1875 to 1878.
 
 ### Did the Leona line's first electric car run on 6 June 1896?
 
@@ -153,6 +177,7 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Bears on:** `key-40th`.
 - **Known:** they were closed on 27 May 1931, by chicagorailfan, with the Commission's leave reported in the Electric Railway Journal. A table on Wikipedia has the line numbered 32 in 1929. No opening was found, so its place in the layer of about 1916 is an assumption.
+- **Looked,** on 27 December 2026: chicagorailfan's page, whose row is "57 40th Street 57 32 - OCSR 1892 5/27/31": one year, 1892, under the Oakland Consolidated Street Railway, with nothing to say whether it is horse or electric cars. The Railroad Commission's printed volumes stop in 1928.
 - **Would settle it:** Sappers; the Commission's decision of 1931.
 
 ### Closings and openings not found
