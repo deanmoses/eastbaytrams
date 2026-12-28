@@ -42,15 +42,16 @@ docs/history-pages.md plans it, under "Service pages".
     <title>The tram and train lines · East Bay Trams</title>
     <meta
         name="description"
-        content="Every tram and train line of the old East Bay network, listed by the company that ran it, on a map and with a page for each. The oldest opened in {years[0]} and the last closed in {years[1]}."
+        content="Every tram and train line of the historic East Bay rail network, listed by the company that ran it, on a map and with a page for each. The oldest opened in {years[0]} and the last closed in {years[1]}."
     />
 </svelte:head>
 
 <main>
     <PageTitle title="The tram and train lines" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
         <p>
-            Every tram and train line of the old East Bay network, under the company that ran it. The oldest opened in
-            {years[0]} and the last closed in {years[1]}.
+            Every tram and train line of the historic East Bay rail network. The oldest opened in {years[0]} and the last
+            closed in
+            {years[1]}.
         </p>
     </PageTitle>
 

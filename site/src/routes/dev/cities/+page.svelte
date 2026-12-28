@@ -45,7 +45,6 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
     </MapFigure>
 
     <section>
-        <h2>The cities</h2>
         <table>
             <thead>
                 <tr>

@@ -46,19 +46,13 @@ page is built, so none of it is written here. A development page: the build leav
 <main>
     <PageTitle title="Data quality" above={{ href: resolve('/dev'), text: 'Development pages' }}>
         <p>
-            Where the data of the old network is weak: what is a guess, what is missing, what has no date, and what a
-            source disputes or nobody has read. Every line below is worked out from the records each time the site is
-            built, so a weak spot leaves this page when its record is mended.
-        </p>
-        <p>
-            What no record can hold is not here, such as a line of the 1920s that nobody has found. That is in two
-            research files of the repository: <code>docs/research/open-questions.md</code> and
+            Known problems in the historic rail network’s data. It’s generated from the data, so it’s always current.
+            Gaps in the research such as missing lines are in <code>docs/research/open-questions.md</code> and
             <code>docs/research/missing-lines.md</code>.
         </p>
     </PageTitle>
 
     <section>
-        <h2>In short</h2>
         <table>
             <thead>
                 <tr><th scope="col">Weak spot</th><th scope="col">How many</th></tr>

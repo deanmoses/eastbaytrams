@@ -31,21 +31,10 @@ pages".
 
 <main>
     <PageTitle title="The companies" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
-        <p>
-            The East Bay&rsquo;s trams and trains were the work of several companies. Together their lines made one
-            network.
-        </p>
+        <p>Several companies owned and operated trams and trains in the historic East Bay rail network.</p>
     </PageTitle>
 
-    <MapFigure>
-        <PickMap
-            map={data.map}
-            alt="Map of the East Bay's old tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
-        />
-    </MapFigure>
-
     <section>
-        <h2>The companies</h2>
         <table>
             <thead>
                 <tr>
@@ -80,4 +69,11 @@ pages".
             </small>
         </p>
     </section>
+
+    <MapFigure>
+        <PickMap
+            map={data.map}
+            alt="Map of the East Bay's old tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
+        />
+    </MapFigure>
 </main>

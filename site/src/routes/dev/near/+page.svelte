@@ -294,7 +294,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
 
 <main>
     <PageTitle title="Were there trams near you?" above={{ href: resolve('/dev'), text: 'Development pages' }}>
-        <p>See which of the East Bay’s old tram and train lines ran within a ten-minute walk of you.</p>
+        <p>See which of the East Bay’s historic tram and train lines ran within a ten-minute walk of you.</p>
     </PageTitle>
 
     <form

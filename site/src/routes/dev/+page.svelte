@@ -16,7 +16,7 @@ shows. A development page itself: the build leaves it out.
                 {
                     href: resolve('/dev/quality'),
                     name: 'Data quality',
-                    shows: 'Where the old network\u{2019}s data is weak, worked out from the records: what is a guess, what is missing, what has no date, what a source disputes, and where a line\u{2019}s shape looks wrong.',
+                    shows: 'Where the historic rail network\u{2019}s data is weak, worked out from the records: what is a guess, what is missing, what has no date, what a source disputes, and where a line\u{2019}s shape looks wrong.',
                 },
             ],
         },
@@ -51,7 +51,7 @@ shows. A development page itself: the build leaves it out.
                 {
                     href: resolve('/dev/maps'),
                     name: 'Maps',
-                    shows: 'The network map component drawing the old network in several ways, with controls for what is drawn and lit.',
+                    shows: 'The network map component drawing the historic network in several ways, with controls for what is drawn and lit.',
                 },
                 {
                     href: resolve('/dev/front-map'),
