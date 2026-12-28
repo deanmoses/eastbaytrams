@@ -21,5 +21,44 @@
                 "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
             }
         }
+    ],
+    "use": [
+        {
+            "part": "Hopkins Street, now MacArthur Boulevard, to Fruitvale Avenue",
+            "power": "horse",
+            "when": {
+                "from": {
+                    "date": "after 1875",
+                    "basis": {
+                        "claims": ["localwiki/1875-opened"],
+                        "reasoning": "The page gives the year the company was formed, not an opening; chicagorailfan has 1878. Not placed: the research has the horse line come by the county road, Hopkins Street, to Fruitvale Avenue, and where it came onto Hopkins Street was not found."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["14th Ave", "Fruitvale Ave"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1893-04-01",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1893-04-01-opened"],
+                        "reasoning": "The words are of the whole road. The research has its line by 14th Avenue and Hopkins Street to Dimond, which is taken as Fruitvale Avenue; the extension to 35th Avenue was not found."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-03-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-03-27-closed"],
+                        "reasoning": "As route 15, which the research has run to MacArthur Boulevard and 35th Avenue that month. The last cars ran that Saturday evening."
+                    }
+                }
+            }
+        }
     ]
 }

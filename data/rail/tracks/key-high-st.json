@@ -21,5 +21,43 @@
                 "reasoning": "The route list of that day is of the Key System's routes, and no source says another company's rails carried this one."
             }
         }
+    ],
+    "use": [
+        {
+            "part": "a short piece of the route to Leona Heights",
+            "power": "steam",
+            "when": {
+                "from": {
+                    "date": "1888",
+                    "basis": {
+                        "claims": ["wikipedia/1888-opened"],
+                        "reasoning": "19 May 1888 by this source; August 1888 by Oakland LocalWiki. Not placed: the source has a short piece of the route opened, and which piece was not found."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "about 1896-06-06",
+                    "basis": {
+                        "claims": ["localwiki/1896-06-06-opened"],
+                        "reasoning": "The first electric run was scheduled for that day; the page does not say it ran. The page speaks of the whole line. That the line lay in High Street here is the 1932 list's."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1936-04-01",
+                    "basis": {
+                        "claims": ["hanson-1954/1936-04-01-closed"],
+                        "reasoning": "Route 16's last passenger car. The research has the track lifted from East 14th Street to Leona, and no other route is known on this track."
+                    }
+                }
+            }
+        }
     ]
 }

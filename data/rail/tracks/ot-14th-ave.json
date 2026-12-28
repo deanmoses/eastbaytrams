@@ -21,5 +21,31 @@
                 "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
             }
         }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1893-04-01",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1893-04-01-opened"],
+                        "reasoning": "The words are of the whole road. The research has its line come from East 11th Street by 14th Avenue to Hopkins Street, which takes in all of this track."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["E 18th St", "Macarthur Blvd"],
+            "when": {
+                "to": {
+                    "date": "1948-03-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-03-27-closed"],
+                        "reasoning": "As routes 14 and 15, which rode 14th Avenue north of East 18th Street. The last cars ran that Saturday evening."
+                    }
+                }
+            }
+        }
     ]
 }

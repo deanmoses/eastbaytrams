@@ -59,6 +59,19 @@
                     }
                 }
             }
+        },
+        {
+            "between": ["13th Ave", "Mission Blvd"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1892-05-07",
+                    "basis": {
+                        "claims": ["hanson-1958/1892-05-07-opened"],
+                        "reasoning": "The source has the line from Hayward to 13th Avenue; this track holds it from 13th Avenue to where Mission Boulevard begins."
+                    }
+                }
+            }
         }
     ]
 }
