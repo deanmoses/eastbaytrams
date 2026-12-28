@@ -166,6 +166,34 @@ Many questions below end at the same few sources, none of which a session can re
 - **Would settle it:** the 1911 map, which colors the Southern Pacific's lines; the Call of late March 1912 and of 2 August 1913.
 - **Drawn on 27 December 2026,** by the session that draws the map: `sp-18th` by 18th Street west of Market Street, 20th Street, and 21st and 22nd streets, and Eighth Street in Alameda from Lincoln Avenue to Central Avenue as a run of `sp-webster`, with the two dates from the Call. Not drawn: the two crossings of private land between Curtis Street and 18th Street at Market Street, and the way from 14th and Franklin streets to Webster Street. The questions above stay open.
 
+### How did route 14 get from 25th Avenue to 26th Avenue?
+
+- **Bears on:** `key-14`, the tracks `ot-25th-ave` and `ot-26th-ave`.
+- **Known:** Hanson's history of March 1959 has the line of 1896 go "E. 21st, 25th Avenue, E. 24th, 26th Avenue, E. 27th". The two avenues run side by side about 76 m apart, so the cars rode a block of East 24th Street. No track in `data/rail/tracks/` holds that block, and the old data's runs do not name the street. `data/legs-accepted.json` lets the gap stand.
+- **Looked:** the repo's research, on 28 December 2026. No map was read for the block.
+- **Would settle it:** nothing more is needed to know the street. Adding the track needs `E 24th St` in the runs of route 14 and `ot-east-oakland` in `maps/network/network.json` too.
+
+### How did the rails get from 23rd Avenue to the Park Street bridge?
+
+- **Bears on:** `key-9`, `ot-park-street`, the track `ot-29th-ave`.
+- **Known:** the track on 29th Avenue runs from 23rd Avenue to Park Street. In the Census's files both streets reach 29th Avenue at one spot, at the foot of the bridge, so the track has no length. Both avenues are assumed there: the 1932 list names two streets that do not meet. `data/legs-accepted.json` lets the track stand.
+- **Looked:** the notes of `key-9` and `ot-park-street` in the old data, on 28 December 2026. No map was read for it.
+- **Would settle it:** the 1911 or 1916 map read at the foot of 23rd Avenue; a Sanborn fire insurance map of the bridge's approach.
+
+### At which end of Walavista Avenue did route 18 stop?
+
+- **Bears on:** `key-18`, `ot-lakeshore`, the track `ot-lakeshore-ave`.
+- **Known:** the 1932 list ends route 18 at "Lakeshore Av., Walavista Av." Walavista Avenue meets Lakeshore Avenue twice, about 720 m apart along it. The map build draws the line to the nearer meeting, and the check of legs takes the same one. `line-dates.md` has the extension to Walavista Avenue as not dated.
+- **Looked:** the repo's research, on 28 December 2026.
+- **Would settle it:** Sappers; the 1927 map read at the head of Lakeshore Avenue.
+
+### Corners where today's streets stand apart
+
+- **Bears on:** routes 7, 14, 17 and 18, the Southern Pacific's Ninth Street, California Street and Shattuck Avenue lines, and the tracks under them.
+- **Known:** at eleven corners a track ends at, or a route turns into, a street that today comes no nearer than 61 m to 158 m, by the Census's files: Ygnacio Avenue at Foothill Boulevard and at 55th Avenue, 1st Avenue at East 18th Street, 8th Avenue at East 28th Street, Lakeshore Avenue at Grand Avenue, Euclid Avenue at Regal Road and at Rose Street, 9th Street at Folger Avenue, California Street at Stanford Avenue, Sutter Street at Solano Avenue, and Macdonald Avenue at Richmond's 18th Street. `data/legs-accepted.json` gives what is known of each. Some are streets since cut or rebuilt, some a line on its own ground, and for Ygnacio Avenue and 8th Avenue the cause is not known.
+- **Looked:** the address files in `maps/addresses/data/`, on 28 December 2026. No map of the time was read for any of them.
+- **Would settle it:** the 1916 map at each corner, which names every cross street.
+
 ## When
 
 ### The last day of each route closed in the 1930s

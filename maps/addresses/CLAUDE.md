@@ -10,7 +10,7 @@ The files hold nothing about the old lines. How far a point is from a line is me
 - `data/places.json` — built. The places that have a file, north to south, each with its `name`, its `file` and how many `streets` and `blocks` the file holds.
 - `data/berkeley.json` and the rest — built, one for each place. Never edit one by hand.
 
-To rebuild: `python3 build.py`. It takes under a minute once the downloads are cached, and prints each file's size. With the same Census files it writes the same bytes. No check rebuilds them. Rebuild when `PLACES` changes or to take a newer year of the Census files, by `YEAR`; then run `npm --prefix site test`, which reads every file, and commit them all.
+To rebuild: `python3 build.py`. It takes under a minute once the downloads are cached, and prints each file's size. With the same Census files it writes the same bytes. No check rebuilds them. Rebuild when `PLACES` changes or to take a newer year of the Census files, by `YEAR`; then run `npm --prefix site test`, which reads every file, and `python3 data/check_legs.py`, which holds the old network's records to these streets and may find a corner moved, and commit them all.
 
 ## A place's file
 

@@ -1,0 +1,401 @@
+"""Check that every track's ends mark a spot on its street, and that every leg lies on the track it names.
+
+A track in `rail/tracks/` is rails in one `street`, `from` one cross street or place `to` another. A
+service's leg names a track and the two cross streets it rode `between`, and so do a dated fact in a
+track's `use` and a track of a stub. Nothing in the records' schemas holds those names to the street:
+a track once ended at a street that never meets its own, and five stopped short of where a route rode.
+
+This checks them by name and order, not by drawing lines. It lays each street out as the address
+files have it, block by block, and finds how far along it each cross street meets it. It refuses:
+
+- a track end or a `between` that does not meet the track's street, or meets it at several spots
+  with nothing to choose between them;
+- a track whose two ends are one spot;
+- a `between` that lies beyond its track's ends, or whose two names are one spot;
+- a `between` of a track's `use` that runs against the track's `from` and `to`;
+- a leg that begins far from where the leg before it ends, though the two name the same corner.
+
+Run it from anywhere after changing a track or a service:
+
+    python3 check_legs.py
+
+Standard library only. `scripts/lint.sh` runs it. `legs-accepted.json` lists the faults that are
+known and let stand, each with a reason, and the check fails on an entry that no longer matches one.
+
+It reads today's streets, from `maps/addresses/data/`, and the places and second names of streets
+from `maps/network/network.json`. It cannot show that rails lay where a record says: only that the
+record names a stretch of street that is there.
+"""
+
+import heapq
+import json
+import math
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).parent
+ADDRESSES = HERE.parent / "maps/addresses/data"
+NETWORK = HERE.parent / "maps/network/network.json"
+ACCEPTED = HERE / "legs-accepted.json"
+
+# All in metres.
+# Two junctions of one street this near are joined: the two roadways of a divided street at a cross street.
+ROADWAYS = 40
+# Two pieces of one street whose ends come this near are one street with a gap: a freeway or a square lies between.
+# The map build's own figure, GAP in maps/network/build.py.
+GAP = 420
+# A cross street that comes this near a street meets it, though the Census gives the two no junction in common.
+MEETS = 35
+# One cross street's junctions along a street within this of each other are one spot: a wide or divided corner.
+CORNER = 120
+# A place in words may lie this far from its street, which stops at its nearest point to the place.
+PLACE = 400
+# A `between` may lie this far beyond its track's end, and two legs may join this far apart: the Census draws
+# some corners that wide. So a track cut short by less than this, a short block, is not caught.
+SLACK = 70
+# Two names closer along a street than this are one spot.
+SPOT = 30
+
+M_PER_DEG = 111_320
+M_SQUASH = math.cos(math.radians(37.8))
+
+FAULTS = ("apart", "one spot", "several spots", "beyond", "legs apart")
+
+
+def metres(a, b):
+    return math.hypot((a[0] - b[0]) * M_PER_DEG * M_SQUASH, (a[1] - b[1]) * M_PER_DEG)
+
+
+def nearest_on(point, a, b):
+    """The point of the block from a to b nearest to `point`, as its share of the way from a to b."""
+    ax, ay = a[0] * M_SQUASH, a[1]
+    dx, dy = b[0] * M_SQUASH - ax, b[1] - ay
+    length = dx * dx + dy * dy
+    if length == 0:
+        return 0.0
+    return max(0.0, min(1.0, ((point[0] * M_SQUASH - ax) * dx + (point[1] - ay) * dy) / length))
+
+
+def along(a, b, share):
+    return (a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share)
+
+
+class Streets:
+    """Today's streets, by the Census's name: each a set of blocks, and each block two junctions."""
+
+    def __init__(self):
+        self.blocks = defaultdict(set)
+        for place in json.loads((ADDRESSES / "places.json").read_text()):
+            file = json.loads((ADDRESSES / place["file"]).read_text())
+            for name, blocks in file["streets"].items():
+                for block in blocks:
+                    self.blocks[name].add((file["place"], (block[0], block[1]), (block[2], block[3])))
+        network = json.loads(NETWORK.read_text())
+        self.also = network["also called"]
+        self.places = network["places"]
+        self.laid = {}
+
+    def of(self, name, town=None):
+        """The blocks of a street, with those the Census files under its other names, in one town or in all."""
+        return {
+            (a, b)
+            for each in [name, *self.also.get(name, [])]
+            for place, a, b in self.blocks.get(each, ())
+            if town is None or place == town
+        }
+
+    def lay(self, name, town):
+        if (name, town) not in self.laid:
+            self.laid[name, town] = Street(self.of(name, town))
+        return self.laid[name, town]
+
+
+class Street:
+    """One street laid out: which piece each junction is in, and how far along its piece it is.
+
+    A piece is all of the street that hangs together, gaps of up to GAP bridged. Streets of one name in
+    two parts of a town, or in two towns, are two pieces. How far along is the shortest way, by the
+    street's own blocks, from the end of the piece that is farthest from everything.
+    """
+
+    def __init__(self, blocks):
+        self.blocks = sorted(blocks)
+        nodes = sorted({node for block in self.blocks for node in block})
+        links = defaultdict(dict)
+        for a, b in self.blocks:
+            links[a][b] = links[b][a] = metres(a, b)
+
+        group = {node: node for node in nodes}
+
+        def find(node):
+            while group[node] != node:
+                group[node] = group[group[node]]
+                node = group[node]
+            return node
+
+        for a, b in self.blocks:
+            group[find(a)] = find(b)
+        # The nearest pairs first, so a gap is bridged once, at its narrowest.
+        near = sorted(
+            (metres(a, b), a, b)
+            for at, a in enumerate(nodes)
+            for b in nodes[at + 1 :]
+            if b not in links[a] and metres(a, b) <= GAP
+        )
+        for far, a, b in near:
+            if far <= ROADWAYS or find(a) != find(b):
+                links[a][b] = links[b][a] = far
+                group[find(a)] = find(b)
+
+        self.piece = {node: find(node) for node in nodes}
+        self.along = {}
+        pieces = defaultdict(list)
+        for node in nodes:
+            pieces[self.piece[node]].append(node)
+        for members in pieces.values():
+            first = self.shortest(links, members[0])
+            end = max(members, key=lambda node: (first[node], node))
+            self.along.update(self.shortest(links, end))
+
+    @staticmethod
+    def shortest(links, start):
+        far = {start: 0.0}
+        heap = [(0.0, start)]
+        while heap:
+            so_far, node = heapq.heappop(heap)
+            if so_far > far[node]:
+                continue
+            for other, length in links[node].items():
+                if so_far + length < far.get(other, math.inf):
+                    far[other] = so_far + length
+                    heapq.heappush(heap, (so_far + length, other))
+        return far
+
+    def nearest(self, point):
+        """The street's nearest point to `point`: how far off, its piece, how far along, and where."""
+        best = None
+        for a, b in self.blocks:
+            share = nearest_on(point, a, b)
+            at = along(a, b, share)
+            off = metres(point, at)
+            if best is None or off < best[0]:
+                best = (off, self.piece[a], self.along[a] + (self.along[b] - self.along[a]) * share, at)
+        return best
+
+
+class Check:
+    def __init__(self):
+        self.streets = Streets()
+        self.tracks = {track["id"]: track for track in map(read, sorted((HERE / "rail/tracks").glob("*.json")))}
+        self.services = [read(path) for path in sorted((HERE / "rail/services").glob("*.json"))]
+        self.accepted = json.loads(ACCEPTED.read_text())
+        self.used = set()
+        self.wrong = []
+        self.placed = {}
+
+    def fault(self, fault, track, name, text):
+        """Records a fault, unless the list of those let stand has it. Says whether it is let stand.
+
+        Two streets that stand apart are one entry for both, whichever track's street each is.
+        """
+        street = self.tracks[track]["street"]
+        for at, entry in enumerate(self.accepted):
+            if entry.get("fault") != fault:
+                continue
+            if (
+                sorted(entry.get("streets", [])) == sorted([street, name])
+                if fault == "apart"
+                else (
+                    entry.get("track"),
+                    entry.get("name"),
+                )
+                == (track, name)
+            ):
+                self.used.add(at)
+                return True
+        if text not in self.wrong:
+            self.wrong.append(text)
+        return False
+
+    def spots(self, track, name):
+        """Where a cross street or place meets a track's street: a list of (piece, how far along, where, sure).
+
+        `sure` is false where the spot is only the street's nearest point to a place or to a street that stands
+        apart from it. None where it does not meet it, which is recorded.
+        """
+        street = self.streets.lay(track["street"], track.get("town"))
+        where = f"`{track['street']}`" + (f" in {track['town']}" if "town" in track else "")
+        if name in self.streets.places:
+            off, piece, far, at = street.nearest(self.streets.places[name])
+            if off > PLACE:
+                self.wrong.append(f"track {track['id']}: the place `{name}` is {off:.0f} m from {where}")
+                return None
+            return [(piece, far, at, False)]
+        cross = self.streets.of(name)
+        if not cross:
+            self.wrong.append(
+                f"track {track['id']}: `{name}` is no street of maps/addresses/data/ and no place of "
+                "maps/network/network.json"
+            )
+            return None
+        junctions = {node for block in cross for node in block}
+        met = sorted((street.piece[node], street.along[node], node) for node in street.along if node in junctions)
+        if not met:
+            # The two streets share no junction. Take where they come nearest: an end of either, on the other.
+            reaches = [street.nearest(node) for node in junctions]
+            for node in street.along:
+                for a, b in cross:
+                    at = along(a, b, nearest_on(node, a, b))
+                    reaches.append((metres(node, at), street.piece[node], street.along[node], node))
+            off, piece, far, at = min(reaches)
+            text = f"track {track['id']}: `{name}` does not meet {where}: they come no nearer than {off:.0f} m"
+            if off > MEETS and not self.fault("apart", track["id"], name, text):
+                return None
+            return [(piece, far, at, off <= MEETS)]
+        spots = []
+        for piece, far, node in met:
+            if spots and spots[-1][0] == piece and far - spots[-1][2] <= CORNER:
+                spots[-1][2] = far
+                spots[-1][3].append(node)
+            else:
+                spots.append([piece, far, far, [node]])
+        return [
+            (piece, (low + high) / 2, tuple(sum(node[axis] for node in nodes) / len(nodes) for axis in (0, 1)), True)
+            for piece, low, high, nodes in spots
+        ]
+
+    def place_track(self, track):
+        """Finds a track's two ends on its street, and keeps them for the legs."""
+        street = self.streets.lay(track["street"], track.get("town"))
+        if not street.blocks:
+            town = f" in {track['town']}" if "town" in track else ""
+            self.wrong.append(f"track {track['id']}: maps/addresses/data/ has no street `{track['street']}`{town}")
+            return
+        start, end = self.spots(track, track["from"]), self.spots(track, track["to"])
+        if start is None or end is None:
+            return
+        ways = [(a, b) for a in start for b in end if a[0] == b[0]]
+        ways.sort(key=lambda way: abs(way[0][1] - way[1][1]))
+        several = track["from"] if len(start) > 1 else track["to"]
+        if len(ways) != 1:
+            text = self.several(track, start, end, ways)
+            if not ways:
+                self.wrong.append(text)
+                return
+            # Let stand, the nearer is taken, as the map build takes the shortest run.
+            if not self.fault("several spots", track["id"], several, text):
+                return
+        (piece, a, *_), (_, b, *_) = ways[0]
+        if abs(a - b) < SPOT:
+            text = f"track {track['id']}: `{track['from']}` and `{track['to']}` meet `{track['street']}` at one spot"
+            if not self.fault("one spot", track["id"], track["to"], text):
+                return
+        self.placed[track["id"]] = (piece, a, b)
+
+    @staticmethod
+    def several(track, start, end, ways):
+        return (
+            f"track {track['id']}: `{track['from']}` meets `{track['street']}` at {len(start)} "
+            f"{'spot' if len(start) == 1 else 'spots'} and `{track['to']}` at {len(end)}, which mark "
+            f"{len(ways)} stretches of it and not one"
+            + ("" if "town" in track or not ways else ": a `town` may tell them apart")
+        )
+
+    def between(self, track_id, pair, whose):
+        """Finds a `between` on its track. Returns how far along its two names are and where, or None."""
+        if track_id not in self.placed:
+            return None
+        track = self.tracks[track_id]
+        piece, start, end = self.placed[track_id]
+        low, high = min(start, end) - SLACK, max(start, end) + SLACK
+        ends = f"`{track['from']}` to `{track['to']}`"
+        found = []
+        for name in pair:
+            spots = self.spots(track, name)
+            if spots is None:
+                return None
+            on_piece = [spot for spot in spots if spot[0] == piece]
+            inside = [spot for spot in on_piece if low <= spot[1] <= high]
+            if len(inside) > 1:
+                text = (
+                    f"{whose}: `{name}` meets `{track['street']}` at {len(inside)} spots between the ends of "
+                    f"track {track_id}, {ends}"
+                )
+                if not self.fault("several spots", track_id, name, text):
+                    return None
+            if not inside:
+                far = min((min(abs(spot[1] - start), abs(spot[1] - end)) for spot in on_piece), default=None)
+                how = "meets another stretch of the street" if far is None else f"is {far:.0f} m beyond its end"
+                text = f"{whose}: `{name}` is not on track {track_id}, {ends}: it {how}"
+                if far is None or not self.fault("beyond", track_id, name, text):
+                    return None
+                inside = [min(on_piece, key=lambda spot: min(abs(spot[1] - start), abs(spot[1] - end)))]
+            found.append(inside[0])
+        if abs(found[0][1] - found[1][1]) < SPOT:
+            text = f"{whose}: `{pair[0]}` and `{pair[1]}` are one spot on track {track_id}"
+            self.fault("one spot", track_id, pair[1], text)
+        return found
+
+    def run(self):
+        for track in self.tracks.values():
+            self.place_track(track)
+        for track in self.tracks.values():
+            for entry in track.get("use", []):
+                if "between" not in entry:
+                    continue
+                found = self.between(track["id"], entry["between"], f"track {track['id']}: a `use` entry")
+                _, start, end = self.placed.get(track["id"], (None, 0, 0))
+                if found and (found[1][1] - found[0][1]) * (end - start) < 0:
+                    self.wrong.append(
+                        f"track {track['id']}: its `use` between `{entry['between'][0]}` and "
+                        f"`{entry['between'][1]}` runs against its `from` and `to`"
+                    )
+        for service in self.services:
+            for routing in service.get("routings", []):
+                for run in routing["runs"]:
+                    before = None
+                    for leg in run["legs"]:
+                        whose = f"service {service['id']}: its leg on {leg['track']}"
+                        found = (
+                            self.between(leg["track"], leg["between"], whose) if leg["track"] in self.tracks else None
+                        )
+                        # A leg that turns a corner names the corner by the other street each time, so the two
+                        # legs find it on two streets. Both should find one corner.
+                        sure = found and before and before[1][3] and found[0][3]
+                        if sure and (apart := metres(before[1][2], found[0][2])) > SLACK:
+                            text = (
+                                f"{whose} begins {apart:.0f} m from where the leg before it, on {before[0]}, "
+                                f"ends: no track joins them"
+                            )
+                            self.fault("legs apart", leg["track"], leg["between"][0], text)
+                        before = (leg["track"], found[1]) if found else None
+            for entry in service.get("stub", {}).get("tracks", []):
+                if "between" in entry and entry["track"] in self.tracks:
+                    self.between(
+                        entry["track"], entry["between"], f"service {service['id']}: its stub on {entry['track']}"
+                    )
+        for at, entry in enumerate(self.accepted):
+            what = " and ".join(entry.get("streets", [])) or f"`{entry.get('name')}` on {entry.get('track')}"
+            name = f"legs-accepted.json: the entry for {what}"
+            if entry.get("fault") not in FAULTS:
+                self.wrong.append(f"{name} has a `fault` that is none of: {', '.join(FAULTS)}")
+            elif not str(entry.get("reason", "")).strip():
+                self.wrong.append(f"{name} has no reason")
+            elif at not in self.used:
+                self.wrong.append(f"{name} matches no fault any more: take it out")
+        return self.wrong
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+if __name__ == "__main__":
+    check = Check()
+    found = check.run()
+    for line in found:
+        print(line)
+    if found:
+        sys.exit(f"{len(found)} wrong between the tracks, the legs and today's streets")
+    print(f"All {len(check.placed)} tracks mark a stretch of their street, and every leg lies on its track.")

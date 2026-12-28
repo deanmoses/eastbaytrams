@@ -1,0 +1,80 @@
+[
+    {
+        "fault": "apart",
+        "streets": ["55th Ave", "Ygnacio Ave"],
+        "reason": "Today's Ygnacio Avenue stops at Trask Street, 137 m short of 55th Avenue. The 1932 list has route 7 go by Ygnacio Avenue to 55th Avenue, so the street or the rails went on. Seen in the address files on 28 December 2026; no map was read for the corner."
+    },
+    {
+        "fault": "apart",
+        "streets": ["Foothill Blvd", "Ygnacio Ave"],
+        "reason": "Today's Ygnacio Avenue is one block, and its nearest point is 91 m from Foothill Boulevard: the Census gives the two no junction. The 1932 list has route 7 turn from the one into the other. Seen in the address files on 28 December 2026; no map was read for the corner."
+    },
+    {
+        "fault": "apart",
+        "streets": ["1st Ave", "E 18th St"],
+        "reason": "Today 1st Avenue ends 158 m south-west of where East 18th Street begins, at Lakeshore Avenue: the ground between them at the foot of Lake Merritt was rebuilt. Route 14's streets, which the 1932 list gives, have the cars go from one to the other."
+    },
+    {
+        "fault": "apart",
+        "streets": ["8th Ave", "E 28th St"],
+        "reason": "Today's East 28th Street comes no nearer 8th Avenue than 84 m, by Ivy Drive. The 1932 list has route 17 go by 8th Avenue to East 28th Street. Seen in the address files on 28 December 2026; no map was read for the corner."
+    },
+    {
+        "fault": "apart",
+        "streets": ["Euclid Ave", "Regal Rd"],
+        "reason": "Regal Road's west end is a dead end 74 m from Euclid Avenue in the Census's drawing. The 1916 map marks the end of track on Euclid Avenue at Regal Road, so the name marks the spot though the roads do not join."
+    },
+    {
+        "fault": "apart",
+        "streets": ["Grand Ave", "Lakeshore Ave"],
+        "reason": "The freeway now lies over the corner. Lakeshore Avenue passes 103 m from Grand Avenue with no junction of the two in the Census's files; El Embarcadero and the ramps lie between."
+    },
+    {
+        "fault": "apart",
+        "streets": ["Hopkins St", "Martin Luther King Jr Way"],
+        "reason": "Martin Luther King Jr Way, The Alameda and Hopkins Street meet at one corner that the Census draws wide: the Way's end is 61 m from Hopkins Street's, with The Alameda between."
+    },
+    {
+        "fault": "apart",
+        "streets": ["9th St", "Folger Ave"],
+        "reason": "Today's 9th Street ends at the city limit 86 m short of Folger Avenue. The Southern Pacific's line went on there, on its own ground: the old data's note has it cut across to Shellmound south of Folger Avenue."
+    },
+    {
+        "fault": "apart",
+        "streets": ["California St", "Stanford Ave"],
+        "reason": "California Street ends 133 m short of Stanford Avenue. The Southern Pacific's line crossed the gap, and the map build joins the two across it."
+    },
+    {
+        "fault": "apart",
+        "streets": ["Solano Ave", "Sutter St"],
+        "reason": "The Southern Pacific's trains went between Sutter Street and Solano Avenue by the tunnel under The Circle. The streets' ends are 157 m apart on the ground above."
+    },
+    {
+        "fault": "apart",
+        "streets": ["18th St", "Macdonald Ave"],
+        "reason": "Richmond's 18th Street now stops at Espee Avenue, 61 m north of Macdonald Avenue, beside the railway. The closing of 1916 that is placed there names the street."
+    },
+    {
+        "fault": "apart",
+        "streets": ["Euclid Ave", "Rose St"],
+        "reason": "The Census draws Rose Street in pieces on the hill, and the nearest ends 96 m from Euclid Avenue. The opening of 1 December 1912 that is placed there is of Euclid Avenue from Rose Street, in its source's words."
+    },
+    {
+        "fault": "several spots",
+        "track": "ot-lakeshore-ave",
+        "name": "Walavista Ave",
+        "reason": "Open: Walavista Avenue meets Lakeshore Avenue twice, about 720 m apart, and the 1932 list says only that route 18 ended at Walavista Avenue. The nearer meeting is taken, as the map build draws it. docs/research/open-questions.md has it."
+    },
+    {
+        "fault": "one spot",
+        "track": "ot-29th-ave",
+        "name": "Park St",
+        "reason": "Open: 23rd Avenue and Park Street both reach 29th Avenue at the foot of the bridge, so the track has no length. How the rails came from 23rd Avenue to the Park Street bridge was not read from a map. docs/research/open-questions.md has it."
+    },
+    {
+        "fault": "legs apart",
+        "track": "ot-26th-ave",
+        "name": "E 24th St",
+        "reason": "Open: route 14 rode the block of East 24th Street between 25th and 26th avenues, and no track holds it. Adding one needs the street in the old data's runs too. docs/research/open-questions.md has it."
+    }
+]
