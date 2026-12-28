@@ -80,8 +80,11 @@
                         }
                     ],
                     "basis": {
-                        "claims": ["tundria-1932/route-7"],
-                        "reasoning": "Runs with route 14 from downtown to 14th Avenue. East 16th Street is now Foothill Boulevard. Assumed: 14th Avenue between East 18th Street and Foothill. The list ends it downtown at Jefferson Street; a Railroad Commission decision of May 1935 has it looping in West Oakland on 12th and 13th streets, and in July 1938 it reached the 16th Street station. A Railroad Commission decision of late 1926, which a research session read as OCR text, has the line formerly ending at 55th Avenue and by then extended to Fleming Avenue, on a complaint filed in 1921, so that end dates from between 1921 and 1926."
+                        "claims": [
+                            "tundria-1932/route-7",
+                            "railroad-commission-volumes/1926-sixteenth-street-line-to-fleming-avenue"
+                        ],
+                        "reasoning": "Runs with route 14 from downtown to 14th Avenue. East 16th Street is now Foothill Boulevard. Assumed: 14th Avenue between East 18th Street and Foothill. The list ends it downtown at Jefferson Street; a Railroad Commission decision of May 1935 has it looping in West Oakland on 12th and 13th streets, and in July 1938 it reached the 16th Street station. A Railroad Commission decision of late 1926 has the line formerly ending at 55th Avenue and by then extended to Fleming Avenue, on a complaint filed in 1921, so that end dates from between 1921 and 1926."
                     }
                 }
             ]

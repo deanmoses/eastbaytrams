@@ -14,7 +14,7 @@
             "date": "1937-03-01",
             "basis": {
                 "claims": ["tundria-1932/1937-03-01-closed", "railroad-commission/1937-01-11-fruitvale-avenue-line"],
-                "reasoning": "The last part of the route to close: the whole route. A Railroad Commission decision of 11 January 1937 allows it, read as a snippet. The last day was not found in a source of the time."
+                "reasoning": "The last part of the route to close: the whole route. A Railroad Commission decision of 11 January 1937 allows it. The last day was not found in a source of the time."
             }
         }
     },
@@ -66,7 +66,8 @@
                     ],
                     "basis": {
                         "claims": ["tundria-1932/route-22"],
-                        "reasoning": "The list starts it at East 11th Street; a Railroad Commission decision of January 1937, read as a snippet, has East 10th Street, from about 31st Avenue."
+                        "against": ["railroad-commission/1937-01-11-fruitvale-avenue-line"],
+                        "reasoning": "The list starts it at East 11th Street; a Railroad Commission decision of January 1937, has East 10th Street, from about 31st Avenue."
                     }
                 }
             ]

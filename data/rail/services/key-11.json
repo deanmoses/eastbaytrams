@@ -80,12 +80,12 @@
                         }
                     ],
                     "basis": {
-                        "claims": ["tundria-1932/route-11"],
-                        "reasoning": "Not drawn: the end from Oakland Avenue to Piedmont Avenue at Rio Vista, whose streets are not known."
+                        "claims": ["tundria-1932/route-11"]
                     },
                     "goes on": [
                         {
                             "at": "Monte Vista Ave",
+                            "where": "From Oakland Avenue to Piedmont Avenue at Rio Vista, by streets that are not known.",
                             "basis": {
                                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }

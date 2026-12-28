@@ -72,11 +72,12 @@
                             "tundria-1932/route-cs",
                             "railroad-commission-volumes/1925-04-17-chestnut-street-track"
                         ],
-                        "reasoning": "The list ends it at First Street, by the shipyards; a Railroad Commission decision of May 1935 has Second Street. Until 27 December 2026 it was drawn only to 3rd Street, where today's Chestnut Street ends. A Railroad Commission decision of 17 April 1925, which a research session read as OCR text, has a single track on Chestnut Street from the double track on 8th Street to a terminal at First Street, 2,176 feet, with a turnout between 7th and 3rd streets. It is now drawn to where today's street ends, a block south of 3rd Street and about 560 m from 8th Street. The last 100 m or so to First Street, on what is now railroad and port land, is not drawn. At the 8th Street end the line follows today's street, which the Census bends west into Adeline Street just short of 8th Street; the street of the time ran straight."
+                        "reasoning": "The list ends it at First Street, by the shipyards; a Railroad Commission decision of May 1935 has Second Street. A Railroad Commission decision of 17 April 1925 has a single track on Chestnut Street from the double track on 8th Street to a terminal at First Street, 2,176 feet, with a turnout between 7th and 3rd streets. The run is held to where today's street ends, a block south of 3rd Street and about 560 m from 8th Street. At the 8th Street end it follows today's street, which the Census bends west into Adeline Street just short of 8th Street; the street of the time ran straight."
                     },
                     "goes on": [
                         {
                             "at": "Chestnut Street's south end",
+                            "where": "The last 100 m or so to First Street, on what is now railroad and port land.",
                             "basis": {
                                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }

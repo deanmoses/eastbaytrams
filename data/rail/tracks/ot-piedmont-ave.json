@@ -88,7 +88,7 @@
                     "date": "after 1937-10-11",
                     "basis": {
                         "claims": ["railroad-commission/1937-10-11-closed"],
-                        "reasoning": "Route 27 is the last service known on this stretch. The company applied to close the line on 11 September 1937 and was allowed on 11 October, in decision 30213, read as a snippet. The last day was not found."
+                        "reasoning": "Route 27 is the last service known on this stretch. The company applied to close the line on 11 September 1937 and was allowed on 11 October, in decision 30213. The last day was not found."
                     }
                 }
             }

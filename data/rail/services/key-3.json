@@ -102,11 +102,12 @@
                     ],
                     "basis": {
                         "claims": ["tundria-1932/route-3"],
-                        "reasoning": "Not drawn: the end north of Hearst Avenue. The source puts it on Arch Street; the 1916 map shows track on Spruce Street, ending near Arch Street. Assumed: 14th Street between Washington Street and San Pablo Avenue. Two Railroad Commission decisions of December 1931 and December 1932, which could not be opened, are indexed as letting the company stop route 3 north of Hearst Avenue, so that end may have gone just before or just after the list's date."
+                        "reasoning": "The source puts the end north of Hearst Avenue on Arch Street; the 1916 map shows track on Spruce Street, ending near Arch Street. Assumed: 14th Street between Washington Street and San Pablo Avenue. Two Railroad Commission decisions of December 1931 and December 1932, which could not be opened, are indexed as letting the company stop route 3 north of Hearst Avenue, so that end may have gone just before or just after the list's date."
                     },
                     "goes on": [
                         {
                             "at": "Arch St",
+                            "where": "North of Hearst Avenue, to an end the 1932 list puts on Arch Street.",
                             "basis": {
                                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }

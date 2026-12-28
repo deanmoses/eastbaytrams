@@ -14,7 +14,7 @@
             "date": "1936-04-01",
             "basis": {
                 "claims": ["hanson-1954/1936-04-01-closed", "railroad-commission/1936-03-02-leona-line"],
-                "reasoning": "The last part of the route to close: the whole route. A Railroad Commission decision of 2 March 1936 allows it, read as a snippet."
+                "reasoning": "The last part of the route to close: the whole route. A Railroad Commission decision of 2 March 1936 allows it."
             }
         }
     },
@@ -78,11 +78,12 @@
                     ],
                     "basis": {
                         "claims": ["tundria-1932/route-16"],
-                        "reasoning": "Not drawn: from MacArthur Boulevard up to Leona Heights, whose streets are not known. Runs with route 14 from 12th and Poplar to 14th Avenue."
+                        "reasoning": "Runs with route 14 from 12th and Poplar to 14th Avenue."
                     },
                     "goes on": [
                         {
                             "at": "Macarthur Blvd",
+                            "where": "Up to Leona Heights, by streets that are not known.",
                             "basis": {
                                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
