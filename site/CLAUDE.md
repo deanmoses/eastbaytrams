@@ -4,7 +4,7 @@ The source of eastbaytrams.org. For now it has one page a visitor sees, the camp
 
 ## SvelteKit, built to plain files
 
-The site is a SvelteKit project. Its build writes every page ahead of time to a plain HTML file in `build/`, and the Cloudflare Worker serves those files with no code of its own. The owner's plan for this is in `docs/history-pages.md`, under "Build strategy". The site moved from hand-written HTML on 27 December 2026.
+The site is a SvelteKit project. Its build writes every page ahead of time to a plain HTML file in `build/`, and the Cloudflare Worker serves those files with no code of its own. The owner's plan for this is in `docs/history-pages.md`, under "Build strategy".
 
 - **The build never runs Python.** What it borrows from the rest of the repo is already built and committed there.
 - **The code is TypeScript,** under every check the compiler offers: `tsconfig.json` lists them. Components are `<script lang="ts">`. Node runs `assets.ts` and the tests as they are, with no compile step, so a relative import ends in `.ts`, and syntax Node cannot strip (enums, namespaces, parameter properties) is an error.
@@ -112,7 +112,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 ## What these sections hold
 
-The sections below are not a description of the pages. The code, its comments and its tests say what a page shows and how. These hold what the code cannot: what the owner decided and why, what must never be done, and what is left to do. Do not add an account of a page here.
+The sections below are not a description of the pages, and not a history of how they came to look as they do. The code, its comments and its tests say what a page shows and how. A line belongs here only if an agent without it would likely do something wrong that is costly or hard to notice: a thing never to do, a trap, or a step still owed. Do not record a choice of look or wording that the code already shows.
 
 ## The network map
 
@@ -135,13 +135,8 @@ A page for each old tram line and train line, which `docs/history-pages.md` plan
 - **A section with no data is left off the page.** Never fill one in.
 - **The pages are of track lines, not of the lettered services.** The data has no A, B, C, E, F or H. A letter is told only as another name in `data/routes.json`, where the research ties that line to it.
 - **A train's page says "train" and never "tram".** Trains and trams did not share rails.
-- **No page's copy gives the date of the 1932 list.** The owner ruled on 27 December 2026 that a reader has no interest in it. A page's sources name the list.
+- **No page's copy gives the date of the 1932 list.** A reader has no interest in it. A page's sources name the list.
 - **Never write that a company of the 1911 map ran a line after 1912,** when Oakland Traction, the Key Route and the East Shore and Suburban merged into another company. So "Run by" says "in 1911" of them.
-- **A date the source does not give outright** is told with its `by`, `after` or `about`, and every date is in the page's table with its source.
-- **A route's `caveat` is for a visitor and is shown. Its `note` is for a researcher and is not,** and neither is a date's.
-- **The head of a page is its title, the years it ran and one paragraph,** which the owner chose over a table of facts on 27 December 2026. The years are in the heading's green, not the links' red, which read as a link. The paragraph says "tram route", "tram line" or "train line", because "Key System" and "Key Route" are easy to confuse.
-- **The order of the sections** is the owner's, of 27 December 2026: what it was, then what it looked like, then the record.
-- **The index's map shows the trains too:** `docs/history-pages.md` rules that the map shows more than trams.
 - **The bus operators' credit** is kept wherever the buses show. Their terms ask for it.
 - **To go live,** a page needs these, none done yet: the owner's approval of a map; a move out of `dev/`; `PageHead` for its head, in place of the title and description it writes itself; its addresses taught to `src/routes/sitemap.xml/+server.ts`; and `data/**`, `maps/network/**` and `maps/buses/**` added to the paths that start the deploy in `.github/workflows/deploy.yml`.
 
@@ -164,14 +159,11 @@ A page for each old system, a company's trams or trains with the companies it gr
 
 ## Photographs
 
-A route's page shows the old photographs taken where it ran, which the owner decided on 27 December 2026. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
+A route's page shows the old photographs taken where it ran. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
 
-- **One leads the page, picked by hand:** the `photo` of the route's entry in `data/routes.json`. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. The owner found that a reader cannot tell which car in a picture is the page's.
-- **A click on a small photograph puts it in the large one's place.** The owner chose that over a view laid over the page, and over a carousel.
-- **No heading is over the photographs, and no words about them.** "More" is one of the squares, drawn as they are, with only its words in the links' color.
+- **One leads the page, picked by hand:** the `photo` of the route's entry in `data/routes.json`. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
 - **A photograph under a license shows its credit and names the license,** which the license asks for.
 - **The pictures are plain `<img>` elements from `photos.eastbaytrams.org`,** the one exception to the rule that a picture is an `<enhanced:img>`. The content security policy in `vite.config.ts` names that host.
-- **The lint refuses a style written from data,** so the large picture's frame is one shape for every photograph.
 - **Not done:** a photograph placed only to an area has no `lines`, so it is on no page; and the city pages, the system pages and the map show none.
 
 ## Street lookup
@@ -179,14 +171,9 @@ A route's page shows the old photographs taken where it ran, which the owner dec
 "Were there trams near you?", which `docs/history-pages.md` plans under "Street lookup". It is a development page, `/dev/near`, made by `src/lib/lookup/`. **It is not live,** for the reason no route page is: it holds a map.
 
 - **The answer is worked out in the browser.** Never send an address to a geocoding service or to code on a server. The answer's own link does hold what was asked, so opening one sends it to the site's host as a page address.
-- **The page does not say so.** The owner cut "What you type stays on your device" on 27 December 2026, as a claim few would think of and none could check.
-- **An answer's own address holds the house number.** The owner chose that on 27 December 2026 over leaving it out for privacy, since a link without it came back to a corner the visitor had not asked about.
-- **The street list is the page's own, not the browser's `<datalist>`,** which showed no list at all in the Claude app's browser pane and is known to be patchy on phones. Free text is never parsed.
-- **The answer's sentence has no "Yes" before it,** as the owner worded it.
+- **The page makes no promise of privacy,** such as "What you type stays on your device": none could check it.
+- **Do not swap the street list for the browser's `<datalist>`,** which is patchy on phones. Free text is never parsed.
 - **A "no" never says no tram ran there.** It says no line on the map so far, since the map data has known gaps.
-- **A field that cannot be used yet is shown, not hidden, and says nothing.** The owner found a hint there a distraction.
-- **A dropdown's arrow is the page's own,** since the owner found the browser's cheap and too near the edge.
-- **The two text fields tell password managers to keep out,** which the owner asked for. LastPass's attribute is on no page of its own that was found, and reports say it does not always work.
 - **The bus operators' credit is owed on this page** before it goes live, since a line's card names today's buses.
 - **Not done:** a street alone gives no answer, two streets that meet twice give the first corner found, a narrow phone squeezes the table, and nothing tests the page itself.
 - **To go live,** the page needs what a route page does, `maps/addresses/**` and `maps/base/**` added to the paths that start the deploy in `.github/workflows/deploy.yml`, and an address, which `docs/history-pages.md` leaves open.
@@ -201,7 +188,6 @@ A route's page shows the old photographs taken where it ran, which the owner dec
 ## How the page is made
 
 - **Livery.** The page shows the Bow-tie livery. Which livery leads the campaign is still undecided, as `models/tram_car/CLAUDE.md` says, so this is a placeholder choice.
-- **The town list.** The roll of eleven towns in the first section is set in Northbrae Bold in brick, as a line with a weight of its own. The owner asked for it on 26 December 2026. The towns and their order, north to south, come from `docs/research/bay-area-history.md`.
 - **Light only.** The page has no dark mode. It is meant to look like printed paper.
 
 ## Search engines and shared links
