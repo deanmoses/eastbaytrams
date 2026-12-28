@@ -103,16 +103,14 @@ Dependabot proposes updates every Monday, as pull requests: the packages of `sit
 
 ## Development pages
 
+From here to "Rules", a line stays only if an agent without it would likely do something wrong: no account of what a page shows, which the code gives.
+
 A page under `src/routes/dev/` shows work the owner has not approved for the live site. The dev server serves it. Every build renders it, which proves it still builds, and then `vite.config.ts` deletes it from `build/`, and `scripts/check.sh` fails if one is still there.
 
 - **Never link to a development page** from a page a visitor sees. The sitemap leaves out everything under `/dev`.
 - **`/dev`** is the index of the development pages, where the owner starts. Its list is written by hand in `src/routes/dev/+page.svelte`, with a line on what each page shows, so a new development page needs a line there.
 - **`/dev/type`** is a specimen of `src/style.css`. Look at it after changing that file.
 - **`/dev/suspects`** shows where the old network's data needs a second look. A suspect is fixed in `maps/network/`, never here, and not every suspect is a fault: a hill street winds. `src/lib/map/suspects.test.ts` holds the real file to `maps/network/suspects-accepted.json`, so a push of map data with a new shape fault is refused: mend the fault there, or list it with a reason.
-
-## What these sections hold
-
-The sections below are not a description of the pages, and not a history of how they came to look as they do. The code, its comments and its tests say what a page shows and how. A line belongs here only if an agent without it would likely do something wrong that is costly or hard to notice: a thing never to do, a trap, or a step still owed. Do not record a choice of look or wording that the code already shows.
 
 ## The network map
 

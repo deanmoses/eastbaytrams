@@ -208,6 +208,14 @@ elements, not `<enhanced:img>`.
         text-decoration: underline;
     }
 
+    @media (hover: hover) {
+        a:hover .square,
+        label:hover {
+            outline: 2px solid var(--brick);
+            outline-offset: -2px;
+        }
+    }
+
     label:has(:focus-visible) {
         outline: 2px solid var(--brick);
         outline-offset: 2px;
