@@ -186,3 +186,17 @@ test("today's streets and landmarks are cut to a frame and drawn by class", () =
         ['Campus'],
     );
 });
+
+test('a list of ids lights the lines of either layer that any of them ran on, and no other', () => {
+    // A numbered route and a line of track no numbered route ran on: one from each layer.
+    const ids = ['key-6', 'ot-spruce'];
+    const lit = strands(network, undefined, { ids }).filter((strand) => strand.lit);
+    const own = (line: (typeof lines)[number], kind: string): boolean =>
+        (kind === 'tram' && (line.properties.routes ?? []).some((use) => ids.includes(use.id))) ||
+        (line.properties.track_lines ?? []).some((trackLine) => trackLine.kind === kind && ids.includes(trackLine.id));
+    const wanted = lines.flatMap((line) => line.properties.kinds.filter((kind) => own(line, kind)).map(() => line));
+    assert.ok(lit.some((strand) => (strand.line.properties.routes ?? []).some((use) => use.id === 'key-6')));
+    assert.ok(lit.some((strand) => (strand.line.properties.track_lines ?? []).some((each) => each.id === 'ot-spruce')));
+    assert.equal(lit.length, wanted.length);
+    for (const strand of lit) assert.ok(own(strand.line, strand.kind), strand.line.properties.street);
+});

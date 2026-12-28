@@ -198,6 +198,12 @@ export interface Selection {
     track?: string[];
     /** Tram lines these numbered routes used, by id, such as `['key-6']`, or `'all'` for any numbered route. */
     routes?: string[] | 'all';
+    /**
+     * Lines that any of these ran on, by id of either layer, such as `['key-6', 'ot-spruce']`: a numbered route or a
+     * line of track. It is how a set drawn from both layers is chosen, such as one company's lines, where `track`
+     * and `routes` given together would ask for both at once.
+     */
+    ids?: string[];
     /** Lines inside these cities' limits of today, by name, such as `['Berkeley']`. */
     towns?: string[];
     /**

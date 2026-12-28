@@ -415,7 +415,11 @@ export function bestBasis(line: Line, kind: Kind): Basis | undefined {
 }
 
 /** Whether a kind of line on a stretch of street is among those chosen. */
-function chosen(line: Line, kind: Kind, { kinds, layers, track, routes, towns, date, basis }: Selection = {}): boolean {
+function chosen(
+    line: Line,
+    kind: Kind,
+    { kinds, layers, track, routes, ids, towns, date, basis }: Selection = {},
+): boolean {
     if (kinds && !kinds.includes(kind)) return false;
     if (towns && (line.properties.town === undefined || !towns.includes(line.properties.town))) return false;
     if (basis) {
@@ -430,6 +434,7 @@ function chosen(line: Line, kind: Kind, { kinds, layers, track, routes, towns, d
     if (layers?.every((layer) => !claimed[layer]) === true) return false;
     if (track && onTrack.every((trackLine) => !track.includes(trackLine.id))) return false;
     if (routes !== undefined && used.every((use) => routes !== 'all' && !routes.includes(use.id))) return false;
+    if (ids && [...onTrack, ...used].every((use) => !ids.includes(use.id))) return false;
     if (date === undefined) return true;
     return (
         line.properties.evidence.some((claim) => claim.kind === kind && claim.shows?.startsWith(date) === true) ||
