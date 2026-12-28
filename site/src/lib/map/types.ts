@@ -1,5 +1,7 @@
-// The shapes of the files of maps/network/ that the map component reads. maps/network/CLAUDE.md describes the files;
-// nothing checks these types against them but the build and drawing.test.ts, which read every one.
+// The shapes of what the map component reads: the old network as the site holds it, which network.ts makes from the
+// built map file and the service records, and the files of maps/network/ beside it. The built map file's own shape is
+// not written here: data/schemas/network-map.schema.json gives it, and src/built/schemas/ its type. Nothing checks
+// the other types against their files but the build and drawing.test.ts, which read every one.
 
 /** A place, as longitude and latitude. */
 export type Point = [longitude: number, latitude: number];
@@ -13,39 +15,30 @@ export type Frame = [west: number, south: number, east: number, north: number];
 /** A tram line, a Key Route train or a Southern Pacific train. */
 export type Kind = 'tram' | 'key' | 'sp';
 
-/** How a claim that something ran along a street was come by: `maps/network/CLAUDE.md`, under "Evidence". */
+/** How a claim that rails lay along a street was come by: the map file's schema says, under `evidence`. */
 export type Basis = 'read' | 'inferred' | 'guessed';
 
-/** One claim that a kind of line ran along a street. */
+/** One claim that a kind of line ran along a street: what the rails rest on there, for each kind that rode them. */
 interface Claim {
     kind: Kind;
     basis: Basis;
-    /** The id of the source, among the file's `sources`. A guess has none. */
+    /** The id of the source, in `data/evidence/sources/`. A guess has none. */
     source?: string;
     /** The date of the network that source shows, such as `1911-07` or `1932-12-05`. A guess has none. */
     shows?: string;
 }
 
-/** A line of the track layer on a stretch of street. */
-interface TrackLine {
-    /** Its permanent id, such as `key-berkeley`: what filters and addresses use. */
+/** A service that rode a stretch of street. */
+export interface ServiceHere {
+    /** Its permanent id, such as `key-6` or `key-berkeley`: what filters and addresses use. */
     id: string;
-    /** What a reader sees, such as `Key Route: Berkeley line`. */
-    name: string;
     kind: Kind;
+    /**
+     * The day the routing that rode here is known on, such as `1932-12-05`. A service known only from its rails, or
+     * from a routing with no day, has none.
+     */
+    when?: string;
 }
-
-/** A numbered route that used a street, on the date given. */
-interface RouteUse {
-    /** The route's permanent id, such as `key-6`: what filters and addresses use. */
-    id: string;
-    route: string;
-    name: string;
-    date: string;
-}
-
-/** A layer of `maps/network/network.json`: the track of about 1916, or the numbered tram routes of 1932. */
-export type Layer = 'track' | 'routes';
 
 /** A stretch of one street on which the same things are known from end to end. */
 export interface Line {
@@ -53,27 +46,24 @@ export interface Line {
     properties: {
         /** Today's name of the street. */
         street: string;
-        /** The city whose limits of today it lies in. Nothing outside the cities of `data/towns.json`. */
+        /** The city whose limits of today it lies in. Nothing outside every city. */
         town?: string;
-        /** Every kind of line that ran there. */
+        /** Every kind of line that ran there: the kinds of its services. */
         kinds: Kind[];
-        /** Which layers claim it. */
-        layers: Layer[];
-        /** The track layer's lines on it. */
-        // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the geometry file gives it
-        track_lines?: TrackLine[];
+        /** The services that rode it. */
+        services: ServiceHere[];
+        /** What its rails rest on, for each kind that rode them. */
         evidence: Claim[];
-        /** The numbered routes that used it. The routes layer holds tram routes only. */
-        routes?: RouteUse[];
     };
 }
 
-/** Where a line of track or a route really ended. */
+/** Where a track or a service's run ended. */
 export interface End {
     geometry: { type: 'Point'; coordinates: Point };
     properties: {
         /** The cross street or place. */
         end: string;
+        /** The kinds of the services that ended there, and of those that rode the tracks that ended there. */
         kinds: Kind[];
         /** True where nothing in the whole file goes on from the point. */
         last?: boolean;
@@ -82,19 +72,17 @@ export interface End {
          * along a part not drawn. Such a point marks where the drawing stops, not where the rails did, so it gets
          * no dot.
          */
-        // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the geometry file gives it
+        // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the map file gives it
         goes_on?: boolean;
-        /** The track lines that ended there. */
-        // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the geometry file gives it
-        track_lines?: TrackLine[];
-        routes?: RouteUse[];
     };
 }
 
-/** The combined geometry file, `data/network.geojson`: the whole old network, each stretch of street once. */
+/**
+ * The whole old network, each stretch of street once, as the site holds it: the built map file with a kind on
+ * everything, which the file leaves to the service records. `networkOf()` in `network.ts` makes it. A page hands it
+ * to the browser, so it holds nothing no page reads.
+ */
 export interface Network {
-    /** The layers the file joins, each with the date it shows. */
-    layers: Record<string, { date: string; about: string }>;
     features: (Line | End)[];
 }
 
@@ -187,28 +175,20 @@ export interface Selection {
     /** Lines of these kinds. */
     kinds?: Kind[];
     /**
-     * Lines of these layers: `['track']` is the track of about 1916, trams and trains, and `['routes']` the tram
-     * lines of the routes of 1932.
-     */
-    layers?: Layer[];
-    /**
-     * These lines of the track layer, by id, such as `['key-berkeley']`. On a shared street it chooses that line's
-     * kind alone.
-     */
-    track?: string[];
-    /** Tram lines these numbered routes used, by id, such as `['key-6']`, or `'all'` for any numbered route. */
-    routes?: string[] | 'all';
-    /**
-     * Lines that any of these ran on, by id of either layer, such as `['key-6', 'ot-spruce']`: a numbered route or a
-     * line of track. It is how a set drawn from both layers is chosen, such as one company's lines, where `track`
-     * and `routes` given together would ask for both at once.
+     * Lines that any of these services rode, by id, such as `['key-6', 'key-berkeley']`. On a shared street it
+     * chooses the kinds of those services alone.
      */
     ids?: string[];
+    /**
+     * Lines a service rode by a routing with a day: the numbered tram routes of the 1932 list. A service known only
+     * from its rails does not count.
+     */
+    routed?: true;
     /** Lines inside these cities' limits of today, by name, such as `['Berkeley']`. */
     towns?: string[];
     /**
-     * Lines that a source of this date shows, or that a route used on it. A date matches by how it starts, so `1911`
-     * finds `1911-07`.
+     * Lines that a source of this date shows, or that a service rode on it. A date matches by how it starts, so
+     * `1911` finds `1911-07`.
      */
     date?: string;
     /**
@@ -218,18 +198,18 @@ export interface Selection {
     basis?: Basis[];
 }
 
-/** A route or a line of track that the map makes a link of. */
+/** A service that the map makes a link of. */
 export interface MapLink {
-    /** The id of the route, such as `key-6`, or of the line of track. */
+    /** The service's id, such as `key-6`. */
     id: string;
     href: string;
     /** What the link is called, for a screen reader and under the pointer. */
     label: string;
 }
 
-/** What a card laid on the map says of one route or line of track. */
+/** What a card laid on the map says of one service. */
 export interface Card {
-    /** The id of the route or line of track, such as `key-6`. */
+    /** The service's id, such as `key-6`. */
     id: string;
     /** Its page's address. */
     href: string;

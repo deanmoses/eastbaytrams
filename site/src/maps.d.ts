@@ -1,6 +1,7 @@
-// The data that pages read from the rest of the repo through the #maps, #buses, #base, #addresses and #data aliases, which
-// vite.config.ts sets. The type checker does not follow those aliases, so the files' types are named here. A geometry file is read as text, with
-// `?raw`, which Vite's own types cover.
+// The data that pages read from the rest of the repo through the #maps, #buses, #base, #addresses and #data aliases,
+// which vite.config.ts sets. The type checker does not follow those aliases, so the files' types are named here. The
+// built map file, maps/network/data/network.geojson, is read as text, with `?raw`, which Vite's own types cover: its
+// type is made from its schema, in src/built/schemas/network-map.d.ts, and src/lib/map/network.ts holds it to it.
 declare module '#maps/data/water.json' {
     import type { Water } from '#lib/map/types.ts';
 

@@ -1,23 +1,34 @@
-"""Trace the old tram network along the streets and write it as geometry.
+"""Trace the old network along today's streets and write it as geometry.
 
-    python build.py
+    python3 build.py            write data/network.geojson
+    python3 build.py --check    fail if the file is not what the records make
 
-Reads network.json (the lines, as lists of street names), the sources in data/evidence/sources/, and
-data/streets.json and data/towns.json (the base data that fetch.py extracts).
-Writes the GeoJSON files in data/, and prints any run it could not trace.
-Standard library only. The website's map component draws the files.
+Reads the records in data/rail/ (the tracks, and the services that rode them), the claims and sources in
+data/evidence/, settings.json (the places, the streets' other names and their old names), and data/streets.json
+and data/towns.json (the base data that fetch.py extracts). Writes data/network.geojson, whose shape
+data/schemas/network-map.schema.json gives, and prints what it could not trace or place.
+Standard library only. The website's map component draws the file.
+
+How it goes:
+
+1. Every run of every service is traced along the streets its legs name, as one line, so that a corner is where
+   the whole run is shortest. A stub's tracks are joined into runs wherever one ends in the next one's street.
+2. Each block of a street that a run rides is given the leg's track, and on it the service with its routing's day.
+3. Each track is traced alone, from end to end. Each `between` of its `use` and `stretches` is found along that
+   line, and so is each block, so a block takes the evidence and the days that cover it.
+4. Blocks side by side on which the same is known are joined into a stretch, and a stretch is cut at a town limit.
 """
 
 import heapq
 import itertools
 import json
 import math
-import re
+import sys
 from pathlib import Path
 
-from sources import load as sources_by_id
-
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+DATA = HERE.parents[1] / "data"
+OUT = HERE / "data" / "network.geojson"
 # Two streets with no junction in common still count as meeting if they come this close, in metres.
 NEAR = 170
 # Two pieces of one street are joined across a gap up to this long, in metres.
@@ -39,60 +50,33 @@ SLIP = 200
 # metres of the straight line between the points before and after it. It is left out. A real corner drawn with
 # points this close together loses at most that much of its shape.
 KINK, JOG = 40, 10
+# A cross street is on a track's line if its junction with the street lies this near the line, in metres. One
+# farther off is taken at the line's nearest point, as data/check_legs.py takes a street that stands apart.
+ON_LINE = 40
+# A block is on a stretch of a track if its middle lies no farther than this beyond the stretch's ends, in metres.
+# data/check_legs.py lets a leg lie that far beyond its track's end: its SLACK.
+SLACK = 70
+# A track's end is on the map where a block of the track ends this near it, in metres.
+AT_END = 80
 
 M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
 M_SQUASH = math.cos(math.radians(37.8))
-# How a street in a run is known: read off a source, inferred from a source that shows a line there
-# without naming the street, or guessed to join two known stretches.
-BASES = ("read", "inferred", "guessed")
-# What a date of opening or closing may say beside the date: how sure it is, and what kind of cars began.
-WHENS = ("by", "after", "about")
-POWERS = ("horse", "cable", "steam", "electric")
-DATES = ("opened", "closed")
-GEOMETRY_ABOUT = (
-    "Built by maps/network/build.py from the routes file of the same name: do not edit. "
-    "Each line is one street a route or line ran along, as longitude and latitude, with today's street name, "
-    "the kind of line (tram, key for a Key Route train, sp for a Southern Pacific train) and the evidence "
-    "that it ran there: read from a source, inferred from one, or guessed. `opened` and `closed` are the dates "
-    "known for the whole route or line, part by part. A point marks where a line ended. "
+ABOUT = (
+    "Built by maps/network/build.py from the records in data/rail/: do not edit. The old network, with each "
+    "stretch of street drawn once. data/schemas/network-map.schema.json gives its shape. A line is a stretch of "
+    "one street on which the same is known from end to end: the `tracks` that lay there, each with the `evidence` "
+    "its rails rest on, the dated `use` that holds there and the `services` that rode those rails. A point is where a "
+    "track or a service's run ends. The file holds ids and where things are: names, companies, kinds, sources and "
+    "reasons are in the records, by id. `town` is the city whose limits of today a stretch lies in, from the "
+    "Census Bureau's places. `names`, at the top, gives what each street was called then, by today's name. "
     "The street geometry is from the US Census Bureau's TIGER/Line files."
 )
-COMBINED_ABOUT = (
-    "Built by maps/network/build.py from network.json: do not edit. The whole old network, with each stretch of "
-    "street drawn once. A line's `kinds` say what ran there (tram, key for a Key Route train, sp for a Southern "
-    "Pacific train). Its `evidence` lists every claim that something ran there: the kind, whether the street was "
-    "read from a source, inferred from one or guessed, the source, and the date of the network that source shows. "
-    "Its `layers` say which layers of network.json claim it, "
-    "and its `track_lines` are the lines of the track layer on it, "
-    "each with its permanent `id`, its name and its kind. "
-    "Its `routes` are the numbered routes that used it on the date given. "
-    "A track line or a route there has `opened` and `closed` where a date is known for the whole of that street: "
-    "each is a list, since horse, cable and electric cars began on different days, `from` on an opening names "
-    "the kind of car it took over from, and `when` says if a date is `by`, `after` or `about`. "
-    "Most dates are for a part of a street and are only in network.json. "
-    "Its `town` is the city whose limits of today it lies in, from the Census Bureau's places, and a line is cut "
-    "where it crosses them; a line outside every city of data/towns.json has none. "
-    "`names`, at the top, gives what each street was called then, by today's name. "
-    "A point is where a line of track or a route really ended: `end` is the cross street or place, "
-    "`track_lines` and `routes` say what ended there, and `last` is true where nothing drawn goes on from the point. "
-    "The street geometry is from the US Census Bureau's TIGER/Line files."
-)
-# The layers of network.json, each a list of lines.
-LAYERS = ["track", "routes"]
 # A line is tried against the city limits every this many metres.
 TOWN_STEP = 10
 # A piece of a line shorter than this many metres, with more of the line on both sides of it, is counted with the
 # piece before it. A street that runs along a city limit would otherwise be cut wherever the two drawings of it cross.
 SLIVER = 100
-
-
-def cited_as(source, sources):
-    """What a claim says of its source: the id, and the date of the network it shows if it is a map or a list."""
-    if not source:
-        return {}
-    shows = sources[source].get("temporal")
-    return {"source": source, **({"shows": shows} if shows else {})}
 
 
 def metres(a, b):
@@ -478,7 +462,7 @@ def trace(run, streets, places):
 
     A run is a list of names. The tram runs along every name but the first
     and last, which only say where it starts and ends: each is a cross street
-    or a place from network.json.
+    or a place from settings.json.
     """
     ridden = run[1:-1]
     for name in ridden:
@@ -545,69 +529,6 @@ def joined(legs):
     """A run's stretches as one line."""
     points = [p for _, leg, _ in legs for p in leg]
     return [p for i, p in enumerate(points) if i == 0 or p != points[i - 1]]
-
-
-def geometry(network, layer, streets):
-    """Trace every run of one layer of network.json, and write the result beside the Census data as GeoJSON.
-
-    Returns the layer with a "traced" list added to each line, one list of stretches per run that could
-    be traced, and the list of what went wrong.
-    """
-    routes = network[layer]
-    sources = sources_by_id()
-    places = {name: tuple(point) for name, point in network["places"].items()}
-    failed = unsupported(routes)
-    features, cited = [], set()
-    for route in routes["lines"]:
-        name = route.get("no") or route["name"]
-        about = {"id": route["id"], "route": name, "name": route["name"], "kind": route.get("kind", "tram")}
-        for which in DATES:
-            if which in route:
-                about[which] = route[which]
-                cited.update(part["source"] for part in route[which])
-        route["traced"] = []
-        for run in route["runs"]:
-            try:
-                legs = trace(run["streets"], streets, places)
-            except ValueError as error:
-                failed.append(f"{name}: {error}")
-                continue
-            route["traced"].append((run, legs))
-            for street, points, _ in legs:
-                if len(points) < 2:
-                    continue
-                evidence = [
-                    {k: e[k] for k in ("basis", "source") if k in e} for e in run["evidence"] if street in e["streets"]
-                ]
-                cited.update(e["source"] for e in evidence if "source" in e)
-                features.append(
-                    {
-                        "type": "Feature",
-                        "properties": {**about, "street": street, "evidence": evidence},
-                        "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]},
-                    }
-                )
-            # A point at each end of the run where the line really ended.
-            line = joined(legs)
-            for point, at in ((line[0], run["streets"][0]), (line[-1], run["streets"][-1])):
-                if at not in route.get("goes on at", []):
-                    features.append(
-                        {
-                            "type": "Feature",
-                            "properties": {**about, "end": at},
-                            "geometry": {"type": "Point", "coordinates": list(point)},
-                        }
-                    )
-    head = {
-        "type": "FeatureCollection",
-        "about": GEOMETRY_ABOUT,
-        "date": routes["date"],
-        "sources": {key: sources[key] for key in sorted(cited) if key in sources},
-    }
-    text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
-    text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"
-    (HERE / "data" / routes["geometry"]).write_text(text)
-    return routes, failed
 
 
 class Towns:
@@ -680,227 +601,429 @@ class Towns:
         return [(town, line) for town, _, line in kept]
 
 
-def combined(network, traced):
-    """Join the layers street by street, and write the result as data/network.geojson.
+# ---------------------------------------------------------------------------
+# The records
 
-    Each stretch of street between two junctions gathers every claim made about it: which kinds of line
-    ran there, on what evidence, and which numbered routes used it. Neighboring stretches with the same
-    claims are then joined into one line.
+
+def folder(*parts):
+    """Every record under a folder of data/, by its id."""
+    return {
+        record["id"]: record
+        for path in sorted(DATA.joinpath(*parts).rglob("*.json"))
+        if (record := json.loads(path.read_text()))
+    }
+
+
+def days(when):
+    """A record's `when` as the file writes it: each end's date, without what it rests on."""
+    return {end: moment["date"] for end, moment in when.items()}
+
+
+def chained(rides):
+    """Rides of one street each, as (track, [end, street, end]), joined into runs wherever one ends in the next
+    one's street. Returns each run's names, and its rides in the run's order as (track, the two ends, in order).
+
+    A stub does not say which of its tracks made one run, so this joins all that can be joined.
     """
-    sources = sources_by_id()
-    towns = Towns(json.loads((HERE / "data" / "towns.json").read_text()))
-    stretches, ends, carried_on = {}, {}, {}
-    dated = {}  # (line id, street) -> its dates of opening and closing that hold for the whole street
-    for layer in LAYERS:
-        for line in traced[layer][0]["lines"]:
-            kind = line.get("kind", "tram")
-            for which in DATES:
-                for part in line.get(which, []):
-                    for street in part.get("streets", []):
-                        entry = {key: value for key, value in part.items() if key not in ("streets", "note", "url")}
-                        dated.setdefault((line["id"], street), {}).setdefault(which, []).append(entry)
-            for run, legs in line["traced"]:
-                # The ends of the run where the line really ended, as in the layer's own file.
-                whole = joined(legs)
-                for point, at in ((whole[0], run["streets"][0]), (whole[-1], run["streets"][-1])):
-                    # An end the line carried on from is kept apart: it is no end of the rails, and gets no dot.
-                    found_ends = carried_on if at in line.get("goes on at", []) else ends
-                    end = found_ends.setdefault(point, {"at": at, "kinds": set(), "track": set(), "routes": set()})
-                    end["kinds"].add(kind)
-                    if layer == "routes":
-                        end["routes"].add((line["id"], line["no"], line["name"]))
-                    else:
-                        end["track"].add((line["id"], line["name"], kind))
-                for street, _, hops in legs:
-                    evidence = {(kind, e["basis"], e.get("source")) for e in run["evidence"] if street in e["streets"]}
-                    for a, b, points in hops:
-                        if a == b:
-                            continue
-                        key = (street, min(a, b), max(a, b))
-                        found = stretches.setdefault(
-                            key,
-                            {
-                                "points": points if a < b else points[::-1],
-                                "kinds": set(),
-                                "evidence": set(),
-                                "routes": set(),
-                                "track": set(),
-                                "layers": set(),
-                            },
-                        )
-                        found["kinds"].add(kind)
-                        found["layers"].add(layer)
-                        found["evidence"] |= evidence
-                        if layer == "routes":
-                            found["routes"].add((line["id"], line["no"], line["name"]))
-                        else:
-                            found["track"].add((line["id"], line["name"], kind))
-    # Group the stretches that carry the same claims, then walk each group into lines.
-    groups = {}
-    for key in sorted(stretches):
-        found = stretches[key]
-        claims = (
-            key[0],
-            tuple(sorted(found["kinds"])),
-            tuple(sorted(found["evidence"], key=str)),
-            tuple(sorted(found["routes"])),
-            tuple(sorted(found["track"])),
-            tuple(layer for layer in LAYERS if layer in found["layers"]),
-        )
-        groups.setdefault(claims, []).append(key)
-    features, cited = [], set()
+    runs = [(names, [(track, (names[0], names[-1]))]) for track, names in rides]
 
-    def dates(line, street):
-        found = dated.get((line, street), {})
-        cited.update(part["source"] for parts in found.values() for part in parts)
+    def turned(run):
+        return (run[0][::-1], [(track, ends[::-1]) for track, ends in run[1][::-1]])
+
+    while True:
+        for i, j in ((i, j) for i in range(len(runs)) for j in range(len(runs)) if i != j):
+            for first in (runs[i], turned(runs[i])):
+                for second in (runs[j], turned(runs[j])):
+                    if first[0][-1] == second[0][1] and second[0][0] == first[0][-2]:
+                        names = first[0][:-1] + second[0][1:]
+                    elif first[0][-2] == second[0][1] and first[0][-1] == second[0][0]:
+                        names = first[0][:-1] + second[0][2:]
+                    else:
+                        continue
+                    runs = [run for at, run in enumerate(runs) if at not in (i, j)] + [(names, first[1] + second[1])]
+                    break
+                else:
+                    continue
+                break
+            else:
+                continue
+            break
+        else:
+            return runs
+
+
+def along_of(line, point):
+    """A line's nearest point to `point`: how far off it is, and how far along the line, both in metres."""
+    best, run = (math.inf, 0.0), 0.0
+    px, py = xy_m(point)
+    for a, b in itertools.pairwise(line):
+        (ax, ay), (bx, by) = xy_m(a), xy_m(b)
+        dx, dy = bx - ax, by - ay
+        length = math.hypot(dx, dy)
+        share = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (length * length))) if length else 0.0
+        off = math.hypot(px - ax - dx * share, py - ay - dy * share)
+        if off < best[0]:
+            best = (off, run + length * share)
+        run += length
+    return best
+
+
+def middle(points):
+    """The point half way along a line."""
+    half = sum(metres(a, b) for a, b in itertools.pairwise(points)) / 2
+    for a, b in itertools.pairwise(points):
+        length = metres(a, b)
+        if length >= half and length:
+            return (a[0] + (b[0] - a[0]) * half / length, a[1] + (b[1] - a[1]) * half / length)
+        half -= length
+    return points[-1]
+
+
+class Network:
+    """The records laid on the streets."""
+
+    def __init__(self, streets, settings):
+        self.streets = streets
+        self.places = {name: tuple(point) for name, point in settings["places"].items()}
+        self.settings = settings
+        self.tracks = folder("rail", "tracks")
+        self.services = folder("rail", "services")
+        self.claims = folder("evidence", "claims")
+        self.sources = folder("evidence", "sources")
+        self.towns = Towns(json.loads((HERE / "data" / "towns.json").read_text()))
+        self.failed = []
+        self.lines = {}  # track -> its own line from end to end, or None where it cannot be traced
+        # (street, junction, junction) -> the block's points, the legs that ride it and the services on it
+        self.blocks = {}
+        self.ends, self.carried_on = {}, {}
+
+    def fail(self, message):
+        if message not in self.failed:
+            self.failed.append(message)
+
+    # A track alone
+
+    def line(self, name):
+        """A track's own line from its `from` to its `to`, as points, or None."""
+        if name not in self.lines:
+            track = self.tracks[name]
+            try:
+                self.lines[name] = joined(
+                    trace([track["from"], track["street"], track["to"]], self.streets, self.places)
+                )
+            except ValueError as error:
+                self.fail(f"track {name}: {error}")
+                self.lines[name] = None
+            if self.lines[name] is not None and len(self.lines[name]) < 2:
+                # Its two ends are one spot, which data/legs-accepted.json lets stand: a line of no length.
+                self.lines[name] = self.lines[name] * 2
+            # A street name in two cities: the stretch that both ends meet has to be the one in the track's town.
+            found = self.towns.at(middle(self.lines[name])) if self.lines[name] and "town" in track else None
+            if "town" in track and self.lines[name] and found != track["town"]:
+                self.fail(f"track {name}: it is traced in {found or 'no city'}, and its `town` is {track['town']}")
+        return self.lines[name]
+
+    def spots(self, name, cross):
+        """How far along a track's line a cross street or place is, in metres: every spot it may be."""
+        track, line = self.tracks[name], self.line(name)
+        if cross == track["from"]:
+            return [0.0]
+        if cross == track["to"]:
+            return [sum(metres(a, b) for a, b in itertools.pairwise(line))]
+        if cross in self.places:
+            return [along_of(line, self.places[cross])[1]]
+        if cross not in self.streets.links:
+            raise ValueError(f"no street named {cross!r} in data/streets.json: run fetch.py")
+        found = sorted(
+            along_of(line, self.streets.where[junction])
+            for junction, _ in self.streets.meetings(track["street"], cross)
+        )
+        if not found:
+            raise ValueError(f"{cross} does not meet {track['street']}")
+        return [far for off, far in found if off <= ON_LINE] or [found[0][1]]
+
+    def span(self, name, between):
+        """The stretch of a track's line between two names, as (from, to) in metres along it, low first.
+
+        Where a name meets the street at several spots, the two that lie nearest each other, as data/check_legs.py
+        takes them. None where the track or a name cannot be found, which is recorded.
+        """
+        if self.line(name) is None:
+            return None
+        try:
+            choices = [self.spots(name, cross) for cross in between]
+        except ValueError as error:
+            self.fail(f"track {name}: between {between[0]} and {between[1]}: {error}")
+            return None
+        a, b = min(((a, b) for a in choices[0] for b in choices[1]), key=lambda two: abs(two[0] - two[1]))
+        return (min(a, b), max(a, b))
+
+    def beyond(self, name, between, point):
+        """How far a point lies beyond a stretch of a track, in metres along the track: nothing if it is on it."""
+        span = self.span(name, between)
+        if span is None:
+            return math.inf
+        off, far = along_of(self.line(name), point)
+        return max(span[0] - far, far - span[1], 0.0) + max(off - ON_LINE, 0.0)
+
+    def covers(self, name, entry, point):
+        """Whether a dated fact or a stretch of a track holds at a point: the whole track, or its `between`."""
+        return "between" not in entry or self.beyond(name, entry["between"], point) <= SLACK
+
+    # The services on the streets
+
+    def runs(self, service):
+        """A service's runs, each as its names, its rides in order as (track, the two ends), the ends the line
+        goes on from, and its routing's day."""
+        found = []
+        for routing in service.get("routings", []):
+            for run in routing["runs"]:
+                legs = run["legs"]
+                streets = [self.tracks[leg["track"]]["street"] for leg in legs]
+                once = [street for at, street in enumerate(streets) if at == 0 or street != streets[at - 1]]
+                found.append(
+                    (
+                        [legs[0]["between"][0], *once, legs[-1]["between"][1]],
+                        [(leg["track"], tuple(leg["between"])) for leg in legs],
+                        {end["at"] for end in run.get("goes on", [])},
+                        tuple(sorted(days(routing["when"]).items())) if "when" in routing else (),
+                    )
+                )
+        rides = []
+        for part in service.get("stub", {}).get("tracks", []):
+            track = self.tracks[part["track"]]
+            first, last = part.get("between", [track["from"], track["to"]])
+            rides.append((part["track"], [first, track["street"], last]))
+        for names, legs in chained(rides):
+            # A track's end that the rails went on from is the run's where the run ends there too.
+            goes_on = {
+                end["at"]
+                for track, _ in legs
+                for end in self.tracks[track].get("goes on", [])
+                if end["at"] in (names[0], names[-1])
+            }
+            found.append((names, legs, goes_on, ()))
         return found
 
-    for (street, kinds, evidence, routes, track, layers), keys in groups.items():
-        at = {}
-        for key in keys:
-            at.setdefault(key[1], []).append(key)
-            at.setdefault(key[2], []).append(key)
-        used = set()
-        # Start at the loose ends, so a chain is walked from one end to the other; what is left is a ring.
-        for first in sorted(keys, key=lambda k: (min(len(at[k[1]]), len(at[k[2]])) != 1, k)):
-            if first in used:
+    def ride(self, name, service):
+        """Trace one service's runs, and give every block they ride its legs and the service."""
+        for names, legs, goes_on, when in self.runs(service):
+            try:
+                traced = trace(names, self.streets, self.places)
+            except ValueError as error:
+                self.fail(f"service {name}: {error}")
                 continue
-            node = first[1] if len(at[first[1]]) == 1 else first[2]
-            key, points = first, []
-            while key:
-                used.add(key)
-                leg = stretches[key]["points"] if node == key[1] else stretches[key]["points"][::-1]
-                points += leg if not points else leg[1:]
-                node = key[2] if node == key[1] else key[1]
-                onward = [k for k in at[node] if k not in used]
-                key = onward[0] if len(at[node]) == 2 and onward else None
-            cited.update(source for _, _, source in evidence if source)
-            properties = {
-                "street": street,
-                "kinds": list(kinds),
-                "layers": list(layers),
-                "evidence": [{"kind": k, "basis": b, **cited_as(s, sources)} for k, b, s in evidence],
+            whole = joined(traced)
+            for point, at in ((whole[0], names[0]), (whole[-1], names[-1])):
+                # An end the line carried on from is kept apart: it is no end of the rails, and gets no dot.
+                found = self.carried_on if at in goes_on else self.ends
+                found.setdefault(point, {"at": at, "tracks": set(), "services": set()})["services"].add(name)
+            at = 0
+            for street, _, hops in traced:
+                # The legs of this street: one, or several where the run goes from one track to the next on it.
+                here = []
+                while at < len(legs) and self.tracks[legs[at][0]]["street"] == street:
+                    here.append(legs[at])
+                    at += 1
+                for a, b, points in hops:
+                    if a == b:
+                        continue
+                    key = (street, min(a, b), max(a, b))
+                    block = self.blocks.setdefault(key, {"points": points if a < b else points[::-1], "legs": {}})
+                    leg = here[0]
+                    if len(here) > 1:
+                        leg = min(here, key=lambda leg: self.beyond(leg[0], leg[1], middle(points)))
+                    block["legs"].setdefault(leg[0], set()).add((name, when))
+
+    # What is known of a track on a block
+
+    def evidence(self, basis):
+        """A basis as the file's evidence: one entry for each source, or a single guess."""
+        found = {}
+        for claim in basis.get("claims", []):
+            record = self.claims[claim]
+            named = not basis.get("inferred") and not record.get("unnamed")
+            held = found.setdefault(record["source"], [False, []])
+            held[0] = held[0] or named
+            held[1].append(claim)
+        return [
+            {
+                "basis": "read" if named else "inferred",
+                "source": source,
+                **({"shows": self.sources[source]["temporal"]} if "temporal" in self.sources[source] else {}),
+                "claims": claims,
             }
-            if track:
-                properties["track_lines"] = [
-                    {"id": i, "name": name, "kind": k, **dates(i, street)} for i, name, k in track
-                ]
-            if routes:
-                properties["routes"] = [
-                    {"id": i, "route": no, "name": name, "date": network["routes"]["date"], **dates(i, street)}
-                    for i, no, name in routes
-                ]
-            for town, piece in towns.cut(points):
-                features.append(
-                    {
-                        "type": "Feature",
-                        "properties": {**properties, **({"town": town} if town else {})},
-                        "geometry": {"type": "LineString", "coordinates": [list(p) for p in piece]},
-                    }
-                )
-    lines = len(features)
-    # How many stretches touch each point: one means nothing drawn goes on from there.
-    touching = {}
-    for found in stretches.values():
-        for point in (found["points"][0], found["points"][-1]):
-            touching[point] = touching.get(point, 0) + 1
-    for point in sorted(set(ends) | set(carried_on)):
-        # A point where one line really ended and another carried on is a real end.
-        end = ends.get(point) or carried_on[point]
-        if point in ends:
-            properties = {"end": end["at"], "kinds": sorted(end["kinds"]), "last": touching.get(point, 0) <= 1}
-        else:
-            properties = {"end": end["at"], "kinds": sorted(end["kinds"]), "goes_on": True}
-        if end["track"]:
-            properties["track_lines"] = [{"id": i, "name": name, "kind": k} for i, name, k in sorted(end["track"])]
-        if end["routes"]:
-            properties["routes"] = [
-                {"id": i, "route": no, "name": name, "date": network["routes"]["date"]}
-                for i, no, name in sorted(end["routes"])
-            ]
-        features.append(
-            {"type": "Feature", "properties": properties, "geometry": {"type": "Point", "coordinates": list(point)}}
+            for source, (named, claims) in sorted(found.items())
+        ] or [{"basis": "guessed"}]
+
+    def service_here(self, name, when):
+        """A service on a track's rails, with the type and the one company its record gives."""
+        service = self.services[name]
+        companies = {operator["company"] for operator in service.get("operators", [])}
+        if len(companies) > 1:
+            self.fail(f"service {name}: its operators name {len(companies)} companies, and the map takes one")
+        return {
+            "id": name,
+            "type": service["type"],
+            **({"company": companies.pop()} if len(companies) == 1 else {}),
+            **({"when": dict(when)} if when else {}),
+        }
+
+    def track_here(self, name, point, services):
+        """A track on a block, as the file gives it: its evidence and its dated facts there."""
+        track = self.tracks[name]
+        basis = next(
+            (entry["basis"] for entry in track.get("stretches", []) if self.covers(name, entry, point)), track["basis"]
         )
-    drawn = {feature["properties"]["street"] for feature in features[:lines]}
-    stray = sorted(set(network["names"]["streets"]) - drawn)
-    if stray:
-        raise SystemExit(f"names: no line is drawn on {', '.join(stray)}")
-    head = {
-        "type": "FeatureCollection",
-        "about": COMBINED_ABOUT,
-        "layers": {layer: {"date": network[layer]["date"], "about": network[layer]["about"]} for layer in LAYERS},
-        "sources": {key: sources[key] for key in sorted(cited)},
-        "names": {street: names for street, names in network["names"]["streets"].items() if street in drawn},
-    }
-    text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
-    text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"
-    (HERE / "data" / "network.geojson").write_text(text)
-    return lines, len(features) - lines
+        here = {"id": name, "evidence": self.evidence(basis)}
+        use = []
+        for entry in track.get("use", []):
+            if "part" in entry or not self.covers(name, entry, point):
+                continue
+            claims = [claim for moment in entry["when"].values() for claim in moment.get("basis", {}).get("claims", [])]
+            use.append(
+                {
+                    **({"power": entry["power"]} if "power" in entry else {}),
+                    "when": days(entry["when"]),
+                    **({"claims": list(dict.fromkeys(claims))} if claims else {}),
+                }
+            )
+        if use:
+            here["use"] = use
+        if any("part" in entry and "between" not in entry for entry in track.get("use", [])):
+            here["unplaced"] = True
+        here["services"] = [self.service_here(service, when) for service, when in sorted(services)]
+        return here
+
+    def track_ends(self):
+        """Add every track's two ends, where a block of the track ends there."""
+        nodes, self.blocks_of = {}, {name: set() for name in self.tracks}
+        for block in self.blocks.values():
+            for track, services in block["legs"].items():
+                nodes.setdefault(track, set()).update((tuple(block["points"][0]), tuple(block["points"][-1])))
+                self.blocks_of[track] |= services
+        for name, track in sorted(self.tracks.items()):
+            line = self.line(name)
+            if line is None:
+                continue
+            for point, at in ((line[0], track["from"]), (line[-1], track["to"])):
+                near = min(nodes.get(name, ()), key=lambda node: metres(node, point), default=None)
+                if near is None or metres(near, point) > AT_END:
+                    # data/check_legs.py refuses a part of a track that no service rides. What is left is a run
+                    # that leaves the track short of its end, where the next street does not meet it there.
+                    print(f"track {name}: no run is drawn to its end at {at}")
+                    continue
+                # The rails went on where the track says so, and where a service that rode the track to this end did.
+                riders = {name for name, _ in self.blocks_of[name]}
+                goes_on = at in {end["at"] for end in track.get("goes on", [])} or bool(
+                    riders & self.carried_on.get(tuple(near), {"services": set()})["services"]
+                )
+                found = self.carried_on if goes_on else self.ends
+                found.setdefault(tuple(near), {"at": at, "tracks": set(), "services": set()})["tracks"].add(name)
+
+    # The file
+
+    def features(self):
+        towns = self.towns
+        # What is known on each block, as text, so that blocks on which the same is known can be told.
+        known = {}
+        for key, block in self.blocks.items():
+            at = middle(block["points"])
+            properties = {
+                "street": key[0],
+                "tracks": [self.track_here(track, at, block["legs"][track]) for track in sorted(block["legs"])],
+            }
+            known[key] = json.dumps(properties, ensure_ascii=False, sort_keys=True)
+        groups = {}
+        for key in sorted(self.blocks):
+            groups.setdefault(known[key], []).append(key)
+        features = []
+        for text, keys in sorted(groups.items(), key=lambda group: group[1]):
+            properties = json.loads(text)
+            properties = {key: properties[key] for key in ("street", "tracks")}
+            at = {}
+            for key in keys:
+                at.setdefault(key[1], []).append(key)
+                at.setdefault(key[2], []).append(key)
+            used = set()
+            # Start at the loose ends, so a chain is walked from one end to the other; what is left is a ring.
+            for first in sorted(keys, key=lambda k: (min(len(at[k[1]]), len(at[k[2]])) != 1, k)):
+                if first in used:
+                    continue
+                node = first[1] if len(at[first[1]]) == 1 else first[2]
+                key, points = first, []
+                while key:
+                    used.add(key)
+                    leg = self.blocks[key]["points"] if node == key[1] else self.blocks[key]["points"][::-1]
+                    points += leg if not points else leg[1:]
+                    node = key[2] if node == key[1] else key[1]
+                    onward = [k for k in at[node] if k not in used]
+                    key = onward[0] if len(at[node]) == 2 and onward else None
+                for town, piece in towns.cut(points):
+                    street, *rest = properties.items()
+                    features.append(
+                        {
+                            "type": "Feature",
+                            "properties": dict([street, *([("town", town)] if town else []), *rest]),
+                            "geometry": {"type": "LineString", "coordinates": [list(p) for p in piece]},
+                        }
+                    )
+        lines = len(features)
+        # How many blocks touch each point: one means nothing drawn goes on from there.
+        touching = {}
+        for block in self.blocks.values():
+            for point in (block["points"][0], block["points"][-1]):
+                touching[tuple(point)] = touching.get(tuple(point), 0) + 1
+        for point in sorted(set(self.ends) | set(self.carried_on)):
+            # A point where one line really ended and another carried on is a real end.
+            end = self.ends.get(point) or self.carried_on[point]
+            properties = {"end": end["at"]}
+            for which in ("tracks", "services"):
+                if end[which]:
+                    properties[which] = sorted(end[which])
+            properties |= {"last": touching.get(point, 0) <= 1} if point in self.ends else {"goes_on": True}
+            features.append(
+                {"type": "Feature", "properties": properties, "geometry": {"type": "Point", "coordinates": list(point)}}
+            )
+        return features, lines
+
+    def text(self):
+        """The file's text."""
+        for name, service in sorted(self.services.items()):
+            self.ride(name, service)
+        self.track_ends()
+        features, lines = self.features()
+        drawn = {feature["properties"]["street"] for feature in features[:lines]}
+        stray = sorted(set(self.settings["names"]["streets"]) - drawn)
+        if stray:
+            self.fail(f"settings.json: `names` has {', '.join(stray)}, and no line is drawn there")
+        head = {
+            "type": "FeatureCollection",
+            "about": ABOUT,
+            "names": {street: names for street, names in self.settings["names"]["streets"].items() if street in drawn},
+        }
+        text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
+        text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"
+        return text, lines, len(features) - lines
 
 
-def unsupported(routes):
-    """What is wrong with the evidence in a routes file, as a list of messages.
-
-    Every street a run rides needs evidence: a source from data/evidence/sources/ that it was read or inferred from,
-    or the plain admission that it was guessed.
-    """
-    sources = sources_by_id()
-    wrong = []
-    for route in routes["lines"]:
-        name = route.get("no") or route["name"]
-        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", route.get("id", "")):
-            wrong.append(f"{name}: needs an id of lowercase words joined by hyphens")
-        if not route.get("company"):
-            wrong.append(f"{name}: needs a `company`")
-        if re.search(
-            r"docs/|\.md|\.json|`|\b(ot|key|sp|ess)-[a-z0-9]|\b\d{1,2} [A-Z][a-z]+ \d{4}", route.get("caveat", "")
-        ):
-            wrong.append(f"{name}: `caveat` is for a visitor: no file, id or code, and dates month first")
-        ridden = {street for run in route["runs"] for street in run["streets"][1:-1]}
-        for part in [part for which in DATES for part in route.get(which, [])]:
-            if part["source"] not in sources:
-                wrong.append(f"{name}: no source {part['source']!r} in data/evidence/sources/")
-            if not re.fullmatch(r"\d{4}(-\d\d(-\d\d)?)?", part.get("date", "")):
-                wrong.append(f"{name}: {part['part']}: a date is a year, a year and month, or a day")
-            if part.get("when", WHENS[0]) not in WHENS or part.get("as", POWERS[0]) not in POWERS:
-                wrong.append(f"{name}: {part['part']}: `when` is one of {WHENS} and `as` one of {POWERS}")
-            if "from" in part and not any(
-                earlier.get("as") == part["from"] != part.get("as") and earlier["date"][:4] <= part["date"][:4]
-                for earlier in route.get("opened", [])
-            ):
-                wrong.append(f"{name}: {part['part']}: `from` needs an earlier opening of this line as {part['from']}")
-            if set(part.get("streets", [])) - ridden:
-                wrong.append(f"{name}: {part['part']}: its streets are not all streets the line rides")
-        for run in route["runs"]:
-            covered = set()
-            for entry in run["evidence"]:
-                if entry["basis"] not in BASES:
-                    wrong.append(f"{name}: basis {entry['basis']!r} is not one of {', '.join(BASES)}")
-                if (entry["basis"] == "guessed") == ("source" in entry):
-                    wrong.append(f"{name}: a guess has no source, and anything else needs one")
-                if entry.get("source", next(iter(sources))) not in sources:
-                    wrong.append(f"{name}: no source {entry['source']!r} in data/evidence/sources/")
-                stray = set(entry["streets"]) - set(run["streets"][1:-1])
-                if stray:
-                    wrong.append(f"{name}: evidence for {', '.join(sorted(stray))}, which the run does not ride")
-                covered.update(entry["streets"])
-            bare = [street for street in run["streets"][1:-1] if street not in covered]
-            if bare:
-                wrong.append(f"{name}: no evidence for {', '.join(bare)}")
-    return wrong
+def build():
+    """The file's text, how many lines and ends it holds, and what could not be traced or placed."""
+    streets = Streets(json.loads((HERE / "data" / "streets.json").read_text()))
+    network = Network(streets, json.loads((HERE / "settings.json").read_text()))
+    return (*network.text(), network.failed)
 
 
 if __name__ == "__main__":
-    streets = Streets(json.loads((HERE / "data" / "streets.json").read_text()))
-    network = json.loads((HERE / "network.json").read_text())
-    ids = [line.get("id") for layer in LAYERS for line in network[layer]["lines"]]
-    twice = sorted({i for i in ids if i and ids.count(i) > 1})
-    if twice:
-        raise SystemExit("two lines share an id: " + ", ".join(twice))
-    traced = {layer: geometry(network, layer, streets) for layer in LAYERS}
-    print("data/network.geojson: {} lines, {} ends".format(*combined(network, traced)))
-    failed = [message for layer in LAYERS for message in traced[layer][1]]
+    text, lines, ends, failed = build()
     for message in failed:
         print("NOT TRACED:", message)
     if failed:
         raise SystemExit(1)
+    if "--check" in sys.argv:
+        if OUT.read_text() != text:
+            raise SystemExit("data/network.geojson is not what the records make: run maps/network/build.py")
+        print(f"data/network.geojson is what the records make: {lines} lines, {ends} ends")
+    else:
+        OUT.write_text(text)
+        print(f"data/network.geojson: {lines} lines, {ends} ends")

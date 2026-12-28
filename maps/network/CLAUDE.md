@@ -1,31 +1,31 @@
 # The network map
 
-The old East Bay tram network as data. Everything is written by hand in one file, `network.json`, as lists of street names; the build traces those along real streets and writes geometry files. It holds two layers:
+The old East Bay tram network as a map. **The build reads the records in `data/rail/`,** traces each service along today's streets and writes one geometry file, `data/network.geojson`. `network.json` here is the network as it was first written, by hand, as lists of street names. Nothing builds from it any more: it is kept, and held to the records by a check, until the website's pages read the records for the names and dates they still take from it. So a change to the network is made in the records, and in `network.json` too while it lasts. It holds two layers:
 
 - **The routes of 1932:** all 23 of the Key System's tram routes, from Richmond to Hayward, ten of them only in part.
 - **The track of about 1916:** the tram track, the Key Route's transbay trains and the Southern Pacific's electric trains, read closely in Berkeley and Oakland. It is a first reading of the 1911, 1916 and 1927 maps.
 
-This folder draws nothing. The website's map component, `site/src/lib/map/NetworkMap.svelte`, draws the geometry files, and `/dev/maps` on the site's dev server shows both layers. The owner wants a tight, dense map of Berkeley and Oakland about 1916 for the website's front page. Both layers rest on readings and assumptions that the notes below list.
+This folder draws nothing. The website's map component, `site/src/lib/map/NetworkMap.svelte`, draws the geometry file, and `/dev/maps` on the site's dev server shows it. The owner wants a tight, dense map of Berkeley and Oakland about 1916 for the website's front page. Both layers rest on readings and assumptions that the notes below list.
 
 `docs/research/network-maps.md` has the source maps, the full 1932 route list and how a source may be used. Read it before adding a route.
 
 ## Files
 
-- `network.json` — the network, in two layers of lines written the same way. Written by hand.
+- `network.json` — the network as first written, in two layers of lines written the same way. Written by hand. The build does not read it.
     - `track` is streets that had rails, by kind, with every source that shows them. It does not say which numbered route ran where. Today it holds track about 1916 from Richmond to Hayward: Berkeley and Oakland read closely, and Richmond, East Oakland, Alameda and the line to Hayward from the small 1911 map.
     - `routes` is the numbered services of one date, each as the streets it ran along. Today it holds the Key System's tram routes of 5 December 1932.
-- `sources.py` — reads the sources `network.json` cites, by id, for `build.py` and `check_dates.py`. The sources themselves are in `data/evidence/sources/`, one file each, and `data/schemas/source.schema.json` says what one holds. A new source is a new file there.
+- `settings.json` — what the build needs that is no record of the network, written by hand: `places`, `also called` and `names`, which "How a route is written" and "Old street names" describe. `fetch.py`, `data/check_legs.py` and `scripts/search_sources.py` read it too.
+- `sources.py` — reads the sources `network.json` cites, by id, for `check_dates.py`. The sources themselves are in `data/evidence/sources/`, one file each, and `data/schemas/source.schema.json` says what one holds. A new source is a new file there.
 - `labels.json`, `labels-1916.json` — a framing of each layer for the website's map, the routes of 1932 and the track of about 1916: the `frame` of the world it shows, its `width`, the lettering and the title plate. Written by hand. `site/src/lib/map/types.ts` has their shape, as `Picture`.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `suspects-accepted.json` — the shape faults in `data/network.geojson` that are known and let stand, each with a reason. Written by hand. "Shape faults" below.
 - `check_dates.py` — checks every opening and closing date of `network.json` against the claim it rests on. Standard library only. "Dates against the research" below.
 - `check_moved.py`, `remade.json` — the check fails when a line here and the records in `data/rail/` differ in streets or dates, and the file lists which tracks there each line of the track layer was remade as. **So a change to a line's streets, dates or ends in `network.json` has to be made in `data/rail/` too,** in its tracks and, where it has one, its service; a new line needs its tracks and a row in `remade.json`. `data/CLAUDE.md` says what is there. `scripts/lint.sh` runs it.
-- `from_records.py`, `compare_records.py` — a proof that the network can be made from the records in `data/rail/`, and the measure of how far it is from this file. Nothing runs either. "The network from the records" below.
 - `data/streets.json`, `data/water.json`, `data/towns.json` — built by `fetch.py`: the streets the lines are traced along, the water, and today's limits of the 11 cities the network ran in, from the Census Bureau's file of places. `TOWNS` in `fetch.py` lists the cities. Never edit them by hand.
-- `build.py` — traces every route along the streets and writes the geometry files. Standard library only.
-- `data/network.geojson`, `data/routes.geojson`, `data/track-1916.geojson` — the geometry files, built by `build.py`: the layers joined, and one for each layer. Never edit them by hand. `docs/history-pages.md` plans for the website's map, street lookup and year slider to read them, so their shape is a contract: change it with care.
+- `build.py` — traces every service of `data/rail/` along the streets and writes the geometry file. Standard library only. "The build" below.
+- `data/network.geojson` — the geometry file, built by `build.py`. Never edit it by hand. `data/schemas/network-map.schema.json` gives its shape, and the website's map, street lookup and pages and `maps/buses/` read it, so its shape is a contract: change the schema first, with care.
 
-After changing `network.json`, run `python3 fetch.py` if a run names a street it did not name before, then `build.py`, then look at the map on `/dev/maps` in the site's dev server and commit everything. No check rebuilds the geometry files. So a stale one is not caught: rebuilding is on whoever makes the change. The build also checks the evidence of every line.
+After changing a track or a service in `data/rail/`, run `python3 build.py`, then look at the map on `/dev/maps` in the site's dev server and commit the file with the change. `scripts/lint.sh` runs `build.py --check`, which refuses a push where the file is not what the records make. Run `python3 fetch.py` first if the build says a street is missing.
 
 ## How a route is written
 
@@ -38,8 +38,8 @@ A route has a `kind` (`tram`, `key` for a Key Route train or `sp` for a Southern
     - **Retired:** `ot-alameda`, parted on 27 December 2026 into `ot-santa-clara` and `ot-san-jose`, which have dates of their own. Never give it to another line.
 - **`company`** is who ran the line, in words a page can show, and the build refuses a line without it. A route of 1932 has `Key System`. A track line has the company its id is named after, as of the 1911 map: `Oakland Traction`, `East Shore and Suburban`, `Key Route` or `Southern Pacific`. The first three merged into the San Francisco-Oakland Terminal Railways on 21 March 1912, by the El Cerrito chronology in `docs/research/line-dates-evidence.md`, so by the track layer's date of about 1916 that was the company's name; the field keeps the older one, which says which system a line came from. A line some other company built or ran first, such as the Oakland Railroad's on Telegraph Avenue, still has `Oakland Traction`.
 - **Names are today's, as the Census spells them:** `Martin Luther King Jr Way`, not the Grove Street of 1932. What a street was called then is in `names`, below. The build finds where two streets meet, and when two street names meet in more than one place it takes the shortest run.
-- **A first or last name may be a place** from `places`, a point given as longitude and latitude, where no cross street marks the spot.
-- **`also called`** gathers a street the Census files under several names. The Census files some stretches without the last word, as `Grand` for `Grand Ave`. `fetch.py` takes those by itself only while no other street here shares the short name, so when you add `Grand St`, list `Grand` under `Grand Ave` here. If `data/routes.geojson` changes after a fetch though you did not touch its lines, this is the likely cause.
+- **A first or last name may be a place** from `places` in `settings.json`, a point given as longitude and latitude, where no cross street marks the spot.
+- **`also called`**, in `settings.json`, gathers a street the Census files under several names. The Census files some stretches without the last word, as `Grand` for `Grand Ave`. `fetch.py` takes those by itself only while no other street here shares the short name, so when you add `Grand St`, list `Grand` under `Grand Ave` here. If `data/network.geojson` changes after a fetch though you did not touch a record, this is the likely cause.
 - **`goes on at`** lists the ends of a route that are not real ends, because the route carries on off the map or along a part not yet drawn. Those ends get no dot.
 - **`drawn`** is `all` or `part`, in the `routes` layer only, and `note` says what is missing or could not be made out.
 - **`caveat`** is the same for a visitor, where `note` is for a researcher: one to three plain sentences on what of the route is not drawn and what is uncertain about where it ran. The route pages session asked for it on 27 December 2026 and shows it on a route's page. Thirteen routes have one, and 21 lines of the track layer. Write dates month first, streets by today's name with the old one where it helps, and "tram". Name no file, id or source id, and say which list or map is meant. Leave it out where a visitor needs to know nothing. When a `note` changes, look at the `caveat` too. The build refuses one that names a file or an id, or writes a date day first.
@@ -72,19 +72,20 @@ The website's code has a finder of shape faults in `data/network.geojson`, in `s
 - **It began with ten steps,** and all ten were looked at on 27 December 2026: three were mended in `build.py`, one went when the lines at the Shattuck Avenue station block were put on their own sides, and six stand. A seventh, on 20th Street at the freeway, came with the 18th Street line's streets. Each entry left says what the cause is and why it stands: mostly that the street itself shifts or winds there, in the Census's own line. Mend a fault in preference to listing it, and never list one with a reason that only says it was not looked at.
 - **To look at one,** find the Census's stretches of the street near the place in `data/streets.json`, with which of them `one_roadway` keeps and which points `one_junction` joins, and draw them beside the built line. Change one thing in `build.py`, rebuild, and then measure how far every line of the new `data/network.geojson` lies from the old one, street by street, before believing the fault count: a change to how roadways are chosen moves lines kilometres away.
 
-## The network from the records
+## The build
 
-`from_records.py` makes the content of `network.json` from the records in `data/rail/` and `data/evidence/`, in the shape `build.py` takes. It is a proof for the move to `data/rail/`, and **nothing runs it:** not the build, not the lint, not the site. The build still reads `network.json`.
+`build.py` makes `data/network.geojson` from the records, and its header says how. What it cannot hold right is printed, and anything it cannot trace stops it.
 
-- **It takes from `network.json` only what is no network data:** `about`, `places`, `also called`, `names`, each layer's `about` and `geometry`, and the track layer's `date`, which no record holds. The labels files are not its concern.
-- **What the records do not hold it leaves out,** with no default. Its header says which fields those are and how each of the others is made.
-- **To measure it,** run `python3 compare_records.py <folder>` with a folder outside the repo. It compares the adapter's network with `network.json` field by field, traces it with `build.py` into the folder, compares the three geometry files with the committed ones, and writes every difference to `differences.json` there. It writes nothing into the repo.
-- **The records name cross streets that `data/streets.json` lacks,** and `build.py` cannot trace a run that ends at one. So for a full measure give a street file that has them as a second argument: the committed one with those streets added from a `fetch.py` run in another folder. The script's header says how the comparison then goes.
-- **Delete both scripts with `network.json`,** or when the build reads the records itself.
+- **A service's run is traced as one line,** from street to street, so that a corner is where the whole run is shortest. A track is traced alone too, from end to end, only to find how far along it each cross street of a `between` lies.
+- **Only what a service rides is drawn.** A stretch needs a service, by the schema, so a part of a track that no leg and no stub covers is left off the map, and the build prints each track's end that no service is drawn to. Give the part a service: a leg, or a stub's track with its `between`.
+- **A stretch is cut wherever what is known changes:** at a track's end, at a cross street that a `use`, a `stretches` entry, a leg or a stub names in a `between`, and at a town limit. A dated fact still told in words, as a `part`, is on no stretch: the track is marked `unplaced` wherever it lies.
+- **A track's end is marked `goes_on`** where its own `goes on` says so, and where a service that rode it to that end has a run that goes on from there.
+- **`fetch.py` takes every street the records name,** the cross streets of every `between` too, so `data/streets.json` changes when a record names a new one. A new cross street can move a line a few metres: of the two roadways of a divided street the build keeps the one more streets cross. In December 2026 eight new cross streets moved about 900 m each of Market Street and Martin Luther King Jr Way 8 m to the side.
+- **A street name in two cities is told apart by which stretch makes a run shortest,** and a track's `town` is only checked: the build stops where a track that has one is traced in another city.
 
 ## Old street names
 
-`names` in `network.json` gives, for a street written here under today's name, what it was called while trams or trains ran on it. It came from `docs/research/street-names.md` on 27 December 2026.
+`names` in `settings.json` gives, for a street written here under today's name, what it was called while trams or trains ran on it. It came from `docs/research/street-names.md` on 27 December 2026.
 
 - **One entry for each old name on each stretch:** `name`, `town`, `where` in words, `until`, `source` and `strength`. `until` is read with `when`, as a line's dates are. An entry without `until` means the date was not found.
 - **`where` is words, not geometry.** Grove Street was the whole of today's Martin Luther King Jr Way, but Main Street was only Albany's part of Solano Avenue. Nothing ties an old name to a stretch of the geometry, so a page that shows one has to show `where` with it.
@@ -92,18 +93,15 @@ The website's code has a finder of shape faults in `data/network.geojson`, in `s
 - **`source` is in the research file's short names,** such as `D1926` for a city directory, not ids of the sources in `data/evidence/sources/`.
 - **The build copies the entries into `data/network.geojson`,** under `names` at the top, and stops if one is for a street no line is drawn on.
 
-## The geometry files
+## The geometry file
 
-Each is GeoJSON, with longitude and latitude from the Census street data.
+`data/network.geojson` is GeoJSON, with longitude and latitude from the Census street data. **`data/schemas/network-map.schema.json` describes every field, and nowhere else does:** read it there. Each stretch of street appears once however many services rode it. What the schema cannot say:
 
-**`data/network.geojson` is the one to build on.** It joins the layers street by street, so each stretch of street appears once however many lines and routes ran along it.
-
-- **A line** is a stretch of one street on which the same things are known from end to end. Its properties are `street` (today's name), `kinds` (every kind of line that ran there), `layers` (which layers of `network.json` claim it: `track`, `routes` or both), `track_lines` (the track layer's lines on it, each with its `id`, `name` and `kind`), `evidence` (every claim that something ran there: the `kind`, the `basis`, and unless guessed the `source` and `shows`, the date of the network that source depicts) and `routes` (the numbered routes that used it, each with its `id` and the `date` it is true for).
-- **A line lies in one town.** `town` is the city whose limits of today hold it, of the 11 in `data/towns.json`, and a line is cut where it crosses a limit, so a street is several lines where it runs through several cities. A line outside all of them, as in Kensington or Ashland, has no `town`. `docs/history-pages.md` plans the website's city pages on this. A piece under 100 m with more of the line on both sides is counted with the piece before it: San Pablo Avenue, Moraga Avenue and East 14th Street each run along a limit for a way, and would otherwise be cut wherever the two drawings cross. `SLIVER` in `build.py` is that length. So a street along a limit is given to one city or the other, piece by piece, and its length in each is not exact.
-- **To show a date,** filter on `shows` and on a route's `date`: those say when a source shows something there. A track line or a route on a stretch also has `opened` and `closed` where a date is known for the whole street, as about half the lines do. The rest of the dates are for parts of streets and are only in `network.json`, so the file cannot yet draw the network of a given year.
-- **`names`,** at the top, is the old street names, by today's name.
-- **A point with `goes_on`** marks an end of a run that is no end of the rails: one the line's `goes on at` lists, where it carried on off the map, onto its own right of way or along a part not drawn. It has `end`, `kinds`, `track_lines` and `routes` as any point, and no `last`. Never draw a dot on one. The map-component session asked for them on 27 December 2026, so that a line ending with no point at all is a fault a program can find. The layer files do not have them.
-- **A point** is where a line of track or a route really ended, as in the layer files. `end` is the cross street or place, `kinds` what ended there, `track_lines` the track lines and `routes` the numbered routes that ended there. `last` is true where nothing drawn goes on from the point, and false where one line ends on a street that others still run along, as a route does at a downtown terminus. Draw a dot only where `last` is true to mark the ends of the rails.
+- **The file holds ids and where things are, and nothing in words.** A reader takes a service's name, kind and company, a track's name, and a source's title from the records, by id.
+- **A line lies in one town.** `town` is the city whose limits of today hold it, of the 11 in `data/towns.json`, and a line is cut where it crosses a limit, so a street is several lines where it runs through several cities. A line outside all of them, as in Kensington or Ashland, has no `town`. A piece under 100 m with more of the line on both sides is counted with the piece before it: San Pablo Avenue, Moraga Avenue and East 14th Street each run along a limit for a way, and would otherwise be cut wherever the two drawings cross. `SLIVER` in `build.py` is that length. So a street along a limit is given to one city or the other, piece by piece, and its length in each is not exact.
+- **Which service rode which track is not in the file.** Where two companies' rails share a street a stretch lists both tracks and every service: a service rode the track its legs or its stub name, in its record.
+- **To show a date,** a track's `use` on a stretch gives the days cars ran there, and its evidence's `shows` the date of the network a source shows. A day still told in words is not there: `unplaced` says the track has one.
+- **Draw a dot only where `last` is true,** to mark the ends of the rails, and never on a point with `goes_on`.
 - **A divided street is traced along one roadway.** The Census draws a street with a median as two roadways, and two lines on it used to land on different roadways and come out as two lines side by side: about 35 km of the file was doubled this way. `one_roadway` in `build.py` now leaves the second roadway out before anything is traced. Of each pair it keeps the roadway that meets more of the other streets named here, or the longer. `TWIN_FROM`, `TWIN_TO` and `TWIN_SHARE` at the top of `build.py` say what counts as a pair. About 170 m of Adeline Street is still doubled. If a line comes out twice on a street, or a run that used to trace stops with two streets that do not meet, look here first.
     - **A short roadway is put back when leaving it out cut the street in two,** and its twin is left out instead. The twin was then no roadway of the street's but a slip beside it, as on Bancroft Avenue in East Oakland at 37.7658 north and 122.1771 west, or the short side of a wide junction, as where Adeline Street crosses Stanford Avenue. `SLIP` is the longest run of stretches this is done for, 200 m. It is not done for a whole roadway: choosing every roadway by which leaves the street in fewer pieces was tried, and moved a dozen streets to their other roadway, one of them far enough that the Southern Pacific's California Street line no longer traced.
     - **Where the kept roadway changes sides, the two are joined.** A junction of the roadway left out that a kept stretch still comes to is joined to the nearest junction of the roadway kept beside it, if that is within `TWIN_TO`, a roadway's width. Before, the line ran on to the hanging junction, stepped across by a straight link and came back, which drew as a knot on Shattuck Avenue south of University Avenue and a step on Stanford Avenue at Adeline Street. Only the roadway kept beside the one left out is tried, not any piece of the street that comes near: near Bancroft Avenue's slip that sent the line 50 m off.
@@ -116,27 +114,21 @@ Each is GeoJSON, with longitude and latitude from the Census street data.
 - **A gap in one street counts as a tenth longer than it is,** when the build bridges it with a straight link. So a run that could as well go by a street drawn there takes the street: route 3 used to leave San Pablo Avenue for Martin Luther King Jr Way by such a link, 116 m of it along San Pablo Avenue itself.
 - **Two streets that do not meet are joined across the gap,** if they come within `NEAR` of each other. The Southern Pacific's California Street line is one, joined to Stanford Avenue across about 150 m: it stops tracing if Stanford Avenue is drawn along its other roadway. Which of several near places the build picks is not stable, and a change elsewhere can move it. Where it matters, name the street between them in the run and mark it `guessed`, as the Southern Pacific's Shattuck Avenue line does with Rose Street between Shattuck Avenue and Henry Street.
 
-**The two layer files** came first and other work reads them: the website's map component draws them, and `maps/buses/` is planned to match bus routes against them. They repeat a street once for each line or route that ran along it.
-
-- **A line** in a layer file is one street that one route or line ran along. Its properties are `id`, `route` (the number, or the name where there is none), `name`, `kind`, `street` (today's name), `evidence` (the entries that cover this street, each a `basis` and, unless guessed, a `source`) and the line's `opened` and `closed` lists, whole.
-- **A point** marks an end of a run where the line really ended. Its `end` property is the cross street or place. An end listed in `goes on at` gets no point.
-- **At the top,** beside `features`: `about`, the `date` of the routes file, and `sources`, a copy of the sources in `data/evidence/sources/` that the file cites, so the file can be read on its own.
-
-One line of the file is one feature, so a change to a route shows as a small diff.
+One line of the file is one feature, so a change to a record shows as a small diff.
 
 ## Evidence
 
-Every street a run rides must have evidence, and the build refuses a file where one has none. An entry of a run's `evidence` list covers the `streets` it names, and has a `basis`:
+What rails in a street rest on is the track's `basis` in `data/rail/tracks/`, or the entry of its `stretches` that covers the place, and the build works the word out from the claims, as `data/CLAUDE.md` says:
 
-- **`read`** — the `source` names the street, in words or as a label on the line.
-- **`inferred`** — the `source` shows a line there without naming the street, and the street was chosen as the one that fits.
-- **`guessed`** — no source shows this stretch. It joins two known stretches, and has no `source`.
+- **`read`** — a claim's source names the street, in words or as a label on the line.
+- **`inferred`** — the source shows a line there without naming the street, and the street was chosen as the one that fits.
+- **`guessed`** — no source shows this stretch. It joins two known stretches, and has no claim.
 
-A street may have more than one entry, when two sources bear on it. The date a source shows is its `temporal`, in its own file, not repeated on each entry. So a stretch in the `track` layer whose only evidence is the 1911 or 1927 map, or the 1932 list, is an assumption about 1916: the layer's `about` says so.
+The date a source shows is its `temporal`, in its own file, which the build copies to `shows`. A run's `evidence` in `network.json` says the same in the old way, and `check_moved.py` does not compare the two.
 
 When adding a stretch, be strict about `read`: a street picked because a line on a small scan lies about there is `inferred`.
 
-The build stops and says which run failed when two streets do not meet or a street's pieces do not join. The usual causes are a street the Census files under a second name, or a square or a freeway crossing where the street has no name. Two settings at the top of `build.py` bridge short gaps.
+The build stops and says which service or track failed when two streets do not meet or a street's pieces do not join. The usual causes are a street the Census files under a second name, or a square or a freeway crossing where the street has no name. Two settings at the top of `build.py` bridge short gaps.
 
 ## The track of about 1916
 

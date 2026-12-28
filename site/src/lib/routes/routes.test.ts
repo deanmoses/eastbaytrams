@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { strands } from '../map/drawing.ts';
-import type { Network } from '../map/types.ts';
+import { networkOf } from '../map/network.ts';
+import { readMap, readRecords } from '../rail/read-records.ts';
+import { companyOf } from '../rail/records.ts';
 import { inMiles, inWords, routePages, spelledOut, wasCalled } from './routes.ts';
 import { readSources } from './read-sources.ts';
 import type { Overlaps, RouteContents, RouteList } from './types.ts';
@@ -15,11 +17,13 @@ const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, re
 
 const contents = read('data/routes.json') as RouteContents;
 const list = read('maps/network/network.json') as RouteList;
-const network = read('maps/network/data/network.geojson') as Network;
+const file = readMap();
+const records = readRecords();
+const network = networkOf(file, records.services);
 const overlaps = read('maps/buses/overlaps.json') as Overlaps;
 const sources = readSources();
 
-const pages = routePages(contents, list, network, overlaps, sources);
+const pages = routePages(contents, list, network, file.names ?? {}, records, overlaps, sources);
 const page = (route: string) => {
     const found = pages.find((candidate) => candidate.route === route);
     assert.ok(found, `no page for route ${route}`);
@@ -29,6 +33,20 @@ const page = (route: string) => {
 // Routes the list names but gives no streets for, so nothing of them is drawn. Take a route out when
 // maps/network/ draws it.
 const NOT_DRAWN: string[] = [];
+
+test('every service whose record has a page has one, and no other does', () => {
+    assert.deepEqual(
+        pages.map((candidate) => candidate.id).toSorted(),
+        records.services
+            .filter((service) => service.page !== undefined)
+            .map((service) => service.id)
+            .toSorted(),
+    );
+    const short = { routes: contents.routes.slice(1) };
+    assert.throws(() => routePages(short, list, network, {}, records, overlaps, sources), /no entry for/v);
+    const long = { routes: [...contents.routes, { id: 'ot-telegraph', slug: 'telegraph', title: 'Telegraph' }] };
+    assert.throws(() => routePages(long, list, network, {}, records, overlaps, sources), /an entry too many/v);
+});
 
 test('every route of the list has one page, at an address of its own', () => {
     assert.deepEqual(
@@ -203,7 +221,7 @@ test('an old street name of a town the route did not reach is left out', () => {
     assert.ok(names.every((name) => !name.startsWith('Hayward Avenue')));
 });
 
-test('a line of track that no route of 1932 ran on has a page of its own', () => {
+test('a tram service that no route of 1932 ran on has a page of its own', () => {
     const terrace = pages.find((candidate) => candidate.id === 'ot-broadway-terrace');
     assert.equal(terrace?.kind, 'line');
     assert.equal(terrace.heading, 'The Broadway Terrace line');
@@ -218,14 +236,14 @@ test('a line of track that no route of 1932 ran on has a page of its own', () =>
     );
     // No route ran along it, so no street of it is shared.
     assert.ok(terrace.streets.some((street) => street.name === 'Broadway Terrace' && street.shared.length === 0));
-    // A line the routes ran all of has none: its dates are told on the route's page.
+    // A grouping of streets that was only a way to read a map is no service, and has none.
     assert.equal(
         pages.some((candidate) => candidate.id === 'ot-telegraph'),
         false,
     );
 });
 
-test('a line of track and a route that ran on part of it name each other', () => {
+test('a tram line with no number and a route that ran on part of it name each other', () => {
     const washington = pages.find((candidate) => candidate.id === 'ot-washington');
     assert.equal(
         washington?.met.some((other) => other.route === '3' && other.how === 'shared'),
@@ -244,22 +262,34 @@ test('an old street name says where it applied, unless the data does not state i
     );
 });
 
-test('every train line of the track layer has a page of its own, named with its company', () => {
-    const trains = list.track.lines.filter((listed) => listed.kind !== 'tram');
+test('every train service has a page of its own, named with its company', () => {
+    const trains = records.services.filter((service) => service.type === 'train');
+    assert.ok(trains.length > 0);
     assert.deepEqual(
-        pages.filter((candidate) => candidate.kind === 'train').map((candidate) => candidate.id),
-        trains.map((listed) => listed.id),
+        pages
+            .filter((candidate) => candidate.kind === 'train')
+            .map((candidate) => candidate.id)
+            .toSorted(),
+        trains.map((service) => service.id).toSorted(),
     );
-    for (const listed of trains) {
-        const train = pages.find((candidate) => candidate.id === listed.id);
+    const listed = new Map(list.track.lines.map((line) => [line.id, line]));
+    for (const service of trains) {
+        const train = pages.find((candidate) => candidate.id === service.id);
+        const company = companyOf(records, service);
         assert.ok(train);
-        assert.equal(train.operator, listed.company);
-        assert.ok(train.heading.startsWith(`The ${listed.company}\u{2019}s `), train.heading);
-        assert.ok(train.slug.startsWith(listed.company === 'Key Route' ? 'key-route-' : 'southern-pacific-'));
-        assert.deepEqual(train.lit, { track: [listed.id] });
+        assert.ok(company === 'Key Route' || company === 'Southern Pacific', `${service.id}: ${company}`);
+        assert.equal(train.operator, company);
+        assert.ok(train.heading.startsWith(`The ${company}\u{2019}s `), train.heading);
+        assert.ok(train.slug.startsWith(company === 'Key Route' ? 'key-route-' : 'southern-pacific-'));
+        assert.deepEqual(train.lit, { ids: [service.id] });
         // The data's own words on what is not certain, and nothing where it has none.
-        assert.equal(train.caveat, listed.caveat);
+        assert.equal(train.caveat, listed.get(service.id)?.caveat);
     }
+});
+
+test('a page cites what shows its service on its streets, though the rails rest on another source', () => {
+    // No track of route 18 rests on the list of 1932, and the route itself is read from it.
+    assert.ok(page('18').sources.some((source) => source.id === 'tundria-1932'));
 });
 
 test('a train line comes out as the files have it', () => {

@@ -174,7 +174,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         );
     });
 
-    const found = $derived(spot === undefined ? [] : told(linesNear(data.network, spot.at)));
+    const found = $derived(spot === undefined ? [] : told(linesNear(data.network, spot.at, data.called)));
     const near = $derived(within(found));
     const inWalk = $derived(near.filter((line) => line.metres <= WALK));
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
@@ -430,7 +430,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                         </tr>
                     </thead>
                     <tbody>
-                        {#each rows as { line, page } (`${line.layer} ${line.id}`)}
+                        {#each rows as { line, page } (line.id)}
                             <tr>
                                 <th scope="row">
                                     {#if page}

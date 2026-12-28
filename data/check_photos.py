@@ -70,8 +70,7 @@ WEST, SOUTH, EAST, NORTH = -122.45, 37.55, -121.95, 38.05
 def faults() -> list[str]:
     """Everything wrong with the photographs, one line each."""
     photos = json.loads((HERE / "photos.json").read_text())["photos"]
-    network = json.loads((HERE / "../maps/network/network.json").read_text())
-    lines = {line["id"] for layer in ("track", "routes") for line in network[layer]["lines"]}
+    lines = {path.stem for path in (RAIL / "services").glob("*.json")}
     towns = {city["name"] for city in json.loads((HERE / "cities.json").read_text())["cities"]}
     streets = {}
     for stretch in json.loads((HERE / "../maps/network/data/network.geojson").read_text())["features"]:
@@ -161,7 +160,7 @@ def faults() -> list[str]:
                     fault(f"its point {place['point']} is not in the East Bay")
         for line in photo.get("lines", []):
             if line not in lines:
-                fault(f"its line `{line}` is not in maps/network/network.json")
+                fault(f"its line `{line}` is no service in data/rail/services/")
         if photo.get("lines") and place.get("sure") not in ("corner", "street"):
             fault("names lines, and its place is not known to the street")
         if photo.get("lines") and image and "cars" not in photo:

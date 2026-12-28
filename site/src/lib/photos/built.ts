@@ -7,59 +7,25 @@ import contents from '#data/routes.json';
 import fleets from '#data/systems.json';
 import { photosBy, photosIn, photosOf } from '#lib/photos/photos.ts';
 import type { Photo, Ran } from '#lib/photos/types.ts';
+import { records } from '#lib/rail/built.ts';
+import { plain, spanOf } from '#lib/rail/records.ts';
+import type { Company, Service } from '#lib/rail/records.ts';
 import type { SystemPage } from '#lib/systems/types.ts';
 
-interface Moment {
-    date: string;
-}
-interface ServiceRecord {
-    id: string;
-    type: string;
-    when?: { from?: Moment; to?: Moment };
-    operators?: { company: string }[];
-    /** Where the service is known only from its rails: the tracks, whose days stand in for its own. */
-    stub?: { tracks: { track: string; between?: string[] }[] };
-}
-interface TrackRecord {
-    id: string;
-    use?: { between?: string[]; part?: string; when: { from?: Moment; to?: Moment } }[];
-}
-interface CompanyRecord {
-    id: string;
-    name: string;
-    names?: { name: string }[];
-    successor?: { company: string };
-}
-
-const services: Record<string, ServiceRecord> = import.meta.glob('#data/rail/services/*.json', {
-    eager: true,
-    import: 'default',
-});
-const tracks: Record<string, TrackRecord> = import.meta.glob('#data/rail/tracks/*.json', {
-    eager: true,
-    import: 'default',
-});
-const companies: Record<string, CompanyRecord> = import.meta.glob('#data/rail/companies/*.json', {
-    eager: true,
-    import: 'default',
-});
+const { services, tracks, companies } = records;
 
 /** A company with those it grew out of and into: a car of any of them may be on a service of any other. */
 function kin(company: string): string[] {
-    const all = Object.values(companies);
     const found = new Set([company]);
     for (let size = 0; size !== found.size;) {
         size = found.size;
-        for (const one of all) {
+        for (const one of companies) {
             if (one.successor !== undefined && found.has(one.id)) found.add(one.successor.company);
             if (one.successor !== undefined && found.has(one.successor.company)) found.add(one.id);
         }
     }
     return [...found];
 }
-
-/** A date without the `about`, `by` or `after` before it, to put dates in order. */
-const plain = (date: string): string => date.slice(date.lastIndexOf(' ') + 1);
 
 /** Whether two pairs of cross streets are the same two, in either order. */
 const same = (a: string[], b: string[]): boolean => a.length === b.length && a.every((end) => b.includes(end));
@@ -69,21 +35,21 @@ const same = (a: string[], b: string[]): boolean => a.length === b.length && a.e
  * it is known on only between two streets, the days of the whole track and of that same stretch count, and no
  * other stretch's, nor a part told only in words.
  */
-function railDays(service: ServiceRecord): { from: string | undefined; to: string | undefined } {
+function railDays(service: Service): { from: string | undefined; to: string | undefined } {
     const spans = (service.stub?.tracks ?? []).flatMap((known) =>
-        (Object.values(tracks).find((track) => track.id === known.track)?.use ?? [])
+        (tracks.find((track) => track.id === known.track)?.use ?? [])
             .filter((entry) =>
                 entry.between === undefined
                     ? entry.part === undefined || known.between === undefined
                     : same(entry.between, known.between ?? []),
             )
-            .map((entry) => entry.when),
+            .map((entry) => spanOf(entry.when)),
     );
     const by = (a: string, b: string): number => plain(a).localeCompare(plain(b));
     return {
-        from: spans.flatMap((span) => (span.from === undefined ? [] : [span.from.date])).toSorted(by)[0],
+        from: spans.flatMap((span) => span.from ?? []).toSorted(by)[0],
         to: spans
-            .flatMap((span) => (span.to === undefined ? [] : [span.to.date]))
+            .flatMap((span) => span.to ?? [])
             .toSorted(by)
             .at(-1),
     };
@@ -91,12 +57,13 @@ function railDays(service: ServiceRecord): { from: string | undefined; to: strin
 
 /** What picking photographs needs of a service. One with no record yet is taken as a tram that always ran. */
 function ran(id: string): Ran {
-    const service = Object.values(services).find((one) => one.id === id);
+    const service = services.find((one) => one.id === id);
+    const life = spanOf(service?.when);
     return {
         id,
         type: service?.type ?? 'tram',
-        from: service?.when?.from?.date ?? (service === undefined ? undefined : railDays(service).from),
-        to: service?.when?.to?.date ?? (service === undefined ? undefined : railDays(service).to),
+        from: life.from ?? (service === undefined ? undefined : railDays(service).from),
+        to: life.to ?? (service === undefined ? undefined : railDays(service).to),
         companies: (service?.operators ?? []).flatMap((operator) => kin(operator.company)),
     };
 }
@@ -121,10 +88,7 @@ const written = (dated: { date: string; when?: string } | undefined): string | u
 export function photographsBy(system: SystemPage): Photo[] {
     const entry = fleets.systems.find((one) => one.slug === system.slug);
     const dates = (entry?.dates ?? []).toSorted((a, b) => a.date.localeCompare(b.date));
-    const called = (company: CompanyRecord): string[] => [
-        company.name,
-        ...(company.names ?? []).map((one) => one.name),
-    ];
+    const called = (company: Company): string[] => [company.name, ...(company.names ?? []).map((one) => one.name)];
     return photosBy(
         file,
         {
@@ -132,7 +96,7 @@ export function photographsBy(system: SystemPage): Photo[] {
             types: [...new Set(system.lines.map((line) => (line.kind === 'tram' ? 'tram' : 'train')))],
             from: written(dates[0]),
             to: written(dates.at(-1)),
-            companies: Object.values(companies)
+            companies: companies
                 .filter((company) => called(company).some((name) => system.companies.includes(name)))
                 .map((company) => company.id),
         },

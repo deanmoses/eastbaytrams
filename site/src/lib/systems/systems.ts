@@ -3,6 +3,8 @@
 import type { Cited } from '../cities/types.ts';
 import { isLine } from '../map/drawing.ts';
 import type { Kind, Line, Network } from '../map/types.ts';
+import { calledOf, companyOf, kindOf, sourcesOf } from '../rail/records.ts';
+import type { Records } from '../rail/records.ts';
 import { frameOf, inWords, labelsOf, lengthOf } from '../routes/routes.ts';
 import type { ListedRoute, RouteList, RoutePage, Sources } from '../routes/types.ts';
 import type { SystemCity, SystemContents, SystemLine, SystemPage } from './types.ts';
@@ -12,29 +14,31 @@ const PLAIN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/v;
 // A map wider than this, in degrees of longitude, is too far out for street names: it gets the towns' names alone.
 const NAMED_WITHIN = 0.12;
 
-// The company a line of the track layer is named after, as in `Key Route: Berkeley line`.
-const OF_COMPANY = /^[^:]+: /v;
+/** A service with the name a page gives the company that ran it. */
+interface Owned {
+    id: string;
+    kind: Kind;
+    company: string;
+}
 
-/** Fails when the systems file and the network file disagree about the companies, or two systems share an address. */
-function checked(contents: SystemContents, listed: ListedRoute[]): void {
+/** Fails when the systems file and the records disagree about the companies, or two systems share an address. */
+function checked(contents: SystemContents, owned: Owned[]): void {
     const slugs = contents.systems.map((system) => system.slug);
     const odd = slugs.find((slug, index) => slugs.indexOf(slug) !== index || !PLAIN.test(slug));
     if (odd !== undefined) throw new Error(`data/systems.json has an address twice, or one that is not plain: ${odd}.`);
     const claimed = contents.systems.flatMap((system) => system.companies);
     const twice = claimed.find((company, index) => claimed.indexOf(company) !== index);
     if (twice !== undefined) throw new Error(`data/systems.json puts the company ${twice} in two systems.`);
-    const companies = new Set(listed.map((line) => line.company));
-    const lost = listed.find((line) => !claimed.includes(line.company));
+    const companies = new Set(owned.map((service) => service.company));
+    const lost = owned.find((service) => !claimed.includes(service.company));
     if (lost !== undefined)
         throw new Error(
-            `maps/network/network.json gives ${lost.id} the company ${lost.company}, which no system of ` +
+            `data/rail/services/${lost.id}.json was run by ${lost.company}, which no system of ` +
                 `data/systems.json covers.`,
         );
     const stale = claimed.find((company) => !companies.has(company));
     if (stale !== undefined)
-        throw new Error(
-            `data/systems.json names the company ${stale}, which no line of maps/network/network.json has.`,
-        );
+        throw new Error(`data/systems.json names the company ${stale}, which ran no service of data/rail/services/.`);
     const nowhere = contents.systems.find((system) => system.into !== undefined && !slugs.includes(system.into));
     if (nowhere !== undefined)
         throw new Error(
@@ -44,11 +48,8 @@ function checked(contents: SystemContents, listed: ListedRoute[]): void {
 
 const total = (lines: Line[]): number => Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0));
 
-/** The ids of every route and track line on a stretch of street. */
-const idsOn = (line: Line): string[] => [
-    ...(line.properties.routes ?? []).map((use) => use.id),
-    ...(line.properties.track_lines ?? []).map((use) => use.id),
-];
+/** The ids of every service on a stretch of street, each once. */
+const idsOn = (line: Line): string[] => [...new Set(line.properties.services.map((use) => use.id))];
 
 /** The year of the earliest or the latest of a line's openings or closings. */
 function yearOf(dates: ListedRoute['opened'], which: 'first' | 'last'): string | undefined {
@@ -58,57 +59,69 @@ function yearOf(dates: ListedRoute['opened'], which: 'first' | 'last'): string |
 
 /**
  * What a system's page calls one of its lines. A train's page names its company, as "The Southern Pacific's Shattuck
- * Avenue line", and so does the track layer, as `Key Route: Berkeley line`: under the system's own heading the line
- * is named without it.
+ * Avenue line": under the system's own heading the line is named without it. A service with no page is named as its
+ * record names it, or by the tracks it is known from.
  */
-function headingOf(line: ListedRoute, page: RoutePage | undefined): string {
-    if (page === undefined) return line.name.replace(OF_COMPANY, '');
+function headingOf(called: string, page: RoutePage | undefined): string {
+    if (page === undefined) return called;
     return page.kind === 'train' ? `The ${page.title} line` : page.heading;
 }
 
-/** The system of a route or a line of the network file, by its id: what a line's page links to. */
+/** The system of a service, by its id: what a line's page links to. */
 export function systemOf(pages: SystemPage[], id: string): SystemPage | undefined {
     return pages.find((page) => page.ids.includes(id));
 }
 
 /**
  * Every system's page, in the order of the systems file. `routes` is the route pages and `cities` the cities with a
- * page, north to south, both of which a system's page links to. It fails when the systems file leaves a company of
- * the network file out.
+ * page, north to south, both of which a system's page links to. It fails when the systems file leaves out a company
+ * that ran a service.
  */
 export function systemPages(
     contents: SystemContents,
     list: RouteList,
     network: Network,
+    records: Records,
     routes: RoutePage[],
     cities: { name: string; slug: string }[],
     sources: Sources,
 ): SystemPage[] {
-    const listed = [...list.routes.lines, ...list.track.lines];
-    checked(contents, listed);
-    const stretches = network.features.filter((feature) => isLine(feature));
+    // What the route list holds of a service: the years it opened and closed.
+    const listed = new Map([...list.routes.lines, ...list.track.lines].map((line) => [line.id, line]));
     const paged = new Map(routes.map((route) => [route.id, route]));
-    const numbered = new Set(list.routes.lines.map((route) => route.id));
-    const kindOf = new Map(listed.map((line) => [line.id, line.kind]));
+    // The services, in the order of the route pages, and one with no page last.
+    const order = routes.map((route) => route.id);
+    const place = (id: string): number => (order.includes(id) ? order.indexOf(id) : Infinity);
+    const owned = records.services
+        .map((service) => ({
+            id: service.id,
+            kind: kindOf(service),
+            company: companyOf(records, service),
+            called: calledOf(records, service).name,
+        }))
+        .toSorted((a, b) => place(a.id) - place(b.id) || a.id.localeCompare(b.id));
+    checked(contents, owned);
+    const stretches = network.features.filter((feature) => isLine(feature));
+    const kinds = new Map(owned.map((service) => [service.id, service.kind]));
     const link = (slug: string | undefined) => {
         const found = contents.systems.find((system) => system.slug === slug);
         return found === undefined ? undefined : { slug: found.slug, title: found.title };
     };
 
     return contents.systems.map((system): SystemPage => {
-        const mine = listed.filter((line) => system.companies.includes(line.company));
+        const mine = owned.filter((service) => system.companies.includes(service.company));
         const ids = new Set(mine.map((line) => line.id));
         const lines = stretches.filter((line) => idsOn(line).some((id) => ids.has(id)));
         /** The kinds of line the system had on a stretch of street. */
         const kindsOn = (line: Line): Kind[] => [
-            ...new Set(idsOn(line).flatMap((id) => (ids.has(id) ? (kindOf.get(id) ?? []) : []))),
+            ...new Set(idsOn(line).flatMap((id) => (ids.has(id) ? (kinds.get(id) ?? []) : []))),
         ];
         const ridden = (id: string): Line[] => lines.filter((line) => idsOn(line).includes(id));
 
         const shown = mine.flatMap((line): SystemLine[] => {
             const page = paged.get(line.id);
             const own = ridden(line.id);
-            const isRoute = numbered.has(line.id);
+            const isRoute = page?.kind === 'route';
             // The numbered routes that ran on its rails. A train only shared a street with one, on rails of its own.
             const carried =
                 line.kind === 'tram' && !isRoute
@@ -116,10 +129,9 @@ export function systemPages(
                           (route) => route.kind === 'route' && own.some((stretch) => idsOn(stretch).includes(route.id)),
                       )
                     : [];
-            // A tram line of the track layer with no page is a grouping of streets made for reading the maps, and
-            // the same rails as the numbered routes of its own system that ran on it, whose pages tell it. So it
-            // is left off, unless the routes on its rails were another system's, as the Key System's route 1 was on
-            // the East Shore and Suburban's first line: then it is named, with those routes.
+            // A tram service with no page is known only from its rails, and where numbered routes of its own system
+            // ran on them their pages tell it. So it is left off, unless the routes on its rails were another
+            // system's: then it is named, with those routes.
             if (page === undefined && line.kind === 'tram' && carried.some((route) => ids.has(route.id))) return [];
             const told = page === undefined ? carried : [];
             let group: SystemLine['group'] = 'train';
@@ -129,12 +141,12 @@ export function systemPages(
                 {
                     id: line.id,
                     slug: page?.slug,
-                    heading: headingOf(line, page),
+                    heading: headingOf(line.called, page),
                     group,
                     kind: line.kind,
                     metres: total(own),
-                    opened: yearOf(line.opened, 'first'),
-                    closed: yearOf(line.closed, 'last'),
+                    opened: yearOf(listed.get(line.id)?.opened, 'first'),
+                    closed: yearOf(listed.get(line.id)?.closed, 'last'),
                     told: told.map((route) => ({ slug: route.slug, heading: route.heading })),
                 },
             ];
@@ -146,7 +158,11 @@ export function systemPages(
         });
 
         const frame = frameOf(lines);
-        const read = new Set(lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])));
+        // What the rails rest on, and what shows the system's services on them.
+        const read = new Set([
+            ...lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])),
+            ...records.services.filter((service) => ids.has(service.id)).flatMap((service) => sourcesOf(service)),
+        ]);
         const cited: Cited[] = [
             ...(system.dates ?? []).map((dated) => dated.source),
             ...(system.sources ?? []),
@@ -177,9 +193,9 @@ export function systemPages(
             ),
             cities: here,
             ran: {
-                opened: mine.flatMap((line) => yearOf(line.opened, 'first') ?? []).toSorted()[0],
+                opened: mine.flatMap((line) => yearOf(listed.get(line.id)?.opened, 'first') ?? []).toSorted()[0],
                 closed: mine
-                    .flatMap((line) => yearOf(line.closed, 'last') ?? [])
+                    .flatMap((line) => yearOf(listed.get(line.id)?.closed, 'last') ?? [])
                     .toSorted()
                     .at(-1),
             },
@@ -191,8 +207,8 @@ export function systemPages(
             tookIn: contents.systems
                 .filter((other) => other.into === system.slug)
                 .map((other) => ({ slug: other.slug, title: other.title })),
-            // The map lights a kind of line on a stretch of street where a route or track line of that kind there has
-            // one of these ids. So a street two systems used, as route 1's in Richmond, is lit for each.
+            // The map lights a kind of line on a stretch of street where a service of that kind there has one of
+            // these ids. So a street two systems used, as route 1's in Richmond, is lit for each.
             lit: { ids: [...ids] },
             frame,
             labels: frame === undefined || frame[2] - frame[0] > NAMED_WITHIN ? [] : labelsOf(lines, stretches, frame),

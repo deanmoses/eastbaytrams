@@ -1,19 +1,24 @@
-// The map drawing's test, as docs/history-pages.md sets it: every line in the geometry file is drawn.
+// The map drawing's test, as docs/history-pages.md sets it: every line in the built map file is drawn.
 // Run with `npm test` in site/.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { readMap, readRecords } from '../rail/read-records.ts';
 import { baseDrawing, baseIn, chains, drawing, isLine, projection, strands, waterPath } from './drawing.ts';
-import type { Base, End, Frame, Network, Picture, Selection, Water } from './types.ts';
+import { networkOf } from './network.ts';
+import type { Base, End, Frame, Picture, Water } from './types.ts';
 
 const data = new URL('../../../../maps/network/', import.meta.url);
 /** A file of maps/network/. src/lib/map/types.ts says which file has which type. */
 const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, data), 'utf8'));
 
-const network = read('data/network.geojson') as Network;
+const network = networkOf(readMap(), readRecords().services);
 const lines = network.features.filter((feature) => isLine(feature));
 const ends = network.features.filter((feature): feature is End => !isLine(feature));
 const view = projection((read('labels.json') as Picture).frame, 1200);
+/** Whether a service of a kind rode a stretch, among these ids. */
+const rode = (line: (typeof lines)[number], kind: string, ids: string[]): boolean =>
+    line.properties.services.some((service) => service.kind === kind && ids.includes(service.id));
 
 test('every kind of line on every stretch of street is a strand, and each strand is in one chain', () => {
     const all = strands(network);
@@ -64,46 +69,60 @@ test('the whole network draws every kind, with a dot at each end the file calls 
     assert.equal(dots.length, ends.filter((end) => end.properties.last === true).length);
 });
 
-test('the routes of 1932 are tram lines alone, and no more of them than have a route', () => {
-    const both: Selection[] = [{ routes: 'all' }, { layers: ['routes'] }];
-    for (const show of both) {
-        const all = strands(network, show);
-        assert.ok(all.length > 0);
-        assert.ok(all.every((strand) => strand.kind === 'tram' && strand.offset === 0));
-        assert.equal(all.length, lines.filter((line) => line.properties.routes).length);
-        assert.ok(drawing(network, view, show).dots.length > 0);
-    }
+test('the routes of 1932 are tram lines alone, and no more of them than a service rode by a dated routing', () => {
+    const all = strands(network, { routed: true });
+    assert.ok(all.length > 0);
+    assert.ok(all.every((strand) => strand.kind === 'tram' && strand.offset === 0));
+    const routed = lines.filter((line) => line.properties.services.some((service) => service.when !== undefined));
+    assert.ok(routed.length < lines.length);
+    assert.equal(all.length, routed.length);
+    assert.ok(drawing(network, view, { routed: true }).dots.length > 0);
 });
 
-test('the track of about 1916 is each kind the track layer has a line of, on each of its stretches', () => {
-    const all = strands(network, { layers: ['track'] });
-    const track = lines.filter((line) => line.properties.layers.includes('track'));
-    assert.ok(track.length > 0 && track.length < lines.length);
-    assert.equal(
-        all.length,
-        track.reduce(
-            (count, line) => count + new Set(line.properties.track_lines?.map((trackLine) => trackLine.kind)).size,
+test('a date finds the kinds a source of it shows, and those a service rode on it', () => {
+    const shown = (date: string) =>
+        lines.reduce(
+            (count, line) =>
+                count +
+                line.properties.kinds.filter(
+                    (kind) =>
+                        line.properties.evidence.some(
+                            (claim) => claim.kind === kind && claim.shows?.startsWith(date) === true,
+                        ) ||
+                        line.properties.services.some(
+                            (service) => service.kind === kind && service.when?.startsWith(date) === true,
+                        ),
+                ).length,
             0,
-        ),
-    );
-    assert.ok(all.some((strand) => strand.offset !== 0));
+        );
+    for (const date of ['1911', '1932']) {
+        const all = strands(network, { date });
+        assert.ok(all.length > 0 && all.length < strands(network).length, date);
+        assert.equal(all.length, shown(date), date);
+    }
+    // The map of 1911 shows trams and both companies' trains, so some of its streets are shared.
+    assert.ok(strands(network, { date: '1911' }).some((strand) => strand.offset !== 0));
+    // Every numbered route rode its streets in 1932.
+    const routed = new Set(strands(network, { routed: true }).map((strand) => strand.line));
+    const dated = new Set(strands(network, { date: '1932', kinds: ['tram'] }).map((strand) => strand.line));
+    assert.ok([...routed].every((line) => dated.has(line)));
 });
 
-test('a track line is found by its id, and on a shared street it is that line alone', () => {
+test('a train line is found by its id, and on a shared street it is that line alone', () => {
     const id = 'key-berkeley';
-    const on = lines.filter((line) => line.properties.track_lines?.some((trackLine) => trackLine.id === id) === true);
+    const on = lines.filter((line) => rode(line, 'key', [id]));
     assert.ok(on.length > 0, `no stretch is on ${id}`);
     assert.ok(on.some((line) => line.properties.kinds.length > 1));
-    const found = strands(network, { track: [id] });
+    const found = strands(network, { ids: [id] });
     assert.equal(found.length, on.length);
     assert.ok(found.every((strand) => strand.kind === 'key'));
 });
 
 test('a route is found by its id', () => {
     const id = 'key-6';
-    const on = lines.filter((line) => line.properties.routes?.some((use) => use.id === id) === true);
+    const on = lines.filter((line) => rode(line, 'tram', [id]));
     assert.ok(on.length > 0, `no stretch is on ${id}`);
-    assert.equal(strands(network, { routes: [id] }).length, on.length);
+    assert.equal(strands(network, { ids: [id] }).length, on.length);
 });
 
 test('a city is found by its name, and its lines are those the file puts in it', () => {
@@ -114,7 +133,7 @@ test('a city is found by its name, and its lines are those the file puts in it',
 });
 
 test('lighting a route leaves every line drawn, some of them faint', () => {
-    const lit = { routes: ['key-6'] };
+    const lit = { ids: ['key-6'] };
     const all = strands(network, undefined, lit);
     assert.equal(all.length, strands(network).length);
     assert.ok(all.some((strand) => strand.lit));
@@ -138,15 +157,11 @@ test('every label of a labels file is set by px or by at, never both, and follow
     }
 });
 
-test('every route and every line of track is a shape of its own, for a link or to show alone', () => {
+test('every service is a shape of its own, for a link or to show alone', () => {
     const { ways } = drawing(network, view);
-    const ids = new Set(
-        lines.flatMap((line) => [
-            ...(line.properties.routes ?? []).map((use) => use.id),
-            ...(line.properties.track_lines ?? []).map((trackLine) => trackLine.id),
-        ]),
-    );
+    const ids = new Set(lines.flatMap((line) => line.properties.services.map((service) => service.id)));
     assert.deepEqual(new Set(ways.map((way) => way.id)), ids);
+    assert.equal(ways.length, ids.size);
     for (const way of ways) assert.match(way.d, /^(M[\-\d. ]+(L[\-\d. ]+)+)+$/v, way.id);
     // The Telegraph line has no branch, so its stretches join into one unbroken line.
     assert.equal(ways.find((way) => way.id === 'key-5')?.d.split('M').length, 2);
@@ -187,16 +202,13 @@ test("today's streets and landmarks are cut to a frame and drawn by class", () =
     );
 });
 
-test('a list of ids lights the lines of either layer that any of them ran on, and no other', () => {
-    // A numbered route and a line of track no numbered route ran on: one from each layer.
+test('a list of ids lights the lines that any of those services rode, and no other', () => {
+    // A numbered route and a service known only from its rails, which no numbered route rode.
     const ids = ['key-6', 'ot-spruce'];
     const lit = strands(network, undefined, { ids }).filter((strand) => strand.lit);
-    const own = (line: (typeof lines)[number], kind: string): boolean =>
-        (kind === 'tram' && (line.properties.routes ?? []).some((use) => ids.includes(use.id))) ||
-        (line.properties.track_lines ?? []).some((trackLine) => trackLine.kind === kind && ids.includes(trackLine.id));
-    const wanted = lines.flatMap((line) => line.properties.kinds.filter((kind) => own(line, kind)).map(() => line));
-    assert.ok(lit.some((strand) => (strand.line.properties.routes ?? []).some((use) => use.id === 'key-6')));
-    assert.ok(lit.some((strand) => (strand.line.properties.track_lines ?? []).some((each) => each.id === 'ot-spruce')));
+    const wanted = lines.flatMap((line) => line.properties.kinds.filter((kind) => rode(line, kind, ids)));
+    assert.ok(lit.some((strand) => rode(strand.line, 'tram', ['key-6'])));
+    assert.ok(lit.some((strand) => rode(strand.line, 'tram', ['ot-spruce'])));
     assert.equal(lit.length, wanted.length);
-    for (const strand of lit) assert.ok(own(strand.line, strand.kind), strand.line.properties.street);
+    for (const strand of lit) assert.ok(rode(strand.line, strand.kind, ids), strand.line.properties.street);
 });

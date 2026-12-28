@@ -1,4 +1,4 @@
-// Finds places in the combined geometry file, maps/network/data/network.geojson, where the shape of a line looks
+// Finds places in the built map file, maps/network/data/network.geojson, where the shape of a line looks
 // wrong: the marks a street-tracing script leaves when it picks up a bit of the wrong street. It judges shape only.
 // Whether track ran on a street at all is a question for the sources, which each stretch's `evidence` names.
 // The site only reads that file: a suspect is fixed in maps/network/, never here.

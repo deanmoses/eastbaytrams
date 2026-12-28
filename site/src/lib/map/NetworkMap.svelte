@@ -1,7 +1,7 @@
 <!--
 @component
-The old network, drawn as SVG from the combined geometry file, maps/network/data/network.geojson. It draws the same
-at build time, so the map is in the page's HTML and shows without JavaScript, and in the browser.
+The old network, drawn as SVG from the built map file, maps/network/data/network.geojson. It draws the same at
+build time, so the map is in the page's HTML and shows without JavaScript, and in the browser.
 
 It does not trace streets and holds no route data: a page hands it the network and the water, says what area to
 frame and, if it wants, which lines to draw and which of those to light up. Where a street carried more than one
@@ -39,7 +39,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const LIFT = 7;
 
     interface Props {
-        /** The contents of maps/network/data/network.geojson. */
+        /** The old network, as `networkOf()` makes it from maps/network/data/network.geojson. */
         network: Network;
         /** The contents of maps/network/data/water.json. */
         water: Water[];
@@ -48,12 +48,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         /** The drawing's width in px. Its height follows from the frame. On a page it shrinks to fit. */
         width?: number;
         /**
-         * Which lines to draw: `{ routes: 'all' }` is the tram routes of 1932, `{ date: '1911' }` what the 1911 map
+         * Which lines to draw: `{ routed: true }` is the tram routes of 1932, `{ date: '1911' }` what the 1911 map
          * shows. Left out, the whole network is drawn.
          */
         show?: Selection | undefined;
         /**
-         * Which of the lines drawn to light up: `{ routes: ['key-6'] }`, `{ kinds: ['tram'] }`. The rest are drawn
+         * Which of the lines drawn to light up: `{ ids: ['key-6'] }`, `{ kinds: ['tram'] }`. The rest are drawn
          * faint. Left out, every line is drawn at full strength.
          */
         lit?: Selection | undefined;
@@ -64,7 +64,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         /** Today's streets and landmarks, drawn faintly under the lines so that a reader knows the place. */
         base?: Base | undefined;
         /**
-         * Routes and lines of track to make links of. Each is a link along the whole of its line, and is
+         * Services to make links of. Each is a link along the whole of its line, and is
          * highlighted under the pointer or when a keyboard reaches it.
          */
         links?: MapLink[];
@@ -76,7 +76,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
          */
         onpick?: (link: MapLink) => void;
         /**
-         * The id of one route or line of track to show alone: every line is drawn faint, and this one at full
+         * The id of one service to show alone: every line is drawn faint, and this one at full
          * strength over them, drawn in from one end where the reader allows motion.
          */
         solo?: string | undefined;

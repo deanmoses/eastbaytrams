@@ -2,7 +2,10 @@
 // +page.server.ts hands it their contents, and routes.test.ts does the same from disk. site/CLAUDE.md says more,
 // under "Route pages".
 import { isLine } from '../map/drawing.ts';
-import type { Frame, Label, Line, Network, Point } from '../map/types.ts';
+import type { OldNames } from '../map/network.ts';
+import type { Frame, Kind, Label, Line, Network, Point } from '../map/types.ts';
+import { companyOf, kindOf, sourcesOf } from '../rail/records.ts';
+import type { Records } from '../rail/records.ts';
 import type {
     BusNow,
     ListedRoute,
@@ -127,20 +130,49 @@ export function inWords(date: string, when?: 'by' | 'after' | 'about'): string {
 }
 
 /** When an old street name went, in words: `until 1996`, `until about 1911`, `until 1921 or earlier`. */
-export function untilOf(date: string, when?: 'by' | 'after' | 'about'): string {
+function untilOf(date: string, when?: 'by' | 'after' | 'about'): string {
     if (when === 'by') return `until ${inWords(date)} or earlier`;
     return `until ${inWords(date, when)}`;
 }
 
 /**
  * What a street was called, as a sentence under its name of today: "Was Grove Street until November 8, 1983: the
- * whole street in Berkeley." Where the name applied is left off when the data says it is not stated, with or without
- * a researcher's guess after it.
+ * whole street in Berkeley." Where the name applied is left off when the data does not give it, or says it is not
+ * stated, with or without a researcher's guess after it.
  */
 export function wasCalled(old: { name: string; where: string; until: string | undefined }): string {
     const until = old.until === undefined ? '' : ` ${old.until}`;
-    const where = old.where.startsWith('not stated') ? '' : `: ${old.where}`;
+    const where = old.where === '' || old.where.startsWith('not stated') ? '' : `: ${old.where}`;
     return `Was ${old.name}${until}${where}.`;
+}
+
+/** How an old name's date is to be read, where the map file says: it holds the word as any text. */
+function readAs(when: string | undefined): 'by' | 'after' | 'about' | undefined {
+    return when === 'by' || when === 'after' || when === 'about' ? when : undefined;
+}
+
+/**
+ * What a street was called in the cars' time, in words for a page, from the map file's old names. `inTown` chooses
+ * by an old name's town, and a name that went before `first`, the year of the street's first rails, is left out: it
+ * is not one its cars ran under.
+ */
+export function formerNames(
+    old: OldNames[string] | undefined,
+    inTown: (towns: string[]) => boolean,
+    first: string | undefined,
+): { name: string; town: string; where: string; until: string | undefined }[] {
+    return (old ?? [])
+        .filter((entry) => inTown((entry.town ?? '').split(' and ')))
+        .filter((entry) => first === undefined || entry.until === undefined || entry.until.slice(0, 4) >= first)
+        .map((entry) => ({
+            name: entry.name
+                .split(';')
+                .map((name) => spelledOut(name.trim()))
+                .join(' or '),
+            town: entry.town ?? '',
+            where: entry.where ?? '',
+            until: entry.until === undefined ? undefined : untilOf(entry.until, readAs(entry.when)),
+        }));
 }
 
 /** A length in miles, to a tenth. */
@@ -206,8 +238,17 @@ function middleOf(line: Line): Point | undefined {
     return points[0];
 }
 
-/** The routes that used a stretch of street, by id. */
-const routesOn = (line: Line): string[] => (line.properties.routes ?? []).map((use) => use.id);
+/** The services that rode a stretch of street, by id, each once. */
+const servicesOn = (line: Line): string[] => [...new Set(line.properties.services.map((service) => service.id))];
+
+/** What a page needs of a service that only its record says. */
+interface Facts {
+    kind: Kind;
+    /** Who ran it, as a page names the company: `Key Route` for a train of 1911. */
+    company: string;
+    /** Its number, where the route list gives it one. */
+    no: string | undefined;
+}
 
 /** In the order route numbers are read: 2 before 10, and a route with letters for a number last. */
 const byNumber = (a: string, b: string): number => a.localeCompare(b, 'en', { numeric: true });
@@ -217,9 +258,9 @@ const byNumber = (a: string, b: string): number => a.localeCompare(b, 'en', { nu
  * line is named with its company, since a tram line may have the same street's name: "The Southern Pacific’s Shattuck
  * Avenue line".
  */
-function headingOf(listed: ListedRoute, title: string): string {
-    if (listed.kind !== 'tram') return `The ${listed.company}\u{2019}s ${title} line`;
-    return /^\d+$/v.test(listed.no ?? '') ? `Route ${listed.no ?? ''}, the ${title} line` : `The ${title} line`;
+function headingOf(facts: Facts, title: string): string {
+    if (facts.kind !== 'tram') return `The ${facts.company}\u{2019}s ${title} line`;
+    return /^\d+$/v.test(facts.no ?? '') ? `Route ${facts.no ?? ''}, the ${title} line` : `The ${title} line`;
 }
 
 /** The part of the world a map of these stretches shows: the stretches, a margin, and a shape that suits a page. */
@@ -322,10 +363,9 @@ function streetsOf(
     listed: ListedRoute,
     lines: Line[],
     numberOf: Map<string, string>,
-    names: RouteList['names'],
+    names: OldNames,
     towns: string[],
 ): StreetRidden[] {
-    // A name that went before the route's first rails is not one its trams ran under.
     const first = (listed.opened ?? []).map((opening) => opening.date.slice(0, 4)).toSorted()[0];
     const drawn = new Set(lines.map((line) => line.properties.street));
     const ridden = listed.runs.flatMap((run) => run.streets.slice(1, -1));
@@ -334,7 +374,7 @@ function streetsOf(
     return inOrder.map((street) => {
         const stretches = lines.filter((line) => line.properties.street === street);
         const others = stretches
-            .flatMap((line) => routesOn(line))
+            .flatMap((line) => servicesOn(line))
             .flatMap((id) => (id === listed.id ? [] : (numberOf.get(id) ?? [])));
         return {
             name: spelledOut(street),
@@ -342,18 +382,11 @@ function streetsOf(
             shared: [...new Set(others)].toSorted(byNumber),
             // A street runs through several towns under one name today. Where the route's towns are known, only
             // their old names are told.
-            formerly: (names.streets[street] ?? [])
-                .filter((old) => towns.length === 0 || old.town.split(' and ').some((town) => towns.includes(town)))
-                .filter((old) => first === undefined || old.until === undefined || old.until.slice(0, 4) >= first)
-                .map((old) => ({
-                    name: old.name
-                        .split(';')
-                        .map((name) => spelledOut(name.trim()))
-                        .join(' or '),
-                    town: old.town,
-                    where: old.where,
-                    until: old.until === undefined ? undefined : untilOf(old.until, old.when),
-                })),
+            formerly: formerNames(
+                names[street],
+                (named) => towns.length === 0 || named.some((town) => towns.includes(town)),
+                first,
+            ),
         };
     });
 }
@@ -398,6 +431,8 @@ function townsOf(listed: ListedRoute, lines: Line[]): string[] {
             }
         }
     }
+    // A service the route list gives no runs has no order to tell its towns in: they are told as the file has them.
+    if (listed.runs.length === 0) return [...metres].filter(([, held]) => held >= IN_TOWN).map(([town]) => town);
     return towns;
 }
 
@@ -475,15 +510,16 @@ function spanOf(events: Event[]): RoutePage['span'] {
     ];
 }
 
-/** Fails when the content file and the route list do not hold the same routes, or two pages share an address. */
-function checked(contents: RouteContents, list: RouteList): void {
-    const listed = new Set(list.routes.lines.map((route) => route.id));
-    const track = new Set(list.track.lines.map((line) => line.id));
+/** Fails when the content file and the records do not hold the same pages, or two pages share an address. */
+function checked(contents: RouteContents, records: Records): void {
+    const services = new Map(records.services.map((service) => [service.id, service]));
     const written = contents.routes.map((content) => content.id);
-    // Every route of the list has a page. A line of track has one only where the content file gives it one.
-    const missing = [...listed].filter((route) => !written.includes(route));
+    // Every service whose record has a page has one here.
+    const missing = [...services.values()]
+        .filter((service) => service.page !== undefined && !written.includes(service.id))
+        .map((service) => service.id);
     if (missing.length > 0) throw new Error(`data/routes.json has no entry for ${missing.join(', ')}.`);
-    const extra = written.filter((id, index) => (!listed.has(id) && !track.has(id)) || written.indexOf(id) !== index);
+    const extra = written.filter((id, index) => !services.has(id) || written.indexOf(id) !== index);
     if (extra.length > 0) throw new Error(`data/routes.json has an entry too many for ${extra.join(', ')}.`);
     const slugs = contents.routes.map((content) => content.slug);
     const twice = slugs.find((slug, index) => slugs.indexOf(slug) !== index);
@@ -493,41 +529,50 @@ function checked(contents: RouteContents, list: RouteList): void {
 }
 
 /**
- * Every route's page, in the order of the route list. It fails when the content file and the route list disagree
- * about which routes there are.
+ * Every route's page: the services the content file gives a page, in the order of the route list. `names` is the map
+ * file's old street names. It fails when the content file and the records disagree about which pages there are.
  */
 export function routePages(
     contents: RouteContents,
     list: RouteList,
     network: Network,
+    names: OldNames,
+    records: Records,
     overlaps: Overlaps,
     sources: Sources,
 ): RoutePage[] {
-    checked(contents, list);
+    checked(contents, records);
     const stretches = network.features.filter((feature) => isLine(feature));
     const contentOf = new Map(contents.routes.map((content) => [content.id, content]));
-    // The lines of track that have a page: those the content file names.
-    const paged = list.track.lines.filter((line) => contentOf.has(line.id));
-    const pagedIds = new Set(paged.map((line) => line.id));
-    /** What has a page and used a stretch of street: the routes, and the lines of track with a page. */
-    const pagesOn = (line: Line): string[] => [
-        ...routesOn(line),
-        ...(line.properties.track_lines ?? []).map((use) => use.id).filter((id) => pagedIds.has(id)),
-    ];
+    // What the route list holds of a service: its number, dates, runs and notes. A service it does not list has none.
+    const listedOf = new Map([...list.routes.lines, ...list.track.lines].map((listed) => [listed.id, listed]));
+    const listed = (id: string): ListedRoute => listedOf.get(id) ?? { id, name: '', runs: [] };
+    const factsOf = new Map(
+        records.services.map((service): [string, Facts] => [
+            service.id,
+            { kind: kindOf(service), company: companyOf(records, service), no: listedOf.get(service.id)?.no },
+        ]),
+    );
+    // The services with a page, in the order of the route list, and one it does not list last.
+    const places = [...listedOf.keys()];
+    const paged = records.services
+        .filter((service) => contentOf.has(service.id))
+        .map((service) => ({ id: service.id, at: places.indexOf(service.id) }))
+        .toSorted((a, b) => (a.at < 0 ? Infinity : a.at) - (b.at < 0 ? Infinity : b.at) || a.id.localeCompare(b.id))
+        .map(({ id }) => id);
+    /** What has a page and rode a stretch of street. */
+    const pagesOn = (line: Line): string[] => servicesOn(line).filter((id) => contentOf.has(id));
     const linesOf = new Map<string, Line[]>();
     for (const line of stretches) {
         for (const id of pagesOn(line)) linesOf.set(id, [...(linesOf.get(id) ?? []), line]);
     }
     const pieces = new Map([...linesOf].map(([route, lines]) => [route, lines.flatMap((line) => segments(line))]));
-    const numberOf = new Map(
-        list.routes.lines.flatMap((listed) => (listed.no === undefined ? [] : [[listed.id, listed.no]])),
-    );
-    const listedOf = new Map([...list.routes.lines, ...paged].map((listed) => [listed.id, listed]));
+    const numberOf = new Map([...factsOf].flatMap(([id, facts]) => (facts.no === undefined ? [] : [[id, facts.no]])));
     // Routes in the order of their numbers, then the tram lines that had none, by name, then the trains, by company.
     const place = (id: string): [rank: number, name: string] => {
         const title = contentOf.get(id)?.title ?? id;
-        const listed = listedOf.get(id);
-        if (listed !== undefined && listed.kind !== 'tram') return [2, `${listed.company} ${title}`];
+        const facts = factsOf.get(id);
+        if (facts !== undefined && facts.kind !== 'tram') return [2, `${facts.company} ${title}`];
         const number = numberOf.get(id);
         return number !== undefined && /^\d+$/v.test(number) ? [0, number] : [1, title];
     };
@@ -547,15 +592,15 @@ export function routePages(
             .map(([other]) => other);
         const named = (other: string, how: RouteMet['how']): RouteMet[] => {
             const content = contentOf.get(other);
-            const listed = listedOf.get(other);
-            return content === undefined || listed === undefined
+            const facts = factsOf.get(other);
+            return content === undefined || facts === undefined
                 ? []
                 : [
                       {
-                          route: listed.no ?? '',
-                          train: listed.kind !== 'tram',
+                          route: facts.no ?? '',
+                          train: facts.kind !== 'tram',
                           slug: content.slug,
-                          heading: headingOf(listed, content.title),
+                          heading: headingOf(facts, content.title),
                           how,
                       },
                   ];
@@ -566,23 +611,27 @@ export function routePages(
         ];
     }
 
-    return [...list.routes.lines, ...paged].flatMap((listed): RoutePage[] => {
-        const content = contentOf.get(listed.id);
-        if (content === undefined) return [];
-        const lines = linesOf.get(listed.id) ?? [];
-        const towns = townsOf(listed, lines);
-        const streets = streetsOf(listed, lines, numberOf, list.names, towns);
-        const mixed = (listed.opened ?? []).some((entry) => entry.as !== undefined && entry.as !== 'electric');
+    return paged.flatMap((id): RoutePage[] => {
+        const content = contentOf.get(id);
+        const facts = factsOf.get(id);
+        if (content === undefined || facts === undefined) return [];
+        const held = listed(id);
+        const lines = linesOf.get(id) ?? [];
+        const towns = townsOf(held, lines);
+        const streets = streetsOf(held, lines, numberOf, names, towns);
+        const mixed = (held.opened ?? []).some((entry) => entry.as !== undefined && entry.as !== 'electric');
         const dated = [
-            ...(listed.opened ?? []).map((entry) => ({ what: 'opened' as const, entry })),
-            ...(listed.closed ?? []).map((entry) => ({ what: 'closed' as const, entry })),
+            ...(held.opened ?? []).map((entry) => ({ what: 'opened' as const, entry })),
+            ...(held.closed ?? []).map((entry) => ({ what: 'closed' as const, entry })),
         ];
         const frame = frameOf(lines);
         const cited = new Set([
             // A street's evidence is for every kind of line on it: a train's page cites what shows the trains.
             ...lines.flatMap((line) =>
-                line.properties.evidence.flatMap((claim) => (claim.kind === listed.kind ? (claim.source ?? []) : [])),
+                line.properties.evidence.flatMap((claim) => (claim.kind === facts.kind ? (claim.source ?? []) : [])),
             ),
+            // What shows that the service rode them is its record's to say.
+            ...records.services.filter((service) => service.id === id).flatMap((service) => sourcesOf(service)),
             ...dated.map(({ entry }) => entry.source),
         ]);
         const events = dated
@@ -598,41 +647,41 @@ export function routePages(
                 cited: sources.sources[entry.source]?.title,
                 link: entry.url ?? sources.sources[entry.source]?.url,
             }));
-        const ofTrack = pagedIds.has(listed.id);
-        const kind = ofTrack ? 'line' : 'route';
+        // A tram service with a number is a route, and one with none a line.
+        const kind = facts.no === undefined ? 'line' : 'route';
         return [
             {
-                id: listed.id,
-                route: listed.no ?? '',
-                kind: listed.kind === 'tram' ? kind : 'train',
+                id,
+                route: facts.no ?? '',
+                kind: facts.kind === 'tram' ? kind : 'train',
                 // A company of the 1911 map that merged into another the year after: say the year.
-                company: LASTING.has(listed.company) ? `The ${listed.company}` : `${listed.company}, in 1911`,
-                operator: listed.company,
-                lit: ofTrack ? { track: [listed.id] } : { routes: [listed.id] },
+                company: LASTING.has(facts.company) ? `The ${facts.company}` : `${facts.company}, in 1911`,
+                operator: facts.company,
+                lit: { ids: [id] },
                 slug: content.slug,
-                heading: headingOf(listed, content.title),
+                heading: headingOf(facts, content.title),
                 title: content.title,
                 towns,
                 otherNames: content['other names'] ?? [],
                 history: content.history ?? [],
-                drawn: listed.drawn ?? 'all',
-                caveat: listed.caveat,
+                drawn: held.drawn ?? 'all',
+                caveat: held.caveat,
                 events,
                 span: spanOf(events),
-                ends: endsOf(listed),
+                ends: endsOf(held),
                 metres: Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0)),
                 streets,
-                met: met(listed.id),
-                ...busesOf(listed.id, overlaps),
+                met: met(id),
+                ...busesOf(id, overlaps),
                 frame,
                 labels: frame === undefined ? [] : labelsOf(lines, stretches, frame),
                 sources: Object.entries(sources.sources)
-                    .filter(([id]) => cited.has(id))
+                    .filter(([source]) => cited.has(source))
                     .map(([, source]): Source => source)
                     .toSorted((a, b) => (a.temporal ?? '').localeCompare(b.temporal ?? '')),
                 // A source the dates or the lines already cite is listed once.
                 storySources: (content.sources ?? []).filter((source) =>
-                    Object.entries(sources.sources).every(([id, held]) => !cited.has(id) || held.url !== source.url),
+                    Object.entries(sources.sources).every(([key, kept]) => !cited.has(key) || kept.url !== source.url),
                 ),
             },
         ];

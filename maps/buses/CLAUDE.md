@@ -11,7 +11,7 @@ Keep the campaign's argument in mind when using it: the pitch is the whole netwo
 - `build.py` — matches the buses to the old lines and writes `overlaps.json`. Standard library only. Written by hand.
 - `overlaps.json` — built by `build.py`. Never edit it by hand.
 
-The old lines come from `maps/network/data/routes.geojson` and `maps/network/data/track-1916.geojson`, which `maps/network/` builds. This folder only reads them. The two files overlap: most streets of the 1932 routes are also track in the 1916 file, so the same bus shows under both.
+The old lines come from `maps/network/data/network.geojson`, which `maps/network/` builds from the records in `data/rail/`. This folder only reads it, and the records for the order a service rode its streets in. An old line is a service: the stretches of the map that name it. Services share streets, so the same bus shows under each service that rode a street.
 
 ## Rebuilding
 
@@ -51,7 +51,7 @@ The Census Bureau's TIGER/Line files are public domain. They are used only to na
 
 ## The result file
 
-- **`lines`** is a list with one entry for each old line, one to a row of the file, in the order of the geometry files. Each has an `id`, the line's permanent id from the geometry files, such as `key-6` or `sp-ellsworth`: join on it and on nothing else. `maps/network/CLAUDE.md` explains the ids. `source` (`routes` or `track-1916`), `route`, `name` and `kind` are copied from the geometry file to read, and may be reworded. `metres` is the line's length.
+- **`lines`** is a list with one entry for each service on the map, one to a row of the file, in the order of their ids. Each has an `id`, the service's id in `data/rail/services/`, such as `key-6` or `sp-ellsworth`: join on it and on nothing else, and take a name or a kind from the service's record. `metres` is the length of what the map draws of it. A stub's streets are in the order its record lists its tracks, which may not be the way the cars ran.
 - **It is a list, not an object keyed by id,** so that the order is kept and each line stays one row of the file. An id appears once: the build stops if two lines share one.
 - **`buses`** lists the bus routes that follow the line, all-day routes first, then rush-hour, school, weekend and overnight, each group longest first. It is empty for a line no bus follows.
 - **A bus** has its `route`, as its operator names it, its `operator`, its `service`, its `share` of the old line's length, the same in `metres`, and `stretches`.

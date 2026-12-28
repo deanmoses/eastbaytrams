@@ -1,18 +1,6 @@
 [
   {
     "fault": "step",
-    "street": "12th St",
-    "kinds": [
-      "tram"
-    ],
-    "at": [
-      -122.294,
-      37.8098
-    ],
-    "reason": "The street itself shifts. Its two roadways come together here into one that lies about 25 m to the south, and each of them bends to reach it, so the line would step whichever roadway the build kept. Looked at on 27 December 2026."
-  },
-  {
-    "fault": "step",
     "street": "40th St",
     "kinds": [
       "key",

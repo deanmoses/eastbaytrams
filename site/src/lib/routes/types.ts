@@ -1,20 +1,21 @@
 // The shapes of the files a route page is made from, and of the page's facts once they are joined. Each file's own
 // folder describes it: data/CLAUDE.md, maps/network/CLAUDE.md and maps/buses/CLAUDE.md. Nothing checks these types
-// against the files but the build and routes.test.ts, which read every one.
-import type { Frame, Kind, Label, Point } from '../map/types.ts';
+// against the files but the build and routes.test.ts, which read every one. The records under data/rail/ and the built
+// map file have schemas, and their types are made from those.
+import type { Frame, Label } from '../map/types.ts';
 import type { Source } from './sources.ts';
 
 export type { Source, Sources } from './sources.ts';
 
 /** What the page says of a route that no build can work out: an entry of `data/routes.json`. */
 export interface RouteContent {
-    /** The route's permanent id in `maps/network/network.json`, such as `key-24`. */
+    /** The permanent id of the route's service in `data/rail/services/`, such as `key-24`. */
     id: string;
     /** The page's address under the route pages' folder. */
     slug: string;
     /** The photograph that leads the page, by its id in data/photos.json, picked by hand. */
     photo?: string;
-    /** The Key System's name for the route, every word spelled out. A line of track is named by its street or place. */
+    /** The Key System's name for the route, every word spelled out. A line with no name is called by its street or place. */
     title: string;
     'other names'?: OtherName[];
     /** The route's story, a paragraph to an entry. */
@@ -64,32 +65,14 @@ export interface Dated {
     url?: string;
 }
 
-/** What a street was called while trams ran on it: an entry of `names` in `maps/network/network.json`. */
-export interface OldName {
-    /** As the Census would write it, such as `Grove St`. More than one name is parted by a semicolon. */
-    name: string;
-    town: string;
-    /** The stretch that had the name, in words. Nothing ties an old name to a stretch of the geometry. */
-    where: string;
-    /** When the name went, read with `when`. Left out where the date was not found. */
-    until?: string;
-    when?: When;
-}
-
 /** A route as `maps/network/network.json` lists it. */
 export interface ListedRoute {
     /** Its permanent id, such as `key-24`, which every file joins on. */
     id: string;
-    /** A route's number in 1932, or letters where it had none. A line of the track layer has none. */
+    /** A route's number in 1932, or letters where it had none. A line the 1932 list does not number has none. */
     no?: string;
     name: string;
-    kind: Kind;
-    /**
-     * Who ran it, in words a page can show: `Key System` for a route, and for a line of track the company of the
-     * 1911 map, such as `Oakland Traction`, which merged into another in 1912.
-     */
-    company: string;
-    /** Whether the whole route is drawn. A line of the track layer does not say. */
+    /** Whether the whole route is drawn. A line the 1932 list does not number does not say. */
     drawn?: 'all' | 'part';
     /** What is missing or assumed, written for a researcher. The pages do not show it. */
     note?: string;
@@ -103,18 +86,13 @@ export interface ListedRoute {
     runs: { streets: string[] }[];
 }
 
-/** `maps/network/network.json`, as far as the route pages read it. */
+/**
+ * `maps/network/network.json`, as far as the pages read it: the dates, runs and notes of the lines it lists, each by
+ * the id of its service. Which services there are, and each one's kind and company, are the records' to say, in
+ * `data/rail/`, so a line here that is no service is read by nothing.
+ */
 export interface RouteList {
-    /** Points that a run may start or end at, by name. */
-    places: Record<string, Point>;
-    /** Old street names, by today's name as the Census spells it. */
-    names: { streets: Record<string, OldName[]> };
-    routes: {
-        /** The date the routes are true for, as `1932-12-05`. */
-        date: string;
-        lines: ListedRoute[];
-    };
-    /** The track of about 1916, a line to each stretch of rails. One that no route of 1932 ran on has a page. */
+    routes: { lines: ListedRoute[] };
     track: { lines: ListedRoute[] };
 }
 
@@ -137,7 +115,7 @@ export interface Overlaps {
     credit: string;
     'bus routes': Record<string, { operator: string; name: string; service: Service }>;
     lines: {
-        /** The old line's permanent id. */
+        /** The service's permanent id. */
         id: string;
         covered: { any: number; 'all-day': number };
         buses: { route: string; service: Service; share: number; stretches: SharedStretch[] }[];
@@ -225,8 +203,8 @@ export interface RoutePage {
     otherNames: OtherName[];
     history: string[];
     /**
-     * A numbered service of the 1932 list, a tram line of the track layer that no such route ran on, or a train line of
-     * that layer: the Key Route's or the Southern Pacific's.
+     * A tram service with a number, a tram service with none, or a train service: the Key Route's or the Southern
+     * Pacific's.
      */
     kind: 'route' | 'line' | 'train';
     /**
@@ -236,8 +214,8 @@ export interface RoutePage {
     company: string;
     /** The same company as the data names it, such as `Key Route`: what the index groups the train lines by. */
     operator: string;
-    /** What lights it up on the network map: a route by its id among the routes, a line among the track. */
-    lit: { routes: string[] } | { track: string[] };
+    /** What lights it up on the network map: its service, by id. */
+    lit: { ids: string[] };
     drawn: 'all' | 'part';
     /** What of the route is not drawn or not certain, in the data's words for a visitor. */
     caveat: string | undefined;

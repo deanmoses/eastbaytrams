@@ -33,9 +33,10 @@ CACHE = HERE / ".cache"
 FEEDS = CACHE / "feeds"
 # The bus operators to match, written by hand.
 OPERATORS = json.loads((HERE / "operators.json").read_text())["operators"]
-NETWORK = HERE.parent / "network" / "data"
-# The geometry files to match, and the short name each gets in the result.
-SOURCES = {"routes": "routes.geojson", "track-1916": "track-1916.geojson"}
+# The old network, which maps/network/ builds: each stretch of street with the services that rode it.
+NETWORK = HERE.parent / "network" / "data" / "network.geojson"
+# The records the map is built from, for the order a service rode its streets in.
+RAIL = HERE.parents[1] / "data" / "rail"
 OUT = HERE / "overlaps.json"
 
 # The old lines are cut into pieces this long, in metres.
@@ -94,16 +95,16 @@ CHECK = [
     "key-sacramento",
     "key-24",
     "ot-santa-clara",
-    "ess-san-pablo",
+    "ess-grand-canyon",
     "ess-23rd",
     "sp-dutton",
 ]
 
 ABOUT = (
-    "Built by maps/buses/build.py: do not edit. For each old tram or train line in the geometry files of "
-    "maps/network/, the bus routes that run along its streets today, from the feeds of the operators in 'feeds'. "
-    "Show 'credit' wherever this data is shown. Join a line to other files "
-    "on its 'id', the permanent id the geometry files give it. A bus's 'share' is the part "
+    "Built by maps/buses/build.py: do not edit. For each old tram or train service on the map that "
+    "maps/network/ builds, the bus routes that run along its streets today, from the feeds of the operators in "
+    "'feeds'. Show 'credit' wherever this data is shown. Join a line to other files "
+    "on its 'id', the service's id in data/rail/services/. A bus's 'share' is the part "
     "of the old line's length it runs along, and 'stretches' are the streets they share, each from one cross "
     "street to another, in the order the old line is drawn; a cross street is null where none was found near. "
     "'ways' is 'one' where the bus uses the street in one direction only. "
@@ -190,33 +191,100 @@ def cut(points):
     return pieces
 
 
-def old_lines():
-    """Every old line: its id, source, route, name, kind and streets, each street cut into pieces."""
-    lines, ids = [], set()
-    for source, file in SOURCES.items():
-        geometry = json.loads((NETWORK / file).read_text())
-        found = {}
-        for feature in geometry["features"]:
-            if feature["geometry"]["type"] != "LineString":
+def ridden(service, tracks):
+    """The runs a service rode, in the order its record gives them: each as the name of the end it starts from and
+    the streets of its legs. A stub's tracks are taken as one run, from the first one's end."""
+    runs = [
+        (run["legs"][0]["between"][0], [tracks[leg["track"]]["street"] for leg in run["legs"]])
+        for routing in service.get("routings", [])
+        for run in routing["runs"]
+    ]
+    parts = service.get("stub", {}).get("tracks", [])
+    if parts:
+        first = parts[0].get("between", [tracks[parts[0]["track"]]["from"]])[0]
+        runs.append((first, [tracks[part["track"]]["street"] for part in parts]))
+    return [
+        (start, [street for at, street in enumerate(streets) if at == 0 or street != streets[at - 1]])
+        for start, streets in runs
+    ]
+
+
+def in_order(parts, runs, ends):
+    """A service's stretches of street, as (street, points), put in the order it rode them and each turned to
+    begin where the one before it ended. The map file gives them street by street, in no order of the route's.
+
+    `ends` is where the map file puts each end of the service's runs, by the end's name: a run is begun from there.
+    """
+
+    def gap(a, b):
+        return math.dist(metres(*a), metres(*b))
+
+    left, out = list(parts), []
+    for start, order in runs:
+        at = ends.get(start)
+        for street in order:
+            here = [part for part in left if part[0] == street]
+            if not here:
                 continue
-            p = feature["properties"]
-            line = found.setdefault(
-                p["id"],
-                {
-                    "id": p["id"],
-                    "source": source,
-                    "route": p["route"],
-                    "name": p["name"],
-                    "kind": p["kind"],
-                    "streets": [],
-                },
-            )
-            points = [metres(lon, lat) for lon, lat in feature["geometry"]["coordinates"]]
-            line["streets"].append({"street": p["street"], "points": points, "pieces": cut(points)})
-        if ids & set(found):
-            sys.exit(f"build: {file} repeats an id of another geometry file: {sorted(ids & set(found))}")
-        ids |= set(found)
-        lines += found.values()
+            if at is None:
+                at = here[0][1][0]
+            # The stretch of this street that begins nearest to where the last one ended.
+            _, points = min(here, key=lambda part: min(gap(at, end) for end in (part[1][0], part[1][-1])))
+            if gap(at, points[-1]) < gap(at, points[0]):
+                points = points[::-1]
+            left = [part for part in left if part[1] not in (points, points[::-1])]
+            out.append((street, points))
+            at = points[-1]
+    return out + left
+
+
+def old_lines():
+    """Every old line, which is a service: its id and its streets, each street cut into pieces.
+
+    The map file cuts a street wherever what is known of it changes. A service's stretches of one street that
+    join end to end are put together again here, so a bus is matched along the whole of the street the service rode.
+    """
+    found, ends = {}, {}
+    for feature in json.loads(NETWORK.read_text())["features"]:
+        if feature["geometry"]["type"] != "LineString":
+            for service in feature["properties"].get("services", []):
+                ends.setdefault(service, {})[feature["properties"]["end"]] = tuple(feature["geometry"]["coordinates"])
+            continue
+        points = [tuple(point) for point in feature["geometry"]["coordinates"]]
+        riders = {service["id"] for track in feature["properties"]["tracks"] for service in track["services"]}
+        for service in riders:
+            found.setdefault(service, {}).setdefault(feature["properties"]["street"], []).append(points)
+    tracks = {path.stem: json.loads(path.read_text()) for path in sorted((RAIL / "tracks").glob("*.json"))}
+    lines = []
+    for service in sorted(found):
+        joined = []
+        for street, parts in found[service].items():
+            parts = sorted(parts)
+            while parts:
+                whole = parts.pop(0)
+                grown = True
+                while grown:
+                    grown = False
+                    for at, part in enumerate(parts):
+                        for way in (part, part[::-1]):
+                            if whole[-1] == way[0]:
+                                whole = whole + way[1:]
+                            elif way[-1] == whole[0]:
+                                whole = way + whole[1:]
+                            else:
+                                continue
+                            del parts[at]
+                            grown = True
+                            break
+                        if grown:
+                            break
+                joined.append((street, whole))
+        order = ridden(json.loads((RAIL / "services" / f"{service}.json").read_text()), tracks)
+        streets = []
+        for street, whole in in_order(joined, order, ends.get(service, {})):
+            points = [metres(lon, lat) for lon, lat in whole]
+            streets.append({"street": street, "points": points, "pieces": cut(points)})
+        lines.append({"id": service, "streets": streets})
     return lines
 
 
@@ -648,10 +716,6 @@ def result(lines, routes):
         out.append(
             {
                 "id": line["id"],
-                "source": line["source"],
-                "route": line["route"],
-                "name": line["name"],
-                "kind": line["kind"],
                 "metres": round(length),
                 "covered": {
                     kind: round(sum(line["streets"][s]["pieces"][k].length for s, k in pieces) / length, 3)
@@ -796,7 +860,7 @@ def draw(line, entry, routes, shapes, streets):
     out.append("</g>")
     y = h + 22
     out.append(
-        f'<text x="8" y="{y:.0f}" font-weight="bold">{line["source"]} {line["route"]}: {escape(line["name"])} '
+        f'<text x="8" y="{y:.0f}" font-weight="bold">{escape(line["id"])} '
         f"({entry['metres']} m). Yellow: the old line. Black: matched stretches. Grey dashes: other buses.</text>"
     )
     for bus in entry["buses"]:

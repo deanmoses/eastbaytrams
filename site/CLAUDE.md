@@ -22,6 +22,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/lib/cities/` — the same for a city page. "City pages" below.
 - `src/lib/systems/` — the same for a system page. "System pages" below.
 - `src/lib/photos/` — picks the old photographs a page shows. "Photographs" below.
+- `src/lib/rail/` — reads the records under `data/rail/`, for every page that needs a service, a track or a company. "The network map" below.
 - `src/lib/lookup/` — street lookup's code. "Street lookup" below.
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
 - `src/built/` — `colors.css` and the font files, made by `assets.ts`, below, and the types `schema-types.ts` makes. Git ignores it. Never edit it by hand.
@@ -36,7 +37,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
 - `assets.ts` — the part of the build that copies shared assets from the rest of the repo into `static/built/` and `src/built/`.
 - `check-docs.ts` — a check of the whole repo's docs, not of the site: every file and npm script a doc names is there. It is here because `site/` is the repo's one Node project. `scripts/lint.sh` runs it.
-- `check-data.ts` — a check of the records under `data/` that have a schema, not of the site: each fits its schema and names only what is there. It is here for the reason `check-docs.ts` is. `scripts/lint.sh` runs it.
+- `check-data.ts` — a check of the records under `data/` that have a schema and of the built map file, not of the site: each fits its schema and names only what is there. It is here for the reason `check-docs.ts` is. `scripts/lint.sh` runs it.
 - `data-schemas.ts` — loads the schemas in `data/schemas/` into one validator, for `check-data.ts` and the tests.
 - `schema-types.ts` — writes the TypeScript type of each kind of record that has a schema into `src/built/schemas/`, from `data/schemas/`. `npm run check` and `npm run lint` run it first.
 - `tsconfig.json`, `src/maps.d.ts` — what the type check reads, and which type each map data file has.
@@ -123,9 +124,14 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 - **The site only reads `maps/network/`,** through the `#maps` alias. Never edit it from here.
 - **A new page's map is two calls:** `pageMap(frame)` from `src/lib/routes/map.ts` in its `+page.server.ts`, and `PickMap.svelte` to draw what that returns. The look comes with them, so a page sets none of its own. `/dev/maps` shows the component's other uses.
 - **It draws at build time,** so the map is in the page's HTML and shows without JavaScript. Keep it so.
-- **Filters take ids, and a reader sees numbers and names.** `maps/network/CLAUDE.md` says how the ids are made, under "How a route is written".
+- **The map file holds ids and no names.** `maps/network/data/network.geojson` is built from the records in `data/rail/`, and `data/schemas/network-map.schema.json` is its shape. A service's name, its page and its company's name come from its record, by id: `src/lib/rail/records.ts` works them out. A service with no name and no page is called by the `name` of its tracks. Never make a name up.
+- **Read the records in one place:** `src/lib/rail/built.ts` in a build, and `src/lib/rail/read-records.ts` in a test. Read the network from `src/lib/map/built.ts`, which makes it once, not from the file.
+- **The file has no kind, and the map draws by kind.** `networkOf()` in `src/lib/map/network.ts` works out `tram`, `key` or `sp` from each service's `type` and `company` in the file, and stops the build at a train of any other company. A track's evidence counts for the kinds of that track's own services, so two companies' rails in one street each keep their own.
+- **What `networkOf()` returns goes to the browser on every page with a map.** Add a field to it only when a page reads it: a track's `use` and the `claims` stay in the file.
+- **A service is on a stretch once for each day a routing of it is known there.** Count ids, not entries.
+- **Filters take service ids, and a reader sees numbers and names.** `{ routed: true }` chooses the numbered tram routes of the 1932 list: the services with a day on the stretch.
 - **Two lines of one kind side by side on a street are a fault in the data,** not something to work around here. `maps/network/CLAUDE.md` says where to look, under "A divided street is traced along one roadway".
-- **`src/lib/map/types.ts` holds the shapes of the map data files,** written by hand from `maps/network/CLAUDE.md`. Nothing checks them against the files but the build and the test. A file of a new shape needs its type there and a line in `src/maps.d.ts`.
+- **Never write the map file's type by hand.** `schema-types.ts` makes it from the schema. `src/lib/map/types.ts` holds what `networkOf()` returns and the shapes of the other files of `maps/network/`, written by hand: nothing checks those against the files but the build and the test, and a file of a new shape needs its type there and a line in `src/maps.d.ts`.
 - **The base map and the links cost page weight,** some hundreds of kilobytes a page, which a live page would need brought down.
 - **Nothing tests the SVG the component writes.** Look at `/dev/maps` after a change. A town name's place was set by eye: look at the city pages and the indexes after moving one.
 
@@ -133,9 +139,11 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 A page for each old tram line and train line, which `docs/history-pages.md` plans under "Route pages". All are development pages, with an index at `/dev/routes`. **No route page is live:** the owner has not yet approved the layout, and a route page holds a map.
 
-- **A page holds no fact of its own.** `src/lib/routes/routes.ts` joins it from `data/routes.json`, `maps/network/` and `maps/buses/overlaps.json`, on a route's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A new route in the list and in `data/routes.json` gets a page with no change here: look at it after, since a route's map and wording are only as good as its data.
+- **A page holds no fact of its own.** `src/lib/routes/routes.ts` joins it from `data/routes.json`, the records in `data/rail/`, `maps/network/` and `maps/buses/overlaps.json`, on a service's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A service whose record has a `page` and an entry in `data/routes.json` gets a page with no change here: look at it after, since a route's map and wording are only as good as its data.
+- **Which services there are, and each one's kind and company, are the records' to say.** `maps/network/network.json` is read only for what has not moved yet: a listed line's `no`, `name`, `opened`, `closed`, `drawn`, `caveat`, `runs` and `goes on at`, by the service's id. Read nothing else from it. It still lists groupings of streets that are no service: nothing names or counts them.
+- **The map file gives what the rails rest on, not what shows a service on them.** So a page also cites the sources of its service's runs or stub, from the record: `sourcesOf()` in `src/lib/rail/records.ts`.
 - **A section with no data is left off the page.** Never fill one in.
-- **The pages are of track lines, not of the lettered services.** The data has no A, B, C, E, F or H. A letter is told only as another name in `data/routes.json`, where the research ties that line to it.
+- **No page is of a lettered service.** The records have no A, B, C, E, F or H. A letter is told only as another name in `data/routes.json`, where the research ties that line to it.
 - **A train's page says "train" and never "tram".** Trains and trams did not share rails.
 - **No page's copy gives the date of the 1932 list.** A reader has no interest in it. A page's sources name the list.
 - **Never write that a company of the 1911 map ran a line after 1912,** when Oakland Traction, the Key Route and the East Shore and Suburban merged into another company. So "Run by" says "in 1911" of them.
@@ -154,7 +162,8 @@ A page for each of the 11 cities the old network ran in, which `docs/history-pag
 
 A page for each old system, a company's trams or trains with the companies it grew out of, which `docs/history-pages.md` plans under "System pages". All are development pages, with an index at `/dev/systems`. **No system page is live,** for the reasons no route page is. `src/lib/systems/` makes them, and what "Route pages" above rules holds here too.
 
-- **A line belongs to a system by its `company`,** which a system's `companies` in `data/systems.json` name.
+- **A service belongs to a system by its company's name,** which a system's `companies` in `data/systems.json` name. The name is what the public called the company on the day the service's first operator is known, so a Key System train of 1911 is the `Key Route`'s: `companyOf()` in `src/lib/rail/records.ts`. The build stops at a company no system names.
+- **Rails one company laid and only another's service is known on are that other's line here.** The East Shore and Suburban's Macdonald Avenue is the Key System's route 1 alone, until a service of its own rides those tracks in `data/rail/`.
 - **No page says a company ran a line after it was merged away in 1912.** The years beside a line are the line's own, whoever ran it.
 - **Read the systems from `src/lib/systems/built.ts` in a page's `+page.server.ts`,** not in `src/lib/routes/built.ts` or `src/lib/cities/built.ts`, which it imports.
 - **To go live,** a system page needs what a route page does, and an address, which is not decided: `docs/history-pages.md` says so.

@@ -6,14 +6,14 @@ Downloads the US Census Bureau's TIGER/Line files for Alameda and Contra Costa
 counties, and the water of the three counties across the bay, and keeps two
 small extracts in data/:
 
-  streets.json  every stretch of a street that network.json names, with the
-                ids of the junctions at its two ends. A street the Census
-                files under several names is gathered under the one name
-                network.json uses, by its "also called" list
+  streets.json  every stretch of a street that the records in data/rail/
+                name, with the ids of the junctions at its two ends. A street
+                the Census files under several names is gathered under the one
+                name the records use, by the "also called" list of settings.json
   water.json    the outlines of the bay, the harbor and the lakes
   towns.json    today's limits of each city the old network ran in
 
-Run it after adding a street name to network.json, then run build.py. The
+Run it after a record names a street that data/streets.json lacks, then run build.py. The
 downloads are kept in .cache/, which git ignores. Uses only the Python
 standard library. TIGER/Line files are a work of the US government and are in
 the public domain.
@@ -25,9 +25,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-HERE = Path(__file__).parent
-# The layers of network.json, each a list of lines.
-LAYERS = ["track", "routes"]
+HERE = Path(__file__).resolve().parent
+RECORDS = HERE.parents[1] / "data"
 CACHE = HERE / ".cache"
 DATA = HERE / "data"
 YEAR = 2024
@@ -145,18 +144,33 @@ def rounded(points):
     return [[round(x, 6), round(y, 6)] for x, y in points]
 
 
+def records(*parts):
+    """Every record under a folder of data/."""
+    return [json.loads(path.read_text()) for path in sorted(RECORDS.joinpath(*parts).glob("*.json"))]
+
+
 def wanted_streets():
-    """Every street name in network.json, as a dict from each name the Census uses for it to the name the files use."""
-    names, places, also = set(), set(), {}
-    network = json.loads((HERE / "network.json").read_text())
-    for layer in LAYERS:
-        for line in network[layer]["lines"]:
-            for run in line["runs"]:
-                names.update(run["streets"])
-    places.update(network["places"])
-    for name, others in network["also called"].items():
+    """Every street the records name, as a dict from each name the Census uses for it to the name the records use.
+
+    A track's street, its two ends, and every cross street a `between` names: of a track's `use` and `stretches`,
+    of a service's leg and of a stub.
+    """
+    names, also = set(), {}
+    for track in records("rail", "tracks"):
+        names.update((track["street"], track["from"], track["to"]))
+        for entry in track.get("use", []) + track.get("stretches", []):
+            names.update(entry.get("between", []))
+    for service in records("rail", "services"):
+        for routing in service.get("routings", []):
+            for run in routing["runs"]:
+                for leg in run["legs"]:
+                    names.update(leg["between"])
+        for part in service.get("stub", {}).get("tracks", []):
+            names.update(part.get("between", []))
+    settings = json.loads((HERE / "settings.json").read_text())
+    for name, others in settings["also called"].items():
         also.setdefault(name, set()).update(others)
-    names -= places
+    names -= set(settings["places"])
     wanted = {name: name for name in names}
     # The Census files some stretches of a street without its last word, as "Telegraph" for "Telegraph Ave".
     # Take those too, unless two streets here would share the short name.

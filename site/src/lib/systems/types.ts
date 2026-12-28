@@ -63,9 +63,9 @@ export interface SystemLine {
     id: string;
     /** Its page's address. A line with no page has none: it is named and not linked. */
     slug: string | undefined;
-    /** As its page's heading names it, or for a line with no page, as the track layer names it. */
+    /** As its page's heading names it, or for a service with no page, by the tracks it is known from. */
     heading: string;
-    /** A numbered route, a tram line of the track layer, or a train line of it. */
+    /** A numbered route, a tram service with no number, or a train line. */
     group: 'route' | 'tram' | 'train';
     kind: Kind;
     /** The length of it that is drawn. */
@@ -100,7 +100,7 @@ export interface SystemPage {
     title: string;
     summary: string;
     companies: string[];
-    /** Every route and line of the network file that is this system's, by id: what a line's page finds it by. */
+    /** Every service that is this system's, by id: what a line's page finds it by. */
     ids: string[];
     /** Its dates, earliest first. */
     events: SystemEvent[];
@@ -110,14 +110,14 @@ export interface SystemPage {
     lines: SystemLine[];
     /** The cities it ran in, north to south. */
     cities: SystemCity[];
-    /** The year the first of its lines opened and the year the last of them closed, as the network file has them. */
+    /** The year the first of its services opened and the year the last of them closed, as the route list has them. */
     ran: { opened: string | undefined; closed: string | undefined };
     /** The length of the streets that carried its trams, and of those that carried its trains. */
     metres: { tram: number; train: number };
     /** The system it was merged into, and those merged into it. */
     into: SystemLink | undefined;
     tookIn: SystemLink[];
-    /** What the map lights up: every route and line that is the system's, by id. */
+    /** What the map lights up: every service that is the system's, by id. */
     lit: Selection;
     /** The part of the world a map of it shows, and nothing where none of its lines is drawn. */
     frame: Frame | undefined;

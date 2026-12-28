@@ -186,7 +186,6 @@
             ],
             "lines": [
                 "key-40th",
-                "ot-san-pablo",
                 "key-1",
                 "key-2"
             ],
@@ -394,10 +393,8 @@
                 "San Pablo Ave"
             ],
             "lines": [
-                "ot-west-oakland",
                 "key-12",
                 "key-3",
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-4",
@@ -462,10 +459,8 @@
                 "San Pablo Ave"
             ],
             "lines": [
-                "ot-west-oakland",
                 "key-12",
                 "key-3",
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-4",
@@ -743,7 +738,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -800,7 +794,6 @@
                 "Macdonald Ave"
             ],
             "lines": [
-                "ess-macdonald",
                 "key-1"
             ],
             "cars": [
@@ -914,7 +907,6 @@
                 "Park St"
             ],
             "lines": [
-                "ot-park-street",
                 "key-9"
             ],
             "cars": [
@@ -1037,7 +1029,6 @@
             "lines": [
                 "key-3",
                 "key-4",
-                "ot-oxford-bancroft",
                 "key-5",
                 "key-6"
             ],
@@ -1104,11 +1095,9 @@
                 "Telegraph Ave"
             ],
             "lines": [
-                "ot-oxford-bancroft",
                 "key-5",
                 "key-6",
-                "key-31",
-                "ot-telegraph"
+                "key-31"
             ],
             "cars": [
                 {
@@ -1173,9 +1162,7 @@
                 "University Ave"
             ],
             "lines": [
-                "ot-san-pablo",
                 "key-1",
-                "ot-university",
                 "key-5"
             ],
             "cars": [
@@ -1278,7 +1265,6 @@
                 "Broadway"
             ],
             "lines": [
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-6",
@@ -1348,7 +1334,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -1417,13 +1402,11 @@
                 "Telegraph Ave"
             ],
             "lines": [
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-6",
                 "key-4",
-                "key-5",
-                "ot-telegraph"
+                "key-5"
             ],
             "cars": [],
             "systems": [
@@ -1525,7 +1508,6 @@
                 "from": "source"
             },
             "lines": [
-                "ot-east-14th",
                 "key-1"
             ],
             "cars": [],
@@ -2044,7 +2026,6 @@
                 "from": "source"
             },
             "lines": [
-                "ot-east-14th",
                 "key-1"
             ],
             "cars": [
@@ -2104,7 +2085,6 @@
                 "Macdonald Ave"
             ],
             "lines": [
-                "ess-macdonald",
                 "key-1"
             ],
             "cars": [],
@@ -2209,7 +2189,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -2278,7 +2257,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -2342,7 +2320,6 @@
             "lines": [
                 "key-40th",
                 "key-piedmont",
-                "ot-piedmont",
                 "key-10"
             ],
             "cars": [
@@ -2596,7 +2573,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -2771,12 +2747,10 @@
                 "from": "source"
             },
             "lines": [
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-6",
-                "key-22nd",
-                "ot-grand"
+                "key-22nd"
             ],
             "cars": [
                 {
@@ -2886,7 +2860,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -2944,7 +2917,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -3396,7 +3368,6 @@
             ],
             "lines": [
                 "sp-seventh",
-                "ot-college",
                 "key-4",
                 "key-5"
             ],
@@ -3448,7 +3419,6 @@
                 "Broadway"
             ],
             "lines": [
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-6",
@@ -3507,12 +3477,9 @@
                 "12th St"
             ],
             "lines": [
-                "ot-west-oakland",
                 "key-1",
                 "key-14",
                 "key-8",
-                "ot-east-oakland",
-                "ot-college",
                 "key-4",
                 "key-5",
                 "key-6",
@@ -3571,7 +3538,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -3632,10 +3598,8 @@
                 "from": "reading"
             },
             "lines": [
-                "ot-west-oakland",
                 "key-12",
                 "key-3",
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-4",
@@ -3699,10 +3663,8 @@
                 "14th St"
             ],
             "lines": [
-                "ot-west-oakland",
                 "key-12",
                 "key-3",
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-4",
@@ -3796,7 +3758,6 @@
                 "Macdonald Ave"
             ],
             "lines": [
-                "ess-macdonald",
                 "key-1"
             ],
             "cars": [
@@ -3897,10 +3858,8 @@
                 "14th St"
             ],
             "lines": [
-                "ot-west-oakland",
                 "key-12",
                 "key-3",
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-4",
@@ -3963,7 +3922,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -4073,7 +4031,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -4156,7 +4113,6 @@
                 "Broadway"
             ],
             "lines": [
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-4",
@@ -4351,7 +4307,6 @@
                 "from": "source"
             },
             "lines": [
-                "ot-west-oakland",
                 "key-12",
                 "key-3",
                 "ot-washington"
@@ -4769,7 +4724,6 @@
                 "from": "source"
             },
             "lines": [
-                "ot-piedmont",
                 "key-10",
                 "key-27"
             ],
@@ -4826,7 +4780,6 @@
                 "12th St"
             ],
             "lines": [
-                "ot-east-oakland",
                 "key-1",
                 "key-14",
                 "key-8"
@@ -4886,7 +4839,6 @@
             ],
             "lines": [
                 "ess-sixth",
-                "ess-macdonald",
                 "key-1"
             ],
             "cars": [
@@ -4946,7 +4898,6 @@
                 "Macdonald Ave"
             ],
             "lines": [
-                "ess-macdonald",
                 "key-1"
             ],
             "cars": [
@@ -5065,7 +5016,6 @@
             ],
             "lines": [
                 "key-40th",
-                "ot-san-pablo",
                 "key-1",
                 "key-2"
             ],
@@ -5187,7 +5137,6 @@
                 "San Pablo Ave"
             ],
             "lines": [
-                "ot-san-pablo",
                 "key-1",
                 "key-2"
             ],
@@ -5505,7 +5454,6 @@
                 "Broadway"
             ],
             "lines": [
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-6",
@@ -5570,7 +5518,6 @@
                 "Broadway"
             ],
             "lines": [
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-6"
@@ -5626,7 +5573,6 @@
                 "Telegraph Ave"
             ],
             "lines": [
-                "ot-telegraph",
                 "key-5"
             ],
             "cars": [],
@@ -5800,7 +5746,6 @@
                 "12th St"
             ],
             "lines": [
-                "ot-east-oakland",
                 "key-1",
                 "key-14",
                 "key-8"
@@ -5963,7 +5908,6 @@
                 "Macdonald Ave"
             ],
             "lines": [
-                "ess-macdonald",
                 "key-1"
             ],
             "cars": [
@@ -6025,7 +5969,6 @@
                 "E 18th St"
             ],
             "lines": [
-                "ot-east-oakland",
                 "key-14"
             ],
             "cars": [
@@ -6086,7 +6029,6 @@
                 "E 18th St"
             ],
             "lines": [
-                "ot-east-oakland",
                 "key-14"
             ],
             "cars": [
@@ -6332,7 +6274,6 @@
             "lines": [
                 "key-40th",
                 "key-piedmont",
-                "ot-piedmont",
                 "key-10"
             ],
             "cars": [
@@ -6490,7 +6431,6 @@
                 "Broadway"
             ],
             "lines": [
-                "ot-college",
                 "key-6"
             ],
             "cars": [],
@@ -6544,7 +6484,6 @@
                 "Broadway"
             ],
             "lines": [
-                "ot-college",
                 "key-6"
             ],
             "cars": [],
@@ -6598,7 +6537,6 @@
                 "Park St"
             ],
             "lines": [
-                "ot-park-street",
                 "key-9"
             ],
             "cars": [
@@ -6663,10 +6601,8 @@
                 "14th St"
             ],
             "lines": [
-                "ot-west-oakland",
                 "key-12",
                 "key-3",
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-4",
@@ -6736,12 +6672,9 @@
                 "12th St"
             ],
             "lines": [
-                "ot-west-oakland",
                 "key-1",
                 "key-14",
                 "key-8",
-                "ot-east-oakland",
-                "ot-college",
                 "key-4",
                 "key-5",
                 "key-6",
@@ -6809,12 +6742,10 @@
                 "Broadway"
             ],
             "lines": [
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-6",
-                "key-22nd",
-                "ot-grand"
+                "key-22nd"
             ],
             "cars": [
                 {
@@ -6875,7 +6806,6 @@
             ],
             "lines": [
                 "key-berkeley",
-                "ot-shattuck-south",
                 "sp-shattuck",
                 "key-4"
             ],
@@ -6955,7 +6885,6 @@
             "lines": [
                 "key-40th",
                 "key-piedmont",
-                "ot-piedmont",
                 "key-10"
             ],
             "cars": [
@@ -7226,7 +7155,6 @@
                 "Piedmont Ave"
             ],
             "lines": [
-                "ot-piedmont",
                 "key-10",
                 "key-27"
             ],
@@ -7286,7 +7214,6 @@
                 "Broadway"
             ],
             "lines": [
-                "ot-college",
                 "key-10",
                 "key-6"
             ],
@@ -7346,7 +7273,6 @@
                 "Telegraph Ave"
             ],
             "lines": [
-                "ot-telegraph",
                 "key-5"
             ],
             "cars": [
@@ -7647,7 +7573,6 @@
                 "Telegraph Ave"
             ],
             "lines": [
-                "ot-telegraph",
                 "key-5"
             ],
             "cars": [
@@ -7927,10 +7852,8 @@
                 "San Pablo Ave"
             ],
             "lines": [
-                "ot-west-oakland",
                 "key-12",
                 "key-3",
-                "ot-college",
                 "key-10",
                 "key-18",
                 "key-4",

@@ -1,5 +1,6 @@
-// Fails when a record under data/ that has a schema does not fit it, or points at something that is not there. The schemas
-// in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
+// Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
+// when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
+// a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
 // file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a work's rights are given in full, that every claim, company and source it names exists, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
@@ -260,7 +261,37 @@ for (const id of tracks.keys()) {
     if (!ridden.has(id)) problems.push(`track ${id}: no service rides it, not even a stub`);
 }
 
+// The built map file fits its schema, and holds ids only: every track, service and claim it names is a record.
+const fitsMap = ajv.getSchema('network-map.schema.json');
+if (fitsMap === undefined) throw new Error('data/schemas/network-map.schema.json is missing.');
+const MAP = 'maps/network/data/network.geojson';
+const map = read(path.join(DATA, '..', MAP));
+if (fitsMap(map) !== true) {
+    problems.push(...(fitsMap.errors ?? []).map((error) => `${MAP}: ${error.instancePath} ${error.message ?? ''}`));
+}
+const named = { track: new Set<string>(), service: new Set<string>(), claim: new Set<string>() };
+for (const feature of records(isRecord(map) ? map['features'] : undefined)) {
+    const properties = isRecord(feature['properties']) ? feature['properties'] : {};
+    // A stretch's tracks are records of what lies there, and an end's are ids.
+    for (const track of records(properties['tracks'])) {
+        named.track.add(String(track['id']));
+        for (const service of records(track['services'])) named.service.add(String(service['id']));
+    }
+    for (const id of strings(properties['tracks'])) named.track.add(id);
+    for (const id of strings(properties['services'])) named.service.add(id);
+    for (const claim of held(properties, 'claims').flatMap((list) => strings(list))) named.claim.add(claim);
+}
+for (const [kind, all, folder] of [
+    ['track', tracks, 'rail/tracks'],
+    ['service', services, 'rail/services'],
+    ['claim', claims, 'evidence/claims'],
+] as const) {
+    for (const id of [...named[kind]].toSorted()) {
+        if (!all.has(id)) problems.push(`${MAP}: no ${kind} ${id} in data/${folder}/`);
+    }
+}
+
 for (const problem of problems) console.log(problem);
 const count = loaded.values().reduce((sum, all) => sum + all.size, 0);
-console.log(`${String(problems.length)} problems in ${String(count)} records with a schema under data/`);
+console.log(`${String(problems.length)} problems in ${String(count)} records with a schema under data/ and ${MAP}`);
 process.exitCode = problems.length > 0 ? 1 : 0;

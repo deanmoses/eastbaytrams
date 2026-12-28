@@ -66,23 +66,23 @@ export interface Remnants {
 }
 
 /**
- * A tram route or line that ran in the city: one with a page of its own, or a line of track with none that ran here on
- * a street no page covers.
+ * A tram route or line that ran in the city: one with a page of its own, or a service with none that ran here on a
+ * street no page covers.
  */
 export interface RouteHere {
-    /** Its page's address. A line of track with no page has none: it is named and not linked. */
+    /** Its page's address. A service with no page has none: it is named and not linked. */
     slug: string | undefined;
-    /** As its page's heading names it, or for a line with no page, as the track layer names it. */
+    /** As its page's heading names it, or for a service with no page, by the tracks it is known from. */
     heading: string;
-    /** A numbered route of 1932, or a line of track that none of those ran on. */
+    /** A numbered route of 1932, or a tram service with no number. */
     kind: 'route' | 'line';
     /** How much of it lies in the city. */
     metres: number;
 }
 
-/** A train line that ran in the city: a line of the track layer that is not a tram's. */
+/** A train line that ran in the city: a service that is not a tram's. */
 export interface TrainHere {
-    /** As its page's heading names it, or for a line with no page, as the track layer names it. */
+    /** As its page's heading names it, or for a line with no page, as its record names it. */
     name: string;
     /** Its page's address. A train line with no page has none: it is named and not linked. */
     slug: string | undefined;

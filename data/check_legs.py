@@ -26,7 +26,7 @@ Standard library only. `scripts/lint.sh` runs it. `legs-accepted.json` lists the
 known and let stand, each with a reason, and the check fails on an entry that no longer matches one.
 
 It reads today's streets, from `maps/addresses/data/`, and the places and second names of streets
-from `maps/network/network.json`. It cannot show that rails lay where a record says: only that the
+from `maps/network/settings.json`. It cannot show that rails lay where a record says: only that the
 record names a stretch of street that is there.
 """
 
@@ -39,7 +39,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 ADDRESSES = HERE.parent / "maps/addresses/data"
-NETWORK = HERE.parent / "maps/network/network.json"
+SETTINGS = HERE.parent / "maps/network/settings.json"
 ACCEPTED = HERE / "legs-accepted.json"
 
 # All in metres.
@@ -107,8 +107,8 @@ class Streets:
             for name, its in file["streets"].items():
                 for block in its:
                     blocks[name].add((file["place"], (block[0], block[1]), (block[2], block[3])))
-        network = read(NETWORK)
-        return cls(blocks, network["also called"], network["places"])
+        settings = read(SETTINGS)
+        return cls(blocks, settings["also called"], settings["places"])
 
     def of(self, name, town=None):
         """The blocks of a street, with those the Census files under its other names, in one town or in all."""
@@ -256,7 +256,7 @@ class Check:
         if not cross:
             self.say(
                 f"track {track['id']}: `{name}` is no street of maps/addresses/data/ and no place of "
-                "maps/network/network.json"
+                "maps/network/settings.json"
             )
             return None
         junctions = {node for block in cross for node in block}

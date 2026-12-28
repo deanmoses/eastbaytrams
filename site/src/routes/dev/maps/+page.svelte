@@ -1,6 +1,6 @@
 <!--
 @component
-The network map component, drawing the combined geometry file in several ways. A development page: the build leaves it out.
+The network map component, drawing the old network in several ways. A development page: the build leaves it out.
 -->
 <script lang="ts">
     import { browser } from '$app/env';
@@ -15,13 +15,17 @@ The network map component, drawing the combined geometry file in several ways. A
 
     const lines = $derived(data.network.features.filter((feature) => isLine(feature)));
     const shared = $derived(lines.filter((line) => line.properties.kinds.length > 1));
-    // A reader sees a route's number and a track line's name. The ids are what the filters take.
-    const routeChoices = $derived(
-        [
-            ...new Map(
-                lines.flatMap((line) => (line.properties.routes ?? []).map((use) => [use.id, use] as const)),
-            ).values(),
-        ].toSorted((a, b) => a.route.localeCompare(b.route, 'en', { numeric: true })),
+    // A reader sees a service's number and name. The ids are what the filters take.
+    const serviceChoices = $derived(
+        [...new Set(lines.flatMap((line) => line.properties.services.map((service) => service.id)))]
+            .map((id) => {
+                const called = data.called[id];
+                return {
+                    id,
+                    label: [called?.route, called?.name ?? id].filter((part) => part !== undefined).join(' '),
+                };
+            })
+            .toSorted((a, b) => a.label.localeCompare(b.label, 'en', { numeric: true })),
     );
     const dates = $derived(
         [...new Set(lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.shows ?? [])))].toSorted(
@@ -29,31 +33,15 @@ The network map component, drawing the combined geometry file in several ways. A
         ),
     );
 
-    const trackChoices = $derived(
-        [
-            ...new Map(
-                lines.flatMap((line) =>
-                    (line.properties.track_lines ?? []).map((trackLine) => [trackLine.id, trackLine] as const),
-                ),
-            ).values(),
-        ].toSorted((a, b) => a.name.localeCompare(b.name)),
-    );
-
     // The controls below work only in the browser.
     let kinds = $state([...KINDS]);
-    let route = $state('');
-    let trackLine = $state('');
+    let service = $state('');
     let drawn = $state('');
     const show: Selection | undefined = $derived.by(() => {
-        if (drawn === 'track') return { layers: ['track'] };
-        if (drawn === 'routes') return { layers: ['routes'] };
+        if (drawn === 'routed') return { routed: true };
         return drawn ? { date: drawn } : undefined;
     });
-    const lit: Selection = $derived({
-        kinds,
-        ...(route ? { routes: [route] } : {}),
-        ...(trackLine ? { track: [trackLine] } : {}),
-    });
+    const lit: Selection = $derived({ kinds, ...(service ? { ids: [service] } : {}) });
 </script>
 
 <svelte:head>
@@ -69,18 +57,17 @@ The network map component, drawing the combined geometry file in several ways. A
         line ({[...new Set(shared.map((line) => line.properties.street))].join(', ')}).
     </p>
 
-    <h2>The track of about 1916</h2>
+    <h2>The whole network</h2>
     <p>
-        <code>show={`{{ layers: ['track'] }}`}</code>, framed and lettered by <code>labels-1916.json</code>. Where a
-        street carried more than one kind of line, they run side by side.
+        With no <code>show</code>, framed and lettered by <code>labels-1916.json</code>. Where a street carried more
+        than one kind of line, they run side by side.
     </p>
     <NetworkMap
         network={data.network}
         water={data.water}
         frame={data.labels1916.frame}
-        base={data.bases.track1916}
+        base={data.bases.whole}
         width={data.labels1916.width}
-        show={{ layers: ['track'] }}
         alt={data.labels1916.alt}
         labels={data.labels1916.labels}
         plate={data.labels1916.plate}
@@ -88,14 +75,14 @@ The network map component, drawing the combined geometry file in several ways. A
     />
 
     <h2>The tram routes of 1932</h2>
-    <p><code>show={`{{ layers: ['routes'] }}`}</code>, framed and lettered by <code>labels.json</code>.</p>
+    <p><code>show={`{{ routed: true }}`}</code>, framed and lettered by <code>labels.json</code>.</p>
     <NetworkMap
         network={data.network}
         water={data.water}
         frame={data.labels1932.frame}
         base={data.bases.routes1932}
         width={data.labels1932.width}
-        show={{ layers: ['routes'] }}
+        show={{ routed: true }}
         alt={data.labels1932.alt}
         labels={data.labels1932.labels}
         plate={data.labels1932.plate}
@@ -104,8 +91,8 @@ The network map component, drawing the combined geometry file in several ways. A
 
     <h2>Shared streets: Shattuck Avenue and Adeline Street</h2>
     <p>
-        The track of about 1916. North of University Avenue a tram line and the Southern Pacific share Shattuck Avenue.
-        From University Avenue the Key Route joins them, and the two trains go on down Adeline Street.
+        The whole network. North of University Avenue a tram line and the Southern Pacific share Shattuck Avenue. From
+        University Avenue the Key Route joins them, and the two trains go on down Adeline Street.
     </p>
     <NetworkMap
         network={data.network}
@@ -113,20 +100,18 @@ The network map component, drawing the combined geometry file in several ways. A
         frame={data.frames.shattuck}
         base={data.bases.shattuck}
         width={900}
-        show={{ layers: ['track'] }}
         border={false}
         alt="Shattuck Avenue and Adeline Street in Berkeley, with tram, Key Route and Southern Pacific lines side by side."
     />
 
     <h2>Shared streets: Telegraph Avenue</h2>
-    <p>The track of about 1916 near 55th Street: a tram line and a Key Route train.</p>
+    <p>The whole network near 55th Street: a tram line and a Key Route train.</p>
     <NetworkMap
         network={data.network}
         water={data.water}
         frame={data.frames.telegraph}
         base={data.bases.telegraph}
         width={900}
-        show={{ layers: ['track'] }}
         border={false}
         alt="Telegraph Avenue near 55th Street in Oakland, with its tram line and a Key Route train side by side."
     />
@@ -144,21 +129,21 @@ The network map component, drawing the combined geometry file in several ways. A
     />
 
     <h2>One route lit up within the network</h2>
-    <p><code>lit={`{{ routes: ['key-6'] }}`}</code>, with the whole network drawn.</p>
+    <p><code>lit={`{{ ids: ['key-6'] }}`}</code>, with the whole network drawn.</p>
     <NetworkMap
         network={data.network}
         water={data.water}
         frame={data.frames.route6}
         base={data.bases.route6}
         width={900}
-        lit={{ routes: ['key-6'] }}
+        lit={{ ids: ['key-6'] }}
         alt="Route 6 lit up within the whole network."
     />
 
-    <h2>One track line lit up</h2>
+    <h2>One train line lit up</h2>
     <p>
-        <code>lit={`{{ track: ['key-berkeley'] }}`}</code>, with the track of about 1916 drawn. On Shattuck Avenue the
-        Key Route alone is lit.
+        <code>lit={`{{ ids: ['key-berkeley'] }}`}</code>, with the whole network drawn. On Shattuck Avenue the Key Route
+        alone is lit.
     </p>
     <NetworkMap
         network={data.network}
@@ -166,9 +151,8 @@ The network map component, drawing the combined geometry file in several ways. A
         frame={data.frames.berkeley}
         base={data.bases.berkeley}
         width={900}
-        show={{ layers: ['track'] }}
-        lit={{ track: ['key-berkeley'] }}
-        alt="The Key Route's Berkeley line lit up within the track of about 1916."
+        lit={{ ids: ['key-berkeley'] }}
+        alt="The Key Route's Berkeley line lit up within the whole network."
     />
 
     <h2>What one source shows</h2>
@@ -190,28 +174,17 @@ The network map component, drawing the combined geometry file in several ways. A
                 Draw
                 <select bind:value={drawn}>
                     <option value="">everything</option>
-                    <option value="track">the track of about 1916</option>
-                    <option value="routes">the routes of 1932</option>
+                    <option value="routed">the routes of 1932</option>
                     {#each dates as option (option)}<option value={option}>
                             what the source of {option} shows
                         </option>{/each}
                 </select>
             </label>
             <label>
-                Light up route
-                <select bind:value={route}>
-                    <option value="">every route</option>
-                    {#each routeChoices as choice (choice.id)}<option value={choice.id}>
-                            {choice.route}
-                            {choice.name}
-                        </option>{/each}
-                </select>
-            </label>
-            <label>
-                Light up track line
-                <select bind:value={trackLine}>
-                    <option value="">every line</option>
-                    {#each trackChoices as choice (choice.id)}<option value={choice.id}>{choice.name}</option>{/each}
+                Light up service
+                <select bind:value={service}>
+                    <option value="">every service</option>
+                    {#each serviceChoices as choice (choice.id)}<option value={choice.id}>{choice.label}</option>{/each}
                 </select>
             </label>
             {#each KINDS as kind (kind)}
@@ -222,7 +195,7 @@ The network map component, drawing the combined geometry file in several ways. A
             network={data.network}
             water={data.water}
             frame={data.labels1916.frame}
-            base={data.bases.track1916}
+            base={data.bases.whole}
             width={data.labels1916.width}
             {show}
             {lit}

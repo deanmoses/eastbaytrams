@@ -285,9 +285,9 @@ def spellings(phrase: str) -> set[str]:
 
 
 def old_names(phrase: str) -> list[dict]:
-    """What the network data says a street of today was called in the trams' time."""
+    """What the map's settings say a street of today was called in the trams' time."""
     asked = spellings(phrase)
-    streets = json.loads((REPO / "maps/network/network.json").read_text())["names"]["streets"]
+    streets = json.loads((REPO / "maps/network/settings.json").read_text())["names"]["streets"]
     return [entry for street, entries in streets.items() if asked & spellings(street) for entry in entries]
 
 

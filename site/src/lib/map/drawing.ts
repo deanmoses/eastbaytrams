@@ -1,6 +1,6 @@
-// The arithmetic of the network map: turning the combined geometry file, maps/network/data/network.geojson, into
-// what NetworkMap.svelte draws. It has no part in tracing streets, which maps/network/build.py does. Nothing here touches the page, so it
-// runs the same at build time and in the browser.
+// The arithmetic of the network map: turning the old network, as network.ts makes it from the built map file, into
+// what NetworkMap.svelte draws. It has no part in tracing streets, which maps/network/build.py does. Nothing here
+// touches the page, so it runs the same at build time and in the browser.
 
 import type {
     Base,
@@ -66,9 +66,9 @@ export interface Drawn {
     d: string;
 }
 
-/** One route or one line of track, as a shape of its own: what a page links, or shows alone. */
+/** One service, as a shape of its own: what a page links, or shows alone. */
 export interface Way {
-    /** The id of the route, such as `key-6`, or of the line of track, such as `key-berkeley`. */
+    /** The service's id, such as `key-6` or `key-berkeley`. */
     id: string;
     kind: Kind;
     d: string;
@@ -94,18 +94,7 @@ export function projection([west, south, east, north]: Frame, width: number): Vi
 
 const fixed = (value: number): string => String(Math.round(value * 10) / 10);
 
-/**
- * Whether a value read from a file is the geometry file's contents, as far as having its layers and a list of
- * features. The shape of each feature is not looked at here: drawing.test.ts draws every one.
- */
-export function isNetwork(value: unknown): value is Network {
-    if (typeof value !== 'object' || value === null) return false;
-    return (
-        'layers' in value && typeof value.layers === 'object' && 'features' in value && Array.isArray(value.features)
-    );
-}
-
-/** Whether a feature of the geometry file is a stretch of street, and not an end. */
+/** Whether a feature of the network is a stretch of street, and not an end. */
 export const isLine = (feature: Line | End): feature is Line => feature.geometry.type === 'LineString';
 
 /** Whether two points are the same place. A point that is missing is no place. */
@@ -355,7 +344,7 @@ export type Corner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 const CORNERS: Corner[] = ['top-left', 'bottom-left', 'top-right', 'bottom-right'];
 
 /**
- * The corner of a frame for a card laid over the map about a route or line of track. `box` is the card's width and
+ * The corner of a frame for a card laid over the map about a service. `box` is the card's width and
  * height as parts of the frame's. A corner is as clear as the line's nearest point is far from the card's box in
  * it. `keep` chooses more lines for the card to keep off where it can, such as a page's own route: the card's own
  * line comes first, and the card covers the others before it covers that.
@@ -379,8 +368,7 @@ export function clearCorner(
     };
     for (const line of network.features) {
         if (!isLine(line)) continue;
-        const { routes = [], track_lines: trackLines = [] } = line.properties;
-        const isOwn = [...routes, ...trackLines].some((use) => use.id === id);
+        const isOwn = line.properties.services.some((service) => service.id === id);
         const isKept = keep !== undefined && line.properties.kinds.some((kind) => chosen(line, kind, keep));
         if (!isOwn && !isKept) continue;
         // A spot every 10 px along the way, so that a long straight street is not only its two ends.
@@ -422,30 +410,21 @@ export function bestBasis(line: Line, kind: Kind): Basis | undefined {
 }
 
 /** Whether a kind of line on a stretch of street is among those chosen. */
-function chosen(
-    line: Line,
-    kind: Kind,
-    { kinds, layers, track, routes, ids, towns, date, basis }: Selection = {},
-): boolean {
+function chosen(line: Line, kind: Kind, { kinds, ids, routed, towns, date, basis }: Selection = {}): boolean {
     if (kinds && !kinds.includes(kind)) return false;
     if (towns && (line.properties.town === undefined || !towns.includes(line.properties.town))) return false;
     if (basis) {
         const best = bestBasis(line, kind);
         if (!best || !basis.includes(best)) return false;
     }
-    // The track layer's lines of this kind on the stretch.
-    const onTrack = (line.properties.track_lines ?? []).filter((trackLine) => trackLine.kind === kind);
-    // The routes layer holds the Key System's tram routes, so a route says nothing of a train on the same street.
-    const used = kind === 'tram' ? (line.properties.routes ?? []) : [];
-    const claimed = { track: onTrack.length > 0, routes: used.length > 0 };
-    if (layers?.every((layer) => !claimed[layer]) === true) return false;
-    if (track && onTrack.every((trackLine) => !track.includes(trackLine.id))) return false;
-    if (routes !== undefined && used.every((use) => routes !== 'all' && !routes.includes(use.id))) return false;
-    if (ids && [...onTrack, ...used].every((use) => !ids.includes(use.id))) return false;
+    // The services of this kind on the stretch: a tram service says nothing of a train on the same street.
+    const here = line.properties.services.filter((service) => service.kind === kind);
+    if (routed === true && here.every((service) => service.when === undefined)) return false;
+    if (ids && here.every((service) => !ids.includes(service.id))) return false;
     if (date === undefined) return true;
     return (
         line.properties.evidence.some((claim) => claim.kind === kind && claim.shows?.startsWith(date) === true) ||
-        used.some((use) => use.date.startsWith(date))
+        here.some((service) => service.when?.startsWith(date) === true)
     );
 }
 
@@ -821,17 +800,13 @@ export function drawing(
                 if (spot && !beside.has(key(kind, point))) beside.set(key(kind, point), spot);
             }
         }
-        // Each route and line of track on the chain takes the part of it that it ran on, where the chain is drawn.
+        // Each service on the chain takes the part of it that it rode, where the chain is drawn.
         let reached = 0;
         for (const { strand } of chain) {
             const from = reached;
             reached += strand.line.geometry.coordinates.length - 1;
-            const { routes = [], track_lines: trackLines = [] } = strand.line.properties;
-            const ids = [
-                ...(kind === 'tram' ? routes.map((use) => use.id) : []),
-                ...trackLines.filter((trackLine) => trackLine.kind === kind).map((trackLine) => trackLine.id),
-            ];
-            for (const id of new Set(ids)) {
+            const riding = strand.line.properties.services.filter((service) => service.kind === kind);
+            for (const id of new Set(riding.map((service) => service.id))) {
                 const part = parts.get(id) ?? { kind, pieces: [] };
                 part.pieces.push(own.slice(from, reached + 1));
                 parts.set(id, part);
@@ -880,7 +855,7 @@ function offLine(point: Point, points: Point[]): number {
 }
 
 /**
- * Pieces of a line joined end to end wherever one starts or stops where another does, longest first. A route comes
+ * Pieces of a line joined end to end wherever one starts or stops where another does, longest first. A service comes
  * out as one unbroken line with its branches, so it can be drawn in from one end.
  */
 function joined(pieces: Pixel[][]): Pixel[][] {

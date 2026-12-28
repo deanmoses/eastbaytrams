@@ -1,21 +1,15 @@
-// The map data, read at build time from maps/network/, which builds and commits it. The frames and lettering of
-// the two whole maps are in that folder's labels files.
-import network from '#maps/data/network.geojson?raw';
+// The map data, read at build time from maps/network/, which builds and commits it, with what each service is called
+// from data/rail/. The frames and lettering of the two whole maps are in that folder's labels files.
 import water from '#maps/data/water.json';
 import labels1916 from '#maps/labels-1916.json';
 import labels1932 from '#maps/labels.json';
 import { baseFor } from '#lib/map/base.ts';
-import { isNetwork } from '#lib/map/drawing.ts';
-import type { Frame, Label, Network, Picture } from '#lib/map/types.ts';
+import { lines } from '#lib/map/built.ts';
+import type { Frame, Label, Picture } from '#lib/map/types.ts';
+import { records } from '#lib/rail/built.ts';
+import { allCalled } from '#lib/rail/records.ts';
 import { townNames } from '#lib/routes/towns.ts';
 import type { PageServerLoad } from './$types';
-
-/** The geometry file's contents. */
-function parsed(text: string): Network {
-    const value: unknown = JSON.parse(text);
-    if (!isNetwork(value)) throw new Error('maps/network/data/network.geojson has no layers or no features.');
-    return value;
-}
 
 /**
  * A map of a labels file with its own plate, key and street names, and the towns named as every map of the
@@ -42,13 +36,15 @@ const FRAMES = {
 
 export const load: PageServerLoad = () => ({
     water,
-    network: parsed(network),
+    network: lines,
+    /** What a reader sees of each service, by its id: the filters take ids. */
+    called: allCalled(records),
     labels1916: { ...labels1916, labels: lettered(labels1916) },
     labels1932: { ...labels1932, labels: lettered(labels1932) },
     frames: FRAMES,
     /** Today's streets and landmarks under each map, by the map's name. */
     bases: {
-        track1916: baseFor(labels1916.frame),
+        whole: baseFor(labels1916.frame),
         routes1932: baseFor(labels1932.frame),
         shattuck: baseFor(FRAMES.shattuck),
         telegraph: baseFor(FRAMES.telegraph),

@@ -1,7 +1,8 @@
 // Street lookup's measuring: which old lines ran near a place, and how far off. docs/history-pages.md plans the
-// feature, under "Street lookup". It reads the combined geometry file and nothing else, and runs in the browser.
+// feature, under "Street lookup". It reads the old network and what each service is called, and runs in the browser.
 import { bestBasis, isLine } from '../map/drawing.ts';
-import type { Basis, Kind, Layer, Network, Point } from '../map/types.ts';
+import type { Basis, Kind, Network, Point } from '../map/types.ts';
+import type { Called } from '../rail/records.ts';
 
 const M_PER_DEG = 111_320;
 // A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
@@ -12,14 +13,17 @@ export const WALK = 800;
 
 /** An old line and how near it came to a place. */
 export interface Near {
-    /** The line's permanent id, such as `key-6` or `ot-telegraph`. */
+    /** The service's permanent id, such as `key-6` or `key-berkeley`. */
     id: string;
-    /** A route of the routes layer, or a line of the track layer. A street both layers claim gives one of each. */
-    layer: Layer;
     kind: Kind;
-    /** A route's number, such as `6`. A line of track has none. */
+    /**
+     * Whether it rode that stretch by a routing with a day, as a numbered route of the 1932 list did. One known only
+     * from its rails did not.
+     */
+    routed: boolean;
+    /** A route's number, such as `6`, where it had one. */
     route?: string;
-    /** What a reader sees, such as `College` or `Key Route: Berkeley line`. */
+    /** What a reader sees, such as `College` or `Berkeley line`. */
     name: string;
     /** How far the place is from the nearest of the line's rails, in metres. */
     metres: number;
@@ -57,33 +61,28 @@ function nearest(point: Point, points: Point[]): { metres: number; at: Point } {
 }
 
 /**
- * Every line of the network with how near it came to a place, nearest first. A route and a line of track are each
- * given once, by the stretch of street that comes nearest. The caller chooses how far is near: `within` does it.
+ * Every service of the network with how near it came to a place, nearest first. Each is given once, by the stretch
+ * of street that comes nearest. `called` is what to call each, by id. The caller chooses how far is near: `within`
+ * does it.
  */
-export function linesNear(network: Network, point: Point): Near[] {
+export function linesNear(network: Network, point: Point, called: Record<string, Called>): Near[] {
     const found = new Map<string, Near>();
     for (const feature of network.features) {
         if (!isLine(feature)) continue;
-        const { street, town, track_lines: trackLines = [], routes = [] } = feature.properties;
+        const { street, town, services } = feature.properties;
         const spot = nearest(point, feature.geometry.coordinates);
-        const here: Omit<Near, 'metres' | 'at' | 'street' | 'town' | 'basis'>[] = [
-            // The routes layer holds tram routes only.
-            ...routes.map(({ id, route, name }) => ({
-                id,
-                layer: 'routes' as const,
-                kind: 'tram' as const,
-                route,
-                name,
-            })),
-            ...trackLines.map(({ id, name, kind }) => ({ id, layer: 'track' as const, kind, name })),
-        ];
-        for (const line of here) {
-            const key = `${line.layer} ${line.id}`;
-            const before = found.get(key);
+        for (const { id, kind } of services) {
+            const before = found.get(id);
             if (before && before.metres <= spot.metres) continue;
-            const basis = bestBasis(feature, line.kind);
-            found.set(key, {
-                ...line,
+            const basis = bestBasis(feature, kind);
+            const name = called[id];
+            found.set(id, {
+                id,
+                kind,
+                // A service is on a stretch once for each day it is known to have ridden there.
+                routed: services.some((service) => service.id === id && service.when !== undefined),
+                ...(name?.route === undefined ? {} : { route: name.route }),
+                name: name?.name ?? id,
                 ...spot,
                 street,
                 ...(town === undefined ? {} : { town }),
@@ -103,19 +102,19 @@ export function within(lines: Near[], walk: number = WALK): Near[] {
     return near.length > 0 ? near : lines.slice(0, 1);
 }
 
-// A tram line of the track layer is the same rails as a route where both come this near the same distance off, in
-// metres, on one street.
+// A tram service known only from its rails is on the same rails as a route where both come this near the same
+// distance off, in metres, on one street.
 const SAME_RAILS = 30;
 
 /**
- * The lines to tell a visitor of, from those found: a tram line of the track layer is left out where a numbered route
- * ran on the same rails, since the two are one line under two names. Train lines are no route's, and stay.
+ * The lines to tell a visitor of, from those found: a tram service that is not routed is left out where a routed one
+ * ran on the same rails, since the route's page tells of them. Train lines are no route's, and stay.
  */
 export function told(lines: Near[]): Near[] {
-    const routes = lines.filter((line) => line.layer === 'routes');
+    const routes = lines.filter((line) => line.routed);
     return lines.filter(
         (line) =>
-            line.layer === 'routes' ||
+            line.routed ||
             line.kind !== 'tram' ||
             routes.every((route) => route.street !== line.street || Math.abs(route.metres - line.metres) > SAME_RAILS),
     );

@@ -5,7 +5,9 @@ import { test } from 'node:test';
 import { cityPages } from '../cities/cities.ts';
 import type { CityContents, Remnants, Town } from '../cities/types.ts';
 import { isLine, strands } from '../map/drawing.ts';
-import type { Network } from '../map/types.ts';
+import { networkOf } from '../map/network.ts';
+import { readMap, readRecords } from '../rail/read-records.ts';
+import { companyOf, kindOf } from '../rail/records.ts';
 import { routePages } from '../routes/routes.ts';
 import { readSources } from '../routes/read-sources.ts';
 import type { Overlaps, RouteContents, RouteList } from '../routes/types.ts';
@@ -17,12 +19,17 @@ const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, re
 
 const contents = read('data/systems.json') as SystemContents;
 const list = read('maps/network/network.json') as RouteList;
-const network = read('maps/network/data/network.geojson') as Network;
+const file = readMap();
+const names = file.names ?? {};
+const records = readRecords();
+const network = networkOf(file, records.services);
 const sources = readSources();
 const routes = routePages(
     read('data/routes.json') as RouteContents,
     list,
     network,
+    names,
+    records,
     read('maps/buses/overlaps.json') as Overlaps,
     sources,
 );
@@ -32,22 +39,20 @@ const cities = cityPages(
     read('maps/network/data/towns.json') as Town[],
     list,
     network,
+    names,
+    records,
     routes,
     sources,
 );
 
-const pages = systemPages(contents, list, network, routes, cities, sources);
+const pages = systemPages(contents, list, network, records, routes, cities, sources);
 const page = (slug: string) => {
     const found = pages.find((candidate) => candidate.slug === slug);
     assert.ok(found, `no page at ${slug}`);
     return found;
 };
-const listed = [...list.routes.lines, ...list.track.lines];
 const lines = network.features.filter((feature) => isLine(feature));
-const idsOn = (line: (typeof lines)[number]): string[] => [
-    ...(line.properties.routes ?? []).map((use) => use.id),
-    ...(line.properties.track_lines ?? []).map((use) => use.id),
-];
+const idsOn = (line: (typeof lines)[number]): string[] => line.properties.services.map((use) => use.id);
 
 test('every system of the file has one page, at an address of its own', () => {
     assert.deepEqual(
@@ -58,19 +63,27 @@ test('every system of the file has one page, at an address of its own', () => {
     assert.ok(pages.length >= 3);
 });
 
-test('every route and line of the network file belongs to one system, by its company', () => {
-    for (const line of listed) {
-        const holding = pages.filter((system) => system.ids.includes(line.id));
-        assert.equal(holding.length, 1, `${line.id} is in ${String(holding.length)} systems`);
-        assert.equal(holding[0]?.companies.includes(line.company), true, line.id);
-        assert.equal(systemOf(pages, line.id), holding[0]);
+test('every service of the records belongs to one system, by its company', () => {
+    for (const service of records.services) {
+        const holding = pages.filter((system) => system.ids.includes(service.id));
+        assert.equal(holding.length, 1, `${service.id} is in ${String(holding.length)} systems`);
+        assert.equal(holding[0]?.companies.includes(companyOf(records, service)), true, service.id);
+        assert.equal(systemOf(pages, service.id), holding[0]);
     }
     assert.equal(systemOf(pages, 'no-such-line'), undefined);
+    // A grouping of streets that was only a way to read a map is no service, and no system's.
+    assert.equal(systemOf(pages, 'ot-telegraph'), undefined);
+    // A company is named as the public called it when the service is first known: the trains of 1911 were the
+    // Key Route's, and every company so named is one the systems file covers.
+    assert.deepEqual(
+        [...new Set(records.services.map((service) => companyOf(records, service)))].toSorted(),
+        contents.systems.flatMap((system) => system.companies).toSorted(),
+    );
 });
 
 test('a company the systems file leaves out stops the build', () => {
     const short = { systems: contents.systems.filter((system) => system.slug !== 'southern-pacific') };
-    assert.throws(() => systemPages(short, list, network, routes, cities, sources), /no system/v);
+    assert.throws(() => systemPages(short, list, network, records, routes, cities, sources), /no system/v);
 });
 
 test('every system has dates, lines, cities, a length and a map', () => {
@@ -89,13 +102,13 @@ test('every system has dates, lines, cities, a length and a map', () => {
 });
 
 test('the map lights every line of a system, and no line that is not its own', () => {
-    const kindOf = new Map(listed.map((line) => [line.id, line.kind]));
+    const kinds = new Map(records.services.map((service) => [service.id, kindOf(service)]));
     for (const system of pages) {
         const lit = strands(network, undefined, system.lit).filter((strand) => strand.lit);
         const mine = new Set(system.ids);
         /** The kinds of line the system had on a stretch of street. */
         const kindsOn = (line: (typeof lines)[number]) =>
-            new Set(idsOn(line).flatMap((id) => (mine.has(id) ? (kindOf.get(id) ?? []) : [])));
+            new Set(idsOn(line).flatMap((id) => (mine.has(id) ? (kinds.get(id) ?? []) : [])));
         for (const line of lines) {
             for (const kind of kindsOn(line))
                 assert.ok(
@@ -114,7 +127,7 @@ test('the map lights every line of a system, and no line that is not its own', (
     assert.ok(key.every((strand) => idsOn(strand.line).some((id) => !id.startsWith('ess-'))));
 });
 
-test("a line is linked where it has a page, and a tram line with none is named only under another system's routes", () => {
+test("a line is linked where it has a page, and a tram service with none is left off where its own system's routes ran on its rails", () => {
     const paged = new Map(routes.map((route) => [route.id, route.slug]));
     const numbered = routes.filter((route) => route.kind === 'route');
     for (const system of pages) {
@@ -125,7 +138,9 @@ test("a line is linked where it has a page, and a tram line with none is named o
                 assert.deepEqual(line.told, [], line.id);
                 continue;
             }
-            // The routes that ran on its rails, which are all another system's and all named.
+            // The routes that ran on its rails, which are all another system's and all named. One no route ran on
+            // is named alone.
+            assert.equal(line.group, 'tram', line.id);
             const on = numbered.filter((route) =>
                 lines.some((stretch) => idsOn(stretch).includes(line.id) && idsOn(stretch).includes(route.id)),
             );
@@ -145,7 +160,7 @@ test("a line is linked where it has a page, and a tram line with none is named o
     assert.ok(page('southern-pacific').lines.every((line) => line.slug !== undefined));
     // Every numbered route is the Key System's, and every train line is on its system's page.
     assert.equal(page('key-system').lines.filter((line) => line.group === 'route').length, list.routes.lines.length);
-    const trains = list.track.lines.filter((line) => line.kind !== 'tram').map((line) => line.id);
+    const trains = records.services.filter((service) => service.type === 'train').map((service) => service.id);
     assert.deepEqual(
         pages
             .flatMap((system) => system.lines.filter((line) => line.group === 'train').map((line) => line.id))
@@ -166,8 +181,9 @@ test('the systems come out as the files have them', () => {
         ['east-shore-and-suburban'],
     );
     assert.ok(key.metres.tram > 0 && key.metres.train > 0);
-    // Oakland Traction's groupings of streets, such as West Oakland, are told by the routes that ran on them.
-    assert.ok(key.lines.every((line) => line.slug !== undefined));
+    // A service known only from its rails, with no page and no name, is named by them, where no route ran on them.
+    const sixteenth = key.lines.find((line) => line.id === 'ot-16th');
+    assert.deepEqual([sixteenth?.heading, sixteenth?.slug, sixteenth?.group], ['16th Street', undefined, 'tram']);
     assert.deepEqual(key.ran, { opened: '1869', closed: '1958' });
     assert.equal(key.lines.find((line) => line.id === 'key-berkeley')?.heading, 'The Berkeley line');
 
@@ -177,19 +193,19 @@ test('the systems come out as the files have them', () => {
 
     const richmond = page('east-shore-and-suburban');
     assert.equal(richmond.into?.slug, 'key-system');
+    // Its cities are those its own services are drawn in, north to south.
     assert.deepEqual(
         richmond.cities.map((city) => city.name),
         ['Richmond', 'San Pablo', 'El Cerrito'],
     );
-    // Its first line has no page of its own: the Key System's route 1 ran on its rails.
-    const macdonald = richmond.lines.find((line) => line.id === 'ess-macdonald');
-    assert.equal(macdonald?.heading, 'Macdonald Avenue');
-    assert.equal(macdonald.slug, undefined);
-    assert.deepEqual(
-        macdonald.told.map((route) => route.slug),
-        ['1-hayward-richmond'],
-    );
-    assert.deepEqual(richmond.ran, { opened: '1904', closed: '1933' });
+    // Its first line, on Macdonald Avenue, is known only as the rails the Key System's route 1 ran on. No service of
+    // its own rides them, so the line is the Key System's on these pages, and not lit on this system's map.
+    assert.ok(richmond.lines.every((line) => line.id.startsWith('ess-') && line.kind === 'tram'));
+    assert.equal(richmond.ids.includes('key-1'), false);
+    const lit = strands(network, undefined, richmond.lit).filter((strand) => strand.lit);
+    assert.ok(lit.length > 0 && lit.every((strand) => strand.line.properties.street !== 'Macdonald Ave'));
+    // The years are those of its services in the route list, which lie within the system's own dates.
+    assert.ok((richmond.ran.opened ?? '') >= '1904' && (richmond.ran.closed ?? '9999') <= '1933');
     assert.equal(richmond.events[0]?.when, 'July 28, 1904');
     assert.equal(richmond.events.find((event) => event.label === 'First tram')?.date, '1904-07-28');
 });

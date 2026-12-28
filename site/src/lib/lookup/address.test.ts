@@ -3,7 +3,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { isNetwork } from '../map/drawing.ts';
+import { networkOf } from '../map/network.ts';
+import { readMap, readRecords } from '../rail/read-records.ts';
+import { allCalled } from '../rail/records.ts';
 import type { Point } from '../map/types.ts';
 import { corners, house, isAddresses } from './address.ts';
 import type { Addresses, Block } from './address.ts';
@@ -111,17 +113,16 @@ test("Berkeley's 2500 block of Hillegass Avenue starts at Dwight Way", () => {
 });
 
 test('a corner the old lines met at is on those lines', () => {
-    const read: unknown = JSON.parse(
-        readFileSync(new URL('../../../../maps/network/data/network.geojson', import.meta.url), 'utf8'),
-    );
-    assert.ok(isNetwork(read));
+    const records = readRecords();
+    const read = networkOf(readMap(), records.services);
+    const called = allCalled(records);
     const [corner] = corners(blocks('College Ave'), blocks('Dwight Way'));
     assert.ok(corner);
-    const six = linesNear(read, corner).find((line) => line.id === 'key-6');
+    const six = linesNear(read, corner, called).find((line) => line.id === 'key-6');
     assert.ok(six && six.metres < 15, `${String(six?.metres)} m`);
     // Hillegass Avenue had no rails, and College Avenue's are two blocks east of it.
     const [quiet] = corners(blocks('Hillegass Ave'), blocks('Derby St'));
     assert.ok(quiet);
-    const [nearest] = linesNear(read, quiet);
+    const [nearest] = linesNear(read, quiet, called);
     assert.ok(nearest && nearest.metres > 100 && nearest.metres < 500, `${String(nearest?.metres)} m`);
 });

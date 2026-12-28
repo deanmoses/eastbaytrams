@@ -163,6 +163,10 @@ check python3 maps/network/check_dates.py
 echo -n "Data: the old network data and the records in data/rail/ agree... "
 check python3 maps/network/check_moved.py
 
+# The map is built from the records and committed, so a record changed without a rebuild leaves it stale.
+echo -n "Data: the built map is what the records make... "
+check python3 maps/network/build.py --check
+
 # A leg names its track and two cross streets by hand, and nothing else holds the names to the street.
 echo -n "Data: each leg lies on its track, and each track's ends meet its street... "
 check python3 data/check_legs.py

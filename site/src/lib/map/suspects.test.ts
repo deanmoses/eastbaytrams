@@ -1,9 +1,11 @@
-// The suspect finder's test. It tries the finder on lines made up for it, then holds the real geometry file to the
+// The suspect finder's test. It tries the finder on lines made up for it, then holds the real map file to the
 // list of faults that maps/network/ has let stand: a new suspect fails, and so does a listed one that is gone.
 // Run with `npm test` in site/.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { readMap, readRecords } from '../rail/read-records.ts';
+import { networkOf } from './network.ts';
 import { suspects } from './suspects.ts';
 import type { Fault, Suspect } from './suspects.ts';
 import type { End, Line, Network, Point } from './types.ts';
@@ -16,7 +18,7 @@ const place = (east: number, north: number): Point => [-122.27 + east * EAST, 37
 
 const line = (street: string, ...coordinates: Point[]): Line => ({
     geometry: { type: 'LineString', coordinates },
-    properties: { street, kinds: ['tram'], layers: ['track'], evidence: [] },
+    properties: { street, kinds: ['tram'], services: [{ id: 'ot-made-up', kind: 'tram' }], evidence: [] },
 });
 const end = (at: Point): End => ({
     geometry: { type: 'Point', coordinates: at },
@@ -24,7 +26,6 @@ const end = (at: Point): End => ({
 });
 /** A network of these lines, with an end point at each place given. */
 const network = (lines: Line[], ends: Point[]): Network => ({
-    layers: {},
     features: [...lines, ...ends.map((at) => end(at))],
 });
 const found = (lines: Line[], ends: Point[]): string[] =>
@@ -83,8 +84,8 @@ const near = (a: Point, b: Point): boolean => Math.hypot((a[0] - b[0]) * 87_960,
 const matches = (suspect: Suspect, entry: Accepted): boolean =>
     suspect.fault === entry.fault && near(suspect.at, entry.at);
 
-test('every suspect in the geometry file is on the accepted list, and every entry there is still a suspect', () => {
-    const all = suspects(read('data/network.geojson') as Network);
+test('every suspect in the map file is on the accepted list, and every entry there is still a suspect', () => {
+    const all = suspects(networkOf(readMap(), readRecords().services));
     const accepted = read('suspects-accepted.json') as Accepted[];
     const fresh = all.filter((suspect) => accepted.every((entry) => !matches(suspect, entry)));
     assert.deepEqual(

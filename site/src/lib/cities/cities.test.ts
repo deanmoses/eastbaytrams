@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { isLine, strands } from '../map/drawing.ts';
-import type { Network } from '../map/types.ts';
+import { networkOf } from '../map/network.ts';
+import { readMap, readRecords } from '../rail/read-records.ts';
+import { calledOf } from '../rail/records.ts';
 import { routePages } from '../routes/routes.ts';
 import { readSources } from '../routes/read-sources.ts';
 import type { Overlaps, RouteContents, RouteList } from '../routes/types.ts';
@@ -17,17 +19,22 @@ const contents = read('data/cities.json') as CityContents;
 const remnants = read('data/remnants.json') as Remnants;
 const towns = read('maps/network/data/towns.json') as Town[];
 const list = read('maps/network/network.json') as RouteList;
-const network = read('maps/network/data/network.geojson') as Network;
+const file = readMap();
+const names = file.names ?? {};
+const records = readRecords();
+const network = networkOf(file, records.services);
 const sources = readSources();
 const routes = routePages(
     read('data/routes.json') as RouteContents,
     list,
     network,
+    names,
+    records,
     read('maps/buses/overlaps.json') as Overlaps,
     sources,
 );
 
-const pages = cityPages(contents, remnants, towns, list, network, routes, sources);
+const pages = cityPages(contents, remnants, towns, list, network, names, records, routes, sources);
 const page = (name: string) => {
     const found = pages.find((candidate) => candidate.name === name);
     assert.ok(found, `no page for ${name}`);
@@ -115,30 +122,30 @@ test('no source is listed twice on a page', () => {
         assert.equal(new Set(city.sources.map((source) => source.url)).size, city.sources.length, city.name);
 });
 
-test('a tram line with no page is named only where no page covers its street', () => {
+test('a tram service with no page is named by its tracks, and only where no page covers its street', () => {
     const paged = new Set(routes.filter((route) => route.kind !== 'train').map((route) => route.id));
     const lines = network.features.filter((feature) => isLine(feature));
+    const unpaged = records.services.filter((service) => service.type === 'tram' && !paged.has(service.id));
+    let named = 0;
     for (const city of pages) {
         for (const unlinked of city.routes.filter((route) => route.slug === undefined)) {
-            const listed = list.track.lines.find((line) => line.name === unlinked.heading);
-            assert.ok(listed, `${unlinked.heading} is no line of the track layer`);
-            assert.equal(paged.has(listed.id), false, `${unlinked.heading} has a page and no link to it`);
+            const service = unpaged.find((each) => calledOf(records, each).name === unlinked.heading);
+            assert.ok(service, `${unlinked.heading} is no tram service without a page`);
+            assert.equal(unlinked.kind, 'line');
             const alone = lines.some(
                 (line) =>
                     line.properties.town === city.name &&
-                    line.properties.track_lines?.some((use) => use.id === listed.id) === true &&
-                    [...(line.properties.routes ?? []), ...(line.properties.track_lines ?? [])].every(
-                        (use) => !paged.has(use.id),
-                    ),
+                    line.properties.services.some((use) => use.id === service.id) &&
+                    line.properties.services.every((use) => !paged.has(use.id)),
             );
             assert.ok(alone, `a page covers all of ${unlinked.heading} in ${city.name}`);
+            named += 1;
         }
     }
-    // The East Shore and Suburban's line is San Pablo's only one, and has no page.
-    assert.deepEqual(
-        page('San Pablo').routes.map((route) => route.slug),
-        [undefined],
-    );
+    // The 16th Street cars in Oakland have no page and no name: they are named by their rails.
+    assert.ok(named > 0);
+    const sixteenth = page('Oakland').routes.find((route) => route.heading === '16th Street');
+    assert.ok(sixteenth !== undefined && sixteenth.slug === undefined && sixteenth.metres > 0);
 });
 
 test('two cities whose lines meet each name the other', () => {
