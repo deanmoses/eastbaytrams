@@ -35,6 +35,11 @@
             "type": "string",
             "minLength": 1
         },
+        "unnamed": {
+            "description": "Held where the source shows the thing and does not name it: a line drawn on a map along a street it does not letter. A fact that rests on it is our fit of the line to a street.",
+            "type": "boolean",
+            "const": true
+        },
         "medium": {
             "description": "How the source was read, which says how far to trust the quote.",
             "enum": ["scan", "OCR text", "reader's OCR text", "PDF text", "web page", "search snippet", "not opened"]

@@ -115,6 +115,14 @@ for (const [kind, all] of [
         for (const claim of held(record, 'claims').flatMap((list) => strings(list))) {
             if (!claims.has(claim)) problems.push(`${kind} ${id}: no claim ${claim} in data/evidence/claims/`);
         }
+        // A fact resting only on claims that do not name the thing is our fit, and has to say how it follows.
+        for (const basis of held(record, 'basis')) {
+            if (!isRecord(basis) || basis['reasoning'] !== undefined) continue;
+            const rests = strings(basis['claims']);
+            if (rests.length > 0 && rests.every((claim) => claims.get(claim)?.['unnamed'] === true)) {
+                problems.push(`${kind} ${id}: a basis rests only on claims that name nothing, and gives no reasoning`);
+            }
+        }
         for (const company of held(record, 'company')) {
             if (typeof company === 'string' && !companies.has(company)) {
                 problems.push(`${kind} ${id}: no company ${company} in data/rail/companies/`);

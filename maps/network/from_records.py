@@ -17,7 +17,8 @@ give, and compare_records.py measures the rest. Delete both with network.json.
 How each field is made is in the function that makes it. Four readings are the adapter's own, since no field
 holds them:
 
-- a claim whose id ends in `-unnamed` is `inferred`, any other `read`, and a basis with no claim `guessed`;
+- a claim marked `unnamed`, or any claim of a basis marked `inferred`, is `inferred`, any other `read`, and a basis
+  with no claim `guessed`; a track's `stretches` are not read yet;
 - a train of the company `key-system` is kind `key`, and of `southern-pacific` kind `sp`;
 - a day that rests on several claims is given the first, since the old data has one claim to a day;
 - a dated fact holds for a whole street of a line when it has no `between` and no `part`, or its `between` is
@@ -94,7 +95,8 @@ class Records:
         """A basis as the old data's evidence: (basis, source) for each source it names, or a guess."""
         found = set()
         for claim in basis.get("claims", []):
-            found.add(("inferred" if claim.endswith("-unnamed") else "read", self.claims[claim]["source"]))
+            unnamed = basis.get("inferred") or self.claims[claim].get("unnamed")
+            found.add(("inferred" if unnamed else "read", self.claims[claim]["source"]))
         return found or {("guessed", None)}
 
     def entry(self, moment: dict, power: str | None = None) -> dict:

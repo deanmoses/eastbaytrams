@@ -9,7 +9,8 @@
             "railroad-commission-volumes/decision-15634-tracks-at-addison",
             "railroad-commission-volumes/decision-15634-key-system-east-side"
         ],
-        "reasoning": "Between University Avenue and Center Street the avenue had two sides, with the Southern Pacific's station between them. The east side, once Stanford Place, is today's Kala Bagai Way. The decision puts the Key System's train track there and does not say which side its tram track was on. A franchise of April 1900 routes the trams by Stanford Place, so they are put on the east side."
+        "reasoning": "Between University Avenue and Center Street the avenue had two sides, with the Southern Pacific's station between them. The east side, once Stanford Place, is today's Kala Bagai Way. The decision puts the Key System's train track there and does not say which side its tram track was on. A franchise of April 1900 routes the trams by Stanford Place, so they are put on the east side.",
+        "inferred": true
     },
     "owners": [
         {

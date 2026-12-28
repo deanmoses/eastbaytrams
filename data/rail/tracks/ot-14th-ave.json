@@ -8,6 +8,27 @@
         "claims": ["tundria-1932/14th-ave", "terminal-railways-1916/14th-ave-unnamed", "tundria-1932/route-16"],
         "reasoning": "Above Foothill Boulevard it rests on a second reading of the 1916 map alone, which has track up 14th Avenue, and the scan was not looked at again for it; the 1911 map shows a 14th Avenue line climbing to meet the top of the Fruitvale Avenue line. From International Boulevard to Foothill Boulevard it rests on route 16 alone: the 1932 list has that route on 14th Avenue between East 18th Street and High Street, and that it reached High Street by International Boulevard is a guess."
     },
+    "stretches": [
+        {
+            "between": ["Foothill Blvd", "Macarthur Blvd"],
+            "basis": {
+                "claims": ["terminal-railways-1916/14th-ave-unnamed"],
+                "reasoning": "The street is the one that fits where the line lies."
+            }
+        },
+        {
+            "between": ["Foothill Blvd", "E 18th St"],
+            "basis": {
+                "reasoning": "A guess: no source shows rails on this stretch. It joins what is known on either side."
+            }
+        },
+        {
+            "between": ["E 18th St", "E 21st St"],
+            "basis": {
+                "claims": ["tundria-1932/14th-ave", "tundria-1932/route-16"]
+            }
+        }
+    ],
     "owners": [
         {
             "company": "oakland-traction",

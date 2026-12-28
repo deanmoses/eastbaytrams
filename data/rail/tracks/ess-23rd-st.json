@@ -12,6 +12,21 @@
         ],
         "reasoning": "North of Macdonald Avenue the 1911 map draws a line along a road it names Road No. 14, to the town of San Pablo, which is taken to be 23rd Street; where it ended was not made out. South of Macdonald Avenue the El Cerrito chronology has the Pullman line opened on 10 April 1909 on 23rd Street and Railroad Avenue, now Carlson Boulevard; it gives the streets in words and was not checked against a map of the time. A Railroad Commission decision of 19 October 1916 names the same way, with \"Twenty-third avenue\", which is taken to be 23rd Street."
     },
+    "stretches": [
+        {
+            "between": ["Rheem Ave", "Macdonald Ave"],
+            "basis": {
+                "claims": ["gibbs-hill-1911/23rd-st-unnamed"],
+                "reasoning": "The street is the one that fits where the line lies."
+            }
+        },
+        {
+            "between": ["Macdonald Ave", "Carlson Blvd"],
+            "basis": {
+                "claims": ["el-cerrito-chronology/23rd-st", "railroad-commission-volumes/23rd-st-unnamed"]
+            }
+        }
+    ],
     "owners": [
         {
             "company": "east-shore-and-suburban",

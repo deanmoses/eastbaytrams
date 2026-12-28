@@ -36,6 +36,31 @@
         "basis": {
             "$ref": "common.schema.json#/$defs/basis"
         },
+        "stretches": {
+            "description": "Where part of the track rests on other grounds than the rest: a source names the street on one stretch and only draws a line on the next, or a stretch is a guess. A part no entry covers rests on the track's own `basis`.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "between": {
+                        "description": "The two cross streets, or places, of the track that the stretch lies between, in the order of `from` and `to`.",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                    },
+                    "basis": {
+                        "$ref": "common.schema.json#/$defs/basis"
+                    }
+                },
+                "required": ["between", "basis"],
+                "additionalProperties": false
+            }
+        },
         "owners": {
             "description": "Who owned the rails, and when, each by the company's id.",
             "type": "array",

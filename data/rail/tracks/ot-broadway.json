@@ -8,6 +8,22 @@
         "claims": ["gibbs-hill-1911/broadway"],
         "reasoning": "The map names Broadway from downtown to College Avenue. North of College Avenue it draws a line that Broadway fits and does not name the street. A Railroad Commission decision of 8 December 1915 has a Broadway line that ended at Broadway Terrace, and refused an extension along Broadway north-west of Broadway Terrace, so the track ends there."
     },
+    "stretches": [
+        {
+            "between": ["2nd St", "College Ave"],
+            "basis": {
+                "claims": ["gibbs-hill-1911/broadway"]
+            }
+        },
+        {
+            "between": ["College Ave", "Broadway Ter"],
+            "basis": {
+                "claims": ["gibbs-hill-1911/broadway"],
+                "inferred": true,
+                "reasoning": "The old network data marks this stretch as inferred from the source, not read off it."
+            }
+        }
+    ],
     "owners": [
         {
             "company": "oakland-traction",

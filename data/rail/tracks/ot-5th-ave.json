@@ -7,6 +7,26 @@
     "basis": {
         "claims": ["gibbs-hill-1911/5th-ave", "railroad-commission-volumes/5th-ave", "oakland-tribune/5th-ave"]
     },
+    "stretches": [
+        {
+            "between": ["Foothill Blvd", "E 12th St"],
+            "basis": {
+                "claims": ["gibbs-hill-1911/5th-ave", "railroad-commission-volumes/5th-ave", "oakland-tribune/5th-ave"]
+            }
+        },
+        {
+            "between": ["E 18th St", "Foothill Blvd"],
+            "basis": {
+                "claims": ["railroad-commission-volumes/5th-ave"]
+            }
+        },
+        {
+            "between": ["E 12th St", "E 8th St"],
+            "basis": {
+                "claims": ["oakland-tribune/5th-ave"]
+            }
+        }
+    ],
     "owners": [
         {
             "company": "oakland-traction",

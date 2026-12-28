@@ -35,10 +35,18 @@
                     "description": "How the fact follows, in a sentence or two, wherever it says more or other than the claims do.",
                     "type": "string",
                     "minLength": 1
+                },
+                "inferred": {
+                    "description": "Held where the fact goes beyond what its claims say outright, though they name the thing: a source names a street and the fact takes the line further along it. The reasoning says how. A fact whose claims are all `unnamed` is inferred without it, and one with no claim is a guess.",
+                    "type": "boolean",
+                    "const": true
                 }
             },
             "minProperties": 1,
-            "additionalProperties": false
+            "additionalProperties": false,
+            "dependentRequired": {
+                "inferred": ["claims", "reasoning"]
+            }
         },
         "moment": {
             "description": "A date, with a basis of its own where it rests on something the fact's own basis does not cover.",

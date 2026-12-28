@@ -9,6 +9,22 @@
         "claims": ["gibbs-hill-1911/webster-st", "railroad-commission-volumes/webster-st"],
         "reasoning": "The 1911 map names Webster Street on the line. From Santa Clara Avenue to Central Avenue it rests on a Railroad Commission decision of 15 December 1915, which counts the houses between Buena Vista Avenue and Central Avenue as served by the company's tram line on Webster Street: so the track ran at least that far, the extent is inferred, and how the cars went on from Central Avenue is not known. A decision of 1928 has the Santa Clara Avenue cars still crossing the estuary by the Webster Street bridge."
     },
+    "stretches": [
+        {
+            "between": ["Atlantic Ave", "Santa Clara Ave"],
+            "basis": {
+                "claims": ["gibbs-hill-1911/webster-st", "railroad-commission-volumes/webster-st"]
+            }
+        },
+        {
+            "between": ["Santa Clara Ave", "Central Ave"],
+            "basis": {
+                "claims": ["gibbs-hill-1911/webster-st", "railroad-commission-volumes/webster-st"],
+                "inferred": true,
+                "reasoning": "The old network data marks this stretch as inferred from the source, not read off it."
+            }
+        }
+    ],
     "owners": [
         {
             "company": "oakland-traction",

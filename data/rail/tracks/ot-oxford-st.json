@@ -12,6 +12,21 @@
         ],
         "reasoning": "The 1911 map shows a jog round the west side of the campus, which Oxford Street fits. The 1916 map letters Oxford Street north from Hearst Avenue. Between University Avenue and Hearst Avenue no map was read for it: it rests on the 1900 extension, which went by Oxford Street from University Avenue to Cedar Street."
     },
+    "stretches": [
+        {
+            "between": ["Hearst Ave", "Rose St"],
+            "basis": {
+                "claims": ["terminal-railways-1916/oxford-st"]
+            }
+        },
+        {
+            "between": ["Fulton St", "University Ave"],
+            "basis": {
+                "claims": ["gibbs-hill-1911/oxford-st"],
+                "reasoning": "The street is the one that fits where the line lies."
+            }
+        }
+    ],
     "owners": [
         {
             "company": "oakland-traction",

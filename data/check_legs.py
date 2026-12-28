@@ -2,7 +2,8 @@
 
 A track in `rail/tracks/` is rails in one `street`, `from` one cross street or place `to` another. A
 service's leg names a track and the two cross streets it rode `between`, and so do a dated fact in a
-track's `use` and a track of a stub. Nothing in the records' schemas holds those names to the street:
+track's `use`, a stretch of a track's `stretches` and a track of a stub. Nothing in the records' schemas holds
+those names to the street:
 a track once ended at a street that never meets its own, and five stopped short of where a route rode.
 
 This checks them by name and order, not by drawing lines. It lays each street out as the address
@@ -12,7 +13,7 @@ files have it, block by block, and finds how far along it each cross street meet
   with nothing to choose between them;
 - a track whose two ends are one spot;
 - a `between` that lies beyond its track's ends, or whose two names are one spot;
-- a `between` of a track's `use` that runs against the track's `from` and `to`;
+- a `between` of a track's `use` or `stretches` that runs against the track's `from` and `to`;
 - a leg that begins far from where the leg before it ends, though the two name the same corner.
 
 Run it from anywhere after changing a track or a service:
@@ -360,16 +361,17 @@ class Check:
         for track in self.tracks.values():
             self.place_track(track)
         for track in self.tracks.values():
-            for entry in track.get("use", []):
-                if "between" not in entry:
-                    continue
-                found = self.between(track["id"], entry["between"], f"track {track['id']}: a `use` entry")
-                _, start, end = self.placed.get(track["id"], (None, 0, 0))
-                if found and (found[1][1] - found[0][1]) * (end - start) < 0:
-                    self.say(
-                        f"track {track['id']}: its `use` between `{entry['between'][0]}` and "
-                        f"`{entry['between'][1]}` runs against its `from` and `to`"
-                    )
+            for field in ("use", "stretches"):
+                for entry in track.get(field, []):
+                    if "between" not in entry:
+                        continue
+                    found = self.between(track["id"], entry["between"], f"track {track['id']}: a `{field}` entry")
+                    _, start, end = self.placed.get(track["id"], (None, 0, 0))
+                    if found and (found[1][1] - found[0][1]) * (end - start) < 0:
+                        self.say(
+                            f"track {track['id']}: its `{field}` between `{entry['between'][0]}` and "
+                            f"`{entry['between'][1]}` runs against its `from` and `to`"
+                        )
         for service in self.services:
             for routing in service.get("routings", []):
                 for run in routing["runs"]:

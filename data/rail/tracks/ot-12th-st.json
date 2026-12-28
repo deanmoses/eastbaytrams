@@ -8,6 +8,20 @@
         "claims": ["tundria-1932/12th-st", "gibbs-hill-1911/12th-st"],
         "reasoning": "The street is in the 1932 list. The 1911 map shows lines on the same pattern, but at its scale only the streets it names could be told apart."
     },
+    "stretches": [
+        {
+            "between": ["Wood St", "Broadway"],
+            "basis": {
+                "claims": ["gibbs-hill-1911/12th-st"]
+            }
+        },
+        {
+            "between": ["Broadway", "Lake Merritt Blvd"],
+            "basis": {
+                "claims": ["tundria-1932/12th-st"]
+            }
+        }
+    ],
     "owners": [
         {
             "company": "oakland-traction",

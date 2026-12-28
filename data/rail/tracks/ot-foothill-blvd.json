@@ -7,6 +7,20 @@
     "basis": {
         "claims": ["gibbs-hill-1911/foothill-blvd", "tundria-1932/foothill-blvd"]
     },
+    "stretches": [
+        {
+            "between": ["5th Ave", "14th Ave"],
+            "basis": {
+                "claims": ["gibbs-hill-1911/foothill-blvd"]
+            }
+        },
+        {
+            "between": ["14th Ave", "55th Ave"],
+            "basis": {
+                "claims": ["tundria-1932/foothill-blvd"]
+            }
+        }
+    ],
     "owners": [
         {
             "company": "oakland-traction",

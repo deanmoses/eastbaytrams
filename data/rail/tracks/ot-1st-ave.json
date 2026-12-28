@@ -6,8 +6,16 @@
     "to": "E 18th St",
     "basis": {
         "claims": ["tundria-1932/route-14"],
-        "reasoning": "From Lake Merritt Boulevard to International Boulevard it is a guess, which joins what is known on either side. From International Boulevard to East 18th Street it rests on route 14 alone: the 1932 list has that route on 1st Avenue between 12th Street and East 18th Street, and no map read so far shows track there."
+        "reasoning": "It rests on route 14 alone: the 1932 list has that route on 1st Avenue between 12th Street and East 18th Street, and no map read so far shows track there."
     },
+    "stretches": [
+        {
+            "between": ["Lake Merritt Blvd", "International Blvd"],
+            "basis": {
+                "reasoning": "A guess: no source shows rails on this stretch. It joins what is known on either side."
+            }
+        }
+    ],
     "owners": [
         {
             "company": "oakland-traction",

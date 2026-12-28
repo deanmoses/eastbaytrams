@@ -12,6 +12,20 @@
         ],
         "reasoning": "The Key Route's Piedmont line track. The Railroad Commission's decisions and the 1911 map have the trains on it, and the Electric Railway Journal of 1931 has trams on it too, from San Pablo Avenue, west of where the trains came on at Adeline Street."
     },
+    "stretches": [
+        {
+            "between": ["San Pablo Ave", "Piedmont Ave"],
+            "basis": {
+                "claims": ["electric-railway-journal-1931/40th-st"]
+            }
+        },
+        {
+            "between": ["Adeline St", "Piedmont Ave"],
+            "basis": {
+                "claims": ["railroad-commission-volumes/40th-st", "gibbs-hill-1911/40th-st"]
+            }
+        }
+    ],
     "owners": [
         {
             "company": "key-system",
