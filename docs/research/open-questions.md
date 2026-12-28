@@ -23,7 +23,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **City directories on the Internet Archive:** **no use.** The Richmond directory of 1914 to 1915 and the Oakland directories of 1915 and 1925 were searched as OCR text for "car line", "street car" and "street railway". None has a list of car lines; the Richmond one has a street guide that says nothing of cars.
 - **The David Rumsey collection:** one web search for a map of car lines of 1912 to 1925 found none, only maps of 1878 and 1884 and the Key System's aerial maps of 1947. The collection's own search was not tried, nor Calisphere.
 - **Wikipedia's article on the East Shore and Suburban:** a few lines, with the dates the research has. It cites newspapers of 1904, 1905, 1909 and 1933 that were not opened.
-- **Sanborn fire insurance maps of Oakland, Alameda and Richmond,** at the Library of Congress: **not read.** The Berkeley volume opened without trouble earlier in the day; later the site's search did not finish loading and was left. A sheet's image is served at any size, so a street can be read block by block; the key map on the first sheet of a volume says which sheet holds a street. The one sheet read draws railway track and letters its owner but draws no tram track in the street, so try one sheet with a known tram line before reading many.
+- **Sanborn fire insurance maps,** at the Library of Congress: **no use for track in a street.** Two sheets were read as scans. Berkeley, 1911, volume one, sheet 73, draws the railway tracks beside the station on Shattuck Avenue and letters their owners, but no tram track on University Avenue or Shattuck Avenue, where trams ran. Oakland, 1912, volume one, sheet 50, `https://www.loc.gov/item/sanborn00727_005/`, covers 20th and 21st streets at Brush Street, where the San Francisco Call of March 1912 puts a Southern Pacific track in each street; the sheet draws water pipes in both streets and no track. So the maps draw a railway on its own land and not rails in a street. They may still help with a station, a car barn or a private right of way. The Oakland volumes are items `sanborn00727_002` to `_021`, of 1902 to 1951; Alameda's and Richmond's were not opened. The site is slow and a page often has to be waited for.
 - **The books on the Internet Archive's lending library:** Sappers, Demoro, Walker. Not read. They need the owner signed in.
 
 ## Where a line ran
@@ -202,6 +202,20 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Known:** `line-dates.md` lists them under "Not found", and `line-dates-evidence.md` under its three "Not found" sections and under "Leads not followed", "Other places to look" and "Looked for and not found". They were written on 27 December 2026 and are not repeated here. Among them: the closings of the Ohio Street, Stege and Pullman lines and of San Jose Avenue; the first days of College Avenue, Euclid Avenue and The Alameda; and a document for the Hollis Street closing of 20 October 1935, which rests on an announcement that does not name the street.
 - **When one of them is worked on,** give it a question of its own here and take it out of those lists.
+
+### Train line dates that a check of the route pages found to correct
+
+- **Bears on:** `sp-seventh`, `sp-dutton`, `sp-ellsworth`, `sp-18th`, `key-piedmont`, `key-sacramento`, and rows of `line-dates-evidence.md` and `line-dates.md`.
+- **Where this comes from:** a session that checked the 14 train lines' histories on 27 December 2026 reported these. They are that session's readings. None was read again here, so no claim or row was changed: each needs its source opened first.
+- **Reported:**
+    - The Oakland Tribune of 19 December 1911 has the Southern Pacific's electric service from mole to mole "in full operation today" on Seventh Street and Lincoln Avenue. The data has Seventh Street electric from 30 December 1911, and `line-dates-evidence.md` lists that first day as not found.
+    - The Tribune of 27 July 1912, which the evidence calls not seen, is on the Internet Archive: trains "are now running to Fifty-fifth avenue", and the extension to San Leandro was begun. That bears on `sp-dutton`'s opening.
+    - The Tribune of 4 January 1912 has service on Ellsworth and California streets begun "since the first of the year", which sides with 3 January over 31 December 1911 for `sp-ellsworth`.
+    - History of Piedmont, quoting Sappers: the Southern Pacific's trains stopped using the Webster Street track on 26 March 1933 and began on 7 November 1926; and a Key Route service from Piedmont Station began on 2 November 1924, where the data has 21 November.
+    - The East Bay Hills Project dates a photograph 24 July 1941 as "two days prior to abandonment of the H line", which makes the closing 26 July, not 25 July.
+    - The Ellsworth Street line's cut-back of 1931 has a source at the East Bay Hills Project, where the evidence has Wikipedia alone.
+    - Rows said to overstate their source: the train letters as "November 1934", the 18th Street line as a "new line", and the Shipyard Railway's years as "1942 to 1945".
+- **Would settle it:** reading each source named, then changing the claim, the row and the data as this folder's guide says.
 
 ## Settled
 
