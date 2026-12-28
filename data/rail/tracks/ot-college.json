@@ -1,0 +1,62 @@
+{
+    "id": "ot-college",
+    "name": "College Avenue and Broadway",
+    "runs": [
+        {
+            "start": "Bancroft Way",
+            "along": ["College Ave", "Broadway"],
+            "end": "2nd St",
+            "street basis": [
+                {
+                    "streets": ["College Ave"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/college-ave"],
+                        "reasoning": "The street is the one that fits where the line lies."
+                    }
+                },
+                {
+                    "streets": ["Broadway"],
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/broadway"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "streets": ["College Ave"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1905-11-11",
+                    "basis": {
+                        "claims": ["oakland-tribune/1905-11-11-college-avenue-car"],
+                        "reasoning": "The first mention found of a College Avenue car."
+                    }
+                },
+                "to": {
+                    "date": "1946-09-30",
+                    "basis": {
+                        "claims": ["western-railroader-news/1946-10-lines-6-and-k"],
+                        "reasoning": "Line 6 was the College Avenue line."
+                    }
+                }
+            }
+        }
+    ]
+}

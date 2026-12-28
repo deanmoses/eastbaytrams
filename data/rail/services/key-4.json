@@ -1,0 +1,92 @@
+{
+    "id": "key-4",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "about 1891-05-12",
+            "basis": {
+                "claims": ["oakland-tribune/1891-05-14-three-days"],
+                "reasoning": "The paper of May 14 says the cars had run three days. That this railroad of 1891 is the service later numbered 4 is the research's reading: its table calls the line \"later 4\"."
+            }
+        },
+        "to": {
+            "date": "1948-11-27",
+            "basis": {
+                "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                "reasoning": "Buses began on Sunday, November 28, so the last cars ran the evening before."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "4",
+            "name": "Shattuck",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-4"]
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "basis": {
+                "claims": ["tundria-1932/route-4"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1932-12-05"
+                }
+            },
+            "runs": [
+                {
+                    "start": "2nd St",
+                    "along": [
+                        "Broadway",
+                        "Telegraph Ave",
+                        "Shattuck Ave",
+                        "Kala Bagai Way",
+                        "University Ave",
+                        "Oxford St",
+                        "Hearst Ave",
+                        "Euclid Ave"
+                    ],
+                    "end": "Regal Rd",
+                    "basis": {
+                        "claims": ["tundria-1932/route-4"],
+                        "reasoning": "The list starts at 1st Street. Why the route was written from 2nd Street is not recorded."
+                    },
+                    "street basis": [
+                        {
+                            "streets": ["Hearst Ave"],
+                            "basis": {
+                                "claims": ["terminal-railways-1916/hearst-ave"],
+                                "reasoning": "The list goes from Oxford Street to Euclid Avenue, which do not meet. The 1916 map shows track on Hearst Avenue between them."
+                            }
+                        },
+                        {
+                            "streets": ["Kala Bagai Way"],
+                            "basis": {
+                                "claims": ["railroad-commission-volumes/decision-15634-tracks-at-addison"],
+                                "reasoning": "The list has Shattuck Avenue all the way. Between Center Street and University Avenue the trams are put on the avenue's east side, today's Kala Bagai Way, as the track ot-shattuck-south is."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

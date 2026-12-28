@@ -1,0 +1,71 @@
+{
+    "id": "ot-shattuck-south",
+    "name": "Shattuck Avenue, south",
+    "runs": [
+        {
+            "start": "University Ave",
+            "along": ["Kala Bagai Way", "Shattuck Ave"],
+            "end": "Telegraph Ave",
+            "street basis": [
+                {
+                    "streets": ["Shattuck Ave"],
+                    "basis": {
+                        "claims": ["tundria-1932/route-4"],
+                        "reasoning": "The 1911 map has the Key Route's trains on Shattuck Avenue here, and tram track could not be told apart from theirs. So the street rests on the route list of 1932."
+                    }
+                },
+                {
+                    "streets": ["Kala Bagai Way"],
+                    "basis": {
+                        "claims": [
+                            "railroad-commission-volumes/decision-15634-tracks-at-addison",
+                            "railroad-commission-volumes/decision-15634-key-system-east-side"
+                        ],
+                        "reasoning": "Between University Avenue and Center Street the avenue had two sides, with the Southern Pacific's station between them. The east side, once Stanford Place, is today's Kala Bagai Way. The decision puts the Key System's train track there and does not say which side its tram track was on. A franchise of April 1900 routes the trams by Stanford Place, so they are put on the east side."
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "about 1891-05-12",
+                    "basis": {
+                        "claims": ["oakland-tribune/1891-05-14-three-days"],
+                        "reasoning": "The paper of May 14 says the cars had run three days, which is May 11 or 12."
+                    }
+                }
+            }
+        },
+        {
+            "part": "Shattuck Avenue",
+            "when": {
+                "to": {
+                    "date": "1948-11-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                        "reasoning": "Buses began on Sunday, November 28, so the last cars ran the evening before."
+                    }
+                }
+            }
+        }
+    ]
+}

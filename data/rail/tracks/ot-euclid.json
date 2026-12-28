@@ -1,0 +1,79 @@
+{
+    "id": "ot-euclid",
+    "name": "Euclid Avenue",
+    "runs": [
+        {
+            "start": "Shattuck Ave",
+            "along": ["Hearst Ave", "Euclid Ave"],
+            "end": "Regal Rd",
+            "street basis": [
+                {
+                    "streets": ["Hearst Ave"],
+                    "basis": {
+                        "claims": ["terminal-railways-1916/hearst-ave", "gibbs-hill-1911/hearst-ave"]
+                    }
+                },
+                {
+                    "streets": ["Euclid Ave"],
+                    "basis": {
+                        "claims": ["terminal-railways-1916/euclid-ave"]
+                    }
+                }
+            ]
+        }
+    ],
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "Hearst Avenue and Euclid Avenue to Hilgard Avenue",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "after 1902-12-27",
+                    "basis": {
+                        "claims": ["oakland-tribune/1902-12-27-hearst-and-euclid"],
+                        "reasoning": "The line was about to be built on that day. The first day was not found."
+                    }
+                }
+            }
+        },
+        {
+            "part": "Euclid Avenue, from Rose Street to Regal Road",
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1912-12-01",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-12-03-euclid-to-regal"],
+                        "reasoning": "The Sunday before the paper of Tuesday, December 3, 1912 was December 1."
+                    }
+                }
+            }
+        },
+        {
+            "streets": ["Euclid Ave"],
+            "when": {
+                "to": {
+                    "date": "1948-06-20",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                        "reasoning": "Line 7 was the Euclid Avenue line by then. The day is the first day of buses as announced."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -5,7 +5,7 @@
 #
 # Usage: scripts/lint.sh [--fix]
 #
-# --fix first rewrites what a formatter can: Prettier over the Markdown and YAML, ruff over the Python, with the
+# --fix first rewrites what a formatter can: Prettier over the Markdown, the YAML and the records with a schema, ruff over the Python, with the
 # fixes it holds safe, and shfmt over the shell scripts.
 #
 # It needs Node and site/node_modules, which scripts/check.sh installs, and five system tools:
@@ -110,7 +110,7 @@ prettier_from_site() {
 }
 
 # The site's own files are the site's lint's, which formats them with the same config.
-DOCS=('*.md' '*.yml' ':!site')
+DOCS=('*.md' '*.yml' 'data/rail/*.json' 'data/evidence/*.json' 'data/schemas/*.json' ':!site')
 SHELL_SCRIPTS=('*.sh' .githooks/pre-push)
 # Ruff is always handed its files. Left to find them, it also formats the Python in a Markdown file's code blocks.
 PYTHON=('*.py')
@@ -122,7 +122,7 @@ RUFF=(uv run --locked --quiet ruff)
 RUFF_OPTIONS=(--quiet --no-cache)
 
 if [ "$FIX" = "1" ]; then
-    echo -n "Fix: Prettier (Markdown and YAML)... "
+    echo -n "Fix: Prettier (Markdown, YAML and the records with a schema)... "
     over_files prettier_from_site --write -- "${DOCS[@]}"
     echo -n "Fix: Python (ruff)... "
     if require uv; then
@@ -140,7 +140,7 @@ fi
 echo "Running the repo's lint"
 echo "================================================="
 
-echo -n "Format: Prettier (Markdown and YAML)... "
+echo -n "Format: Prettier (Markdown, YAML and the records with a schema)... "
 over_files prettier_from_site --check -- "${DOCS[@]}"
 
 echo -n "Lint: Markdown (markdownlint)... "
@@ -149,6 +149,11 @@ over_files markdownlint-cli2 --no-globs -- '*.md'
 # A file that moves breaks the docs that name it, not itself.
 echo -n "Docs: the files and npm scripts they name exist... "
 check node site/check-docs.ts
+
+# A record that does not fit its schema, or names a claim or a company that is not there, would
+# mislead whatever reads it.
+echo -n "Data: each record with a schema fits it... "
+check node site/check-data.ts
 
 # The dates in the network data were copied from the research by hand, and either can be changed without the other.
 echo -n "Data: each line's dates are in the research... "

@@ -24,7 +24,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/lib/photos/` — picks the old photographs a page shows. "Photographs" below.
 - `src/lib/lookup/` — street lookup's code. "Street lookup" below.
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
-- `src/built/` — `colors.css` and the font files, made by `assets.ts`, below. Git ignores it. Never edit it by hand.
+- `src/built/` — `colors.css` and the font files, made by `assets.ts`, below, and the types `schema-types.ts` makes. Git ignores it. Never edit it by hand.
 - `src/lib/pictures/` — the pictures pages show. The build writes each at several widths and in newer formats, as `.claude/rules/svelte.md` says.
 - `src/hooks.server.ts` — runs as each page is built, and has the page's head preload the bold face of the typeface, which the title is set in. The regular face, used by map lettering alone, is left to load when needed.
 - `src/pictures.d.ts` — the type of a picture imported with its widths.
@@ -36,6 +36,9 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
 - `assets.ts` — the part of the build that copies shared assets from the rest of the repo into `static/built/` and `src/built/`.
 - `check-docs.ts` — a check of the whole repo's docs, not of the site: every file and npm script a doc names is there. It is here because `site/` is the repo's one Node project. `scripts/lint.sh` runs it.
+- `check-data.ts` — a check of the records under `data/` that have a schema, not of the site: each fits its schema and names only what is there. It is here for the reason `check-docs.ts` is. `scripts/lint.sh` runs it.
+- `data-schemas.ts` — loads the schemas in `data/schemas/` into one validator, for `check-data.ts` and the tests.
+- `schema-types.ts` — writes the TypeScript type of each kind of record that has a schema into `src/built/schemas/`, from `data/schemas/`. `npm run check` and `npm run lint` run it first.
 - `tsconfig.json`, `src/maps.d.ts` — what the type check reads, and which type each map data file has.
 - `svelte-options.ts` — the Svelte compiler's options, in a file of their own so that the build and the lint read the same ones.
 - `eslint.config.ts`, `prettier.config.ts`, `stylelint.config.ts`, `knip.jsonc` — the lint's config. "The lint" below.

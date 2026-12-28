@@ -1,4 +1,29 @@
-# Page content
+# The data written by hand
+
+Two kinds of file are here. The page content, which the rest of this file describes field by field, and the records that have a schema, which this section covers and whose fields are described in their schemas and nowhere else.
+
+## Records with a schema
+
+The start of the old rail network as records that follow `docs/domain-model.md`. **It is a proof of the shape, holding one service,** route 4, with the five tracks it ran on. Nothing reads it yet. The website, the map and the buses still read `maps/network/`, which stays the place to change the network until the owner says the move is on.
+
+- `rail/services/`, `rail/tracks/`, `rail/companies/` — one record to a file, named by its id.
+- `evidence/claims/` — what one source says about one thing, in a folder for each source. A claim's id is its path there.
+- `schemas/` — what each kind of record may hold, as JSON Schema. **A field is described there and nowhere else:** never describe one in a `CLAUDE.md`.
+
+What no schema and no check can hold:
+
+- **A record holds what we conclude, and a claim what a source says.** A fact's `basis` names its claims, and gives the reasoning wherever the fact says more or other than they do. A fact with no claim is a guess, and its reasoning says so.
+- **A claim is never changed to fit a fact.** Its `quote` is the source's own words and its `statement` says no more than they do.
+- **What is not known is left out.** No empty value, no placeholder.
+- **A source is an entry of `maps/network/sources.json`,** until the old files go.
+
+The check and the types:
+
+- **`node site/check-data.ts`,** which `scripts/lint.sh` runs, refuses a record that does not fit its schema, and what no schema can say: a folder of records it has no schema for, an id that is not its file's name, a claim, company or source that is not there, a street of a run with no basis, and a routing on a street no track has.
+- **It matches a routing to track by the street's name alone,** so it passes a routing on a block of a street the track does not reach. Route 4 has one: Oxford Street between University Avenue and Hearst Avenue.
+- **`site/schema-types.ts` makes a TypeScript type from each schema,** into `site/src/built/schemas/`, which git ignores. Never write such a type by hand.
+
+## Page content
 
 Five files hold what the website's history pages say that no build can work out: `routes.json` for the route pages, `cities.json` for the city pages, `systems.json` for the system pages, `remnants.json` for what is left to see and `photos.json` for the old photographs. All are written by hand, from the research in `docs/research/`.
 

@@ -1,0 +1,86 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "track.schema.json",
+    "title": "Track",
+    "description": "A stretch of rail, in a street or on its own land. It is whatever has one id.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+            "description": "What a list calls it, by its street or place, as `Telegraph Avenue`.",
+            "type": "string",
+            "minLength": 1
+        },
+        "runs": {
+            "description": "Where the rails lay.",
+            "type": "array",
+            "items": {
+                "$ref": "common.schema.json#/$defs/run"
+            },
+            "minItems": 1
+        },
+        "owners": {
+            "description": "Who owned the rails, and when, each by the company's id.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "company": {
+                        "$ref": "common.schema.json#/$defs/id"
+                    },
+                    "when": {
+                        "$ref": "common.schema.json#/$defs/when"
+                    },
+                    "basis": {
+                        "$ref": "common.schema.json#/$defs/basis"
+                    }
+                },
+                "required": ["company", "basis"],
+                "additionalProperties": false
+            }
+        },
+        "use": {
+            "description": "When cars ran on the rails: each entry's `when` runs from the day a service first ran there to the day the last one stopped. One entry where the whole track has one first day and one last day, and one for each part or each power that has days of its own.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "streets": {
+                        "description": "The streets of the track the entry holds for, each from end to end. Left out, with `part`, where it holds for the whole track.",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "minItems": 1
+                    },
+                    "part": {
+                        "description": "The part of the track the entry holds for, in words, where it is less than whole streets.",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "power": {
+                        "$ref": "common.schema.json#/$defs/power"
+                    },
+                    "when": {
+                        "$ref": "common.schema.json#/$defs/when"
+                    }
+                },
+                "required": ["when"],
+                "additionalProperties": false,
+                "dependentSchemas": {
+                    "streets": {
+                        "description": "An entry holds for whole streets or for a part told in words, never both.",
+                        "properties": {
+                            "part": false
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "required": ["id", "runs"],
+    "additionalProperties": false
+}

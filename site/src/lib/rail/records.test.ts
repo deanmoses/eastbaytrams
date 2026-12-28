@@ -1,0 +1,32 @@
+// The records under data/rail/ are read as the types site/schema-types.ts makes from their schemas. This holds the
+// three together on one real record: the schema passes it, and what the type promises is what the file has.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import type { Service } from '../../built/schemas/service.d.ts';
+import { DATA, validator } from '../../../data-schemas.ts';
+
+const ajv = validator();
+const isService = ajv.compile<Service>({ $ref: 'service.schema.json' });
+
+test('route 4 fits the schema of a service, and reads as its type', () => {
+    const record: unknown = JSON.parse(readFileSync(path.join(DATA, 'rail', 'services', 'key-4.json'), 'utf8'));
+    if (!isService(record)) assert.fail(ajv.errorsText(isService.errors));
+    assert.equal(record.type, 'tram');
+    assert.equal(record.names?.[0]?.number, '4');
+    assert.equal(record.operators?.[0]?.company, 'key-system');
+    const life = record.when;
+    assert.ok(life !== undefined && 'from' in life);
+    assert.equal(life.from.date, 'about 1891-05-12');
+    assert.equal(life.to?.date, '1948-11-27');
+    const [run] = record.routings?.[0]?.runs ?? [];
+    assert.ok(run);
+    assert.deepEqual(run.along.slice(0, 3), ['Broadway', 'Telegraph Ave', 'Shattuck Ave']);
+    assert.equal(run['street basis']?.length, 2);
+});
+
+test('a service the schema refuses is not taken for one', () => {
+    assert.equal(isService({ id: 'key-4', type: 'bus' }), false);
+    assert.equal(isService({ id: 'key-4', type: 'tram', when: { on: { date: '1932' }, to: { date: '1948' } } }), false);
+});

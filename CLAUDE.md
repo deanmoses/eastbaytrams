@@ -17,7 +17,9 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 - `maps/shoreline/` — the bay shore of the tram era as data, built by a script from government surveys: the water, the ferry piers and the track on them, for 1931 and 1920. Not yet used by the maps in `maps/network/`, which still draw today's shore
 - `maps/base/` — today's East Bay as data, for a faint base under the old lines: the streets, classed as freeway, major or minor, and a few landmarks, built by a script from the Census Bureau's files. The website's map draws it on a development page
 - `maps/addresses/` — where each block of each street is and which house numbers it holds, for the 11 cities and the places beside them, built by a script from the Census Bureau's files. The website's street lookup turns an address into a point with it
-- `data/` — what the website's history pages say that no build can work out, written by hand: each old route's page address, name, towns and history, the same for each city, each company's system with its dates and history, what the trams left that can still be seen, and the old photographs the campaign may publish, each with why it may and where it was taken
+- `data/` — what the website says that no build can work out, written by hand. Two kinds of file, and `data/CLAUDE.md` says which is which:
+    - what the history pages say: each old route's page address, name, towns and history, the same for each city, each company's system with its dates and history, what the trams left that can still be seen, and the old photographs the campaign may publish, each with why it may and where it was taken
+    - the start of the old network as records that follow `docs/domain-model.md`, in `data/rail/`, with the claims they rest on in `data/evidence/` and a schema for each kind of record in `data/schemas/`. A proof of the shape, holding one service. Nothing reads it yet: `maps/network/` is still the network's data
 - `photos/` — where the old photographs' files are kept, in two Cloudflare R2 buckets and never in git, and the script that fetches each one, stores it and makes the copies the site shows
 - `site/` — the website: a SvelteKit project whose build writes every page to a plain file, the network map component, and the config of the Cloudflare Worker that serves the built files
 - `infra/` — OpenTofu config for the campaign's Cloudflare account: the DNS records of eastbaytrams.org and the buckets of the photographs
@@ -60,7 +62,7 @@ The font and the tram are each built by a `build.py` in their own folder. The bu
 
 `scripts/lint.sh` lints everything outside the website's code, and `scripts/check.sh` runs it before the site's own lint, so a push that fails it is refused.
 
-- **Prettier** formats the Markdown and YAML, with the site's config. `scripts/lint.sh --fix` applies it, and formats the Python and the shell scripts. Never format by hand.
+- **Prettier** formats the Markdown, the YAML and the records under `data/` that have a schema, with the site's config. `scripts/lint.sh --fix` applies it, and formats the Python and the shell scripts. Never format by hand.
 - **markdownlint** checks every Markdown file. `.markdownlint.jsonc` holds the two rules that are off.
 - **Doc references.** A path in backticks, a link or an `npm run` script that a doc names has to be there, and so does a doc that code names. Each `paths` line of a rule in `.claude/rules/` has to match a file. So move a doc's mentions with the file. `site/check-docs.ts` is the check, and its header says what it reads as a name.
 - **Dates against the research.** Every opening and closing date in `maps/network/network.json` names a claim in `docs/research/claims.json`, the source's own words, and the two have to agree. `maps/network/check_dates.py` is the check, and `docs/research/CLAUDE.md` says how a claim is written.
@@ -69,7 +71,7 @@ The font and the tram are each built by a `build.py` in their own folder. The bu
 - **shellcheck and shfmt** check the shell scripts, **actionlint** the workflows, and every action is pinned to a commit id.
 - **gitleaks** scans every commit for a secret.
 - **The five system tools** come from `brew install actionlint gitleaks shellcheck shfmt uv`. A missing one is skipped on a Mac and fails in CI, which installs uv with an action and the rest with `scripts/install-lint-tools.sh`. Dependabot does not see the versions pinned there.
-- **Not linted:** the OpenTofu config, and the JSON and HTML outside `site/`, most of which is built. The Python's types are not checked.
+- **Not linted:** the OpenTofu config, and the HTML and the rest of the JSON outside `site/`, most of which is built. The Python's types are not checked.
 
 ## Landing a change
 

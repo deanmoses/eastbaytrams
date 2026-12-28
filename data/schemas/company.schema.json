@@ -1,0 +1,17 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "company.schema.json",
+    "title": "Company",
+    "description": "An enterprise as the public knew it, which owned track or operated a service. docs/domain-model.md says when a company is the same company.",
+    "type": "object",
+    "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": {
+            "description": "Its name with no article, as `Key System`.",
+            "type": "string",
+            "minLength": 1
+        }
+    },
+    "required": ["id", "name"],
+    "additionalProperties": false
+}

@@ -1,0 +1,90 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "service.schema.json",
+    "title": "Service",
+    "description": "What a passenger rode: cars running regularly between two ends. docs/domain-model.md says when a service is the same service. Its `when` is its life: the day it first ran and the day it last ran.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "$ref": "common.schema.json#/$defs/id"
+        },
+        "type": {
+            "description": "Whether it was a tram or a train.",
+            "enum": ["tram", "train"]
+        },
+        "when": {
+            "$ref": "common.schema.json#/$defs/when"
+        },
+        "names": {
+            "description": "The numbers and names it carried. Each has a number, a name or both.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "number": {
+                        "description": "Its number or letter, as `4` or `F`.",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "name": {
+                        "description": "Its name as the source writes it, as `Shattuck`.",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "when": {
+                        "$ref": "common.schema.json#/$defs/when"
+                    },
+                    "basis": {
+                        "$ref": "common.schema.json#/$defs/basis"
+                    }
+                },
+                "required": ["basis"],
+                "additionalProperties": false
+            }
+        },
+        "operators": {
+            "description": "Who ran it, and when, each by the company's id.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "company": {
+                        "$ref": "common.schema.json#/$defs/id"
+                    },
+                    "when": {
+                        "$ref": "common.schema.json#/$defs/when"
+                    },
+                    "basis": {
+                        "$ref": "common.schema.json#/$defs/basis"
+                    }
+                },
+                "required": ["company", "basis"],
+                "additionalProperties": false
+            }
+        },
+        "routings": {
+            "description": "The paths it took over track, each for the time it held.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "when": {
+                        "$ref": "common.schema.json#/$defs/when"
+                    },
+                    "runs": {
+                        "description": "The path, as one run, or several where it branched.",
+                        "type": "array",
+                        "items": {
+                            "$ref": "common.schema.json#/$defs/run"
+                        },
+                        "minItems": 1
+                    }
+                },
+                "required": ["runs"],
+                "additionalProperties": false
+            }
+        }
+    },
+    "required": ["id", "type"],
+    "additionalProperties": false
+}
