@@ -198,12 +198,12 @@ test('the systems come out as the files have them', () => {
         richmond.cities.map((city) => city.name),
         ['Richmond', 'San Pablo', 'El Cerrito'],
     );
-    // Its first line, on Macdonald Avenue, is known only as the rails the Key System's route 1 ran on. No service of
-    // its own rides them, so the line is the Key System's on these pages, and not lit on this system's map.
+    // Its first line, on Macdonald Avenue, is a stub of its own on the rails the Key System's route 1 later ran on,
+    // so the avenue is lit on this system's map though route 1 is not its line.
     assert.ok(richmond.lines.every((line) => line.id.startsWith('ess-') && line.kind === 'tram'));
     assert.equal(richmond.ids.includes('key-1'), false);
     const lit = strands(network, undefined, richmond.lit).filter((strand) => strand.lit);
-    assert.ok(lit.length > 0 && lit.every((strand) => strand.line.properties.street !== 'Macdonald Ave'));
+    assert.ok(lit.some((strand) => strand.line.properties.street === 'Macdonald Ave'));
     // The years are those of its services in the route list, which lie within the system's own dates.
     assert.ok((richmond.ran.opened ?? '') >= '1904' && (richmond.ran.closed ?? '9999') <= '1933');
     assert.equal(richmond.events[0]?.when, 'July 28, 1904');

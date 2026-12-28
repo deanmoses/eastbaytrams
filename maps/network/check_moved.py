@@ -32,6 +32,14 @@ HAND = {
     ("tracks", "ot-shattuck-south"): "The 1891 opening is held as about May 12: the paper says three days, not a day.",
     ("tracks", "key-40th"): "The 1931 closing is the trams' last day, held on the service: the trains ran on.",
     ("services", "ot-16th"): "A stub for a track no line with a page held, so that every track has a service.",
+    (
+        "services",
+        "ess-macdonald",
+    ): "A stub: the East Shore and Suburban's own cars on rails the routes layer gives to route 1.",
+    (
+        "services",
+        "ess-san-pablo",
+    ): "A stub: the East Shore and Suburban's own cars on rails the routes layer gives to route 1.",
     ("services", "ot-linda"): "A stub for a track no line with a page held, so that every track has a service.",
     ("services", "ot-14th"): "A stub for a part of a track no line with a page rode.",
     ("services", "ess-san-pablo-north"): "A stub for a part of a track no line with a page rode.",
