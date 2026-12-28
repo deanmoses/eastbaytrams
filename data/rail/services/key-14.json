@@ -87,11 +87,11 @@
                         },
                         {
                             "track": "ot-25th-ave",
-                            "between": ["E 21st St", "26th Ave"]
+                            "between": ["E 21st St", "E 24th St"]
                         },
                         {
                             "track": "ot-26th-ave",
-                            "between": ["25th Ave", "E 27th St"]
+                            "between": ["E 24th St", "E 27th St"]
                         },
                         {
                             "track": "ot-e-27th-st",
