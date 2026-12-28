@@ -348,16 +348,24 @@ def streets(roads, spec):
         if entry["name"] in major:
             raise SystemExit(f"base.json lists {entry['name']} as major twice")
         major[entry["name"]] = [regions[r] for r in entry.get("in", [])]
+    # The Census files long stretches of a street without its last word, as "Telegraph" for "Telegraph Ave".
+    short = defaultdict(list)
+    for name in major:
+        short[name.rsplit(" ", 1)[0]].append(name)
     found = set()
 
     def class_of(kind, name, points):
+        """A stretch's class, and its name: a listed street filed without its last word gets the word back."""
         if kind == PRIMARY:
-            return "freeway"
-        boxes = major.get(plain(name))
-        if boxes is not None and (not boxes or any(within(points[len(points) // 2], b) for b in boxes)):
-            found.add(plain(name))
-            return "major"
-        return "major" if kind == SECONDARY else "minor"
+            return "freeway", tidy(name)
+        bare = plain(name)
+        if bare not in major and bare.split()[0] in "NSEW":  # W Grand, which is too short for plain() to trim
+            bare = bare.split(" ", 1)[-1]
+        for full in [bare] if bare in major else short.get(bare, []):
+            if not major[full] or any(within(points[len(points) // 2], b) for b in major[full]):
+                found.add(full)
+                return "major", name if full == bare else f"{name} {full.rsplit(' ', 1)[1]}"
+        return ("major" if kind == SECONDARY else "minor"), tidy(name)
 
     # The Census files a road once under each of its names, so a line comes several times: once as Interstate 580
     # and once as the Macarthur Freeway. Keep each stretch between two points once, under the first name it comes by.
@@ -368,14 +376,14 @@ def streets(roads, spec):
             key = frozenset((node(a), node(b)))
             if key in drawn:
                 if len(run) > 1:
-                    pieces[class_of(kind, name, run), tidy(name)].append(run)
+                    pieces[class_of(kind, name, run)].append(run)
                 run = []
                 continue
             drawn.add(key)
             run = run or [a]
             run.append(b)
         if len(run) > 1:
-            pieces[class_of(kind, name, run), tidy(name)].append(run)
+            pieces[class_of(kind, name, run)].append(run)
 
     for name in sorted(set(major) - found):
         print("base.json lists a major street the Census has none of:", repr(name))

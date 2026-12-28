@@ -38,10 +38,10 @@ The streets come from the roads layer, which has one line for each name of each 
 ## How the streets are classed
 
 - **`freeway`** is every primary road of the Census: the Interstates, Highways 13, 24 and 101, and the Richmond Parkway.
-- **`major`** is every secondary road of the Census, which here is the state highways on city streets: San Pablo Avenue, Ashby Avenue, Doolittle Drive, the tubes to Alameda and a few more. The Census does not tell the other main streets from side streets: Shattuck, Telegraph, University and Broadway are plain local streets to it. So `major` in `base.json` lists those by name, about 115 of them, from Richmond to Hayward and over the hills. **The list is a judgment, made by hand:** the streets a local knows by name.
+- **`major`** is every secondary road of the Census, which here is the state highways on city streets: San Pablo Avenue, Ashby Avenue, Doolittle Drive, the tubes to Alameda and a few more. The Census does not tell the other main streets from side streets: Shattuck, Telegraph, University and Broadway are plain local streets to it. So `major` in `base.json` lists those by name, 151 of them, from Richmond to Hayward and over the hills. **The list is a judgment, made by hand:** the streets a local knows by name.
 - **`minor`** is everything else.
 
-A name in the list is matched without a compass letter before or after it, so `Grand Ave` takes in `W Grand Ave`, and `14th St` takes in `E 14th St`. A common name has `in`, a list of `regions`, rough boxes named at the top of the file: `Broadway` is major in Oakland and Alameda only, and `Central Ave` in El Cerrito and Alameda only. A piece counts as in a region when its middle point is. The build prints a listed name that matches nothing.
+A name in the list is matched without a compass letter before or after it, so `Grand Ave` takes in `W Grand Ave`, and `14th St` takes in `E 14th St`. A common name has `in`, a list of `regions`, rough boxes named at the top of the file: `Broadway` is major in Oakland and Alameda only, and `Central Ave` in El Cerrito and Alameda only. A piece counts as in a region when its middle point is. The build prints a listed name that matches nothing. The Census also files long stretches of a street without its last word, as `Telegraph` for `Telegraph Ave`: such a stretch is classed as the listed street whose name it begins, and gets the word back, so the two join into one line.
 
 ## The landmarks
 
@@ -76,12 +76,12 @@ The map component writes this into a page as SVG, so size matters. The build pri
 | Class             | Whole frame, lines | Whole frame, kB | Berkeley and Oakland, lines | Berkeley and Oakland, kB |
 | ----------------- | ------------------ | --------------- | --------------------------- | ------------------------ |
 | freeway           | 28                 | 18              | 13                          | 5                        |
-| major             | 460                | 100             | 187                         | 29                       |
-| minor             | 4,473              | 723             | 843                         | 117                      |
-| all               | 4,961              | 841             | 1,043                       | 151                      |
-| freeway and major | 488                | 118             | 200                         | 34                       |
+| major             | 577                | 125             | 208                         | 34                       |
+| minor             | 4,319              | 696             | 792                         | 111                      |
+| all               | 4,924              | 839             | 1,013                       | 149                      |
+| freeway and major | 605                | 143             | 221                         | 38                       |
 
-The aim was about 150 kB for Berkeley and Oakland. What the minor streets cost there, by the shortest kept and the thinning:
+The aim was about 150 kB for Berkeley and Oakland. What the minor streets cost there, by the shortest kept and the thinning, measured before the major list grew from 114 names to 151, so each figure is now a kilobyte or two off:
 
 | Shortest minor street | Thinned to 10 m | 15 m   | 20 m   |
 | --------------------- | --------------- | ------ | ------ |
@@ -95,14 +95,14 @@ Thinning saves little, because a street of the grid is already two points. Nearl
 
 - **The Census's lines are good to about 10 m** in the cities, by the Bureau's own aim for these files, and the thinning adds up to 10 m more. Not measured here.
 - **Checked by eye** in the two pictures, and in closer ones of the north and south of the frame, against what the towns look like on a map: the grid, the freeways, the shore and each landmark are where they belong. Nothing was measured against another map.
-- **The major streets were checked by their names in the pictures.** No list of arterials was compared.
+- **The major streets were checked against the state's classing** on 27 December 2026: the California Department of Transportation's functional classification of every road, which "Sources looked at and not used" describes. Measured as length within 30 m, 84% of the major streets here lie on a road the state calls a principal or minor arterial. The check found the stretches filed without their last word, which were being classed minor, and 35 arterials the list lacked, among them San Pablo Avenue south of the state highway, Doolittle Drive and Harbor Bay Parkway. The other way, minor streets here still carry about 590 km of the state's arterials, counting both roadways of a divided street: mostly its minor arterials, which are more streets than a local would call main.
 
 ## Known weaknesses
 
 - **A divided street is two lines,** one for each roadway: University Avenue, Sacramento Street, Shattuck Avenue downtown, and every freeway. `maps/network/build.py` keeps one roadway for a tram line; nothing here does.
-- **The major list is one reading.** It is fullest in Berkeley, Emeryville and Oakland. A region is a rough box, so a listed name can catch a side street of the same name inside it, and a main street's far end can fall outside. `7th St` is major in south Berkeley as well as Oakland for that reason.
+- **The major list is one reading.** It is fullest in Berkeley, Emeryville and Oakland. A region is a rough box, so a listed name can catch a side street of the same name inside it, and a main street's far end can fall outside. `7th St` is major in south Berkeley as well as Oakland for that reason. It keeps some roads the state calls collectors, because a local knows them by name: Wildcat Canyon Road, Bear Creek Road, Pinehurst Road, Mountain Boulevard, and Santa Clara Avenue and Fernside Boulevard in Alameda.
 - **Dropping streets under 300 m leaves holes** where the streets are short: the hills, and courts off a main street. A long street the Census breaks at a jog can lose a piece.
-- **A street that changes name is two lines,** and one the Census files without its last word, as `San Pablo` for `San Pablo Ave`, is a line of its own. A few such stubs of a major street are classed minor.
+- **A street that changes name is two lines.** A stretch the Census files without its last word is put right only for a listed major street. A minor street's is a line of its own under the short name.
 - **The UC Berkeley area is all the university's land,** as the Census has it: the campus, and the hill land east of it up to Grizzly Peak Boulevard. It is far bigger than the campus a visitor thinks of, so its `label` is a point on the campus proper, east of downtown.
 - **Oakland Airport's outline is the Census's,** and takes in land beside the airport.
 - **Redwood Regional Park keeps the Census's name.** The park district now calls it Reinhardt Redwood Regional Park.
@@ -112,5 +112,6 @@ Thinning saves little, because a street of the grid is already two points. Nearl
 
 ## Sources looked at and not used
 
-- **The Federal Highway Administration's Highway Performance Monitoring System** classes every arterial by function, and as a federal work would be public domain. Its California layers of 2022 to 2024, on the map server at `geo.dot.gov`, answered every query with "The connection attempt failed" on 27 December 2026. It would replace the hand list of major streets: try it again.
+- **The Federal Highway Administration's Highway Performance Monitoring System** classes every arterial by function, and as a federal work would be public domain. Its California layers of 2022 to 2024, on the map server at `geo.dot.gov`, answered every query with "The connection attempt failed" on 27 December 2026, twice, hours apart. It would replace the hand list of major streets: try it again.
+- **The California Department of Transportation's functional classification** of the California Road System, at `https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/CRS_Functional_Classification/FeatureServer/0`, gives every road a class from 1, Interstate, to 7, local, with 3 and 4 the arterials. It has no street names, and its page states no license, so nothing of it is kept here: it was downloaded once and the major list was checked against it, as "How accurate it is" says. To check again, sample each line of `data/streets.json` every 20 m and count the length within 30 m of a road of class 3 or 4.
 - **OpenStreetMap** classes streets well, but its license asks for credit and for the same license on what is made from it. `README.md` puts map data under CC0, which cannot carry that, so it was not used.
