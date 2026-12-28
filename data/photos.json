@@ -184,7 +184,7 @@
             "streets": [
                 "San Pablo Ave"
             ],
-            "lines": [
+            "services": [
                 "key-40th",
                 "key-1",
                 "key-2"
@@ -392,7 +392,7 @@
                 "Broadway",
                 "San Pablo Ave"
             ],
-            "lines": [
+            "services": [
                 "key-12",
                 "key-3",
                 "key-10",
@@ -458,7 +458,7 @@
                 "Broadway",
                 "San Pablo Ave"
             ],
-            "lines": [
+            "services": [
                 "key-12",
                 "key-3",
                 "key-10",
@@ -736,7 +736,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -793,7 +793,7 @@
             "streets": [
                 "Macdonald Ave"
             ],
-            "lines": [
+            "services": [
                 "key-1"
             ],
             "cars": [
@@ -906,7 +906,7 @@
             "streets": [
                 "Park St"
             ],
-            "lines": [
+            "services": [
                 "key-9"
             ],
             "cars": [
@@ -1026,7 +1026,7 @@
                 "University Ave",
                 "Oxford St"
             ],
-            "lines": [
+            "services": [
                 "key-3",
                 "key-4",
                 "key-5",
@@ -1094,7 +1094,7 @@
             "streets": [
                 "Telegraph Ave"
             ],
-            "lines": [
+            "services": [
                 "key-5",
                 "key-6",
                 "key-31"
@@ -1161,7 +1161,7 @@
                 "San Pablo Ave",
                 "University Ave"
             ],
-            "lines": [
+            "services": [
                 "key-1",
                 "key-5"
             ],
@@ -1264,7 +1264,7 @@
             "streets": [
                 "Broadway"
             ],
-            "lines": [
+            "services": [
                 "key-10",
                 "key-18",
                 "key-6",
@@ -1332,7 +1332,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -1401,7 +1401,7 @@
                 "Broadway",
                 "Telegraph Ave"
             ],
-            "lines": [
+            "services": [
                 "key-10",
                 "key-18",
                 "key-6",
@@ -1507,7 +1507,7 @@
                 "sure": "street",
                 "from": "source"
             },
-            "lines": [
+            "services": [
                 "key-1"
             ],
             "cars": [],
@@ -2025,7 +2025,7 @@
                 "sure": "street",
                 "from": "source"
             },
-            "lines": [
+            "services": [
                 "key-1"
             ],
             "cars": [
@@ -2084,7 +2084,7 @@
             "streets": [
                 "Macdonald Ave"
             ],
-            "lines": [
+            "services": [
                 "key-1"
             ],
             "cars": [],
@@ -2187,7 +2187,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -2255,7 +2255,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -2317,7 +2317,7 @@
                 "sure": "corner",
                 "from": "source"
             },
-            "lines": [
+            "services": [
                 "key-40th",
                 "key-piedmont",
                 "key-10"
@@ -2571,7 +2571,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -2746,7 +2746,7 @@
                 "sure": "corner",
                 "from": "source"
             },
-            "lines": [
+            "services": [
                 "key-10",
                 "key-18",
                 "key-6",
@@ -2858,7 +2858,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -2915,7 +2915,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -2977,7 +2977,7 @@
             "streets": [
                 "Washington St"
             ],
-            "lines": [
+            "services": [
                 "ot-washington",
                 "key-3"
             ],
@@ -3366,7 +3366,7 @@
             "streets": [
                 "Broadway"
             ],
-            "lines": [
+            "services": [
                 "sp-seventh",
                 "key-4",
                 "key-5"
@@ -3418,7 +3418,7 @@
             "streets": [
                 "Broadway"
             ],
-            "lines": [
+            "services": [
                 "key-10",
                 "key-18",
                 "key-6",
@@ -3476,7 +3476,7 @@
                 "Broadway",
                 "12th St"
             ],
-            "lines": [
+            "services": [
                 "key-1",
                 "key-14",
                 "key-8",
@@ -3536,7 +3536,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -3597,7 +3597,7 @@
                 "facing": "north",
                 "from": "reading"
             },
-            "lines": [
+            "services": [
                 "key-12",
                 "key-3",
                 "key-10",
@@ -3662,7 +3662,7 @@
             "streets": [
                 "14th St"
             ],
-            "lines": [
+            "services": [
                 "key-12",
                 "key-3",
                 "key-10",
@@ -3757,7 +3757,7 @@
             "streets": [
                 "Macdonald Ave"
             ],
-            "lines": [
+            "services": [
                 "key-1"
             ],
             "cars": [
@@ -3857,7 +3857,7 @@
                 "San Pablo Ave",
                 "14th St"
             ],
-            "lines": [
+            "services": [
                 "key-12",
                 "key-3",
                 "key-10",
@@ -3920,7 +3920,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -4029,7 +4029,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -4112,7 +4112,7 @@
             "streets": [
                 "Broadway"
             ],
-            "lines": [
+            "services": [
                 "key-10",
                 "key-18",
                 "key-4",
@@ -4306,7 +4306,7 @@
                 "facing": "south",
                 "from": "source"
             },
-            "lines": [
+            "services": [
                 "key-12",
                 "key-3",
                 "ot-washington"
@@ -4723,7 +4723,7 @@
                 "sure": "corner",
                 "from": "source"
             },
-            "lines": [
+            "services": [
                 "key-10",
                 "key-27"
             ],
@@ -4779,7 +4779,7 @@
             "streets": [
                 "12th St"
             ],
-            "lines": [
+            "services": [
                 "key-1",
                 "key-14",
                 "key-8"
@@ -4837,7 +4837,7 @@
             "streets": [
                 "Macdonald Ave"
             ],
-            "lines": [
+            "services": [
                 "ess-sixth",
                 "key-1"
             ],
@@ -4897,7 +4897,7 @@
             "streets": [
                 "Macdonald Ave"
             ],
-            "lines": [
+            "services": [
                 "key-1"
             ],
             "cars": [
@@ -5014,7 +5014,7 @@
             "streets": [
                 "San Pablo Ave"
             ],
-            "lines": [
+            "services": [
                 "key-40th",
                 "key-1",
                 "key-2"
@@ -5136,7 +5136,7 @@
             "streets": [
                 "San Pablo Ave"
             ],
-            "lines": [
+            "services": [
                 "key-1",
                 "key-2"
             ],
@@ -5453,7 +5453,7 @@
             "streets": [
                 "Broadway"
             ],
-            "lines": [
+            "services": [
                 "key-10",
                 "key-18",
                 "key-6",
@@ -5517,7 +5517,7 @@
             "streets": [
                 "Broadway"
             ],
-            "lines": [
+            "services": [
                 "key-10",
                 "key-18",
                 "key-6"
@@ -5572,7 +5572,7 @@
             "streets": [
                 "Telegraph Ave"
             ],
-            "lines": [
+            "services": [
                 "key-5"
             ],
             "cars": [],
@@ -5625,7 +5625,7 @@
             "streets": [
                 "Webster St"
             ],
-            "lines": [
+            "services": [
                 "ot-santa-clara",
                 "sp-webster"
             ],
@@ -5685,7 +5685,7 @@
             "streets": [
                 "Washington St"
             ],
-            "lines": [
+            "services": [
                 "ot-washington",
                 "key-3"
             ],
@@ -5745,7 +5745,7 @@
             "streets": [
                 "12th St"
             ],
-            "lines": [
+            "services": [
                 "key-1",
                 "key-14",
                 "key-8"
@@ -5907,7 +5907,7 @@
             "streets": [
                 "Macdonald Ave"
             ],
-            "lines": [
+            "services": [
                 "key-1"
             ],
             "cars": [
@@ -5968,7 +5968,7 @@
             "streets": [
                 "E 18th St"
             ],
-            "lines": [
+            "services": [
                 "key-14"
             ],
             "cars": [
@@ -6028,7 +6028,7 @@
             "streets": [
                 "E 18th St"
             ],
-            "lines": [
+            "services": [
                 "key-14"
             ],
             "cars": [
@@ -6271,7 +6271,7 @@
                 "sure": "corner",
                 "from": "reading"
             },
-            "lines": [
+            "services": [
                 "key-40th",
                 "key-piedmont",
                 "key-10"
@@ -6430,7 +6430,7 @@
             "streets": [
                 "Broadway"
             ],
-            "lines": [
+            "services": [
                 "key-6"
             ],
             "cars": [],
@@ -6483,7 +6483,7 @@
             "streets": [
                 "Broadway"
             ],
-            "lines": [
+            "services": [
                 "key-6"
             ],
             "cars": [],
@@ -6536,7 +6536,7 @@
             "streets": [
                 "Park St"
             ],
-            "lines": [
+            "services": [
                 "key-9"
             ],
             "cars": [
@@ -6600,7 +6600,7 @@
                 "Broadway",
                 "14th St"
             ],
-            "lines": [
+            "services": [
                 "key-12",
                 "key-3",
                 "key-10",
@@ -6671,7 +6671,7 @@
                 "Broadway",
                 "12th St"
             ],
-            "lines": [
+            "services": [
                 "key-1",
                 "key-14",
                 "key-8",
@@ -6741,7 +6741,7 @@
             "streets": [
                 "Broadway"
             ],
-            "lines": [
+            "services": [
                 "key-10",
                 "key-18",
                 "key-6",
@@ -6804,7 +6804,7 @@
             "streets": [
                 "Shattuck Ave"
             ],
-            "lines": [
+            "services": [
                 "key-berkeley",
                 "sp-shattuck",
                 "key-4"
@@ -6883,7 +6883,7 @@
                 "40th St",
                 "Piedmont Ave"
             ],
-            "lines": [
+            "services": [
                 "key-40th",
                 "key-piedmont",
                 "key-10"
@@ -7155,7 +7155,7 @@
             "streets": [
                 "Piedmont Ave"
             ],
-            "lines": [
+            "services": [
                 "key-10",
                 "key-27"
             ],
@@ -7214,7 +7214,7 @@
             "streets": [
                 "Broadway"
             ],
-            "lines": [
+            "services": [
                 "key-10",
                 "key-6"
             ],
@@ -7273,7 +7273,7 @@
             "streets": [
                 "Telegraph Ave"
             ],
-            "lines": [
+            "services": [
                 "key-5"
             ],
             "cars": [
@@ -7473,7 +7473,7 @@
             "streets": [
                 "Washington St"
             ],
-            "lines": [
+            "services": [
                 "ot-washington",
                 "key-3"
             ],
@@ -7573,7 +7573,7 @@
             "streets": [
                 "Telegraph Ave"
             ],
-            "lines": [
+            "services": [
                 "key-5"
             ],
             "cars": [
@@ -7853,7 +7853,7 @@
                 "Broadway",
                 "San Pablo Ave"
             ],
-            "lines": [
+            "services": [
                 "key-12",
                 "key-3",
                 "key-10",
@@ -8247,7 +8247,7 @@
             "streets": [
                 "Sacramento St"
             ],
-            "lines": [
+            "services": [
                 "key-sacramento"
             ],
             "cars": [

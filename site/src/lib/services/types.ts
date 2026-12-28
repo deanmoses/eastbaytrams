@@ -26,7 +26,7 @@ export interface Overlaps {
     /** The one line of credit to show wherever the data is shown, which the operators' terms ask for. */
     credit: string;
     'bus routes': Record<string, { operator: string; name: string; service: Runs }>;
-    lines: {
+    services: {
         /** The service's permanent id. */
         id: string;
         covered: { any: number; 'all-day': number };

@@ -138,7 +138,7 @@ function townsOf(listed: Told, lines: Line[]): string[] {
 
 /** The all-day buses that follow the service, longest first. */
 function busesOf(id: string, overlaps: Overlaps): { buses: BusNow[]; covered: number | undefined } {
-    const followed = overlaps.lines.find((entry) => entry.id === id);
+    const followed = overlaps.services.find((entry) => entry.id === id);
     if (followed === undefined) return { buses: [], covered: undefined };
     const buses = followed.buses
         .filter((bus) => bus.service === 'all-day' && bus.share >= FOLLOWS)

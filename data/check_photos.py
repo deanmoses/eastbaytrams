@@ -2,7 +2,7 @@
 
 The campaign publishes only photographs in the public domain, and an entry with no reason
 given would be published on trust. This checks that each entry has its rights, that its
-fields are ones `CLAUDE.md` describes, and that the lines, town and companies it names exist.
+fields are ones `CLAUDE.md` describes, and that the services, town and companies it names exist.
 
 Run it from anywhere after changing `photos.json`:
 
@@ -52,7 +52,7 @@ FIELDS = (
     "rights",
     "place",
     "streets",
-    "lines",
+    "services",
     "cars",
     "companies",
     "kind",
@@ -70,7 +70,7 @@ WEST, SOUTH, EAST, NORTH = -122.45, 37.55, -121.95, 38.05
 def faults() -> list[str]:
     """Everything wrong with the photographs, one line each."""
     photos = json.loads((HERE / "photos.json").read_text())["photos"]
-    lines = {path.stem for path in (RAIL / "services").glob("*.json")}
+    services = {path.stem for path in (RAIL / "services").glob("*.json")}
     towns = {city["name"] for city in json.loads((HERE / "cities.json").read_text())["cities"]}
     streets = {}
     for stretch in json.loads((HERE / "../maps/network/data/network.geojson").read_text())["features"]:
@@ -158,12 +158,12 @@ def faults() -> list[str]:
                     fault("has a point, and its place is not known to the corner")
                 if not (WEST < east < EAST and SOUTH < north < NORTH):
                     fault(f"its point {place['point']} is not in the East Bay")
-        for line in photo.get("lines", []):
-            if line not in lines:
-                fault(f"its line `{line}` is no service in data/rail/services/")
-        if photo.get("lines") and place.get("sure") not in ("corner", "street"):
-            fault("names lines, and its place is not known to the street")
-        if photo.get("lines") and image and "cars" not in photo:
+        for service in photo.get("services", []):
+            if service not in services:
+                fault(f"its service `{service}` is not in data/rail/services/")
+        if photo.get("services") and place.get("sure") not in ("corner", "street"):
+            fault("names services, and its place is not known to the street")
+        if photo.get("services") and image and "cars" not in photo:
             fault("is shown on pages and has no `cars`, which is an empty list where no car is in view")
         for car in photo.get("cars", []):
             for field in car:

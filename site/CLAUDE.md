@@ -180,7 +180,7 @@ A service's page shows the old photographs taken where it ran, a city's those ta
 - **A photograph under a license shows its credit and names the license,** which the license asks for.
 - **The pictures are plain `<img>` elements from `photos.eastbaytrams.org`,** the one exception to the rule that a picture is an `<enhanced:img>`. The content security policy in `vite.config.ts` names that host.
 - **A page writes `<Photographs photos={data.photos} />` and nothing round it.** The block is its own section and draws nothing where there are none.
-- **Not done:** a photograph placed only to an area has no `lines`, so it is on no service's page; one with no town is on no city's; and the map shows none.
+- **Not done:** a photograph placed only to an area has no `services`, so it is on no service's page; one with no town is on no city's; and the map shows none.
 
 ## Street lookup
 

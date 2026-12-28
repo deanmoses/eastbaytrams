@@ -102,14 +102,14 @@ export function photosOf(file: PhotoFile, service: Ran, lead?: string): Photo[] 
     const here = copied(file)
         .filter(
             (entry) =>
-                entry.lines?.includes(service.id) === true &&
+                entry.services?.includes(service.id) === true &&
                 !outside(entry, service) &&
                 (entry.cars === undefined || entry.cars.length === 0 || entry.cars.some((car) => could(car, service))),
         )
         .toSorted(
             (a, b) =>
                 rank(a, service) - rank(b, service) ||
-                (a.lines?.length ?? 0) - (b.lines?.length ?? 0) ||
+                (a.services?.length ?? 0) - (b.services?.length ?? 0) ||
                 a.date.localeCompare(b.date) ||
                 a.id.localeCompare(b.id),
         );

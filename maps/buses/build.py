@@ -103,7 +103,7 @@ CHECK = [
 ABOUT = (
     "Built by maps/buses/build.py: do not edit. For each old tram or train service on the map that "
     "maps/network/ builds, the bus routes that run along its streets today, from the feeds of the operators in "
-    "'feeds'. Show 'credit' wherever this data is shown. Join a line to other files "
+    "'feeds'. Show 'credit' wherever this data is shown. Join an entry of 'services' to other files "
     "on its 'id', the service's id in data/rail/services/. A bus's 'share' is the part "
     "of the old line's length it runs along, and 'stretches' are the streets they share, each from one cross "
     "street to another, in the order the old line is drawn; a cross street is null where none was found near. "
@@ -788,7 +788,7 @@ def write(lines, routes):
         },
     }
     # One old line to a row, so a change to one line shows as a small diff.
-    text = json.dumps(doc_head, indent=1, ensure_ascii=False)[:-2] + ',\n "lines": [\n'
+    text = json.dumps(doc_head, indent=1, ensure_ascii=False)[:-2] + ',\n "services": [\n'
     text += ",\n".join("  " + json.dumps(line, ensure_ascii=False) for line in lines) + "\n ]\n}\n"
     OUT.write_text(text)
 

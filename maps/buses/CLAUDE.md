@@ -51,7 +51,7 @@ The Census Bureau's TIGER/Line files are public domain. They are used only to na
 
 ## The result file
 
-- **`lines`** is a list with one entry for each service on the map, one to a row of the file, in the order of their ids. Each has an `id`, the service's id in `data/rail/services/`, such as `key-6` or `sp-ellsworth`: join on it and on nothing else, and take a name or a kind from the service's record. `metres` is the length of what the map draws of it. A stub's streets are in the order its record lists its tracks, which may not be the way the cars ran.
+- **`services`** is a list with one entry for each service on the map, one to a row of the file, in the order of their ids. Each has an `id`, the service's id in `data/rail/services/`, such as `key-6` or `sp-ellsworth`: join on it and on nothing else, and take a name or a kind from the service's record. `metres` is the length of what the map draws of it. A stub's streets are in the order its record lists its tracks, which may not be the way the cars ran.
 - **It is a list, not an object keyed by id,** so that the order is kept and each line stays one row of the file. An id appears once: the build stops if two lines share one.
 - **`buses`** lists the bus routes that follow the line, all-day routes first, then rush-hour, school, weekend and overnight, each group longest first. It is empty for a line no bus follows.
 - **A bus** has its `route`, as its operator names it, its `operator`, its `service`, its `share` of the old line's length, the same in `metres`, and `stretches`.

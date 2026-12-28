@@ -33,14 +33,14 @@ const entry = (id: string, more: Partial<PhotoEntry>): PhotoEntry => ({
     page: 'https://example.org',
     date: '1908',
     rights: { reason: 'published before 1931' },
-    lines: ['key-4'],
+    services: ['key-4'],
     image: { path: `${id}/0`, widths: [480], pixels: [480, 320] },
     ...more,
 });
 
 test('a service shows the photographs taken where it ran that have copies', () => {
     const rest = photosOf(file, tram('key-12'));
-    const wanted = file.photos.filter((one) => one.lines?.includes('key-12') === true && one.image !== undefined);
+    const wanted = file.photos.filter((one) => one.services?.includes('key-12') === true && one.image !== undefined);
     assert.ok(rest.length > 0);
     assert.equal(rest.length, wanted.length);
     for (const photo of rest) {

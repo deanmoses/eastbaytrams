@@ -14,8 +14,8 @@ export interface PhotoEntry {
     rights: { reason: string; license?: string; 'license url'?: string; credit?: string };
     /** Where it was taken, with the city by its name in data/cities.json, where that is known. */
     place?: { where: string; town?: string };
-    /** The routes and lines that ran at the place. */
-    lines?: string[];
+    /** The services that ran at the place, by their ids. */
+    services?: string[];
     /** The companies it belongs to, by their ids in data/rail/companies/. */
     companies?: string[];
     /** The cars in view, one entry for each kind: none where the street is empty. */
