@@ -21,20 +21,5 @@
                 "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
             }
         }
-    ],
-    "use": [
-        {
-            "part": "the Spruce Street loop",
-            "power": "electric",
-            "when": {
-                "from": {
-                    "date": "about 1900-06",
-                    "basis": {
-                        "claims": ["hanson-1959-03/oxford-and-spruce-loop"],
-                        "reasoning": "June or July 1900. No source of the time confirms it. The loop of 1900 was on Spruce Street between Cedar Street and Rose Street, which this track, north of Rose Street, does not hold. So the day is not placed on it."
-                    }
-                }
-            }
-        }
     ]
 }

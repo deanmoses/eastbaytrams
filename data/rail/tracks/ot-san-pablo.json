@@ -25,12 +25,13 @@
     "use": [
         {
             "power": "cable",
-            "part": "San Pablo Avenue, from Oakland to Emeryville",
+            "between": ["Park Ave", "downtown Oakland"],
             "when": {
                 "from": {
                     "date": "1886-11-19",
                     "basis": {
-                        "claims": ["wikipedia/1886-11-19-opened"]
+                        "claims": ["wikipedia/1886-11-19-opened"],
+                        "reasoning": "Emery is taken as Park Avenue, where the research has the cable line's turntable."
                     }
                 }
             }
@@ -43,31 +44,31 @@
                     "date": "1899",
                     "basis": {
                         "claims": ["hanson-1959-03/1899-opened"],
-                        "reasoning": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled. Before that it was a cable line."
+                        "reasoning": "The last cable car ran on 21 May 1899 and electric cars from the fall, by this source; Wikipedia has electric cars from 3 July. The first electric day is not settled. Before that it was a cable line. Not placed: the research has the cable line end at Park Avenue and the first electric trip run to 61st Street, and how far the electric cars ran in 1899 was not found."
                     }
                 }
             }
         },
         {
-            "part": "north of Ashby Avenue",
+            "between": ["Central Ave", "Ashby Ave"],
             "when": {
                 "to": {
                     "date": "1933-11-07",
                     "basis": {
                         "claims": ["richmond-record-herald/1933-11-07-closed"],
-                        "reasoning": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th."
+                        "reasoning": "Read as a search snippet. Probably the last cars ran on the 6th and buses began on the 7th. The words are of Richmond. That the cars stopped as far south as Ashby Avenue is the 1932 list's, which a Railroad Commission decision of 16 October 1933 on the Richmond line fits."
                     }
                 }
             }
         },
         {
-            "part": "San Pablo Avenue south of Ashby Avenue",
+            "between": ["Ashby Ave", "downtown Oakland"],
             "when": {
                 "to": {
                     "date": "1948-11-27",
                     "basis": {
                         "claims": ["western-railroader-news/1948-11-buses-november-28"],
-                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th."
+                        "reasoning": "Announced: buses from Sunday 28 November 1948, so the last cars ran on the evening of the 27th. The part north of Ashby Avenue had closed in 1933."
                     }
                 }
             }

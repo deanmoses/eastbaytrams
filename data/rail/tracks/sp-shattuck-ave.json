@@ -23,13 +23,13 @@
     "use": [
         {
             "power": "steam",
-            "part": "Shattuck Avenue to University Avenue",
+            "between": ["Adeline St", "University Ave"],
             "when": {
                 "from": {
                     "date": "1876-08-16",
                     "basis": {
                         "claims": ["wikipedia/1876-08-16-opened"],
-                        "reasoning": "North to Vine Street in 1878."
+                        "reasoning": "North to Vine Street in 1878. The research has the line of 1876 end at Shattuck and University avenues."
                     }
                 }
             }

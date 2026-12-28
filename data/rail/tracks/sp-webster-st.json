@@ -26,7 +26,7 @@
                     "date": "1911-06-27",
                     "basis": {
                         "claims": ["san-francisco-call/1911-06-27-opened"],
-                        "reasoning": "Printed that morning as going into effect that day. Wikipedia has 29 June 1911, citing a paper that was not seen. A local service over the bridge is said to have run since 1898."
+                        "reasoning": "Printed that morning as going into effect that day. Wikipedia has 29 June 1911, citing a paper that was not seen. A local service over the bridge is said to have run since 1898. Not placed: how the trains got from the station at 14th and Franklin streets to Webster Street was not found, so where on this track they ran from is not known."
                     }
                 }
             }
@@ -39,7 +39,7 @@
                     "date": "about 1913-08-01",
                     "basis": {
                         "claims": ["san-francisco-call/1913-08-01-opened"],
-                        "reasoning": "Announced on 25 July 1913 for that day; no report of the day was found. A paper of January 1912 forecast cars from 20 January 1912, and Wikipedia has trams from 1912. The track on Eighth Street in Alameda was being finished in October 1911."
+                        "reasoning": "Announced on 25 July 1913 for that day; no report of the day was found. A paper of January 1912 forecast cars from 20 January 1912, and Wikipedia has trams from 1912. The track on Eighth Street in Alameda was being finished in October 1911. Not placed: the announced route comes by 14th and Franklin streets, and where it joined Webster Street was not found."
                     }
                 }
             }
@@ -51,7 +51,7 @@
                     "date": "after 1923-12-27",
                     "basis": {
                         "claims": ["railroad-commission-volumes/1923-12-27-closed"],
-                        "reasoning": "The Commission's leave to stop on or after that day. The Oakland Tribune of 26 December 1923 has both services ending that night. The track on Webster Street stayed, and the Key System shared it from June 1926."
+                        "reasoning": "The Commission's leave to stop on or after that day. The Oakland Tribune of 26 December 1923 has both services ending that night. The track on Webster Street stayed, and the Key System shared it from June 1926. Not placed: where on this track the two services ran from was not found."
                     }
                 }
             }

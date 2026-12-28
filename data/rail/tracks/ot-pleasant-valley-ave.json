@@ -25,12 +25,12 @@
     "use": [
         {
             "power": "electric",
-            "part": "Pleasant Valley Avenue to Highland Avenue",
             "when": {
                 "from": {
                     "date": "1904",
                     "basis": {
-                        "claims": ["history-of-piedmont/1904-opened"]
+                        "claims": ["history-of-piedmont/1904-opened"],
+                        "reasoning": "The research has upper Piedmont joined to the Piedmont Avenue line by Pleasant Valley Avenue in 1904."
                     }
                 }
             }

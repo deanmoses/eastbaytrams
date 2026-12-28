@@ -30,20 +30,19 @@
                     "date": "1881",
                     "basis": {
                         "claims": ["history-of-piedmont/1878-opened"],
-                        "reasoning": "On to Park Avenue in Emeryville in 1886."
+                        "reasoning": "On to Park Avenue in Emeryville in 1886. Not placed, and likely not this track's day: the research has the line of 1881 on Market Street from 1st Street to 14th Street, south of this track, and the way north by Market and 24th streets only in 1886."
                     }
                 }
             }
         },
         {
             "power": "electric",
-            "part": "Market Street, 24th Street, Adeline Street and Hollis Street",
             "when": {
                 "from": {
                     "date": "1893",
                     "basis": {
                         "claims": ["chicagorailfan/1893-opened"],
-                        "reasoning": "Running under a new franchise by 23 September 1905. Before that it was a horse line."
+                        "reasoning": "Running under a new franchise by 23 September 1905. Before that it was a horse line. The table names the line Hollis and gives no streets. The research has that line on Market Street north of 14th Street, so the day is held for the whole track."
                     }
                 }
             }
