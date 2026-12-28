@@ -4,7 +4,7 @@ Two kinds of file are here. The page content, which the rest of this file descri
 
 ## Records with a schema
 
-The start of the old rail network as records that follow `docs/domain-model.md`. **Everything the old data holds is here:** every track line as a track, and as services the 23 routes of the 1932 list, the 15 train lines and the 18 tram lines that have a page and no route of 1932. Nothing reads the services, tracks, companies or claims yet. The website, the map and the buses still read `maps/network/`, which stays the place to change the network until the owner says the move is on.
+The start of the old rail network as records that follow `docs/domain-model.md`. **Everything the old data holds is here:** every track line as a track, and as services the 23 routes of the 1932 list, the 15 train lines and the 18 tram lines that have a page and no route of 1932. **Until the old data is gone, both hold the network,** and `maps/network/check_moved.py`, which the lint runs, refuses a push where a line's streets or dates differ between them. Nothing reads the services, tracks, companies or claims yet. The website, the map and the buses still read `maps/network/`, which stays the place to change the network until the owner says the move is on.
 
 - `rail/services/`, `rail/tracks/`, `rail/companies/` — one record to a file, named by its id.
 - `rail/off-track.json` — the streets a service's routing rides that no track record rides, each with why it stands. The check refuses any other.

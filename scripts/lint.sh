@@ -159,6 +159,10 @@ check node site/check-data.ts
 echo -n "Data: each line's dates are in the research... "
 check python3 maps/network/check_dates.py
 
+# The old network is being moved to data/rail/, and until it is gone both hold it. A change to one alone is refused.
+echo -n "Data: the old network data and the records in data/rail/ agree... "
+check python3 maps/network/check_moved.py
+
 # A photograph is published only if it is in the public domain or under a free license, and an entry with no reason given would go out on trust.
 echo -n "Data: each photograph says why it may be published... "
 check python3 data/check_photos.py
