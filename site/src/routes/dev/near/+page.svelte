@@ -474,7 +474,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         <MapFigure
             caption="A click on a line shows its facts. Distances are in a straight line, not along the streets."
         >
-            <PickMap {map} marks={[spot.at]} alt="The old tram and train lines round {spot.words}." />
+            <PickMap {map} marks={[spot.at]} alt="The historic tram and train lines round {spot.words}." />
         </MapFigure>
     {/if}
 </main>

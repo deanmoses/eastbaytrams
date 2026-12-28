@@ -149,7 +149,7 @@ it, under "Service pages".
                 strong
                 lit={service.lit}
                 subject={inKey}
-                alt="{service.heading}, lit up on a map of the old tram and train lines around it."
+                alt="{service.heading}, lit up on a map of the historic tram and train lines around it."
             />
         </MapFigure>
     {/if}

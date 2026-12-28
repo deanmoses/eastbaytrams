@@ -40,7 +40,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
     <MapFigure>
         <PickMap
             map={data.map}
-            alt="Map of the East Bay's old tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
+            alt="Map of the East Bay's historic tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
         />
     </MapFigure>
 

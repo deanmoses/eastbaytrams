@@ -114,8 +114,8 @@ page is built, so none of it is written here. A development page: the build leav
                         width={wide}
                         lit={{ basis: [section.id === 'rails-guessed' ? 'guessed' : 'inferred'] }}
                         alt={section.id === 'rails-guessed'
-                            ? 'The whole old network, with the guessed lines at full strength and the rest faint.'
-                            : 'The whole old network, with the fitted lines at full strength and the rest faint.'}
+                            ? 'The whole historic rail network, with the guessed lines at full strength and the rest faint.'
+                            : 'The whole historic rail network, with the fitted lines at full strength and the rest faint.'}
                     />
                 </MapFigure>
             {:else if section.id === 'shape' && data.marks.length > 0}
@@ -127,7 +127,7 @@ page is built, so none of it is written here. A development page: the build leav
                         width={wide}
                         marks={data.marks}
                         labels={numbers(data.frame, wide, 15)}
-                        alt="The whole old network, with a ring at each place where the shape of a line looks wrong."
+                        alt="The whole historic rail network, with a ring at each place where the shape of a line looks wrong."
                     />
                 </MapFigure>
                 <MapFigure caption="Berkeley and Oakland, closer.">

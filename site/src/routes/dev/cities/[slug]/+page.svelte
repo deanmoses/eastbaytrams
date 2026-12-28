@@ -86,7 +86,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                 map={data.map}
                 lit={city.lit}
                 outside={city.name}
-                alt="The old tram and train lines of {city.name}, lit up on a map of the lines around them."
+                alt="The historic tram and train lines of {city.name}, lit up on a map of the lines around them."
             />
         </MapFigure>
     {/if}
