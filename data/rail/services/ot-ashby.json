@@ -1,23 +1,6 @@
 {
     "id": "ot-ashby",
     "type": "tram",
-    "when": {
-        "from": {
-            "date": "about 1909-03",
-            "basis": {
-                "claims": ["oakland-tribune/1909-03-opened"],
-                "reasoning": "The earliest opening held for any part of the line: Ashby Avenue. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's. Between 28 February, when it was 'soon to begin operation', and 13 March 1909. Nothing was found on the part east of College Avenue."
-            }
-        }
-    },
-    "names": [
-        {
-            "name": "Ashby Avenue",
-            "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
-            }
-        }
-    ],
     "operators": [
         {
             "company": "oakland-traction",
@@ -32,23 +15,15 @@
             }
         }
     ],
-    "routings": [
-        {
-            "runs": [
-                {
-                    "start": "San Pablo Ave",
-                    "along": ["Ashby Ave"],
-                    "end": "Claremont Ave",
-                    "street basis": [
-                        {
-                            "streets": ["Ashby Ave"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/ashby-ave"]
-                            }
-                        }
-                    ]
-                }
-            ]
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-ashby"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
         }
-    ]
+    }
 }

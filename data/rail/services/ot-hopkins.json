@@ -1,14 +1,6 @@
 {
     "id": "ot-hopkins",
     "type": "tram",
-    "names": [
-        {
-            "name": "Hopkins Street",
-            "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
-            }
-        }
-    ],
     "operators": [
         {
             "company": "oakland-traction",
@@ -23,23 +15,15 @@
             }
         }
     ],
-    "routings": [
-        {
-            "runs": [
-                {
-                    "start": "The Alameda",
-                    "along": ["Hopkins St"],
-                    "end": "McGee Ave",
-                    "street basis": [
-                        {
-                            "streets": ["Hopkins St"],
-                            "basis": {
-                                "claims": ["terminal-railways-1916/hopkins-st"]
-                            }
-                        }
-                    ]
-                }
-            ]
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-hopkins"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
         }
-    ]
+    }
 }

@@ -1,23 +1,6 @@
 {
     "id": "ot-east-12th",
     "type": "tram",
-    "when": {
-        "to": {
-            "date": "1931-03-09",
-            "basis": {
-                "claims": ["chicagorailfan/1931-03-09-closed"],
-                "reasoning": "The last part of the line to close: East 8th Street, and 5th Avenue south of East 14th Street. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's. The company's letter giving up the franchise was of 20 February 1931, by the Oakland Tribune of that day, which has buses to follow. No report of the last day was read."
-            }
-        }
-    },
-    "names": [
-        {
-            "name": "East 12th Street and 5th Avenue",
-            "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
-            }
-        }
-    ],
     "operators": [
         {
             "company": "oakland-traction",
@@ -32,71 +15,15 @@
             }
         }
     ],
-    "routings": [
-        {
-            "runs": [
-                {
-                    "start": "1st Ave",
-                    "along": ["E 12th St", "5th Ave", "Foothill Blvd"],
-                    "end": "14th Ave",
-                    "street basis": [
-                        {
-                            "streets": ["E 12th St"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/e-12th-st"]
-                            }
-                        },
-                        {
-                            "streets": ["5th Ave"],
-                            "basis": {
-                                "claims": [
-                                    "gibbs-hill-1911/5th-ave",
-                                    "railroad-commission-volumes/5th-ave",
-                                    "oakland-tribune/5th-ave"
-                                ]
-                            }
-                        },
-                        {
-                            "streets": ["Foothill Blvd"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/foothill-blvd"]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "start": "Foothill Blvd",
-                    "along": ["5th Ave"],
-                    "end": "E 18th St",
-                    "street basis": [
-                        {
-                            "streets": ["5th Ave"],
-                            "basis": {
-                                "claims": ["railroad-commission-volumes/5th-ave"]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "start": "E 12th St",
-                    "along": ["5th Ave", "E 8th St"],
-                    "end": "East 8th Street's west end",
-                    "street basis": [
-                        {
-                            "streets": ["5th Ave"],
-                            "basis": {
-                                "claims": ["oakland-tribune/5th-ave"]
-                            }
-                        },
-                        {
-                            "streets": ["E 8th St"],
-                            "basis": {
-                                "claims": ["oakland-tribune/e-8th-st"]
-                            }
-                        }
-                    ]
-                }
-            ]
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-east-12th"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
         }
-    ]
+    }
 }

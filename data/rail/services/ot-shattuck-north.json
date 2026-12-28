@@ -1,14 +1,6 @@
 {
     "id": "ot-shattuck-north",
     "type": "tram",
-    "names": [
-        {
-            "name": "Shattuck Avenue, north",
-            "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
-            }
-        }
-    ],
     "operators": [
         {
             "company": "oakland-traction",
@@ -23,24 +15,15 @@
             }
         }
     ],
-    "routings": [
-        {
-            "runs": [
-                {
-                    "start": "Rose St",
-                    "along": ["Shattuck Ave"],
-                    "end": "University Ave",
-                    "street basis": [
-                        {
-                            "streets": ["Shattuck Ave"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/shattuck-ave-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        }
-                    ]
-                }
-            ]
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-shattuck-north"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
         }
-    ]
+    }
 }

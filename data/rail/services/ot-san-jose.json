@@ -1,23 +1,6 @@
 {
     "id": "ot-san-jose",
     "type": "tram",
-    "when": {
-        "from": {
-            "date": "1893-08",
-            "basis": {
-                "claims": ["hanson-1959-03/1893-08-opened"],
-                "reasoning": "The earliest opening held for any part of the line: High Street and San Jose Avenue. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's."
-            }
-        }
-    },
-    "names": [
-        {
-            "name": "High Street and San Jose Avenue",
-            "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
-            }
-        }
-    ],
     "operators": [
         {
             "company": "oakland-traction",
@@ -32,29 +15,15 @@
             }
         }
     ],
-    "routings": [
-        {
-            "runs": [
-                {
-                    "start": "Santa Clara Ave",
-                    "along": ["High St", "San Jose Ave"],
-                    "end": "Grand St",
-                    "street basis": [
-                        {
-                            "streets": ["High St"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/high-st", "railroad-commission-volumes/high-st"]
-                            }
-                        },
-                        {
-                            "streets": ["San Jose Ave"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/san-jose-ave", "railroad-commission-volumes/san-jose-ave"]
-                            }
-                        }
-                    ]
-                }
-            ]
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-san-jose"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
         }
-    ]
+    }
 }

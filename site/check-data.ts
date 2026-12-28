@@ -199,6 +199,45 @@ for (const [id, service] of services) {
     }
 }
 
+// A stub is a service known only from its rails. It holds nothing a source would give, so the mark cannot outlive
+// what it says; it names tracks that are there, none that another stub names, and at least one stretch that no
+// service's leg rides, since rails a known service explains show no other service.
+const ridden = new Set(
+    [...services.values()]
+        .flatMap((service) => records(service['routings']))
+        .flatMap((routing) => records(routing['runs']))
+        .flatMap((run) => records(run['legs']))
+        .map((leg) => String(leg['track'])),
+);
+const stubbed = new Map<string, string>();
+for (const [id, service] of services) {
+    const { stub } = service;
+    if (!isRecord(stub)) {
+        if (service['routings'] === undefined) problems.push(`service ${id}: it has neither \`routings\` nor \`stub\``);
+        continue;
+    }
+    for (const field of ['when', 'names', 'routings']) {
+        if (service[field] !== undefined) problems.push(`service ${id}: a stub holds no \`${field}\``);
+    }
+    const named = records(stub['tracks']);
+    for (const part of named) {
+        const name = String(part['track']);
+        const track = tracks.get(name);
+        if (track === undefined) problems.push(`service ${id}: no track ${name} in data/rail/tracks/`);
+        else if (part['between'] !== undefined && track['runs'] !== undefined) {
+            problems.push(`service ${id}: it is known between two streets of ${name}, which is not yet one street`);
+        }
+        const key = `${name} ${strings(part['between']).join(' to ')}`;
+        const other = stubbed.get(key);
+        if (other !== undefined)
+            problems.push(`service ${id}: the stub ${other} is known from the same rails, ${name}`);
+        stubbed.set(key, id);
+    }
+    if (named.every((part) => part['between'] === undefined && ridden.has(String(part['track'])))) {
+        problems.push(`service ${id}: a service's legs ride all the rails this stub is known from`);
+    }
+}
+
 const along = (record: Json): string[] => records(record['runs']).flatMap((run) => strings(run['along']));
 const rails = new Set([...tracks.values()].flatMap((track) => [...along(track), ...strings([track['street']])]));
 // A routing on a street no track rides is refused, but for those data/rail/off-track.json lists with a reason. An

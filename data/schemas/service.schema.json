@@ -126,6 +126,42 @@
                 "required": ["runs"],
                 "additionalProperties": false
             }
+        },
+        "stub": {
+            "description": "Where the service is known only from the rails it ran on: cars ran there, so a service did, and its number, its name and where else it went are not known. Held in place of `when`, `names` and `routings`; take it out when a source gives one of those. The rails' days are the tracks' own.",
+            "type": "object",
+            "properties": {
+                "tracks": {
+                    "description": "The tracks it is known from, in no order. They make no path.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "track": {
+                                "$ref": "common.schema.json#/$defs/id"
+                            },
+                            "between": {
+                                "description": "The two cross streets, or places, of the track it is known between, where that is less than the whole track.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                            }
+                        },
+                        "required": ["track"],
+                        "additionalProperties": false
+                    }
+                },
+                "basis": {
+                    "$ref": "common.schema.json#/$defs/basis"
+                }
+            },
+            "required": ["tracks", "basis"],
+            "additionalProperties": false
         }
     },
     "required": ["id", "type"],

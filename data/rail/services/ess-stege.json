@@ -1,23 +1,6 @@
 {
     "id": "ess-stege",
     "type": "tram",
-    "when": {
-        "from": {
-            "date": "1906-04-01",
-            "basis": {
-                "claims": ["el-cerrito-chronology/1906-04-01-opened"],
-                "reasoning": "The earliest opening held for any part of the line: Potrero Avenue to East Shore Park (Stege). No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's."
-            }
-        }
-    },
-    "names": [
-        {
-            "name": "East Shore Park",
-            "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
-            }
-        }
-    ],
     "operators": [
         {
             "company": "east-shore-and-suburban",
@@ -32,23 +15,15 @@
             }
         }
     ],
-    "routings": [
-        {
-            "runs": [
-                {
-                    "start": "San Pablo Ave",
-                    "along": ["Potrero Ave"],
-                    "end": "49th St",
-                    "street basis": [
-                        {
-                            "streets": ["Potrero Ave"],
-                            "basis": {
-                                "claims": ["el-cerrito-chronology/potrero-ave"]
-                            }
-                        }
-                    ]
-                }
-            ]
+    "stub": {
+        "tracks": [
+            {
+                "track": "ess-stege"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
         }
-    ]
+    }
 }

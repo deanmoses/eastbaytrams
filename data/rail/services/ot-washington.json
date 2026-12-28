@@ -1,14 +1,6 @@
 {
     "id": "ot-washington",
     "type": "tram",
-    "names": [
-        {
-            "name": "Washington Street",
-            "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
-            }
-        }
-    ],
     "operators": [
         {
             "company": "oakland-traction",
@@ -23,23 +15,15 @@
             }
         }
     ],
-    "routings": [
-        {
-            "runs": [
-                {
-                    "start": "14th St",
-                    "along": ["Washington St"],
-                    "end": "2nd St",
-                    "street basis": [
-                        {
-                            "streets": ["Washington St"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/washington-st"]
-                            }
-                        }
-                    ]
-                }
-            ]
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-washington"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
         }
-    ]
+    }
 }

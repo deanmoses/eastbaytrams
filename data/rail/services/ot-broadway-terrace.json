@@ -1,30 +1,6 @@
 {
     "id": "ot-broadway-terrace",
     "type": "tram",
-    "when": {
-        "from": {
-            "date": "1907",
-            "basis": {
-                "claims": ["chicagorailfan/1907-opened"],
-                "reasoning": "The earliest opening held for any part of the line: Broadway Terrace. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's. A franchise was published on 24 December 1907."
-            }
-        },
-        "to": {
-            "date": "1928-01-29",
-            "basis": {
-                "claims": ["chicagorailfan/1907-opened"],
-                "reasoning": "The last part of the line to close: Broadway Terrace. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's. The Railroad Commission's index for 1927-28 lists a 90-day suspension and then a closing of the 'Rockridge' line."
-            }
-        }
-    },
-    "names": [
-        {
-            "name": "Broadway Terrace",
-            "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
-            }
-        }
-    ],
     "operators": [
         {
             "company": "oakland-traction",
@@ -39,30 +15,19 @@
             }
         }
     ],
-    "routings": [
-        {
-            "runs": [
-                {
-                    "start": "College Ave",
-                    "along": ["Broadway", "Broadway Ter"],
-                    "end": "Clarewood Dr",
-                    "street basis": [
-                        {
-                            "streets": ["Broadway"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/broadway"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "streets": ["Broadway Ter"],
-                            "basis": {
-                                "claims": ["terminal-railways-1916/broadway-ter"]
-                            }
-                        }
-                    ]
-                }
-            ]
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-broadway",
+                "between": ["College Ave", "Broadway Ter"]
+            },
+            {
+                "track": "ot-broadway-terrace"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
         }
-    ]
+    }
 }

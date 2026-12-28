@@ -7,7 +7,8 @@ or dates here has to be made there too, or the two drift apart. This holds them 
   of those;
 - every route, every train line and every tram line with a page in data/routes.json is a service there, and every
   service there is one of those;
-- a track's or a service's runs name the same streets as the line's, end to end;
+- a track's or a service's runs name the same streets as the line's, end to end, and a stub's tracks lie in the
+  line's streets;
 - a track's days are the line's openings and closings, and a service runs from the line's first opening to its last
   closing. Where a line was remade as tracks of one street each, its streets are theirs and each of its days is on
   one of them.
@@ -104,6 +105,19 @@ def faults() -> list[str]:
         ]
         for name in sorted(lines.keys() & held.keys()):
             line, record = lines[name], held[name]
+            if "stub" in record:
+                known = {
+                    street
+                    for part in record["stub"]["tracks"]
+                    for street in [rails[part["track"]].get("street")]
+                    + [street for run in rails[part["track"]].get("runs", []) for street in run["along"]]
+                    if street
+                }
+                if known != {street for run in line["runs"] for street in run["streets"][1:-1]}:
+                    wrong.append(
+                        f"{folder}/{name}: the tracks it is known from are not in the streets network.json has"
+                    )
+                continue
             runs = (
                 record["runs"]
                 if folder == "tracks"

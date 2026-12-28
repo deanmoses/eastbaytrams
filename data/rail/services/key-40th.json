@@ -1,23 +1,6 @@
 {
     "id": "key-40th",
     "type": "tram",
-    "when": {
-        "to": {
-            "date": "1931-05-27",
-            "basis": {
-                "claims": ["chicagorailfan/1931-05-27-closed"],
-                "reasoning": "The last part of the line to close: 40th Street. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's. The Electric Railway Journal of 1931 has the Railroad Commission's leave, without a day."
-            }
-        }
-    },
-    "names": [
-        {
-            "name": "40th Street trams",
-            "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
-            }
-        }
-    ],
     "operators": [
         {
             "company": "key-system",
@@ -26,23 +9,14 @@
             }
         }
     ],
-    "routings": [
-        {
-            "runs": [
-                {
-                    "start": "San Pablo Ave",
-                    "along": ["40th St"],
-                    "end": "Piedmont Ave",
-                    "street basis": [
-                        {
-                            "streets": ["40th St"],
-                            "basis": {
-                                "claims": ["electric-railway-journal-1931/40th-st"]
-                            }
-                        }
-                    ]
-                }
-            ]
+    "stub": {
+        "tracks": [
+            {
+                "track": "key-40th"
+            }
+        ],
+        "basis": {
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were drawn as tram track's in the old data, with no source named."
         }
-    ]
+    }
 }

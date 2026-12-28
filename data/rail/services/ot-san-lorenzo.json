@@ -1,23 +1,6 @@
 {
     "id": "ot-san-lorenzo",
     "type": "tram",
-    "when": {
-        "to": {
-            "date": "after 1927-10-14",
-            "basis": {
-                "claims": ["railroad-commission-volumes/1927-10-14-closed"],
-                "reasoning": "The last part of the line to close: the whole branch. No source says what service ran on this track. It is taken to have had one of its own, whose days are the track's. The Commission's leave to close. A history of 1958 has the branch abandoned on 3 November 1927."
-            }
-        }
-    },
-    "names": [
-        {
-            "name": "San Lorenzo branch",
-            "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
-            }
-        }
-    ],
     "operators": [
         {
             "company": "oakland-traction",
@@ -32,27 +15,15 @@
             }
         }
     ],
-    "routings": [
-        {
-            "runs": [
-                {
-                    "start": "International Blvd",
-                    "along": ["Hesperian Blvd"],
-                    "end": "Hesperian Boulevard south of Lewelling Boulevard",
-                    "street basis": [
-                        {
-                            "streets": ["Hesperian Blvd"],
-                            "basis": {
-                                "claims": [
-                                    "railroad-commission-volumes/hesperian-blvd-unnamed",
-                                    "gibbs-hill-1911/hesperian-blvd-unnamed"
-                                ],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        }
-                    ]
-                }
-            ]
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-san-lorenzo"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
         }
-    ]
+    }
 }

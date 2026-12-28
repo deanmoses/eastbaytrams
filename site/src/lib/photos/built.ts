@@ -17,6 +17,12 @@ interface ServiceRecord {
     type: string;
     when?: { from?: Moment; to?: Moment };
     operators?: { company: string }[];
+    /** Where the service is known only from its rails: the tracks, whose days stand in for its own. */
+    stub?: { tracks: { track: string }[] };
+}
+interface TrackRecord {
+    id: string;
+    use?: { when: { from?: Moment; to?: Moment } }[];
 }
 interface CompanyRecord {
     id: string;
@@ -26,6 +32,10 @@ interface CompanyRecord {
 }
 
 const services: Record<string, ServiceRecord> = import.meta.glob('#data/rail/services/*.json', {
+    eager: true,
+    import: 'default',
+});
+const tracks: Record<string, TrackRecord> = import.meta.glob('#data/rail/tracks/*.json', {
     eager: true,
     import: 'default',
 });
@@ -48,14 +58,33 @@ function kin(company: string): string[] {
     return [...found];
 }
 
+/** A date without the `about`, `by` or `after` before it, to put dates in order. */
+const plain = (date: string): string => date.slice(date.lastIndexOf(' ') + 1);
+
+/** The days of the rails a stub is known from: the first that any opened and the last that any closed. */
+function railDays(service: ServiceRecord): { from: string | undefined; to: string | undefined } {
+    const named = new Set((service.stub?.tracks ?? []).map((part) => part.track));
+    const spans = Object.values(tracks)
+        .filter((track) => named.has(track.id))
+        .flatMap((track) => (track.use ?? []).map((entry) => entry.when));
+    const by = (a: string, b: string): number => plain(a).localeCompare(plain(b));
+    return {
+        from: spans.flatMap((span) => (span.from === undefined ? [] : [span.from.date])).toSorted(by)[0],
+        to: spans
+            .flatMap((span) => (span.to === undefined ? [] : [span.to.date]))
+            .toSorted(by)
+            .at(-1),
+    };
+}
+
 /** What picking photographs needs of a service. One with no record yet is taken as a tram that always ran. */
 function ran(id: string): Ran {
     const service = Object.values(services).find((one) => one.id === id);
     return {
         id,
         type: service?.type ?? 'tram',
-        from: service?.when?.from?.date,
-        to: service?.when?.to?.date,
+        from: service?.when?.from?.date ?? (service === undefined ? undefined : railDays(service).from),
+        to: service?.when?.to?.date ?? (service === undefined ? undefined : railDays(service).to),
         companies: (service?.operators ?? []).flatMap((operator) => kin(operator.company)),
     };
 }
