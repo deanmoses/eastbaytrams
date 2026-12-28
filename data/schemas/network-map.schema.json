@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "network-map.schema.json",
     "title": "NetworkMap",
-    "description": "The old network as lines on today's streets: `maps/network/data/network.geojson`, which a build traces from the records in `data/rail/`. GeoJSON. It holds where things are and the ids of what is there, and nothing a record says in words: a reader takes names, companies, sources and reasons from the records, by id.",
+    "description": "The old network as lines on today's streets: `maps/network/data/network.geojson`, which a build traces from the records in `data/rail/`. GeoJSON. It holds where things are and the ids of what is there, and nothing a record says in words: a reader takes names, sources and reasons from the records, by id. `names` is the one exception, held in words until old street names are records. It is the only built file of the network: the files of one layer each are gone.",
     "type": "object",
     "properties": {
         "type": {
@@ -52,19 +52,29 @@
         "when": {
             "description": "A day, or a span with either end left out where it is not known. Dates are written as in the records.",
             "type": "object",
-            "properties": {
-                "on": {
-                    "$ref": "common.schema.json#/$defs/date"
+            "oneOf": [
+                {
+                    "properties": {
+                        "on": {
+                            "$ref": "common.schema.json#/$defs/date"
+                        }
+                    },
+                    "required": ["on"],
+                    "additionalProperties": false
                 },
-                "from": {
-                    "$ref": "common.schema.json#/$defs/date"
-                },
-                "to": {
-                    "$ref": "common.schema.json#/$defs/date"
+                {
+                    "properties": {
+                        "from": {
+                            "$ref": "common.schema.json#/$defs/date"
+                        },
+                        "to": {
+                            "$ref": "common.schema.json#/$defs/date"
+                        }
+                    },
+                    "minProperties": 1,
+                    "additionalProperties": false
                 }
-            },
-            "minProperties": 1,
-            "additionalProperties": false
+            ]
         },
         "stretch": {
             "description": "A piece of one street on which the same is known from end to end. A street is cut wherever anything below changes: at a track's end, at a cross street that a `use`, a `stretches` entry, a leg or a stub is told `between`, and at a town's limit. So every date and every service on a stretch holds for the whole of it.",
@@ -104,23 +114,15 @@
                             "minLength": 1
                         },
                         "tracks": {
-                            "description": "The tracks that lie here: one, or two companies' rails side by side.",
+                            "description": "The tracks that lie here: one, or several companies' rails side by side.",
                             "type": "array",
                             "minItems": 1,
                             "items": {
                                 "$ref": "#/$defs/trackHere"
                             }
-                        },
-                        "services": {
-                            "description": "The services that rode here, by a leg of a routing or by a stub.",
-                            "type": "array",
-                            "minItems": 1,
-                            "items": {
-                                "$ref": "#/$defs/serviceHere"
-                            }
                         }
                     },
-                    "required": ["street", "tracks", "services"],
+                    "required": ["street", "tracks"],
                     "additionalProperties": false
                 }
             },
@@ -143,7 +145,7 @@
                     }
                 },
                 "use": {
-                    "description": "The track's dated facts that hold here: every `use` entry of the whole track or of a `between` that covers the stretch. Left out where no day is known.",
+                    "description": "The track's dated facts that hold here, one entry for each `use` entry of the whole track or of a `between` that covers the stretch, as the record holds it. The build pairs nothing: a first day and a last day held apart in the record are two entries here. Left out where no day is known.",
                     "type": "array",
                     "minItems": 1,
                     "items": {
@@ -154,6 +156,15 @@
                             },
                             "when": {
                                 "$ref": "#/$defs/when"
+                            },
+                            "claims": {
+                                "description": "The claims it rests on, from the record, so a reader can go from a date or a line on the map to its sources.",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "common.schema.json#/$defs/claimId"
+                                },
+                                "minItems": 1,
+                                "uniqueItems": true
                             }
                         },
                         "required": ["when"],
@@ -164,9 +175,17 @@
                     "description": "Held where the track has a dated fact told only in words, as a `part`, which may or may not hold here. So the days in `use` may not be all of them.",
                     "type": "boolean",
                     "const": true
+                },
+                "services": {
+                    "description": "The services that rode these rails here, by a leg of a routing or by a stub. One entry for each routing that did, so a service with two routings over the stretch is here twice, with a `when` each.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/serviceHere"
+                    }
                 }
             },
-            "required": ["id", "evidence"],
+            "required": ["id", "evidence", "services"],
             "additionalProperties": false
         },
         "evidence": {
@@ -183,6 +202,15 @@
                 "shows": {
                     "description": "The date of the network that source shows, from its record. So a track with no day of its own can still be put on a dated map.",
                     "$ref": "common.schema.json#/$defs/date"
+                },
+                "claims": {
+                    "description": "The claims of that source that the rails rest on here. A guess has none.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "common.schema.json#/$defs/claimId"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
                 }
             },
             "required": ["basis"],
@@ -197,11 +225,12 @@
             "then": {
                 "properties": {
                     "source": false,
-                    "shows": false
+                    "shows": false,
+                    "claims": false
                 }
             },
             "else": {
-                "required": ["source"]
+                "required": ["source", "claims"]
             }
         },
         "serviceHere": {
@@ -211,13 +240,19 @@
                     "description": "The service, in `data/rail/services/`.",
                     "$ref": "common.schema.json#/$defs/id"
                 },
+                "type": {
+                    "enum": ["tram", "train"]
+                },
+                "company": {
+                    "$ref": "common.schema.json#/$defs/id"
+                },
                 "when": {
                     "$ref": "#/$defs/when"
                 }
             },
-            "required": ["id"],
+            "required": ["id", "type"],
             "additionalProperties": false,
-            "description": "A service on a stretch. `when` is when the routing that rode here held, and is left out for a stub and for a routing with no date."
+            "description": "A service on a track's rails. `type` and `company` are copied from its record, so the map can tell trams from each company's trains without it: every service has one type, and `company` is the one company its operators name. `when` is when the routing that rode here held, and is left out for a stub and for a routing with no date."
         },
         "end": {
             "description": "Where a track or a service's run ends.",

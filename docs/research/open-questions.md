@@ -100,6 +100,12 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** Market Street, 24th Street and Adeline Street as a tram line, and 26th Avenue, East 27th Street and East 28th Street, are in no map read. The second reading did not find them.
 - **Would settle it:** the opening dates of those stretches, which would say whether they were there in 1916.
 
+### Which streets does each map name, and which does it only draw a line along?
+
+- **Bears on:** the 50 claims marked `unnamed` in `data/evidence/claims/`, and the tracks whose `basis` or `stretches` are marked `inferred`.
+- **Known:** the marks were taken from what the old network data held as read or inferred, on 28 December 2026, and not from the maps. The old data disagreed with itself on 18 pieces of evidence, among them 6th Street in Richmond, Broadway north of College Avenue, College Avenue, Hearst Avenue, Oxford Street and Webster Street on the 1911 map.
+- **Would settle it:** looking at each map again for the street's name along the line.
+
 ### Lines known by name and date but not by street
 
 - **Bears on:** nothing drawn.
