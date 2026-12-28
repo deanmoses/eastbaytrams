@@ -33,8 +33,10 @@ Run it by hand after adding photographs or a `crop`, then commit `data/photos.js
 
 An entry's `crop` cuts the picture out of its file: the left, top, right and bottom edges, each as a part of the file's width or height from 0 to 1.
 
-- **An entry whose `file is` `the whole page` gets no web copy until it has a `crop`.** 64 are waiting, all from books and journals. Its original is stored all the same.
-- **The Bancroft Library's scans show a color bar and the album page** around the print. Their web copies still show both, and each needs a `crop`.
+- **An entry whose `file is` `the whole page` gets no web copy until it has a `crop`.** Its original is stored all the same. Every one has a crop now.
+- **The Bancroft Library's scans show a color bar and the album page** around the print, so each needs a `crop` too.
+- **Look at a crop before keeping it.** It holds the photograph alone: no caption, page margin, printed rule or neighboring picture.
+- **Nothing turns a picture.** 11 plates are printed sideways on their pages, as their `quality` says, and their web copies lie sideways too.
 
 ## Not done
 
