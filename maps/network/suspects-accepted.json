@@ -1,9 +1,76 @@
 [
-  {"fault": "step", "street": "12th St", "kinds": ["tram"], "at": [-122.294, 37.8098], "reason": "The street itself shifts. Its two roadways come together here into one that lies about 25 m to the south, and each of them bends to reach it, so the line would step whichever roadway the build kept. Looked at on 27 December 2026."},
-  {"fault": "step", "street": "40th St", "kinds": ["key", "tram"], "at": [-122.2546, 37.8261], "reason": "The street itself steps. Its median ends about 100 m west of Piedmont Avenue, and the street from there to Piedmont Avenue lies about 35 m north-east of the divided part. The Census has no stretch of 40th Street between the two, so the build joins them by a straight link, as a street that crosses there would. The build keeps the south roadway of the divided part, which makes the step 45 m; with the north one it would be 36 m. Looked at on 27 December 2026."},
-  {"fault": "step", "street": "9th St", "kinds": ["sp"], "at": [-122.2895, 37.8531], "reason": "The street itself turns. Today's 9th Street jogs 34 m west and back about 150 m north of Ashby Avenue, in the Census's own line, and every line here is traced along today's street. The rails most likely ran straight: no source read shows them there closely enough to say. Looked at on 27 December 2026."},
-  {"fault": "step", "street": "Euclid Ave", "kinds": ["tram"], "at": [-122.2626, 37.8874], "reason": "The street itself winds. Euclid Avenue swings right and then left here round a bend with a small island in it, in the Census's own line. The build draws the island's three points as one junction, which makes the bend a little sharper than the street's, by under 10 m. Looked at on 27 December 2026."},
-  {"fault": "step", "street": "Highland Ave", "kinds": ["tram"], "at": [-122.2299, 37.824], "reason": "The street itself winds. Highland Avenue bends left and then right here on its way round a corner, in the Census's own line of one unbroken stretch, with no junction or second roadway near. Looked at on 27 December 2026."},
-  {"fault": "step", "street": "Shattuck Ave", "kinds": ["sp", "tram"], "at": [-122.2693, 37.8803], "reason": "The Census's own line of the roadway the build keeps steps 6 m to the side at one of its junctions here, about 190 m south of Rose Street, where the two roadways pinch together. It is too small to show on any map drawn from the file, and the build cannot tell a 6 m step at a junction from a street that is really offset there. Not the guessed link on Rose Street, which is further north and draws clean. Looked at on 27 December 2026."},
-  {"fault": "step", "street": "Shattuck Ave", "kinds": ["key", "sp", "tram"], "at": [-122.2682, 37.8706], "reason": "The street itself shifts. South of University Avenue Shattuck Avenue divides, and both its roadways lie east of the single street to the north: the west one by 20 m, the east one, which the build keeps, by about 30 m. The line now crosses in one slant of about 40 m, where it used to run down the west roadway, step across to the east one and come back as a knot. The west roadway's own line bends more sharply than this. Looked at on 27 December 2026."}
+  {
+    "fault": "step",
+    "street": "12th St",
+    "kinds": [
+      "tram"
+    ],
+    "at": [
+      -122.294,
+      37.8098
+    ],
+    "reason": "The street itself shifts. Its two roadways come together here into one that lies about 25 m to the south, and each of them bends to reach it, so the line would step whichever roadway the build kept. Looked at on 27 December 2026."
+  },
+  {
+    "fault": "step",
+    "street": "40th St",
+    "kinds": [
+      "key",
+      "tram"
+    ],
+    "at": [
+      -122.2546,
+      37.8261
+    ],
+    "reason": "The street itself steps. Its median ends about 100 m west of Piedmont Avenue, and the street from there to Piedmont Avenue lies about 35 m north-east of the divided part. The Census has no stretch of 40th Street between the two, so the build joins them by a straight link, as a street that crosses there would. The build keeps the south roadway of the divided part, which makes the step 45 m; with the north one it would be 36 m. Looked at on 27 December 2026."
+  },
+  {
+    "fault": "step",
+    "street": "9th St",
+    "kinds": [
+      "sp"
+    ],
+    "at": [
+      -122.2895,
+      37.8531
+    ],
+    "reason": "The street itself turns. Today's 9th Street jogs 34 m west and back about 150 m north of Ashby Avenue, in the Census's own line, and every line here is traced along today's street. The rails most likely ran straight: no source read shows them there closely enough to say. Looked at on 27 December 2026."
+  },
+  {
+    "fault": "step",
+    "street": "Euclid Ave",
+    "kinds": [
+      "tram"
+    ],
+    "at": [
+      -122.2626,
+      37.8874
+    ],
+    "reason": "The street itself winds. Euclid Avenue swings right and then left here round a bend with a small island in it, in the Census's own line. The build draws the island's three points as one junction, which makes the bend a little sharper than the street's, by under 10 m. Looked at on 27 December 2026."
+  },
+  {
+    "fault": "step",
+    "street": "Highland Ave",
+    "kinds": [
+      "tram"
+    ],
+    "at": [
+      -122.2299,
+      37.824
+    ],
+    "reason": "The street itself winds. Highland Avenue bends left and then right here on its way round a corner, in the Census's own line of one unbroken stretch, with no junction or second roadway near. Looked at on 27 December 2026."
+  },
+  {
+    "fault": "step",
+    "street": "Shattuck Ave",
+    "kinds": [
+      "sp",
+      "tram"
+    ],
+    "at": [
+      -122.2693,
+      37.8803
+    ],
+    "reason": "The Census's own line of the roadway the build keeps steps 6 m to the side at one of its junctions here, about 190 m south of Rose Street, where the two roadways pinch together. It is too small to show on any map drawn from the file, and the build cannot tell a 6 m step at a junction from a street that is really offset there. Not the guessed link on Rose Street, which is further north and draws clean. Looked at on 27 December 2026."
+  }
 ]

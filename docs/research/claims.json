@@ -1614,6 +1614,32 @@
       "seen": "web page",
       "read": "2026-12-27",
       "row": "CS Chestnut St. | Streets, closed 19 June 1935 | Confirms; consistent on date"
+    },
+    "railroad-commission-volumes-1927-10-14-closed": {
+      "event": "closed",
+      "about": "The San Lorenzo branch",
+      "date": "1927-10-14",
+      "when": "after",
+      "source": "railroad-commission-volumes",
+      "url": "https://archive.org/details/california-railroad-commission-decisions_30",
+      "words": "to discontinue the maintenance and operation of its San Lorenzo branch street ear line",
+      "remark": "The Commission's leave to close, decision 18919, not a last day. \"ear\" is the OCR's misreading of \"car\".",
+      "seen": "OCR text",
+      "read": "2026-12-27",
+      "row": "San Lorenzo branch | authorised to close | 14 Oct 1927"
+    },
+    "railroad-commission-volumes-1923-12-27-closed": {
+      "event": "closed",
+      "about": "The Southern Pacific's services on Webster Street and over the Harrison Street bridge",
+      "date": "1923-12-27",
+      "when": "after",
+      "source": "railroad-commission-volumes",
+      "url": "https://archive.org/details/california-railroad-commission-decisions_24",
+      "words": "Southern Pacific Company may cease the operation of the above lines on or after December 27, 1923",
+      "remark": "The Commission's leave to stop, decision 12906, not a last day.",
+      "seen": "OCR text",
+      "read": "2026-12-27",
+      "row": "Oakland, Webster St. and the Harrison Street bridge | authorised to close | on or after 27 Dec 1923"
     }
   }
 }

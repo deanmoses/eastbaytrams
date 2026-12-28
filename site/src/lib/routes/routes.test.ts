@@ -270,7 +270,7 @@ test('a train line comes out as the files have it', () => {
     assert.deepEqual(berkeley.towns, ['Emeryville', 'Oakland', 'Berkeley']);
     assert.deepEqual(
         berkeley.streets.map((street) => street.name),
-        ['Adeline Street', 'Shattuck Avenue'],
+        ['Adeline Street', 'Shattuck Avenue', 'Kala Bagai Way'],
     );
     assert.deepEqual(berkeley.otherNames, [{ name: 'F' }]);
     assert.ok(berkeley.history.length > 0 && berkeley.storySources.length > 0);

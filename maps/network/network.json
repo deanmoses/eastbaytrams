@@ -9,7 +9,8 @@
     "Piedmont Avenue's north end": [-122.2463, 37.8318],
     "Alvarado Park": [-122.3180, 37.9518],
     "Ohio Avenue's west end": [-122.3690, 37.93085],
-    "the Webster Street bridge": [-122.2741, 37.7943]
+    "the Webster Street bridge": [-122.2741, 37.7943],
+    "the end of the San Lorenzo branch": [-122.1300, 37.6848]
   },
   "also called": {
     "International Blvd": ["E 14th St", "E 14th"],
@@ -27,6 +28,26 @@
   "names": {
     "about": "What a street here was called while trams or trains ran on it, where that differs from today's name, which is the one the lines are written in. One entry for each old name on each stretch. `until` is when the old name went: a year, a month or a day, read with `when` as for a line's dates. An entry without `until` means the date was not found. Most years are brackets between two city directories, so read them as about. `source` is in the short names of docs/research/street-names.md, which has every row's evidence and the names that went before any rails were laid.",
     "streets": {
+      "Kala Bagai Way": [
+        {
+          "name": "Stanford Pl",
+          "town": "Berkeley",
+          "where": "University Avenue to Center Street, on the east side of the Southern Pacific's station",
+          "until": "1925",
+          "when": "by",
+          "source": "Railroad Commission decision 15634 of 13 November 1925",
+          "strength": "period",
+          "note": "The decision has \"Shattuck avenue (65 feet wide. formerly Stanford place)\", read as OCR text. A franchise of April 1900 still calls it Stanford Place."
+        },
+        {
+          "name": "Shattuck Ave",
+          "town": "Berkeley",
+          "where": "University Avenue to Center Street, as the east branch of the avenue",
+          "source": "Railroad Commission decision 15634 of 13 November 1925",
+          "strength": "period",
+          "note": "When it took today's name was not looked for."
+        }
+      ],
       "Macarthur Blvd": [
         {"name": "Hopkins St", "town": "Oakland", "where": "Park Boulevard east to 55th Avenue", "until": "1942", "source": "LW-Mac; D1941; D1943", "strength": "web and period", "note": "Council meetings of 19 March and 8 April 1942; signs changed from 11 April. The Hopkins Street of the 1932 route list."},
         {"name": "Mound St", "town": "Oakland", "where": "13th Avenue to Clinton Street", "until": "1896", "source": "T1896", "strength": "period", "note": "Became Hopkins Street."},
@@ -221,7 +242,7 @@
         "name": "Shattuck Avenue, south",
         "kind": "tram",
         "company": "Oakland Traction",
-        "note": "On the 1911 map the Key Route's trains cover Shattuck Avenue here and tram track could not be told apart.",
+        "note": "On the 1911 map the Key Route's trains cover Shattuck Avenue here and tram track could not be told apart. Between Center Street and University Avenue the trams are put on the east side of the block in Shattuck Avenue between University Avenue and Center Street, which was the Southern Pacific's station grounds. It is written as Kala Bagai Way, today's name for that roadway, once Stanford Place. That is inferred: a franchise of April 1900 routes the trams by Stanford Place, and a Railroad Commission decision of 1925 has the Key System's train and tram tracks together at Addison Street, apart from the Southern Pacific's on the west side. No source read says outright which side the tram track was on.",
         "opened": [
           {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "claim": "oakland-tribune-1891-05-12-opened", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."}
         ],
@@ -230,9 +251,10 @@
         ],
         "runs": [
           {
-            "streets": ["University Ave", "Shattuck Ave", "Telegraph Ave"],
+            "streets": ["University Ave", "Kala Bagai Way", "Shattuck Ave", "Telegraph Ave"],
             "evidence": [
-              {"basis": "read", "source": "tundria-1932", "streets": ["Shattuck Ave"]}
+              {"basis": "read", "source": "tundria-1932", "streets": ["Shattuck Ave"]},
+              {"basis": "inferred", "source": "railroad-commission-volumes", "streets": ["Kala Bagai Way"]}
             ]
           }
         ]
@@ -778,6 +800,26 @@
         ]
       },
       {
+        "id": "ot-san-lorenzo",
+        "name": "San Lorenzo branch",
+        "kind": "tram",
+        "company": "Oakland Traction",
+        "note": "Added on 27 December 2026 from the Railroad Commission's decision 18919 of 14 October 1927, read as OCR text by a research session; docs/research/missing-lines.md has the words. The decision has the branch leaving the Hayward line at East 14th Street and Telegraph Road and running south-east along Telegraph Road for 1.49 miles to the end of track in San Lorenzo. That Telegraph Road is today's Hesperian Boulevard is the research session's guess, from no source, so the street is marked inferred; the end is put 1.49 miles along it. The 1911 map draws the branch but too small to place. A history of 1958 has it opened on 13 May 1893 and abandoned on 3 November 1927; neither has a claim yet, so only the Commission's leave is given as a date.",
+        "caveat": "The source calls the street Telegraph Road. That this is today's Hesperian Boulevard is our reading, not the source's. The end of the line is placed by the length the source gives, 1.49 miles.",
+        "closed": [
+          {"part": "the whole branch", "claim": "railroad-commission-volumes-1927-10-14-closed", "date": "1927-10-14", "when": "after", "source": "railroad-commission-volumes", "url": "https://archive.org/details/california-railroad-commission-decisions_30", "note": "The Commission's leave to close. A history of 1958 has the branch abandoned on 3 November 1927."}
+        ],
+        "runs": [
+          {
+            "streets": ["International Blvd", "Hesperian Blvd", "the end of the San Lorenzo branch"],
+            "evidence": [
+              {"basis": "inferred", "source": "railroad-commission-volumes", "streets": ["Hesperian Blvd"]},
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Hesperian Blvd"]}
+            ]
+          }
+        ]
+      },
+      {
         "id": "ot-fruitvale",
         "name": "Fruitvale Avenue",
         "kind": "tram",
@@ -1094,7 +1136,7 @@
         "name": "Key Route: Piedmont line",
         "kind": "key",
         "company": "Key Route",
-        "note": "West of Hollis Street the trains ran out to the ferry pier in the bay, which is not drawn.",
+        "note": "West of Hollis Street the trains ran out to the ferry pier in the bay, which is not drawn. The Oakland, Antioch and Eastern's trains, later the San Francisco-Sacramento Railroad's, ran over this track to the pier from a junction at 40th Street and Shafter Avenue, under an agreement of 30 January 1911: a Railroad Commission decision of December 1924 gives their way as 40th Street to Spring Street, across Adeline Street, a right of way across San Pablo Avenue, and Yerba Buena Avenue. They are not drawn as a line of their own, since the rails were the Key Route's; that company's own line north of 40th Street is not in the data.",
         "opened": [
           {"part": "the whole line", "claim": "oakland-tribune-1904-06-01-opened", "date": "1904-06-01", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1904-06-01"}
         ],
@@ -1106,6 +1148,7 @@
           {
             "streets": ["Yerba Buena Avenue at Hollis Street", "Yerba Buena Ave", "Adeline St", "40th St", "Piedmont Ave"],
             "evidence": [
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["40th St", "Yerba Buena Ave"]},
               {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Yerba Buena Ave", "Adeline St"]},
               {"basis": "read", "source": "gibbs-hill-1911", "streets": ["40th St"]}
             ]
@@ -1117,17 +1160,21 @@
         "name": "Key Route: Berkeley line",
         "kind": "key",
         "company": "Key Route",
+        "note": "The trains ran on the east side of the block in Shattuck Avenue between University Avenue and Center Street, which was the Southern Pacific's station grounds. It is written as Kala Bagai Way, today's name for that roadway, once Stanford Place. A Railroad Commission decision of 1925 puts the Key System's train track there, and the Sanborn map of 1911 letters a line there as the Key Route's, with its depot beside it north of Addison Street.",
         "opened": [
           {"part": "the whole line", "claim": "wikipedia-1903-10-26-opened", "date": "1903-10-26", "as": "electric", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "No report of the time could be read."}
         ],
         "closed": [
           {"part": "the whole line", "claim": "wikipedia-1958-04-20-closed", "date": "1958-04-20", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Key_System", "note": "19 April 1958 by some sources. No source of the time was seen."}
         ],
+        "goes on at": ["40th St"],
         "runs": [
           {
-            "streets": ["40th St", "Adeline St", "Shattuck Ave", "University Ave"],
+            "streets": ["40th St", "Adeline St", "Shattuck Ave", "Kala Bagai Way", "University Ave"],
             "evidence": [
-              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Adeline St", "Shattuck Ave"]}
+              {"basis": "inferred", "source": "gibbs-hill-1911", "streets": ["Adeline St", "Shattuck Ave"]},
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["Kala Bagai Way"]},
+              {"basis": "read", "source": "sanborn-berkeley-1911", "streets": ["Kala Bagai Way"]}
             ]
           }
         ]
@@ -1205,7 +1252,7 @@
         "name": "Southern Pacific: Shattuck Avenue line",
         "kind": "sp",
         "company": "Southern Pacific",
-        "note": "North of Rose Street the trains ran by Henry and Sutter streets and the Northbrae tunnel to Solano Avenue. Shattuck Avenue and Henry Street do not meet: the block along Rose Street between them is a guess, put in so that the line leaves Shattuck Avenue where the 1927 map seems to show it. West of Hollis Street they joined the main line along the shore, which is not drawn.",
+        "note": "Between University Avenue and Center Street the Southern Pacific's two tracks were on the west side of its station grounds, the block in the middle of Shattuck Avenue, by a Railroad Commission decision of 1925 and the Sanborn map of 1911; the Key Route's trains and, it is inferred, the trams were on the east side. Between Center Street and Allston Way the avenue is divided too and the build draws every line on one roadway there. North of Rose Street the trains ran by Henry and Sutter streets and the Northbrae tunnel to Solano Avenue. Shattuck Avenue and Henry Street do not meet: the block along Rose Street between them is a guess, put in so that the line leaves Shattuck Avenue where the 1927 map seems to show it. West of Hollis Street they joined the main line along the shore, which is not drawn.",
         "opened": [
           {"part": "Shattuck Avenue to University Avenue", "claim": "wikipedia-1876-08-16-opened", "date": "1876-08-16", "as": "steam", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Berkeley_Branch_Railroad", "note": "North to Vine Street in 1878."},
           {"part": "the whole line", "claim": "oakland-tribune-1911-12-23-opened", "date": "1911-12-23", "as": "electric", "from": "steam", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1911-12-23", "note": "With the new track through the Northbrae tunnel."}
@@ -1219,6 +1266,8 @@
             "streets": ["Hollis St", "Stanford Ave", "Adeline St", "Shattuck Ave", "Rose St", "Henry St", "Sutter St", "Solano Ave", "The Alameda"],
             "evidence": [
               {"basis": "inferred", "source": "bridge-report-1927", "streets": ["Stanford Ave", "Adeline St", "Shattuck Ave", "Henry St", "Sutter St", "Solano Ave"]},
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["Shattuck Ave"]},
+              {"basis": "read", "source": "sanborn-berkeley-1911", "streets": ["Shattuck Ave"]},
               {"basis": "guessed", "streets": ["Rose St"]}
             ]
           }
@@ -1337,6 +1386,26 @@
             "streets": ["Wood St", "18th St", "San Pablo Ave"],
             "evidence": [
               {"basis": "inferred", "source": "bridge-report-1927", "streets": ["18th St"]}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sp-webster",
+        "name": "Southern Pacific: Webster Street line",
+        "kind": "sp",
+        "company": "Southern Pacific",
+        "note": "Added on 27 December 2026 from the Railroad Commission's printed decisions, read as OCR text by a research session; docs/research/missing-lines.md has the words. A decision of December 1923 has the Southern Pacific running two services on Webster Street and over the Harrison Street bridge: a suburban train between its station at 14th and Franklin streets and the Alameda pier, and a tram from the 16th Street station into Alameda. A decision of 1926 gives the Webster Street track as from Sixth Street to Twentieth Street. Not drawn: the way from Webster Street to the bridge, which is gone, anything in Alameda, and the way between the two Oakland stations. Oakland Traction's trams ran on Webster Street too, and whether on the same rails before 1926 is not known.",
+        "caveat": "Only the track on Webster Street is drawn. South of 6th Street the trains crossed to Alameda by the Harrison Street bridge, which is gone, and their way through Alameda is not known. The Southern Pacific ran both a train and a tram over this track.",
+        "closed": [
+          {"part": "the services over the Harrison Street bridge", "claim": "railroad-commission-volumes-1923-12-27-closed", "date": "1923-12-27", "when": "after", "source": "railroad-commission-volumes", "url": "https://archive.org/details/california-railroad-commission-decisions_24", "note": "The Commission's leave to stop on or after that day; the last day was not found. The track on Webster Street stayed, and the Key System shared it from June 1926."}
+        ],
+        "goes on at": ["20th St", "6th St"],
+        "runs": [
+          {
+            "streets": ["20th St", "Webster St", "6th St"],
+            "evidence": [
+              {"basis": "read", "source": "railroad-commission-volumes", "streets": ["Webster St"]}
             ]
           }
         ]
@@ -1524,7 +1593,7 @@
         "kind": "tram",
         "company": "Key System",
         "drawn": "all",
-        "note": "The source gives Oxford then Euclid, which do not meet. The 1916 map shows the track on Hearst between them.",
+        "note": "The source gives Oxford then Euclid, which do not meet. The 1916 map shows the track on Hearst between them. Between Center Street and University Avenue the route is put on the east side of the block in Shattuck Avenue, written as Kala Bagai Way: inferred, as the note on the track line ot-shattuck-south says.",
         "opened": [
           {"part": "Grove Street and Shattuck Avenue, from Oakland to Berkeley", "claim": "oakland-tribune-1891-05-12-opened", "date": "1891-05-12", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1891-05-14", "note": "By Grove Street to 47th Street, then one branch on Grove Street to Center Street and one by 47th Street, Shattuck Avenue and Dwight Way."},
           {"part": "Hearst Avenue and Euclid Avenue to Hilgard Avenue", "claim": "oakland-tribune-1902-12-27-opened", "date": "1902-12-27", "when": "after", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1902-12-27", "note": "'About to be built' on that day, and in service by June 1906. The first day was not found."},
@@ -1536,8 +1605,9 @@
         ],
         "runs": [
           {
-            "streets": ["2nd St", "Broadway", "Telegraph Ave", "Shattuck Ave", "University Ave", "Oxford St", "Hearst Ave", "Euclid Ave", "Regal Rd"],
+            "streets": ["2nd St", "Broadway", "Telegraph Ave", "Shattuck Ave", "Kala Bagai Way", "University Ave", "Oxford St", "Hearst Ave", "Euclid Ave", "Regal Rd"],
             "evidence": [
+              {"basis": "inferred", "source": "railroad-commission-volumes", "streets": ["Kala Bagai Way"]},
               {"basis": "read", "source": "tundria-1932", "streets": ["Broadway", "Telegraph Ave", "Shattuck Ave", "University Ave", "Oxford St", "Euclid Ave"]},
               {"basis": "read", "source": "terminal-railways-1916", "streets": ["Hearst Ave"]}
             ]
