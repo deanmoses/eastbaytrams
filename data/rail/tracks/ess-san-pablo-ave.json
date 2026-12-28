@@ -12,20 +12,6 @@
         ],
         "reasoning": "The 1911 map names San Pablo Avenue on the East Shore and Suburban's line, which it draws in its own color. The north end, in the town of San Pablo, is a guess at where the map's line stops. A Railroad Commission decision of 23 December 1927 has the Grand Canyon Park line run north along the avenue from Macdonald Avenue to McBryde Avenue, as the El Cerrito chronology does. Between Potrero Avenue and Macdonald Avenue the track was single and carried no cars from 19 October 1916, by the Commission's decisions: service was suspended for five years from that day and for ten more from 31 December 1921, and on 15 February 1917 the company had leave to take up 57.5 feet where the Santa Fe's tracks cross. The El Cerrito chronology has the stretch given up in 1918. Whether the rails were ever lifted was not found."
     },
-    "stretches": [
-        {
-            "between": ["Central Ave", "Church Ln"],
-            "basis": {
-                "claims": ["railroad-commission-volumes/san-pablo-ave", "gibbs-hill-1911/san-pablo-ave"]
-            }
-        },
-        {
-            "between": ["Macdonald Ave", "McBryde Ave"],
-            "basis": {
-                "claims": ["el-cerrito-chronology/san-pablo-ave", "railroad-commission-volumes/san-pablo-ave"]
-            }
-        }
-    ],
     "owners": [
         {
             "company": "east-shore-and-suburban",

@@ -14,6 +14,8 @@ files have it, block by block, and finds how far along it each cross street meet
 - a track whose two ends are one spot;
 - a `between` that lies beyond its track's ends, or whose two names are one spot;
 - a `between` of a track's `use` or `stretches` that runs against the track's `from` and `to`;
+- two of a track's `stretches` that lie over each other;
+- a part of a track that no service's leg and no stub covers;
 - a leg that begins far from where the leg before it ends, though the two name the same corner.
 
 Run it from anywhere after changing a track or a service:
@@ -360,13 +362,23 @@ class Check:
     def run(self):
         for track in self.tracks.values():
             self.place_track(track)
+        ridden = {name: [] for name in self.placed}
         for track in self.tracks.values():
+            grounds = []
             for field in ("use", "stretches"):
                 for entry in track.get(field, []):
                     if "between" not in entry:
                         continue
                     found = self.between(track["id"], entry["between"], f"track {track['id']}: a `{field}` entry")
                     _, start, end = self.placed.get(track["id"], (None, 0, 0))
+                    if found and field == "stretches":
+                        span = sorted((found[0][1], found[1][1]))
+                        if any(span[0] < other[1] - SLACK and other[0] < span[1] - SLACK for other in grounds):
+                            self.say(
+                                f"track {track['id']}: its `stretches` between `{entry['between'][0]}` and "
+                                f"`{entry['between'][1]}` lies over another of its `stretches`"
+                            )
+                        grounds.append(span)
                     if found and (found[1][1] - found[0][1]) * (end - start) < 0:
                         self.say(
                             f"track {track['id']}: its `{field}` between `{entry['between'][0]}` and "
@@ -391,11 +403,28 @@ class Check:
                             )
                             self.fault("legs apart", leg["track"], leg["between"][0], text)
                         before = (leg["track"], found[1]) if found else None
+                        if found:
+                            ridden[leg["track"]].append(sorted((found[0][1], found[1][1])))
             for entry in service.get("stub", {}).get("tracks", []):
-                if "between" in entry and entry["track"] in self.tracks:
-                    self.between(
-                        entry["track"], entry["between"], f"service {service['id']}: its stub on {entry['track']}"
-                    )
+                if entry["track"] not in self.placed:
+                    continue
+                _, start, end = self.placed[entry["track"]]
+                span = sorted((start, end))
+                if "between" in entry:
+                    whose = f"service {service['id']}: its stub on {entry['track']}"
+                    found = self.between(entry["track"], entry["between"], whose)
+                    span = sorted((found[0][1], found[1][1])) if found else None
+                if span:
+                    ridden[entry["track"]].append(span)
+        # What ran on rails is a fact about a service, so a part of a track that no leg and no stub covers says
+        # nothing of whether trams or trains used it, and the map cannot draw it.
+        for name, spans in ridden.items():
+            _, start, end = self.placed[name]
+            at, last = min(start, end), max(start, end)
+            for low, high in [*sorted(spans), [last, last]]:
+                if low - at > SLACK:
+                    self.say(f"track {name}: {low - at:.0f} m of it is ridden by no service's leg and no stub")
+                at = max(at, high)
         for at, entry in enumerate(self.accepted):
             what = " and ".join(entry.get("streets", [])) or f"`{entry.get('name')}` on {entry.get('track')}"
             name = f"legs-accepted.json: the entry for {what}"

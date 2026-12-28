@@ -1,0 +1,30 @@
+{
+    "id": "ot-oakland-avenue",
+    "type": "tram",
+    "operators": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-oakland-ave",
+                "between": ["Linda Ave", "Monte Vista Ave"]
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+        }
+    }
+}

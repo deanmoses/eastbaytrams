@@ -10,22 +10,17 @@
     },
     "stretches": [
         {
-            "between": ["Foothill Blvd", "Macarthur Blvd"],
+            "between": ["Foothill Blvd", "E 18th St"],
             "basis": {
                 "claims": ["terminal-railways-1916/14th-ave-unnamed"],
                 "reasoning": "The street is the one that fits where the line lies."
             }
         },
         {
-            "between": ["Foothill Blvd", "E 18th St"],
+            "between": ["E 21st St", "Macarthur Blvd"],
             "basis": {
-                "reasoning": "A guess: no source shows rails on this stretch. It joins what is known on either side."
-            }
-        },
-        {
-            "between": ["E 18th St", "E 21st St"],
-            "basis": {
-                "claims": ["tundria-1932/14th-ave", "tundria-1932/route-16"]
+                "claims": ["terminal-railways-1916/14th-ave-unnamed"],
+                "reasoning": "The street is the one that fits where the line lies."
             }
         }
     ],

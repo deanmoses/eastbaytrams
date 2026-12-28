@@ -33,6 +33,13 @@ HAND = {
     ("tracks", "key-40th"): "The 1931 closing is the trams' last day, held on the service: the trains ran on.",
     ("services", "ot-16th"): "A stub for a track no line with a page held, so that every track has a service.",
     ("services", "ot-linda"): "A stub for a track no line with a page held, so that every track has a service.",
+    ("services", "ot-14th"): "A stub for a part of a track no line with a page rode.",
+    ("services", "ess-san-pablo-north"): "A stub for a part of a track no line with a page rode.",
+    ("services", "ot-grand-avenue"): "A stub for a part of a track no line with a page rode.",
+    ("services", "ot-oakland-avenue"): "A stub for a part of a track no line with a page rode.",
+    ("services", "ot-foothill"): "A stub for a part of a track no line with a page rode.",
+    ("services", "ot-hearst"): "A stub for a part of a track no line with a page rode.",
+    ("services", "ot-8th"): "A stub for a part of a track no line with a page rode.",
 }
 
 

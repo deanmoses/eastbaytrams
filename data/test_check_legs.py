@@ -52,8 +52,11 @@ def service(*legs):
 
 
 class LegsTest(unittest.TestCase):
-    def wrong(self, tracks, services=(), accepted=()):
-        return check_legs.Check(streets(), tracks, list(services), list(accepted)).run()
+    def wrong(self, tracks, services=(), accepted=(), ridden=True):
+        """What the check says. Unless `ridden` is False, a stub rides every track whole, so no part is unridden."""
+        rails = {"id": "rails", "stub": {"tracks": [{"track": each["id"]} for each in tracks]}}
+        services = [*services, rails] if ridden else list(services)
+        return check_legs.Check(streets(), tracks, services, list(accepted)).run()
 
     def assertOne(self, found, words):
         self.assertEqual(len(found), 1, found)
@@ -63,6 +66,20 @@ class LegsTest(unittest.TestCase):
         main = track("main", "Main St", "0th St", "5th St", use=[{"between": ["1st St", "3th St"]}])
         legs = service(("main", ("4th St", "1st St")))
         self.assertEqual(self.wrong([main], [legs]), [])
+
+    def test_a_part_no_service_rides(self):
+        main = track("main", "Main St", "0th St", "5th St")
+        found = self.wrong([main], [service(("main", ("0th St", "3th St")))], ridden=False)
+        self.assertOne(found, "track main: 223 m of it is ridden by no service's leg and no stub")
+        stub = {"id": "stub", "stub": {"tracks": [{"track": "main", "between": ["3th St", "5th St"]}]}}
+        self.assertEqual(self.wrong([main], [service(("main", ("0th St", "3th St"))), stub], ridden=False), [])
+
+    def test_stretches_that_lie_over_each_other(self):
+        over = [{"between": ["0th St", "3th St"]}, {"between": ["2th St", "5th St"]}]
+        found = self.wrong([track("main", "Main St", "0th St", "5th St", stretches=over)])
+        self.assertOne(found, "lies over another of its `stretches`")
+        apart = [{"between": ["0th St", "2th St"]}, {"between": ["2th St", "5th St"]}]
+        self.assertEqual(self.wrong([track("main", "Main St", "0th St", "5th St", stretches=apart)]), [])
 
     def test_a_track_cut_short(self):
         main = track("main", "Main St", "0th St", "3th St")
