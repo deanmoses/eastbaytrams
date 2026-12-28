@@ -13,7 +13,18 @@ Many questions below end at the same few sources, none of which a session can re
 - **Erle C. Hanson's book of 1961 on the East Shore and Suburban.** Not read. The El Cerrito chronology says it rests on it. It would bear on every Richmond line.
 - **A paid newspaper archive.** The Oakland Tribune on the Internet Archive is read as poor OCR, and several items were seen only as search snippets. The Richmond papers are not online there at all.
 - **The Railroad Commission's decisions after June 1928.** The printed volumes 1 to 31, for 1911 to June 1928, are open on the Internet Archive and were read on 27 December 2026; `missing-lines.md` has what they gave. Volumes 32 on were not found there. They would hold the closings of the 1930s with their streets.
+- **Erle C. Hanson's history of the East Shore and Suburban in The Western Railroader.** The Internet Archive's issues of 1956 to 1961 were searched as OCR text on 27 December 2026, 23 issues, and none has the words "East Shore". The issue that carries it is not among them.
 - **A library visit.** Not tried: the Oakland History Center, the Western Railway Museum's archive, the Bancroft Library. A company track map of the 1920s or 1930s would settle most questions of streets.
+
+## Sources not yet tried
+
+A session of 27 December 2026 was asked to read these for missing lines and did not reach them. None is known to be blocked.
+
+- **Sanborn fire insurance maps of Oakland, Alameda and Richmond,** at the Library of Congress. The Berkeley volume opened without trouble. A sheet's image is served at any size, so a street can be read block by block; the key map on the first sheet of a volume says which sheet holds a street. The one sheet read draws railway track and letters its owner but draws no tram track in the street, so try one sheet with a known tram line before reading many.
+- **US Geological Survey topographic maps** of 1895 to 1947, which are said to mark electric railways.
+- **The David Rumsey collection and Calisphere,** for street and car-line maps.
+- **The California Digital Newspaper Collection.**
+- **The books on the Internet Archive's lending library:** Sappers, Demoro, Walker. They need the owner signed in.
 
 ## Where a line ran
 
@@ -55,6 +66,7 @@ Many questions below end at the same few sources, none of which a session can re
     - **The 1911 map,** which is far too small there.
     - **Wikipedia's article on the Southern Pacific's Berkeley station,** as a search engine's summary and not opened: the station stood on Shattuck Avenue between University Avenue and Center Street, on the land that is now Shattuck Square and Berkeley Square. So the block held a train station, the Southern Pacific's. A search found nothing on Stanford Place.
     - **The Railroad Commission's decision 15634 of 13 November 1925,** in volume 27 of its printed decisions, read as OCR text. It settles most of this. The block was the Southern Pacific's station grounds. The Southern Pacific's two tracks were on the west side. The Key System's train track was on the east side, which the decision says was "formerly Stanford place". At Addison Street there were also "a single track street ear line of the Key System". `missing-lines.md` has the words.
+    - **The Sanborn fire insurance map of Berkeley of 1911,** sheet 73, at the Library of Congress, read as a scan. It letters the track west of the station "S. P. R. R." and the line east of the block "K. R. L. (ELECTRIC)", and draws no tram track of its own.
 - **Settled:** the Southern Pacific on the west roadway, the Key Route trains on the east. The data draws all on the east, so `sp-shattuck` is on the wrong side for these two blocks.
 - **Still open:** which roadway the tram track was on. The decision does not say. The franchise of 1900 routes the trams by Stanford Place, which is the east side, so the east is the likely answer.
 - **Would settle the rest:** a Sanborn fire insurance map of downtown Berkeley; a photograph of the station, such as the one of 1900 with trams in it that the Berkeley Historical Society's online catalog lists.

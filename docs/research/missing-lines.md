@@ -93,6 +93,8 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
     - A condition of the order: "eliminate all southbound movements of interurban trains over tracks of the Key System Transit Company on the easterly side of Shattuck avenue (Stanford place) across Addison street."
     - "that certain thirty-five foot strip in Shattuck avenue, Berkeley, California, reserved to the Southern Расте Railroad Company for railroad purposes".
 
+- **A map agrees, for 1911.** The Sanborn fire insurance map of Berkeley of 1911, volume one, sheet 73, at the Library of Congress, was read as a scan on 27 December 2026. It draws the block between University Avenue and Center Street with the "SOUTHERN PACIFIC R.R. STATION" on it. West of the station it draws tracks lettered "S. P. R. R." along Shattuck Avenue. East of the block it draws one line lettered "K. R. L. (ELECTRIC)", and a "KEY ROUTE DEPOT" stands on the east side of that roadway, north of Addison Street. Both are `read`, as labels on the lines. The sheet draws no separate tram track. The sheet's address is `https://www.loc.gov/item/sanborn00419_002/`, and `maps/network/sources.json` has it as `sanborn-berkeley-1911`.
+
 ### The East Shore and Suburban's lines in Richmond
 
 - **Bears on:** `ess-san-pablo`, `ess-macdonald`, `ess-pullman`, `ess-grand-canyon`, `ess-sixth`, `ess-23rd`, `ess-ohio`.

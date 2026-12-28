@@ -93,6 +93,14 @@
       "rights": "Public record",
       "note": "A decision gives the day a closing was allowed, not the last day a car ran. An entry with an address was read in full from the Wayback Machine; one without was read only as a search engine's snippet."
     },
+    "sanborn-berkeley-1911": {
+      "title": "Insurance Maps of Berkeley, including Albany, California, volume one",
+      "maker": "Sanborn Map Company",
+      "shows": "1911",
+      "url": "https://www.loc.gov/item/sanborn00419_002/",
+      "rights": "Public domain; the Library of Congress's scan",
+      "note": "A fire insurance map at 50 feet to the inch, 101 sheets, with a key map of the sheets first. It letters a railway's track with its owner's initials. It was read for sheet 73 only, Shattuck Avenue from University Avenue to Allston Way, and that sheet draws no tram track in the street, so do not count on it for trams. Volume two covers south Berkeley."
+    },
     "railroad-commission-volumes": {
       "title": "Decisions of the Railroad Commission of the State of California, volumes 1 to 31",
       "maker": "California Railroad Commission, 1911 to June 1928",
