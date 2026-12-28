@@ -15,10 +15,10 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import { corners, crossings, house, isAddresses } from '#lib/lookup/address.ts';
     import type { Addresses } from '#lib/lookup/address.ts';
-    import { WALK, linesNear, told, within } from '#lib/lookup/near.ts';
+    import { WALK, servicesNear, told, within } from '#lib/lookup/near.ts';
     import type { Near } from '#lib/lookup/near.ts';
     import PickMap from '#lib/map/PickMap.svelte';
-    import { baseIn, isLine } from '#lib/map/drawing.ts';
+    import { baseIn, isStretch } from '#lib/map/drawing.ts';
     import type { Base, Frame, MapData, Point } from '#lib/map/types.ts';
     import { labelsOf } from '#lib/map/measure.ts';
     import { spelledOut } from '#lib/words.ts';
@@ -175,9 +175,9 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         );
     });
 
-    const found = $derived(spot === undefined ? [] : told(linesNear(data.network, spot.at, data.called)));
+    const found = $derived(spot === undefined ? [] : told(servicesNear(data.network, spot.at, data.called)));
     const near = $derived(within(found));
-    const inWalk = $derived(near.filter((line) => line.metres <= WALK));
+    const inWalk = $derived(near.filter((service) => service.metres <= WALK));
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
 
     /** A distance as a visitor would say it: feet up to a tenth of a mile, then miles. */
@@ -194,14 +194,14 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     const opening = (count: number): string => NUMBERS[count - 1] ?? String(count);
 
     /** How many lines of each kind, in words: "Two tram lines and 1 Southern Pacific train line". */
-    function counted(lines: Near[]): string {
+    function counted(services: Near[]): string {
         const kinds = [
             { kind: 'tram', one: 'tram line', many: 'tram lines' },
             { kind: 'key', one: 'Key Route train line', many: 'Key Route train lines' },
             { kind: 'sp', one: 'Southern Pacific train line', many: 'Southern Pacific train lines' },
         ];
         const counts = kinds.flatMap(({ kind, one, many }) => {
-            const count = lines.filter((line) => line.kind === kind).length;
+            const count = services.filter((service) => service.kind === kind).length;
             return count === 0 ? [] : [{ count, words: count === 1 ? one : many }];
         });
         // The first number opens the sentence, so it is a word, with a capital.
@@ -210,11 +210,12 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         );
     }
 
-    const pageOf = (line: Near) => data.pages.find((page) => page.id === line.id);
+    const pageOf = (service: Near) => data.pages.find((page) => page.id === service.id);
     /** A row of the answer: a line with its page, where it has one. */
-    const rows = $derived(near.map((line) => ({ line, page: pageOf(line) })));
-    const nameOf = (line: Near): string =>
-        pageOf(line)?.heading ?? (line.number === undefined ? line.name : `Route ${line.number}, ${line.name}`);
+    const rows = $derived(near.map((service) => ({ service, page: pageOf(service) })));
+    const nameOf = (service: Near): string =>
+        pageOf(service)?.heading ??
+        (service.number === undefined ? service.name : `Route ${service.number}, ${service.name}`);
 
     /** The part of the world the map shows: round the spot, and as far as the nearest line where that is farther. */
     const frame: Frame | undefined = $derived.by(() => {
@@ -226,8 +227,8 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         const up = (UP * reach) / M_PER_DEG;
         return [lon - across, lat - up, lon + across, lat + up];
     });
-    const lines = $derived(data.network.features.filter((feature) => isLine(feature)));
-    const labels = $derived(frame === undefined ? [] : labelsOf([], lines, frame));
+    const stretches = $derived(data.network.features.filter((feature) => isStretch(feature)));
+    const labels = $derived(frame === undefined ? [] : labelsOf([], stretches, frame));
     /** The map of the spot: the whole network over today's streets, each line a link with a card. */
     const map: MapData | undefined = $derived(
         frame === undefined || fetched === undefined
@@ -431,7 +432,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                         </tr>
                     </thead>
                     <tbody>
-                        {#each rows as { line, page } (line.id)}
+                        {#each rows as { service, page } (service.id)}
                             <tr>
                                 <th scope="row">
                                     {#if page}
@@ -439,23 +440,25 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                                             {page.heading}
                                         </a>
                                     {:else}
-                                        {nameOf(line)}
+                                        {nameOf(service)}
                                     {/if}
                                 </th>
                                 <td>
-                                    {ran[line.kind]}
+                                    {ran[service.kind]}
                                     {#if page && page.span.length > 0}
                                         <CellNote>
                                             {page.span.map((event) => `${event.label} ${event.when}`).join(', ')}
                                         </CellNote>
                                     {/if}
                                 </td>
-                                <td>{spelledOut(line.street)}{line.town === undefined ? '' : `, ${line.town}`}</td>
                                 <td>
-                                    {far(line.metres)}
-                                    {#if line.metres >= 25}
+                                    {spelledOut(service.street)}{service.town === undefined ? '' : `, ${service.town}`}
+                                </td>
+                                <td>
+                                    {far(service.metres)}
+                                    {#if service.metres >= 25}
                                         <CellNote>
-                                            about {minutes(line.metres)} min on foot, in a straight line
+                                            about {minutes(service.metres)} min on foot, in a straight line
                                         </CellNote>
                                     {/if}
                                 </td>

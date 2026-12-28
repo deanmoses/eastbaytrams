@@ -8,7 +8,7 @@ nothing is lost.
 -->
 <script lang="ts">
     import { clearCorner } from './drawing.ts';
-    import LineCard from './LineCard.svelte';
+    import ServiceCard from './ServiceCard.svelte';
     import NetworkMap from './NetworkMap.svelte';
     import type { Base, Card, Frame, Label, MapLink, Network, Selection, Water } from './types.ts';
 
@@ -115,7 +115,7 @@ nothing is lost.
                 />
                 {#if stop && corner}
                     <!-- Read out only when the reader steps it: a show that plays would never stop talking. -->
-                    <LineCard card={stop} {corner} live={isPlaying ? 'off' : 'polite'} />
+                    <ServiceCard card={stop} {corner} live={isPlaying ? 'off' : 'polite'} />
                 {/if}
             </div>
             {#if stop}

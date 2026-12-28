@@ -2,9 +2,9 @@
 // words, its services and the map. It reads no file itself: built.ts hands it their contents, and companies.test.ts
 // does the same from disk. site/CLAUDE.md says more, under "Company pages".
 import type { Cited } from '../cities/types.ts';
-import { isLine } from '../map/drawing.ts';
+import { isStretch } from '../map/drawing.ts';
 import { frameOf, labelsOf, lengthOf } from '../map/measure.ts';
-import type { Kind, Line, Network } from '../map/types.ts';
+import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, kindOf, operatorOf, sourcesOf } from '../rail/records.ts';
 import type { Company, Records } from '../rail/records.ts';
 import type { Dated, Told } from '../rail/told.ts';
@@ -40,10 +40,10 @@ function checked(paged: Paged[], owned: Owned[]): void {
         );
 }
 
-const total = (lines: Line[]): number => Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0));
+const total = (some: Stretch[]): number => Math.round(some.reduce((sum, stretch) => sum + lengthOf(stretch), 0));
 
 /** The ids of every service on a stretch of street, each once. */
-const idsOn = (line: Line): string[] => [...new Set(line.properties.services.map((use) => use.id))];
+const idsOn = (stretch: Stretch): string[] => [...new Set(stretch.properties.services.map((use) => use.id))];
 
 /** The year of the earliest or the latest of a service's openings or closings. */
 function yearOf(dates: Dated[] | undefined, which: 'first' | 'last'): string | undefined {
@@ -98,7 +98,7 @@ export function companyPages(
         .flatMap((company): Paged[] => (company.page === undefined ? [] : [{ ...company, page: company.page }]))
         .toSorted((a, b) => count(b) - count(a) || a.id.localeCompare(b.id));
     checked(companies, owned);
-    const stretches = network.features.filter((feature) => isLine(feature));
+    const stretches = network.features.filter((feature) => isStretch(feature));
     const kinds = new Map(owned.map((service) => [service.id, service.kind]));
     const link = (id: string | undefined) => {
         const found = companies.find((company) => company.id === id);
@@ -109,12 +109,12 @@ export function companyPages(
         const { page: content } = company;
         const mine = owned.filter((service) => service.company === company.id);
         const ids = new Set(mine.map((service) => service.id));
-        const lines = stretches.filter((line) => idsOn(line).some((id) => ids.has(id)));
+        const laid = stretches.filter((stretch) => idsOn(stretch).some((id) => ids.has(id)));
         /** The kinds of service the company had on a stretch of street. */
-        const kindsOn = (line: Line): Kind[] => [
-            ...new Set(idsOn(line).flatMap((id) => (ids.has(id) ? (kinds.get(id) ?? []) : []))),
+        const kindsOn = (stretch: Stretch): Kind[] => [
+            ...new Set(idsOn(stretch).flatMap((id) => (ids.has(id) ? (kinds.get(id) ?? []) : []))),
         ];
-        const ridden = (id: string): Line[] => lines.filter((line) => idsOn(line).includes(id));
+        const ridden = (id: string): Stretch[] => laid.filter((stretch) => idsOn(stretch).includes(id));
 
         const shown = mine.flatMap((service): CompanyService[] => {
             const page = paged.get(service.id);
@@ -154,14 +154,14 @@ export function companyPages(
         });
 
         const here = cities.flatMap((city): CompanyCity[] => {
-            const inside = lines.filter((line) => line.properties.town === city.name);
+            const inside = laid.filter((stretch) => stretch.properties.town === city.name);
             return inside.length === 0 ? [] : [{ name: city.name, slug: city.slug, metres: total(inside) }];
         });
 
-        const frame = frameOf(lines);
+        const frame = frameOf(laid);
         // What the rails rest on, and what shows the company's services on them.
         const read = new Set([
-            ...lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])),
+            ...laid.flatMap((stretch) => stretch.properties.evidence.flatMap((claim) => claim.source ?? [])),
             ...records.services.filter((service) => ids.has(service.id)).flatMap((service) => sourcesOf(service)),
         ]);
         const cited: Cited[] = [
@@ -201,8 +201,8 @@ export function companyPages(
                     .at(-1),
             },
             metres: {
-                tram: total(lines.filter((line) => kindsOn(line).includes('tram'))),
-                train: total(lines.filter((line) => kindsOn(line).some((kind) => kind !== 'tram'))),
+                tram: total(laid.filter((stretch) => kindsOn(stretch).includes('tram'))),
+                train: total(laid.filter((stretch) => kindsOn(stretch).some((kind) => kind !== 'tram'))),
             },
             into: link(company.successor?.company),
             tookIn: companies
@@ -212,7 +212,7 @@ export function companyPages(
             // of these ids. So a street two companies used, as route 1's in Richmond, is lit for each.
             lit: { ids: [...ids] },
             frame,
-            labels: frame === undefined || frame[2] - frame[0] > NAMED_WITHIN ? [] : labelsOf(lines, stretches, frame),
+            labels: frame === undefined || frame[2] - frame[0] > NAMED_WITHIN ? [] : labelsOf(laid, stretches, frame),
             // A source cited twice is listed once.
             sources: cited.filter((source, index) => cited.findIndex((other) => other.url === source.url) === index),
         };

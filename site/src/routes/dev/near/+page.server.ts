@@ -1,7 +1,7 @@
 // The street lookup page. What it needs before a visitor chooses a place: the places, the old network and the water,
 // what each service is called, and each line's page. The place's own streets come later, from the two addresses under this folder.
 import { places } from '#lib/lookup/built.ts';
-import { lines } from '#lib/map/built.ts';
+import { network } from '#lib/map/built.ts';
 import { records } from '#lib/rail/built.ts';
 import { allCalled } from '#lib/rail/records.ts';
 import { cards, pages } from '#lib/services/built.ts';
@@ -10,7 +10,7 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => ({
     places: places.map(({ name, file }) => ({ name, file })),
-    network: lines,
+    network,
     /** What to call each service, by its id: one with no page is named by this alone. */
     called: allCalled(records),
     water,

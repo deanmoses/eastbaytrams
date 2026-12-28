@@ -180,7 +180,7 @@ test('a weak spot is named in words a reader knows, and links the route\u{2019}s
     assert.equal(rails?.subject.text, 'Main Street, from 1st Street to 9th Street (Oakland Traction rails)');
     assert.equal(rails.where, 'from 5th Street to 9th Street');
     assert.deepEqual(rails.says, ['It joins two known stretches.']);
-    assert.deepEqual(rails.lines, { label: 'Ridden by', named: [{ text: 'Route 1, Hill', slug: '1-hill' }] });
+    assert.deepEqual(rails.riders, { label: 'Ridden by', named: [{ text: 'Route 1, Hill', slug: '1-hill' }] });
     // A track with no name is called by its street, and a line with no name by its rails.
     assert.equal(section('stubs').items[0]?.subject.text, 'Hill Road tram line');
     assert.equal(section('stubs').items[0]?.where, 'the rails on Hill Road, from Main Street to the quarry');
@@ -211,7 +211,7 @@ test('a source nobody opened names the facts that rest on it, and one a fact doe
     const [unread] = section('unread').items;
     assert.equal(unread?.subject.text, 'A Paper');
     assert.equal(unread.where, 'seen only as a few words in a search result');
-    assert.equal(unread.lines?.named.length, 1);
+    assert.equal(unread.riders?.named.length, 1);
     assert.deepEqual(
         section('no-medium').items.map((item) => [item.subject.text, item.where]),
         [['A Map', '1 claim']],
@@ -228,7 +228,7 @@ test('the real records give every kind, and every link is to a page that is ther
     const slugs = new Set(all.services.flatMap((service) => service.page?.slug ?? []));
     for (const item of sections.flatMap((one) => one.items)) {
         assert.ok(item.subject.text !== '');
-        for (const named of [item.subject, ...(item.lines?.named ?? [])]) {
+        for (const named of [item.subject, ...(item.riders?.named ?? [])]) {
             assert.ok(named.slug === undefined || slugs.has(named.slug), `${named.text} links no page`);
         }
     }

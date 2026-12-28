@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import type { NetworkMap } from '../../built/schemas/network-map.d.ts';
 import { readMap, readRecords } from '../rail/read-records.ts';
 import type { Service } from '../rail/records.ts';
-import { bestBasis, isLine } from './drawing.ts';
+import { bestBasis, isStretch } from './drawing.ts';
 import { isNetworkMap, networkOf } from './network.ts';
 
 const tram = { id: 'key-1', type: 'tram', company: 'key-system' } as const;
@@ -110,7 +110,7 @@ const made: NetworkMap = {
 };
 
 const view = networkOf(made, []);
-const [shared, own, far] = view.features.filter((feature) => isLine(feature));
+const [shared, own, far] = view.features.filter((feature) => isStretch(feature));
 
 test('a stretch has the kinds of the services on all its tracks, each once for each day it rode there', () => {
     assert.ok(shared && own && far);
@@ -151,7 +151,7 @@ test('what no page reads stays in the file: a track’s dated use, and the claim
 });
 
 test('an end has the kinds of the services that end there and of those on the tracks that end there', () => {
-    const ends = view.features.filter((feature) => !isLine(feature));
+    const ends = view.features.filter((feature) => !isStretch(feature));
     assert.deepEqual(
         ends.map((end) => end.properties),
         [
@@ -219,23 +219,23 @@ test('a file is known by its features', () => {
 const file = readMap();
 const records = readRecords();
 const network = networkOf(file, records.services);
-const lines = network.features.filter((feature) => isLine(feature));
+const stretches = network.features.filter((feature) => isStretch(feature));
 
 test('the real file comes out feature for feature, each stretch with a kind and evidence for every kind', () => {
     assert.equal(network.features.length, file.features.length);
-    for (const line of lines) {
-        const { street, kinds, services } = line.properties;
+    for (const stretch of stretches) {
+        const { street, kinds, services } = stretch.properties;
         assert.ok(kinds.length > 0, street);
         assert.deepEqual(new Set(services.map((service) => service.kind)), new Set(kinds), street);
-        for (const kind of kinds) assert.notEqual(bestBasis(line, kind), undefined, `${kind} on ${street}`);
+        for (const kind of kinds) assert.notEqual(bestBasis(stretch, kind), undefined, `${kind} on ${street}`);
     }
     for (const end of network.features) {
-        if (!isLine(end)) assert.ok(end.properties.kinds.length > 0, end.properties.end);
+        if (!isStretch(end)) assert.ok(end.properties.kinds.length > 0, end.properties.end);
     }
 });
 
 test('Kala Bagai Way holds two companies’ rails, and each kind there has the evidence of its own track', () => {
-    const way = lines.find((line) => line.properties.street === 'Kala Bagai Way');
+    const way = stretches.find((stretch) => stretch.properties.street === 'Kala Bagai Way');
     assert.ok(way);
     assert.deepEqual(way.properties.kinds, ['tram', 'key']);
     // The Key Route's rails are read from two sources, and the tram's are worked out from one.
@@ -244,7 +244,7 @@ test('Kala Bagai Way holds two companies’ rails, and each kind there has the e
 });
 
 test('every service of the map has the kind its record gives it, and a numbered route has its day', () => {
-    const riding = lines.flatMap((line) => line.properties.services);
+    const riding = stretches.flatMap((stretch) => stretch.properties.services);
     for (const record of records.services) {
         const here = riding.filter((service) => service.id === record.id);
         const wanted = record.type === 'tram' ? ['tram'] : [record.id.startsWith('key-') ? 'key' : 'sp'];

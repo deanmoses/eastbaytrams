@@ -3,8 +3,8 @@
 // Whether track ran on a street at all is a question for the sources, which each stretch's `evidence` names.
 // The site only reads that file: a suspect is fixed in maps/network/, never here.
 
-import { isLine } from './drawing.ts';
-import type { Kind, Line, Network, Point } from './types.ts';
+import { isStretch } from './drawing.ts';
+import type { Kind, Stretch, Network, Point } from './types.ts';
 
 const M_PER_DEG = 111_320;
 const M_SQUASH = Math.cos((37.8 * Math.PI) / 180);
@@ -76,9 +76,9 @@ function corners(points: Point[]): { at: Point; along: number; turn: number }[] 
 }
 
 /** The hooks, spikes and sideways steps of one stretch of street. */
-function bends(line: Line): Suspect[] {
-    const { street, kinds } = line.properties;
-    const all = corners(line.geometry.coordinates);
+function bends(stretch: Stretch): Suspect[] {
+    const { street, kinds } = stretch.properties;
+    const all = corners(stretch.geometry.coordinates);
     const found: (Suspect & { along: number })[] = [];
     for (const [index, corner] of all.entries()) {
         if (Math.abs(corner.turn) > SHARP) {
@@ -121,18 +121,18 @@ function lengthOf(points: Point[]): number {
 }
 
 /** The runs of one kind of line along one street that are too short, each as a suspect at its longest stretch. */
-function stubs(lines: Line[]): Suspect[] {
+function stubs(stretches: Stretch[]): Suspect[] {
     const out: Suspect[] = [];
     const seen = new Set<string>();
-    for (const first of lines) {
+    for (const first of stretches) {
         for (const kind of first.properties.kinds) {
-            if (seen.has(`${kind} ${lines.indexOf(first)}`)) continue;
+            if (seen.has(`${kind} ${stretches.indexOf(first)}`)) continue;
             // The stretches of the same street and kind that join this one end to end, however many times removed.
             const run = [first];
             const waiting = [first];
             for (let reached = waiting.pop(); reached; reached = waiting.pop()) {
                 const tips = [reached.geometry.coordinates[0], reached.geometry.coordinates.at(-1)];
-                for (const next of lines) {
+                for (const next of stretches) {
                     if (run.includes(next) || next.properties.street !== first.properties.street) continue;
                     if (!next.properties.kinds.includes(kind)) continue;
                     const ends = [next.geometry.coordinates[0], next.geometry.coordinates.at(-1)];
@@ -142,8 +142,8 @@ function stubs(lines: Line[]): Suspect[] {
                     waiting.push(next);
                 }
             }
-            for (const line of run) seen.add(`${kind} ${lines.indexOf(line)}`);
-            const lengths = run.map((line) => lengthOf(line.geometry.coordinates));
+            for (const stretch of run) seen.add(`${kind} ${stretches.indexOf(stretch)}`);
+            const lengths = run.map((stretch) => lengthOf(stretch.geometry.coordinates));
             const length = lengths.reduce((sum, one) => sum + one, 0);
             const longest = run[lengths.indexOf(Math.max(...lengths))] ?? first;
             const middle = longest.geometry.coordinates[Math.floor(longest.geometry.coordinates.length / 2)];
@@ -165,27 +165,27 @@ function stubs(lines: Line[]): Suspect[] {
  * - `end`: a kind of line stops where the file marks no end.
  */
 export function suspects(network: Network): Suspect[] {
-    const lines = network.features.filter((feature) => isLine(feature));
-    const marks = network.features.flatMap((feature) => (isLine(feature) ? [] : [feature.geometry.coordinates]));
+    const stretches = network.features.filter((feature) => isStretch(feature));
+    const marks = network.features.flatMap((feature) => (isStretch(feature) ? [] : [feature.geometry.coordinates]));
     const out: Suspect[] = [];
     // How many stretches of each kind stop at each point.
-    const stops = new Map<string, { at: Point; kind: Kind; lines: Line[] }>();
-    for (const line of lines) {
-        const points = line.geometry.coordinates;
-        const { kinds } = line.properties;
-        out.push(...bends(line));
+    const stops = new Map<string, { at: Point; kind: Kind; stretches: Stretch[] }>();
+    for (const stretch of stretches) {
+        const points = stretch.geometry.coordinates;
+        const { kinds } = stretch.properties;
+        out.push(...bends(stretch));
         for (const at of [points[0], points.at(-1)]) {
             if (!at) continue;
             for (const kind of kinds) {
                 const key = `${kind} ${at.join(',')}`;
-                const stop = stops.get(key) ?? { at, kind, lines: [] };
-                stop.lines.push(line);
+                const stop = stops.get(key) ?? { at, kind, stretches: [] };
+                stop.stretches.push(stretch);
                 stops.set(key, stop);
             }
         }
     }
-    out.push(...stubs(lines));
-    for (const { at, kind, lines: stopping } of stops.values()) {
+    out.push(...stubs(stretches));
+    for (const { at, kind, stretches: stopping } of stops.values()) {
         const [only, ...others] = stopping;
         if (!only || others.length > 0) continue;
         if (marks.some((mark) => apart(mark, at) <= MARKED)) continue;

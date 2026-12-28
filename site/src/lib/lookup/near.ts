@@ -1,6 +1,6 @@
 // Street lookup's measuring: which old lines ran near a place, and how far off. docs/history-pages.md plans the
 // feature, under "Street lookup". It reads the old network and what each service is called, and runs in the browser.
-import { bestBasis, isLine } from '../map/drawing.ts';
+import { bestBasis, isStretch } from '../map/drawing.ts';
 import type { Basis, Kind, Network, Point } from '../map/types.ts';
 import type { Called } from '../rail/records.ts';
 
@@ -65,10 +65,10 @@ function nearest(point: Point, points: Point[]): { metres: number; at: Point } {
  * of street that comes nearest. `called` is what to call each, by id. The caller chooses how far is near: `within`
  * does it.
  */
-export function linesNear(network: Network, point: Point, called: Record<string, Called>): Near[] {
+export function servicesNear(network: Network, point: Point, called: Record<string, Called>): Near[] {
     const found = new Map<string, Near>();
     for (const feature of network.features) {
-        if (!isLine(feature)) continue;
+        if (!isStretch(feature)) continue;
         const { street, town, services } = feature.properties;
         const spot = nearest(point, feature.geometry.coordinates);
         for (const { id, kind } of services) {
@@ -97,9 +97,9 @@ export function linesNear(network: Network, point: Point, called: Record<string,
  * The lines within a walk of a place, nearest first. Where none is that near the nearest alone is given, so a visitor
  * is always told of one: its `metres` says it is farther.
  */
-export function within(lines: Near[], walk: number = WALK): Near[] {
-    const near = lines.filter((line) => line.metres <= walk);
-    return near.length > 0 ? near : lines.slice(0, 1);
+export function within(services: Near[], walk: number = WALK): Near[] {
+    const near = services.filter((service) => service.metres <= walk);
+    return near.length > 0 ? near : services.slice(0, 1);
 }
 
 // A tram service known only from its rails is on the same rails as a routed one where both come this near the same
@@ -110,12 +110,14 @@ const SAME_RAILS = 30;
  * The lines to tell a visitor of, from those found: a tram service that is not routed is left out where a routed one
  * ran on the same rails, since that one's page tells of them. A train's rails are its own, so it stays.
  */
-export function told(lines: Near[]): Near[] {
-    const routed = lines.filter((line) => line.routed);
-    return lines.filter(
-        (line) =>
-            line.routed ||
-            line.kind !== 'tram' ||
-            routed.every((other) => other.street !== line.street || Math.abs(other.metres - line.metres) > SAME_RAILS),
+export function told(services: Near[]): Near[] {
+    const routed = services.filter((service) => service.routed);
+    return services.filter(
+        (service) =>
+            service.routed ||
+            service.kind !== 'tram' ||
+            routed.every(
+                (other) => other.street !== service.street || Math.abs(other.metres - service.metres) > SAME_RAILS,
+            ),
     );
 }

@@ -5,7 +5,7 @@ import type { Frame } from '#lib/map/types.ts';
 import { slugs } from '#lib/cities/built.ts';
 import { cards } from '#lib/services/built.ts';
 import { townNames } from '#lib/map/towns.ts';
-import { lines } from '#lib/map/built.ts';
+import { network } from '#lib/map/built.ts';
 import type { PageServerLoad } from './$types';
 
 // Berkeley, Emeryville and Oakland, with the bay to the west: open water for the show's card of facts to lie on.
@@ -15,7 +15,7 @@ export const load: PageServerLoad = () => ({
     /** Today's shore, which a reader recognizes. */
     water,
     showFrame: SHOW_FRAME,
-    network: lines,
+    network,
     /** Today's streets and landmarks, as much as the frame shows. */
     base: baseFor(SHOW_FRAME),
     /** A card of facts for every line that has a page. */

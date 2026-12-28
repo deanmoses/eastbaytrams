@@ -6,7 +6,7 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
 <script lang="ts">
     import { clearCorner, kindsIn } from './drawing.ts';
     import MapKey from './MapKey.svelte';
-    import LineCard from './LineCard.svelte';
+    import ServiceCard from './ServiceCard.svelte';
     import NetworkMap from './NetworkMap.svelte';
     import type { Card, MapData, MapLink, Point, Selection } from './types.ts';
 
@@ -78,7 +78,7 @@ of its facts on the map, which leads to the line's page. With scripts off a clic
                 }}
             />
             {#if picked && corner}
-                <LineCard bind:tall={high} card={picked} {corner} {onclose} />
+                <ServiceCard bind:tall={high} card={picked} {corner} {onclose} />
             {/if}
         </div>
         <MapKey {kinds} {subject} faint={lit !== undefined} {rest} />

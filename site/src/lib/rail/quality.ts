@@ -20,7 +20,7 @@ export interface Named {
 }
 
 /** Things under a label. */
-interface Lines {
+interface Riders {
     label: string;
     named: Named[];
 }
@@ -34,7 +34,7 @@ interface Item {
     /** What the record says of it, in the record's own words, a sentence or two to an entry. */
     says: string[];
     /** Other things it touches, under a label: the services that rode a track, the facts that rest on a claim. */
-    lines?: Lines;
+    riders?: Riders;
 }
 
 /** One kind of weak spot, with every case of it. */
@@ -163,9 +163,9 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
     for (const one of records.services) {
         for (const id of tracksOf(one)) riders.set(id, [...(riders.get(id) ?? []), service(one)]);
     }
-    const ridden = (one: Track): { lines?: Lines } => {
+    const ridden = (one: Track): { riders?: Riders } => {
         const named = riders.get(one.id) ?? [];
-        return named.length === 0 ? {} : { lines: { label: 'Ridden by', named } };
+        return named.length === 0 ? {} : { riders: { label: 'Ridden by', named } };
     };
 
     function gradeOf(basis: Basis | undefined): Grade {
@@ -466,7 +466,7 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
                 ...(fact.basis.reasoning === undefined ? [] : [fact.basis.reasoning]),
                 ...(fact.basis.against ?? []).map((id) => `Says otherwise: ${sentence(saidBy(id))}`),
             ],
-            ...(fact.riders.length === 0 ? {} : { lines: { label: 'Ridden by', named: fact.riders } }),
+            ...(fact.riders.length === 0 ? {} : { riders: { label: 'Ridden by', named: fact.riders } }),
         }));
 
     // The facts that rest on each claim.
@@ -491,7 +491,7 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
                 },
                 where: how,
                 says: words === undefined ? [] : [words],
-                lines: { label: 'Rests on it', named: rest.map((fact) => told(fact)) },
+                riders: { label: 'Rests on it', named: rest.map((fact) => told(fact)) },
             },
         ];
     });

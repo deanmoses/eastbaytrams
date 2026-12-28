@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { cityPages } from '../cities/cities.ts';
 import type { CityContents, Remnants, Town } from '../cities/types.ts';
-import { isLine, strands } from '../map/drawing.ts';
+import { isStretch, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
 import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
 import { kindOf, operatorOf } from '../rail/records.ts';
@@ -42,8 +42,8 @@ const page = (slug: string) => {
     assert.ok(found, `no page at ${slug}`);
     return found;
 };
-const lines = network.features.filter((feature) => isLine(feature));
-const idsOn = (line: (typeof lines)[number]): string[] => line.properties.services.map((use) => use.id);
+const stretches = network.features.filter((feature) => isStretch(feature));
+const idsOn = (stretch: (typeof stretches)[number]): string[] => stretch.properties.services.map((use) => use.id);
 
 test('every company whose record has a page has one, at an address of its own', () => {
     assert.deepEqual(
@@ -96,24 +96,24 @@ test('the map lights every service of a company, and none that is not its own', 
         const lit = strands(network, undefined, company.lit).filter((strand) => strand.lit);
         const mine = new Set(company.ids);
         /** The kinds of service the company had on a stretch of street. */
-        const kindsOn = (line: (typeof lines)[number]) =>
-            new Set(idsOn(line).flatMap((id) => (mine.has(id) ? (kinds.get(id) ?? []) : [])));
-        for (const line of lines) {
-            for (const kind of kindsOn(line))
+        const kindsOn = (stretch: (typeof stretches)[number]) =>
+            new Set(idsOn(stretch).flatMap((id) => (mine.has(id) ? (kinds.get(id) ?? []) : [])));
+        for (const stretch of stretches) {
+            for (const kind of kindsOn(stretch))
                 assert.ok(
-                    lit.some((strand) => strand.line === line && strand.kind === kind),
-                    `${company.name}'s ${kind} line on ${line.properties.street} is not lit`,
+                    lit.some((strand) => strand.stretch === stretch && strand.kind === kind),
+                    `${company.name}'s ${kind} line on ${stretch.properties.street} is not lit`,
                 );
         }
         for (const strand of lit)
             assert.ok(
-                kindsOn(strand.line).has(strand.kind),
-                `${company.name}'s map lights a ${strand.kind} line on ${strand.line.properties.street} that is not its own`,
+                kindsOn(strand.stretch).has(strand.kind),
+                `${company.name}'s map lights a ${strand.kind} line on ${strand.stretch.properties.street} that is not its own`,
             );
     }
     // The East Shore and Suburban's streets that no Key System service ran on are dark on the Key System's map.
     const key = strands(network, undefined, page('key-system').lit).filter((strand) => strand.lit);
-    assert.ok(key.every((strand) => idsOn(strand.line).some((id) => !id.startsWith('ess-'))));
+    assert.ok(key.every((strand) => idsOn(strand.stretch).some((id) => !id.startsWith('ess-'))));
 });
 
 test("a service is linked where it has a page, and a tram with none is left off where its own company's numbered trams ran on its rails", () => {
@@ -131,7 +131,7 @@ test("a service is linked where it has a page, and a tram with none is left off 
             // none ran on is named alone.
             assert.equal(service.group, 'tram', service.id);
             const on = numbered.filter((other) =>
-                lines.some((stretch) => idsOn(stretch).includes(service.id) && idsOn(stretch).includes(other.id)),
+                stretches.some((stretch) => idsOn(stretch).includes(service.id) && idsOn(stretch).includes(other.id)),
             );
             assert.ok(
                 on.every((other) => !company.ids.includes(other.id)),
@@ -197,7 +197,7 @@ test('the companies come out as the records have them', () => {
     assert.ok(richmond.services.every((service) => service.id.startsWith('ess-') && service.kind === 'tram'));
     assert.equal(richmond.ids.includes('key-1'), false);
     const lit = strands(network, undefined, richmond.lit).filter((strand) => strand.lit);
-    assert.ok(lit.some((strand) => strand.line.properties.street === 'Macdonald Ave'));
+    assert.ok(lit.some((strand) => strand.stretch.properties.street === 'Macdonald Ave'));
     // The years are those of its services in the records, which lie within the company's own dates.
     assert.ok((richmond.ran.opened ?? '') >= '1904' && (richmond.ran.closed ?? '9999') <= '1933');
     assert.equal(richmond.events[0]?.when, 'July 28, 1904');

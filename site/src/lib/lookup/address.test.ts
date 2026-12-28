@@ -9,7 +9,7 @@ import { allCalled } from '../rail/records.ts';
 import type { Point } from '../map/types.ts';
 import { corners, house, isAddresses } from './address.ts';
 import type { Addresses, Block } from './address.ts';
-import { linesNear } from './near.ts';
+import { servicesNear } from './near.ts';
 
 const M_PER_DEG = 111_320;
 const M_SQUASH = Math.cos((37.8 * Math.PI) / 180);
@@ -118,11 +118,11 @@ test('a corner the old lines met at is on those lines', () => {
     const called = allCalled(records);
     const [corner] = corners(blocks('College Ave'), blocks('Dwight Way'));
     assert.ok(corner);
-    const six = linesNear(read, corner, called).find((line) => line.id === 'key-6');
+    const six = servicesNear(read, corner, called).find((service) => service.id === 'key-6');
     assert.ok(six && six.metres < 15, `${String(six?.metres)} m`);
     // Hillegass Avenue had no rails, and College Avenue's are two blocks east of it.
     const [quiet] = corners(blocks('Hillegass Ave'), blocks('Derby St'));
     assert.ok(quiet);
-    const [nearest] = linesNear(read, quiet, called);
+    const [nearest] = servicesNear(read, quiet, called);
     assert.ok(nearest && nearest.metres > 100 && nearest.metres < 500, `${String(nearest?.metres)} m`);
 });

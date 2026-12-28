@@ -1,11 +1,11 @@
 // Joins what a service's page is made from into the facts each page shows: what the records tell of each service, the
 // map and the buses. It reads no file itself: built.ts hands it their contents, and services.test.ts does the same
 // from disk. site/CLAUDE.md says more, under "Service pages".
-import { isLine } from '../map/drawing.ts';
+import { isStretch } from '../map/drawing.ts';
 import type { OldNames } from '../map/network.ts';
 import { between, frameOf, labelsOf, lengthOf, flat, segments, span } from '../map/measure.ts';
 import type { Flat } from '../map/measure.ts';
-import type { Kind, Line, Network } from '../map/types.ts';
+import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, companyOf, kindOf, operatorOf, sourcesOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
 import type { Dated, Told } from '../rail/told.ts';
@@ -37,7 +37,9 @@ const LASTING = new Set(['Key System', 'Southern Pacific']);
 // What a date's part is called when the date holds for all of the service: `toldOf()` writes these.
 const WHOLE = new Set(['the whole route', 'the whole line']);
 /** The services that rode a stretch of street, by id, each once. */
-const servicesOn = (line: Line): string[] => [...new Set(line.properties.services.map((service) => service.id))];
+const servicesOn = (stretch: Stretch): string[] => [
+    ...new Set(stretch.properties.services.map((service) => service.id)),
+];
 
 /** What a page needs of a service that only its record says. */
 interface Facts {
@@ -63,24 +65,24 @@ function headingOf(facts: Facts, title: string): string {
 /** The streets a service ran along, in the order it ran, each with the numbers of the others on the same rails. */
 function streetsOf(
     listed: Told,
-    lines: Line[],
+    rode: Stretch[],
     numberOf: Map<string, string>,
     names: OldNames,
     towns: string[],
 ): StreetRidden[] {
     const first = listed.opened.map((opening) => opening.date.slice(0, 4)).toSorted()[0];
-    const drawn = new Set(lines.map((line) => line.properties.street));
+    const drawn = new Set(rode.map((stretch) => stretch.properties.street));
     const ridden = listed.runs.flat();
     // A street the runs name twice is told once, and one they do not name is told last.
     const inOrder = [...new Set([...ridden.filter((street) => drawn.has(street)), ...drawn])];
     return inOrder.map((street) => {
-        const stretches = lines.filter((line) => line.properties.street === street);
+        const stretches = rode.filter((stretch) => stretch.properties.street === street);
         const others = stretches
-            .flatMap((line) => servicesOn(line))
+            .flatMap((stretch) => servicesOn(stretch))
             .flatMap((id) => (id === listed.id ? [] : (numberOf.get(id) ?? [])));
         return {
             name: spelledOut(street),
-            metres: Math.round(stretches.reduce((sum, line) => sum + lengthOf(line), 0)),
+            metres: Math.round(stretches.reduce((sum, stretch) => sum + lengthOf(stretch), 0)),
             shared: [...new Set(others)].toSorted(byNumber),
             // A street runs through several towns under one name today. Where the service's towns are known, only
             // their old names are told.
@@ -100,23 +102,23 @@ const IN_TOWN = 150;
  * The towns a service ran through, in the order it ran: the cities the map puts enough of it in. A street's
  * stretches are taken from the end the service came onto it by, which is the end nearest the street before.
  */
-function townsOf(listed: Told, lines: Line[]): string[] {
+function townsOf(listed: Told, rode: Stretch[]): string[] {
     const metres = new Map<string, number>();
-    for (const line of lines) {
-        const { town } = line.properties;
-        if (town !== undefined) metres.set(town, (metres.get(town) ?? 0) + lengthOf(line));
+    for (const stretch of rode) {
+        const { town } = stretch.properties;
+        if (town !== undefined) metres.set(town, (metres.get(town) ?? 0) + lengthOf(stretch));
     }
-    const endsOfLine = (line: Line): Flat[] =>
-        [line.geometry.coordinates[0], line.geometry.coordinates.at(-1)].flatMap((point) =>
+    const endsOfStretch = (stretch: Stretch): Flat[] =>
+        [stretch.geometry.coordinates[0], stretch.geometry.coordinates.at(-1)].flatMap((point) =>
             point === undefined ? [] : [flat(point)],
         );
     const nearest = (from: Flat, places: Flat[]): number => Math.min(...places.map((place) => span(from, place)));
     const towns: string[] = [];
     for (const run of listed.runs) {
-        const ridden = run.map((street) => lines.filter((line) => line.properties.street === street));
+        const ridden = run.map((street) => rode.filter((stretch) => stretch.properties.street === street));
         for (const [at, own] of ridden.entries()) {
-            const beside = (at > 0 ? ridden[at - 1] : ridden[1])?.flatMap((line) => endsOfLine(line)) ?? [];
-            const ends = own.flatMap((line) => endsOfLine(line));
+            const beside = (at > 0 ? ridden[at - 1] : ridden[1])?.flatMap((stretch) => endsOfStretch(stretch)) ?? [];
+            const ends = own.flatMap((stretch) => endsOfStretch(stretch));
             const joint = ends.toSorted((a, b) => nearest(a, beside) - nearest(b, beside))[0];
             // The first street is taken from its far end, since it is the next street that it meets.
             const start =
@@ -124,9 +126,9 @@ function townsOf(listed: Told, lines: Line[]): string[] {
             const inOrder =
                 start === undefined || beside.length === 0
                     ? own
-                    : own.toSorted((a, b) => nearest(start, endsOfLine(a)) - nearest(start, endsOfLine(b)));
-            for (const line of inOrder) {
-                const { town } = line.properties;
+                    : own.toSorted((a, b) => nearest(start, endsOfStretch(a)) - nearest(start, endsOfStretch(b)));
+            for (const stretch of inOrder) {
+                const { town } = stretch.properties;
                 if (town !== undefined && (metres.get(town) ?? 0) >= IN_TOWN && !towns.includes(town)) towns.push(town);
             }
         }
@@ -229,7 +231,7 @@ export function servicePages(
     sources: Sources,
 ): ServicePage[] {
     checked(told);
-    const stretches = network.features.filter((feature) => isLine(feature));
+    const stretches = network.features.filter((feature) => isStretch(feature));
     const toldOf = new Map(told.map((service) => [service.id, service]));
     const contentOf = new Map(
         told.flatMap((service) => (service.page === undefined ? [] : [[service.id, service.page]])),
@@ -241,12 +243,14 @@ export function servicePages(
         ]),
     );
     /** What has a page and rode a stretch of street. */
-    const pagesOn = (line: Line): string[] => servicesOn(line).filter((id) => contentOf.has(id));
-    const linesOf = new Map<string, Line[]>();
-    for (const line of stretches) {
-        for (const id of pagesOn(line)) linesOf.set(id, [...(linesOf.get(id) ?? []), line]);
+    const pagesOn = (stretch: Stretch): string[] => servicesOn(stretch).filter((id) => contentOf.has(id));
+    const stretchesOf = new Map<string, Stretch[]>();
+    for (const stretch of stretches) {
+        for (const id of pagesOn(stretch)) stretchesOf.set(id, [...(stretchesOf.get(id) ?? []), stretch]);
     }
-    const pieces = new Map([...linesOf].map(([service, lines]) => [service, lines.flatMap((line) => segments(line))]));
+    const pieces = new Map(
+        [...stretchesOf].map(([service, rode]) => [service, rode.flatMap((stretch) => segments(stretch))]),
+    );
     const numberOf = new Map([...factsOf].flatMap(([id, facts]) => (facts.no === undefined ? [] : [[id, facts.no]])));
     // Trams in the order of their numbers, then the trams that had none, by name, then the trains, by company.
     const place = (id: string): [rank: number, name: string] => {
@@ -263,7 +267,7 @@ export function servicePages(
 
     /** The services another one met: first those it shared a street with, then those it only crossed or touched. */
     function met(id: string): ServiceMet[] {
-        const shared = new Set((linesOf.get(id) ?? []).flatMap((line) => pagesOn(line)));
+        const shared = new Set((stretchesOf.get(id) ?? []).flatMap((stretch) => pagesOn(stretch)));
         shared.delete(id);
         const mine = pieces.get(id) ?? [];
         const near = [...pieces]
@@ -297,19 +301,19 @@ export function servicePages(
         const facts = factsOf.get(id);
         const held = toldOf.get(id);
         if (content === undefined || facts === undefined || held === undefined) return [];
-        const lines = linesOf.get(id) ?? [];
-        const towns = townsOf(held, lines);
-        const streets = streetsOf(held, lines, numberOf, names, towns);
+        const rode = stretchesOf.get(id) ?? [];
+        const towns = townsOf(held, rode);
+        const streets = streetsOf(held, rode, numberOf, names, towns);
         const mixed = held.opened.some((entry) => entry.as !== undefined && entry.as !== 'electric');
         const dated = [
             ...held.opened.map((entry) => ({ what: 'opened' as const, entry })),
             ...held.closed.map((entry) => ({ what: 'closed' as const, entry })),
         ];
-        const frame = frameOf(lines);
+        const frame = frameOf(rode);
         const cited = new Set([
             // A street's evidence is for every kind of service on it: a train's page cites what shows the trains.
-            ...lines.flatMap((line) =>
-                line.properties.evidence.flatMap((claim) => (claim.kind === facts.kind ? (claim.source ?? []) : [])),
+            ...rode.flatMap((stretch) =>
+                stretch.properties.evidence.flatMap((claim) => (claim.kind === facts.kind ? (claim.source ?? []) : [])),
             ),
             // What shows that the service rode them is its record's to say.
             ...records.services.filter((service) => service.id === id).flatMap((service) => sourcesOf(service)),
@@ -349,12 +353,12 @@ export function servicePages(
                 events,
                 span: spanOf(events),
                 ends: [...new Set(held.ends.map((end) => spelledOut(end)))],
-                metres: Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0)),
+                metres: Math.round(rode.reduce((sum, stretch) => sum + lengthOf(stretch), 0)),
                 streets,
                 met: met(id),
                 ...busesOf(id, overlaps),
                 frame,
-                labels: frame === undefined ? [] : labelsOf(lines, stretches, frame),
+                labels: frame === undefined ? [] : labelsOf(rode, stretches, frame),
                 sources: Object.entries(sources.sources)
                     .filter(([source]) => cited.has(source))
                     .map(([, source]): Source => source)
@@ -374,7 +378,7 @@ export function servicePages(
  * the map has it on.
  */
 export function listOf(told: Told[], network: Network, records: Records, pages: ServicePage[]): Listed[] {
-    const stretches = network.features.filter((feature) => isLine(feature));
+    const stretches = network.features.filter((feature) => isStretch(feature));
     const year = (dates: Dated[], which: 'first' | 'last'): string | undefined => {
         const years = dates.map((dated) => dated.date.slice(0, 4)).toSorted();
         return which === 'first' ? years[0] : years.at(-1);

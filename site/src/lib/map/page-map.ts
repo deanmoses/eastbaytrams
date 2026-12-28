@@ -3,7 +3,7 @@
 import water from '#maps/data/water.json';
 import { baseFor } from '#lib/map/base.ts';
 import type { Frame, Label, MapData } from '#lib/map/types.ts';
-import { lines } from '#lib/map/built.ts';
+import { network } from '#lib/map/built.ts';
 import { cards } from '#lib/services/built.ts';
 import { townNames } from './towns.ts';
 
@@ -20,7 +20,7 @@ export function pageMap(frame: Frame | undefined, own?: Own): MapData | undefine
 export function pageMap(frame: Frame | undefined, { labels = [], without }: Own = {}): MapData | undefined {
     if (frame === undefined) return undefined;
     return {
-        network: lines,
+        network,
         water,
         frame,
         base: baseFor(frame),

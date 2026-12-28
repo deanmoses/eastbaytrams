@@ -41,7 +41,7 @@ export interface ServiceHere {
 }
 
 /** A stretch of one street on which the same things are known from end to end. */
-export interface Line {
+export interface Stretch {
     geometry: { type: 'LineString'; coordinates: Point[] };
     properties: {
         /** Today's name of the street. */
@@ -83,7 +83,7 @@ export interface End {
  * to the browser, so it holds nothing no page reads.
  */
 export interface Network {
-    features: (Line | End)[];
+    features: (Stretch | End)[];
 }
 
 /** A body of water in `data/water.json`. */

@@ -3,7 +3,7 @@
 // The service pages and their index both read it. site/CLAUDE.md says more, under "Service pages".
 import { resolve } from '$app/paths';
 import overlaps from '#buses/overlaps.json';
-import { file, lines, names } from '#lib/map/built.ts';
+import { file, network, names } from '#lib/map/built.ts';
 import type { Card } from '#lib/map/types.ts';
 import { claims, records } from '#lib/rail/built.ts';
 import { toldOf } from '#lib/rail/told.ts';
@@ -15,10 +15,10 @@ import { sources } from '#lib/sources/built.ts';
 export const told = toldOf(records, file, claims);
 
 /** Every service's page: the numbered trams, then the trams with no number, then the trains. */
-export const pages = servicePages(told, lines, names, records, overlaps, sources);
+export const pages = servicePages(told, network, names, records, overlaps, sources);
 
 /** Every service of the records, with a page or without: what the index lists. */
-export const list = listOf(told, lines, records, pages);
+export const list = listOf(told, network, records, pages);
 
 /** The credit the bus operators ask for wherever their data is shown. */
 export const { credit } = overlaps;

@@ -1,8 +1,8 @@
 // Joins the files a city page is made from into the facts each page shows. It reads no file itself: built.ts hands it
 // their contents, and cities.test.ts does the same from disk. site/CLAUDE.md says more, under "City pages".
-import { isLine } from '../map/drawing.ts';
+import { isStretch } from '../map/drawing.ts';
 import type { OldNames } from '../map/network.ts';
-import type { Kind, Line, Network } from '../map/types.ts';
+import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, kindOf, sourcesOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
 import { formerNames, inWords, spelledOut } from '../words.ts';
@@ -49,7 +49,7 @@ function checked(contents: CityContents, remnants: Remnants, towns: Town[], serv
         throw new Error(`A service's page names the town ${stray}, which is no city of data/cities.json.`);
 }
 
-const total = (lines: Line[]): number => Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0));
+const total = (inside: Stretch[]): number => Math.round(inside.reduce((sum, stretch) => sum + lengthOf(stretch), 0));
 
 /** The first or last tram, in words. */
 function eventOf(entry: CityDate | undefined): CityEvent | undefined {
@@ -60,16 +60,16 @@ function eventOf(entry: CityDate | undefined): CityEvent | undefined {
 /** The streets of a city that carried rails, longest first, each with what it was called then in that city. */
 function streetsOf(
     city: string,
-    lines: Line[],
+    inside: Stretch[],
     names: OldNames,
-    firstOf: (line: Line) => string | undefined,
+    firstOf: (stretch: Stretch) => string | undefined,
 ): StreetHere[] {
-    const streets = [...new Set(lines.map((line) => line.properties.street))];
+    const streets = [...new Set(inside.map((stretch) => stretch.properties.street))];
     return streets
         .map((street) => {
-            const stretches = lines.filter((line) => line.properties.street === street);
-            const kinds = new Set(stretches.flatMap((line) => line.properties.kinds));
-            const first = stretches.flatMap((line) => firstOf(line) ?? []).toSorted()[0];
+            const stretches = inside.filter((stretch) => stretch.properties.street === street);
+            const kinds = new Set(stretches.flatMap((stretch) => stretch.properties.kinds));
+            const first = stretches.flatMap((stretch) => firstOf(stretch) ?? []).toSorted()[0];
             return {
                 name: spelledOut(street),
                 metres: total(stretches),
@@ -102,13 +102,13 @@ export function cityPages(
     sources: Sources,
 ): CityPage[] {
     checked(contents, remnants, towns, services);
-    const stretches = network.features.filter((feature) => isLine(feature));
+    const stretches = network.features.filter((feature) => isStretch(feature));
     // Which cities have a line that ends at each point. A line is cut at a city limit, so two cities share the point
     // where a line runs from one into the other.
     const at = new Map<string, Set<string>>();
-    for (const line of stretches) {
-        const { town } = line.properties;
-        const points = line.geometry.coordinates;
+    for (const stretch of stretches) {
+        const { town } = stretch.properties;
+        const points = stretch.geometry.coordinates;
         const [first, last] = [points[0], points.at(-1)];
         if (town === undefined || first === undefined || last === undefined) continue;
         for (const point of [first, last]) at.set(spot(point), (at.get(spot(point)) ?? new Set()).add(town));
@@ -118,17 +118,17 @@ export function cityPages(
     const opened = new Map(
         told.map((service) => [service.id, service.opened.map((opening) => opening.date.slice(0, 4)).toSorted()[0]]),
     );
-    const firstOf = (line: Line): string | undefined =>
-        line.properties.services.flatMap((use) => opened.get(use.id) ?? []).toSorted()[0];
+    const firstOf = (stretch: Stretch): string | undefined =>
+        stretch.properties.services.flatMap((use) => opened.get(use.id) ?? []).toSorted()[0];
     const slugOf = new Map(contents.cities.map((city) => [city.name, city.slug]));
 
     return contents.cities.map((city): CityPage => {
-        const lines = stretches.filter((line) => line.properties.town === city.name);
-        const ids = (line: Line): string[] => [...new Set(line.properties.services.map((use) => use.id))];
+        const inside = stretches.filter((stretch) => stretch.properties.town === city.name);
+        const ids = (stretch: Stretch): string[] => [...new Set(stretch.properties.services.map((use) => use.id))];
         // A train line's page is linked from the trains, below.
         const here = services.flatMap((page): TramHere[] => {
             if (page.type === 'train') return [];
-            const ridden = lines.filter((line) => ids(line).includes(page.id));
+            const ridden = inside.filter((stretch) => ids(stretch).includes(page.id));
             return ridden.length === 0
                 ? []
                 : [
@@ -145,8 +145,8 @@ export function cityPages(
         const paged = new Set(services.filter((page) => page.type === 'tram').map((page) => page.id));
         const unpaged = records.services.flatMap((service): TramHere[] => {
             if (kindOf(service) !== 'tram' || paged.has(service.id)) return [];
-            const ridden = lines.filter((line) => ids(line).includes(service.id));
-            return ridden.some((line) => ids(line).every((id) => !paged.has(id)))
+            const ridden = inside.filter((stretch) => ids(stretch).includes(service.id));
+            return ridden.some((stretch) => ids(stretch).every((id) => !paged.has(id)))
                 ? [
                       {
                           slug: undefined,
@@ -166,7 +166,7 @@ export function cityPages(
             })
             .flatMap((service): TrainHere[] => {
                 const kind = kindOf(service);
-                const ridden = lines.filter((line) => ids(line).includes(service.id));
+                const ridden = inside.filter((stretch) => ids(stretch).includes(service.id));
                 if (kind === 'tram' || ridden.length === 0) return [];
                 const own = services.find((page) => page.id === service.id);
                 return [
@@ -179,19 +179,19 @@ export function cityPages(
                 ];
             });
         const met = new Set(
-            lines.flatMap((line) => {
-                const points = line.geometry.coordinates;
+            inside.flatMap((stretch) => {
+                const points = stretch.geometry.coordinates;
                 return [points[0], points.at(-1)].flatMap((point) =>
                     point === undefined ? [] : [...(at.get(spot(point)) ?? [])],
                 );
             }),
         );
         const mine = remnants.remnants.filter((remnant) => remnant.town === city.name);
-        const frame = frameOf(lines);
+        const frame = frameOf(inside);
         // What the rails rest on, and what shows the services that rode them here.
-        const riding = new Set(lines.flatMap((line) => ids(line)));
+        const riding = new Set(inside.flatMap((stretch) => ids(stretch)));
         const read = new Set([
-            ...lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])),
+            ...inside.flatMap((stretch) => stretch.properties.evidence.flatMap((claim) => claim.source ?? [])),
             ...records.services.filter((service) => riding.has(service.id)).flatMap((service) => sourcesOf(service)),
         ]);
         const cited: Cited[] = [
@@ -211,10 +211,10 @@ export function cityPages(
             history: city.history ?? [],
             trams: [...here.filter((tram) => tram.numbered), ...here.filter((tram) => !tram.numbered), ...unpaged],
             trains,
-            streets: streetsOf(city.name, lines, names, firstOf),
+            streets: streetsOf(city.name, inside, names, firstOf),
             metres: {
-                tram: total(lines.filter((line) => line.properties.kinds.includes('tram'))),
-                train: total(lines.filter((line) => line.properties.kinds.some((kind) => kind !== 'tram'))),
+                tram: total(inside.filter((stretch) => stretch.properties.kinds.includes('tram'))),
+                train: total(inside.filter((stretch) => stretch.properties.kinds.some((kind) => kind !== 'tram'))),
             },
             remnants: mine,
             neighbors: contents.cities
@@ -222,7 +222,7 @@ export function cityPages(
                 .map((other) => ({ name: other.name, slug: slugOf.get(other.name) ?? other.slug })),
             lit: { towns: [city.name] },
             frame,
-            labels: frame === undefined ? [] : labelsOf(lines, stretches, frame),
+            labels: frame === undefined ? [] : labelsOf(inside, stretches, frame),
             // A source cited twice is listed once.
             sources: cited.filter((source, index) => cited.findIndex((other) => other.url === source.url) === index),
         };

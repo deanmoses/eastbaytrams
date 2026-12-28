@@ -93,10 +93,10 @@ page is built, so none of it is written here. A development page: the build leav
                                 {#each item.says as words, at (at)}
                                     <span class="says">{words}</span>
                                 {/each}
-                                {#if item.lines !== undefined}
+                                {#if item.riders !== undefined}
                                     <small>
-                                        {item.lines.label}:
-                                        {#each item.lines.named as named, at (at)}
+                                        {item.riders.label}:
+                                        {#each item.riders.named as named, at (at)}
                                             {at > 0 ? '; ' : ''}{@render name(named)}
                                         {/each}
                                     </small>

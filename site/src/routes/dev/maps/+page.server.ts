@@ -4,7 +4,7 @@ import water from '#maps/data/water.json';
 import labels1916 from '#maps/labels-1916.json';
 import labels1932 from '#maps/labels.json';
 import { baseFor } from '#lib/map/base.ts';
-import { lines } from '#lib/map/built.ts';
+import { network } from '#lib/map/built.ts';
 import type { Frame, Label, Picture } from '#lib/map/types.ts';
 import { records } from '#lib/rail/built.ts';
 import { allCalled } from '#lib/rail/records.ts';
@@ -36,7 +36,7 @@ const FRAMES = {
 
 export const load: PageServerLoad = () => ({
     water,
-    network: lines,
+    network,
     /** What a reader sees of each service, by its id: the filters take ids. */
     called: allCalled(records),
     labels1916: { ...labels1916, labels: lettered(labels1916) },

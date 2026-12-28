@@ -9,7 +9,7 @@ import type {
     Frame,
     Kind,
     Landmark,
-    Line,
+    Stretch,
     Network,
     Pixel,
     Point,
@@ -49,7 +49,7 @@ export interface View {
 
 /** One kind of line on one stretch of street: a tram line and a train on the same street are two strands. */
 export interface Strand {
-    line: Line;
+    stretch: Stretch;
     kind: Kind;
     lit: boolean;
     /** How far off the middle of the street it is drawn, in px to the left of the way the file draws the street. */
@@ -95,7 +95,7 @@ export function projection([west, south, east, north]: Frame, width: number): Vi
 const fixed = (value: number): string => String(Math.round(value * 10) / 10);
 
 /** Whether a feature of the network is a stretch of street, and not an end. */
-export const isLine = (feature: Line | End): feature is Line => feature.geometry.type === 'LineString';
+export const isStretch = (feature: Stretch | End): feature is Stretch => feature.geometry.type === 'LineString';
 
 /** Whether two points are the same place. A point that is missing is no place. */
 function same(a: Point | undefined, b: Point | undefined): boolean {
@@ -214,7 +214,7 @@ function placeNames(landmark: Landmark, view: View): PlaceName[] {
  */
 function fitted(name: PlaceName, width: number): PlaceName {
     const edge = 14;
-    const wide = Math.max(...name.lines.map((line) => line.length)) * PLACE_SIZE * LETTER_WIDE;
+    const wide = Math.max(...name.lines.map((stretch) => stretch.length)) * PLACE_SIZE * LETTER_WIDE;
     const [x, y] = name.at;
     if (name.anchor === 'middle') {
         return { ...name, at: [Math.min(Math.max(x, edge + wide / 2), width - edge - wide / 2), y] };
@@ -226,7 +226,7 @@ function fitted(name: PlaceName, width: number): PlaceName {
 type Box = [left: number, top: number, right: number, bottom: number];
 
 function boxOf(name: PlaceName): Box {
-    const wide = Math.max(...name.lines.map((line) => line.length)) * PLACE_SIZE * LETTER_WIDE;
+    const wide = Math.max(...name.lines.map((stretch) => stretch.length)) * PLACE_SIZE * LETTER_WIDE;
     const [x, y] = name.at;
     const left = x - { start: 0, middle: wide / 2, end: wide }[name.anchor];
     const top = y + name.down - PLACE_SIZE * 0.8;
@@ -366,13 +366,13 @@ export function clearCorner(
         const down = corner.startsWith('top') ? y - tall * view.height : (1 - tall) * view.height - y;
         return across < 0 && down < 0 ? Math.max(across, down) : Math.hypot(Math.max(across, 0), Math.max(down, 0));
     };
-    for (const line of network.features) {
-        if (!isLine(line)) continue;
-        const isOwn = line.properties.services.some((service) => service.id === id);
-        const isKept = keep !== undefined && line.properties.kinds.some((kind) => chosen(line, kind, keep));
+    for (const stretch of network.features) {
+        if (!isStretch(stretch)) continue;
+        const isOwn = stretch.properties.services.some((service) => service.id === id);
+        const isKept = keep !== undefined && stretch.properties.kinds.some((kind) => chosen(stretch, kind, keep));
         if (!isOwn && !isKept) continue;
         // A spot every 10 px along the way, so that a long straight street is not only its two ends.
-        const pixels = line.geometry.coordinates.map((point) => view.xy(point));
+        const pixels = stretch.geometry.coordinates.map((point) => view.xy(point));
         for (const spot of spotsAlong(pixels, 10)) {
             if (spot[0] < 0 || spot[0] > view.width || spot[1] < 0 || spot[1] > view.height) continue;
             for (const corner of CORNERS) {
@@ -395,7 +395,8 @@ export function clearCorner(
 export function kindsIn(network: Network, selection?: Selection): Kind[] {
     return KINDS.filter((kind) =>
         network.features.some(
-            (line) => isLine(line) && line.properties.kinds.includes(kind) && chosen(line, kind, selection),
+            (stretch) =>
+                isStretch(stretch) && stretch.properties.kinds.includes(kind) && chosen(stretch, kind, selection),
         ),
     );
 }
@@ -404,36 +405,38 @@ export function kindsIn(network: Network, selection?: Selection): Kind[] {
 const BASES: Basis[] = ['read', 'inferred', 'guessed'];
 
 /** The best basis any evidence gives a kind of line on a stretch of street. */
-export function bestBasis(line: Line, kind: Kind): Basis | undefined {
-    const given = new Set(line.properties.evidence.filter((claim) => claim.kind === kind).map((claim) => claim.basis));
+export function bestBasis(stretch: Stretch, kind: Kind): Basis | undefined {
+    const given = new Set(
+        stretch.properties.evidence.filter((claim) => claim.kind === kind).map((claim) => claim.basis),
+    );
     return BASES.find((basis) => given.has(basis));
 }
 
 /** Whether a kind of line on a stretch of street is among those chosen. */
-function chosen(line: Line, kind: Kind, { kinds, ids, routed, towns, date, basis }: Selection = {}): boolean {
+function chosen(stretch: Stretch, kind: Kind, { kinds, ids, routed, towns, date, basis }: Selection = {}): boolean {
     if (kinds && !kinds.includes(kind)) return false;
-    if (towns && (line.properties.town === undefined || !towns.includes(line.properties.town))) return false;
+    if (towns && (stretch.properties.town === undefined || !towns.includes(stretch.properties.town))) return false;
     if (basis) {
-        const best = bestBasis(line, kind);
+        const best = bestBasis(stretch, kind);
         if (!best || !basis.includes(best)) return false;
     }
     // The services of this kind on the stretch: a tram service says nothing of a train on the same street.
-    const here = line.properties.services.filter((service) => service.kind === kind);
+    const here = stretch.properties.services.filter((service) => service.kind === kind);
     if (routed === true && here.every((service) => service.when === undefined)) return false;
     if (ids && here.every((service) => !ids.includes(service.id))) return false;
     if (date === undefined) return true;
     return (
-        line.properties.evidence.some((claim) => claim.kind === kind && claim.shows?.startsWith(date) === true) ||
+        stretch.properties.evidence.some((claim) => claim.kind === kind && claim.shows?.startsWith(date) === true) ||
         here.some((service) => service.when?.startsWith(date) === true)
     );
 }
 
 /** The first and last points of a line. Every line of the file has at least two. */
-function tips(line: Line): [first: Point, last: Point] {
-    const points = line.geometry.coordinates;
+function tips(stretch: Stretch): [first: Point, last: Point] {
+    const points = stretch.geometry.coordinates;
     const first = points[0];
     const last = points.at(-1);
-    if (!first || !last) throw new Error(`A line on ${line.properties.street} has no points.`);
+    if (!first || !last) throw new Error(`A line on ${stretch.properties.street} has no points.`);
     return [first, last];
 }
 
@@ -457,8 +460,8 @@ function heading(points: Point[]): [east: number, north: number] {
  * stretch's two ends, as an angle: positive to the left, negative to the right, nothing where it goes straight on
  * or ends.
  */
-function leaning(line: Line, others: Line[]): number {
-    const points = line.geometry.coordinates;
+function leaning(stretch: Stretch, others: Stretch[]): number {
+    const points = stretch.geometry.coordinates;
     let lean = 0;
     // At the far end the street is left the way it is drawn, and at the near end against it.
     for (const [tip, out, sign] of [
@@ -466,7 +469,7 @@ function leaning(line: Line, others: Line[]): number {
         [points[0], heading(points), -1],
     ] as const) {
         for (const other of others) {
-            if (other === line) continue;
+            if (other === stretch) continue;
             const [first, last] = tips(other);
             const coordinates = other.geometry.coordinates;
             let on: [east: number, north: number] | undefined;
@@ -491,25 +494,26 @@ function leaning(line: Line, others: Line[]): number {
  * stretch also takes on, a little weakened, the leaning of its neighbors, and a line keeps its side all the way
  * to where it does turn off.
  */
-function orders(shared: Map<Line, Kind[]>, drawn: (kind: Kind) => Line[]): Map<Line, Kind[]> {
-    const name = (line: Line, kind: Kind): string => `${kind} ${tips(line).flat().join(',')} ${line.properties.street}`;
+function orders(shared: Map<Stretch, Kind[]>, drawn: (kind: Kind) => Stretch[]): Map<Stretch, Kind[]> {
+    const name = (stretch: Stretch, kind: Kind): string =>
+        `${kind} ${tips(stretch).flat().join(',')} ${stretch.properties.street}`;
     const own = new Map<string, number>();
     // The shared stretches a line of one kind goes straight on to, and whether each is drawn the same way round.
     const next = new Map<string, { to: string; turned: number }[]>();
-    for (const [line, kinds] of shared) {
-        const [first, last] = tips(line);
+    for (const [stretch, kinds] of shared) {
+        const [first, last] = tips(stretch);
         for (const kind of kinds) {
-            own.set(name(line, kind), leaning(line, drawn(kind)));
+            own.set(name(stretch, kind), leaning(stretch, drawn(kind)));
             const others: { to: string; turned: number }[] = [];
             for (const [other, otherKinds] of shared) {
-                if (other === line || !otherKinds.includes(kind)) continue;
+                if (other === stretch || !otherKinds.includes(kind)) continue;
                 const [otherFirst, otherLast] = tips(other);
                 // Head to tail is the same way round. Head to head, or tail to tail, is not.
                 if (same(last, otherFirst) || same(first, otherLast)) others.push({ to: name(other, kind), turned: 1 });
                 else if (same(last, otherLast) || same(first, otherFirst))
                     others.push({ to: name(other, kind), turned: -1 });
             }
-            next.set(name(line, kind), others);
+            next.set(name(stretch, kind), others);
         }
     }
     let lean = new Map(own);
@@ -530,10 +534,10 @@ function orders(shared: Map<Line, Kind[]>, drawn: (kind: Kind) => Line[]): Map<L
         );
     }
     return new Map(
-        shared.entries().map(([line, kinds]) => [
-            line,
+        shared.entries().map(([stretch, kinds]) => [
+            stretch,
             // Kinds that lean alike keep the order of KINDS.
-            kinds.toSorted((a, b) => (lean.get(name(line, b)) ?? 0) - (lean.get(name(line, a)) ?? 0)),
+            kinds.toSorted((a, b) => (lean.get(name(stretch, b)) ?? 0) - (lean.get(name(stretch, a)) ?? 0)),
         ]),
     );
 }
@@ -544,21 +548,21 @@ function orders(shared: Map<Line, Kind[]>, drawn: (kind: Kind) => Line[]): Map<L
  */
 export function strands(network: Network, show?: Selection, lit?: Selection): Strand[] {
     const out: Strand[] = [];
-    const lines = network.features.filter((feature) => isLine(feature));
+    const lines = network.features.filter((feature) => isStretch(feature));
     const shown = new Map(
-        lines.map((line) => [
-            line,
-            KINDS.filter((kind) => line.properties.kinds.includes(kind) && chosen(line, kind, show)),
+        lines.map((stretch) => [
+            stretch,
+            KINDS.filter((kind) => stretch.properties.kinds.includes(kind) && chosen(stretch, kind, show)),
         ]),
     );
     const across = orders(new Map(shown.entries().filter(([, kinds]) => kinds.length > 1)), (kind) =>
-        lines.filter((line) => shown.get(line)?.includes(kind) === true),
+        lines.filter((stretch) => shown.get(stretch)?.includes(kind) === true),
     );
-    for (const line of lines) {
-        const kinds = across.get(line) ?? shown.get(line) ?? [];
+    for (const stretch of lines) {
+        const kinds = across.get(stretch) ?? shown.get(stretch) ?? [];
         for (const [place, kind] of kinds.entries()) {
             const offset = ((kinds.length - 1) / 2 - place) * APART;
-            out.push({ line, kind, lit: chosen(line, kind, lit), offset });
+            out.push({ stretch, kind, lit: chosen(stretch, kind, lit), offset });
         }
     }
     return out;
@@ -574,7 +578,7 @@ export function chains(all: Strand[]): Chain[] {
     const meeting = new Map<string, Strand[]>();
     const spot = (strand: Strand, point: Point): string => `${strand.lit ? 'lit' : 'unlit'} ${key(strand.kind, point)}`;
     for (const strand of all) {
-        for (const tip of tips(strand.line)) {
+        for (const tip of tips(strand.stretch)) {
             const here = meeting.get(spot(strand, tip)) ?? [];
             here.push(strand);
             meeting.set(spot(strand, tip), here);
@@ -586,7 +590,7 @@ export function chains(all: Strand[]): Chain[] {
         const here = meeting.get(spot(from, point)) ?? [];
         const other = here.find((strand) => strand !== from);
         if (here.length !== 2 || !other || used.has(other)) return undefined;
-        return { strand: other, reversed: same(tips(other.line)[1], point) };
+        return { strand: other, reversed: same(tips(other.stretch)[1], point) };
     };
     const out: Chain[] = [];
     for (const start of all) {
@@ -596,7 +600,7 @@ export function chains(all: Strand[]): Chain[] {
         for (;;) {
             const tail = chain.at(-1);
             if (!tail) break;
-            const [first, last] = tips(tail.strand.line);
+            const [first, last] = tips(tail.strand.stretch);
             const more = next(tail.strand, tail.reversed ? first : last);
             if (!more) break;
             used.add(more.strand);
@@ -605,7 +609,7 @@ export function chains(all: Strand[]): Chain[] {
         for (;;) {
             const head = chain[0];
             if (!head) break;
-            const [first, last] = tips(head.strand.line);
+            const [first, last] = tips(head.strand.stretch);
             const more = next(head.strand, head.reversed ? last : first);
             if (!more) break;
             used.add(more.strand);
@@ -623,7 +627,9 @@ function laid(chain: Chain, view: View) {
     const pixels: Pixel[] = [];
     const offsets: number[] = [];
     for (const { strand, reversed } of chain) {
-        const coordinates = reversed ? strand.line.geometry.coordinates.toReversed() : strand.line.geometry.coordinates;
+        const coordinates = reversed
+            ? strand.stretch.geometry.coordinates.toReversed()
+            : strand.stretch.geometry.coordinates;
         for (const [index, point] of coordinates.entries()) {
             // A strand starts where the one before it ended.
             if (index === 0 && points.length > 0) continue;
@@ -804,8 +810,8 @@ export function drawing(
         let reached = 0;
         for (const { strand } of chain) {
             const from = reached;
-            reached += strand.line.geometry.coordinates.length - 1;
-            const riding = strand.line.properties.services.filter((service) => service.kind === kind);
+            reached += strand.stretch.geometry.coordinates.length - 1;
+            const riding = strand.stretch.properties.services.filter((service) => service.kind === kind);
             for (const id of new Set(riding.map((service) => service.id))) {
                 const part = parts.get(id) ?? { kind, pieces: [] };
                 part.pieces.push(own.slice(from, reached + 1));
@@ -899,15 +905,15 @@ function joined(pieces: Pixel[][]): Pixel[][] {
  * metres. A point the file marks `goes_on` never gets one.
  */
 function dots(network: Network, all: Strand[], whole: boolean): { at: Point; kind: Kind; lit: boolean }[] {
-    const drawn = new Map<Line, Strand[]>();
-    for (const strand of all) drawn.set(strand.line, [...(drawn.get(strand.line) ?? []), strand]);
+    const drawn = new Map<Stretch, Strand[]>();
+    for (const strand of all) drawn.set(strand.stretch, [...(drawn.get(strand.stretch) ?? []), strand]);
     const out: { at: Point; kind: Kind; lit: boolean }[] = [];
     for (const end of network.features) {
-        if (isLine(end)) continue;
+        if (isStretch(end)) continue;
         // Where the line went on beyond the drawing, the rails did not end.
         if (end.properties.goes_on === true) continue;
         const at = end.geometry.coordinates;
-        const ending = [...drawn.keys()].filter((line) => tips(line).some((tip) => same(tip, at)));
+        const ending = [...drawn.keys()].filter((stretch) => tips(stretch).some((tip) => same(tip, at)));
         if (whole) {
             if (end.properties.last !== true) continue;
         } else {
@@ -915,10 +921,10 @@ function dots(network: Network, all: Strand[], whole: boolean): { at: Point; kin
             if (!only || ending.length !== 1) continue;
             const passing = drawn
                 .keys()
-                .some((line) => line !== only && offLine(at, line.geometry.coordinates) <= CLEAR);
+                .some((stretch) => stretch !== only && offLine(at, stretch.geometry.coordinates) <= CLEAR);
             if (passing) continue;
         }
-        const here = ending.flatMap((line) => drawn.get(line) ?? []);
+        const here = ending.flatMap((stretch) => drawn.get(stretch) ?? []);
         const [one] = here;
         if (!one) continue;
         out.push({ at, kind: one.kind, lit: here.some((strand) => strand.lit) });
@@ -949,7 +955,7 @@ export function slopeBeside(street: string, point: Point, network: Network, view
     let nearest = Infinity;
     let angle = 0;
     for (const feature of network.features) {
-        if (!isLine(feature) || feature.properties.street !== street) continue;
+        if (!isStretch(feature) || feature.properties.street !== street) continue;
         for (const [from, to] of stretches(feature.geometry.coordinates)) {
             const d = offLine(point, [from, to]);
             if (d < nearest) {

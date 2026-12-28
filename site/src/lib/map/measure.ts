@@ -1,7 +1,7 @@
 // Measures the stretches of street the map file holds, on the ground: how long one is, how far apart two are, the
 // part of the world a page's map of some of them shows, and where that map's street names go.
 import { spelledOut } from '../words.ts';
-import type { Frame, Label, Line, Point } from './types.ts';
+import type { Frame, Label, Stretch, Point } from './types.ts';
 
 // The map of a service shows this much more than the service itself, and never less than this many metres from its
 // middle to an edge, so that one of two blocks still sits in a piece of the network.
@@ -72,20 +72,21 @@ export function between(a: Segment, b: Segment): number {
 }
 
 /** A stretch of street as straight pieces. */
-export function segments(line: Line): Segment[] {
-    const points = line.geometry.coordinates.map((point) => flat(point));
+export function segments(stretch: Stretch): Segment[] {
+    const points = stretch.geometry.coordinates.map((point) => flat(point));
     return points.flatMap((point, index): Segment[] => {
         const next = points[index + 1];
         return next === undefined ? [] : [[point, next]];
     });
 }
 
-export const lengthOf = (line: Line): number => segments(line).reduce((sum, [from, to]) => sum + span(from, to), 0);
+export const lengthOf = (stretch: Stretch): number =>
+    segments(stretch).reduce((sum, [from, to]) => sum + span(from, to), 0);
 
 /** The place halfway along a stretch of street. */
-function middleOf(line: Line): Point | undefined {
-    const points = line.geometry.coordinates;
-    let left = lengthOf(line) / 2;
+function middleOf(stretch: Stretch): Point | undefined {
+    const points = stretch.geometry.coordinates;
+    let left = lengthOf(stretch) / 2;
     for (const [index, point] of points.entries()) {
         const next = points[index + 1];
         if (next === undefined) break;
@@ -99,8 +100,8 @@ function middleOf(line: Line): Point | undefined {
     return points[0];
 }
 /** The part of the world a map of these stretches shows: the stretches, a margin, and a shape that suits a page. */
-export function frameOf(lines: Line[]): Frame | undefined {
-    const points = lines.flatMap((line) => line.geometry.coordinates);
+export function frameOf(stretches: Stretch[]): Frame | undefined {
+    const points = stretches.flatMap((stretch) => stretch.geometry.coordinates);
     if (points.length === 0) return undefined;
     const west = Math.min(...points.map((point) => point[0]));
     const east = Math.max(...points.map((point) => point[0]));
@@ -121,17 +122,20 @@ export function frameOf(lines: Line[]): Frame | undefined {
 }
 
 /** The longest stretch of each street among these, with the place halfway along it, where that is on the map. */
-function namingSpots(lines: Line[], [west, south, east, north]: Frame): { line: Line; at: Point; metres: number }[] {
+function namingSpots(
+    stretches: Stretch[],
+    [west, south, east, north]: Frame,
+): { stretch: Stretch; at: Point; metres: number }[] {
     const lon = (east - west) * EDGE;
     const lat = (north - south) * EDGE;
-    const longest = new Map<string, { line: Line; at: Point; metres: number }>();
-    for (const line of lines) {
-        const at = middleOf(line);
+    const longest = new Map<string, { stretch: Stretch; at: Point; metres: number }>();
+    for (const stretch of stretches) {
+        const at = middleOf(stretch);
         if (at === undefined) continue;
         if (at[0] < west + lon || at[0] > east - lon || at[1] < south + lat || at[1] > north - lat) continue;
-        const metres = lengthOf(line);
-        const held = longest.get(line.properties.street);
-        if (held === undefined || metres > held.metres) longest.set(line.properties.street, { line, at, metres });
+        const metres = lengthOf(stretch);
+        const held = longest.get(stretch.properties.street);
+        if (held === undefined || metres > held.metres) longest.set(stretch.properties.street, { stretch, at, metres });
     }
     return [...longest.values()];
 }
@@ -140,25 +144,25 @@ function namingSpots(lines: Line[], [west, south, east, north]: Frame): { line: 
  * The map's street names: each of the page's own streets, set large along the longest stretch of it among `own`, then
  * the longer of the other streets that carried rails, set smaller where they do not crowd a name already there.
  */
-export function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
+export function labelsOf(own: Stretch[], all: Stretch[], frame: Frame): Label[] {
     // A street that is not the page's own gives way to a town's name: the map component leaves it out where they meet.
-    const lettering = (line: Line, at: Point, size: number): Label => ({
-        text: lettered(line.properties.street),
+    const lettering = (stretch: Stretch, at: Point, size: number): Label => ({
+        text: lettered(stretch.properties.street),
         size,
         style: 'Bold',
         at,
-        beside: line.properties.street,
+        beside: stretch.properties.street,
         halo: true,
         ...(size === LETTERING ? {} : { yields: true }),
     });
     // The ground a name covers, as a straight piece along its street, in metres.
     const metresPerPx = ((frame[2] - frame[0]) * SQUASH * METRES_PER_DEGREE) / DRAWN_WIDE;
-    const covers = (line: Line, at: Point, size: number): Segment => {
-        const points = line.geometry.coordinates;
+    const covers = (stretch: Stretch, at: Point, size: number): Segment => {
+        const points = stretch.geometry.coordinates;
         const [fromX, fromY] = flat(points[0] ?? at);
         const [toX, toY] = flat(points.at(-1) ?? at);
         const length = Math.hypot(toX - fromX, toY - fromY) || 1;
-        const half = (lettered(line.properties.street).length * size * LETTER_WIDE * metresPerPx) / 2;
+        const half = (lettered(stretch.properties.street).length * size * LETTER_WIDE * metresPerPx) / 2;
         const [x, y] = flat(at);
         const along = [((toX - fromX) / length) * half, ((toY - fromY) / length) * half] as const;
         return [
@@ -166,29 +170,29 @@ export function labelsOf(own: Line[], all: Line[], frame: Frame): Label[] {
             [x + along[0], y + along[1]],
         ];
     };
-    const ridden = new Set(own.map((line) => line.properties.street));
+    const ridden = new Set(own.map((stretch) => stretch.properties.street));
     const set: { covered: Segment; label: Label }[] = [];
     /** Sets a name unless it would come too near one already set. */
-    const place = (line: Line, at: Point, size: number, clear: number): boolean => {
-        const covered = covers(line, at, size);
+    const place = (stretch: Stretch, at: Point, size: number, clear: number): boolean => {
+        const covered = covers(stretch, at, size);
         if (set.some((placed) => between(placed.covered, covered) < size * clear * metresPerPx)) return false;
-        set.push({ covered, label: lettering(line, at, size) });
+        set.push({ covered, label: lettering(stretch, at, size) });
         return true;
     };
     // The page's longer streets first, so that a short one gives way where two would run into each other.
-    for (const { line, at } of namingSpots(own, frame).toSorted((a, b) => b.metres - a.metres)) {
-        place(line, at, LETTERING, OWN_CLEAR);
+    for (const { stretch, at } of namingSpots(own, frame).toSorted((a, b) => b.metres - a.metres)) {
+        place(stretch, at, LETTERING, OWN_CLEAR);
     }
     const others = namingSpots(
-        all.filter((line) => !ridden.has(line.properties.street)),
+        all.filter((stretch) => !ridden.has(stretch.properties.street)),
         frame,
     )
         .filter((spot) => spot.metres >= NAMED_FROM)
         .toSorted((a, b) => b.metres - a.metres);
     let named = 0;
-    for (const { line, at } of others) {
+    for (const { stretch, at } of others) {
         if (named === NAMES_AT_MOST) break;
-        if (place(line, at, LETTERING_OTHERS, OTHERS_CLEAR)) named += 1;
+        if (place(stretch, at, LETTERING_OTHERS, OTHERS_CLEAR)) named += 1;
     }
     return set.map((placed) => placed.label);
 }

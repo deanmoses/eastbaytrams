@@ -2,13 +2,13 @@
 // Run with `npm test` in site/.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isLine } from '../map/drawing.ts';
+import { isStretch } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
-import type { Kind, Line, Network, Point, ServiceHere } from '../map/types.ts';
+import type { Kind, Stretch, Network, Point, ServiceHere } from '../map/types.ts';
 import { readMap, readRecords } from '../rail/read-records.ts';
 import { allCalled } from '../rail/records.ts';
 import type { Called } from '../rail/records.ts';
-import { linesNear, told, WALK, within } from './near.ts';
+import { servicesNear, told, WALK, within } from './near.ts';
 
 // About 10 m of longitude and of latitude in the East Bay.
 const EAST = 0.0001137;
@@ -33,7 +33,7 @@ const names: Record<string, Called> = {
 };
 
 /** A street running east from the corner at so many tens of metres north, with these services. */
-const street = (name: string, north: number, services: ServiceHere[], town?: string): Line => ({
+const street = (name: string, north: number, services: ServiceHere[], town?: string): Stretch => ({
     geometry: { type: 'LineString', coordinates: [place(0, north), place(50, north), place(100, north)] },
     properties: {
         street: name,
@@ -57,12 +57,12 @@ const made: Network = {
 const about = (metres: number, wanted: number): boolean => Math.abs(metres - wanted) < 1.5;
 
 test('each line is given once, nearest first, by the stretch that comes nearest', () => {
-    const lines = linesNear(made, place(30, 0), names);
+    const services = servicesNear(made, place(30, 0), names);
     assert.deepEqual(
-        lines.map((line) => `${line.routed ? 'routed ' : ''}${line.id} on ${line.street}`),
+        services.map((service) => `${service.routed ? 'routed ' : ''}${service.id} on ${service.street}`),
         ['routed key-1 on Near St', 'routed key-2 on Far St', 'sp-far on Far St', 'routed key-3 on Hill St'],
     );
-    const [first, second, third, last] = lines;
+    const [first, second, third, last] = services;
     assert.ok(first && second && third && last);
     assert.ok(about(first.metres, 100), `${first.metres} m`);
     assert.ok(about(second.metres, 600), `${second.metres} m`);
@@ -79,24 +79,24 @@ test('each line is given once, nearest first, by the stretch that comes nearest'
 });
 
 test('the nearest place is on the line, straight across from the point', () => {
-    const [first] = linesNear(made, place(30, 0), names);
+    const [first] = servicesNear(made, place(30, 0), names);
     assert.ok(first);
     const [east, north] = place(30, 10);
     assert.ok(Math.abs(first.at[0] - east) < 1e-9 && Math.abs(first.at[1] - north) < 1e-9);
 });
 
 test('a point beyond the end of a line is measured to its end', () => {
-    const [first] = linesNear(made, place(-30, -30), names);
+    const [first] = servicesNear(made, place(-30, -30), names);
     assert.ok(first);
     assert.deepEqual(first.at, place(0, 10));
     assert.ok(about(first.metres, 500), `${first.metres} m`);
 });
 
 test('a walk takes the lines within it, and the nearest alone where none is', () => {
-    const ids = (lines: ReturnType<typeof within>) => lines.map((line) => line.id);
-    assert.deepEqual(ids(within(linesNear(made, place(30, 0), names))), ['key-1', 'key-2', 'sp-far']);
-    assert.deepEqual(ids(within(linesNear(made, place(30, 0), names), 200)), ['key-1']);
-    const far = within(linesNear(made, place(30, -100), names));
+    const ids = (services: ReturnType<typeof within>) => services.map((service) => service.id);
+    assert.deepEqual(ids(within(servicesNear(made, place(30, 0), names))), ['key-1', 'key-2', 'sp-far']);
+    assert.deepEqual(ids(within(servicesNear(made, place(30, 0), names), 200)), ['key-1']);
+    const far = within(servicesNear(made, place(30, -100), names));
     assert.deepEqual(ids(far), ['key-1']);
     assert.ok((far[0]?.metres ?? 0) > WALK);
     assert.deepEqual(within([]), []);
@@ -110,22 +110,22 @@ test('a tram service that is not routed is not told beside a route on the same r
         ],
     };
     assert.deepEqual(
-        told(linesNear(shared, place(30, 0), names)).map((line) => line.id),
+        told(servicesNear(shared, place(30, 0), names)).map((service) => service.id),
         ['key-1', 'sp-shared', 'ot-other'],
     );
 });
 
 test('a service on a stretch by two routings is given once, and is routed if either has a day', () => {
     const twice: Network = { features: [street('Twice St', 10, [stub('key-1', 'tram'), route('key-1')])] };
-    const lines = linesNear(twice, place(30, 0), names);
+    const services = servicesNear(twice, place(30, 0), names);
     assert.deepEqual(
-        lines.map((line) => [line.id, line.routed]),
+        services.map((service) => [service.id, service.routed]),
         [['key-1', true]],
     );
 });
 
 test('a service nothing names is given by its id', () => {
-    const [first] = linesNear(made, place(30, 0), {});
+    const [first] = servicesNear(made, place(30, 0), {});
     assert.equal(first?.name, 'key-1');
     assert.equal(first.number, undefined);
 });
@@ -137,19 +137,19 @@ const called = allCalled(records);
 test('the real file gives every service once, with a place on it and a name', () => {
     const wanted = new Set<string>();
     for (const feature of network.features) {
-        if (!isLine(feature)) continue;
+        if (!isStretch(feature)) continue;
         for (const service of feature.properties.services) wanted.add(service.id);
     }
-    const lines = linesNear(network, [-122.268, 37.87], called);
-    assert.deepEqual(new Set(lines.map((line) => line.id)), wanted);
-    assert.equal(lines.length, wanted.size);
-    for (const [index, line] of lines.entries()) {
-        assert.ok(Number.isFinite(line.metres) && line.metres >= 0, line.id);
-        assert.ok(index === 0 || line.metres >= (lines[index - 1]?.metres ?? 0), 'nearest first');
-        assert.ok(line.name !== '' && line.name !== line.id, `${line.id} has no name`);
+    const services = servicesNear(network, [-122.268, 37.87], called);
+    assert.deepEqual(new Set(services.map((service) => service.id)), wanted);
+    assert.equal(services.length, wanted.size);
+    for (const [index, service] of services.entries()) {
+        assert.ok(Number.isFinite(service.metres) && service.metres >= 0, service.id);
+        assert.ok(index === 0 || service.metres >= (services[index - 1]?.metres ?? 0), 'nearest first');
+        assert.ok(service.name !== '' && service.name !== service.id, `${service.id} has no name`);
     }
     // A numbered route has its number and name from its record, a train its name, and a stub its tracks' names.
-    const of = (id: string) => lines.find((line) => line.id === id);
+    const of = (id: string) => services.find((service) => service.id === id);
     assert.deepEqual([of('key-6')?.number, of('key-6')?.name, of('key-6')?.routed], ['6', 'College', true]);
     assert.deepEqual([of('key-berkeley')?.number, of('key-berkeley')?.name], [undefined, 'Berkeley line']);
     assert.deepEqual([of('ot-16th')?.name, of('ot-16th')?.routed], ['16th Street', false]);
@@ -157,16 +157,16 @@ test('the real file gives every service once, with a place on it and a name', ()
 
 test('a place on a route is no distance from it, and the hills are a long walk from any line', () => {
     const stretch = network.features.find(
-        (feature) => isLine(feature) && feature.properties.services.some((service) => service.id === 'key-6'),
+        (feature) => isStretch(feature) && feature.properties.services.some((service) => service.id === 'key-6'),
     );
-    assert.ok(stretch && isLine(stretch));
+    assert.ok(stretch && isStretch(stretch));
     const on = stretch.geometry.coordinates[0];
     assert.ok(on);
-    const six = linesNear(network, on, called).find((line) => line.id === 'key-6');
+    const six = servicesNear(network, on, called).find((service) => service.id === 'key-6');
     assert.ok(six && six.metres < 0.01);
     assert.equal(six.street, stretch.properties.street);
     // Tilden Park, east of the Berkeley hills.
-    const park = within(linesNear(network, [-122.24, 37.9], called));
+    const park = within(servicesNear(network, [-122.24, 37.9], called));
     assert.equal(park.length, 1);
     assert.ok((park[0]?.metres ?? 0) > WALK);
 });

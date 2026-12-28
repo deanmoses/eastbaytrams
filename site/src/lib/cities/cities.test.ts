@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { isLine, strands } from '../map/drawing.ts';
+import { isStretch, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
 import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
 import { calledOf } from '../rail/records.ts';
@@ -50,15 +50,15 @@ test('every city has lines, streets and a map that lights them by its name', () 
         const lit = strands(network, undefined, city.lit).filter((strand) => strand.lit);
         assert.ok(lit.length > 0, `the map lights nothing in ${city.name}`);
         assert.ok(
-            lit.every((strand) => strand.line.properties.town === city.name),
+            lit.every((strand) => strand.stretch.properties.town === city.name),
             `the map lights a line outside ${city.name}`,
         );
     }
 });
 
 test("every line of the file that lies in a city is on that city's page", () => {
-    const lines = network.features.filter((feature) => isLine(feature));
-    const placed = new Set(lines.flatMap((line) => line.properties.town ?? []));
+    const stretches = network.features.filter((feature) => isStretch(feature));
+    const placed = new Set(stretches.flatMap((stretch) => stretch.properties.town ?? []));
     assert.deepEqual([...placed].toSorted(), pages.map((city) => city.name).toSorted());
 });
 
@@ -117,7 +117,7 @@ test('no source is listed twice on a page', () => {
 
 test('a tram service with no page is named by its tracks, and only where no page covers its street', () => {
     const paged = new Set(services.filter((service) => service.type === 'tram').map((service) => service.id));
-    const lines = network.features.filter((feature) => isLine(feature));
+    const stretches = network.features.filter((feature) => isStretch(feature));
     const unpaged = records.services.filter((service) => service.type === 'tram' && !paged.has(service.id));
     let named = 0;
     for (const city of pages) {
@@ -125,11 +125,11 @@ test('a tram service with no page is named by its tracks, and only where no page
             const service = unpaged.find((each) => calledOf(records, each).name === unlinked.heading);
             assert.ok(service, `${unlinked.heading} is no tram service without a page`);
             assert.equal(unlinked.numbered, false);
-            const alone = lines.some(
-                (line) =>
-                    line.properties.town === city.name &&
-                    line.properties.services.some((use) => use.id === service.id) &&
-                    line.properties.services.every((use) => !paged.has(use.id)),
+            const alone = stretches.some(
+                (stretch) =>
+                    stretch.properties.town === city.name &&
+                    stretch.properties.services.some((use) => use.id === service.id) &&
+                    stretch.properties.services.every((use) => !paged.has(use.id)),
             );
             assert.ok(alone, `a page covers all of ${unlinked.heading} in ${city.name}`);
             named += 1;

@@ -6,7 +6,7 @@ import accepted from '#maps/suspects-accepted.json';
 import water from '#maps/data/water.json';
 import labels from '#maps/labels.json';
 import corners from '#data/legs-accepted.json';
-import { file, lines } from '#lib/map/built.ts';
+import { file, network } from '#lib/map/built.ts';
 import { suspects } from '#lib/map/suspects.ts';
 import type { Fault, Suspect } from '#lib/map/suspects.ts';
 import type { Kind } from '#lib/map/types.ts';
@@ -47,7 +47,7 @@ function reasonOf(suspect: Suspect): string[] {
 }
 
 // North to south, so the numbers run down the map.
-const found = suspects(lines).toSorted((a, b) => b.at[1] - a.at[1]);
+const found = suspects(network).toSorted((a, b) => b.at[1] - a.at[1]);
 
 const shape: Section = {
     id: 'shape',
@@ -95,7 +95,7 @@ const groups: Group[] = where === undefined ? [] : [{ ...where, sections: [...wh
 export const load: PageServerLoad = () => ({
     groups,
     water,
-    network: lines,
+    network,
     frame: labels.frame,
     /** Where each suspect is, in the order of the list. */
     marks: found.map((suspect) => suspect.at),

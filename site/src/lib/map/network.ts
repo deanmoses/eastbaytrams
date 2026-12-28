@@ -2,10 +2,10 @@
 // says what type of service rode each track and whose it was, and holds no kind: the kind, which says how a stretch
 // is drawn, is worked out here. It reads no file itself: built.ts hands it the file, and a test does the same from
 // disk.
-import type { End as EndInFile, NetworkMap, Stretch } from '../../built/schemas/network-map.d.ts';
+import type { End as EndInFile, NetworkMap, Stretch as StretchInFile } from '../../built/schemas/network-map.d.ts';
 import { kindFrom, kindOf } from '../rail/records.ts';
 import type { Service } from '../rail/records.ts';
-import type { End, Kind, Line, Network, Point } from './types.ts';
+import type { End, Kind, Stretch, Network, Point } from './types.ts';
 
 // The kinds of line, in the order a stretch lists them.
 const ORDER: Kind[] = ['tram', 'key', 'sp'];
@@ -41,12 +41,13 @@ function pointOf(point: number[], where: string): Point {
  * kind of.
  */
 export function networkOf(file: NetworkMap, services: Service[]): Network {
-    const isStretch = (feature: Stretch | EndInFile): feature is Stretch => feature.geometry.type === 'LineString';
+    const isStretchInFile = (feature: StretchInFile | EndInFile): feature is StretchInFile =>
+        feature.geometry.type === 'LineString';
     // The kind of every service on the map, and the kinds that rode each track anywhere.
     const kindOfService = new Map<string, Kind>();
     const kindsOnTrack = new Map<string, Set<Kind>>();
     for (const feature of file.features) {
-        if (!isStretch(feature)) continue;
+        if (!isStretchInFile(feature)) continue;
         for (const track of feature.properties.tracks) {
             const kinds = kindsOnTrack.get(track.id) ?? new Set<Kind>();
             for (const { id, type, company } of track.services) {
@@ -69,9 +70,9 @@ export function networkOf(file: NetworkMap, services: Service[]): Network {
         return kind;
     };
 
-    const line = ({ geometry, properties }: Stretch): Line => {
-        const riding = new Map<string, Line['properties']['services'][number]>();
-        const evidence = new Map<string, Line['properties']['evidence'][number]>();
+    const stretch = ({ geometry, properties }: StretchInFile): Stretch => {
+        const riding = new Map<string, Stretch['properties']['services'][number]>();
+        const evidence = new Map<string, Stretch['properties']['evidence'][number]>();
         for (const track of properties.tracks) {
             const kinds: Kind[] = [];
             for (const { id, type, company, when } of track.services) {
@@ -122,7 +123,7 @@ export function networkOf(file: NetworkMap, services: Service[]): Network {
         },
     });
 
-    return { features: file.features.map((feature) => (isStretch(feature) ? line(feature) : end(feature))) };
+    return { features: file.features.map((feature) => (isStretchInFile(feature) ? stretch(feature) : end(feature))) };
 }
 
 /** What a street was called while cars ran on it, as the map file's head gives it, by today's name. */

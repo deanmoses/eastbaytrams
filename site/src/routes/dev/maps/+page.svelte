@@ -5,7 +5,7 @@ The network map component, drawing the old network in several ways. A developmen
 <script lang="ts">
     import { browser } from '$app/env';
     import NetworkMap from '#lib/map/NetworkMap.svelte';
-    import { KINDS, isLine } from '#lib/map/drawing.ts';
+    import { KINDS, isStretch } from '#lib/map/drawing.ts';
     import type { Kind, Selection } from '#lib/map/types.ts';
     import type { PageProps } from './$types';
 
@@ -13,11 +13,11 @@ The network map component, drawing the old network in several ways. A developmen
 
     const kindNames: Record<Kind, string> = { tram: 'Trams', key: 'Key Route trains', sp: 'Southern Pacific trains' };
 
-    const lines = $derived(data.network.features.filter((feature) => isLine(feature)));
-    const shared = $derived(lines.filter((line) => line.properties.kinds.length > 1));
+    const stretches = $derived(data.network.features.filter((feature) => isStretch(feature)));
+    const shared = $derived(stretches.filter((stretch) => stretch.properties.kinds.length > 1));
     // A reader sees a service's number and name. The ids are what the filters take.
     const serviceChoices = $derived(
-        [...new Set(lines.flatMap((line) => line.properties.services.map((service) => service.id)))]
+        [...new Set(stretches.flatMap((stretch) => stretch.properties.services.map((service) => service.id)))]
             .map((id) => {
                 const called = data.called[id];
                 return {
@@ -28,9 +28,11 @@ The network map component, drawing the old network in several ways. A developmen
             .toSorted((a, b) => a.label.localeCompare(b.label, 'en', { numeric: true })),
     );
     const dates = $derived(
-        [...new Set(lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.shows ?? [])))].toSorted(
-            (a, b) => a.localeCompare(b),
-        ),
+        [
+            ...new Set(
+                stretches.flatMap((stretch) => stretch.properties.evidence.flatMap((claim) => claim.shows ?? [])),
+            ),
+        ].toSorted((a, b) => a.localeCompare(b)),
     );
 
     // The controls below work only in the browser.
@@ -52,9 +54,9 @@ The network map component, drawing the old network in several ways. A developmen
     <h1>Network map component</h1>
     <p>A development page. No map here is approved for the live site, and the build leaves this page out.</p>
     <p>
-        Every map is drawn from maps/network/data/network.geojson: {lines.length} stretches of street and
-        {data.network.features.length - lines.length} ends, {shared.length} of the stretches carrying more than one kind of
-        line ({[...new Set(shared.map((line) => line.properties.street))].join(', ')}).
+        Every map is drawn from maps/network/data/network.geojson: {stretches.length} stretches of street and
+        {data.network.features.length - stretches.length} ends, {shared.length} of the stretches carrying more than one kind
+        of line ({[...new Set(shared.map((stretch) => stretch.properties.street))].join(', ')}).
     </p>
 
     <h2>The whole network</h2>
