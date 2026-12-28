@@ -542,13 +542,54 @@
           "id": "ot-san-lorenzo",
           "slug": "san-lorenzo",
           "title": "San Lorenzo",
-          "towns": ["San Leandro"]
+          "towns": ["San Leandro"],
+          "history": [
+            "The branch left the line to Hayward at East 14th Street and ran along what was then called Telegraph Road to San Lorenzo. In 1927, when the Key System Transit Company asked the Railroad Commission for leave to close it, one car worked by one man ran over it every twenty minutes.",
+            "On the last day of 1927 the Oakland Tribune reported from San Lorenzo that the line was gone, and that residents wanted a bus along Telegraph Road in its place."
+          ],
+          "sources": [
+            {
+              "title": "Decisions of the Railroad Commission of the State of California, volume 30",
+              "url": "https://archive.org/details/california-railroad-commission-decisions_30"
+            },
+            {
+              "title": "Oakland Tribune, January 1, 1928",
+              "url": "https://cdnc.ucr.edu/?a=d&d=OT19280101.1.65"
+            }
+          ]
         },
         {
           "id": "sp-webster",
           "slug": "southern-pacific-webster-street",
           "title": "Webster Street",
-          "towns": ["Oakland"]
+          "towns": ["Oakland"],
+          "history": [
+            "The Southern Pacific ran two services along Webster Street and over the Harrison Street bridge to Alameda. One was a train between its station at 14th Street and Franklin Street and the Alameda pier. The San Francisco Call of June 27, 1911 had its new electric service going into effect that morning.",
+            "The other was a tram. In July 1913 the Call reported that from August 1 a crosstown service, stopping at every crossing, would run from the 16th Street station by the 18th Street line to 14th Street and Franklin Street, along Webster Street and over the bridge, and round Alameda by Lincoln Avenue, Encinal Avenue and Eighth Street.",
+            "The Oakland Tribune of December 26, 1923 had both services ending that night. The track on Webster Street stayed, and in June 1926 the Railroad Commission let the Key System share it from 6th Street to 20th Street."
+          ],
+          "sources": [
+            {
+              "title": "San Francisco Call, June 27, 1911",
+              "url": "https://cdnc.ucr.edu/?a=d&d=SFC19110627.2.85.8"
+            },
+            {
+              "title": "San Francisco Call, July 25, 1913",
+              "url": "https://cdnc.ucr.edu/?a=d&d=SFC19130725.2.58"
+            },
+            {
+              "title": "Oakland Tribune, December 26, 1923",
+              "url": "https://cdnc.ucr.edu/?a=d&d=OT19231226.1.13"
+            },
+            {
+              "title": "Decisions of the Railroad Commission of the State of California, volume 24",
+              "url": "https://archive.org/details/california-railroad-commission-decisions_24"
+            },
+            {
+              "title": "Decisions of the Railroad Commission of the State of California, volume 29",
+              "url": "https://archive.org/details/california-railroad-commission-decisions_29"
+            }
+          ]
         },
         {
             "id": "sp-lincoln",
