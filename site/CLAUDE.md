@@ -103,6 +103,7 @@ Dependabot proposes updates every Monday, as pull requests: the packages of `sit
 - **Nothing is proposed in its first 7 days,** apart from a fix for a known vulnerability.
 - **Held where they are:** TypeScript below 6.1, and `@types/node` at the major of `.node-version`.
 - **Not covered:** the Wrangler version in the deploy workflow.
+- **`overrides` in `package.json` hold `domutils` and `katex`** above what `postcss-html` and `markdownlint-cli2` ask for, since the versions those ask for have known vulnerabilities. Dependabot does not raise an override. Drop each once `npm ls` shows its package asked for at a fixed version.
 
 ## Development pages
 
