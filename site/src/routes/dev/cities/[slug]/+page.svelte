@@ -1,6 +1,6 @@
 <!--
 @component
-The page of one city: whether trams ran there and when, its lines lit up on the map of the whole network, the routes
+The page of one city: whether trams ran there and when, its lines lit up on the map of the whole network, the services
 and trains that ran there, its streets that carried rails, its story, what is left to see, the cities next to it and
 its sources. Everything on it comes from data, and a section with no data is left off. A development page for now: the
 build leaves it out. docs/history-pages.md plans it, under "City pages".
@@ -13,9 +13,9 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
-    import type { RouteHere } from '#lib/cities/types.ts';
+    import type { TramHere } from '#lib/cities/types.ts';
     import PickMap from '#lib/map/PickMap.svelte';
-    import { inMiles, wasCalled } from '#lib/routes/routes.ts';
+    import { inMiles, wasCalled } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -25,8 +25,8 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     const ran = { tram: 'Trams', key: 'Key Route trains', sp: 'Southern Pacific trains' };
     /** A length for a table: one too short to show as a tenth of a mile says so. */
     const miles = (metres: number): string => (metres < 80 ? 'under 0.1' : inMiles(metres));
-    const numbered = $derived(city.routes.filter((route) => route.kind === 'route'));
-    const others = $derived(city.routes.filter((route) => route.kind === 'line'));
+    const numbered = $derived(city.trams.filter((tram) => tram.numbered));
+    const others = $derived(city.trams.filter((tram) => !tram.numbered));
     /** The answer to "were there trams here?", in a sentence. */
     const answer = $derived(
         city.metres.tram > 0
@@ -41,7 +41,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     /** The facts at the head of the page. One with nothing to say is left out. */
     const facts: Fact[] = $derived([
         ...events.map((event) => ({ label: event.label, text: event.when, date: event.date })),
-        ...(city.routes.length > 0 ? [{ label: 'Tram lines', text: String(city.routes.length) }] : []),
+        ...(city.trams.length > 0 ? [{ label: 'Tram lines', text: String(city.trams.length) }] : []),
         ...(city.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(city.metres.tram)} miles` }] : []),
         ...(city.metres.train > 0 ? [{ label: 'Train streets', text: `${inMiles(city.metres.train)} miles` }] : []),
         ...(data.systems.length > 0
@@ -66,11 +66,11 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     <meta name="description" content={description} />
 </svelte:head>
 
-{#snippet named(route: RouteHere)}
-    {#if route.slug === undefined}
-        {route.heading}
+{#snippet named(tram: TramHere)}
+    {#if tram.slug === undefined}
+        {tram.heading}
     {:else}
-        <a href={resolve('/dev/routes/[slug]', { slug: route.slug })}>{route.heading}</a>
+        <a href={resolve('/dev/services/[slug]', { slug: tram.slug })}>{tram.heading}</a>
     {/if}
 {/snippet}
 
@@ -115,7 +115,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         </section>
     {/if}
 
-    {#if city.routes.length > 0 || city.trains.length > 0}
+    {#if city.trams.length > 0 || city.trains.length > 0}
         <section>
             <h2>The lines that ran here</h2>
             {#if numbered.length > 0}
@@ -125,12 +125,12 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                         <tr><th scope="col">Route</th><th scope="col">Miles in {city.name}</th></tr>
                     </thead>
                     <tbody>
-                        {#each numbered as route (route.heading)}
+                        {#each numbered as tram (tram.heading)}
                             <tr>
                                 <th scope="row">
-                                    {@render named(route)}
+                                    {@render named(tram)}
                                 </th>
-                                <td>{miles(route.metres)}</td>
+                                <td>{miles(tram.metres)}</td>
                             </tr>
                         {/each}
                     </tbody>
@@ -143,12 +143,12 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                         <tr><th scope="col">Line</th><th scope="col">Miles in {city.name}</th></tr>
                     </thead>
                     <tbody>
-                        {#each others as route (route.heading)}
+                        {#each others as tram (tram.heading)}
                             <tr>
                                 <th scope="row">
-                                    {@render named(route)}
+                                    {@render named(tram)}
                                 </th>
-                                <td>{miles(route.metres)}</td>
+                                <td>{miles(tram.metres)}</td>
                             </tr>
                         {/each}
                     </tbody>
@@ -167,7 +167,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                                     {#if train.slug === undefined}
                                         {train.name}
                                     {:else}
-                                        <a href={resolve('/dev/routes/[slug]', { slug: train.slug })}>{train.name}</a>
+                                        <a href={resolve('/dev/services/[slug]', { slug: train.slug })}>{train.name}</a>
                                     {/if}
                                 </th>
                                 <td>{miles(train.metres)}</td>

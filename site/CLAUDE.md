@@ -16,13 +16,15 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
 - `src/app.html` — the frame every page is set in, with the icons. It names no stylesheet and no font: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
 - **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `src/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
-- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares, the head of a plain page (`PageTitle.svelte`), the ruled list of facts under it (`Facts.svelte`), the figure a map sits in on a page of text (`MapFigure.svelte`), and a note under a table cell's own words (`CellNote.svelte`), which the route and city pages use, though a route's page has no list of facts, a date in words marked up as a `<time>` (`DateInWords.svelte`), the old photographs of a page (`Photographs.svelte`) with what is said under one (`PhotoCaption.svelte`), and the footer.
+- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares, the head of a plain page (`PageTitle.svelte`), the ruled list of facts under it (`Facts.svelte`), the figure a map sits in on a page of text (`MapFigure.svelte`), and a note under a table cell's own words (`CellNote.svelte`), which the service and city pages use, though a service's page has no list of facts, a date in words marked up as a `<time>` (`DateInWords.svelte`), the old photographs of a page (`Photographs.svelte`) with what is said under one (`PhotoCaption.svelte`), and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
-- `src/lib/routes/` — joins the files a route page is made from. "Route pages" below.
+- `src/lib/services/` — joins the files a service's page is made from. "Service pages" below.
+- `src/lib/sources/` — the sources in `data/evidence/sources/`, by id, for every page that cites one.
+- `src/lib/words.ts` — how a page puts the data in words: a street's name spelled out, a date, a length.
 - `src/lib/cities/` — the same for a city page. "City pages" below.
 - `src/lib/systems/` — the same for a system page. "System pages" below.
 - `src/lib/photos/` — picks the old photographs a page shows. "Photographs" below.
-- `src/lib/rail/` — reads the records under `data/rail/` and the claims under `data/evidence/claims/`, for every page that needs a service, a track or a company. "The network map" and "Route pages" below.
+- `src/lib/rail/` — reads the records under `data/rail/` and the claims under `data/evidence/claims/`, for every page that needs a service, a track or a company. "The network map" and "Service pages" below.
 - `src/lib/lookup/` — street lookup's code. "Street lookup" below.
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
 - `src/built/` — `colors.css` and the font files, made by `assets.ts`, below, and the types `schema-types.ts` makes. Git ignores it. Never edit it by hand.
@@ -119,10 +121,10 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 ## The network map
 
-`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". **No map is approved for the live site:** the owner has not approved one, and the route data is a first reading with known gaps, listed in `maps/network/CLAUDE.md`. Ask the owner before putting the component on a page a visitor sees. When a map is approved, take the test for one out of `scripts/check.sh`, which fails today on any built page that holds a map.
+`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". **No map is approved for the live site:** the owner has not approved one, and the network data is a first reading with known gaps, listed in `maps/network/CLAUDE.md`. Ask the owner before putting the component on a page a visitor sees. When a map is approved, take the test for one out of `scripts/check.sh`, which fails today on any built page that holds a map.
 
 - **The site only reads `maps/network/`,** through the `#maps` alias. Never edit it from here.
-- **A new page's map is two calls:** `pageMap(frame)` from `src/lib/routes/map.ts` in its `+page.server.ts`, and `PickMap.svelte` to draw what that returns. The look comes with them, so a page sets none of its own. `/dev/maps` shows the component's other uses.
+- **A new page's map is two calls:** `pageMap(frame)` from `src/lib/map/page-map.ts` in its `+page.server.ts`, and `PickMap.svelte` to draw what that returns. The look comes with them, so a page sets none of its own. `/dev/maps` shows the component's other uses.
 - **It draws at build time,** so the map is in the page's HTML and shows without JavaScript. Keep it so.
 - **The map file holds ids and no names.** `maps/network/data/network.geojson` is built from the records in `data/rail/`, and `data/schemas/network-map.schema.json` is its shape. A service's name, its page and its company's name come from its record, by id: `src/lib/rail/records.ts` works them out. A service with no name and no page is called by the `name` of its tracks. Never make a name up.
 - **Read the records in one place:** `src/lib/rail/built.ts` in a build, and `src/lib/rail/read-records.ts` in a test. Read the network from `src/lib/map/built.ts`, which makes it once, not from the file.
@@ -135,12 +137,12 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 - **The base map and the links cost page weight,** some hundreds of kilobytes a page, which a live page would need brought down.
 - **Nothing tests the SVG the component writes.** Look at `/dev/maps` after a change. A town name's place was set by eye: look at the city pages and the indexes after moving one.
 
-## Route pages
+## Service pages
 
-A page for each old tram line and train line, which `docs/history-pages.md` plans under "Route pages". All are development pages, with an index at `/dev/routes`. **No route page is live:** the owner has not yet approved the layout, and a route page holds a map.
+A page for each old service that has one, a tram or a train, which `docs/history-pages.md` plans under "Service pages". All are development pages, with an index at `/dev/services`. **No service page is live:** the owner has not yet approved the layout, and a service page holds a map.
 
-- **A page holds no fact of its own.** `src/lib/routes/routes.ts` joins it from the records in `data/rail/`, the built map file and `maps/buses/overlaps.json`, on a service's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A service whose record has a `page` gets a page with no change here: look at it after, since a route's map and wording are only as good as its data.
-- **Everything a page says of a service is worked out from the records,** by `toldOf()` in `src/lib/rail/told.ts`: its number, its page's words, its streets in order, its ends and its dates. No file under `site/` reads a list of routes written by hand, and none may again.
+- **A page holds no fact of its own.** `src/lib/services/services.ts` joins it from the records in `data/rail/`, the built map file and `maps/buses/overlaps.json`, on a service's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A service whose record has a `page` gets a page with no change here: look at it after, since a page's map and wording are only as good as its data.
+- **Everything a page says of a service is worked out from the records,** by `toldOf()` in `src/lib/rail/told.ts`: its number, its page's words, its streets in order, its ends and its dates. No file under `site/` reads a list of services written by hand, and none may again.
 - **A page's openings and closings are those of the rails its service rode,** each track's `use` where the map file has the service on it, with the service's own first and last day. So a date on a page changes when a track's `use` does, and one track's date shows on the page of every service that rode it. `src/lib/rail/told.ts` gives the rules in its comments.
 - **The map file gives what the rails rest on, not what shows a service on them.** So a page also cites the sources of its service's runs or stub, from the record: `sourcesOf()` in `src/lib/rail/records.ts`.
 - **A section with no data is left off the page.** Never fill one in.
@@ -153,35 +155,35 @@ A page for each old tram line and train line, which `docs/history-pages.md` plan
 
 ## City pages
 
-A page for each of the 11 cities the old network ran in, which `docs/history-pages.md` plans under "City pages". All are development pages, with an index at `/dev/cities`. **No city page is live,** for the reasons no route page is. `src/lib/cities/` makes them the way the route pages are made, and what "Route pages" above rules holds here too.
+A page for each of the 11 cities the old network ran in, which `docs/history-pages.md` plans under "City pages". All are development pages, with an index at `/dev/cities`. **No city page is live,** for the reasons no service page is. `src/lib/cities/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
 
 - **A city is today's city limits.** A line outside every city, as in Kensington or Ashland, is on no page.
 - **No count of the numbered routes alone is given.** Those are the routes of the 1932 list, which was not the network's peak.
-- **To go live,** a city page needs what a route page does, and a move to its address at the top level, as `/berkeley`, which `docs/history-pages.md` gives.
+- **To go live,** a city page needs what a service page does, and a move to its address at the top level, as `/berkeley`, which `docs/history-pages.md` gives.
 
 ## System pages
 
-A page for each old system, a company's trams or trains with the companies it grew out of, which `docs/history-pages.md` plans under "System pages". All are development pages, with an index at `/dev/systems`. **No system page is live,** for the reasons no route page is. `src/lib/systems/` makes them, and what "Route pages" above rules holds here too.
+A page for each old system, a company's trams or trains with the companies it grew out of, which `docs/history-pages.md` plans under "System pages". All are development pages, with an index at `/dev/systems`. **No system page is live,** for the reasons no service page is. `src/lib/systems/` makes them, and what "Service pages" above rules holds here too.
 
 - **A service belongs to a system by its company's name,** which a system's `companies` in `data/systems.json` name. The name is what the public called the company on the day the service's first operator is known, so a Key System train of 1911 is the `Key Route`'s: `companyOf()` in `src/lib/rail/records.ts`. The build stops at a company no system names.
 - **Rails one company laid and only another's service is known on are that other's line here.** The East Shore and Suburban's Macdonald Avenue is the Key System's route 1 alone, until a service of its own rides those tracks in `data/rail/`.
 - **No page says a company ran a line after it was merged away in 1912.** The years beside a line are the line's own, whoever ran it.
-- **Read the systems from `src/lib/systems/built.ts` in a page's `+page.server.ts`,** not in `src/lib/routes/built.ts` or `src/lib/cities/built.ts`, which it imports.
-- **To go live,** a system page needs what a route page does, and an address, which is not decided: `docs/history-pages.md` says so.
+- **Read the systems from `src/lib/systems/built.ts` in a page's `+page.server.ts`,** not in `src/lib/services/built.ts` or `src/lib/cities/built.ts`, which it imports.
+- **To go live,** a system page needs what a service page does, and an address, which is not decided: `docs/history-pages.md` says so.
 
 ## Photographs
 
-A route's page shows the old photographs taken where it ran, a city's those taken in it, and a system's those that name it. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
+A service's page shows the old photographs taken where it ran, a city's those taken in it, and a system's those that name it. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
 
 - **One leads the page, picked by hand:** the `photo` of the `page` in a service's record, or of the page's entry in `data/cities.json` or `data/systems.json`. The build stops when it names one the page does not show. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
 - **A photograph under a license shows its credit and names the license,** which the license asks for.
 - **The pictures are plain `<img>` elements from `photos.eastbaytrams.org`,** the one exception to the rule that a picture is an `<enhanced:img>`. The content security policy in `vite.config.ts` names that host.
 - **A page writes `<Photographs photos={data.photos} />` and nothing round it.** The block is its own section and draws nothing where there are none.
-- **Not done:** a photograph placed only to an area has no `lines`, so it is on no route's page; one with no town is on no city's; and the map shows none.
+- **Not done:** a photograph placed only to an area has no `lines`, so it is on no service's page; one with no town is on no city's; and the map shows none.
 
 ## Street lookup
 
-"Were there trams near you?", which `docs/history-pages.md` plans under "Street lookup". It is a development page, `/dev/near`, made by `src/lib/lookup/`. **It is not live,** for the reason no route page is: it holds a map.
+"Were there trams near you?", which `docs/history-pages.md` plans under "Street lookup". It is a development page, `/dev/near`, made by `src/lib/lookup/`. **It is not live,** for the reason no service page is: it holds a map.
 
 - **The answer is worked out in the browser.** Never send an address to a geocoding service or to code on a server. The answer's own link does hold what was asked, so opening one sends it to the site's host as a page address.
 - **The page makes no promise of privacy,** such as "What you type stays on your device": none could check it.
@@ -189,12 +191,12 @@ A route's page shows the old photographs taken where it ran, a city's those take
 - **A "no" never says no tram ran there.** It says no line on the map so far, since the map data has known gaps.
 - **The bus operators' credit is owed on this page** before it goes live, since a line's card names today's buses.
 - **Not done:** a street alone gives no answer, two streets that meet twice give the first corner found, a narrow phone squeezes the table, and nothing tests the page itself.
-- **To go live,** the page needs what a route page does, `maps/addresses/**` and `maps/base/**` added to the paths that start the deploy in `.github/workflows/deploy.yml`, and an address, which `docs/history-pages.md` leaves open.
+- **To go live,** the page needs what a service page does, `maps/addresses/**` and `maps/base/**` added to the paths that start the deploy in `.github/workflows/deploy.yml`, and an address, which `docs/history-pages.md` leaves open.
 
 ## Rules
 
 - **Colors.** Never write a color value in a page, a component or CSS. Use a variable from `src/built/colors.css`, or one of the short names `src/style.css` gives them. A new color goes in `style/colors.tokens.json` first.
-- **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026 as the site's only analytics. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under a local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. Add no other analytics. The old photographs are not a third party's: they load from `photos.eastbaytrams.org`, the campaign's own store, on the route pages, which are not live.
+- **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026 as the site's only analytics. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under a local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. Add no other analytics. The old photographs are not a third party's: they load from `photos.eastbaytrams.org`, the campaign's own store, on the service pages, which are not live.
 - **The content security policy** is set in `vite.config.ts`, under `csp`, and SvelteKit writes it into each built page. It allows the site's own scripts, styles, pictures and fonts, pictures from the campaign's photograph store, and nothing from another host but the analytics. `static/_headers` adds the ban on framing. Before a page loads something from elsewhere, widen the policy in the same commit. `npm run preview` serves the built site with the policy in force: a blocked thing shows in the browser's console there.
 - **No contact details.** The domain has no mail service, and the repo is public.
 

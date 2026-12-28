@@ -19,7 +19,7 @@ Roughly in implementation order, at least the first ones.
 
 ### Network map
 
-A Svelte component that draws the old network from the route data. It is not a page of its own. Every page uses it to show its own part, such as a route or a city, lit up within the whole network.
+A Svelte component that draws the old network from the records of it. It is not a page of its own. Every page uses it to show its own part, such as a service or a city, lit up within the whole network.
 
 - **It takes what to light up and what area to frame.**
 - **It reads the geometry file,** described under Architecture: every line already traced to coordinates. It does not trace streets itself.
@@ -28,18 +28,18 @@ A Svelte component that draws the old network from the route data. It is not a p
 - **The same component draws in the browser** for the features that need it, such as street lookup and the year slider.
 - **The whole network with nothing lit up** goes on an existing page, such as the front page or the Key System's page.
 
-### Route pages
+### Service pages
 
-A page for each old streetcar route, with historical photos and generated maps.
+A page for each old service, a tram or a train, with historical photos and generated maps. A service is what a passenger rode, as `docs/domain-model.md` says. "Route" and "line" are a reader's words for one, and stay in headings and copy: the code, the data and the development addresses say "service". The development pages are at `/dev/services`.
 
 - **Every route gets its own page,** even a tiny one.
 - **Include the lettered transbay lines** (A, B, C, E, F, H) as its own clearly marked set. They are more famous than the trams.
 - Include Southern Pacific's red trains.
 - **Which bus runs the same streets now.** "The bus you ride is this tram's ghost".
 - **A page is a route: a service, not a street.** A numbered car ran along many streets, and several routes shared one street: College Avenue carried the 6 and the 31. The owner settled this on 27 December 2026. "Were there trams on College Avenue?" is a street question, which street lookup answers.
-- **The address is the number and the name,** as `/routes/6-college`. The name is the Key System's own name for the service. The number is that of 5 December 1932, the date of the one list of services the route data has.
+- **The address is the number and the name,** as `/routes/6-college`. The folder it sits in is not settled: see "To answer" below. The name is the Key System's own name for the service. The number is that of 5 December 1932, the date of the one list of services the records have.
 - **One page covers the route's whole life.** A renumbering, such as the 31 on Alcatraz becoming the G and then the K, is told on that page. The map on it shows one date.
-- **Every other name redirects to the page,** and the page says each name in its text, since a search engine ranks the text and not the redirect. The route database lists a route's other names with their dates, and the build writes the redirects, the "also known as" line and the alternate names in the structured data from that list. A name that fits two routes, as G does, gets a small page that links to both. Not built yet. Not checked: how the site's Worker serves a redirect.
+- **Every other name redirects to the page,** and the page says each name in its text, since a search engine ranks the text and not the redirect. A service's record lists its other names with their dates, and the build writes the redirects, the "also known as" line and the alternate names in the structured data from that list. A name that fits two routes, as G does, gets a small page that links to both. Not built yet. Not checked: how the site's Worker serves a redirect.
 - **What a page holds,** in order: the heading with the ends, towns, length and closing date; the map with the route lit up in the whole network; every street the route ran along, each with the other routes that shared it; a short history; the buses that run there now; what is not known yet; the routes it met; the pitch for the whole network; and the sources.
 - **A section shows only when its data exists.** Nothing is filled in to cover a gap.
 - **The 23 tram routes of 1932 came first,** and all are built as development pages. The transbay lines and the Southern Pacific's trains followed as their own set, and are built as development pages too.
@@ -49,37 +49,38 @@ A page for each old streetcar route, with historical photos and generated maps.
 - **To answer:** whether a lettered service gets a page of its own once the data has the services, or a redirect to its line's page; and what "Run by" should say of a Key Route train, whose company changed its name four times.
 - **Every tram line gets a page, not only the Key System's routes of 1932.** The owner settled this on 27 December 2026. The 1932 list is one company's services on one day, and a reader has no interest in that day: say it in a page's sources, never in its copy.
 - **A line that no 1932 route ran on gets a page as a line:** a stretch of street with rails, named by its street, as "the Broadway Terrace line". Its address has the name and no number, in the same place as the routes: `/routes/broadway-terrace`. Its page is laid out as a route's, and says which company ran it, since not all were the Key System's.
-- **A line the 1932 routes ran all of gets no page of its own.** It is the same rails under an earlier company, and its dates are told on the route's page. 22 of the 35 tram lines in the track of about 1916 are such lines.
+- **A line the 1932 routes ran all of gets no page of its own.** It is the same rails under an earlier company, and its dates are told on that service's page. 22 of the 35 tram lines in the track of about 1916 are such lines.
 - **Sixteen lines are drawn and had no 1932 route,** and each has a page: Santa Clara Avenue and San Jose Avenue in Alameda, Ashby Avenue, Spruce Street, East 12th Street and 5th Avenue, Broadway Terrace, Shattuck Avenue north of University Avenue, Washington Street, Hopkins Street in Berkeley, the trams on 40th Street, and the East Shore and Suburban's lines in Richmond: 23rd Street, Sixth Street, Ohio Street, Pullman, East Shore Park and Grand Canyon Park.
 - **Four lines are partly under a route,** and get no page: Oakland and Linda avenues, Grand Avenue, West Oakland, and San Pablo Avenue in Richmond. What is left over is a route's end that is not drawn yet.
 - **Three more are known from `docs/research/line-dates.md` and not drawn,** because no source read gives their streets: 90th Avenue, the San Lorenzo branch, and East 8th Street and 5th Avenue. Each gets a page when it is drawn.
 - **The index lists the routes of 1932, then the other tram lines, then the trains,** as three groups, the trains split by company. Its map draws the trains as well as the trams.
 - **A line that came and went before about 1911** may be in neither the data nor the research. "Every tram line" means every one found.
+- **To answer:** the folder of the live addresses. `/routes/` was written when every page was a numbered route, and it now puts a train and a tram with no number under "routes". "Services" is the project's word and not a reader's.
 - **To answer:** when a tram route ended its life as a transbay line, as the 31 did as the K, which page is the canonical one.
-- **To answer:** whether a route's page goes live before its facts are checked in print. The 1932 list comes from one compilation that names no sources.
-- **A route's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/photos.json` lists those the project can publish, each with the lines that ran at its place, and `photos/CLAUDE.md` says where their copies for the web are. `site/CLAUDE.md` says how a page shows them, under "Photographs". The city and system pages show them too. Not built: photographs on the map.
+- **To answer:** whether a service's page goes live before its facts are checked in print. The 1932 list comes from one compilation that names no sources.
+- **A service's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/photos.json` lists those the project can publish, each with the lines that ran at its place, and `photos/CLAUDE.md` says where their copies for the web are. `site/CLAUDE.md` says how a page shows them, under "Photographs". The city and system pages show them too. Not built: photographs on the map.
 
 ### City pages
 
-A page for each city, which answers "were there trams in Berkeley?" and "what happened to them?". It is the page a search lands on, and the route pages are the detail it links to. Built as development pages, at `/dev/cities`.
+A page for each city, which answers "were there trams in Berkeley?" and "what happened to them?". It is the page a search lands on, and the service pages are the detail it links to. Built as development pages, at `/dev/cities`.
 
 - **Eleven cities get a page:** Richmond, San Pablo, El Cerrito, Albany, Berkeley, Emeryville, Oakland, Piedmont, Alameda, San Leandro and Hayward. Kensington, Ashland and Cherryland are not cities, and wait.
 - **The address is the city's name at the top level,** as `/berkeley`. It is the page shared most, and it matches the local names the campaign uses, such as "Berkeley Trams". A later neighborhood page cannot take a city's name.
 - **A city is the ground inside today's city limits,** as the towns of a route already are, and the page says so. The limits of the trams' time were not the same.
 - **The page answers the question first.** The heading and the first paragraph say outright that trams ran there and when they stopped, where a source gives it.
 - **What a page holds,** in order: the heading and the answer, with the first and last tram where sourced, how many tram lines ran there and the miles of street that carried rails; the map with the city framed and its lines lit up in the whole network; the routes that ran there, each linked to its page, and the train lines; the streets that carried rails in the city, with their old names; what is left to see; the neighboring cities; the pitch for the whole network; and the sources.
-- **A section shows only when its data exists,** as on a route page. A city with thin research gets its page with the sections it has, and the gaps fill as research lands.
+- **A section shows only when its data exists,** as on a service page. A city with thin research gets its page with the sections it has, and the gaps fill as research lands.
 - **It shows more than the routes of 1932.** The map and the lists take both layers of the geometry file: the 23 routes of 1932 and the track of about 1916, with the Key Route and Southern Pacific trains. The routes alone would leave San Pablo with no line, Richmond with route 1 only and Alameda without its red trains.
 - **A city's first and last tram are written by hand,** each with its source, in the cities file. They cannot be worked out: a line's dates belong to parts of it told in words, not to stretches of the geometry. Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram.
-- **It is made the way a route page is.** A cities file in `data/`, written by hand, holds each city's address, name, dates and prose. A module in `site/src/lib/`, beside the routes' one and with a test of its own, joins it to the built files. The pages start under `site/src/routes/dev/`, since no map is approved for the live site.
-- **Route pages link to it.** Each town a route page names becomes a link to that city's page, and the city's page links to each of its routes.
+- **It is made the way a service page is.** A cities file in `data/`, written by hand, holds each city's address, name, dates and prose. A module in `site/src/lib/`, beside the services' one and with a test of its own, joins it to the built files. The pages start under `site/src/routes/dev/`, since no map is approved for the live site.
+- **Service pages link to it.** Each town a service page names becomes a link to that city's page, and the city's page links to each of its services.
 - **What is left to see comes from the remnants database,** a file in `data/` in which each remnant names its town. It starts with what `docs/research/tram-towns.md` holds. City pages read it first and the remnants pages later.
 
 It needs these, in order:
 
 1. **City limits in the map data.** `maps/network/fetch.py` fetches today's limits from the Census, and `maps/network/build.py` cuts each line of the geometry file where it crosses a limit and writes on it the town it lies in. Done. That gives a page its frame, lines, streets and length of track.
 2. **The cities file and the remnants file,** `data/cities.json` and `data/remnants.json`, with their description in `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`. Done.
-3. **The join, its test and the development pages:** an index of the cities and a page for each, and the links from the route pages. Done: `site/CLAUDE.md` describes them, under "City pages".
+3. **The join, its test and the development pages:** an index of the cities and a page for each, and the links from the service pages. Done: `site/CLAUDE.md` describes them, under "City pages".
 4. **Research for each city:** its first and last tram, and anything for San Pablo and San Leandro, which have nothing to see yet. Done for the dates: every city has both, in `data/cities.json`, and `docs/research/tram-towns.md` says what each rests on and where it is weak. Nothing to see was found in San Pablo or San Leandro.
 
 ### System pages
@@ -88,14 +89,14 @@ A page for each old system: a company's trams or trains, with the companies it g
 
 - **Three systems have a page:** the Key System, the Southern Pacific's red trains, and Richmond's East Shore and Suburban.
 - **To answer: the address.** The development pages are at `/dev/systems/key-system`, `/dev/systems/southern-pacific` and `/dev/systems/east-shore-and-suburban`. Where they go when live is not decided: under `/systems`, or at the top level as the cities are.
-- **A line belongs to a system by its company,** the `company` the route data gives every route and line. The systems file says which companies each system covers, and every company is in one system, so no line is left without one.
+- **A line belongs to a system by its company,** the company its record gives every service. The systems file says which companies each system covers, and every company is in one system, so no line is left without one.
 - **The Key System's page takes in its forerunners:** the numbered routes, which the data gives to the Key System, and the lines it gives to Oakland Traction and the Key Route, the companies of the 1911 map. So it holds both the trams and the trains that crossed the bay. Not decided: whether those trains, the lettered lines, want a page of their own.
 - **The East Shore and Suburban has its own page,** though it was merged into the Key System's forerunner in 1912 and its lines ran on until 1932 and 1933. Its page says so and links to the Key System's, which links back. The Key System's route 1 ran on its first line, along Macdonald Avenue, so that street is counted on both pages.
 - **No page says a company ran a line after it was merged away in 1912.** The East Shore and Suburban's page tells the later years as those of "the lines the railway had built".
-- **What a page holds,** in order: the heading and what the system was; its dates that have a name, such as its first and last tram, its miles of street, its cities and the system it joined; the map with its lines lit up in the whole network; its lines, each linked to its route page where it has one, as numbered routes, other tram lines and trains; the cities it ran in, each linked to its page; its story, and a table of its dates with the source of each; what is not certain; the pitch for the whole network; and the sources.
-- **A section shows only when its data exists,** as on a route page.
+- **What a page holds,** in order: the heading and what the system was; its dates that have a name, such as its first and last tram, its miles of street, its cities and the system it joined; the map with its lines lit up in the whole network; its lines, each linked to its service page where it has one, as numbered routes, other tram lines and trains; the cities it ran in, each linked to its page; its story, and a table of its dates with the source of each; what is not certain; the pitch for the whole network; and the sources.
+- **A section shows only when its data exists,** as on a service page.
 - **It is made the way a city page is.** A systems file in `data/`, written by hand, holds each system's address, names, companies, dates and prose. A module in `site/src/lib/`, with a test of its own, joins it to the built files. `site/CLAUDE.md` describes them, under "System pages".
-- **Route and city pages do not link to a system's page yet.**
+- **Service and city pages do not link to a system's page yet.**
 - **To answer:** whether the Southern Pacific's page is named for the red trains or for the East Bay Electric Lines, the company's own name for them. No source read says the trains were red: the name is from the title of a book that was not read.
 - **Left off for want of research:** how many cars or riders each system had, its fares, its car houses and shops, and the ferries the trains met. The Southern Pacific's own trams, of 1912 to 1926 or 1930, are told as not certain and are not drawn.
 
@@ -127,7 +128,7 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 
 ## Principles
 
-- **Keep the pitch on the network.** For example, a route's page must not become "bring back the 6", which is the single-line debate the campaign wants to avoid. Every route page shows its route lit up within the whole mesh and links to the network idea.
+- **Keep the pitch on the network.** For example, a service's page must not become "bring back the 6", which is the single-line debate the campaign wants to avoid. Every service page shows its service lit up within the whole mesh and links to the network idea.
 - **The map shows more than trams.** The historic ferries and the Southern Pacific trains go on the map as well.
 - **Street names then and now.** Grove Street is now Martin Luther King Jr. Way. Show the new names and maybe the old.
 - **Every state has its own URL.** Any particular state of a lookup or of the map needs a unique URL so it can be shared and linked to.

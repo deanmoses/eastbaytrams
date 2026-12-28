@@ -24,7 +24,7 @@ What no schema and no check can hold:
 - **Two companies' rails in one street are two tracks, each naming the other in `beside`.** One company's rails are one track, however many services or old lines used them. Where the old data had two companies' lines on one stretch the remake took them for two sets of rails, with no source read for it but on Shattuck Avenue and 40th Street: on Yerba Buena Avenue, and on Telegraph Avenue north of 55th Street, that is a guess.
 - **A day that is a service's goes on the service, not its rails.** The trams on 40th Street stopped in 1931 and the trains ran on over the same track until 1958, so 1931 is on the service `key-40th`. The Webster Street track of the Southern Pacific still holds a train's and a tram's days in words.
 - **A street name in two cities needs `town` on every track that has it,** as `8th St` does, which is three streets. The check asks for it once one track of that name has a town, so give the first one its town when a second city's street of that name gets a track.
-- **A service's `page` is copy, and everything outside it is a fact with a basis.** The site's route pages read it, as "A service's page" below says.
+- **A service's `page` is copy, and everything outside it is a fact with a basis.** The site's service pages read it, as "A service's page" below says.
 - **An end the rails or the cars went on from is marked `goes on`,** on the track or on the run, and a routing that lacks something else says `incomplete`. They were filled from the old data's `goes on at` and `drawn`, which give no source and do not say where to. Some of a track's are only where one old line met the next, so look before trusting one.
 - **A track's `basis` says why rails are held in that street between those ends, and nothing else.** What is not drawn goes in a routing's `incomplete` or an end's `goes on`, what is not known in `docs/research/open-questions.md`, and what a source says in a claim.
 - **A track's id is its first known owner's code, today's street in full as the Census spells it, the city where the track has a `town`, and `north`, `south`, `east` or `west` where one owner has two tracks in one street:** `ot-ashby-ave`, `sp-8th-st-alameda`, `ot-shattuck-ave-south`. The codes are `ot`, `ess`, `key` and `sp`. It never changes once given, and is never a service's id: the check refuses that. The ids of the old lines, which the pages, the photographs and the buses join on, live on as service ids.
@@ -47,11 +47,11 @@ The check and the types:
 
 ## Page content
 
-Four files hold what the website's history pages say that no build can work out, and a service's `page` in `data/rail/services/` holds it for the route pages: `cities.json` for the city pages, `systems.json` for the system pages, `remnants.json` for what is left to see and `photos.json` for the old photographs. All are written by hand, from the research in `docs/research/`.
+Four files hold what the website's history pages say that no build can work out, and a service's `page` in `data/rail/services/` holds it for the service pages: `cities.json` for the city pages, `systems.json` for the system pages, `remnants.json` for what is left to see and `photos.json` for the old photographs. All are written by hand, from the research in `docs/research/`.
 
 ## A service's page
 
-A service's `page`, in its record under `rail/services/`, is what its route page says that no build can work out. A service has a page only when it gets one, and `docs/history-pages.md` says which do: every numbered route, the tram lines that no route of 1932 ran on, and every train line. `site/CLAUDE.md` says how the site reads it, under "Route pages".
+A service's `page`, in its record under `rail/services/`, is what its page on the site says that no build can work out. A service has a page only when it gets one, and `docs/history-pages.md` says which do: every tram with a number, the trams with none that no numbered one ran all of, and every train. `site/CLAUDE.md` says how the site reads it, under "Service pages".
 
 Everything else on the page is worked out: its number and name from the service's `names`, its ends and the order of its streets from its runs, its openings and closings from the `use` of the tracks it rides, the lines from `maps/network/data/network.geojson` and the buses from `maps/buses/overlaps.json`. Do not repeat in `page` what those hold.
 

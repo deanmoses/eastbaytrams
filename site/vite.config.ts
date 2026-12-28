@@ -67,7 +67,7 @@ export default defineConfig({
     resolve: {
         // What the site reads from the rest of the repo and never writes: the map data that maps/network/ builds
         // and commits, the buses that maps/buses/ matches to the old lines, today's streets and landmarks that maps/base/ builds, the address files that maps/addresses/ builds, and the
-        // route pages' content.
+        // service pages' content.
         alias: {
             '#maps': path.resolve('../maps/network'),
             '#buses': path.resolve('../maps/buses'),

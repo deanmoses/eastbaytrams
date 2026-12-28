@@ -21,8 +21,8 @@ export interface Near {
      * from its rails did not.
      */
     routed: boolean;
-    /** A route's number, such as `6`, where it had one. */
-    route?: string;
+    /** Its number, such as `6`, where it had one. */
+    number?: string;
     /** What a reader sees, such as `College` or `Berkeley line`. */
     name: string;
     /** How far the place is from the nearest of the line's rails, in metres. */
@@ -81,7 +81,7 @@ export function linesNear(network: Network, point: Point, called: Record<string,
                 kind,
                 // A service is on a stretch once for each day it is known to have ridden there.
                 routed: services.some((service) => service.id === id && service.when !== undefined),
-                ...(name?.route === undefined ? {} : { route: name.route }),
+                ...(name?.number === undefined ? {} : { number: name.number }),
                 name: name?.name ?? id,
                 ...spot,
                 street,
@@ -102,20 +102,20 @@ export function within(lines: Near[], walk: number = WALK): Near[] {
     return near.length > 0 ? near : lines.slice(0, 1);
 }
 
-// A tram service known only from its rails is on the same rails as a route where both come this near the same
+// A tram service known only from its rails is on the same rails as a routed one where both come this near the same
 // distance off, in metres, on one street.
 const SAME_RAILS = 30;
 
 /**
  * The lines to tell a visitor of, from those found: a tram service that is not routed is left out where a routed one
- * ran on the same rails, since the route's page tells of them. Train lines are no route's, and stay.
+ * ran on the same rails, since that one's page tells of them. A train's rails are its own, so it stays.
  */
 export function told(lines: Near[]): Near[] {
-    const routes = lines.filter((line) => line.routed);
+    const routed = lines.filter((line) => line.routed);
     return lines.filter(
         (line) =>
             line.routed ||
             line.kind !== 'tram' ||
-            routes.every((route) => route.street !== line.street || Math.abs(route.metres - line.metres) > SAME_RAILS),
+            routed.every((other) => other.street !== line.street || Math.abs(other.metres - line.metres) > SAME_RAILS),
     );
 }

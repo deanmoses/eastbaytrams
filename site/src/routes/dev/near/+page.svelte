@@ -20,7 +20,8 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     import PickMap from '#lib/map/PickMap.svelte';
     import { baseIn, isLine } from '#lib/map/drawing.ts';
     import type { Base, Frame, MapData, Point } from '#lib/map/types.ts';
-    import { labelsOf, spelledOut } from '#lib/routes/routes.ts';
+    import { labelsOf } from '#lib/map/measure.ts';
+    import { spelledOut } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -213,7 +214,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     /** A row of the answer: a line with its page, where it has one. */
     const rows = $derived(near.map((line) => ({ line, page: pageOf(line) })));
     const nameOf = (line: Near): string =>
-        pageOf(line)?.heading ?? (line.route === undefined ? line.name : `Route ${line.route}, ${line.name}`);
+        pageOf(line)?.heading ?? (line.number === undefined ? line.name : `Route ${line.number}, ${line.name}`);
 
     /** The part of the world the map shows: round the spot, and as far as the nearest line where that is farther. */
     const frame: Frame | undefined = $derived.by(() => {
@@ -434,7 +435,9 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                             <tr>
                                 <th scope="row">
                                     {#if page}
-                                        <a href={resolve('/dev/routes/[slug]', { slug: page.slug })}>{page.heading}</a>
+                                        <a href={resolve('/dev/services/[slug]', { slug: page.slug })}>
+                                            {page.heading}
+                                        </a>
                                     {:else}
                                         {nameOf(line)}
                                     {/if}

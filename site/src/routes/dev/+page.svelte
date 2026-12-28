@@ -24,9 +24,9 @@ shows. A development page itself: the build leaves it out.
             title: 'History pages',
             pages: [
                 {
-                    href: resolve('/dev/routes'),
-                    name: 'Routes',
-                    shows: 'A page for each old line: the numbered tram routes, the tram lines none of them ran on, and the train lines. Each has its map, streets, dates, buses of today and sources.',
+                    href: resolve('/dev/services'),
+                    name: 'Services',
+                    shows: 'A page for each old service: the numbered trams, the trams with no number and the trains. Each has its map, streets, dates, buses of today and sources.',
                 },
                 {
                     href: resolve('/dev/cities'),

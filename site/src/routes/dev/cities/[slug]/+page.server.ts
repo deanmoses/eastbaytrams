@@ -2,7 +2,7 @@
 import { error } from '@sveltejs/kit';
 import { pages } from '#lib/cities/built.ts';
 import { photographsIn } from '#lib/photos/built.ts';
-import { pageMap } from '#lib/routes/map.ts';
+import { pageMap } from '#lib/map/page-map.ts';
 import { pages as systems } from '#lib/systems/built.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 

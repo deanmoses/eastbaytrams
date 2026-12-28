@@ -8,7 +8,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
-    import { inMiles } from '#lib/routes/routes.ts';
+    import { inMiles } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -60,7 +60,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
                         <th scope="row">
                             <a href={resolve('/dev/cities/[slug]', { slug: city.slug })}>{city.name}</a>
                         </th>
-                        <td>{city.lines}</td>
+                        <td>{city.trams}</td>
                         <td>{inMiles(city.metres.tram)}</td>
                         <td>{ran(city)}</td>
                     </tr>

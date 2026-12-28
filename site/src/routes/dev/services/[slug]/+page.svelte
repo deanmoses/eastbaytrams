@@ -1,9 +1,9 @@
 <!--
 @component
-The page of one old tram route, tram line or train line: where it ran, lit up on the map of the whole network, the
-streets it used, its story, the buses on those streets now, the routes it met and its sources. Everything on it comes from data, and a
+The page of one old service, a tram or a train: where it ran, lit up on the map of the whole network, the
+streets it used, its story, the buses on those streets now, the services it met and its sources. Everything on it comes from data, and a
 section with no data is left off. A development page for now: the build leaves it out. docs/history-pages.md plans
-it, under "Route pages".
+it, under "Service pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -13,81 +13,83 @@ it, under "Route pages".
     import Photographs from '#lib/blocks/Photographs.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
-    import { inMiles, inWords, wasCalled } from '#lib/routes/routes.ts';
-    import { kindOf } from '#lib/routes/sources.ts';
-    import type { BusNow, RouteMet } from '#lib/routes/types.ts';
+    import { inMiles, inWords, wasCalled } from '#lib/words.ts';
+    import { kindOf } from '#lib/sources/sources.ts';
+    import type { BusNow, ServiceMet } from '#lib/services/types.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
-    const route = $derived(data.page);
+    const service = $derived(data.page);
+    /** Whether it is a tram with a number: a reader calls that a route, and any other a line. */
+    const numbered = $derived(service.type === 'tram' && service.number !== undefined);
 
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
     const percent = (share: number): string => `${String(Math.round(share * 100))}%`;
 
-    /** "Route 24" at the head of a sentence, and "This line" for a route with no number. */
-    const named = $derived(/^\d+$/v.test(route.route) ? `Route ${route.route}` : 'This line');
+    /** "Route 24" at the head of a sentence, and "This line" for a service with no number. */
+    const named = $derived(/^\d+$/v.test(service.number ?? '') ? `Route ${service.number ?? ''}` : 'This line');
 
-    /** What the page is about, in a sentence: a numbered route, or a line that had no number. */
-    const thing = $derived(route.kind === 'route' ? 'route' : 'line');
-    const shared = $derived(route.met.filter((other) => other.how === 'shared'));
-    const crossed = $derived(route.met.filter((other) => other.how === 'crossed'));
-    const train = $derived(route.kind === 'train');
-    /** Who the description says ran: a numbered route, a train line by its heading, or a line with no number. */
+    /** What a reader calls the service, in a sentence. */
+    const thing = $derived(numbered ? 'route' : 'line');
+    const shared = $derived(service.met.filter((other) => other.how === 'shared'));
+    const crossed = $derived(service.met.filter((other) => other.how === 'crossed'));
+    const train = $derived(service.type === 'train');
+    /** Who the description says ran: a numbered tram, a train by its heading, or a tram with no number. */
     const subject = $derived.by(() => {
-        if (route.kind === 'route') return `${named} of the Key System`;
-        return train ? `The trains of ${route.heading.replace(/^The/v, 'the')}` : named;
+        if (numbered) return `${named} of the Key System`;
+        return train ? `The trains of ${service.heading.replace(/^The/v, 'the')}` : named;
     });
     const description = $derived(
-        `${subject} ran along ${list.format(route.streets.map((street) => street.name))}` +
-            `${route.towns.length > 0 ? ` in ${list.format(route.towns)}` : ''}. Its map, its streets and the bus there now.`,
+        `${subject} ran along ${list.format(service.streets.map((street) => street.name))}` +
+            `${service.towns.length > 0 ? ` in ${list.format(service.towns)}` : ''}. Its map, its streets and the bus there now.`,
     );
-    /** What the key under the map calls the page's own line. */
+    /** What the key under the map calls the page's own service. */
     const inKey = $derived(train ? 'This line' : named);
 
     /** The years it ran, for the line under the title. The days are in the table lower down, with their sources. */
     const years = $derived.by(() => {
-        const [from, to] = route.span.map((fact) => fact.date.slice(0, 4));
+        const [from, to] = service.span.map((fact) => fact.date.slice(0, 4));
         if (from === undefined) return undefined;
         if (to !== undefined) return `${from} \u{2013} ${to}`;
-        return `${route.span[0]?.label.includes('losed') === true ? 'Until' : 'From'} ${from}`;
+        return `${service.span[0]?.label.includes('losed') === true ? 'Until' : 'From'} ${from}`;
     });
     /** The page's name as the subject of its opening sentence: one with a comma in it closes with another. */
-    const opening = $derived(route.heading.includes(',') ? `${route.heading},` : route.heading);
-    /** Where it ran from and to. A route can branch or be drawn in part, so it may have one end or three. */
+    const opening = $derived(service.heading.includes(',') ? `${service.heading},` : service.heading);
+    /** Where it ran from and to. A service can branch or be drawn in part, so it may have one end or three. */
     const between = $derived.by(() => {
-        if (route.ends.length === 2) return ` between ${list.format(route.ends)}`;
-        return route.ends.length > 0 ? ` to ${list.format(route.ends)}` : '';
+        if (service.ends.length === 2) return ` between ${list.format(service.ends)}`;
+        return service.ends.length > 0 ? ` to ${list.format(service.ends)}` : '';
     });
     /** Only a train's running along streets is drawn: not its piers or its own right of way. */
     const length = $derived(
-        route.metres > 0
-            ? ` for ${inMiles(route.metres)} miles${route.drawn === 'part' || train ? ', as far as it is drawn,' : ''}`
+        service.metres > 0
+            ? ` for ${inMiles(service.metres)} miles${service.drawn === 'part' || train ? ', as far as it is drawn,' : ''}`
             : '',
     );
     /** The company in the middle of a sentence, and the year it is the company of, where the data gives one. */
-    const company = $derived(route.company.replace(/^The /v, 'the ').replace(/, in \d{4}$/v, ''));
-    const companyYear = $derived(/, (?<year>in \d{4})$/v.exec(route.company)?.groups?.['year']);
+    const company = $derived(service.company.replace(/^The /v, 'the ').replace(/, in \d{4}$/v, ''));
+    const companyYear = $derived(/, (?<year>in \d{4})$/v.exec(service.company)?.groups?.['year']);
     /** What follows a town in the opening sentence: a comma, "and", or the full stop. */
     function after(at: number): string {
-        const left = route.towns.length - 1 - at;
+        const left = service.towns.length - 1 - at;
         if (left === 0) return '.';
         if (left > 1) return ', ';
-        return route.towns.length > 2 ? ', and ' : ' and ';
+        return service.towns.length > 2 ? ', and ' : ' and ';
     }
 
     const names = $derived(
         list.format(
-            route.otherNames.map(({ name, from }) => (from === undefined ? name : `${name}, from ${inWords(from)}`)),
+            service.otherNames.map(({ name, from }) => (from === undefined ? name : `${name}, from ${inWords(from)}`)),
         ),
     );
 
-    /** The numbered routes on a street, in words: none of them shared a train's rails. */
-    function sharing(routes: string[]): string {
-        if (routes.length > 0) return `${routes.length > 1 ? 'Routes' : 'Route'} ${list.format(routes)}`;
+    /** The numbered trams on a street, in words: none of them shared a train's rails. */
+    function sharing(numbers: string[]): string {
+        if (numbers.length > 0) return `${numbers.length > 1 ? 'Routes' : 'Route'} ${list.format(numbers)}`;
         return train ? 'None' : 'No other route';
     }
 
-    /** Where a bus runs along the route: "Dwight Way from 7th Street to Shattuck Avenue". */
+    /** Where a bus runs along the service: "Dwight Way from 7th Street to Shattuck Avenue". */
     function along(bus: BusNow): string {
         return list.format(
             bus.stretches.map(({ street, from, to }) =>
@@ -98,24 +100,24 @@ it, under "Route pages".
 </script>
 
 <svelte:head>
-    <title>{route.heading} · East Bay Trams</title>
+    <title>{service.heading} · East Bay Trams</title>
     <meta name="description" content={description} />
 </svelte:head>
 
-{#snippet other(met: RouteMet)}
-    <a href={resolve('/dev/routes/[slug]', { slug: met.slug })}>{met.heading}</a>
+{#snippet other(met: ServiceMet)}
+    <a href={resolve('/dev/services/[slug]', { slug: met.slug })}>{met.heading}</a>
 {/snippet}
 
 <main>
     <PageTitle
-        title={route.heading}
+        title={service.heading}
         under={years}
-        above={{ href: resolve('/dev/routes'), text: 'The tram and train lines' }}
+        above={{ href: resolve('/dev/services'), text: 'The tram and train lines' }}
     >
         <p class="lead">
             {opening} was a {train ? 'train' : 'tram'}
-            {thing} that ran{length}{between}{route.towns.length > 0 ? ' through' : '.'}
-            {#each route.towns as town, at (town)}
+            {thing} that ran{length}{between}{service.towns.length > 0 ? ' through' : '.'}
+            {#each service.towns as town, at (town)}
                 {#if data.cities[town] === undefined}{town}{:else}<a
                         href={resolve('/dev/cities/[slug]', { slug: data.cities[town] })}
                     >
@@ -128,7 +130,7 @@ it, under "Route pages".
                 >
                     {company}
                 </a>{/if}{companyYear === undefined ? '' : ` ${companyYear}`}.
-            {#if route.otherNames.length > 0}Also known as {names}.{/if}
+            {#if service.otherNames.length > 0}Also known as {names}.{/if}
         </p>
     </PageTitle>
 
@@ -137,23 +139,23 @@ it, under "Route pages".
             <PickMap
                 map={data.map}
                 strong
-                lit={route.lit}
+                lit={service.lit}
                 subject={inKey}
-                alt="{route.heading}, lit up on a map of the old tram and train lines around it."
+                alt="{service.heading}, lit up on a map of the old tram and train lines around it."
             />
         </MapFigure>
     {/if}
 
     <Photographs photos={data.photos} />
 
-    {#if route.history.length > 0}
+    {#if service.history.length > 0}
         <section>
             <h2>Its story</h2>
-            {#each route.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+            {#each service.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
         </section>
     {/if}
 
-    {#if route.events.length > 0}
+    {#if service.events.length > 0}
         <section>
             <h2>Opened and closed</h2>
             <table>
@@ -161,13 +163,11 @@ it, under "Route pages".
                     <tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Where</th></tr>
                 </thead>
                 <tbody>
-                    {#each route.events as event (event.what + event.date + event.part)}
+                    {#each service.events as event (event.what + event.date + event.part)}
                         <tr>
                             <th scope="row"><DateInWords date={event.date} words={event.when} /></th>
                             <td>
-                                {event.did}{event.earlier
-                                    ? `, before this ${route.kind === 'route' ? 'route' : 'line'}`
-                                    : ''}
+                                {event.did}{event.earlier ? `, before this ${thing}` : ''}
                             </td>
                             <td>
                                 {event.part.charAt(0).toUpperCase() + event.part.slice(1)}
@@ -182,7 +182,7 @@ it, under "Route pages".
         </section>
     {/if}
 
-    {#if route.streets.length > 0}
+    {#if service.streets.length > 0}
         <section>
             <h2>Along the line</h2>
             <table>
@@ -194,7 +194,7 @@ it, under "Route pages".
                     </tr>
                 </thead>
                 <tbody>
-                    {#each route.streets as street (street.name)}
+                    {#each service.streets as street (street.name)}
                         <tr>
                             <th scope="row">{street.name}</th>
                             <td>{inMiles(street.metres)}</td>
@@ -214,12 +214,12 @@ it, under "Route pages".
         </section>
     {/if}
 
-    {#if route.covered !== undefined}
+    {#if service.covered !== undefined}
         <section>
             <h2>Buses on these streets now</h2>
-            {#if route.buses.length > 0}
+            {#if service.buses.length > 0}
                 <ul class="buses" role="list">
-                    {#each route.buses as bus (bus.route)}
+                    {#each service.buses as bus (bus.route)}
                         <li>
                             <b>{bus.operator} {bus.route}</b>{bus.name === '' || bus.name === bus.route
                                 ? ''
@@ -228,9 +228,9 @@ it, under "Route pages".
                         </li>
                     {/each}
                 </ul>
-                {#if route.covered < 0.995}
+                {#if service.covered < 0.995}
                     <p>
-                        An all-day bus runs along {percent(route.covered)} of the old {thing}. The rest has none.
+                        An all-day bus runs along {percent(service.covered)} of the old {thing}. The rest has none.
                     </p>
                 {:else}
                     <p>An all-day bus runs along the whole of the old {thing}.</p>
@@ -242,14 +242,14 @@ it, under "Route pages".
         </section>
     {/if}
 
-    {#if route.caveat !== undefined}
+    {#if service.caveat !== undefined}
         <section>
             <h2>What is not certain</h2>
-            <p>{route.caveat}</p>
+            <p>{service.caveat}</p>
         </section>
     {/if}
 
-    {#if route.met.length > 0}
+    {#if service.met.length > 0}
         <section>
             <h2>The lines it met</h2>
             {#if shared.length > 0}
@@ -273,14 +273,14 @@ it, under "Route pages".
         <p><a href={resolve('/')}>East Bay Trams</a> is a campaign to bring that network back.</p>
     </section>
 
-    {#if route.sources.length > 0 || route.storySources.length > 0}
+    {#if service.sources.length > 0 || service.storySources.length > 0}
         <section>
             <h2>Sources</h2>
             <ul>
-                {#each route.storySources as source (source.url)}
+                {#each service.storySources as source (source.url)}
                     <li><a href={source.url}>{source.title}</a></li>
                 {/each}
-                {#each route.sources as source (source.url)}
+                {#each service.sources as source (source.url)}
                     <li>
                         <a href={source.url}>{source.title}</a>, {source.creator}{#if source.isPartOf !== undefined}, in {source.isPartOf}{/if}.
                         {kindOf(source)}

@@ -32,7 +32,7 @@ declare module '#data/legs-accepted.json' {
 }
 
 declare module '#buses/overlaps.json' {
-    import type { Overlaps } from '#lib/routes/types.ts';
+    import type { Overlaps } from '#lib/services/types.ts';
 
     const value: Overlaps;
     export default value;

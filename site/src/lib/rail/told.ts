@@ -4,7 +4,7 @@
 // three, and a test does the same from disk through read-records.ts.
 import type { Claim } from '../../built/schemas/claim.d.ts';
 import type { NetworkMap, TrackHere } from '../../built/schemas/network-map.d.ts';
-import { spelledOut } from '../routes/routes.ts';
+import { spelledOut } from '../words.ts';
 import { calledOf, order, plain, spanOf, tracksOf } from './records.ts';
 import type { Records, Service, Track } from './records.ts';
 
@@ -50,7 +50,7 @@ export interface OtherName {
 
 /** What a service's page says that is written for a reader: the `page` of its record, and its other names. */
 interface PageWords {
-    /** The page's address under the route pages' folder. */
+    /** The page's address under the service pages' folder. */
     slug: string;
     /** The service's name, every word spelled out. A line with no name is called by its street or place. */
     title: string;
@@ -333,14 +333,14 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
 
     return records.services.map((service): Told => {
         const called = calledOf(records, service);
-        const whole = called.route === undefined ? 'the whole line' : 'the whole route';
+        const whole = called.number === undefined ? 'the whole line' : 'the whole route';
         const { page } = service;
         const partly = (service.routings ?? []).some(
             (routing) => routing.incomplete !== undefined || routing.runs.some((run) => run['goes on'] !== undefined),
         );
         return {
             id: service.id,
-            ...(called.route === undefined ? {} : { no: called.route }),
+            ...(called.number === undefined ? {} : { no: called.number }),
             name: called.name,
             ...(page === undefined
                 ? {}

@@ -22,7 +22,7 @@ The network map component, drawing the old network in several ways. A developmen
                 const called = data.called[id];
                 return {
                     id,
-                    label: [called?.route, called?.name ?? id].filter((part) => part !== undefined).join(' '),
+                    label: [called?.number, called?.name ?? id].filter((part) => part !== undefined).join(' '),
                 };
             })
             .toSorted((a, b) => a.label.localeCompare(b.label, 'en', { numeric: true })),

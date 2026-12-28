@@ -8,7 +8,7 @@ import { lines } from '#lib/map/built.ts';
 import type { Frame, Label, Picture } from '#lib/map/types.ts';
 import { records } from '#lib/rail/built.ts';
 import { allCalled } from '#lib/rail/records.ts';
-import { townNames } from '#lib/routes/towns.ts';
+import { townNames } from '#lib/map/towns.ts';
 import type { PageServerLoad } from './$types';
 
 /**

@@ -247,7 +247,7 @@ export interface Base {
     landmarks: Landmark[];
 }
 
-/** All that a page's map is drawn from. `pageMap()` in `src/lib/routes/map.ts` makes it. */
+/** All that a page's map is drawn from. `pageMap()` in `src/lib/map/page-map.ts` makes it. */
 export interface MapData {
     network: Network;
     water: Water[];

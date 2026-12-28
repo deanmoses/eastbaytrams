@@ -5,9 +5,10 @@ import { isLine } from '../map/drawing.ts';
 import type { Kind, Line, Network } from '../map/types.ts';
 import { calledOf, companyOf, kindOf, sourcesOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
-import { frameOf, inWords, labelsOf, lengthOf } from '../routes/routes.ts';
+import { frameOf, labelsOf, lengthOf } from '../map/measure.ts';
+import { inWords } from '../words.ts';
 import type { Dated, Told } from '../rail/told.ts';
-import type { RoutePage, Sources } from '../routes/types.ts';
+import type { ServicePage, Sources } from '../services/types.ts';
 import type { SystemCity, SystemContents, SystemLine, SystemPage } from './types.ts';
 
 const PLAIN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/v;
@@ -63,9 +64,9 @@ function yearOf(dates: Dated[] | undefined, which: 'first' | 'last'): string | u
  * Avenue line": under the system's own heading the line is named without it. A service with no page is named as its
  * record names it, or by the tracks it is known from.
  */
-function headingOf(called: string, page: RoutePage | undefined): string {
+function headingOf(called: string, page: ServicePage | undefined): string {
     if (page === undefined) return called;
-    return page.kind === 'train' ? `The ${page.title} line` : page.heading;
+    return page.type === 'train' ? `The ${page.title} line` : page.heading;
 }
 
 /** The system of a service, by its id: what a line's page links to. */
@@ -84,7 +85,7 @@ export function systemPages(
     services: Told[],
     network: Network,
     records: Records,
-    routes: RoutePage[],
+    routes: ServicePage[],
     cities: { name: string; slug: string }[],
     sources: Sources,
 ): SystemPage[] {
@@ -123,12 +124,15 @@ export function systemPages(
         const shown = mine.flatMap((line): SystemLine[] => {
             const page = paged.get(line.id);
             const own = ridden(line.id);
-            const isRoute = page?.kind === 'route';
+            const isRoute = page?.type === 'tram' && page.number !== undefined;
             // The numbered routes that ran on its rails. A train only shared a street with one, on rails of its own.
             const carried =
                 line.kind === 'tram' && !isRoute
                     ? routes.filter(
-                          (route) => route.kind === 'route' && own.some((stretch) => idsOn(stretch).includes(route.id)),
+                          (route) =>
+                              route.type === 'tram' &&
+                              route.number !== undefined &&
+                              own.some((stretch) => idsOn(stretch).includes(route.id)),
                       )
                     : [];
             // A tram service with no page is known only from its rails, and where numbered routes of its own system

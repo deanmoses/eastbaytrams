@@ -5,9 +5,10 @@ import type { OldNames } from '../map/network.ts';
 import type { Kind, Line, Network } from '../map/types.ts';
 import { calledOf, kindOf, sourcesOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
-import { formerNames, frameOf, inWords, labelsOf, lengthOf, spelledOut } from '../routes/routes.ts';
+import { formerNames, inWords, spelledOut } from '../words.ts';
+import { frameOf, labelsOf, lengthOf } from '../map/measure.ts';
 import type { Told } from '../rail/told.ts';
-import type { RoutePage, Sources } from '../routes/types.ts';
+import type { ServicePage, Sources } from '../services/types.ts';
 import type {
     Cited,
     CityContents,
@@ -15,7 +16,7 @@ import type {
     CityEvent,
     CityPage,
     Remnants,
-    RouteHere,
+    TramHere,
     StreetHere,
     Town,
     TrainHere,
@@ -24,7 +25,7 @@ import type {
 const PLAIN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/v;
 
 /** Fails when the files disagree about which cities there are, or two pages or two remnants share a name. */
-function checked(contents: CityContents, remnants: Remnants, towns: Town[], routes: RoutePage[]): void {
+function checked(contents: CityContents, remnants: Remnants, towns: Town[], services: ServicePage[]): void {
     const names = contents.cities.map((city) => city.name);
     const limits = towns.map((town) => town.name);
     if (names.join(', ') !== limits.join(', '))
@@ -43,9 +44,9 @@ function checked(contents: CityContents, remnants: Remnants, towns: Town[], rout
     const lost = remnants.remnants.find((remnant) => !names.includes(remnant.town));
     if (lost !== undefined)
         throw new Error(`data/remnants.json puts ${lost.id} in ${lost.town}, which is no city of data/cities.json.`);
-    const stray = routes.flatMap((route) => route.towns).find((town) => !names.includes(town));
+    const stray = services.flatMap((page) => page.towns).find((town) => !names.includes(town));
     if (stray !== undefined)
-        throw new Error(`A route's page names the town ${stray}, which is no city of data/cities.json.`);
+        throw new Error(`A service's page names the town ${stray}, which is no city of data/cities.json.`);
 }
 
 const total = (lines: Line[]): number => Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0));
@@ -87,7 +88,7 @@ const spot = (point: readonly number[]): string => point.join(',');
 
 /**
  * Every city's page, north to south. `told` is what the records tell of every service, `names` the map file's old
- * street names, and `routes` the route pages, which a city's page links to. It fails when the files disagree about which cities there are.
+ * street names, and `services` the service pages, which a city's page links to. It fails when the files disagree about which cities there are.
  */
 export function cityPages(
     contents: CityContents,
@@ -97,10 +98,10 @@ export function cityPages(
     network: Network,
     names: OldNames,
     records: Records,
-    routes: RoutePage[],
+    services: ServicePage[],
     sources: Sources,
 ): CityPage[] {
-    checked(contents, remnants, towns, routes);
+    checked(contents, remnants, towns, services);
     const stretches = network.features.filter((feature) => isLine(feature));
     // Which cities have a line that ends at each point. A line is cut at a city limit, so two cities share the point
     // where a line runs from one into the other.
@@ -125,25 +126,39 @@ export function cityPages(
         const lines = stretches.filter((line) => line.properties.town === city.name);
         const ids = (line: Line): string[] => [...new Set(line.properties.services.map((use) => use.id))];
         // A train line's page is linked from the trains, below.
-        const here = routes.flatMap((route): RouteHere[] => {
-            if (route.kind === 'train') return [];
-            const ridden = lines.filter((line) => ids(line).includes(route.id));
+        const here = services.flatMap((page): TramHere[] => {
+            if (page.type === 'train') return [];
+            const ridden = lines.filter((line) => ids(line).includes(page.id));
             return ridden.length === 0
                 ? []
-                : [{ slug: route.slug, heading: route.heading, kind: route.kind, metres: total(ridden) }];
+                : [
+                      {
+                          slug: page.slug,
+                          heading: page.heading,
+                          numbered: page.number !== undefined,
+                          metres: total(ridden),
+                      },
+                  ];
         });
         // A tram service with no page is named where it ran here on a street that no tram's page covers. It is
         // known only from its rails, so it is named by them.
-        const paged = new Set(routes.filter((route) => route.kind !== 'train').map((route) => route.id));
-        const unpaged = records.services.flatMap((service): RouteHere[] => {
+        const paged = new Set(services.filter((page) => page.type === 'tram').map((page) => page.id));
+        const unpaged = records.services.flatMap((service): TramHere[] => {
             if (kindOf(service) !== 'tram' || paged.has(service.id)) return [];
             const ridden = lines.filter((line) => ids(line).includes(service.id));
             return ridden.some((line) => ids(line).every((id) => !paged.has(id)))
-                ? [{ slug: undefined, heading: calledOf(records, service).name, kind: 'line', metres: total(ridden) }]
+                ? [
+                      {
+                          slug: undefined,
+                          heading: calledOf(records, service).name,
+                          numbered: false,
+                          metres: total(ridden),
+                      },
+                  ]
                 : [];
         });
-        // The trains, in the order of the route pages, and one with no page last.
-        const order = routes.map((route) => route.id);
+        // The trains, in the order of the service pages, and one with no page last.
+        const order = services.map((page) => page.id);
         const trains = records.services
             .toSorted((a, b) => {
                 const [first, second] = [order.indexOf(a.id), order.indexOf(b.id)];
@@ -153,7 +168,7 @@ export function cityPages(
                 const kind = kindOf(service);
                 const ridden = lines.filter((line) => ids(line).includes(service.id));
                 if (kind === 'tram' || ridden.length === 0) return [];
-                const own = routes.find((route) => route.id === service.id);
+                const own = services.find((page) => page.id === service.id);
                 return [
                     {
                         name: own?.heading ?? calledOf(records, service).name,
@@ -194,11 +209,7 @@ export function cityPages(
             first: eventOf(city.first),
             last: eventOf(city.last),
             history: city.history ?? [],
-            routes: [
-                ...here.filter((route) => route.kind === 'route'),
-                ...here.filter((route) => route.kind === 'line'),
-                ...unpaged,
-            ],
+            trams: [...here.filter((tram) => tram.numbered), ...here.filter((tram) => !tram.numbered), ...unpaged],
             trains,
             streets: streetsOf(city.name, lines, names, firstOf),
             metres: {

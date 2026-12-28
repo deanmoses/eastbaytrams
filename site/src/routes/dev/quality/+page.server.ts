@@ -13,8 +13,8 @@ import type { Kind } from '#lib/map/types.ts';
 import { claims, records } from '#lib/rail/built.ts';
 import { qualityOf } from '#lib/rail/quality.ts';
 import type { Group, Section } from '#lib/rail/quality.ts';
-import { sources } from '#lib/routes/built-sources.ts';
-import { spelledOut } from '#lib/routes/routes.ts';
+import { sources } from '#lib/sources/built.ts';
+import { spelledOut } from '#lib/words.ts';
 import type { PageServerLoad } from './$types';
 
 const FAULTS: Record<Fault, string> = {

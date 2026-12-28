@@ -1,6 +1,6 @@
 # The buses on the old lines
 
-Which of today's bus routes run along the streets of each old tram and train line. `docs/history-pages.md` plans a page for each old route that says which bus runs the same streets now, and asks the route database to record the overlap. `overlaps.json` is that record. The website's route pages read it: `site/CLAUDE.md` says how.
+Which of today's bus routes run along the streets of each old tram and train line. `docs/history-pages.md` plans a page for each old service that says which bus runs the same streets now, and asks for a record of the overlap. `overlaps.json` is that record. The website's service pages read it: `site/CLAUDE.md` says how.
 
 Keep the campaign's argument in mind when using it: the pitch is the whole network, so the data says what runs where today and never argues for bringing back one line.
 

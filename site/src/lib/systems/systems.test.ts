@@ -9,9 +9,9 @@ import { networkOf } from '../map/network.ts';
 import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
 import { companyOf, kindOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
-import { routePages } from '../routes/routes.ts';
-import { readSources } from '../routes/read-sources.ts';
-import type { Overlaps } from '../routes/types.ts';
+import { servicePages } from '../services/services.ts';
+import { readSources } from '../sources/read-sources.ts';
+import type { Overlaps } from '../services/types.ts';
 import { systemOf, systemPages } from './systems.ts';
 import type { SystemContents } from './types.ts';
 
@@ -25,7 +25,7 @@ const records = readRecords();
 const network = networkOf(file, records.services);
 const sources = readSources();
 const told = toldOf(records, file, readClaims());
-const routes = routePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
+const routes = servicePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
 const cities = cityPages(
     read('data/cities.json') as CityContents,
     read('data/remnants.json') as Remnants,
@@ -122,7 +122,7 @@ test('the map lights every line of a system, and no line that is not its own', (
 
 test("a line is linked where it has a page, and a tram service with none is left off where its own system's routes ran on its rails", () => {
     const paged = new Map(routes.map((route) => [route.id, route.slug]));
-    const numbered = routes.filter((route) => route.kind === 'route');
+    const numbered = routes.filter((route) => route.type === 'tram' && route.number !== undefined);
     for (const system of pages) {
         for (const line of system.lines) {
             assert.equal(line.slug, paged.get(line.id), line.id);

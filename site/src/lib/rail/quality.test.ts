@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { NetworkMap } from '../../built/schemas/network-map.d.ts';
-import { readSources } from '../routes/read-sources.ts';
+import { readSources } from '../sources/read-sources.ts';
 import { qualityOf } from './quality.ts';
 import type { Group } from './quality.ts';
 import { readClaims, readMap, readRecords } from './read-records.ts';

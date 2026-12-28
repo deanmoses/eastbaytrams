@@ -14,7 +14,7 @@ docs/history-pages.md plans it, under "System pages".
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
-    import { inMiles } from '#lib/routes/routes.ts';
+    import { inMiles } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -122,7 +122,9 @@ docs/history-pages.md plans it, under "System pages".
                                     {#if line.slug === undefined}
                                         {line.heading}
                                     {:else}
-                                        <a href={resolve('/dev/routes/[slug]', { slug: line.slug })}>{line.heading}</a>
+                                        <a href={resolve('/dev/services/[slug]', { slug: line.slug })}>
+                                            {line.heading}
+                                        </a>
                                     {/if}
                                 </th>
                                 <td>{miles(line.metres)}</td>
@@ -134,7 +136,7 @@ docs/history-pages.md plans it, under "System pages".
                                             Its rails later carried
                                             {#each line.told as route, index (route.slug)}
                                                 {#if index > 0}{index === line.told.length - 1 ? ' and ' : ', '}{/if}
-                                                <a href={resolve('/dev/routes/[slug]', { slug: route.slug })}>
+                                                <a href={resolve('/dev/services/[slug]', { slug: route.slug })}>
                                                     {route.heading}
                                                 </a>{/each}.
                                         </CellNote>

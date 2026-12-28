@@ -1,4 +1,4 @@
-// The route pages' test: what they are made from still joins, and one route comes out as it should.
+// The service pages' test: what they are made from still joins, and one service comes out as it should.
 // Run with `npm test` in site/.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,12 +8,13 @@ import { networkOf } from '../map/network.ts';
 import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
 import { calledOf, companyOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
-import { inMiles, inWords, routePages, spelledOut, wasCalled } from './routes.ts';
-import { readSources } from './read-sources.ts';
+import { inMiles, inWords, spelledOut, wasCalled } from '../words.ts';
+import { servicePages } from './services.ts';
+import { readSources } from '../sources/read-sources.ts';
 import type { Overlaps } from './types.ts';
 
 const repo = new URL('../../../../', import.meta.url);
-/** A file of the repo. src/lib/routes/types.ts says which file has which type. */
+/** A file of the repo. src/lib/services/types.ts says which file has which type. */
 const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, repo), 'utf8'));
 
 const file = readMap();
@@ -23,10 +24,11 @@ const network = networkOf(file, records.services);
 const overlaps = read('maps/buses/overlaps.json') as Overlaps;
 const sources = readSources();
 
-const pages = routePages(told, network, file.names ?? {}, records, overlaps, sources);
-const page = (route: string) => {
-    const found = pages.find((candidate) => candidate.route === route);
-    assert.ok(found, `no page for route ${route}`);
+const pages = servicePages(told, network, file.names ?? {}, records, overlaps, sources);
+/** The page of the tram with a number. */
+const page = (number: string) => {
+    const found = pages.find((candidate) => candidate.number === number);
+    assert.ok(found, `no page for number ${number}`);
     return found;
 };
 
@@ -43,31 +45,28 @@ test('every service whose record has a page has one, and no other does', () => {
     );
 });
 
-test('every service with a number has one page as a route, at an address of its own', () => {
+test('every service with a number has one page, at an address of its own', () => {
     assert.deepEqual(
-        pages
-            .filter((candidate) => candidate.kind === 'route')
-            .map((candidate) => candidate.route)
-            .toSorted(),
-        records.services.flatMap((service) => calledOf(records, service).route ?? []).toSorted(),
+        pages.flatMap((candidate) => candidate.number ?? []).toSorted(),
+        records.services.flatMap((service) => calledOf(records, service).number ?? []).toSorted(),
     );
     assert.equal(new Set(pages.map((candidate) => candidate.slug)).size, pages.length);
     // Two pages at one address stop the build.
     const [first, second] = told.flatMap((service) => (service.page === undefined ? [] : [service.page]));
     assert.ok(first !== undefined && second !== undefined);
     const twice = told.map((service) => (service.page === second ? { ...service, page: first } : service));
-    assert.throws(() => routePages(twice, network, {}, records, overlaps, sources), /the address/v);
+    assert.throws(() => servicePages(twice, network, {}, records, overlaps, sources), /the address/v);
 });
 
-test('every route is drawn and has a map, but for the ones known not to be', () => {
-    const empty = pages.filter((candidate) => candidate.frame === undefined).map((candidate) => candidate.route);
+test('every service with a page is drawn and has a map, but for the ones known not to be', () => {
+    const empty = pages.filter((candidate) => candidate.frame === undefined).map((candidate) => candidate.id);
     assert.deepEqual(empty, NOT_DRAWN);
     for (const candidate of pages.filter((each) => each.frame !== undefined)) {
-        assert.ok(candidate.metres > 0, candidate.route);
-        assert.ok(candidate.streets.length > 0, candidate.route);
-        assert.ok(candidate.labels.length > 0, candidate.route);
-        assert.ok(candidate.buses.length <= 4, candidate.route);
-        assert.ok(candidate.sources.length > 0, candidate.route);
+        assert.ok(candidate.metres > 0, candidate.id);
+        assert.ok(candidate.streets.length > 0, candidate.id);
+        assert.ok(candidate.labels.length > 0, candidate.id);
+        assert.ok(candidate.buses.length <= 4, candidate.id);
+        assert.ok(candidate.sources.length > 0, candidate.id);
     }
 });
 
@@ -80,20 +79,20 @@ test('every street a run of a service with a page rides is a street it is drawn 
     }
 });
 
-test('every drawn route has its buses worked out', () => {
+test('every drawn service has its buses worked out', () => {
     for (const candidate of pages.filter((each) => each.frame !== undefined)) {
-        assert.notEqual(candidate.covered, undefined, candidate.route);
+        assert.notEqual(candidate.covered, undefined, candidate.id);
     }
 });
 
-test('a map holds the whole route, with room round it', () => {
+test('a map holds the whole service, with room round it', () => {
     for (const candidate of pages) {
         if (candidate.frame === undefined) continue;
         const [west, south, east, north] = candidate.frame;
         for (const label of candidate.labels) {
-            assert.ok(label.at !== undefined, candidate.route);
+            assert.ok(label.at !== undefined, candidate.id);
             const [longitude, latitude] = label.at;
-            assert.ok(west < longitude && longitude < east && south < latitude && latitude < north, candidate.route);
+            assert.ok(west < longitude && longitude < east && south < latitude && latitude < north, candidate.id);
         }
     }
 });
@@ -116,25 +115,25 @@ test('route 24 comes out as the records, the map and the timetable have it', () 
     );
     // About 4.6 km: a kilometre of 6th Street and the rest on Dwight Way.
     assert.ok(dwight.metres > 4400 && dwight.metres < 4800, String(dwight.metres));
-    // It shared rails with no other route, and met the routes on the streets it crossed and ended at.
+    // It shared rails with no other service, and met those on the streets it crossed and ended at.
     assert.ok(dwight.met.every((other) => other.how === 'crossed'));
     for (const other of ['1', '4', '5', '6']) {
         assert.ok(
-            dwight.met.some((each) => each.route === other),
-            `route ${other}`,
+            dwight.met.some((each) => each.number === other),
+            `number ${other}`,
         );
     }
-    assert.ok(dwight.met.every((each) => each.route !== '18'));
+    assert.ok(dwight.met.every((each) => each.number !== '18'));
     assert.deepEqual(
         dwight.buses.map((bus) => bus.route),
         ['36'],
     );
 });
 
-test('a route that shared a street says so', () => {
+test('a service that shared a street says so', () => {
     const college = page('6').streets.find((street) => street.name === 'College Avenue');
     assert.equal(college?.shared.includes('31'), true);
-    assert.ok(page('6').met.some((other) => other.route === '31' && other.how === 'shared'));
+    assert.ok(page('6').met.some((other) => other.number === '31' && other.how === 'shared'));
 });
 
 test('a street name is spelled out, and a place is left as it is', () => {
@@ -153,14 +152,14 @@ test('a date and a length are put in words', () => {
     assert.equal(inMiles(4616), '2.9');
 });
 
-test('the map lights up every drawn route by the id its page gives', () => {
+test('the map lights up every drawn service by the id its page gives', () => {
     for (const candidate of pages.filter((each) => each.frame !== undefined)) {
         const lit = strands(network, undefined, candidate.lit).filter((strand) => strand.lit);
         assert.ok(lit.length > 0, candidate.id);
         // A tram's page lights trams alone, and a train's the one company's trains.
         const kinds = new Set(lit.map((strand) => strand.kind));
         assert.equal(kinds.size, 1, candidate.id);
-        assert.equal(kinds.has('tram'), candidate.kind !== 'train', candidate.id);
+        assert.equal(kinds.has('tram'), candidate.type === 'tram', candidate.id);
     }
 });
 
@@ -169,7 +168,7 @@ test('a date the source does not give outright says so', () => {
     assert.equal(cemetery?.when, 'after October 11, 1937');
 });
 
-test('a street tells its old name, in the towns of the route where those are known', () => {
+test('a street tells its old name, in the towns of the service where those are known', () => {
     const grove = page('6').streets.find((street) => street.name === 'Martin Luther King Jr Way');
     assert.equal(
         grove?.formerly.some((old) => old.name === 'Grove Street'),
@@ -179,11 +178,11 @@ test('a street tells its old name, in the towns of the route where those are kno
 
 test('every date names a source the page can cite', () => {
     for (const candidate of pages) {
-        for (const event of candidate.events) assert.notEqual(event.cited, undefined, candidate.route);
+        for (const event of candidate.events) assert.notEqual(event.cited, undefined, candidate.id);
     }
 });
 
-test('what ran is told only for a route that ever ran anything but electric cars', () => {
+test('what ran is told only for a service that ever ran anything but electric cars', () => {
     assert.deepEqual(
         page('27').events.map((event) => event.did),
         ['Opened as a horse line', 'Became a cable line', 'Became an electric line', 'Closed'],
@@ -211,25 +210,26 @@ test('the head of a page tells the first opening and the last closing', () => {
     assert.deepEqual(page('25').span[0], { label: 'Opened', when: '1887', date: '1887' });
 });
 
-test('a route drawn in part says so in words for a visitor', () => {
+test('a service drawn in part says so in words for a visitor', () => {
     // A train's page says of every train that only its running along streets is drawn, so a train that goes on
     // past an end need not say so again.
-    for (const candidate of pages.filter((each) => each.kind !== 'train')) {
-        if (candidate.drawn === 'part') assert.ok((candidate.caveat ?? '') !== '', candidate.route);
+    for (const candidate of pages.filter((each) => each.type === 'tram')) {
+        if (candidate.drawn === 'part') assert.ok((candidate.caveat ?? '') !== '', candidate.id);
     }
     assert.equal(pages.find((each) => each.id === 'sp-seventh')?.drawn, 'part');
     assert.equal(page('24').caveat, undefined);
 });
 
-test('an old street name of a town the route did not reach is left out', () => {
+test('an old street name of a town the service did not reach is left out', () => {
     const names = page('16').streets.flatMap((street) => street.formerly.map((old) => old.name));
     assert.ok(names.includes('East 14th Street'));
     assert.ok(names.every((name) => !name.startsWith('Hayward Avenue')));
 });
 
-test('a tram service that no route of 1932 ran on has a page of its own', () => {
+test('a tram service with no number has a page of its own', () => {
     const terrace = pages.find((candidate) => candidate.id === 'ot-broadway-terrace');
-    assert.equal(terrace?.kind, 'line');
+    assert.deepEqual([terrace?.type, terrace?.number], ['tram', undefined]);
+    assert.ok(terrace);
     assert.equal(terrace.heading, 'The Broadway Terrace line');
     assert.equal(terrace.slug, 'broadway-terrace');
     assert.equal(terrace.company, 'Oakland Traction, in 1911');
@@ -240,7 +240,7 @@ test('a tram service that no route of 1932 ran on has a page of its own', () => 
         terrace.span.map((fact) => fact.when),
         ['1907', 'January 29, 1928'],
     );
-    // No route ran along it, so no street of it is shared.
+    // No numbered service ran along it, so no street of it is shared.
     assert.ok(terrace.streets.some((street) => street.name === 'Broadway Terrace' && street.shared.length === 0));
     // A grouping of streets that was only a way to read a map is no service, and has none.
     assert.equal(
@@ -249,10 +249,10 @@ test('a tram service that no route of 1932 ran on has a page of its own', () => 
     );
 });
 
-test('a tram line with no number and a route that ran on part of it name each other', () => {
+test('a tram with no number and a numbered one that ran on part of it name each other', () => {
     const washington = pages.find((candidate) => candidate.id === 'ot-washington');
     assert.equal(
-        washington?.met.some((other) => other.route === '3' && other.how === 'shared'),
+        washington?.met.some((other) => other.number === '3' && other.how === 'shared'),
         true,
     );
     assert.ok(page('3').met.some((other) => other.slug === 'washington-street' && other.how === 'shared'));
@@ -273,7 +273,7 @@ test('every train service has a page of its own, named with its company', () => 
     assert.ok(trains.length > 0);
     assert.deepEqual(
         pages
-            .filter((candidate) => candidate.kind === 'train')
+            .filter((candidate) => candidate.type === 'train')
             .map((candidate) => candidate.id)
             .toSorted(),
         trains.map((service) => service.id).toSorted(),
@@ -293,11 +293,11 @@ test('every train service has a page of its own, named with its company', () => 
 });
 
 test('a page cites what shows its service on its streets, though the rails rest on another source', () => {
-    // No track of route 18 rests on the list of 1932, and the route itself is read from it.
+    // No track of route 18 rests on the list of 1932, and the service itself is read from it.
     assert.ok(page('18').sources.some((source) => source.id === 'tundria-1932'));
 });
 
-test('a train line comes out as the files have it', () => {
+test('a train service comes out as the files have it', () => {
     const berkeley = pages.find((candidate) => candidate.id === 'key-berkeley');
     assert.equal(berkeley?.heading, 'The Key Route\u{2019}s Berkeley line');
     assert.equal(berkeley.slug, 'key-route-berkeley');
@@ -319,25 +319,25 @@ test('a train line comes out as the files have it', () => {
         shattuck.events.map((event) => event.did),
         ['Opened as a steam line', 'Became an electric line', 'Closed'],
     );
-    // An end the line only carries on from is no end of it.
+    // An end the service only carries on from is no end of it.
     assert.deepEqual(pages.find((candidate) => candidate.id === 'sp-seventh')?.ends, []);
 });
 
-test('a tram route and a train line on one street name each other', () => {
+test('a tram and a train on one street name each other', () => {
     const train = pages.find((candidate) => candidate.id === 'sp-shattuck');
     assert.equal(
-        train?.met.some((other) => other.route === '4' && other.how === 'shared' && !other.train),
+        train?.met.some((other) => other.number === '4' && other.how === 'shared' && other.type === 'tram'),
         true,
     );
     const met = page('4').met.find((other) => other.slug === 'southern-pacific-shattuck-avenue');
-    assert.deepEqual([met?.how, met?.train], ['shared', true]);
-    // The trains come after every tram route and line.
+    assert.deepEqual([met?.how, met?.type], ['shared', 'train']);
+    // The trains come after every tram.
     const order = page('4')
         .met.filter((other) => other.how === 'shared')
-        .map((other) => other.train);
+        .map((other) => other.type);
     assert.deepEqual(
         order,
-        order.toSorted((a, b) => Number(a) - Number(b)),
+        order.toSorted((a, b) => Number(a === 'train') - Number(b === 'train')),
     );
 });
 

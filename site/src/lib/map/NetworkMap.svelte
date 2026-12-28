@@ -3,7 +3,7 @@
 The old network, drawn as SVG from the built map file, maps/network/data/network.geojson. It draws the same at
 build time, so the map is in the page's HTML and shows without JavaScript, and in the browser.
 
-It does not trace streets and holds no route data: a page hands it the network and the water, says what area to
+It does not trace streets and holds no data of the network: a page hands it the network and the water, says what area to
 frame and, if it wants, which lines to draw and which of those to light up. Where a street carried more than one
 kind of line, they are drawn side by side. Lettering is text in the Northbrae web font, which the page's
 stylesheet loads. Colors are the campaign's, by their CSS variables.
@@ -80,7 +80,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
          * strength over them, drawn in from one end where the reader allows motion.
          */
         solo?: string | undefined;
-        /** The lit lines are the page's subject, as one route on its own page: they are drawn heavier. */
+        /** The lit lines are the page's subject, as one service on its own page: they are drawn heavier. */
         strong?: boolean;
         /** The id of a linked line the reader has picked: it keeps its highlight and is drawn in at full strength. */
         picked?: string | undefined;
@@ -314,7 +314,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
             {/key}
         {/if}
 
-        <!-- A wide, unseen line along each linked route takes the pointer, over everything but the lettering. -->
+        <!-- A wide, unseen line along each linked service takes the pointer, over everything but the lettering. -->
         {#each linked as link (link.id)}
             <a
                 href={link.href}

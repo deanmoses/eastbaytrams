@@ -96,14 +96,14 @@ test('every lead a service\u{2019}s record picks is a photograph of that service
         service.page?.photo === undefined ? [] : [{ id: service.id, photo: service.page.photo }],
     );
     assert.ok(picked.length > 0);
-    for (const route of picked) {
+    for (const page of picked) {
         // The kind alone: the page's own check, with the service's dates and companies, runs in the build.
-        const kind = route.id.startsWith('sp-') || ['key-berkeley', 'key-piedmont'].includes(route.id);
+        const kind = page.id.startsWith('sp-') || ['key-berkeley', 'key-piedmont'].includes(page.id);
         const companies = ['key-system', 'oakland-traction', 'east-shore-and-suburban', 'southern-pacific'];
-        const service = { ...tram(route.id), type: kind ? 'train' : 'tram', companies };
-        const [lead, ...rest] = photosOf(file, service, route.photo);
-        assert.equal(lead?.id, route.photo);
-        assert.ok(rest.every((photo) => photo.id !== route.photo));
+        const service = { ...tram(page.id), type: kind ? 'train' : 'tram', companies };
+        const [lead, ...rest] = photosOf(file, service, page.photo);
+        assert.equal(lead?.id, page.photo);
+        assert.ok(rest.every((photo) => photo.id !== page.photo));
     }
 });
 

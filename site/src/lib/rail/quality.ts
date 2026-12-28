@@ -5,7 +5,7 @@
 // What no record can hold, such as a line nobody has found, is in docs/research/open-questions.md and
 // docs/research/missing-lines.md.
 import type { NetworkMap } from '../../built/schemas/network-map.d.ts';
-import { inMiles, inWords, spelledOut } from '../routes/routes.ts';
+import { inMiles, inWords, spelledOut } from '../words.ts';
 import { calledOf, companyOf, plain, tracksOf } from './records.ts';
 import type { Company, Records, Service, Track } from './records.ts';
 import type { Claim } from './told.ts';
@@ -13,7 +13,7 @@ import type { Claim } from './told.ts';
 /** Something named in words a reader knows, with where to read more of it. */
 export interface Named {
     text: string;
-    /** A service's page, by its address under the route pages' folder. */
+    /** A service's page, by its address under the service pages' folder. */
     slug?: string;
     /** A page of another site: where a claim can be checked. */
     url?: string;
@@ -141,7 +141,7 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
         const rode = tracksOf(one).flatMap((id) => trackOf.get(id) ?? []);
         const name = called.name === '' ? LIST.format([...new Set(rode.map((each) => streetOf(each)))]) : called.name;
         let text = `${name} tram line`;
-        if (called.route !== undefined) text = `Route ${called.route}, ${name}`;
+        if (called.number !== undefined) text = `Route ${called.number}, ${name}`;
         else if (one.type === 'train') {
             // The company as the public called it when the train is first known, as the pages name it.
             const company = one.operators?.[0] === undefined ? '' : `${companyOf(records, one)} `;

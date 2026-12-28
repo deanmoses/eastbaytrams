@@ -107,8 +107,8 @@ export function companyOf(records: Records, service: Service): string {
 
 /** What a reader is to call a service: its number, where it had one, and its name. */
 export interface Called {
-    /** A route's number, such as `6`. */
-    route?: string;
+    /** Its number, such as `6`. */
+    number?: string;
     /** Its name, such as `College` or `Berkeley line`. */
     name: string;
 }
@@ -123,12 +123,12 @@ export function calledOf(records: Records, service: Service): Called {
     const [first] = service.names ?? [];
     const rails = tracksOf(service).flatMap((id) => records.tracks.find((track) => track.id === id)?.name ?? []);
     return {
-        ...(first?.number === undefined ? {} : { route: first.number }),
+        ...(first?.number === undefined ? {} : { number: first.number }),
         name: first?.name ?? service.page?.title ?? LIST.format([...new Set(rails)]),
     };
 }
 
-/** What to call every service, by its id: what a page that runs in the browser names a line by. */
+/** What to call every service, by its id: what a page that runs in the browser names a service by. */
 export function allCalled(records: Records): Record<string, Called> {
     return Object.fromEntries(records.services.map((service) => [service.id, calledOf(records, service)]));
 }

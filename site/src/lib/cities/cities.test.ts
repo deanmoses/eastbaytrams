@@ -7,9 +7,9 @@ import { networkOf } from '../map/network.ts';
 import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
 import { calledOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
-import { routePages } from '../routes/routes.ts';
-import { readSources } from '../routes/read-sources.ts';
-import type { Overlaps } from '../routes/types.ts';
+import { servicePages } from '../services/services.ts';
+import { readSources } from '../sources/read-sources.ts';
+import type { Overlaps } from '../services/types.ts';
 import { cityPages } from './cities.ts';
 import type { CityContents, Remnants, Town } from './types.ts';
 
@@ -25,9 +25,9 @@ const records = readRecords();
 const network = networkOf(file, records.services);
 const sources = readSources();
 const told = toldOf(records, file, readClaims());
-const routes = routePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
+const services = servicePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
 
-const pages = cityPages(contents, remnants, towns, told, network, names, records, routes, sources);
+const pages = cityPages(contents, remnants, towns, told, network, names, records, services, sources);
 const page = (name: string) => {
     const found = pages.find((candidate) => candidate.name === name);
     assert.ok(found, `no page for ${name}`);
@@ -67,18 +67,18 @@ test('Berkeley comes out as the files have it', () => {
     assert.equal(berkeley.slug, 'berkeley');
     assert.equal(berkeley.heading, 'The trams of Berkeley');
     // Route 24 ran in Berkeley alone, so all of it is here.
-    const dwight = routes.find((route) => route.slug === '24-dwight-way');
-    assert.equal(berkeley.routes.find((route) => route.slug === '24-dwight-way')?.metres, dwight?.metres);
+    const dwight = services.find((service) => service.slug === '24-dwight-way');
+    assert.equal(berkeley.trams.find((tram) => tram.slug === '24-dwight-way')?.metres, dwight?.metres);
     assert.ok(berkeley.trains.some((train) => train.kind === 'key'));
     assert.ok(berkeley.trains.some((train) => train.kind === 'sp'));
     // Every train line has a page, and the city links to it and counts it among no tram lines.
     for (const city of pages) {
         for (const train of city.trains) {
-            const own = routes.find((route) => route.slug === train.slug);
-            assert.equal(own?.kind, 'train', `${train.name} in ${city.name}`);
+            const own = services.find((service) => service.slug === train.slug);
+            assert.equal(own?.type, 'train', `${train.name} in ${city.name}`);
             assert.equal(train.name, own.heading);
         }
-        assert.ok(city.routes.every((route) => routes.find((own) => own.slug === route.slug)?.kind !== 'train'));
+        assert.ok(city.trams.every((tram) => services.find((own) => own.slug === tram.slug)?.type !== 'train'));
     }
     assert.ok(berkeley.trains.some((train) => train.slug === 'key-route-berkeley'));
     assert.deepEqual(
@@ -116,15 +116,15 @@ test('no source is listed twice on a page', () => {
 });
 
 test('a tram service with no page is named by its tracks, and only where no page covers its street', () => {
-    const paged = new Set(routes.filter((route) => route.kind !== 'train').map((route) => route.id));
+    const paged = new Set(services.filter((service) => service.type === 'tram').map((service) => service.id));
     const lines = network.features.filter((feature) => isLine(feature));
     const unpaged = records.services.filter((service) => service.type === 'tram' && !paged.has(service.id));
     let named = 0;
     for (const city of pages) {
-        for (const unlinked of city.routes.filter((route) => route.slug === undefined)) {
+        for (const unlinked of city.trams.filter((tram) => tram.slug === undefined)) {
             const service = unpaged.find((each) => calledOf(records, each).name === unlinked.heading);
             assert.ok(service, `${unlinked.heading} is no tram service without a page`);
-            assert.equal(unlinked.kind, 'line');
+            assert.equal(unlinked.numbered, false);
             const alone = lines.some(
                 (line) =>
                     line.properties.town === city.name &&
@@ -137,7 +137,7 @@ test('a tram service with no page is named by its tracks, and only where no page
     }
     // The 16th Street cars in Oakland have no page and no name: they are named by their rails.
     assert.ok(named > 0);
-    const sixteenth = page('Oakland').routes.find((route) => route.heading === '16th Street');
+    const sixteenth = page('Oakland').trams.find((tram) => tram.heading === '16th Street');
     assert.ok(sixteenth !== undefined && sixteenth.slug === undefined && sixteenth.metres > 0);
 });
 

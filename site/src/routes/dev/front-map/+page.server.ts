@@ -3,8 +3,8 @@ import water from '#maps/data/water.json';
 import { baseFor } from '#lib/map/base.ts';
 import type { Frame } from '#lib/map/types.ts';
 import { slugs } from '#lib/cities/built.ts';
-import { cards } from '#lib/routes/built.ts';
-import { townNames } from '#lib/routes/towns.ts';
+import { cards } from '#lib/services/built.ts';
+import { townNames } from '#lib/map/towns.ts';
 import { lines } from '#lib/map/built.ts';
 import type { PageServerLoad } from './$types';
 

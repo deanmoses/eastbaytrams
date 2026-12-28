@@ -5,7 +5,7 @@ page: the build leaves it out.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
-    import RouteShow from '#lib/map/RouteShow.svelte';
+    import ServiceShow from '#lib/map/ServiceShow.svelte';
     import type { Label, MapLink } from '#lib/map/types.ts';
     import type { PageProps } from './$types';
 
@@ -40,7 +40,7 @@ page: the build leaves it out.
         The whole network faint, over today's shore, and one line at a time drawn in with its facts. Every line and
         every town name is a link. The five lines are stand-ins.
     </p>
-    <RouteShow
+    <ServiceShow
         network={data.network}
         water={data.water}
         frame={data.showFrame}

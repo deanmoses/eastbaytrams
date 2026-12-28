@@ -23,9 +23,9 @@ const stub = (id: string, kind: Kind): ServiceHere => ({ id, kind });
 
 /** What the made-up services are called. */
 const names: Record<string, Called> = {
-    'key-1': { route: '1', name: 'Route 1' },
-    'key-2': { route: '2', name: 'Route 2' },
-    'key-3': { route: '3', name: 'Route 3' },
+    'key-1': { number: '1', name: 'Route 1' },
+    'key-2': { number: '2', name: 'Route 2' },
+    'key-3': { number: '3', name: 'Route 3' },
     'sp-far': { name: 'Far line' },
     'sp-shared': { name: 'Shared line' },
     'ot-shared': { name: 'Shared Street' },
@@ -68,13 +68,13 @@ test('each line is given once, nearest first, by the stretch that comes nearest'
     assert.ok(about(second.metres, 600), `${second.metres} m`);
     assert.ok(about(last.metres, 2000), `${last.metres} m`);
     assert.equal(first.town, 'Berkeley');
-    assert.equal(first.route, '1');
+    assert.equal(first.number, '1');
     assert.equal(first.basis, 'read');
     assert.equal(first.name, 'Route 1');
     // A train line has no number, and no evidence of its own kind in this made-up stretch.
     assert.equal(third.kind, 'sp');
     assert.equal(third.name, 'Far line');
-    assert.equal(third.route, undefined);
+    assert.equal(third.number, undefined);
     assert.equal(third.basis, undefined);
 });
 
@@ -127,7 +127,7 @@ test('a service on a stretch by two routings is given once, and is routed if eit
 test('a service nothing names is given by its id', () => {
     const [first] = linesNear(made, place(30, 0), {});
     assert.equal(first?.name, 'key-1');
-    assert.equal(first.route, undefined);
+    assert.equal(first.number, undefined);
 });
 
 const records = readRecords();
@@ -150,8 +150,8 @@ test('the real file gives every service once, with a place on it and a name', ()
     }
     // A numbered route has its number and name from its record, a train its name, and a stub its tracks' names.
     const of = (id: string) => lines.find((line) => line.id === id);
-    assert.deepEqual([of('key-6')?.route, of('key-6')?.name, of('key-6')?.routed], ['6', 'College', true]);
-    assert.deepEqual([of('key-berkeley')?.route, of('key-berkeley')?.name], [undefined, 'Berkeley line']);
+    assert.deepEqual([of('key-6')?.number, of('key-6')?.name, of('key-6')?.routed], ['6', 'College', true]);
+    assert.deepEqual([of('key-berkeley')?.number, of('key-berkeley')?.name], [undefined, 'Berkeley line']);
     assert.deepEqual([of('ot-16th')?.name, of('ot-16th')?.routed], ['16th Street', false]);
 });
 

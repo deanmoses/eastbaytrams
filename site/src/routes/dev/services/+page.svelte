@@ -1,37 +1,37 @@
 <!--
 @component
-The index of the route pages: the map of the old network, and a row for each tram route, tram line and train line
-with a link to its page. The trains are a set of their own, last, split by company. A development page for now: the build leaves it out. docs/history-pages.md plans it, under "Route pages".
+The index of the service pages: the map of the old network, and a row for each service that has a page, with a link
+to it. The trains are a set of their own, last, split by company. A development page for now: the build leaves it out. docs/history-pages.md plans it, under "Service pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
-    import { inMiles } from '#lib/routes/routes.ts';
+    import { inMiles } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
 
-    /** "Richmond to Hayward" for a route through many towns, and the towns themselves for one through a few. */
+    /** "Richmond to Hayward" for a service through many towns, and the towns themselves for one through a few. */
     const through = (towns: string[]): string =>
         towns.length > 3 ? `${towns[0] ?? ''} to ${towns.at(-1) ?? ''}` : towns.join(', ');
-    /** "24 · Dwight Way", and the name alone for a route with no number. */
-    const named = (route: { route: string; title: string }): string =>
-        /^\d+$/v.test(route.route) ? `${route.route} · ${route.title}` : route.title;
-    /** The year the first of the routes opened and the year the last of them closed. */
+    /** "24 · Dwight Way", and the name alone for a service with no number. */
+    const named = (service: { number: string | undefined; title: string }): string =>
+        /^\d+$/v.test(service.number ?? '') ? `${service.number ?? ''} · ${service.title}` : service.title;
+    /** The year the first of the trams opened and the year the last of them closed. */
     const years = $derived.by(() => {
-        const dates = data.routes
-            .filter((route) => route.kind !== 'train')
-            .flatMap((route) => route.span.map(({ date }) => date))
+        const dates = data.services
+            .filter((service) => service.type === 'tram')
+            .flatMap((service) => service.span.map(({ date }) => date))
             .toSorted();
         return [dates[0]?.slice(0, 4) ?? '', dates.at(-1)?.slice(0, 4) ?? ''];
     });
-    type Row = (typeof data.routes)[number];
-    const trains = $derived(data.routes.filter((route) => route.kind === 'train'));
+    type Row = (typeof data.services)[number];
+    const trains = $derived(data.services.filter((service) => service.type === 'train'));
     /** The companies that ran trains, in the order the data has their lines. */
-    const companies = $derived([...new Set(trains.map((route) => route.operator))]);
-    // The numbered routes, then the tram lines that no numbered route ran on, then the trains, a table to a company.
+    const companies = $derived([...new Set(trains.map((service) => service.operator))]);
+    // The numbered trams, then the trams with no number, then the trains, a table to a company.
     const groups = $derived([
         {
             title: 'The numbered routes',
@@ -41,7 +41,9 @@ with a link to its page. The trains are a set of their own, last, split by compa
                     company: '',
                     system: undefined,
                     column: 'Route',
-                    routes: data.routes.filter((route) => route.kind === 'route'),
+                    services: data.services.filter(
+                        (service) => service.type === 'tram' && service.number !== undefined,
+                    ),
                 },
             ],
         },
@@ -53,7 +55,9 @@ with a link to its page. The trains are a set of their own, last, split by compa
                     company: '',
                     system: undefined,
                     column: 'Line',
-                    routes: data.routes.filter((route) => route.kind === 'line'),
+                    services: data.services.filter(
+                        (service) => service.type === 'tram' && service.number === undefined,
+                    ),
                 },
             ],
         },
@@ -64,16 +68,16 @@ with a link to its page. The trains are a set of their own, last, split by compa
                 'the Bay Bridge to San Francisco. Each line is given as far as its track along streets is drawn.',
             tables: companies.map((company) => ({
                 company,
-                system: trains.find((route) => route.operator === company)?.system,
+                system: trains.find((service) => service.operator === company)?.system,
                 column: 'Line',
-                routes: trains.filter((route) => route.operator === company),
+                services: trains.filter((service) => service.operator === company),
             })),
         },
     ]);
-    /** What a row's miles say: a route not drawn to its end, and every train line, has more than is drawn. */
-    const miles = (route: Row): string =>
-        `${inMiles(route.metres)}${route.drawn === 'part' || route.kind === 'train' ? ' or more' : ''}`;
-    /** The years a route ran: "1909 to 1938". */
+    /** What a row's miles say: a service not drawn to its end, and every train, has more than is drawn. */
+    const miles = (service: Row): string =>
+        `${inMiles(service.metres)}${service.drawn === 'part' || service.type === 'train' ? ' or more' : ''}`;
+    /** The years a service ran: "1909 to 1938". */
     const ran = (span: { date: string }[]): string => span.map(({ date }) => date.slice(0, 4)).join(' to ');
 </script>
 
@@ -123,14 +127,16 @@ with a link to its page. The trains are a set of their own, last, split by compa
                         </tr>
                     </thead>
                     <tbody>
-                        {#each table.routes as route (route.slug)}
+                        {#each table.services as service (service.slug)}
                             <tr>
                                 <th scope="row">
-                                    <a href={resolve('/dev/routes/[slug]', { slug: route.slug })}>{named(route)}</a>
+                                    <a href={resolve('/dev/services/[slug]', { slug: service.slug })}>
+                                        {named(service)}
+                                    </a>
                                 </th>
-                                <td>{through(route.towns)}</td>
-                                <td>{miles(route)}</td>
-                                <td>{ran(route.span)}</td>
+                                <td>{through(service.towns)}</td>
+                                <td>{miles(service)}</td>
+                                <td>{ran(service.span)}</td>
                             </tr>
                         {/each}
                     </tbody>

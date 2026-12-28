@@ -4,7 +4,7 @@ A date in words, marked up as a `<time>` so that a search engine or a screen rea
 it is. Words that are not the date itself, such as the "after" of "after October 11, 1937", stay outside the element.
 -->
 <script lang="ts">
-    import { inWords } from '#lib/routes/routes.ts';
+    import { inWords } from '#lib/words.ts';
 
     interface Props {
         /** The date as the data has it: `1938-02-01`, `1911-07` or `1916`. */

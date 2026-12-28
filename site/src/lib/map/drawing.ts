@@ -346,7 +346,7 @@ const CORNERS: Corner[] = ['top-left', 'bottom-left', 'top-right', 'bottom-right
 /**
  * The corner of a frame for a card laid over the map about a service. `box` is the card's width and
  * height as parts of the frame's. A corner is as clear as the line's nearest point is far from the card's box in
- * it. `keep` chooses more lines for the card to keep off where it can, such as a page's own route: the card's own
+ * it. `keep` chooses more lines for the card to keep off where it can, such as a page's own service: the card's own
  * line comes first, and the card covers the others before it covers that.
  */
 export function clearCorner(

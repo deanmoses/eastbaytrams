@@ -1,6 +1,6 @@
 // The index of the system pages: every system, on the map of the whole network. site/CLAUDE.md says more, under
 // "System pages".
-import { pageMap } from '#lib/routes/map.ts';
+import { pageMap } from '#lib/map/page-map.ts';
 import { pages } from '#lib/systems/built.ts';
 import labels from '#maps/labels.json';
 import type { PageServerLoad } from './$types';

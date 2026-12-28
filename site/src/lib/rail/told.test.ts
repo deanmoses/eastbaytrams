@@ -136,13 +136,13 @@ const map = {
     ],
 } satisfies NetworkMap;
 
-const [route, rails] = toldOf(records, map, claims);
+const [hill, rails] = toldOf(records, map, claims);
 
 test('a service is called and paged as its record says', () => {
-    assert.equal(route?.no, '1');
-    assert.equal(route.name, 'Hill');
-    assert.equal(route.page?.slug, '1-hill');
-    assert.deepEqual(route.page.otherNames, [{ name: 'K', from: '1934-11' }]);
+    assert.equal(hill?.no, '1');
+    assert.equal(hill.name, 'Hill');
+    assert.equal(hill.page?.slug, '1-hill');
+    assert.deepEqual(hill.page.otherNames, [{ name: 'K', from: '1934-11' }]);
     assert.ok(rails !== undefined);
     assert.equal(rails.no, undefined);
     assert.equal(rails.name, 'Main Street and Hill Road');
@@ -150,9 +150,9 @@ test('a service is called and paged as its record says', () => {
 });
 
 test('a run tells its streets and its real ends, and a service that goes on is drawn in part', () => {
-    assert.deepEqual(route?.runs, [['Main St', 'Hill Rd']]);
-    assert.deepEqual(route.ends, ['5th St']);
-    assert.equal(route.drawn, 'part');
+    assert.deepEqual(hill?.runs, [['Main St', 'Hill Rd']]);
+    assert.deepEqual(hill.ends, ['5th St']);
+    assert.equal(hill.drawn, 'part');
     // A stub's ends are those only one of its tracks has: Main Street is where its two tracks meet.
     assert.deepEqual(rails?.runs, [['Main St', 'Hill Rd']]);
     assert.deepEqual(rails.ends, ['1st St', '9th St']);
@@ -162,10 +162,10 @@ test('a run tells its streets and its real ends, and a service that goes on is d
 test('a service has the openings and closings of its rails, where it rode them', () => {
     // No horse car ran where the route rode Main Street, so that opening is not the route's. What ran before the
     // electric cars is asked of the whole track, which they opened as one. The rails closed after the route's own
-    // last day, which is no closing of the route. A day of the rails before the route's own first day is marked as
+    // last day, which is no closing of the hill. A day of the rails before the route's own first day is marked as
     // the street's. The siding is told only in words, so it is on the page of a service that rode the whole track
     // and not on the route's, which rode part.
-    assert.deepEqual(route?.opened, [
+    assert.deepEqual(hill?.opened, [
         {
             part: 'Main Street',
             date: '1893-05',
@@ -186,7 +186,7 @@ test('a service has the openings and closings of its rails, where it rode them',
         },
         { part: 'the whole route', date: '1906', when: 'by', source: 'a-paper', url: 'https://example.org/1905' },
     ]);
-    assert.deepEqual(route.closed, [
+    assert.deepEqual(hill.closed, [
         { part: 'the whole route', date: '1940-01-01', source: 'a-paper', url: 'https://example.org/1940' },
     ]);
 });
@@ -222,7 +222,7 @@ test('the real records tell every service, and every date of a service with a pa
             assert.notEqual(dated.source, undefined, `${service.id}, ${dated.date}`);
         }
     }
-    // Route 2's cable cars ran on part of San Pablo Avenue only, so that opening is not of the whole route.
+    // Route 2's cable cars ran on part of San Pablo Avenue only, so that opening is not of the whole hill.
     const cable = told.find((service) => service.id === 'key-2')?.opened.find((opening) => opening.as === 'cable');
     assert.notEqual(cable, undefined);
     assert.notEqual(cable?.part, 'the whole route');

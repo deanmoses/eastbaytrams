@@ -1,6 +1,6 @@
 // Picks the old photographs a page shows from data/photos.json. It reads no file, so a page and the test both hand
 // it the file's contents. site/CLAUDE.md says more, under "Photographs".
-import { inWords } from '../routes/routes.ts';
+import { inWords } from '../words.ts';
 import type { Car, Fleet, Photo, PhotoEntry, PhotoFile, Ran } from './types.ts';
 
 /** Where the copies for the web are served from: the photos-derived bucket, as photos/CLAUDE.md describes. */
