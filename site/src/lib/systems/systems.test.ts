@@ -87,30 +87,30 @@ test('every system has dates, lines, cities, a length and a map', () => {
     }
 });
 
-test('the map lights every line of a system, and says which other systems it lights too', () => {
+test('the map lights every line of a system, and no line that is not its own', () => {
+    const kindOf = new Map(listed.map((line) => [line.id, line.kind]));
     for (const system of pages) {
         const lit = strands(network, undefined, system.lit).filter((strand) => strand.lit);
         const mine = new Set(system.ids);
-        const kindOf = new Map(listed.map((line) => [line.id, line.kind]));
+        /** The kinds of line the system had on a stretch of street. */
+        const kindsOn = (line: (typeof lines)[number]) =>
+            new Set(idsOn(line).flatMap((id) => (mine.has(id) ? (kindOf.get(id) ?? []) : [])));
         for (const line of lines) {
-            const kinds = new Set(idsOn(line).flatMap((id) => (mine.has(id) ? (kindOf.get(id) ?? []) : [])));
-            for (const kind of kinds)
+            for (const kind of kindsOn(line))
                 assert.ok(
                     lit.some((strand) => strand.line === line && strand.kind === kind),
                     `${system.name}'s ${kind} line on ${line.properties.street} is not lit`,
                 );
         }
-        const others = new Set(
-            lit
-                .filter((strand) => idsOn(strand.line).every((id) => !mine.has(id) || kindOf.get(id) !== strand.kind))
-                .flatMap((strand) => idsOn(strand.line).flatMap((id) => systemOf(pages, id)?.name ?? [])),
-        );
-        others.delete(system.name);
-        assert.deepEqual([...others].toSorted(), system.alsoLit.toSorted(), system.name);
+        for (const strand of lit)
+            assert.ok(
+                kindsOn(strand.line).has(strand.kind),
+                `${system.name}'s map lights a ${strand.kind} line on ${strand.line.properties.street} that is not its own`,
+            );
     }
-    // One kind or one set of track lines chooses these two exactly.
-    assert.deepEqual(page('southern-pacific').alsoLit, []);
-    assert.deepEqual(page('east-shore-and-suburban').alsoLit, []);
+    // The East Shore and Suburban's lines that no Key System route ran on are dark on the Key System's map.
+    const key = strands(network, undefined, page('key-system').lit).filter((strand) => strand.lit);
+    assert.ok(key.every((strand) => idsOn(strand.line).some((id) => !id.startsWith('ess-'))));
 });
 
 test("a line is linked where it has a page, and a tram line with none is named only under another system's routes", () => {
@@ -173,7 +173,6 @@ test('the systems come out as the files have them', () => {
     const red = page('southern-pacific');
     assert.equal(red.metres.tram, 0);
     assert.ok(red.lines.every((line) => line.kind === 'sp'));
-    assert.deepEqual(red.lit, { kinds: ['sp'] });
 
     const richmond = page('east-shore-and-suburban');
     assert.equal(richmond.into?.slug, 'key-system');

@@ -115,10 +115,8 @@ export interface SystemPage {
     /** The system it was merged into, and those merged into it. */
     into: SystemLink | undefined;
     tookIn: SystemLink[];
-    /** What the map lights up. */
+    /** What the map lights up: every route and line that is the system's, by id. */
     lit: Selection;
-    /** The other systems whose lines that lights too, by name, where the map's filters cannot tell them apart. */
-    alsoLit: string[];
     /** The part of the world a map of it shows, and nothing where none of its lines is drawn. */
     frame: Frame | undefined;
     /** The street names of that map. */

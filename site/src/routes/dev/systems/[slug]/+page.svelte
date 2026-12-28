@@ -19,7 +19,6 @@ docs/history-pages.md plans it, under "System pages".
     let { data }: PageProps = $props();
     const system = $derived(data.page);
 
-    const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
     /** A length for a table: one too short to show as a tenth of a mile says so. */
     const miles = (metres: number): string => (metres < 80 ? 'under 0.1' : inMiles(metres));
     // The lines in the groups the page lists them in. One with no line is left off.
@@ -31,12 +30,6 @@ docs/history-pages.md plans it, under "System pages".
         ]
             .map((each) => ({ ...each, lines: system.lines.filter((line) => line.group === each.group) }))
             .filter((each) => each.lines.length > 0),
-    );
-    /** What the key cannot say of the map. */
-    const caption = $derived(
-        system.alsoLit.length > 0
-            ? `The tram lines of the ${list.format(system.alsoLit)} are lit too: the map cannot yet tell one company\u{2019}s trams from another\u{2019}s.`
-            : undefined,
     );
     /** The facts at the head of the page. One with nothing to say is left out. */
     const facts: Fact[] = $derived([
@@ -95,7 +88,7 @@ docs/history-pages.md plans it, under "System pages".
     </PageTitle>
 
     {#if data.map}
-        <MapFigure {caption}>
+        <MapFigure>
             <PickMap
                 map={data.map}
                 lit={system.lit}

@@ -1,8 +1,8 @@
 // Joins the files a system page is made from into the facts each page shows. It reads no file itself: built.ts hands
 // it their contents, and systems.test.ts does the same from disk. site/CLAUDE.md says more, under "System pages".
 import type { Cited } from '../cities/types.ts';
-import { isLine, strands } from '../map/drawing.ts';
-import type { Kind, Line, Network, Selection } from '../map/types.ts';
+import { isLine } from '../map/drawing.ts';
+import type { Kind, Line, Network } from '../map/types.ts';
 import { frameOf, inWords, labelsOf, lengthOf } from '../routes/routes.ts';
 import type { ListedRoute, RouteList, RoutePage, Sources } from '../routes/types.ts';
 import type { SystemCity, SystemContents, SystemLine, SystemPage } from './types.ts';
@@ -50,31 +50,6 @@ const idsOn = (line: Line): string[] => [
     ...(line.properties.track_lines ?? []).map((use) => use.id),
 ];
 
-/** One kind of line on one stretch of street, as a name to compare by. */
-const strandName = (line: Line, kind: Kind): string => `${kind} ${line.geometry.coordinates.flat().join(',')}`;
-
-/**
- * What the map is asked to light for a system, and how far that misses. The map's filters choose lines by kind and by
- * track line, and cannot choose "these routes or those track lines". So each filter that could fit is tried against
- * the system's own lines, and the one that lights all of them and the least besides is kept.
- */
-function litFor(network: Network, own: Set<string>, kinds: Kind[], track: string[]): { lit: Selection; extra: Line[] } {
-    // The plainest first: of two that do as well, the first is kept.
-    const tries: Selection[] = [{ kinds }, { track }, { kinds, track }];
-    const scored = tries.map((lit) => {
-        const chosen = strands(network, undefined, lit).filter((strand) => strand.lit);
-        const names = new Set(chosen.map((strand) => strandName(strand.line, strand.kind)));
-        return {
-            lit,
-            missed: [...own].filter((name) => !names.has(name)).length,
-            extra: chosen.filter((strand) => !own.has(strandName(strand.line, strand.kind))).map(({ line }) => line),
-        };
-    });
-    const [best] = scored.toSorted((a, b) => a.missed - b.missed || a.extra.length - b.extra.length);
-    if (best === undefined) throw new Error('No filter was tried for a system.');
-    return best;
-}
-
 /** The year of the earliest or the latest of a line's openings or closings. */
 function yearOf(dates: ListedRoute['opened'], which: 'first' | 'last'): string | undefined {
     const years = (dates ?? []).map((dated) => dated.date.slice(0, 4)).toSorted();
@@ -115,11 +90,6 @@ export function systemPages(
     const paged = new Map(routes.map((route) => [route.id, route]));
     const numbered = new Set(list.routes.lines.map((route) => route.id));
     const kindOf = new Map(listed.map((line) => [line.id, line.kind]));
-    const systemOfId = new Map(
-        contents.systems.flatMap((system) =>
-            listed.filter((line) => system.companies.includes(line.company)).map((line) => [line.id, system.name]),
-        ),
-    );
     const link = (slug: string | undefined) => {
         const found = contents.systems.find((system) => system.slug === slug);
         return found === undefined ? undefined : { slug: found.slug, title: found.title };
@@ -175,17 +145,6 @@ export function systemPages(
             return inside.length === 0 ? [] : [{ name: city.name, slug: city.slug, metres: total(inside) }];
         });
 
-        const own = new Set(lines.flatMap((line) => kindsOn(line).map((kind) => strandName(line, kind))));
-        const { lit, extra } = litFor(
-            network,
-            own,
-            [...new Set(mine.map((line) => line.kind))],
-            list.track.lines.filter((line) => ids.has(line.id)).map((line) => line.id),
-        );
-        const alsoLit = [
-            ...new Set(extra.flatMap((line) => idsOn(line).flatMap((id) => systemOfId.get(id) ?? []))),
-        ].filter((name) => name !== system.name);
-
         const frame = frameOf(lines);
         const read = new Set(lines.flatMap((line) => line.properties.evidence.flatMap((claim) => claim.source ?? [])));
         const cited: Cited[] = [
@@ -232,8 +191,9 @@ export function systemPages(
             tookIn: contents.systems
                 .filter((other) => other.into === system.slug)
                 .map((other) => ({ slug: other.slug, title: other.title })),
-            lit,
-            alsoLit,
+            // The map lights a kind of line on a stretch of street where a route or track line of that kind there has
+            // one of these ids. So a street two systems used, as route 1's in Richmond, is lit for each.
+            lit: { ids: [...ids] },
             frame,
             labels: frame === undefined || frame[2] - frame[0] > NAMED_WITHIN ? [] : labelsOf(lines, stretches, frame),
             // A source cited twice is listed once.
