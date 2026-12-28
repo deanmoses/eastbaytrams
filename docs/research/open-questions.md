@@ -56,6 +56,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Answered, and the data not yet changed:** both. The San Francisco Call of 12 March 1912 describes the line as just built: one track on 20th Street and one on 21st and 22nd streets, from Franklin Street to Market Street, and 18th Street only from Market Street west to the station. `missing-lines.md` has its words, street by street. It is one newspaper's account of the line as built; the question moves to "Settled" when the line is drawn so and agrees with the two maps.
 - **Looked:** the 1927 map; the second reading. The Railroad Commission's volume 5, on 27 December 2026: in 1914 the line ran "from Sixteenth street depot to the Fourteenth and Franklin streets depot" and "parallels the Key Route Twenty-second street line as far as Broadway". It names no street between. The same track carried the Southern Pacific's trams to Alameda until December 1923, which the data does not hold: `missing-lines.md`.
 - **Would settle it:** drawing the line as the Call's words give it and checking that against both maps; today's names for Jones Street and Curtis Street.
+- **Drawn on 27 December 2026,** as the Call's words give it: `sp-18th` has 18th Street only from Wood Street to Market Street, 20th Street from Curtis Street to Franklin Street, and 21st and 22nd streets, with Jones Street taken to be the part of 21st Street east of San Pablo Avenue, which is a guess. It was not checked against the two maps, so the question stays here.
 
 ### What ran on each side of the block in the middle of Shattuck Avenue, south of University Avenue?
 
@@ -112,6 +113,7 @@ Many questions below end at the same few sources, none of which a session can re
     - **East 8th Street and 5th Avenue: one end found.** The Oakland Tribune of 20 February 1931 has the company giving up "the Fifth avenue and East Eighth street line" as far as East 14th Street. The other end is "Franklin" in the OCR, which may be a misreading; the scan was not read.
     - **San Lorenzo: borne out.** The Tribune of 1 January 1928 has Telegraph Road running through San Lorenzo from the Mount Eden road to East 14th Street, which is Hesperian Boulevard's course, and the line gone by then.
 - **Would settle it:** the scan of the Tribune's page 42 of 20 February 1931; Sappers; an Oakland street map of the 1920s that shows car lines.
+- **Drawn on 27 December 2026:** the 90th Avenue line as `ot-90th`, from International Boulevard to MacArthur Boulevard, the upper end inferred; and on `ot-east-12th`, 5th Avenue from East 8th Street to East 18th Street with East 8th Street west to where today's street ends, with the leave of 16 June 1916 and the closing of 9 March 1931. Still open: East 8th Street's west end and the way downtown from it, the 90th Avenue line's exact upper end, and whether the East 12th Street line's run on Foothill Boulevard from 5th Avenue to 14th Avenue is right.
 
 ### The East Shore and Suburban's lines in Richmond
 
@@ -120,6 +122,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the 1911 map, which is too small there; the chronology. On 27 December 2026, the Railroad Commission's printed volumes, which gave in words: the Pullman line's streets, which agree with the data; the Grand Canyon line's streets and the leave to close it of 23 December 1927; that San Pablo Avenue from Richmond's boundary to Potrero Avenue had no cars from October 1916; one track under the Southern Pacific on Macdonald Avenue; and a switch on Standard Avenue, toward Point Richmond. `missing-lines.md` has the words. They did not give: the Ohio Street line's streets, the B Street and Fourth Street lines, the spur to East Shore Park, the way from Standard Avenue to the ferry, or where the 23rd Street line ended. The same day, the Contra Costa Independent of 2 October 1910 at the California Digital Newspaper Collection: the Ohio Street cars left Macdonald Avenue at Sixth Street and went "out Ohio to the Point". That paper is the place to look for the rest; five other searches of it found nothing on the streets, and they are listed under "Sources tried".
 - **A new doubt:** the data and the 1932 list run route 1 along San Pablo Avenue between Potrero Avenue and Macdonald Avenue. The Commission suspended that stretch from 1916 to at least 1931 and the company asked to lift its rails. Either the track was relaid or route 1 went by Potrero Avenue, Carlson Boulevard and 23rd Street.
 - **Would settle it:** Hanson's book of 1961; a Richmond street map of the 1910s that shows car lines; Richmond's ordinances 286 and 287 of 21 January 1913, which name the streets of a franchise; a source for 14th Street's renaming.
+- **Drawn on 27 December 2026:** the Ohio Street line's link to Macdonald Avenue by 6th Street, on `ess-ohio`, and the Commission's words as evidence on the Pullman, Grand Canyon, Sixth Street, Macdonald Avenue and San Pablo Avenue lines. The doubt on San Pablo Avenue is in the notes and caveats of `key-1` and `ess-san-pablo`, and no run was changed for it. Standard Avenue is not drawn. No closing was entered for the Grand Canyon line: the words of the leave of 23 December 1927 are not in `missing-lines.md`.
 
 ### The west end of the Alameda lines
 
@@ -128,6 +131,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked,** on 27 December 2026: the Railroad Commission's printed volumes. In December 1915 no tram ran west of Webster Street, and the Webster Street line served houses from Buena Vista Avenue to Central Avenue, so it ran south of Santa Clara Avenue at least that far. In 1924 one route ran "over San Antonio avenue and San Jose avenue", which may be the street the 1911 map shows the San Jose Avenue line turning along. `missing-lines.md` has the words.
 - **Still open:** the cross streets, and whether the High Street end is right.
 - **Would settle it:** an Alameda street map of the time.
+- **Drawn on 27 December 2026:** Webster Street from Santa Clara Avenue to Central Avenue, on `ot-santa-clara`, as inferred. San Antonio Avenue is not drawn, and the note of `ot-san-jose` says why.
 
 ### Which lines on the 1916 map were trams and which trains?
 
@@ -147,6 +151,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** in 1915 the Rockridge line was a shuttle "on Grand street from the intersection of Grand street, Broadway and College avenue along Grand street to McAdam street", and a separate "Broadway line" ended at Broadway Terrace. The data has one line, on Broadway and Broadway Terrace to Clarewood Drive, and `line-dates-evidence.md` takes the two names for one line.
 - **Looked:** the Railroad Commission's decision 2962 of 8 December 1915, on 27 December 2026. `street-names.md` has neither old name. The same day, the San Francisco Call of 10 June 1920: McAdam Street was the main street of Highland Manor, a tract beside the Rockridge Properties. Today's name was not found.
 - **Would settle it:** an Oakland directory or street map of about 1915.
+- **In the data, 27 December 2026:** the doubt is in the note and caveat of `ot-broadway-terrace`, and its runs were not changed.
 
 ### Where did the Southern Pacific's trams run in Alameda, and between its two Oakland stations?
 
@@ -155,6 +160,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked,** on 27 December 2026: the Railroad Commission's printed volumes, which gave the ends; then the San Francisco Call of 1911 to 1913 and the Oakland Tribune of 26 December 1923 at the California Digital Newspaper Collection, which gave the streets.
 - **Still open:** where the two junctions were; the way from 14th and Franklin streets to Webster Street; the days the track between the stations and the tram service opened, as reports and not forecasts. The search that found these has 30 more items not read.
 - **Would settle it:** the 1911 map, which colors the Southern Pacific's lines; the Call of late March 1912 and of 2 August 1913.
+- **Drawn on 27 December 2026,** by the session that draws the map: `sp-18th` by 18th Street west of Market Street, 20th Street, and 21st and 22nd streets, and Eighth Street in Alameda from Lincoln Avenue to Central Avenue as a run of `sp-webster`, with the two dates from the Call. Not drawn: the two crossings of private land between Curtis Street and 18th Street at Market Street, and the way from 14th and Franklin streets to Webster Street. The questions above stay open.
 
 ## When
 
