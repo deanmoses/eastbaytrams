@@ -131,7 +131,7 @@ export interface Sources {
 }
 
 /** How often a bus route runs, as `maps/buses/CLAUDE.md` works it out. */
-type Service = 'all-day' | 'rush-hour' | 'school' | 'overnight';
+type Service = 'all-day' | 'rush-hour' | 'school' | 'weekend' | 'overnight';
 
 /** One street of an old line that a bus runs along. */
 export interface SharedStretch {
