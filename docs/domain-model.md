@@ -6,7 +6,7 @@ This domain model is the terminology we use to discuss the concepts involved in 
 
 A stretch of rail, in a street or on its own land, such as a private right-of-way or a pier.
 
-- It has the date it was laid and the date it was lifted.
+- It has the date a service first ran on it, and the date the last one stopped.
 - It has a mode, which could change: horse, cable, steam or electric.
 - More than one [service](#service) could use it, and a tram and a train could share it. For example, trams ran on the Key Route's train track on 40th Street, and the Southern Pacific ran both a train and a tram over its track on Webster Street in Oakland.
 - It has an owner, a [Company](#company), which could change.
