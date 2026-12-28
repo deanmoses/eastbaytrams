@@ -6,11 +6,12 @@ import { cityPages } from '../cities/cities.ts';
 import type { CityContents, Remnants, Town } from '../cities/types.ts';
 import { isLine, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
-import { readMap, readRecords } from '../rail/read-records.ts';
+import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
 import { companyOf, kindOf } from '../rail/records.ts';
+import { toldOf } from '../rail/told.ts';
 import { routePages } from '../routes/routes.ts';
 import { readSources } from '../routes/read-sources.ts';
-import type { Overlaps, RouteContents, RouteList } from '../routes/types.ts';
+import type { Overlaps } from '../routes/types.ts';
 import { systemOf, systemPages } from './systems.ts';
 import type { SystemContents } from './types.ts';
 
@@ -18,26 +19,18 @@ const repo = new URL('../../../../', import.meta.url);
 const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, repo), 'utf8'));
 
 const contents = read('data/systems.json') as SystemContents;
-const list = read('maps/network/network.json') as RouteList;
 const file = readMap();
 const names = file.names ?? {};
 const records = readRecords();
 const network = networkOf(file, records.services);
 const sources = readSources();
-const routes = routePages(
-    read('data/routes.json') as RouteContents,
-    list,
-    network,
-    names,
-    records,
-    read('maps/buses/overlaps.json') as Overlaps,
-    sources,
-);
+const told = toldOf(records, file, readClaims());
+const routes = routePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
 const cities = cityPages(
     read('data/cities.json') as CityContents,
     read('data/remnants.json') as Remnants,
     read('maps/network/data/towns.json') as Town[],
-    list,
+    told,
     network,
     names,
     records,
@@ -45,7 +38,7 @@ const cities = cityPages(
     sources,
 );
 
-const pages = systemPages(contents, list, network, records, routes, cities, sources);
+const pages = systemPages(contents, told, network, records, routes, cities, sources);
 const page = (slug: string) => {
     const found = pages.find((candidate) => candidate.slug === slug);
     assert.ok(found, `no page at ${slug}`);
@@ -83,7 +76,7 @@ test('every service of the records belongs to one system, by its company', () =>
 
 test('a company the systems file leaves out stops the build', () => {
     const short = { systems: contents.systems.filter((system) => system.slug !== 'southern-pacific') };
-    assert.throws(() => systemPages(short, list, network, records, routes, cities, sources), /no system/v);
+    assert.throws(() => systemPages(short, told, network, records, routes, cities, sources), /no system/v);
 });
 
 test('every system has dates, lines, cities, a length and a map', () => {
@@ -159,7 +152,10 @@ test("a line is linked where it has a page, and a tram service with none is left
     // Every train line has a page, and is linked.
     assert.ok(page('southern-pacific').lines.every((line) => line.slug !== undefined));
     // Every numbered route is the Key System's, and every train line is on its system's page.
-    assert.equal(page('key-system').lines.filter((line) => line.group === 'route').length, list.routes.lines.length);
+    assert.equal(
+        page('key-system').lines.filter((line) => line.group === 'route').length,
+        told.filter((service) => service.no !== undefined).length,
+    );
     const trains = records.services.filter((service) => service.type === 'train').map((service) => service.id);
     assert.deepEqual(
         pages

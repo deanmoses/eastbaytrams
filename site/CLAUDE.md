@@ -22,7 +22,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/lib/cities/` — the same for a city page. "City pages" below.
 - `src/lib/systems/` — the same for a system page. "System pages" below.
 - `src/lib/photos/` — picks the old photographs a page shows. "Photographs" below.
-- `src/lib/rail/` — reads the records under `data/rail/`, for every page that needs a service, a track or a company. "The network map" below.
+- `src/lib/rail/` — reads the records under `data/rail/` and the claims under `data/evidence/claims/`, for every page that needs a service, a track or a company. "The network map" and "Route pages" below.
 - `src/lib/lookup/` — street lookup's code. "Street lookup" below.
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
 - `src/built/` — `colors.css` and the font files, made by `assets.ts`, below, and the types `schema-types.ts` makes. Git ignores it. Never edit it by hand.
@@ -139,11 +139,12 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 
 A page for each old tram line and train line, which `docs/history-pages.md` plans under "Route pages". All are development pages, with an index at `/dev/routes`. **No route page is live:** the owner has not yet approved the layout, and a route page holds a map.
 
-- **A page holds no fact of its own.** `src/lib/routes/routes.ts` joins it from `data/routes.json`, the records in `data/rail/`, `maps/network/` and `maps/buses/overlaps.json`, on a service's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A service whose record has a `page` and an entry in `data/routes.json` gets a page with no change here: look at it after, since a route's map and wording are only as good as its data.
-- **Which services there are, and each one's kind and company, are the records' to say.** `maps/network/network.json` is read only for what has not moved yet: a listed line's `no`, `name`, `opened`, `closed`, `drawn`, `caveat`, `runs` and `goes on at`, by the service's id. Read nothing else from it. It still lists groupings of streets that are no service: nothing names or counts them.
+- **A page holds no fact of its own.** `src/lib/routes/routes.ts` joins it from the records in `data/rail/`, the built map file and `maps/buses/overlaps.json`, on a service's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A service whose record has a `page` gets a page with no change here: look at it after, since a route's map and wording are only as good as its data.
+- **Everything a page says of a service is worked out from the records,** by `toldOf()` in `src/lib/rail/told.ts`: its number, its page's words, its streets in order, its ends and its dates. No file under `site/` reads a list of routes written by hand, and none may again.
+- **A page's openings and closings are those of the rails its service rode,** each track's `use` where the map file has the service on it, with the service's own first and last day. So a date on a page changes when a track's `use` does, and one track's date shows on the page of every service that rode it. `src/lib/rail/told.ts` gives the rules in its comments.
 - **The map file gives what the rails rest on, not what shows a service on them.** So a page also cites the sources of its service's runs or stub, from the record: `sourcesOf()` in `src/lib/rail/records.ts`.
 - **A section with no data is left off the page.** Never fill one in.
-- **No page is of a lettered service.** The records have no A, B, C, E, F or H. A letter is told only as another name in `data/routes.json`, where the research ties that line to it.
+- **No page is of a lettered service.** The records have no A, B, C, E, F or H. A letter is told only as another of a service's `names`, where the research ties that line to it.
 - **A train's page says "train" and never "tram".** Trains and trams did not share rails.
 - **No page's copy gives the date of the 1932 list.** A reader has no interest in it. A page's sources name the list.
 - **Never write that a company of the 1911 map ran a line after 1912,** when Oakland Traction, the Key Route and the East Shore and Suburban merged into another company. So "Run by" says "in 1911" of them.
@@ -172,7 +173,7 @@ A page for each old system, a company's trams or trains with the companies it gr
 
 A route's page shows the old photographs taken where it ran, a city's those taken in it, and a system's those that name it. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
 
-- **One leads the page, picked by hand:** the `photo` of the page's entry in `data/routes.json`, `data/cities.json` or `data/systems.json`. The build stops when it names one the page does not show. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
+- **One leads the page, picked by hand:** the `photo` of the `page` in a service's record, or of the page's entry in `data/cities.json` or `data/systems.json`. The build stops when it names one the page does not show. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
 - **A photograph under a license shows its credit and names the license,** which the license asks for.
 - **The pictures are plain `<img>` elements from `photos.eastbaytrams.org`,** the one exception to the rule that a picture is an `<enhanced:img>`. The content security policy in `vite.config.ts` names that host.
 - **A page writes `<Photographs photos={data.photos} />` and nothing round it.** The block is its own section and draws nothing where there are none.

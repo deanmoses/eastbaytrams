@@ -209,6 +209,13 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the Commission's decisions; The Western Railroader, which begins in 1938; the East Bay Labor Journal as snippets.
 - **Would settle it:** Tribune notices on the days themselves; Sappers.
 
+### Did steam trains run on the Southern Pacific's Shattuck Avenue line beyond Shattuck Avenue?
+
+- **Bears on:** `sp-shattuck`, and the tracks `sp-adeline-st`, `sp-stanford-ave`, `sp-henry-st`, `sp-rose-st`, `sp-sutter-st` and `sp-solano-ave`.
+- **Known:** `sp-shattuck-ave` holds steam trains from 16 August 1876, between Adeline Street and University Avenue, and electric ones from 23 December 1911. The other six tracks hold the electric trains alone, so the line's page says the electric trains replaced steam on Shattuck Avenue and opened new everywhere else. The first writing of the data said steam for the whole line, on no source. The track through the Northbrae tunnel was new in 1911, so north of it steam is unlikely; Adeline Street and Stanford Avenue, on the way from the main line, are the doubt.
+- **Looked:** the claims the records hold, on 28 December 2026. None says steam ran on any of the six.
+- **Would settle it:** an account of the Berkeley Branch Railroad of 1876 that names its way from the main line to Shattuck Avenue.
+
 ### When did route 27, the cemetery line, close?
 
 - **Bears on:** `key-27`.

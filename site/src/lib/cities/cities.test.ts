@@ -4,11 +4,12 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { isLine, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
-import { readMap, readRecords } from '../rail/read-records.ts';
+import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
 import { calledOf } from '../rail/records.ts';
+import { toldOf } from '../rail/told.ts';
 import { routePages } from '../routes/routes.ts';
 import { readSources } from '../routes/read-sources.ts';
-import type { Overlaps, RouteContents, RouteList } from '../routes/types.ts';
+import type { Overlaps } from '../routes/types.ts';
 import { cityPages } from './cities.ts';
 import type { CityContents, Remnants, Town } from './types.ts';
 
@@ -18,23 +19,15 @@ const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, re
 const contents = read('data/cities.json') as CityContents;
 const remnants = read('data/remnants.json') as Remnants;
 const towns = read('maps/network/data/towns.json') as Town[];
-const list = read('maps/network/network.json') as RouteList;
 const file = readMap();
 const names = file.names ?? {};
 const records = readRecords();
 const network = networkOf(file, records.services);
 const sources = readSources();
-const routes = routePages(
-    read('data/routes.json') as RouteContents,
-    list,
-    network,
-    names,
-    records,
-    read('maps/buses/overlaps.json') as Overlaps,
-    sources,
-);
+const told = toldOf(records, file, readClaims());
+const routes = routePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
 
-const pages = cityPages(contents, remnants, towns, list, network, names, records, routes, sources);
+const pages = cityPages(contents, remnants, towns, told, network, names, records, routes, sources);
 const page = (name: string) => {
     const found = pages.find((candidate) => candidate.name === name);
     assert.ok(found, `no page for ${name}`);

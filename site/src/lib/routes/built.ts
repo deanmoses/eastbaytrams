@@ -1,18 +1,20 @@
-// Every route's page, made once at build time from the files that hold the old network: the services from
-// data/rail/, the route list and the lines from maps/network/, the buses from maps/buses/ and each page's own words
-// from data/. The route pages and their index both read it. site/CLAUDE.md says more, under "Route pages".
+// Every route's page, made once at build time from what holds the old network: the records in data/rail/, with each
+// page's own words, the claims in data/evidence/claims/, the lines from maps/network/ and the buses from maps/buses/.
+// The route pages and their index both read it. site/CLAUDE.md says more, under "Route pages".
 import { resolve } from '$app/paths';
 import overlaps from '#buses/overlaps.json';
-import contents from '#data/routes.json';
-import { lines, names } from '#lib/map/built.ts';
+import { file, lines, names } from '#lib/map/built.ts';
 import type { Card } from '#lib/map/types.ts';
-import { records } from '#lib/rail/built.ts';
+import { claims, records } from '#lib/rail/built.ts';
+import { toldOf } from '#lib/rail/told.ts';
 import { inMiles, routePages } from '#lib/routes/routes.ts';
-import list from '#maps/network.json';
 import { sources } from '#lib/routes/built-sources.ts';
 
-/** Every route's page, in the order of the route list. */
-export const pages = routePages(contents, list, lines, names, records, overlaps, sources);
+/** What the records tell of every service: its dates, its streets in order and its page's own words. */
+export const told = toldOf(records, file, claims);
+
+/** Every route's page: the numbered routes, then the tram lines with no number, then the trains. */
+export const pages = routePages(told, lines, names, records, overlaps, sources);
 
 /** The credit the bus operators ask for wherever their data is shown. */
 export const { credit } = overlaps;

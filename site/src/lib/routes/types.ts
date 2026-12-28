@@ -1,100 +1,12 @@
-// The shapes of the files a route page is made from, and of the page's facts once they are joined. Each file's own
-// folder describes it: data/CLAUDE.md, maps/network/CLAUDE.md and maps/buses/CLAUDE.md. Nothing checks these types
-// against the files but the build and routes.test.ts, which read every one. The records under data/rail/ and the built
-// map file have schemas, and their types are made from those.
+// The shapes of the files a route page is made from, and of the page's facts once they are joined. What a page takes
+// of a service is worked out from the records, in src/lib/rail/told.ts, which has its shape. maps/buses/CLAUDE.md
+// describes the buses' file: nothing checks its type against it but the build and routes.test.ts. The records under
+// data/rail/ and the built map file have schemas, and their types are made from those.
 import type { Frame, Label } from '../map/types.ts';
+import type { Cited, OtherName } from '../rail/told.ts';
 import type { Source } from './sources.ts';
 
 export type { Source, Sources } from './sources.ts';
-
-/** What the page says of a route that no build can work out: an entry of `data/routes.json`. */
-export interface RouteContent {
-    /** The permanent id of the route's service in `data/rail/services/`, such as `key-24`. */
-    id: string;
-    /** The page's address under the route pages' folder. */
-    slug: string;
-    /** The photograph that leads the page, by its id in data/photos.json, picked by hand. */
-    photo?: string;
-    /** The Key System's name for the route, every word spelled out. A line with no name is called by its street or place. */
-    title: string;
-    'other names'?: OtherName[];
-    /** The route's story, a paragraph to an entry. */
-    history?: string[];
-    /** What the story rests on. */
-    sources?: Cited[];
-}
-
-/** Something a page cites that is not among the map's sources. */
-export interface Cited {
-    title: string;
-    url: string;
-}
-
-/** A name the route had at another time. */
-export interface OtherName {
-    name: string;
-    /** The month it began, as `1934-11`, where known. */
-    from?: string;
-}
-
-/** `data/routes.json`. */
-export interface RouteContents {
-    routes: RouteContent[];
-}
-
-/** How a date is to be read where the source does not give it outright: no later than, no earlier than, or about. */
-type When = 'by' | 'after' | 'about';
-
-/** What ran when a line opened. A street that had horse cars and then electric ones has a date for each. */
-type Power = 'horse' | 'cable' | 'steam' | 'electric';
-
-/** When a route, or a part of it, opened or closed, as `maps/network/network.json` records it. */
-export interface Dated {
-    /** The part of the route the date holds for, in words. `the whole route` where it is all of it. */
-    part: string;
-    /** A year, a year and month, or a day: `1905`, `1909-03`, `1891-05-12`. */
-    date: string;
-    when?: When;
-    /** On an opening only: what ran. */
-    as?: Power;
-    /** On an opening that changed the cars on rails already there: what ran before. */
-    from?: Power;
-    /** The id of a source in `data/evidence/sources/`. */
-    source: string;
-    /** The issue or page the date was read in, where the source is a run of them. */
-    url?: string;
-}
-
-/** A route as `maps/network/network.json` lists it. */
-export interface ListedRoute {
-    /** Its permanent id, such as `key-24`, which every file joins on. */
-    id: string;
-    /** A route's number in 1932, or letters where it had none. A line the 1932 list does not number has none. */
-    no?: string;
-    name: string;
-    /** Whether the whole route is drawn. A line the 1932 list does not number does not say. */
-    drawn?: 'all' | 'part';
-    /** What is missing or assumed, written for a researcher. The pages do not show it. */
-    note?: string;
-    /** The same for a visitor, in one to three plain sentences: what is not drawn, and what is not certain. */
-    caveat?: string;
-    opened?: Dated[];
-    closed?: Dated[];
-    /** The ends that are not real ends, because the route carries on along a part not drawn. */
-    'goes on at'?: string[];
-    /** Each run rides every street named but the first and last, which say where it starts and ends. */
-    runs: { streets: string[] }[];
-}
-
-/**
- * `maps/network/network.json`, as far as the pages read it: the dates, runs and notes of the lines it lists, each by
- * the id of its service. Which services there are, and each one's kind and company, are the records' to say, in
- * `data/rail/`, so a line here that is no service is read by nothing.
- */
-export interface RouteList {
-    routes: { lines: ListedRoute[] };
-    track: { lines: ListedRoute[] };
-}
 
 /** How often a bus route runs, as `maps/buses/CLAUDE.md` works it out. */
 type Service = 'all-day' | 'rush-hour' | 'school' | 'weekend' | 'overnight';

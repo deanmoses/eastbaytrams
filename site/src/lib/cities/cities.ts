@@ -6,7 +6,8 @@ import type { Kind, Line, Network } from '../map/types.ts';
 import { calledOf, kindOf, sourcesOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
 import { formerNames, frameOf, inWords, labelsOf, lengthOf, spelledOut } from '../routes/routes.ts';
-import type { RouteList, RoutePage, Sources } from '../routes/types.ts';
+import type { Told } from '../rail/told.ts';
+import type { RoutePage, Sources } from '../routes/types.ts';
 import type {
     Cited,
     CityContents,
@@ -44,7 +45,7 @@ function checked(contents: CityContents, remnants: Remnants, towns: Town[], rout
         throw new Error(`data/remnants.json puts ${lost.id} in ${lost.town}, which is no city of data/cities.json.`);
     const stray = routes.flatMap((route) => route.towns).find((town) => !names.includes(town));
     if (stray !== undefined)
-        throw new Error(`data/routes.json names the town ${stray}, which is no city of data/cities.json.`);
+        throw new Error(`A route's page names the town ${stray}, which is no city of data/cities.json.`);
 }
 
 const total = (lines: Line[]): number => Math.round(lines.reduce((sum, line) => sum + lengthOf(line), 0));
@@ -85,14 +86,14 @@ function streetsOf(
 const spot = (point: readonly number[]): string => point.join(',');
 
 /**
- * Every city's page, north to south. `names` is the map file's old street names, and `routes` the route pages, which
- * a city's page links to. It fails when the files disagree about which cities there are.
+ * Every city's page, north to south. `told` is what the records tell of every service, `names` the map file's old
+ * street names, and `routes` the route pages, which a city's page links to. It fails when the files disagree about which cities there are.
  */
 export function cityPages(
     contents: CityContents,
     remnants: Remnants,
     towns: Town[],
-    list: RouteList,
+    told: Told[],
     network: Network,
     names: OldNames,
     records: Records,
@@ -111,13 +112,10 @@ export function cityPages(
         if (town === undefined || first === undefined || last === undefined) continue;
         for (const point of [first, last]) at.set(spot(point), (at.get(spot(point)) ?? new Set()).add(town));
     }
-    // The year each service first opened, by id, as the route list has it, and from those the year a stretch of
-    // street first had rails. An opening is not tied to a street, so this is the earliest the street can have had them.
+    // The year each service first opened, by id, and from those the year a stretch of street first had rails. An
+    // opening is not tied to a street here, so this is the earliest the street can have had them.
     const opened = new Map(
-        [...list.routes.lines, ...list.track.lines].map((listed) => [
-            listed.id,
-            (listed.opened ?? []).map((opening) => opening.date.slice(0, 4)).toSorted()[0],
-        ]),
+        told.map((service) => [service.id, service.opened.map((opening) => opening.date.slice(0, 4)).toSorted()[0]]),
     );
     const firstOf = (line: Line): string | undefined =>
         line.properties.services.flatMap((use) => opened.get(use.id) ?? []).toSorted()[0];

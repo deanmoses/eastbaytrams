@@ -1,6 +1,6 @@
 // What the pages and the map take from the records under data/rail/: a service's kind, the tracks it rides, its
-// company's name and what to call it. It reads no file itself: built.ts hands the records to a build, and
-// read-records.ts to a test. The records' own types are made from their schemas, in src/built/schemas/.
+// company's name and what to call it. told.ts works out the rest of what a page takes of a service. It reads no file
+// itself: built.ts hands the records to a build, and read-records.ts to a test. The records' own types are made from their schemas, in src/built/schemas/.
 import type { Company } from '../../built/schemas/company.d.ts';
 import type { Service } from '../../built/schemas/service.d.ts';
 import type { Track } from '../../built/schemas/track.d.ts';
@@ -35,7 +35,7 @@ function dayOf(when: When | undefined): string | undefined {
 }
 
 /** Two dates in order, each cut to what both give: 1911-07 is neither before nor after 1911. */
-const order = (a: string, b: string): number => a.slice(0, b.length).localeCompare(b.slice(0, a.length));
+export const order = (a: string, b: string): number => a.slice(0, b.length).localeCompare(b.slice(0, a.length));
 
 /** Whether a fact's `when` holds a date: the day it is known on, or a day within its span. */
 function holds(when: When | undefined, date: string): boolean {
@@ -65,7 +65,7 @@ export function kindFrom(type: Service['type'], company: string | undefined, id:
 export const kindOf = (service: Service): Kind => kindFrom(service.type, service.operators?.[0]?.company, service.id);
 
 /** The tracks a service rides, by id: those its legs name, or those its stub is known from. */
-function tracksOf(service: Service): string[] {
+export function tracksOf(service: Service): string[] {
     return [
         ...new Set([
             ...(service.routings ?? []).flatMap((routing) =>

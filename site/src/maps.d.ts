@@ -16,24 +16,10 @@ declare module '#maps/labels*.json' {
     export default value;
 }
 
-declare module '#maps/network.json' {
-    import type { RouteList } from '#lib/routes/types.ts';
-
-    const value: RouteList;
-    export default value;
-}
-
 declare module '#buses/overlaps.json' {
     import type { Overlaps } from '#lib/routes/types.ts';
 
     const value: Overlaps;
-    export default value;
-}
-
-declare module '#data/routes.json' {
-    import type { RouteContents } from '#lib/routes/types.ts';
-
-    const value: RouteContents;
     export default value;
 }
 

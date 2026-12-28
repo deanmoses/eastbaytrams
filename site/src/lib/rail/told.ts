@@ -1,0 +1,355 @@
+// What a page takes of a service: its number and name, its page's own words, the order of the streets it rode, where
+// it really ended, and when its rails opened and closed. All of it is worked out from the records under data/rail/,
+// the claims under data/evidence/claims/ and the built map file. It reads no file itself: the build hands it the
+// three, and a test does the same from disk through read-records.ts.
+import type { Claim } from '../../built/schemas/claim.d.ts';
+import type { NetworkMap, TrackHere } from '../../built/schemas/network-map.d.ts';
+import { spelledOut } from '../routes/routes.ts';
+import { calledOf, order, plain, spanOf, tracksOf } from './records.ts';
+import type { Records, Service, Track } from './records.ts';
+
+export type { Claim } from '../../built/schemas/claim.d.ts';
+
+/** How a date is to be read where the source does not give it outright: no later than, no earlier than, or about. */
+type Read = 'by' | 'after' | 'about';
+
+/** What ran when a line opened. A street that had horse cars and then electric ones has a date for each. */
+type Power = NonNullable<NonNullable<Track['use']>[number]['power']>;
+
+/** When a service, or a part of it, opened or closed. */
+export interface Dated {
+    /** The part of the service the date holds for, in words. `the whole route` or `the whole line` where it is all. */
+    part: string;
+    /** A year, a year and month, or a day: `1905`, `1909-03`, `1891-05-12`. */
+    date: string;
+    when?: Read;
+    /** On an opening only: what ran, where the record says. */
+    as?: Power;
+    /** On an opening that changed the cars on rails already there: what ran before. */
+    from?: Power;
+    /** The source the date was read in, by its id in `data/evidence/sources/`. Nothing where the date is a guess. */
+    source?: string;
+    /** The issue or page of that source the date was read in. */
+    url?: string;
+}
+
+/** Something a page cites that is not among the map's sources. */
+export interface Cited {
+    title: string;
+    url?: string;
+}
+
+/** A name the service had at another time. */
+export interface OtherName {
+    name: string;
+    /** The month it began, as `1934-11`, where known. */
+    from?: string;
+}
+
+/** What a service's page says that is written for a reader: the `page` of its record, and its other names. */
+interface PageWords {
+    /** The page's address under the route pages' folder. */
+    slug: string;
+    /** The service's name, every word spelled out. A line with no name is called by its street or place. */
+    title: string;
+    /** The photograph that leads the page, by its id in data/photos.json, picked by hand. */
+    photo?: string;
+    otherNames: OtherName[];
+    /** The service's story, a paragraph to an entry. */
+    history: string[];
+    /** What the story rests on. */
+    sources: Cited[];
+    /** What of the service is not held or not certain, in one to three plain sentences for a visitor. */
+    caveat?: string;
+}
+
+/** What a page takes of a service. */
+export interface Told {
+    /** Its permanent id, such as `key-24`, which every file joins on. */
+    id: string;
+    /** Its number, or letters where it had those. A service known only from its rails has none. */
+    no?: string;
+    name: string;
+    /** Its page's own words. A service with none has no page. */
+    page?: PageWords;
+    /** Whether the whole of it is drawn: `part` where a run goes on past an end, or its routing lacks something. */
+    drawn: 'all' | 'part';
+    opened: Dated[];
+    closed: Dated[];
+    /** Where it really ended, as the records write it. An end it only carries on from is left out. */
+    ends: string[];
+    /** The streets it rode, in order, one list to a run. */
+    runs: string[][];
+}
+
+type Use = NonNullable<Track['use']>[number];
+
+/** A dated fact of a track and what it says: an opening or a closing of part of it. */
+interface Happened {
+    what: 'opened' | 'closed';
+    track: string;
+    /** The date as the record writes it, with `about`, `by` or `after` before it where it has one. */
+    written: string;
+    as: Power | undefined;
+    from: Power | undefined;
+    part: string;
+    /** Whether it holds wherever the service rode the track. */
+    throughout: boolean;
+    claim: string | undefined;
+}
+
+const LIST = new Intl.ListFormat('en-US');
+
+/** How a record's date is to be read, where it starts with a word that says so. */
+function readOf(written: string): Read | undefined {
+    const word = written.includes(' ') ? written.slice(0, written.indexOf(' ')) : undefined;
+    return word === 'by' || word === 'after' || word === 'about' ? word : undefined;
+}
+
+/** Whether a `use` of the map file is this `use` of the record: the same power and the same days. */
+function isUse(here: NonNullable<TrackHere['use']>[number], use: Use): boolean {
+    if ('on' in here.when || 'on' in use.when) return false;
+    const { from, to } = spanOf(use.when);
+    return here.power === use.power && here.when.from === from && here.when.to === to;
+}
+
+/**
+ * What the pages take of every service, in the order of the records. `claims` is every claim of
+ * data/evidence/claims/, of which a date's source and link are read.
+ */
+export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told[] {
+    const trackOf = new Map(records.tracks.map((track) => [track.id, track]));
+    const claimOf = new Map(claims.map((claim) => [claim.id, claim]));
+    // Each track as the map file has it, stretch by stretch.
+    const laid = new Map<string, TrackHere[]>();
+    for (const feature of map.features) {
+        if (!('tracks' in feature.properties)) continue;
+        for (const here of feature.properties.tracks ?? []) {
+            if (typeof here !== 'string') laid.set(here.id, [...(laid.get(here.id) ?? []), here]);
+        }
+    }
+
+    /** Whether a track's dated fact holds where the service rode the track. */
+    const rode = (service: string, track: Track, use: Use): boolean =>
+        use.between === undefined ||
+        (laid.get(track.id) ?? []).some(
+            (here) =>
+                here.services.some((riding) => riding.id === service) &&
+                (here.use ?? []).some((held) => isUse(held, use)),
+        );
+
+    /**
+     * Whether a track's dated fact holds on all of the track that the service rode: it is of the whole track, or
+     * every stretch of the map file that has the service on the track has it. A part told only in words is a part.
+     */
+    const throughout = (service: string, track: Track, use: Use): boolean =>
+        use.between === undefined
+            ? use.part === undefined
+            : (laid.get(track.id) ?? [])
+                  .filter((here) => here.services.some((riding) => riding.id === service))
+                  .every((here) => (here.use ?? []).some((held) => isUse(held, use)));
+
+    /** Whether two dated facts of one track hold on some of the same rails. */
+    const overlap = (track: Track, a: Use, b: Use): boolean =>
+        a.between === undefined ||
+        b.between === undefined ||
+        (laid.get(track.id) ?? []).some(
+            (here) =>
+                (here.use ?? []).some((held) => isUse(held, a)) && (here.use ?? []).some((held) => isUse(held, b)),
+        );
+
+    /** What ran before an opening: the power of the latest earlier opening of another power on the same rails. */
+    function before(track: Track, use: Use): Power | undefined {
+        const { from } = spanOf(use.when);
+        if (from === undefined || use.power === undefined) return undefined;
+        return (track.use ?? [])
+            .flatMap((other) => {
+                const began = spanOf(other.when).from;
+                const earlier =
+                    other !== use &&
+                    other.power !== undefined &&
+                    other.power !== use.power &&
+                    began !== undefined &&
+                    order(plain(began), plain(from)) < 0 &&
+                    overlap(track, use, other);
+                return earlier ? [{ began: plain(began), power: other.power }] : [];
+            })
+            .toSorted((a, b) => a.began.localeCompare(b.began))
+            .at(-1)?.power;
+    }
+
+    /** The part of a track a dated fact holds for, in words. */
+    function partOf(track: Track, use: Use): string {
+        if (use.part !== undefined) return use.part;
+        const name = track.name ?? spelledOut(track.street);
+        const [from, to] = use.between ?? [];
+        return from === undefined || to === undefined ? name : `${name}, from ${spelledOut(from)} to ${spelledOut(to)}`;
+    }
+
+    /** The openings and closings of the rails a service rode, where it rode them. */
+    function happenedOn(service: Service): Happened[] {
+        return tracksOf(service).flatMap((id) => {
+            const track = trackOf.get(id);
+            if (track === undefined) return [];
+            return (track.use ?? [])
+                .filter((use) => rode(service.id, track, use))
+                .flatMap((use): Happened[] => {
+                    if ('on' in use.when) return [];
+                    const { from, to } = use.when;
+                    const part = partOf(track, use);
+                    const all = throughout(service.id, track, use);
+                    return [
+                        ...(from === undefined
+                            ? []
+                            : [
+                                  {
+                                      what: 'opened' as const,
+                                      track: id,
+                                      written: from.date,
+                                      as: use.power,
+                                      from: before(track, use),
+                                      part,
+                                      throughout: all,
+                                      claim: from.basis?.claims?.[0],
+                                  },
+                              ]),
+                        ...(to === undefined
+                            ? []
+                            : [
+                                  {
+                                      what: 'closed' as const,
+                                      track: id,
+                                      written: to.date,
+                                      as: undefined,
+                                      from: undefined,
+                                      part,
+                                      throughout: all,
+                                      claim: to.basis?.claims?.[0],
+                                  },
+                              ]),
+                    ];
+                });
+        });
+    }
+
+    /** A date with its source, as a page takes it. */
+    const dated = (part: string, written: string, claim: string | undefined, as?: Power, from?: Power): Dated => {
+        const read = readOf(written);
+        const found = claim === undefined ? undefined : claimOf.get(claim);
+        return {
+            part,
+            date: plain(written),
+            ...(read === undefined ? {} : { when: read }),
+            ...(as === undefined ? {} : { as }),
+            ...(from === undefined ? {} : { from }),
+            ...(found === undefined ? {} : { source: found.source, url: found.url }),
+        };
+    };
+
+    /** A service's openings or closings: those of its rails, each once, and its own first or last day. */
+    function datesOf(service: Service, what: Happened['what'], whole: string): Dated[] {
+        const life = service.when !== undefined && 'on' in service.when ? undefined : service.when;
+        const last = life?.to?.date;
+        const ridden = tracksOf(service);
+        // What happened after the service's last day was other services' doing on the same rails.
+        const happened = happenedOn(service).filter(
+            (one) => one.what === what && (last === undefined || order(plain(one.written), plain(last)) <= 0),
+        );
+        const keyOf = (one: Happened): string => `${one.written}|${one.as ?? ''}`;
+        const together = [...new Set(happened.map((one) => keyOf(one)))].map((key) => {
+            const same = happened.filter((one) => keyOf(one) === key);
+            const [first] = same;
+            // The whole of it, where it holds on every track the service rode and all along each.
+            const onEvery = ridden.every((track) => same.some((one) => one.track === track && one.throughout));
+            const parts = [...new Set(same.map((one) => one.part))];
+            return dated(
+                onEvery ? whole : LIST.format(parts),
+                first?.written ?? '',
+                same.find((one) => one.claim !== undefined)?.claim,
+                first?.as,
+                same.find((one) => one.from !== undefined)?.from,
+            );
+        });
+        const own = what === 'opened' ? life?.from : life?.to;
+        const told = own !== undefined && together.some((one) => one.date === plain(own.date));
+        return [...together, ...(own === undefined || told ? [] : [dated(whole, own.date, own.basis?.claims?.[0])])];
+    }
+
+    /**
+     * The streets of a stub's tracks, in the order listed, as one run, and the ends only one of its tracks has. An end
+     * named by the street of another of its tracks is where the two meet, and no end.
+     */
+    function stubOf(service: Service): Pick<Told, 'ends' | 'runs'> {
+        const known = (service.stub?.tracks ?? []).flatMap((entry) => {
+            const track = trackOf.get(entry.track);
+            return track === undefined ? [] : [{ track, ends: entry.between ?? [track.from, track.to] }];
+        });
+        const ends = known.flatMap((entry) => entry.ends);
+        const goesOn = new Set(known.flatMap((entry) => (entry.track['goes on'] ?? []).map((end) => end.at)));
+        const streets = known.map((entry) => entry.track.street);
+        return {
+            ends: ends.filter(
+                (end) => ends.indexOf(end) === ends.lastIndexOf(end) && !goesOn.has(end) && !streets.includes(end),
+            ),
+            runs: known.length === 0 ? [] : [streets.filter((street, at) => street !== streets[at - 1])],
+        };
+    }
+
+    /** The streets of each run of each routing, and each run's two ends, apart from those it goes on from. */
+    function pathOf(service: Service): Pick<Told, 'ends' | 'runs'> {
+        const runs = (service.routings ?? []).flatMap((routing) => routing.runs);
+        return {
+            ends: [
+                ...new Set(
+                    runs.flatMap((run) => {
+                        const goesOn = new Set((run['goes on'] ?? []).map((end) => end.at));
+                        return [run.legs[0]?.between[0], run.legs.at(-1)?.between[1]].flatMap((end) =>
+                            end === undefined || goesOn.has(end) ? [] : [end],
+                        );
+                    }),
+                ),
+            ],
+            runs: runs.map((run) => {
+                const streets = run.legs.flatMap((leg) => trackOf.get(leg.track)?.street ?? []);
+                return streets.filter((street, at) => street !== streets[at - 1]);
+            }),
+        };
+    }
+
+    return records.services.map((service): Told => {
+        const called = calledOf(records, service);
+        const whole = called.route === undefined ? 'the whole line' : 'the whole route';
+        const { page } = service;
+        const partly = (service.routings ?? []).some(
+            (routing) => routing.incomplete !== undefined || routing.runs.some((run) => run['goes on'] !== undefined),
+        );
+        return {
+            id: service.id,
+            ...(called.route === undefined ? {} : { no: called.route }),
+            name: called.name,
+            ...(page === undefined
+                ? {}
+                : {
+                      page: {
+                          slug: page.slug,
+                          title: page.title,
+                          ...(page.photo === undefined ? {} : { photo: page.photo }),
+                          otherNames: (service.names ?? []).slice(1).flatMap((other): OtherName[] => {
+                              const name = other.name ?? other.number;
+                              const { from } = spanOf(other.when);
+                              return name === undefined
+                                  ? []
+                                  : [{ name, ...(from === undefined ? {} : { from: plain(from) }) }];
+                          }),
+                          history: page.history ?? [],
+                          sources: page.sources ?? [],
+                          ...(page.caveat === undefined ? {} : { caveat: page.caveat }),
+                      },
+                  }),
+            drawn: partly ? 'part' : 'all',
+            opened: datesOf(service, 'opened', whole),
+            closed: datesOf(service, 'closed', whole),
+            ...(service.stub === undefined ? pathOf(service) : stubOf(service)),
+        };
+    });
+}

@@ -54,6 +54,9 @@ KINK, JOG = 40, 10
 # farther off is taken at the line's nearest point, as data/check_legs.py takes a street that stands apart.
 ON_LINE = 40
 # A block is on a stretch of a track if its middle lies no farther than this beyond the stretch's ends, in metres.
+# A dated fact or a stretch of a track told `between` two names holds on a block whose middle is no more than this
+# far outside them, in metres. Small, or a fact that ends at a corner is given to the block beyond the corner.
+INSIDE = 10
 # data/check_legs.py lets a leg lie that far beyond its track's end: its SLACK.
 SLACK = 70
 # A track's end is on the map where a block of the track ends this near it, in metres.
@@ -768,7 +771,7 @@ class Network:
 
     def covers(self, name, entry, point):
         """Whether a dated fact or a stretch of a track holds at a point: the whole track, or its `between`."""
-        return "between" not in entry or self.beyond(name, entry["between"], point) <= SLACK
+        return "between" not in entry or self.beyond(name, entry["between"], point) <= INSIDE
 
     # The services on the streets
 

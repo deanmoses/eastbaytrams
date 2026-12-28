@@ -6,7 +6,8 @@ import type { Kind, Line, Network } from '../map/types.ts';
 import { calledOf, companyOf, kindOf, sourcesOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
 import { frameOf, inWords, labelsOf, lengthOf } from '../routes/routes.ts';
-import type { ListedRoute, RouteList, RoutePage, Sources } from '../routes/types.ts';
+import type { Dated, Told } from '../rail/told.ts';
+import type { RoutePage, Sources } from '../routes/types.ts';
 import type { SystemCity, SystemContents, SystemLine, SystemPage } from './types.ts';
 
 const PLAIN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/v;
@@ -52,7 +53,7 @@ const total = (lines: Line[]): number => Math.round(lines.reduce((sum, line) => 
 const idsOn = (line: Line): string[] => [...new Set(line.properties.services.map((use) => use.id))];
 
 /** The year of the earliest or the latest of a line's openings or closings. */
-function yearOf(dates: ListedRoute['opened'], which: 'first' | 'last'): string | undefined {
+function yearOf(dates: Dated[] | undefined, which: 'first' | 'last'): string | undefined {
     const years = (dates ?? []).map((dated) => dated.date.slice(0, 4)).toSorted();
     return which === 'first' ? years[0] : years.at(-1);
 }
@@ -73,21 +74,22 @@ export function systemOf(pages: SystemPage[], id: string): SystemPage | undefine
 }
 
 /**
- * Every system's page, in the order of the systems file. `routes` is the route pages and `cities` the cities with a
- * page, north to south, both of which a system's page links to. It fails when the systems file leaves out a company
+ * Every system's page, in the order of the systems file. `services` is what the records tell of every service,
+ * `routes` the route pages and `cities` the cities with a page, north to south, both of which a system's page links
+ * to. It fails when the systems file leaves out a company
  * that ran a service.
  */
 export function systemPages(
     contents: SystemContents,
-    list: RouteList,
+    services: Told[],
     network: Network,
     records: Records,
     routes: RoutePage[],
     cities: { name: string; slug: string }[],
     sources: Sources,
 ): SystemPage[] {
-    // What the route list holds of a service: the years it opened and closed.
-    const listed = new Map([...list.routes.lines, ...list.track.lines].map((line) => [line.id, line]));
+    // What the records tell of a service: the years it opened and closed.
+    const listed = new Map(services.map((line) => [line.id, line]));
     const paged = new Map(routes.map((route) => [route.id, route]));
     // The services, in the order of the route pages, and one with no page last.
     const order = routes.map((route) => route.id);

@@ -23,7 +23,7 @@ export interface SystemContent {
     name: string;
     /** The page's heading: `The Key System`. */
     title: string;
-    /** The `company` values of `maps/network/network.json` whose lines are this system's. */
+    /** The names of the companies whose services are this system's, as `companyOf()` of the records gives them. */
     companies: string[];
     /** The photograph that leads the page, by its id in data/photos.json, picked by hand. */
     photo?: string;

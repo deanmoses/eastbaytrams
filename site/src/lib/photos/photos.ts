@@ -79,7 +79,7 @@ const copied = (file: PhotoFile): PhotoEntry[] => file.photos.filter((entry) => 
 
 /**
  * A page's photographs as it shows them: the one picked by hand to lead it first, then the rest in their order.
- * `lead` is that one's id. `gives` says who picked it, as `data/routes.json gives key-4`, and `must` what a
+ * `lead` is that one's id. `gives` says who picked it, as `data/rail/services/key-4.json gives its page`, and `must` what a
  * photograph of the page has to be, for the error that stops the build when the lead is not one of them.
  */
 function led(chosen: PhotoEntry[], lead: string | undefined, gives: string, must: string): Photo[] {
@@ -116,7 +116,7 @@ export function photosOf(file: PhotoFile, service: Ran, lead?: string): Photo[] 
     return led(
         here,
         lead,
-        `data/routes.json gives ${service.id}`,
+        `data/rail/services/${service.id}.json gives its page`,
         'it must have a copy, be taken where and while the service ran, and not show only another service\u{2019}s cars',
     );
 }

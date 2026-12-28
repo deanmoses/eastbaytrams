@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import type { RouteContents } from '../routes/types.ts';
+import { readRecords } from '../rail/read-records.ts';
 import type { CityContents } from '../cities/types.ts';
 import type { SystemContents } from '../systems/types.ts';
 import { PHOTO_HOST, photosBy, photosIn, photosOf } from './photos.ts';
@@ -11,7 +11,7 @@ import type { Fleet, PhotoEntry, PhotoFile, Ran } from './types.ts';
 const repo = new URL('../../../../', import.meta.url);
 const read = (name: string): unknown => JSON.parse(readFileSync(new URL(name, repo), 'utf8'));
 const file = read('data/photos.json') as PhotoFile;
-const contents = read('data/routes.json') as RouteContents;
+const { services } = readRecords();
 const cities = read('data/cities.json') as CityContents;
 const systems = read('data/systems.json') as SystemContents;
 
@@ -91,8 +91,10 @@ test("the steam trains on Shattuck Avenue are on the train service's page and no
     assert.ok(!ids(tram('key-4')).includes(steam));
 });
 
-test('every lead picked in data/routes.json is a photograph of that service, and comes first and once', () => {
-    const picked = contents.routes.filter((route) => route.photo !== undefined);
+test('every lead a service\u{2019}s record picks is a photograph of that service, and comes first and once', () => {
+    const picked = services.flatMap((service) =>
+        service.page?.photo === undefined ? [] : [{ id: service.id, photo: service.page.photo }],
+    );
     assert.ok(picked.length > 0);
     for (const route of picked) {
         // The kind alone: the page's own check, with the service's dates and companies, runs in the build.

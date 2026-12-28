@@ -1,9 +1,8 @@
-// The old photographs, read once at build time from data/photos.json, with each page's lead from data/routes.json,
+// The old photographs, read once at build time from data/photos.json, with each page's lead from its service's record,
 // data/cities.json or data/systems.json, and each service's kind, dates and companies from data/rail/.
 // site/CLAUDE.md says more, under "Photographs".
 import towns from '#data/cities.json';
 import file from '#data/photos.json';
-import contents from '#data/routes.json';
 import fleets from '#data/systems.json';
 import { photosBy, photosIn, photosOf } from '#lib/photos/photos.ts';
 import type { Photo, Ran } from '#lib/photos/types.ts';
@@ -70,7 +69,7 @@ function ran(id: string): Ran {
 
 /** The photographs of a service, by its permanent id, the one that leads its page first. */
 export const photographsOf = (line: string): Photo[] =>
-    photosOf(file, ran(line), contents.routes.find((route) => route.id === line)?.photo);
+    photosOf(file, ran(line), services.find((service) => service.id === line)?.page?.photo);
 
 /** The photographs taken in a city, by its name, the one that leads its page first. */
 export const photographsIn = (town: string): Photo[] =>

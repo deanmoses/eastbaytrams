@@ -5,10 +5,9 @@ import contents from '#data/systems.json';
 import { pages as cities } from '#lib/cities/built.ts';
 import { lines } from '#lib/map/built.ts';
 import { records } from '#lib/rail/built.ts';
-import { pages as routes } from '#lib/routes/built.ts';
+import { pages as routes, told } from '#lib/routes/built.ts';
 import { systemPages } from '#lib/systems/systems.ts';
-import list from '#maps/network.json';
 import { sources } from '#lib/routes/built-sources.ts';
 
 /** Every system's page, in the order of the systems file. */
-export const pages = systemPages(contents, list, lines, records, routes, cities, sources);
+export const pages = systemPages(contents, told, lines, records, routes, cities, sources);

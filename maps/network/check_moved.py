@@ -6,12 +6,12 @@ or dates here has to be made there too, or the two drift apart. This holds them 
 - every line of the `track` layer was remade as tracks of one street each, which remade.json lists. The line's
   streets are theirs, and each of its days is on one of them;
 - every other track there is one a service rides;
-- every route, every train line and every tram line with a page in data/routes.json is a service there, and every
+- every route, every train line and every tram line whose service has a page is a service there, and every
   service there is one of those;
 - a service's legs name the same streets as the line's, end to end, and a stub's tracks lie in the line's streets;
 - a service that is no stub runs from the line's first opening to its last closing.
-- a service's `page` is its entry in data/routes.json with the line's caveat, and its names hold that entry's other
-  names; its runs go on from the ends the line's `goes on at` names, and it is held in part where the line is.
+- a service's page has the line's caveat;
+- its runs go on from the ends the line's `goes on at` names, and it is held in part where the line is.
 
 HAND lists the records written by hand that differ on purpose. Delete this file and remade.json with network.json.
 
@@ -88,37 +88,21 @@ def legs_of(run: dict, tracks: dict) -> list[str]:
     return [legs[0]["between"][0], *once, legs[-1]["between"][1]]
 
 
-def page_of(name: str, line: dict, record: dict, entry: dict | None) -> list[str]:
-    """What is wrong between a service's `page` and the route pages' file and the line's caveat."""
+def page_of(name: str, line: dict, record: dict) -> list[str]:
+    """What is wrong between a service's `page` and the line's caveat."""
     page = record.get("page")
-    if entry is None or page is None:
-        return [] if entry is None and page is None else [f"services/{name}: a page here or in data/routes.json only"]
-    wrong = [
-        f"services/{name}: its page's `{field}` is not that of data/routes.json"
-        for field in ("slug", "title", "photo", "history", "sources")
-        if page.get(field) != entry.get(field)
-    ]
-    if page.get("caveat") != line.get("caveat"):
-        wrong.append(f"services/{name}: its page's caveat is not the line's in network.json")
-    names = {held.get("name") for held in record.get("names", [])}
-    wrong += [
-        f"services/{name}: data/routes.json has the name {other['name']}, and its names do not"
-        for other in entry.get("other names", [])
-        if other["name"] not in names
-    ]
-    return wrong
+    if page is not None and page.get("caveat") != line.get("caveat"):
+        return [f"services/{name}: its page's caveat is not the line's in network.json"]
+    return []
 
 
 def faults() -> list[str]:
     """Everything that differs between the old data and the records, one line each."""
     network = json.loads((HERE / "network.json").read_text())
-    pages = {
-        entry["id"]: entry for entry in json.loads((HERE.parents[1] / "data" / "routes.json").read_text())["routes"]
-    }
-    paged = set(pages)
     lines = {line["id"]: line for line in network["track"]["lines"]}
     rails = {path.stem: json.loads(path.read_text()) for path in sorted((RAIL / "tracks").glob("*.json"))}
     held = {path.stem: json.loads(path.read_text()) for path in sorted((RAIL / "services").glob("*.json"))}
+    paged = {name for name, record in held.items() if "page" in record}
     wrong = [
         f"tracks/{name}: network.json has this line, and remade.json does not" for name in lines.keys() - REMADE.keys()
     ]
@@ -150,7 +134,7 @@ def faults() -> list[str]:
     ]
     for name in sorted(services.keys() & held.keys()):
         line, record = services[name], held[name]
-        wrong += page_of(name, line, record, pages.get(name))
+        wrong += page_of(name, line, record)
         if "stub" in record:
             known = {rails[part["track"]]["street"] for part in record["stub"]["tracks"]}
             if known != {street for run in line["runs"] for street in run["streets"][1:-1]}:
