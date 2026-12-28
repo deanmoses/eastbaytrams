@@ -11,6 +11,8 @@ The start of the old rail network as records that follow `docs/domain-model.md`.
 - `evidence/claims/` — what one source says about one thing, in a folder for each source. A claim's id is its path there.
 - `schemas/` — what each kind of record may hold, as JSON Schema. **A field is described there and nowhere else:** never describe one in a `CLAUDE.md`.
 
+**For a question across the records,** as which dates rest on one source, use the views in `data/views.sql` with DuckDB, not a script. Its header has the common questions written out.
+
 What no schema and no check can hold:
 
 - **A record holds what we conclude, and a claim what a source says.** A fact's `basis` names its claims, and gives the reasoning wherever the fact says more or other than they do. A fact with no claim is a guess, and its reasoning says so.

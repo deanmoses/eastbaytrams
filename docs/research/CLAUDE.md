@@ -14,7 +14,16 @@ What has been found out about the old network, the towns and other cities' syste
 - **A claim nothing rests on may stay.** A source that disagrees with the date the data uses is worth a claim of its own.
 - **To add or change a date in the data:** read the source, write or change the claim, then the data. If the source cannot be opened, say so in `seen` and put the question in `open-questions.md`.
 - **Not claims yet:** the streets a line ran on, which rest on the `evidence` of each run in `maps/network/network.json`; the old street names; and the rows of `line-dates-evidence.md` for events the data does not use.
-- **Nothing read is kept.** A claim records the address and the day, not a copy of the page. One Railroad Commission decision has already gone from its address.
+- **A claim records the address and the day, not a copy of the page.** Most texts read for the street names and the line dates are kept, as "The texts that were read" below says, but not every page a claim names. One Railroad Commission decision has already gone from its address.
+
+## The texts that were read
+
+About 1.2 GB of old newspapers, city directories, Railroad Commission decisions, railfan magazines and saved web pages is in `reference/research-sources/` of the main checkout. Git ignores it, so it is on one machine only and a worktree does not show it. Its `README.md` says what is where.
+
+- **Search it before the web,** with `python3 scripts/search_sources.py 'Euclid avenue' extension --from 1911 --to 1913`. It finds the main checkout from a worktree, looks for a street in its other spellings, and says what a street was called then. `--help` has the rest. Most of these texts were fetched for one question and never read for any other.
+- **Never use grep for this.** It misses a name cut by a line's end, in capitals or shortened to "ave" or "av".
+- **No hit is not proof.** The OCR is rough, the newspapers are only the issues that were fetched, and a decision that is a scan with no text is not searched. Say what was searched when writing down a dead end.
+- **Keep what you fetch.** Save a source's text there, with its date in the file's name, as `1912-12-03`, and the next search finds it. Without a date in the name, `--from` and `--to` leave it out.
 
 ## Open questions
 

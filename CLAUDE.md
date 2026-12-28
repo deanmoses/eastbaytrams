@@ -23,11 +23,11 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 - `photos/` — where the old photographs' files are kept, in two Cloudflare R2 buckets and never in git, and the script that fetches each one, stores it and makes the copies the site shows
 - `site/` — the website: a SvelteKit project whose build writes every page to a plain file, the network map component, and the config of the Cloudflare Worker that serves the built files
 - `infra/` — OpenTofu config for the campaign's Cloudflare account: the DNS records of eastbaytrams.org and the buckets of the photographs
-- `scripts/` — the checks every change must pass, the lint of the whole repo, the GitHub repository's settings, and the cleanup of finished worktrees
+- `scripts/` — the checks every change must pass, the lint of the whole repo, the search of the research's texts, the GitHub repository's settings, and the cleanup of finished worktrees
 - `.github/` — CI, the deploy that publishes the site on a push to `main`, and Dependabot's weekly dependency updates, which `site/CLAUDE.md` explains
 - `.claude/rules/visual-style.md` — the look of anything the campaign shows. Read it before visual work in a folder not listed in its `paths`
 - `.claude/rules/svelte.md` — how the site's components and CSS are written. Read it before changing either
-- `reference/` — reference photos. Git ignores this folder, so it may be missing. Never publish anything from it.
+- `reference/` — reference photos, and in `reference/research-sources/` the texts the research was read from: old newspapers, directories and decisions. Git ignores this folder, so it is in the main checkout only, or missing. Never publish anything from it. `scripts/search_sources.py` searches the texts, and `docs/research/CLAUDE.md` says how
 
 ## The argument
 
