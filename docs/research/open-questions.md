@@ -242,24 +242,24 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** `line-dates.md` lists them under "Not found", and `line-dates-evidence.md` under its three "Not found" sections and under "Leads not followed", "Other places to look" and "Looked for and not found". They were written on 27 December 2026 and are not repeated here. Among them: the closings of the Ohio Street, Stege and Pullman lines and of San Jose Avenue; the first days of College Avenue, Euclid Avenue and The Alameda; and a document for the Hollis Street closing of 20 October 1935, which rests on an announcement that does not name the street.
 - **When one of them is worked on,** give it a question of its own here and take it out of those lists.
 
-### When did cars first run on Bancroft Way, and on Oxford and Rose streets?
+### When did cars first run on Oxford and Rose streets?
 
-- **Bears on:** `ot-bancroft-way`, `ot-oxford-st`, `ot-rose-st`, `ot-university-ave`.
-- **Known:** the data has 26 May 1900 for Bancroft Way, the day Hanson says the extension to Berkeley Station was finished. The Oakland Tribune of 25 May 1900 has the tracks about finished and cars to run by 20 June, and on 20 June, read as a scan, it has the first car run on a trial "late yesterday afternoon" and regular service since. So the rails may be of 26 May and the service of 19 or 20 June. The data has "about June 1900" for the loop by Oxford and Rose streets, from Hanson's "June and July"; the same report says the line north of the station "will probably be finished during the month of July".
+- **Bears on:** `ot-oxford-st`, `ot-rose-st`, `ot-university-ave`.
+- **Known:** the data has "about June 1900" for the loop by Oxford and Rose streets, from Hanson's "June and July". The Oakland Tribune of 20 June 1900, read as a scan, says the line north of the station "will probably be finished during the month of July".
 - **Looked:** the Tribune of 4 June to 31 July 1900 as far as the Internet Archive has it, and the issues of August to November 1900 in the cache, as OCR text, on 28 December 2026. No opening of the loop. Ten issues of June and July are missing there, most of them Sundays.
-- **Would settle it:** the Berkeley Gazette of June to August 1900; a decision whether a track's date is the day its rails were finished or the day cars ran.
+- **Would settle it:** the Berkeley Gazette of June to August 1900.
 
 ### When did cars first run on Linda Avenue?
 
 - **Bears on:** `ot-linda-ave`.
-- **Known:** the data has 1904, which History of Piedmont's page, quoting Sappers, gives for the end of the upper part of Oakland Avenue, and not in so many words for Linda Avenue. The Oakland Tribune has the franchise for Linda Avenue applied for in February 1905 and sold to the Oakland Traction Consolidated in May 1905, and an advertisement of 23 September 1905 has a "Car line on street (Linda ave.)". So it was most likely between May and September 1905.
+- **Known:** the data has 1905. The Oakland Tribune has the franchise for Linda Avenue applied for in February 1905 and sold to the Oakland Traction Consolidated in May 1905, and an advertisement of 23 September 1905 has a "Car line on street (Linda ave.)". So it was between the two. History of Piedmont's page, quoting Sappers, has 1904 for the end of the upper part of Oakland Avenue, and no year for Linda Avenue.
 - **Looked:** the Tribune's issues of 1904 and 1905 in the cache, as OCR text, on 28 December 2026.
 - **Would settle it:** the Tribune of June to September 1905, of which the cache has only some issues; Sappers.
 
 ### When did cars first run on Lakeshore Avenue?
 
 - **Bears on:** `ot-lakeshore-ave`.
-- **Known:** the data has 1904, from chicagorailfan's table alone. The Oakland Tribune of 2 July 1907, read as a scan, has the City Council granting the franchise for Lake Shore Avenue the night before. An advertisement of November 1909 for a house on the avenue tells the reader to take the Grand Avenue car.
+- **Known:** the data has "after 1 July 1907", the day the City Council granted the franchise, by the Oakland Tribune of 2 July 1907, read as a scan. It runs from Walavista Avenue along Lake Shore Avenue to the company's tracks on Grand Avenue, so it is for the whole track and not an extension. chicagorailfan's table has 1904. An advertisement of November 1909 for a house on the avenue tells the reader to take the Grand Avenue car.
 - **Looked:** the Tribune's issues of 1904 to 1912 in the cache, as OCR text, on 28 December 2026. No opening found.
 - **Would settle it:** the Tribune of 1908 to 1912, issue by issue; Sappers.
 

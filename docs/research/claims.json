@@ -1756,6 +1756,46 @@
       "seen": "scan",
       "read": "2026-12-28",
       "row": "Sacramento Street / Northbrae (later H) | opened | 15 Nov 1911"
+    },
+    "oakland-tribune-1905-opened": {
+      "event": "opened",
+      "about": "the link along Linda Avenue",
+      "date": "1905",
+      "as": "electric",
+      "source": "oakland-tribune",
+      "url": "https://archive.org/details/oakland-tribune-1905-09-23",
+      "words": "Car line on street (Linda ave.), close to Key Route, school, stores, etc.",
+      "remark": "From an advertisement for a house in the paper of 23 September 1905. The paper of 16 May 1905 has the franchise for Linda Avenue sold, so the line came between the two.",
+      "seen": "scan",
+      "read": "2026-12-28",
+      "row": "Oakland Ave - Linda Ave link | opened | between May and 23 Sept 1905"
+    },
+    "oakland-tribune-1900-06-19-opened": {
+      "event": "opened",
+      "about": "Bancroft Way to Berkeley station",
+      "date": "1900-06-19",
+      "as": "electric",
+      "source": "oakland-tribune",
+      "url": "https://archive.org/details/oakland-tribune-1900-06-20",
+      "words": "The first car to pass over the new road made a trial trip late yesterday afternoon.",
+      "remark": "From the paper of 20 June 1900. It goes on that \"a regular service has been started\".",
+      "seen": "scan",
+      "read": "2026-12-28",
+      "row": "Telegraph Ave, Berkeley end | first car | 19 June 1900"
+    },
+    "oakland-tribune-1907-07-01-opened": {
+      "event": "opened",
+      "about": "Lakeshore Avenue",
+      "date": "1907-07-01",
+      "when": "after",
+      "as": "electric",
+      "source": "oakland-tribune",
+      "url": "https://archive.org/details/oakland-tribune-1907-07-02",
+      "words": "The City Council last night granted to the Oakland Traction Consolidated a franchise for a single or double track street electric railroad",
+      "remark": "Part of a sentence. The franchise, not the opening: it runs from Walavista Avenue along Lake Shore Avenue to the tracks on Grand Avenue.",
+      "seen": "scan",
+      "read": "2026-12-28",
+      "row": "18 Lakeshore | franchise | granted 1 July 1907"
     }
   }
 }

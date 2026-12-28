@@ -27,10 +27,10 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "1904",
+                    "date": "after 1907-07-01",
                     "basis": {
-                        "claims": ["chicagorailfan/1904-opened", "oakland-tribune/1907-07-02-lake-shore-franchise"],
-                        "reasoning": "In doubt: the city granted the franchise for the avenue on 1 July 1907. docs/research/open-questions.md has the question."
+                        "claims": ["oakland-tribune/1907-07-02-lake-shore-franchise", "chicagorailfan/1904-opened"],
+                        "reasoning": "The city granted the franchise for this stretch on 1 July 1907, so cars began no earlier. When they did was not found. 1904 by chicagorailfan's table, which the franchise rules out."
                     }
                 }
             }

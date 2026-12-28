@@ -356,7 +356,7 @@
         "note": "The 1911 map shows a jog round the west side of the campus; the streets are taken from the 1932 list.",
         "opened": [
           {"part": "Oxford Street and the Spruce Street loop", "claim": "hanson-1959-03-1900-06-opened", "date": "1900-06", "when": "about", "as": "electric", "source": "hanson-1959-03", "note": "June or July 1900. No source of the time confirms it."},
-          {"part": "Bancroft Way to Berkeley station", "claim": "hanson-1959-03-1900-05-26-opened", "date": "1900-05-26", "as": "electric", "source": "hanson-1959-03"}
+          {"part": "Bancroft Way to Berkeley station", "claim": "oakland-tribune-1900-06-19-opened", "date": "1900-06-19", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1900-06-20", "note": "The first car, on trial; regular service by 20 June. The track was finished on 26 May by the Western Railroader of March 1959."}
         ],
         "runs": [
           {
@@ -591,7 +591,7 @@
         "opened": [
           {"part": "Oakland Avenue", "claim": "localwiki-1890-08-01-opened", "date": "1890-08-01", "as": "cable", "source": "localwiki", "url": "https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company", "note": "17 or 20 August 1890 by other sources."},
           {"part": "Oakland Avenue", "claim": "hanson-1959-03-1896-06-11-opened", "date": "1896-06-11", "as": "electric", "from": "cable", "source": "hanson-1959-03"},
-          {"part": "the link along Linda Avenue", "claim": "history-of-piedmont-1904-opened-2", "date": "1904", "as": "electric", "source": "history-of-piedmont", "streets": ["Linda Ave"], "note": "The upper end of Oakland Avenue closed the same year."}
+          {"part": "the link along Linda Avenue", "claim": "oakland-tribune-1905-opened", "date": "1905", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1905-09-23", "streets": ["Linda Ave"], "note": "Between May 1905, when the franchise was sold, and 23 September 1905. The upper end of Oakland Avenue closed in 1904 by History of Piedmont."}
         ],
         "closed": [
           {"part": "Oakland Avenue and Linda Avenue", "claim": "western-railroader-news-1948-06-closed-2", "date": "1948-06", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8", "note": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."}
@@ -634,7 +634,7 @@
         "company": "Oakland Traction",
         "note": "The far end is from the 1932 list.",
         "opened": [
-          {"part": "Lakeshore Avenue", "claim": "chicagorailfan-1904-opened", "date": "1904", "as": "electric", "source": "chicagorailfan", "note": "The only source found."}
+          {"part": "Lakeshore Avenue", "claim": "oakland-tribune-1907-07-01-opened", "date": "1907-07-01", "when": "after", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1907-07-02", "note": "The day the city granted the franchise. The opening was not found. chicagorailfan has 1904."}
         ],
         "closed": [
           {"part": "the whole line", "claim": "western-railroader-news-1948-03-27-closed", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["Lakeshore Ave"], "note": "The last cars ran that Saturday evening."}
@@ -1726,7 +1726,7 @@
         "opened": [
           {"part": "Telegraph Avenue, to 36th Street", "claim": "wikipedia-1869-opened", "date": "1869", "as": "horse", "source": "wikipedia", "url": "https://en.wikipedia.org/wiki/Oakland_Railroad_Company", "note": "To Temescal Creek in 1870 and the university in 1873."},
           {"part": "Telegraph Avenue", "claim": "hanson-1959-03-1893-01-01-opened", "date": "1893-01-01", "as": "electric", "from": "horse", "source": "hanson-1959-03", "streets": ["Telegraph Ave"], "note": "The first paying car."},
-          {"part": "Bancroft Way to Berkeley station", "claim": "hanson-1959-03-1900-05-26-opened", "date": "1900-05-26", "as": "electric", "source": "hanson-1959-03"},
+          {"part": "Bancroft Way to Berkeley station", "claim": "oakland-tribune-1900-06-19-opened", "date": "1900-06-19", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1900-06-20", "note": "The first car, on trial; regular service by 20 June. The track was finished on 26 May by the Western Railroader of March 1959."},
           {"part": "University Avenue to West Berkeley", "claim": "mshhig-1891-05-opened", "date": "1891-05", "as": "horse", "source": "mshhig"},
           {"part": "University Avenue to West Berkeley", "claim": "oakland-tribune-1903-05-07-opened", "date": "1903-05-07", "when": "by", "as": "electric", "from": "horse", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1903-05-08"}
         ],
@@ -1900,7 +1900,7 @@
         "opened": [
           {"part": "Oakland Avenue", "claim": "localwiki-1890-08-01-opened", "date": "1890-08-01", "as": "cable", "source": "localwiki", "url": "https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company", "note": "17 or 20 August 1890 by other sources."},
           {"part": "Oakland Avenue", "claim": "hanson-1959-03-1896-06-11-opened", "date": "1896-06-11", "as": "electric", "from": "cable", "source": "hanson-1959-03"},
-          {"part": "the link along Linda Avenue", "claim": "history-of-piedmont-1904-opened-2", "date": "1904", "as": "electric", "source": "history-of-piedmont", "note": "The upper end of Oakland Avenue closed the same year."},
+          {"part": "the link along Linda Avenue", "claim": "oakland-tribune-1905-opened", "date": "1905", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1905-09-23", "note": "Between May 1905, when the franchise was sold, and 23 September 1905. The upper end of Oakland Avenue closed in 1904 by History of Piedmont."},
           {"part": "38th Avenue", "claim": "chicagorailfan-1907-opened-2", "date": "1907", "as": "electric", "source": "chicagorailfan", "streets": ["38th Ave"], "note": "The only source found."}
         ],
         "closed": [
@@ -2038,7 +2038,7 @@
         "caveat": "The end at Oakmore Road, beyond the Leimert bridge, is not drawn.",
         "opened": [
           {"part": "Park Boulevard", "claim": "hanson-1959-03-1896-07-04-opened", "date": "1896-07-04", "as": "electric", "source": "hanson-1959-03", "note": "1893 by Oakland LocalWiki and 1895 by chicagorailfan. The outer end closed in 1898."},
-          {"part": "Lakeshore Avenue", "claim": "chicagorailfan-1904-opened", "date": "1904", "as": "electric", "source": "chicagorailfan", "note": "The only source found."}
+          {"part": "Lakeshore Avenue", "claim": "oakland-tribune-1907-07-01-opened", "date": "1907-07-01", "when": "after", "as": "electric", "source": "oakland-tribune", "url": "https://archive.org/details/oakland-tribune-1907-07-02", "note": "The day the city granted the franchise. The opening was not found. chicagorailfan has 1904."}
         ],
         "closed": [
           {"part": "the whole route", "claim": "western-railroader-news-1948-03-27-closed-4", "date": "1948-03-27", "source": "western-railroader-news", "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-04_11_6", "streets": ["Park Blvd", "Lakeshore Ave"], "note": "The last cars ran that Saturday evening."}
