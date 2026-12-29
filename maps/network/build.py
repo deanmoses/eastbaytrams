@@ -71,7 +71,7 @@ ABOUT = (
     "one street on which the same is known from end to end: the `tracks` that lay there, each with the `evidence` "
     "its rails rest on, the dated `use` that holds there and the `services` that rode those rails. A point is where a "
     "track or a service's run ends. The file holds ids and where things are: names, companies, kinds, sources and "
-    "reasons are in the records, by id. `town` is the city whose limits of today a stretch lies in, from the "
+    "reasons are in the records, by id. `town` is the town whose limits of today a stretch lies in, from the "
     "Census Bureau's places. `names`, at the top, gives what each street was called then, by today's name. "
     "The street geometry is from the US Census Bureau's TIGER/Line files."
 )

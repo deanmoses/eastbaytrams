@@ -158,7 +158,7 @@ A page for each old service that has one, a tram or a train, which `docs/history
 
 A page for each of the 11 cities the old network ran in, which `docs/history-pages.md` plans under "City pages". All are development pages, with an index at `/dev/cities`. **No city page is live,** for the reasons no service page is. `src/lib/cities/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
 
-- **A city is today's city limits.** A stretch of street outside every city, as in Kensington or Ashland, is on no page.
+- **A city is today's city limits.** A town that is no city, as Kensington or Ashland, has a record and no page: a service's page names it without a link.
 - **No count of the numbered routes alone is given.** Those are the routes of the 1932 list, which was not the network's peak.
 - **To go live,** a city page needs what a service page does, and a move to its address at the top level, as `/berkeley`, which `docs/history-pages.md` gives.
 

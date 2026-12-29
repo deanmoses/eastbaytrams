@@ -33,10 +33,11 @@ const page = (name: string) => {
     return found;
 };
 
-test('every city of the limits file has one page, at an address of its own', () => {
+test('every town whose record has a page has one, in the order of the limits file, at an address of its own', () => {
+    const paged = new Set(contents.filter((town) => town.page !== undefined).map((town) => town.name));
     assert.deepEqual(
         pages.map((city) => city.name),
-        towns.map((town) => town.name),
+        towns.map((town) => town.name).filter((name) => paged.has(name)),
     );
     assert.equal(new Set(pages.map((city) => city.slug)).size, pages.length);
 });
@@ -55,10 +56,11 @@ test('every city has lines, streets and a map that lights them by its name', () 
     }
 });
 
-test("every line of the file that lies in a city is on that city's page", () => {
+test('every line of the file lies in a town that has a record, and every city has a line', () => {
     const stretches = network.features.filter((feature) => isStretch(feature));
     const placed = new Set(stretches.flatMap((stretch) => stretch.properties.town ?? []));
-    assert.deepEqual([...placed].toSorted(), pages.map((city) => city.name).toSorted());
+    assert.ok(stretches.every((stretch) => stretch.properties.town !== undefined));
+    assert.deepEqual([...placed].toSorted(), contents.map((town) => town.name).toSorted());
 });
 
 test('Berkeley comes out as the files have it', () => {

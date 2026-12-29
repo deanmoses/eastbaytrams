@@ -109,7 +109,7 @@
                             "minLength": 1
                         },
                         "town": {
-                            "description": "The city whose limits of today hold the stretch. Left out outside every city.",
+                            "description": "The town whose limits of today hold the stretch, by the `name` of its record in data/rail/towns/. Left out outside every town.",
                             "type": "string",
                             "minLength": 1
                         },

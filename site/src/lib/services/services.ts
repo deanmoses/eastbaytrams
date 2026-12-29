@@ -99,7 +99,7 @@ function streetsOf(
 const IN_TOWN = 150;
 
 /**
- * The towns a service ran through, in the order it ran: the cities the map puts enough of it in. A street's
+ * The towns a service ran through, in the order it ran: the towns the map puts enough of it in. A street's
  * stretches are taken from the end the service came onto it by, which is the end nearest the street before.
  */
 function townsOf(listed: Told, rode: Stretch[]): string[] {
