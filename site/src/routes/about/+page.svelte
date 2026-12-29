@@ -7,7 +7,6 @@ and its founder is a short part of it. It is the one page that names the founder
     import { resolve } from '$app/paths';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
-    import { MAIL } from '#lib/site.ts';
 </script>
 
 <PageHead
@@ -69,6 +68,6 @@ and its founder is a short part of it. It is the one page that names the founder
             This belongs to everyone who wants trams back. Want them in your town? Want to get involved?
             <a href={resolve('/contact')}>Tell us so</a>.
         </p>
-        <p>Writing a story? Write to <a href="mailto:{MAIL.press}?subject=Press">{MAIL.press}</a>.</p>
+        <p>Writing a story? <a href={resolve('/contact')}>Get in touch</a>.</p>
     </section>
 </main>
