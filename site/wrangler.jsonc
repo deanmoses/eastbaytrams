@@ -1,13 +1,21 @@
-// The Worker that serves eastbaytrams.org. It has no code: Cloudflare serves the files in build/ as they are, which
-// on the free plan is free and unlimited. `npm run build` writes build/, and git ignores it. site/CLAUDE.md explains
-// publishing.
+// The Worker that serves eastbaytrams.org. Cloudflare serves the files in build/ as they are, without running any
+// code, which on the free plan is free and unlimited. `npm run build` writes build/, and git ignores it.
+// site/CLAUDE.md explains publishing, and under "Counting" what the code is for.
 {
     "name": "eastbaytrams-site",
     // The EastBayTrams account, the same id as in infra/main.tf.
     "account_id": "cde23353170dc81224d3dcdcc36af9d6",
     "compatibility_date": "2026-12-26",
+    // Runs only for an address that matches no file: the one a page sends its reading to, and what scanners probe
+    // for. Never set `run_worker_first`: past the free plan's 100,000 runs a day, every address it names answers
+    // with an error instead of its page.
+    "main": "./src/worker/index.ts",
+    // Where the code writes each reading, a Workers Analytics Engine dataset. The first line written creates it.
+    "analytics_engine_datasets": [{ "binding": "reads", "dataset": "eastbaytrams_reads" }],
     "assets": {
         "directory": "./build",
+        // The code hands every other address back to the files through this.
+        "binding": "files",
         // An address that matches no file answers with build/404.html and status 404.
         // Never "single-page-application": it answers a missing file with a page and status 200, and the caching rule in
         // infra/eastbaytrams.tf would have a browser keep that in the file's place for a year.

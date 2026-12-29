@@ -1,7 +1,8 @@
 {
     "$schema": "https://unpkg.com/knip@6/schema.json",
     // Run by render.py and by the build, and by scripts/lint.sh: not imported by a page.
-    "entry": ["assets.ts", "check-data.ts", "check-docs.ts"],
+    // src/worker/index.ts is the Worker's code, which wrangler.jsonc names.
+    "entry": ["assets.ts", "check-data.ts", "check-docs.ts", "src/worker/index.ts"],
     // Run by scripts/lint.sh, and knip does not read shell scripts.
     "ignoreDependencies": ["markdownlint-cli2"],
 }

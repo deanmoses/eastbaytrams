@@ -4,7 +4,7 @@ The source of eastbaytrams.org. The campaign's pages and the history pages are a
 
 ## SvelteKit, built to plain files
 
-The site is a SvelteKit project. Its build writes every page ahead of time to a plain HTML file in `build/`, and the Cloudflare Worker serves those files with no code of its own. The owner's plan for this is in `docs/history-pages.md`, under "Build strategy".
+The site is a SvelteKit project. Its build writes every page ahead of time to a plain HTML file in `build/`, and the Cloudflare Worker serves those files without running code for any of them. The owner's plan for this is in `docs/history-pages.md`, under "Build strategy".
 
 - **The build never runs Python.** What it borrows from the rest of the repo is already built and committed there.
 - **The code is TypeScript,** under every check the compiler offers: `tsconfig.json` lists them. Components are `<script lang="ts">`. Node runs `assets.ts` and the tests as they are, with no compile step, so a relative import ends in `.ts`, and syntax Node cannot strip (enums, namespaces, parameter properties) is an error.
@@ -42,6 +42,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/routes/sitemap.xml/+server.ts` — writes `sitemap.xml`, the list of the site's pages, from the pages under `src/routes/`.
 - `src/routes/share/` — draws each page's share picture to `/share/<the page's path>.jpg`.
 - `src/routes/+layout.server.ts` — hands every page's head its share picture and the day its record last changed.
+- `src/lib/count/`, `src/worker/` — what a page sends once a browser has loaded it, and the Worker's code that writes it down. "Counting" below.
 - `src/lib/site.ts` — the site's address and names, for the places that must give a whole address.
 - `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
 - `assets.ts` — the part of the build that copies shared assets from the rest of the repo into `static/built/` and `src/built/`.
@@ -56,7 +57,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `vite.config.ts` — the build's config: SvelteKit, its static adapter, the content security policy, and the step that keeps the development pages out of `build/`.
 - `package.json`, `package-lock.json` — the Node packages, at exact versions. Dependabot raises them, as "Dependency updates" below says. To raise one by hand, commit the lockfile with it. `allowScripts` in `package.json` says which packages may run a script when installed: none do.
 - **TypeScript stays at 6,** not 7. The owner chose 6 on 27 December 2026, because `svelte-check` calls its TypeScript 7 support experimental and needs a helper package for it. The lint's typed rules also need it: they come from typescript-eslint, which does not take TypeScript 7 yet (8.76 allows below 6.1). TypeScript has no part in building the site.
-- `wrangler.jsonc` — the config of the Cloudflare Worker that serves `build/`.
+- `wrangler.jsonc` — the config of the Cloudflare Worker that serves `build/` and runs `src/worker/index.ts`.
 - `art/` — small pages that draw the site's pictures: the icons and the front page's link-preview picture. They are sources, not part of the site.
 - `render.py` — photographs the pages in `art/` into `static/built/`. It needs a Mac with Google Chrome, and Node.
 - `build/`, `.svelte-kit/`, `node_modules/` — made by the build and by `npm ci`. Git ignores them.
@@ -233,9 +234,21 @@ A service's page shows the historic photographs taken where it ran, a town's tho
 ## Rules
 
 - **Colors.** Never write a color value in a page, a component or CSS. Use a variable from `src/built/colors.css`, or one of the short names `src/style.css` gives them. A new color goes in `style/colors.tokens.json` first.
-- **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026 as the site's only analytics. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under a local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. Add no other analytics. The historic photographs are not a third party's: they load from `photos.eastbaytrams.org`, the campaign's own store, on the history pages.
+- **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under a local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. The site's own count of its readers, under "Counting" below, goes to no other host. Add no other analytics. The historic photographs are not a third party's: they load from `photos.eastbaytrams.org`, the campaign's own store, on the history pages.
 - **The content security policy** is set in `vite.config.ts`, under `csp`, and SvelteKit writes it into each built page. It allows the site's own scripts, styles, pictures and fonts, pictures from the campaign's photograph store, and nothing from another host but the analytics. `static/_headers` adds the ban on framing. Before a page loads something from elsewhere, widen the policy in the same commit. `npm run preview` serves the built site with the policy in force: a blocked thing shows in the browser's console there.
 - **Contact details are the three addresses in `MAIL` of `src/lib/site.ts`,** each a role, and nothing else: never a person's name, address or phone number, since the repo is public. `infra/CLAUDE.md` says what carries the mail, under "Email". Never publish an address there before the owner has said it takes mail.
+
+## Counting
+
+The site counts its own readers, because Cloudflare's free numbers cannot tell a reader from a robot. The owner chose this on 29 December 2026. `analytics/CLAUDE.md` says how the count is read.
+
+- **A page tells the site once a browser has loaded it.** `src/routes/+layout.svelte` posts the page's path and the page that linked to it to `/count`, and `src/worker/index.ts` writes one line to a Workers Analytics Engine dataset, with the sender's address, network, city and browser. Cloudflare keeps a line three months.
+- **The Worker's code never runs for a page or a file.** It runs for an address that matches no file. So a fault in it, or the free plan's limit of 100,000 runs a day, stops the counting and nothing else. **Never set `run_worker_first`** in `wrangler.jsonc`: past the limit, every address it names answers with an error.
+- **Never send a query.** A street lookup's answer has the address asked about in its query. The page sends its path alone, and the Worker drops the query of what linked to it.
+- **`/reuse` says what the count is for, not what a line holds,** so that it does not go stale. Change it in the same commit as anything that uses a line for more than counting pages and telling readers from robots, or that sets a cookie.
+- **No page or file may be at `/count`.**
+- **The dev server and `npm run preview` have no Worker,** so nothing is sent from the first and nothing takes it on the second. To run the Worker here: `npm run build`, then `npx wrangler dev`, at the version the deploy workflow pins.
+- **Not done:** nothing tests that a built page sends its reading.
 
 ## How the page is made
 
@@ -273,10 +286,10 @@ A service's page shows the historic photographs taken where it ran, a town's tho
 
 ## Publishing
 
-The site is served by a Cloudflare Worker named `eastbaytrams-site`, in the campaign's own account. It has no code: Cloudflare serves the files in `build/` as they are. `wrangler.jsonc` is its whole config.
+The site is served by a Cloudflare Worker named `eastbaytrams-site`, in the campaign's own account. Cloudflare serves the files in `build/` as they are, without running code. The Worker's only code is the counting, under "Counting" above. `wrangler.jsonc` is its whole config.
 
-- **A push to `main` publishes.** `.github/workflows/deploy.yml` runs when anything under `site/` changes, or anything the build borrows or reads: the colors, the font files, the tram drawings, the records under `data/`, the maps the pages read and `photos/images.json`. It runs `scripts/check.sh`, which builds the site into `build/`, then `wrangler deploy`, which uploads that folder. Never deploy by hand, and never change the Worker in the Cloudflare dashboard.
-- **The free plan is enough,** and the site must stay within it. Requests for static files are free and unlimited. The limits are 20,000 files and 25 MiB a file. Adding code to the Worker would bring a daily request limit, so ask the owner first.
+- **A push to `main` publishes.** `.github/workflows/deploy.yml` runs when anything under `site/` changes, or anything the build borrows or reads: the colors, the font files, the tram drawings, the records under `data/`, the maps the pages read and `photos/images.json`. It runs `scripts/check.sh`, which builds the site into `build/`, then `wrangler deploy`, which uploads that folder and the Worker's code. Never deploy by hand, and never change the Worker in the Cloudflare dashboard.
+- **The free plan is enough,** and the site must stay within it. Requests for static files are free and unlimited. The limits are 20,000 files and 25 MiB a file. The Worker's code has a limit of 100,000 runs a day, which "Counting" says how the pages are kept clear of. Ask the owner before having code run for more addresses.
 - **One address.** The Worker answers only at `eastbaytrams.org`. Its `workers.dev` address and per-version preview addresses are off. `www.eastbaytrams.org` redirects to it, by a rule in `infra/`, not by the Worker.
 - **The domain** is attached as a custom domain in `wrangler.jsonc`, which has Cloudflare make the DNS record and certificate. So `infra/` holds no record for the bare domain, and must not gain one.
 - **Wrangler's version** is pinned in the deploy workflow. Raise it there on purpose, never to `latest`. The workflow turns off `.npmrc`'s 7-day wait for that one command, so a pin newer than that still installs.

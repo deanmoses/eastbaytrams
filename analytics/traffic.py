@@ -1,0 +1,525 @@
+"""Who reads eastbaytrams.org: fetch Cloudflare's counts to this machine, sort people from bots, and report.
+
+    uv run --locked python analytics/traffic.py collect
+    uv run --locked python analytics/traffic.py report --days 7
+    uv run --locked python analytics/traffic.py sql "select class, count(*) from visitors group by all"
+
+`collect` asks Cloudflare's GraphQL analytics API for every day it lacks, back to the oldest the API still answers for,
+and for today again, and the store of the site's own count for the same days, and writes what comes back as JSON
+lines, one file per source per day. `report` and `sql` read
+those files through the views in views.sql; nothing else is stored. CLAUDE.md beside this file says where the numbers
+are kept, what the token is and what each class of visitor means.
+"""
+
+import argparse
+import datetime as dt
+import ipaddress
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+# Neither id is a secret: the account's is in site/wrangler.jsonc, and the zone's opens nothing without a token.
+ACCOUNT = "cde23353170dc81224d3dcdcc36af9d6"
+ZONE = "c188ed0b553d809625ef1e48d69ee444"
+SITE = "eastbaytrams.org"
+API = "https://api.cloudflare.com/client/v4/graphql"
+# A day is the East Bay's, midnight to midnight.
+PACIFIC = ZoneInfo("America/Los_Angeles")
+# The day the site opened. Nothing is asked for before it.
+LAUNCH = dt.date(2026, 12, 26)
+# The API refuses a range that reaches further back than about 30 days.
+REACH = dt.timedelta(days=29)
+# The most groups one query answers with. A window that fills it is asked for again in halves.
+LIMIT = 10000
+# Cloudflare goes on adding to an hour for a while after it ends, so a day fetched sooner than this is fetched again.
+SETTLE = dt.timedelta(hours=2)
+# The site's own count: a line for each page a browser loaded, which site/src/worker/index.ts writes to a Workers
+# Analytics Engine dataset. The columns are in the order that file writes them.
+READS_API = f"https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/analytics_engine/sql"
+READS_DATASET = "eastbaytrams_reads"
+READ_COLUMNS = ["path", "referrer", "country", "region", "city", "asn", "network", "colo", "ip", "user_agent", "metro"]
+READS = "SELECT timestamp, _sample_interval AS sample, {columns} FROM {dataset} WHERE timestamp >= toDateTime('{start}') AND timestamp < toDateTime('{end}') ORDER BY timestamp FORMAT JSON"  # noqa: E501
+KEYCHAIN = "eastbaytrams-analytics"
+AGENT = "eastbaytrams-analytics/1 (the campaign's own count of its readers)"
+
+# Every field of a request that the free plan gives. It gives no referrer, query string or network name.
+REQUEST_DIMENSIONS = {
+    "datetimeHour": "hour",
+    "clientRequestHTTPHost": "host",
+    "clientRequestPath": "path",
+    "clientRequestHTTPMethodName": "method",
+    "clientCountryName": "country",
+    "coloCode": "colo",
+    "clientIP": "ip",
+    "userAgent": "user_agent",
+    "clientDeviceType": "device",
+    "verifiedBotCategory": "verified_bot",
+    "clientRequestHTTPProtocol": "protocol",
+    "edgeResponseStatus": "status",
+    "edgeResponseContentTypeName": "content_type",
+    "cacheStatus": "cache",
+}
+REQUESTS = """query($zone: String!, $start: Time!, $end: Time!) { viewer { zones(filter: {zoneTag: $zone}) {
+  rows: httpRequestsAdaptiveGroups(limit: LIMIT, orderBy: [datetimeHour_ASC],
+      filter: {datetime_geq: $start, datetime_lt: $end, requestSource: "eyeball"}) {
+    count avg { sampleInterval } sum { visits edgeResponseBytes } dimensions { DIMENSIONS }
+  } } } }""".replace("LIMIT", str(LIMIT)).replace("DIMENSIONS", " ".join(REQUEST_DIMENSIONS))
+
+# What the analytics script in a reader's browser reported. It has no address, so the owner's visits are in it.
+PAGELOAD_DIMENSIONS = {
+    "requestHost": "host",
+    "requestPath": "path",
+    "refererHost": "referer_host",
+    "refererPath": "referer_path",
+    "countryName": "country",
+    "deviceType": "device",
+    "userAgentBrowser": "browser",
+    "userAgentOS": "os",
+    "bot": "bot",
+}
+PAGELOADS = (
+    """query($account: String!, $start: Time!, $end: Time!) { viewer {
+  accounts(filter: {accountTag: $account}) {
+  rows: rumPageloadEventsAdaptiveGroups(limit: LIMIT,
+      filter: {datetime_geq: $start, datetime_lt: $end, requestHost: "SITE"}) {
+    count avg { sampleInterval } sum { visits } dimensions { DIMENSIONS }
+  } } } }""".replace("LIMIT", str(LIMIT))
+    .replace("SITE", SITE)
+    .replace("DIMENSIONS", " ".join(PAGELOAD_DIMENSIONS))
+)
+
+
+def store() -> Path:
+    """The folder the numbers are kept in, outside the repo: they are not public, and every worktree shares them."""
+    return Path(os.environ.get("EASTBAYTRAMS_ANALYTICS_DIR") or Path.home() / ".local/share/eastbaytrams-analytics")
+
+
+def token() -> str:
+    found = os.environ.get("CLOUDFLARE_ANALYTICS_API_TOKEN")
+    if not found:
+        asked = subprocess.run(
+            ["security", "find-generic-password", "-s", KEYCHAIN, "-w"], capture_output=True, text=True, check=False
+        )
+        found = asked.stdout.strip()
+    if not found:
+        sys.exit(f"No token: the Keychain has no item named {KEYCHAIN}. analytics/CLAUDE.md says how to add it.")
+    return found
+
+
+def ask(secret: str, query: str, variables: dict) -> list[dict]:
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    request = urllib.request.Request(
+        API,
+        data=body,
+        headers={"Authorization": f"Bearer {secret}", "Content-Type": "application/json", "User-Agent": AGENT},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            answer = json.load(response)
+    except urllib.error.HTTPError as error:
+        sys.exit(f"Cloudflare answered {error.code}: {error.read().decode(errors='replace')[:500]}")
+    if answer.get("errors"):
+        sys.exit("Cloudflare refused the query: " + "; ".join(e["message"] for e in answer["errors"]))
+    (scope,) = answer["data"]["viewer"].values()
+    return scope[0]["rows"] if scope else []
+
+
+def stamp(moment: dt.datetime) -> str:
+    return moment.astimezone(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def bounds(day: dt.date) -> tuple[dt.datetime, dt.datetime]:
+    """A Pacific day's first moment and the next day's, which a clock change makes 23 or 25 hours apart."""
+    start = dt.datetime.combine(day, dt.time(), PACIFIC)
+    end = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(), PACIFIC)
+    return start.astimezone(dt.UTC), end.astimezone(dt.UTC)
+
+
+def flatten(row: dict, names: dict[str, str], day: dt.date) -> dict:
+    flat = {"day": day.isoformat()}
+    flat.update({names[field]: value for field, value in row["dimensions"].items()})
+    flat["count"] = row["count"]
+    flat.update(row["sum"])
+    flat["sample"] = row["avg"]["sampleInterval"]
+    return flat
+
+
+def requests_between(secret: str, start: dt.datetime, end: dt.datetime) -> list[dict]:
+    """Every group of requests in a window.
+
+    A full answer has lost groups, and Cloudflare samples a wide window, counting one request in several and so
+    missing a visitor's only report. Either way the window is asked for again in halves, down to an hour.
+    """
+    rows = ask(secret, REQUESTS, {"zone": ZONE, "start": stamp(start), "end": stamp(end)})
+    if len(rows) < LIMIT and all(row["avg"]["sampleInterval"] <= 1 for row in rows):
+        return rows
+    if end - start <= dt.timedelta(hours=1):
+        if len(rows) >= LIMIT:
+            print(f"  {stamp(start)}: more than {LIMIT} groups in one hour, so some are missing", file=sys.stderr)
+        return rows
+    # Halves that fall on the hour, since the groups are by the hour.
+    middle = start + dt.timedelta(hours=max(1, (end - start) // dt.timedelta(hours=2)))
+    return requests_between(secret, start, middle) + requests_between(secret, middle, end)
+
+
+def reads_between(secret: str, day: dt.date, start: dt.datetime, end: dt.datetime) -> list[dict] | None:
+    """Each page a browser loaded in a window, from the site's own count, or nothing if Cloudflare gave no answer."""
+    query = READS.format(
+        columns=", ".join(f"blob{i} AS {name}" for i, name in enumerate(READ_COLUMNS, 1)),
+        dataset=READS_DATASET,
+        start=start.strftime("%Y-%m-%d %H:%M:%S"),
+        end=end.strftime("%Y-%m-%d %H:%M:%S"),
+    )
+    request = urllib.request.Request(
+        READS_API, data=query.encode(), headers={"Authorization": f"Bearer {secret}", "User-Agent": AGENT}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            rows = json.load(response)["data"]
+    except urllib.error.HTTPError as error:
+        # Before the first line is written there is no dataset, and Cloudflare answers with an error.
+        said = error.read().decode(errors="replace")[:300].strip()
+        print(f"  {day}: the site's own count gave no answer ({error.code}: {said})", file=sys.stderr)
+        return None
+    at = dt.datetime.fromisoformat
+    return [
+        {"day": day.isoformat(), "read_at": stamp(at(row.pop("timestamp")).replace(tzinfo=dt.UTC)), **row}
+        for row in rows
+    ]
+
+
+def write_lines(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".partial")
+    partial.write_text("".join(json.dumps(row, separators=(",", ":")) + "\n" for row in rows))
+    partial.replace(path)
+
+
+def days_to_fetch(fetched: dict[str, str], now: dt.datetime) -> list[dt.date]:
+    """Each day the API still answers for that the store lacks, or holds from before the day had settled."""
+    today = now.astimezone(PACIFIC).date()
+    day = max(LAUNCH, today - REACH)
+    wanted = []
+    while day <= today:
+        last = fetched.get(day.isoformat())
+        if not last or dt.datetime.fromisoformat(last) < bounds(day)[1] + SETTLE:
+            wanted.append(day)
+        day += dt.timedelta(days=1)
+    return wanted
+
+
+def own_address() -> str | None:
+    """The address this machine reaches the site from, as Cloudflare sees it."""
+    request = urllib.request.Request(f"https://{SITE}/cdn-cgi/trace", headers={"User-Agent": AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            found = re.search(r"^ip=(\S+)$", response.read().decode(), re.MULTILINE)
+    except OSError:
+        return None
+    return found.group(1) if found else None
+
+
+def read_own(folder: Path) -> list[str]:
+    """The owner's addresses, one a line, with anything after a # a note. A line may be a range, as 2001:db8::/64."""
+    path = folder / "own-ips.txt"
+    if not path.exists():
+        return []
+    return [line.split("#")[0].strip() for line in path.read_text().splitlines() if line.split("#")[0].strip()]
+
+
+def note_own_address(folder: Path) -> None:
+    address = own_address()
+    if not address:
+        print("Could not read this machine's address from the site, so none was added to own-ips.txt")
+        return
+    if any(ipaddress.ip_address(address) in ipaddress.ip_network(known, strict=False) for known in read_own(folder)):
+        return
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / "own-ips.txt").open("a") as file:
+        file.write(f"{address}  # this machine, first seen {dt.date.today().isoformat()}\n")
+    print("Added this machine's address to own-ips.txt")
+
+
+def collect(_: argparse.Namespace) -> None:
+    folder = store()
+    secret = token()
+    note_own_address(folder)
+    state_path = folder / "state.json"
+    state = json.loads(state_path.read_text()) if state_path.exists() else {}
+    now = dt.datetime.now(dt.UTC)
+    for day in days_to_fetch(state.get("fetched", {}), now):
+        start, end = bounds(day)
+        requests = [flatten(row, REQUEST_DIMENSIONS, day) for row in requests_between(secret, start, end)]
+        loads = ask(secret, PAGELOADS, {"account": ACCOUNT, "start": stamp(start), "end": stamp(end)})
+        pageloads = [flatten(row, PAGELOAD_DIMENSIONS, day) for row in loads]
+        write_lines(folder / "raw/requests" / f"{day}.jsonl", requests)
+        write_lines(folder / "raw/pageloads" / f"{day}.jsonl", pageloads)
+        reads = reads_between(secret, day, start, end)
+        if reads is not None:
+            write_lines(folder / "raw/reads" / f"{day}.jsonl", reads)
+        state.setdefault("fetched", {})[day.isoformat()] = now.isoformat()
+        state_path.write_text(json.dumps(state, indent=2) + "\n")
+        sampled = max((row["sample"] for row in requests), default=1)
+        print(
+            f"{day}: {sum(row['count'] for row in requests)} requests in {len(requests)} groups, "
+            f"{sum(row['count'] for row in pageloads)} page loads reported by browsers, "
+            f"{len(reads or [])} pages in the site's own count"
+            + (f", sampled 1 in {sampled:g} at most" if sampled > 1 else "")
+        )
+    print(f"Kept in {folder}")
+
+
+def classify(user_agent: str, rules: list[dict]) -> tuple[str, str] | None:
+    """The kind and name of the first rule a user agent matches, or nothing for what looks like a person's browser."""
+    for rule in rules:
+        if re.search(rule["pattern"], user_agent, re.IGNORECASE):
+            return rule["kind"], rule["name"]
+    if not user_agent.startswith("Mozilla/"):
+        return "script", user_agent.split("/")[0][:40] or "no user agent"
+    return None
+
+
+def network_kind(network: str, rules: list[dict]) -> tuple[str, str] | None:
+    """The kind and name of the first rule a network's name matches, or nothing for one people read from."""
+    for rule in rules:
+        if re.search(rule["pattern"], network, re.IGNORECASE):
+            return rule["kind"], rule["name"]
+    return None
+
+
+def connect():
+    """DuckDB with the views of views.sql over the store, the owner's addresses and each user agent's kind."""
+    import duckdb  # Here, so that `collect` needs nothing uv has to install.
+
+    folder = store()
+    if not list((folder / "raw/requests").glob("*.jsonl")):
+        sys.exit(f"Nothing collected yet in {folder}: run `collect` first.")
+    if not list((folder / "raw/reads").glob("*.jsonl")):
+        # A store from before the site counted for itself. The view needs a file to read.
+        write_lines(folder / "raw/reads/none.jsonl", [])
+    db = duckdb.connect()
+    sql = (HERE / "views.sql").read_text().replace("{raw}", str(folder / "raw").replace("'", "''"))
+    staging, views = sql.split("-- THE AGENTS TABLE GOES HERE")
+    db.execute(staging)
+    own = [ipaddress.ip_network(network, strict=False) for network in read_own(folder)]
+    db.execute("create table own_addresses (ip varchar)")
+    for (address,) in db.execute("select ip from requests union select ip from reads").fetchall():
+        if any(ipaddress.ip_address(address) in network for network in own):
+            db.execute("insert into own_addresses values (?)", [address])
+    rules = json.loads((HERE / "agents.json").read_text())["rules"]
+    db.execute("create table agents (user_agent varchar, kind varchar, name varchar)")
+    for (user_agent,) in db.execute("select user_agent from requests union select user_agent from reads").fetchall():
+        found = classify(user_agent, rules)
+        if found:
+            db.execute("insert into agents values (?, ?, ?)", [user_agent, *found])
+    hosts = json.loads((HERE / "networks.json").read_text())["rules"]
+    db.execute("create table networks (network varchar, kind varchar, name varchar)")
+    for (network,) in db.execute("select distinct network from reads").fetchall():
+        found = network_kind(network, hosts)
+        if found:
+            db.execute("insert into networks values (?, ?, ?)", [network, *found])
+    db.execute(views)
+    return db
+
+
+def table(db, title: str, query: str, parameters: list | None = None) -> None:
+    result = db.execute(query, parameters or [])
+    names = [column[0] for column in result.description]
+    rows = [["" if cell is None else str(cell) for cell in row] for row in result.fetchall()]
+    print(f"\n## {title}\n")
+    if not rows:
+        print("Nothing.")
+        return
+    widths = [max(len(name), *(len(row[i]) for row in rows)) for i, name in enumerate(names)]
+    # Numbers to the right, words to the left.
+    right = [all(re.fullmatch(r"-?[\d.,]+%?", row[i]) or not row[i] for row in rows) for i in range(len(names))]
+    for line in [names, ["-" * width for width in widths], *rows]:
+        cells = [cell.rjust(widths[i]) if right[i] else cell.ljust(widths[i]) for i, cell in enumerate(line)]
+        print("  ".join(cells).rstrip())
+
+
+def report(arguments: argparse.Namespace) -> None:
+    db = connect()
+    last = dt.date.fromisoformat(arguments.to) if arguments.to else dt.datetime.now(PACIFIC).date()
+    first = dt.date.fromisoformat(arguments.since) if arguments.since else last - dt.timedelta(days=arguments.days - 1)
+    span = [first, last]
+    print(f"# eastbaytrams.org, {first} to {last}, Pacific days")
+    print("\nThe first tables are the site's own count, which began the day its counting code was published: a reader")
+    print("is a browser that loaded a page, on a network people read from, less the owner's addresses. The tables")
+    print("after them are from Cloudflare's records, which reach back to the launch and cannot tell a reader from a")
+    print("bot driving a browser. CLAUDE.md beside traffic.py says what each class is.")
+    table(
+        db,
+        "Readers each day",
+        """select day,
+              count(*) filter (class = 'human') as readers,
+              coalesce(sum(pages) filter (class = 'human'), 0) as their_pages,
+              count(*) filter (class = 'human' and pages > 1) as read_more_than_one,
+              count(*) filter (class = 'human' and bay_area) as bay_area_readers,
+              coalesce(sum(pages) filter (class = 'own'), 0) as own_pages,
+              count(*) filter (class = 'bot') as bots_in_browsers
+           from readers where day between ? and ? group by day order by day""",
+        span,
+    )
+    table(
+        db,
+        "Pages readers read",
+        """select path, count(*) as views, count(distinct ip) as readers
+           from reads_sorted where class = 'human' and day between ? and ?
+           group by path order by views desc, path limit 25""",
+        span,
+    )
+    table(
+        db,
+        "Where readers are",
+        """select country, region, city, count(*) as reader_days, sum(pages) as pages
+           from readers where class = 'human' and day between ? and ?
+           group by all order by reader_days desc, pages desc limit 25""",
+        span,
+    )
+    table(
+        db,
+        "What sent readers: the page that linked to the first page each read",
+        """select coalesce(nullif(came_from, ''), '(none: typed, a bookmark, an app)') as came_from,
+              count(*) as reader_days, sum(pages) as pages
+           from readers where class = 'human' and day between ? and ?
+           group by all order by reader_days desc, pages desc limit 25""",
+        span,
+    )
+    table(
+        db,
+        "Each reader, for checking the sorting",
+        """select day, class, name, city, network, pages, left(came_from, 40) as came_from,
+              left(user_agent, 60) as user_agent
+           from readers where class <> 'own' and day between ? and ? order by day, class, pages desc limit 80""",
+        span,
+    )
+    table(
+        db,
+        "Each day, from Cloudflare's records",
+        """select day,
+              count(*) filter (class = 'human') as people,
+              coalesce(sum(pages) filter (class = 'human'), 0) as their_pages,
+              count(*) filter (class = 'human' and bay_area) as bay_area_people,
+              count(*) filter (class = 'likely human') as likely_people,
+              coalesce(sum(pages) filter (class = 'likely human'), 0) as their_pages_,
+              coalesce(sum(pages) filter (class = 'own'), 0) as own_pages,
+              coalesce(sum(page_requests) filter (class in ('bot', 'pretender')), 0) as bot_page_requests
+           from visitors where day between ? and ? group by day order by day""",
+        span,
+    )
+    table(
+        db,
+        "Pages people read, from Cloudflare's records",
+        """select path, sum(count) as views, count(distinct ip) as people
+           from pageviews where class in ('human', 'likely human') and status = 200 and day between ? and ?
+           group by path order by views desc, path limit 25""",
+        span,
+    )
+    table(
+        db,
+        "Where people are, from Cloudflare's records",
+        """select country, case when bay_area then 'San Jose (Bay Area, roughly)' else colos end as data_center,
+              count(*) as visitor_days, sum(pages) as pages
+           from visitors where class in ('human', 'likely human') and day between ? and ?
+           group by all order by visitor_days desc, pages desc limit 20""",
+        span,
+    )
+    table(
+        db,
+        "Each person, from Cloudflare's records, for checking the sorting",
+        """select day, class, country, colos, pages, beacons, assets, not_found, left(user_agent, 90) as user_agent
+           from visitors where class in ('human', 'likely human') and day between ? and ?
+           order by day, pages desc limit 60""",
+        span,
+    )
+    table(
+        db,
+        "Where browsers came from, as the analytics script reported it (the owner's visits are in these)",
+        """select coalesce(nullif(referer_host, ''), '(none: typed, a bookmark, an app)') as from_site,
+              sum(count) as page_loads, sum(visits) as visits
+           from pageloads where referer_host <> 'eastbaytrams.org' and day between ? and ?
+           group by all order by page_loads desc limit 20""",
+        span,
+    )
+    table(
+        db,
+        "Entry pages, as the analytics script reported it (the owner's visits are in these)",
+        """select path, sum(visits) as visits from pageloads where visits > 0 and day between ? and ?
+           group by path order by visits desc limit 15""",
+        span,
+    )
+    table(
+        db,
+        "Bots, by kind",
+        """select kind, name, count(distinct ip) as addresses, sum(page_requests) as page_requests,
+              sum(requests) as all_requests, sum(not_found) as not_found
+           from visitors where class in ('bot', 'pretender') and day between ? and ?
+           group by all order by page_requests desc, all_requests desc limit 40""",
+        span,
+    )
+    table(
+        db,
+        "Link previews: a link to the site pasted into a message or a post, and what it led to",
+        """select name, day, path, colo as data_center, sum(count) as requests from pageviews
+           where kind = 'link preview' and day between ? and ? group by all order by day, requests desc""",
+        span,
+    )
+    table(
+        db,
+        "Missing pages people asked for",
+        """select path, sum(count) as times from pageviews
+           where class in ('human', 'likely human') and status = 404 and day between ? and ?
+           group by path order by times desc limit 15""",
+        span,
+    )
+    table(
+        db,
+        "Browser-like user agents sorted as bots because they loaded no scripts or styles",
+        """select left(user_agent, 100) as user_agent, count(distinct ip) as addresses,
+              sum(page_requests) as page_requests, string_agg(distinct country, ' ') as countries
+           from visitors where class = 'pretender' and day between ? and ?
+           group by all order by page_requests desc limit 25""",
+        span,
+    )
+    table(
+        db,
+        "The check: page loads the analytics script reported, against requests that carried its report",
+        """select day,
+              (select coalesce(sum(count), 0) from pageloads p where p.day = v.day) as script_page_loads,
+              coalesce(sum(beacons), 0) as reports_received,
+              coalesce(sum(beacons) filter (class = 'own'), 0) as from_own_addresses
+           from visitors v where day between ? and ? group by day order by day""",
+        span,
+    )
+
+
+def sql(arguments: argparse.Namespace) -> None:
+    table(connect(), arguments.query, arguments.query)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    commands = parser.add_subparsers(required=True)
+    commands.add_parser("collect", help="fetch the days the store lacks").set_defaults(run=collect)
+    reporting = commands.add_parser("report", help="print the numbers for a span of days")
+    reporting.add_argument("--days", type=int, default=7, help="how many days, ending today (default 7)")
+    reporting.add_argument("--since", metavar="YYYY-MM-DD", help="the first day, in place of --days")
+    reporting.add_argument("--to", metavar="YYYY-MM-DD", help="the last day (default today)")
+    reporting.set_defaults(run=report)
+    asking = commands.add_parser("sql", help="run one query over the views")
+    asking.add_argument("query")
+    asking.set_defaults(run=sql)
+    arguments = parser.parse_args()
+    arguments.run(arguments)
+
+
+if __name__ == "__main__":
+    main()

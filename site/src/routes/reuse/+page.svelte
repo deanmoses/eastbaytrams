@@ -1,7 +1,7 @@
 <!--
 @component
 What may be reused from the site and on what terms, how the site counts its visits, and what happens to a letter sent to the campaign. The footer links here. The
-terms are those of the repo's README.md, and site/CLAUDE.md says what the analytics are, under "Rules".
+terms are those of the repo's README.md, and site/CLAUDE.md says what the analytics are, under "Rules" and "Counting".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -36,13 +36,11 @@ terms are those of the repo's README.md, and site/CLAUDE.md says what the analyt
     <section>
         <h2>Privacy</h2>
         <p>We don&rsquo;t sell your data, show you ads or follow you around the web.</p>
+        <p>We count visits, without cookies, to see which pages get read.</p>
+        <p>Cloudflare hosts the site. No other company is involved in running it.</p>
         <p>
-            Cloudflare hosts the site and counts its visits for us, without cookies. No other company is involved in
-            running the site.
-        </p>
-        <p>
-            If you <a href={resolve('/contact')}>write to us</a>, a forwarding service, Mailcast, carries your email to
-            our inbox. We use your address to write back, and for nothing else.
+            If you <a href={resolve('/contact')}>write to us</a>, we use your address to write back, and for nothing
+            else.
         </p>
     </section>
 </main>

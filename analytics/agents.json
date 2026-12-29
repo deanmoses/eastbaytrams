@@ -1,0 +1,61 @@
+{
+    "about": "The user agents that are no person reading the site. traffic.py tries each rule in order against a request's user agent, ignoring case, and the first whose pattern is found names its kind. A user agent that matches none and does not start with Mozilla/ is a script. Add a rule when the report shows a bot among the people.",
+    "rules": [
+        { "pattern": "eastbaytrams-analytics", "kind": "own", "name": "this collector" },
+        { "pattern": "^node$", "kind": "own", "name": "the site's build, fetching photographs" },
+
+        { "pattern": "facebookexternalhit.*Twitterbot", "kind": "link preview", "name": "iMessage" },
+        { "pattern": "facebookexternalhit|facebookcatalog", "kind": "link preview", "name": "Facebook" },
+        { "pattern": "Twitterbot", "kind": "link preview", "name": "X" },
+        { "pattern": "WhatsApp", "kind": "link preview", "name": "WhatsApp" },
+        { "pattern": "Slackbot|Slack-ImgProxy", "kind": "link preview", "name": "Slack" },
+        { "pattern": "Discordbot", "kind": "link preview", "name": "Discord" },
+        { "pattern": "TelegramBot", "kind": "link preview", "name": "Telegram" },
+        { "pattern": "LinkedInBot", "kind": "link preview", "name": "LinkedIn" },
+        { "pattern": "redditbot", "kind": "link preview", "name": "Reddit" },
+        { "pattern": "Mastodon|Bluesky|Pinterestbot|Nextdoor|SkypeUriPreview|Signal|Iframely|Embedly|vkShare|Snap URL Preview", "kind": "link preview", "name": "another app's preview" },
+        { "pattern": "NetworkingExtension|com\\.apple\\.WebKit\\.Networking|CFNetwork", "kind": "link preview", "name": "an Apple device, fetching outside a browser" },
+
+        { "pattern": "Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Google-Site-Verification", "kind": "search crawler", "name": "Google" },
+        { "pattern": "bingbot|BingPreview|msnbot", "kind": "search crawler", "name": "Bing" },
+        { "pattern": "DuckDuckBot|DuckAssistBot", "kind": "search crawler", "name": "DuckDuckGo" },
+        { "pattern": "Applebot", "kind": "search crawler", "name": "Apple" },
+        { "pattern": "YandexBot|YandexImages|YandexRenderResourcesBot", "kind": "search crawler", "name": "Yandex" },
+        { "pattern": "Baiduspider", "kind": "search crawler", "name": "Baidu" },
+        { "pattern": "Sogou|360Spider|PetalBot|SeznamBot|Qwantbot|Qwantify|yacybot|MojeekBot|Bravebot|Kagibot|Yeti/", "kind": "search crawler", "name": "another search engine" },
+        { "pattern": "archive\\.org_bot|ia_archiver|Wayback", "kind": "search crawler", "name": "Internet Archive" },
+
+        { "pattern": "ChatGPT-User", "kind": "ai assistant", "name": "ChatGPT, fetching for a person" },
+        { "pattern": "OAI-SearchBot", "kind": "ai search", "name": "ChatGPT search" },
+        { "pattern": "GPTBot", "kind": "ai crawler", "name": "OpenAI" },
+        { "pattern": "Claude-User", "kind": "ai assistant", "name": "Claude, fetching for a person" },
+        { "pattern": "Claude-SearchBot", "kind": "ai search", "name": "Claude search" },
+        { "pattern": "ClaudeBot|anthropic-ai", "kind": "ai crawler", "name": "Anthropic" },
+        { "pattern": "Claude/[\\d.]+ Chrome", "kind": "ai assistant", "name": "the Claude desktop app's browser" },
+        { "pattern": "Perplexity-User", "kind": "ai assistant", "name": "Perplexity, fetching for a person" },
+        { "pattern": "PerplexityBot", "kind": "ai search", "name": "Perplexity" },
+        { "pattern": "Google-Extended|GoogleAgent|Gemini", "kind": "ai crawler", "name": "Google's AI" },
+        { "pattern": "meta-externalagent|meta-externalfetcher|FacebookBot", "kind": "ai crawler", "name": "Meta's AI" },
+        { "pattern": "Bytespider|Amazonbot|CCBot|cohere-ai|Diffbot|YouBot|AI2Bot|Timpibot|ImagesiftBot|omgili|MistralAI|DeepSeek|Kangaroo Bot|PanguBot", "kind": "ai crawler", "name": "another AI crawler" },
+
+        { "pattern": "AhrefsBot|AhrefsSiteAudit", "kind": "seo crawler", "name": "Ahrefs" },
+        { "pattern": "SemrushBot|SiteAuditBot", "kind": "seo crawler", "name": "Semrush" },
+        { "pattern": "MJ12bot", "kind": "seo crawler", "name": "Majestic" },
+        { "pattern": "DotBot|rogerbot|BLEXBot|DataForSeoBot|serpstatbot|SEOkicks|Barkrowler|ZoominfoBot|AwarioBot|linkdexbot", "kind": "seo crawler", "name": "another SEO crawler" },
+
+        { "pattern": "pulsar/", "kind": "scanner", "name": "pulsar" },
+        { "pattern": "\\(compatible; lightspeed\\)", "kind": "scanner", "name": "lightspeed" },
+        { "pattern": "monitord-discovery", "kind": "scanner", "name": "monitord-discovery" },
+        { "pattern": "InternetMeasurement", "kind": "scanner", "name": "InternetMeasurement" },
+        { "pattern": "CensysInspect|Expanse|zgrab|masscan|nuclei|Nmap|l9explore|l9tcpid|Shodan|NetcraftSurveyAgent|Palo Alto|onyphe|ALittle Client|Odin|ModatScanner|fasthttp|httpx|Keydrop|WanScannerBot|SecurityScanner|Qualys|Nessus|BitSightBot|scaninfo|leakix|VirusTotal|urlscan", "kind": "scanner", "name": "another scanner" },
+
+        { "pattern": "UptimeRobot|Pingdom|StatusCake|GrafanaSyntheticMonitoring|Site24x7|BetterStack|Better Uptime|DebugBear|Lighthouse|PageSpeed|GTmetrix|PTST/", "kind": "monitor", "name": "an uptime or speed check" },
+
+        { "pattern": "HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|Electron", "kind": "script", "name": "a browser driven by a script" },
+        { "pattern": "^curl/", "kind": "script", "name": "curl" },
+        { "pattern": "python-requests|python-urllib|Python/|aiohttp|httpx|Scrapy", "kind": "script", "name": "Python" },
+        { "pattern": "Go-http-client|okhttp|Java/|Apache-HttpClient|node-fetch|axios|undici|got \\(|libwww-perl|Wget|Ruby|Faraday|PHP|Guzzle|reqwest|Dart/|HTTPie|PostmanRuntime|insomnia", "kind": "script", "name": "another HTTP library" },
+
+        { "pattern": "bot\\b|bot/|crawl|spider|scrap|scan|https?://|@", "kind": "other bot", "name": "names itself a bot" }
+    ]
+}

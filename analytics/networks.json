@@ -1,0 +1,27 @@
+{
+    "about": "Networks that people do not read from: a browser on one is run by a program. traffic.py matches each pattern, ignoring case, against the network's name as Cloudflare gives it, and the first match wins. A name here is a company that rents out servers. Add one when the report shows a reader on it.",
+    "rules": [
+        { "pattern": "amazon|\\baws\\b", "kind": "cloud", "name": "a browser at Amazon's cloud" },
+        { "pattern": "google", "kind": "cloud", "name": "a browser at Google" },
+        { "pattern": "microsoft", "kind": "cloud", "name": "a browser at Microsoft's cloud" },
+        { "pattern": "digitalocean", "kind": "cloud", "name": "a browser at DigitalOcean" },
+        { "pattern": "ovh", "kind": "cloud", "name": "a browser at OVH" },
+        { "pattern": "hetzner", "kind": "cloud", "name": "a browser at Hetzner" },
+        { "pattern": "linode|akamai", "kind": "cloud", "name": "a browser at Akamai" },
+        { "pattern": "cloudflare", "kind": "cloud", "name": "a browser at Cloudflare" },
+        { "pattern": "oracle", "kind": "cloud", "name": "a browser at Oracle's cloud" },
+        { "pattern": "alibaba|aliyun", "kind": "cloud", "name": "a browser at Alibaba's cloud" },
+        { "pattern": "tencent", "kind": "cloud", "name": "a browser at Tencent's cloud" },
+        { "pattern": "huawei cloud", "kind": "cloud", "name": "a browser at Huawei's cloud" },
+        { "pattern": "vultr|choopa|constant company", "kind": "cloud", "name": "a browser at Vultr" },
+        { "pattern": "leaseweb", "kind": "cloud", "name": "a browser at Leaseweb" },
+        { "pattern": "m247", "kind": "cloud", "name": "a browser at M247" },
+        { "pattern": "datacamp|cdn77", "kind": "cloud", "name": "a browser at Datacamp" },
+        { "pattern": "contabo", "kind": "cloud", "name": "a browser at Contabo" },
+        { "pattern": "scaleway|online s\\.a\\.s", "kind": "cloud", "name": "a browser at Scaleway" },
+        { "pattern": "fastly", "kind": "cloud", "name": "a browser at Fastly" },
+        { "pattern": "facebook|meta platforms", "kind": "cloud", "name": "a browser at Meta" },
+        { "pattern": "apple", "kind": "cloud", "name": "a browser at Apple" },
+        { "pattern": "hosting|datacenter|data center|server|\\bvps\\b|colo", "kind": "cloud", "name": "a browser at a hosting company" }
+    ]
+}
