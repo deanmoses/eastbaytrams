@@ -44,13 +44,108 @@ The owner decided on 28 December 2026 what a trace is:
 - **Photographs, today:** both CC BY-SA 3.0, credit Pi.1415926535: [AC Transit facility in Richmond, April 2018](https://commons.wikimedia.org/wiki/File:AC_Transit_facility_in_Richmond,_April_2018.JPG), taken 13 April 2018, and [Double-decker AC Transit buses at Richmond facility, March 2019](https://commons.wikimedia.org/wiki/File:Double-decker_AC_Transit_buses_at_Richmond_facility,_March_2019.JPG), taken 21 March 2019 from BART.
 - **Photographs, old:** SFMemory's of the car barn about 1920 has no maker and no sign it was published: do not use. Commons has two postcards of Macdonald Avenue, one postmarked 1907.
 
+### The dip of Macdonald Avenue under the railroad
+
+- **Spot:** Macdonald Avenue where it drops under the tracks at the south end of Richmond station, between Marina Way, the old 16th Street, and 19th Street, about 37.9357, -122.353. The point is read from a map, not from a source.
+- **Today:** the avenue passes under the railroad and BART. Wikipedia's article on the station: "The rail right-of-way runs diagonally (northwest–southeast) through the block at street level, with bridges over lowered sections of Macdonald Avenue and Barrett Avenue at the ends of the station."
+- **What the trams had to do with it:** the underpass, called the subway, was dug for the trams. From 1905 the cars ran on Macdonald Avenue on both sides of the Southern Pacific's main line and could not carry riders across it.
+- **Line:** the East Shore and Suburban's line on Macdonald Avenue, `ess-macdonald`.
+- **How sure:** confirmed that it was built for the trams and opened on 10 May 1908: the chronology, a decision of the Railroad Commission and a photograph of the time. **Not confirmed how much of 1908 is left.** It was rebuilt about 1920 to 1923, and the railroad above was rebuilt for BART. Say "the dip", not "the bridge of 1908".
+- **Sources:**
+    - The El Cerrito Historical Society's chronology of the railway, November 2012, drawn from Erle Hanson's book of 1961:
+        - Of 1905: "The streetcar tracks cross the SP at 18th Street in Richmond, but since there is a city ordinance that forbids loaded streetcars from crossing the SP tracks, passengers must walk across the SP tracks from one streetcar to another."
+        - "9/1/07 The contract is signed to build the subway on Macdonald Avenue under the SP."
+        - "5/10/1908 The Macdonald Avenue subway is put into service."
+        - "5/1/1923 The Macdonald Avenue subway is double-tracked." and "5/15/1923 A lane for cars is completed in the Macdonald Avenue subway." So for fifteen years the dip was the trams' alone, by this account.
+    - [Railroad Commission of California, Decision 7106](https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D24_to_D11600/D7106_19200209_A3781.pdf), 9 February 1920, on the rebuilding of the "Macdonald Avenue Subway" under the Southern Pacific's tracks: the city is to pave the approaches and the tram company the strip between its rails. The OCR is rough, so its words are not quoted here: read the scan first.
+    - [SFMemory, photograph sfm011-00232](https://sfmemory.org/Display/sfm011-00232), of about 1908: "View east on Macdonald from about 16th, Eastshore and Suburban Railway streetcar #48 entering the subway". Read through a tool that returns extracts.
+- **Take care:**
+    - **The cost** is $35,000 in Wikipedia and "50000 Dollar Subway" in the photograph's printed title.
+    - **Wikipedia's article on the East Shore and Suburban** has April 1909 for the underpass. The chronology's day has the better support.
+- **Photographs, old:** [Richmondunderpass.jpg](https://commons.wikimedia.org/wiki/File:Richmondunderpass.jpg) on Commons, "An eastbound East Shore & Suburban streetcar using the new undercrossing of Southern Pacific tracks at Macdonald Avenue", dated 1907 there though the subway opened in 1908, tagged public domain in the United States. Its rights by the rules in `photographs.md` were not checked.
+- **Photographs, today:** none found. The Commons category of the station has 65 files and none is named for the underpass.
+
+### A ghost tram painted under the freeway
+
+- **Spot:** Macdonald Avenue under Interstate 80, a few blocks east of San Pablo Avenue. No coordinates were worked out.
+- **Today:** "Past Perfect", a mural by John Wehrle on the underpass wall, paid for by the city's arts commission. Tagged with graffiti by 2023, when the city said the painter would restore it. Its state in 2026 was not found.
+- **What the trams had to do with it:** it is a picture of the Macdonald Avenue tram of 1908. A work about the trams, not a thing they left: whether that is a trace is the owner's call.
+- **Line:** `ess-macdonald`.
+- **How sure:** confirmed that it is there and what it shows, by the city's page and two local papers. Its year is 1989, changed in 2010, by one paper and "the 1990s" by the other.
+- **Sources:**
+    - [City of Richmond, Past Perfect Mural](https://richmondca.gov/750/Past-Perfect-Mural), read through a tool that returns extracts: "Depicts a mirror image of the street with a ghost trolley and passengers from 1908".
+    - [Richmond Confidential](https://richmondconfidential.org/2023/10/10/richmond-street-art-murals-refurbished/), 10 October 2023: "“Past Perfect” on Macdonald Avenue depicts the arrival of a ghost trolley from 1908 set in modern times".
+    - [Richmondside](https://richmondside.org/2024/12/20/map-where-to-see-artist-john-wehrle-richmond-ca-murals/), 20 December 2024, places it "Underneath Interstate 80 where it crosses Macdonald Avenue between Wilson and Nevin avenues".
+- **Photographs:** none found free. The mural is a living painter's work, so a photograph of it needs his leave whatever the photograph's license.
+
+### The name Eastshore
+
+- **Spot:** Booker T. Anderson Jr. Park and the Eastshore neighborhood around it, south of Potrero Avenue about South 47th Street, 37.9190, -122.3248.
+- **Today:** a city park of 22 acres, and a neighborhood called Eastshore.
+- **What the trams had to do with it:** the East Shore and Suburban Railway built "Eastshore Park" at Stege in 1906 as a pleasure ground to fill its cars, and laid a branch to it. The park and the neighborhood seem to carry the tram company's name.
+- **Line:** the branch to Stege, `ess-stege`.
+- **How sure:** each half has one source, and **no source read joins them**: that the railway built and named a park at Stege, and that today's park was East Shore Park and lies on the Stege ranch. The place and the name match. Find one source that says so, Hanson's book or the Richmond Museum of History, before a page says the tram company built this park.
+- **Sources:**
+    - The El Cerrito chronology: "2/17/1906 The East Shore & Suburban purchases a site in Stege where the line intends to build “Eastshore Park”. Construction of the park, a dance pavilion, and a roller skating rink commences in March, as does construction of a new line to get passengers there." and "4/1/06 Service to the Eastshore Park station begins."
+    - [City of Richmond, Project PRISM Historic Context Statement](https://ci.richmond.ca.us/DocumentCenter/View/7082/Project-PRISM---Historic-Context-Statement?bidId=), October 2009: "Richard Stege created a small town on his ranch, which was located in the area of present-day 46th Street and Potrero Avenue. East Shore Park now encompasses the former location of the Stege house and frog pond".
+    - Richmondside, 26 July 2024, read through a tool that returns extracts: the "22-acre park, which dates back to 1914 when it was called East Shore Park".
+    - Oakland Tribune, 8 September 1911, in the local texts: a picnic "at East Shore Park, Stege, tomorrow."
+- **Photographs:** none found free.
+
+### Looked at and left out in Richmond
+
+- **Alvarado Park,** at McBryde and Park avenues, was "Grand Canyon Park", and a tram line, `ess-grand-canyon`, ran to its gate from June 1909 to 1 February 1928, by the chronology. The park was a land developer's, and no source claims anything of the line is left there. A marker in the park says nothing of trams, by the Historical Marker Database's page as read in the Wayback Machine's copy.
+- **The name Rheem,** on an avenue in Richmond and a creek through San Pablo. William Rheem ran the oil refinery and founded the tram company in 1904. Wikipedia alone says the two are named for him, with no source of its own: hearsay.
+- **The Shipyard Railway** of 1943 to 1945. Wikipedia: "Service ended on September 30, 1945, and the line was quickly dismantled." No source claims a rail, a platform or a marker of it in Richmond.
+- **Point Richmond,** where the first line began in 1904. Its walking tour leaflet has no word of trams. The history association's newsletters were not searched as a whole.
+- **The ferry to San Rafael at Castro Point,** which a tram line reached from 2 September 1924. Whether anything of the pier stands was not found.
+- **Not read:** three of the city's markers by the station, "Center of Town", "By Land and By Sea" and "Wartime Changes", which are on the Historical Marker Database only.
+
 ## San Pablo
 
-Being researched on 28 December 2026; the entry follows in a later change.
+Nothing left to see was found.
+
+- **What ran there:** the El Cerrito chronology has "Feb 1906 A new line to San Pablo is placed into service. It runs north from Macdonald on 23rd Street and then turns east on Market Avenue, running five blocks to Church Lane." and "8/1/1932 The East Richmond - 23rd Street line is converted to buses." Five blocks east of 23rd Street brings Market Avenue to the old town's center by the Alvarado Adobe. That placing is read from a map, and no source names the exact end.
+- **The wide main street is not the trams'.** The city's own history page, read in the Wayback Machine's copy: "Saloons lined the main street, which was wide enough (60~100 feet) to accommodate the movement of cattle herds."
+- **Looked on 28 December 2026:** the city's history pages, in Wayback copies, since the live site refuses a script; Wikipedia's article on the city; web searches for the city's historical society, the county's, and the city's general plan with streetcar, trolley, Market Avenue, 23rd Street and Church Lane. Every hit led back to the El Cerrito chronology.
+- **Not read:** the Historical Marker Database's list for San Pablo, Hanson's book of 1961, and any book on the city.
+- **Only candidate:** the name Rheem, under Richmond above.
+- **For the track records:** nothing read supports rails on San Pablo Avenue north of McBryde Avenue, where a track record runs the avenue to Church Lane and calls that end a guess.
 
 ## El Cerrito
 
-Being researched on 28 December 2026; the entry follows in a later change.
+### The "Streetcars in El Cerrito" paver
+
+- **Spot:** the sidewalk at the southwest corner of San Pablo and Potrero avenues, by 11299 San Pablo Avenue, 37.9206, -122.3153.
+- **Today:** a concrete paver two feet square with a picture and a few lines, one of 28 on the city's history that it set along the avenue from 11 May 2011 with the El Cerrito Historical Society. Seen in place in April 2016 and named in a walk of 2020. **Not known for 2026:** street works on the avenue by El Cerrito del Norte station were finished in July 2026, and the article read does not say how far they reached. Look before a page goes up.
+- **What the trams had to do with it:** it is the city's own memorial to the trams, at the corner where the branch to Stege left the main line.
+- **Line:** the East Shore and Suburban's line on San Pablo Avenue, `ess-san-pablo`.
+- **How sure:** confirmed: three sources that do not copy each other, one with the paver's words.
+- **Sources:**
+    - The Historical Marker Database, marker 94194, in the Wayback Machine's copy of 20 April 2024, gives the paver's words: "Streetcars in El Cerrito. In the early 1900s, streetcars ran the length of San Pablo Avenue. In those days, people could ride from the county line to Grand Canyon Park (now Alvarado Park) or out to MacDonald Avenue to the San Rafael Ferry." And of its place: "This marker is at the southwest corner of San Pablo and Portrero Avenues."
+    - [Patch](https://patch.com/california/elcerrito/therere-here-almost-sidewalk-markers-about-city-history-culture), 10 May 2011: "City officials said they will begin Wednesday installing more than two dozen plaques made of precast concrete, each measuring two-feet by two-feet, into the sidewalk." Its list has "Streetcars in El Cerrito (near Potrero)".
+    - [A Cub Scout pack's "El Cerrito Historical Trail"](https://herms.ggacbsa.org/wp-content/uploads/2020/08/El_Cerrito_Historicial_Trail_2020.pdf), 2020: "cross over Potrero Avenue and then cross San Pablo Avenue to the southwest corner. Start southeast on San Pablo Ave, looking for the “STREETCARS IN EL CERRITO” historical marker as you go."
+- **Take care:** the paver's "early 1900s" is loose. The line to Grand Canyon Park opened in June 1909 and the one to the San Rafael ferry on 2 September 1924, by the chronology.
+- **Photographs, today:** none found free. The Commons categories for El Cerrito and for San Pablo Avenue have none of a paver. It is in a public sidewalk, so a photograph of the campaign's own is the answer.
+- **Photographs, old:** [SFMemory sfm011-00358](https://www.sfmemory.org/Display/sfm011-00358), a car at the County Line shelter in 1909, has no maker and no sign it was published: do not use.
+
+### The name Stege Junction
+
+- **Spot:** San Pablo Avenue at Potrero Avenue. A second paver, "Stege Sanitary", is just north of the corner by 11319 San Pablo Avenue, 37.9209, -122.3155.
+- **Today:** nothing of the junction. The second paver uses its name as a place name, as the Historical Marker Database gives its words in the Wayback Machine's copy: "Formed on May 15, 1913, Stege Sanitary District held it first Board of Directors meeting at what is called Stege Junction, the corner of San Pablo and Portrero."
+- **What the trams had to do with it:** the trams made the name. Stege itself is the older town's name, not the trams'.
+- **Line:** the branch to Stege, `ess-stege`, in service from 1 April 1906.
+- **How sure:** confirmed as a name the trams made and a paver still prints. Whether anyone still says it was not found: do not claim it.
+- **Sources:**
+    - [El Cerrito Historical Society, Northern San Pablo Avenue](https://www.elcerritohistoricalsociety.org/northern-sp-ave): "This area was called Stege Junction because the streetcar line that went to Stege left the mainline on San Pablo Avenue at Potrero Avenue."
+    - [The society's page on Prohibition](https://www.elcerritohistoricalsociety.org/prohibition), a memory of 1931: "He heard a heavily laden truck drive over the streetcar tracks, which at the time branched off and ran down Potrero from San Pablo Avenue."
+- **Not found:** anything on Potrero Avenue that shows the branch. The corner's building of 1906 was "demolished in September of 1967", by the society.
+
+### Looked at and left out in El Cerrito
+
+- **County Line,** San Pablo Avenue at Cerrito Creek. The covered station where riders changed between Oakland and Richmond cars was built in February 1906 and "razed" in 1910, by the chronology. Nothing is left, and the paver nearby, "Cerrito Creek", does not speak of it.
+- **The other 26 pavers.** Four were read in full and the rest by the first lines a list shows. None speaks of trams. "Santa Fe Railway" is the steam railroad.
+- **Key Boulevard,** the same strip as Albany's Key Route Boulevard, is under Albany below.
 
 ## Albany
 
@@ -77,6 +172,22 @@ Being researched on 28 December 2026; the entry follows in a later change.
     - [Key Route Boulevard near Solano Avenue, May 2018](https://commons.wikimedia.org/wiki/File:Key_Route_Boulevard_near_Solano_Avenue,_May_2018.JPG), CC BY-SA 3.0, credit Pi.1415926535, taken 9 May 2018.
     - [Key Route Boulevard at Brighton Avenue, July 2020](https://commons.wikimedia.org/wiki/File:Key_Route_Boulevard_at_Brighton_Avenue,_July_2020.JPG), CC BY-SA 3.0, credit Pi.1415926535, taken 12 July 2020.
 - **Photographs, old:** none found. `photographs.md` has no photograph of Albany at all. The 1907 advertisements are in the public domain and one has a drawing of the tract.
+
+### Solano Avenue, the red trains' street
+
+- **Spot:** Solano Avenue from San Pablo Avenue east to the Berkeley line. A present view is at 37.8907, -122.2958.
+- **Today:** Albany's main street, broad for a street of small shops. Nothing of the railway is claimed to be left on Albany's part. The bank building at the corner of San Pablo Avenue, in an old view beside a red train, still stands, by the article below.
+- **What the trams had to do with it:** the Southern Pacific's electric trains ran down the middle of it from 1912 to 1941, and stopped at its corners.
+- **Line:** the Southern Pacific's Ninth Street line, `sp-ninth`.
+- **How sure:** confirmed that the trains ran there and where they stopped. **No source says the avenue is wide because of the trains,** so do not head a page "Why is Solano Avenue so wide?".
+- **Sources:**
+    - [The Albany Scanner, "The trains that helped build Albany"](https://www.albanyscanner.com/2026/12/24/community/albany-california-history-trains-streetcars/), 24 December 2026, from its writer's book on Albany:
+        - "Station stops for what became known as the "Big Red Cars" or "Red Trains" existed along Solano Avenue at Contra Costa, Colusa ("Thousand Oaks"), Peralta, Ramona, Evelyn and San Pablo avenues ("Albany")."
+        - "In Albany, the Red Trains turned south from Solano Avenue at Jackson Street and ran along Ninth Street (where Harrison Street was another nearby station stop) into Emeryville."
+        - Of Key Route Boulevard, above: "For financial reasons, the company never carried out its plan, but the name "Key Route" lived on through the renaming of Ashbury Avenue in Albany."
+- **Not found:** anything left of the trams on San Pablo Avenue, of the Shipyard Railway across what is now University Village, or of the turn at Jackson Street, which nobody has looked at on a map. The city's history page has no word of trains.
+- **Photographs, today:** [20220601 Solano avenue, Albany, CA.jpg](https://commons.wikimedia.org/wiki/File:20220601_Solano_avenue,_Albany,_CA.jpg), 1 June 2022, CC BY-SA 4.0, credit Tbo47. It shows the street's width.
+- **Photographs, old:** the Scanner's view of a red train at San Pablo Avenue is a family's, by courtesy: not free.
 
 ## Berkeley
 
@@ -184,6 +295,12 @@ Being researched on 28 December 2026; the entry follows in a later change.
 - **How sure:** hearsay as a trace. That the trains ran there is in the records. No source read says the median is the trains' strip.
 - **Sources:** an undated article of the university's journalism school, [the same one that names the car barn](https://projects.journalism.berkeley.edu/actransit/conis_feature.html), quoting the treasurer of the Berkeley Historical Society: the Southern Pacific "ran red cars down California Street. The Key System's cars were orange, sometimes yellow, and ran down Sacramento". "The two lines, just two blocks apart, competed".
 - **Would settle it:** the East Bay Hills Project's pages on the Sacramento Street line, which were not read through.
+
+### Station Place, off Solano Avenue
+
+- **Hearsay.** Wikipedia's article on Solano Avenue, in two sentences with no source of their own, says the Southern Pacific built an electric substation at the junction by Colusa Avenue and that "A small cul de sac behind the building that now occupies the site of the old substation is still called "Station Place"." It also says: "Until the early 2000s, the trace of these tracks was still visible in the pavement on Solano adjacent to Colusa."
+- **Line:** `sp-ninth` and `sp-california`.
+- **Not done:** nobody has looked for a better source or at the street.
 
 ## Emeryville
 
@@ -324,6 +441,13 @@ Being researched on 28 December 2026; the entry follows in a later change.
 
 - **Hearsay.** The journalism school's article says "a few steel power poles on Telegraph and San Pablo Avenues" are left, and that buses "amble past the steel streetcar poles that still line parts of Telegraph and San Pablo Avenues". It names no block and has no date. SFGate in 2023 speaks of "the old poles that supported the overhead electric wires that powered the trains" without saying where, and quotes the treasurer of the Oakland Heritage Alliance: "Some backyards on Trestle Glen Road still have trolley poles".
 - **Not found:** any source that names a pole and its corner. Telegraph Avenue has been rebuilt for bus lanes since the article was written. Somebody has to walk it.
+
+### The red trains' poles at 29th Avenue
+
+- **Spot:** the railroad at 29th Avenue, in Fruitvale. No coordinates were worked out.
+- **One source,** of 2023, and it says one pole was to go. A consultant's memorandum for the Alameda County Transportation Commission, [28 July 2023](https://www.alamedactc.org/wp-content/uploads/2023/09/Errata_Memo_SPRRCatenary.pdf): "The railroad segment evaluated for this Errata Memorandum is characterized by three sets of tracks and two steel catenary poles on both sides of 29th Avenue." and "The existing catenary poles within the recorded segment of the SPRR are likely associated with the 1911 electrification project."
+- **Line:** the Southern Pacific's trains by Fruitvale to Alameda, `sp-lincoln` and `sp-encinal`.
+- **Not done:** whether either pole stands in 2026 was not looked for.
 
 ### Stairs and paths to the trams
 
@@ -472,7 +596,133 @@ Being researched on 28 December 2026; the entry follows in a later change.
 
 ## Alameda
 
-Being researched on 28 December 2026; the entry follows in a later change.
+Alameda's traces are nearly all of the Southern Pacific's red trains, which ran from 1 June 1911 to January 1941 on two older steam lines, Lincoln Avenue's of 1864 and Encinal Avenue's of 1878, joined by a new loop at the east end. Of the trams proper, on Park Street, Santa Clara Avenue and Webster Street, nothing left to see was found. The best book, "Alameda by Rail" by Grant Ute and Bruce Singer, 2007, could not be opened, and its list of streets the rails shaped is known here at second hand only.
+
+### The stations
+
+- **Spot:** corners along Lincoln, Central and Encinal avenues, each a red trains' stop:
+    - **Grand Station,** Lincoln Avenue at Grand Street, 37.7727, -122.2553.
+    - **Bay Station,** Lincoln Avenue at Bay Street, 37.7748, -122.2645.
+    - **Caroline Station,** Central Avenue a block from Caroline Street, about 37.7712, -122.2681.
+    - **Morton Station,** Central Avenue at Morton Street, about 37.7711, -122.2622.
+    - **Chestnut Station,** Encinal Avenue at Chestnut Street, 37.7668, -122.2538.
+    - **Versailles Station,** Encinal Avenue at Versailles Avenue, 37.7594, -122.2386.
+    - **High Street Station,** Encinal Avenue at High Street, 37.7563, -122.2344.
+- **Today:** a small cluster of shops at each, in the middle of streets of houses. The city's plan still classes them by where they came from, and people still say the names.
+- **What the trams had to do with it:** each cluster grew at a stop of the steam trains and then the red trains. The stops went, and the shops and the word "station" stayed.
+- **Line:** `sp-lincoln` and `sp-encinal`.
+- **How sure:** confirmed as a thing people say and the city writes. Only Grand and Morton have a source that gives the corner in words: the others are placed by the station's name and the line's street. Central and Encinal avenues meet a block west of Morton Street, so check Morton's corner on a map before a pin goes down.
+- **Sources:**
+    - [City of Alameda, General Plan 2040](https://irp.cdn-website.com/f1731050/files/uploaded/AGP_Book_June2022_Amend-1.pdf), under "MAIN STREETS, STATIONS AND CENTERS": "Neighborhood Mixed-Use: These areas, which were originally developed to serve neighborhood stations for the Alameda commuter rail system, are small, compact, pedestrian-oriented “corner store” neighborhood mixed-use districts". And: "The City’s industrial waterfront and small commercial districts (“the stations”) were developed in conjunction with rail improvements".
+    - [Alameda Post](https://alamedapost.com/features/alameda-life/what-makes-a-great-neighborhood/), 23 December 2023: "Caroline Station is a vestige of Alameda’s past. The name harkens back to its life as a train stop (its namesake Caroline Street is a block away)." And: "At each stop commercial space bloomed."
+    - [Alameda Post](https://alamedapost.com/history/todays-alameda-treasure-fasskings-gardens-part-1/), 2 February 2023: "By 1881, when Fassking’s business had waned, the station was finally renamed Grand Station, the name that remains today, long after the trains have disappeared." And: "The Grand Station commercial district, at the corner of Grand Street and Lincoln Avenue, has been a hub of activity for almost 160 years."
+    - [Alameda Museum Quarterly](https://alamedamuseum.org/wp-content/uploads/2024/09/AMQ_Dec2022_WEB.pdf), December 2022, under a photograph: "A Big Red has stopped at the Morton Station. Like other stops along the way, this stretch of Central Avenue at Morton developed into a shopping district."
+- **Not read:** a series of ten articles of 1993 on the red trains' stations, one a station, which the Alameda Museum keeps on paper. It would settle each corner.
+- **Photographs:** none found free of any of the corners. The museum's old views of trains at the stations have no rights shown.
+
+### The waiting shelter in Jean Sweeney Open Space Park
+
+- **Spot:** Jean Sweeney Open Space Park, 1925 Sherman Street, about 37.7792, -122.2688. It first stood on the south side of Lincoln Avenue just east of Webster Street.
+- **Today:** a small open shelter with arches, used as the park's gazebo. The city calls it "a gazebo that is a restoration of the last Alameda Beltline train waiting station".
+- **What the trams had to do with it:** by the Alameda Sun, it is the red trains' shelter at Webster Street, of about 1912, which stood for decades hidden inside the office of a car lot and was found in 2016, days before it was to be torn down.
+- **Line:** `sp-lincoln`.
+- **How sure:** one source, a good one, that the shelter on Lincoln Avenue was the red trains'. Confirmed that a restored waiting shelter stands in the park. **No source read says they are the same thing:** the Sun wrote before the move. The Belt Line carried freight and no riders, so the city's wording looks like a slip. Ask the city's parks department, and ask whether it is the old wood or a copy.
+- **Sources:**
+    - Alameda Sun, "Quick Action Saves West End Railroad Landmark", 2 February 2017, in the Wayback Machine's copy since the paper's site would not open:
+        - "The new electrified cars, popularly known as the Big Reds, stopped at Webster Street. SP built the shelter east of Webster for passengers."
+        - "It was a real revelation to learn that this is the last surviving free-standing station for the SP trains in Alameda."
+        - "Members of the Planning Board suggested moving the structure to Jean Sweeney Open Space Park."
+    - [Streetsblog](https://sf.streetsblog.org/2018/12/17/alamedas-jean-sweeney-park-opens/), 17 December 2018, giving the city's words quoted above.
+    - The Historical Marker Database, marker 157021, in the Wayback Machine's copy, under a photograph of 29 September 2020: "Original Alameda Belt Line Train Waiting Station".
+- **Photographs:** none found free.
+
+### The red trains' shops on Main Street
+
+- **Spot:** 2900 Main Street, at the north end of the street on the estuary, beside the ferry terminal, 37.7892, -122.2922.
+- **Today:** a very large shop building with a sawtooth roof, let to boat yards. "The building is still in use today", said the Alameda Museum in December 2022. Nothing later was found.
+- **What the trams had to do with it:** every red train of the East Bay, Berkeley's and Oakland's too, was inspected, mended and painted here from 1911 to 1941.
+- **Line:** every line of the Southern Pacific's electric trains.
+- **How sure:** confirmed, by a federal record and the museum.
+- **Sources:**
+    - [Historic American Engineering Record CA-295-A](https://www.loc.gov/item/ca3044/), of about 2001: "The West Alameda Yard was developed in 1911 for the maintenance and repair of electric cars on the East Bay transit lines of Southern Pacific." And: "The north bay was used as the "Inspection Shop," the center bay was the "Repair and Machine Shop," and the southern bay was the "Paint Shop," workshop, and office section."
+    - [Record CA-295](https://www.loc.gov/item/ca3043/), of the whole yard: "Three of the buildings were built in 1911 for the Southern Pacific Company's electric car shops".
+- **Photographs:** the record's own photographs and drawings are the government's work and in the public domain. Which of them are on Commons was not checked one by one.
+
+### Fernside Boulevard
+
+- **Spot:** the boulevard's curve round the east end, as at High Street, 37.7637, -122.2265, and at Encinal Avenue, 37.7540, -122.2309.
+- **Today:** a broad street that sweeps round the east end in one curve, unlike the grid inside it.
+- **What the trams had to do with it:** the Southern Pacific laid it out in 1909 as the loop that joined its two lines, and the city made it build a road beside the tracks.
+- **Line:** `sp-lincoln` and `sp-encinal`.
+- **How sure:** confirmed in substance, though both sources are one writer's, after Robert Ford's "Red Trains in the East Bay".
+- **Sources:**
+    - [Alameda Post](https://alamedapost.com/history/big-reds-attract-developers-east-end/), 11 September 2025: "Beginning in 1909, the Southern Pacific Railroad stepped in and laid out the right-of-way that became Fernside Boulevard as a right-of-way for its new electric train system. The City gave its permission with the condition that Southern Pacific add a paved road for horse-drawn wagons and automobiles along the tracks."
+    - Alameda Museum Quarterly, December 2022: "In return, the city required the railroad to build a road alongside its tracks to accommodate automobile and truck traffic. This “loop” is today’s Fernside Boulevard."
+- **Not found:** a width, or any source for a median today. Do not claim one.
+- **Photographs:** none found free. The museum's view of a train on the boulevard in 1923 has no rights shown.
+
+### The median of Encinal Avenue east of High Street
+
+- **Spot:** Encinal Avenue from High Street, 37.7563, -122.2344, to Fernside Boulevard, 37.7540, -122.2309.
+- **Today:** a strip of grass and trees down the avenue for two blocks, which has none elsewhere.
+- **What the trams had to do with it:** it is the ground of the yard and station of the narrow gauge steam railroad of 1878, which the red trains kept as the place both their lines began and ended.
+- **Line:** `sp-encinal` and `sp-lincoln`.
+- **How sure:** confirmed by the museum's own words, with the Post agreeing on the station's place.
+- **Sources:**
+    - Alameda Museum Quarterly, December 2022: "The grassy tree-lined median strip that defines Encinal Avenue from High Street to Fernside once housed the rail yard and train station for the narrow-gauge South Pacific Coast Railroad."
+    - [Alameda Post](https://alamedapost.com/history/follow-the-big-reds-through-alameda/), 21 July 2022: "The system used the High Street South station at High Street and Encinal Avenue as the lines’ starting and ending points."
+- **Photographs:** none found free.
+
+### Tilden Way's curve and Marshall Way's slant
+
+- **Spot:** Tilden Way from Park Street and Lincoln Avenue, 37.7666, -122.2408, to the Fruitvale bridge, and Marshall Way, one block between Lincoln Avenue at Fifth Street, 37.7754, -122.2823, and Pacific Avenue at Fourth Street.
+- **Today:** two streets that cut across the grid, one at each end of Lincoln Avenue.
+- **What the trams had to do with it:** both are the railroad's own strip, the trains' way onto and off Lincoln Avenue. The old station stood where Tilden Way meets Park Street.
+- **Line:** `sp-lincoln`.
+- **How sure:** confirmed: the museum, the Post and Wikipedia's list of the line's streets.
+- **Sources:**
+    - Alameda Museum Quarterly, December 2022, under a photograph: "Passengers wave from the train as it travels along the rightof-way that became today’s Tilden Way." And of the line: "It then ran westbound on Lincoln Avenue to Fifth Street (F), where it turned northeast on a Southern Pacific right-of-way (Marshall Way) to Fourth Street (G)". The turn on the ground is to the northwest.
+    - [Alameda Post](https://alamedapost.com/history/railroads-streetcars-shaped-park-street-in-the-19th-century/), 7 February 2024, of the railroad of 1864: "The new train ran down Pacific, veered southeast on Marshall Way onto today’s Lincoln Avenue."
+    - [Wikipedia, East Bay Electric Lines](https://en.wikipedia.org/wiki/East_Bay_Electric_Lines): "Lincoln to 5th Street, then private right-of-way to 4th Street, Pacific, Main, private right-of-way to Alameda Pier."
+- **Take care:** the railroad lift bridge beside the Fruitvale road bridge is not a trace. Wikipedia: "This vertical lift bridge was constructed in 1951 to replace an older swing-style bridge that originally served the SP interurban trains". The rails and platform by Tilden Way were taken out for a trail in the 2020s, by the city's page.
+- **Photographs:** none found free.
+
+### Lincoln Avenue, once Railroad Avenue
+
+- **Spot:** Lincoln Avenue from Park Street west to Fifth Street.
+- **Today:** one of the widest streets of the island, straight for two miles.
+- **What the trams had to do with it:** it was laid out as Railroad Avenue with the railroad of 1864 down it, and the red trains' two tracks ran on it from 1911 to 1941.
+- **Line:** `sp-lincoln`.
+- **How sure:** confirmed that it was Railroad Avenue and carried the trains. **That it is wide because of them is hearsay here:** it is in the book that could not be opened, known from a search's report and a student's paper that repeats it.
+- **Sources:**
+    - [Alameda Post](https://alamedapost.com/history/how-edwin-masticks-estate-became-bungalow-heaven/), 21 August 2025: "The city renamed Railroad Avenue to Lincoln Avenue in 1909."
+    - [A student's paper at the University of California, Davis](https://humanecology.sf.ucdavis.edu/sites/g/files/dgvnsk161/files/inline-files/EPalacios.pdf), citing the book: "the width of Lincoln Avenue, the long curve of Tilden Way, the corner where Encinal and Central Avenue intersect, Marshall Avenue’s reverse “Z” connections of Lincoln and Pacific Anenues and the diagonal segments of Eighth Street and Constitution Way."
+- **The same list's other streets:**
+    - **Constitution Way's slant** toward the tubes is the branch of 1872 to Oakland, by one source, the Alameda Sun of 2017: "the Central Pacific Railroad stopped using the wharf and began running trains down today’s Constitution Way and across the Alice Street Bridge into Oakland." Electric cars used it until the bridge went in 1923.
+    - **Central Avenue's width** at Caroline Station, by one source, the Alameda Post of 23 December 2023: "Today, the four-lane street still belies its past of a rail line running down the middle."
+    - **Eighth Street's slant** and **the fork of Central and Encinal avenues** have the list alone.
+- **Photographs:** none found free that show the width.
+
+### "Mastick" on Lincoln Avenue
+
+- **Hearsay.** A resident's post on [Patch](https://patch.com/california/alameda/a-brief-history-of-the-mastick-mansion-and-mastick-station): "After Mozart you will reach Mastick Court where you will find the "Mastick" lettering letting you know that you have arrived at what once was Mastick Station". It does not say what the lettering is or how old. Mastick Court meets Lincoln Avenue at 37.7750, -122.2691.
+- **Confirmed** that Mastick Station was there, where trains for Oakland left the line. Alameda Museum Quarterly, December 2022: "Mastick Station at today’s Eighth Street and Lincoln Avenue".
+- **Line:** `sp-lincoln`.
+
+### The Alameda Mole
+
+- **One source, and weak.** Three photographs on Commons, of October 2017 and April 2018, call a long bank of rock on the estuary side of the old naval air station the remains of the pier where the red trains met the ferries until January 1939. Their point is 37.7979, -122.3338. The Alameda Sun says the mole is "now buried beneath the old runways", and the bank may be a harbor wall and not the railroad's. Whether the public can reach it was not found.
+- **Line:** `sp-lincoln` and `sp-encinal`.
+- **Photographs, today:** [Alameda Mole facing east, October 2017](https://commons.wikimedia.org/wiki/File:Alameda_Mole_facing_east,_October_2017.JPG), CC BY-SA 3.0, credit Pi.1415926535.
+- **Photographs, old:** Commons has a postcard of the mole of about 1907 to 1915, tagged public domain. Its rights by the rules in `photographs.md` were not checked.
+
+### Looked at and left out in Alameda
+
+- **The steam railroad's own:** the building at 2320 Lincoln Avenue, a saloon of the 1860s that stood by the depot, and the state's landmark plaque 440 at Lincoln Avenue and Webster Street, for the first train across the continent in 1869. Both stand, by the Alameda Post of 2024 and by photographs of 2017, and both are of the track the red trains later used.
+- **The Belt Line,** whose yard is now Jean Sweeney park, carried freight only.
+- **The trams on Park Street, Santa Clara Avenue and Webster Street,** `ot-santa-clara`: nothing to point to was found. The first electric company's car house at Atlantic Avenue and Webster Street "closed in 1906", and nothing says it stands.
+- **Rails in a street, and poles:** none found. A page called "Rails from the Past" is about a neighborhood of Portland, Oregon.
+- **Croll's building,** at Webster Street and Central Avenue: no source ties it to the trains in its own words.
 
 ## San Leandro
 

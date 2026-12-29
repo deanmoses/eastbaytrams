@@ -7,21 +7,23 @@ Town by town, north to south: each town's trams, the cars a museum keeps, and th
 ## Richmond
 
 - **Macdonald Avenue.** The East Shore and Suburban Railway began running streetcars on 28 July 1904, and its last line went over to buses in November 1933. Source: [Wikipedia, East Shore and Suburban Railway](https://en.wikipedia.org/wiki/East_Shore_and_Suburban_Railway), whose lead photo is a streetcar on Macdonald Avenue.
-- **To see:** the bus yard on Macdonald Avenue, in `traces.md`.
+- **To see:** the bus yard on Macdonald Avenue, the dip of Macdonald Avenue under the railroad, a mural of a tram and the name Eastshore, in `traces.md`.
 - **Preserved cars.** Key System 561 ran on the wartime Shipyard Railway between Oakland and the Kaiser shipyards, from January 1943 to September 1945. It was built in 1887 for an elevated line in Manhattan. Source: [Western Railway Museum, 561](https://www.wrm.org/visit/car-roster/passenger-cars/interurban/item/66-key-system-561). Key System 271, built in 1901, is of a class used on the Richmond to Oakland line. Source: [Western Railway Museum, 271](https://www.wrm.org/visit/car-roster/passenger-cars/streetcars/item/65-key-system-271).
 
 ## San Pablo
 
 - Nothing beyond the fact that the East Shore and Suburban ran there, which is in `bay-area-history.md`.
+- **To see:** nothing was found. `traces.md` says where it was looked for.
 
 ## El Cerrito
 
 - **County Line,** on San Pablo Avenue at Cerrito Creek. About 1906, streetcars from Oakland stopped at a small building there, "as this was the end of the streetcar tracks". Riders walked to the other side of it, where "there was another car waiting to take riders to Richmond". Source: [El Cerrito Historical Society](https://www.elcerritohistoricalsociety.org/countyline). No surviving building is claimed. The creek is still the county line.
-- **Stege Junction,** at San Pablo and Potrero avenues, is where the streetcar line to Stege left the main line. Source: [El Cerrito Historical Society](https://www.elcerritohistoricalsociety.org/northern-sp-ave). Nothing is left to see.
+- **Stege Junction,** at San Pablo and Potrero avenues, is where the streetcar line to Stege left the main line. Source: [El Cerrito Historical Society](https://www.elcerritohistoricalsociety.org/northern-sp-ave).
+- **To see:** the "Streetcars in El Cerrito" paver and the name Stege Junction, in `traces.md`.
 
 ## Albany
 
-- **To see:** Key Route Boulevard, in `traces.md`. It is the strongest single image for the campaign: a street that is still holding space for a tram.
+- **To see:** Key Route Boulevard and Solano Avenue, in `traces.md`. It is the strongest single image for the campaign: a street that is still holding space for a tram.
 
 ## Emeryville
 
@@ -46,15 +48,16 @@ Town by town, north to south: each town's trams, the cars a museum keeps, and th
 - **Electric streetcars from 1893.** On 6 May 1893 the Alameda, Oakland and Piedmont Electric Railway began running an electric streetcar line between Oakland and Alameda. Source: [Alameda Post](https://alamedapost.com/history/electric-streetcars-once-served-alameda/). It ran on Park Street, Santa Clara Avenue and Webster Street.
 - **Red trains from 1911.** Southern Pacific's electric trains ran on Encinal, Central and Lincoln avenues and Fernside Boulevard. Source: [Alameda Post](https://alamedapost.com/history/follow-the-big-reds-through-alameda/).
 - **A preserved car.** Southern Pacific 602, built in 1911, ran from the ferry piers at Alameda and Oakland, south to San Leandro and north to Albany, until 26 July 1941. The museum has its body only. Source: [Western Railway Museum, 602](https://www.wrm.org/visit/car-roster/passenger-cars/interurban/item/115-southern-pacific-602).
+- **To see:** the stations, the waiting shelter in Jean Sweeney Open Space Park, the red trains' shops, Fernside Boulevard and more, in `traces.md`.
 
 ## San Leandro
 
-- Nothing that can still be seen was found. The 1892 line to Hayward stopped at the Estudillo Hotel. Source: [Hayward Area Historical Society](https://www.haywardareahistory.org/history-of-the-electric-railway). East 14th Street is named as a streetcar-made shopping street, but the source is writing about Oakland.
+- **To see:** nothing was found. `traces.md` says where it was looked for. The 1892 line to Hayward stopped at the Estudillo Hotel. Source: [Hayward Area Historical Society](https://www.haywardareahistory.org/history-of-the-electric-railway). East 14th Street is named as a streetcar-made shopping street, but the source is writing about Oakland.
 
 ## Hayward
 
 - **The 1892 electric railway.** The Oakland, San Leandro and Haywards Electric Railway opened on 7 May 1892. With its branch to San Lorenzo it totalled 20 miles, which "made the line the longest electrically operated railroad in the country at the time". "On March 10, 1935, the last car left Hayward." Source: [Hayward Area Historical Society](https://www.haywardareahistory.org/history-of-the-electric-railway). The "longest in the country" claim rests on this one page.
-- Nothing that can still be seen is named.
+- **To see:** nothing was found. `traces.md` says where it was looked for.
 
 ## First and last tram, city by city
 
