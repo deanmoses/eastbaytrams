@@ -143,7 +143,7 @@ The site has two halves, each with a front door: the campaign's, `/`, and the hi
 
 - **Never call the first half "the campaign" where a visitor reads it.** The menu's headings are "Bring trams back to the East Bay" and "The East Bay Historic Rail Network". They are labels, not links.
 - **On the front page the header is the menu's button alone,** over the poster, which gives the site's name itself. Its place is worked out from the sizes in `src/lib/blocks/Frame.svelte`, so change both together.
-- **The links above a title** are the `above` of `src/lib/blocks/PageTitle.svelte`, the widest first: an index of the history has `/history`, and a page under an index has `/history` and then its index. The same steps go in the `trail` of its `PageHead`. The two front doors and `/reuse` have none.
+- **The links above a title** are the `above` of `src/lib/blocks/PageTitle.svelte`, the widest first: an index of the history has `/history`, and a page under an index has `/history` and then its index. The same steps go in the `trail` of its `PageHead`. The two front doors, `/contact` and `/reuse` have none.
 - **`/reuse` makes promises about privacy.** A change that collects something from a visitor, or brings in another company, changes that page in the same commit. It says a visitor's address is used to write back and for nothing else, so never add one to a list.
 - **A page weighs about 1 MB of HTML, 110 to 230 kB compressed.** Some 60% is the map's data, written into the page a second time for the browser to take over the drawing that is already there. Cutting it is a design choice not yet made: a map with no script on it, or the data in one file every page shares.
 
@@ -278,7 +278,7 @@ A service's page shows the old photographs taken where it ran, a town's those ta
 - **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
 - **A page that should not be listed** does not use `PageHead`: it writes its `<title>` and `<meta name="robots" content="noindex" />` itself, as the 404 page does, and its path goes in `UNLISTED` in `src/routes/sitemap.xml/+server.ts`.
 - **A page whose address is filled in from data,** in a folder named like `[slug]`, stops the build at the sitemap until its real addresses are given in `FILLED` there.
-- **Not done:** the site is not registered with Google Search Console or Bing Webmaster Tools. That is the owner's to do, and proving ownership takes a DNS record in `infra/`. The development pages are not marked `noindex`: no build publishes them.
+- **Not done:** the site is not registered with Bing Webmaster Tools. That is the owner's to do, and proving ownership takes a DNS record in `infra/`, as Google Search Console's did. The development pages are not marked `noindex`: no build publishes them.
 
 ## Publishing
 
