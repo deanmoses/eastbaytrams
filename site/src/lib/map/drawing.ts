@@ -196,7 +196,7 @@ function broken(landmark: Landmark): string[] {
 }
 
 /**
- * Where a landmark's name may go, the best place first: that is where the checking page, /dev/base, letters it. A
+ * Where a landmark's name may go, the best place first: that is where the checking page, /dev/base-map, letters it. A
  * point's name has other places to fall back on, round its dot.
  */
 function placeNames(landmark: Landmark, view: View): PlaceName[] {

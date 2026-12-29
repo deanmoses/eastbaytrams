@@ -12,7 +12,7 @@ The water is not here. Today's is in `maps/network/data/water.json` and the tram
 - `data/streets.json` — built. A list of lines, each `{"class", "name", "points"}`: `class` is `freeway`, `major` or `minor`, `name` is the Census's name for the street, and `points` is longitude and latitude to five decimal places. Sorted by class, then name. One line of the file is one line on the map.
 - `data/landmarks.json` — built. A list of places, each with a `name`, a `kind` and a `source`, an id in `sources.json`. An `area` has a `ring` of points, a `line` has `points` and a `point` has `at`. A few have a `note`. Three more say how a map might letter the name, and are there where the plain way reads badly: an area's `label`, a point inside it; a point's `place`, `below` it; and `lines`, the name broken over two lines. Without them a map letters an area on one line at its middle, and a point to its right, or broken at its first space when the name goes below.
 
-Never edit a built file by hand. To rebuild: `python3 build.py`. It takes a few seconds once the downloads are cached, and prints the sizes below. No check rebuilds these files, so after changing `base.json` or `build.py`, rebuild, look at `/dev/base` on the site's dev server and commit everything. That page names each major street, to check the classing by.
+Never edit a built file by hand. To rebuild: `python3 build.py`. It takes a few seconds once the downloads are cached, and prints the sizes below. No check rebuilds these files, so after changing `base.json` or `build.py`, rebuild, look at `/dev/base-map` on the site's dev server and commit everything. That page names each major street, to check the classing by.
 
 ## The frame
 

@@ -60,7 +60,7 @@ development page itself: no build publishes it.
                     shows: 'The network map component drawing the historic network in several ways, with controls for what is drawn and lit.',
                 },
                 {
-                    href: resolve('/dev/base'),
+                    href: resolve('/dev/base-map'),
                     name: 'Base map',
                     shows: 'Today\u{2019}s streets and landmarks at full strength, the main streets named, to check the base data by eye.',
                 },
