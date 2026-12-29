@@ -22,7 +22,16 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 # The licenses that let anyone publish and change a picture, some asking for credit. None that bars selling or changing.
-LICENSES = ("CC0 1.0", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0")
+LICENSES = (
+    "CC0 1.0",
+    "CC BY 2.0",
+    "CC BY 2.5",
+    "CC BY 3.0",
+    "CC BY 4.0",
+    "CC BY-SA 2.0",
+    "CC BY-SA 3.0",
+    "CC BY-SA 4.0",
+)
 # The East Bay, with room to spare: a point outside it is a slip of the hand.
 WEST, SOUTH, EAST, NORTH = -122.45, 37.55, -121.95, 38.05
 # How near a corner's point a track has to pass to be one of the corner's, in meters. A judgment: wide enough for both

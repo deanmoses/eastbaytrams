@@ -97,6 +97,22 @@
             595
         ]
     },
+    "bay-place-whole-foods-2019": {
+        "original": [
+            4724,
+            3153
+        ],
+        "path": "bay-place-whole-foods-2019/def38cf3",
+        "widths": [
+            480,
+            960,
+            1920
+        ],
+        "pixels": [
+            4724,
+            3153
+        ]
+    },
     "bridge-railway-yard-and-bay-bridge-approach-ramps": {
         "original": [
             3552,
@@ -501,6 +517,22 @@
             2816
         ]
     },
+    "claremont-hotel-2006": {
+        "original": [
+            2256,
+            891
+        ],
+        "path": "claremont-hotel-2006/72c22741",
+        "widths": [
+            480,
+            960,
+            1920
+        ],
+        "pixels": [
+            2256,
+            891
+        ]
+    },
     "coal-bunkers-at-the-foot-of-webster-street": {
         "path": "coal-bunkers-at-the-foot-of-webster-street/1134771c",
         "widths": [
@@ -767,6 +799,38 @@
         "pixels": [
             1642,
             1069
+        ]
+    },
+    "key-route-boulevard-at-brighton-2020": {
+        "original": [
+            5184,
+            3888
+        ],
+        "path": "key-route-boulevard-at-brighton-2020/0c371a43",
+        "widths": [
+            480,
+            960,
+            1920
+        ],
+        "pixels": [
+            5184,
+            3888
+        ]
+    },
+    "key-route-boulevard-near-solano-2018": {
+        "original": [
+            5184,
+            3888
+        ],
+        "path": "key-route-boulevard-near-solano-2018/f9df2dd8",
+        "widths": [
+            480,
+            960,
+            1920
+        ],
+        "pixels": [
+            5184,
+            3888
         ]
     },
     "key-route-car-554-new-in-1910": {
@@ -1153,6 +1217,70 @@
             2666
         ]
     },
+    "never-used-key-system-strip-2019": {
+        "original": [
+            5184,
+            3888
+        ],
+        "path": "never-used-key-system-strip-2019/1dcaf0b9",
+        "widths": [
+            480,
+            960,
+            1920
+        ],
+        "pixels": [
+            5184,
+            3888
+        ]
+    },
+    "northbrae-tunnel-inside-2018": {
+        "original": [
+            5184,
+            3888
+        ],
+        "path": "northbrae-tunnel-inside-2018/9f9bec18",
+        "widths": [
+            480,
+            960,
+            1920
+        ],
+        "pixels": [
+            5184,
+            3888
+        ]
+    },
+    "northbrae-tunnel-south-portal-2011": {
+        "original": [
+            3214,
+            2484
+        ],
+        "path": "northbrae-tunnel-south-portal-2011/24bfc9a3",
+        "widths": [
+            480,
+            960,
+            1920
+        ],
+        "pixels": [
+            3214,
+            2484
+        ]
+    },
+    "northbrae-tunnel-west-end-2018": {
+        "original": [
+            5184,
+            3888
+        ],
+        "path": "northbrae-tunnel-west-end-2018/7e9a721e",
+        "widths": [
+            480,
+            960,
+            1920
+        ],
+        "pixels": [
+            5184,
+            3888
+        ]
+    },
     "oakland-cable-car-no-1": {
         "path": "oakland-cable-car-no-1/4cddc189",
         "widths": [
@@ -1415,6 +1543,22 @@
             715
         ]
     },
+    "piedmont-avenue-station-building-2018": {
+        "original": [
+            4032,
+            3024
+        ],
+        "path": "piedmont-avenue-station-building-2018/e5e85365",
+        "widths": [
+            480,
+            960,
+            1920
+        ],
+        "pixels": [
+            4032,
+            3024
+        ]
+    },
     "piedmont-car-942-beside-the-h-c-capwell": {
         "original": [
             1024,
@@ -1461,6 +1605,22 @@
         "pixels": [
             3304,
             2408
+        ]
+    },
+    "richmond-bus-yard-2018": {
+        "original": [
+            5184,
+            2927
+        ],
+        "path": "richmond-bus-yard-2018/48fc96fa",
+        "widths": [
+            480,
+            960,
+            1920
+        ],
+        "pixels": [
+            5184,
+            2927
         ]
     },
     "seven-car-southern-pacific-electric-train-on-an": {

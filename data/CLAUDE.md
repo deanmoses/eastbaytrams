@@ -102,6 +102,7 @@ A trace is something the trams or trains left that is still there today, out in 
 `rail/photos/` holds the old photographs the campaign may publish, one to a file. The owner decided on 27 December 2026 that these are photographs in the public domain, or under a free license with the credit it asks for, and that each record says which and why. `docs/research/photographs.md` gives the rules it goes by, where photographs were looked for, and those whose rights are not settled, which get no record. No image file is in the repo.
 
 - **Add a photograph only when its rights are sure,** and say what makes them sure in `evidence`. One that is likely goes in the research doc's "Not settled" until what it lacks is found.
+- **A photograph of today shows a trace as it stands,** and its record names its `traces` and nothing else of where it is: no `place`, `tracks`, `services` or `companies`. A town's, a service's and a company's pages show old photographs only, and those fields are how they pick.
 - **Keep the set varied:** a ninth view of the pier adds less than a first of a line that has none.
 - **Never write what `photos/publish.py` stores.** Where a photograph's copies for the web are, and its file's size, are in `photos/images.json`, which that script alone writes. A record with no copy there is on no page. `photos/CLAUDE.md` says more.
 - **A photograph from a book or journal names it in `printed in`,** by a source's id. Add the source's record first where it has none: a journal's is one volume, as `electric-railway-journal-1909`.
