@@ -14,7 +14,7 @@ its sources. Everything on it comes from data, and a section with no data is lef
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import type { TramHere } from '#lib/towns/types.ts';
-    import PickMap from '#lib/map/PickMap.svelte';
+    import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described, townTitle } from '#lib/head.ts';
     import { inMiles, wasCalled } from '#lib/words.ts';
     import type { PageProps } from './$types';
@@ -106,12 +106,7 @@ its sources. Everything on it comes from data, and a section with no data is lef
 
     {#if data.map}
         <MapFigure>
-            <PickMap
-                map={data.map}
-                lit={town.lit}
-                outside={town.name}
-                alt="The historic tram and train lines of {town.name}, lit up on a map of the lines around them."
-            />
+            <StillPickMap map={data.map} />
         </MapFigure>
     {/if}
 

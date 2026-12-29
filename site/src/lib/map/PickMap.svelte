@@ -4,7 +4,7 @@ The network map with every service that has a page made a link: the pointer high
 of its facts on the map, which leads to the service's page. With scripts off a click on a service leads straight there.
 -->
 <script lang="ts">
-    import { clearCorner } from './drawing.ts';
+    import { cardShare, clearCorner } from './drawing.ts';
     import { entries, kindsInView } from './key.ts';
     import MapKey from './MapKey.svelte';
     import ServiceCard from './ServiceCard.svelte';
@@ -37,16 +37,8 @@ of its facts on the map, which leads to the service's page. With scripts off a c
     let tall = $state(0);
     // The card's own height, which is 220 px until the browser has laid it out.
     let high = $state(0);
-    // The card lies in the corner its service keeps farthest from. It is 30% of the map wide and no less than 240 px,
-    // with a margin: so on a small map it takes more of it.
-    const share = $derived<[number, number]>(
-        wide > 0 && tall > 0
-            ? [
-                  Math.min(0.6, (Math.max(0.3 * wide, 240) + 24) / wide),
-                  Math.min(0.6, ((high > 0 ? high : 220) + 24) / tall),
-              ]
-            : [0.36, 0.36],
-    );
+    // The card lies in the corner its service keeps farthest from.
+    const share = $derived(cardShare(wide, tall, high));
     // On a page with one subject the card keeps off that too, where it can.
     const corner = $derived(
         picked ? clearCorner(network, picked.id, frame, share, strong ? lit : undefined) : undefined,

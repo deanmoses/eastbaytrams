@@ -6,6 +6,8 @@ import { pages as companies } from '#lib/companies/built.ts';
 import { companyPageOf } from '#lib/companies/companies.ts';
 import { credit, pages } from '#lib/services/built.ts';
 import { pageMap } from '#lib/map/page-map.ts';
+import { stillMap } from '#lib/map/still-map.ts';
+import { routeNamed } from '#lib/words.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () => pages.map((page) => ({ slug: page.slug }));
@@ -16,7 +18,13 @@ export const load: PageServerLoad = ({ params }) => {
     return {
         page,
         /** The map, with every other service that has a page a link. */
-        map: pageMap(page.frame, { labels: page.labels, without: page.id }),
+        map: stillMap(`services/${page.slug}`, pageMap(page.frame, { labels: page.labels, without: page.id }), {
+            lit: page.lit,
+            strong: true,
+            // What the key under the map calls the page's own service.
+            subject: page.type === 'train' ? 'This line' : routeNamed(page.number),
+            alt: `${page.heading}, lit up on a map of the historic tram and train lines around it.`,
+        }),
         /** Each town's page address, by the town's name, for the towns the page names. */
         towns: slugs,
         /** The page address of the company that ran the service. */

@@ -13,7 +13,7 @@ on it comes from data, and a section with no data is left off. docs/history-page
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
-    import PickMap from '#lib/map/PickMap.svelte';
+    import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described } from '#lib/head.ts';
     import { inMiles } from '#lib/words.ts';
     import type { PageProps } from './$types';
@@ -106,12 +106,7 @@ on it comes from data, and a section with no data is left off. docs/history-page
 
     {#if data.map}
         <MapFigure>
-            <PickMap
-                map={data.map}
-                lit={company.lit}
-                strong={new Set(company.services.map((service) => service.kind)).size === 1}
-                alt="The lines of the {company.name}, lit up on a map of the East Bay's historic tram and train lines."
-            />
+            <StillPickMap map={data.map} />
         </MapFigure>
     {/if}
 

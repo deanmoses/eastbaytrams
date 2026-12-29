@@ -3,6 +3,7 @@ import { error } from '@sveltejs/kit';
 import { pages } from '#lib/towns/built.ts';
 import { photographsIn } from '#lib/photos/built.ts';
 import { pageMap } from '#lib/map/page-map.ts';
+import { stillMap } from '#lib/map/still-map.ts';
 import { pages as companies } from '#lib/companies/built.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -13,7 +14,11 @@ export const load: PageServerLoad = ({ params }) => {
     if (page === undefined) error(404, 'There is no town page at this address.');
     return {
         page,
-        map: pageMap(page.frame, { labels: page.labels }),
+        map: stillMap(`towns/${page.slug}`, pageMap(page.frame, { labels: page.labels }), {
+            lit: page.lit,
+            outside: page.name,
+            alt: `The historic tram and train lines of ${page.name}, lit up on a map of the lines around them.`,
+        }),
         /** The old photographs taken in the town. */
         photos: photographsIn(page.name),
         /** The companies that ran in the town, each with its page's address, the one with the most services first. */

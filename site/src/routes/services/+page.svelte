@@ -9,7 +9,7 @@ docs/history-pages.md plans it, under "Service pages".
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
-    import PickMap from '#lib/map/PickMap.svelte';
+    import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { inMiles } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
@@ -66,10 +66,7 @@ docs/history-pages.md plans it, under "Service pages".
     </PageTitle>
 
     <MapFigure caption="A train line is drawn only as far as it ran along streets.">
-        <PickMap
-            map={data.map}
-            alt="Map of the East Bay's tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
-        />
+        <StillPickMap map={data.map} />
     </MapFigure>
 
     {#each data.companies as company (company.slug)}

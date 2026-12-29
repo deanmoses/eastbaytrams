@@ -102,4 +102,8 @@ export function formerNames(
 }
 
 /** A length in miles, to a tenth. */
+/** "Route 24" at the head of a sentence, and "This line" for a service with no number. */
+export const routeNamed = (number: string | undefined): string =>
+    number !== undefined && /^\d+$/v.test(number) ? `Route ${number}` : 'This line';
+
 export const inMiles = (metres: number): string => (metres / 1609.344).toFixed(1);

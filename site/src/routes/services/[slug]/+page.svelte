@@ -14,9 +14,9 @@ it, under "Service pages".
     import Photographs from '#lib/blocks/Photographs.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
-    import PickMap from '#lib/map/PickMap.svelte';
+    import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described, listed } from '#lib/head.ts';
-    import { inMiles, inWords, wasCalled } from '#lib/words.ts';
+    import { inMiles, inWords, routeNamed, wasCalled } from '#lib/words.ts';
     import { kindOf } from '#lib/sources/sources.ts';
     import type { BusNow, ServiceMet } from '#lib/services/types.ts';
     import type { PageProps } from './$types';
@@ -29,8 +29,7 @@ it, under "Service pages".
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
     const percent = (share: number): string => `${String(Math.round(share * 100))}%`;
 
-    /** "Route 24" at the head of a sentence, and "This line" for a service with no number. */
-    const named = $derived(/^\d+$/v.test(service.number ?? '') ? `Route ${service.number ?? ''}` : 'This line');
+    const named = $derived(routeNamed(service.number));
 
     /** What a reader calls the service, in a sentence. */
     const thing = $derived(numbered ? 'route' : 'line');
@@ -58,8 +57,6 @@ it, under "Service pages".
         const ran = streets.length > 0 ? `${start}, along ${listed(streets, room, 'streets')}.` : `${start}.`;
         return described([ran, last]);
     });
-    /** What the key under the map calls the page's own service. */
-    const inKey = $derived(train ? 'This line' : named);
 
     /** The years it ran, for the line under the title. The days are in the table lower down, with their sources. */
     const years = $derived.by(() => {
@@ -167,13 +164,7 @@ it, under "Service pages".
 
     {#if data.map}
         <MapFigure>
-            <PickMap
-                map={data.map}
-                strong
-                lit={service.lit}
-                subject={inKey}
-                alt="{service.heading}, lit up on a map of the historic tram and train lines around it."
-            />
+            <StillPickMap map={data.map} />
         </MapFigure>
     {/if}
 

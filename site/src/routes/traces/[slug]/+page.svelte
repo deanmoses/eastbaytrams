@@ -13,7 +13,7 @@ off. docs/history-pages.md plans it, under "Traces pages".
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
-    import PickMap from '#lib/map/PickMap.svelte';
+    import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described } from '#lib/head.ts';
     import type { PageProps } from './$types';
 
@@ -93,14 +93,9 @@ off. docs/history-pages.md plans it, under "Traces pages".
 
     <Photographs photos={data.photos} />
 
-    {#if data.map && trace.point}
+    {#if data.map}
         <MapFigure>
-            <PickMap
-                map={data.map}
-                lit={trace.services.length > 0 ? { ids: trace.services.map((service) => service.id) } : undefined}
-                marks={[trace.point]}
-                alt="{trace.name}, ringed on a map of the historic tram and train lines around it."
-            />
+            <StillPickMap map={data.map} />
         </MapFigure>
     {/if}
 

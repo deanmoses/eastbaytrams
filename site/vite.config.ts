@@ -25,7 +25,7 @@ const givenPort = Number(process.env['PORT']) || undefined;
 
 /**
  * What the build writes at the top of build/ for the front page and the 404 page, beside the files of static/.
- * __data.json is the front page's data: the 404 page's link to the front page fetches it.
+ * __data.json is the front page's data: a browser that still holds the site's older scripts fetches it from the 404 page.
  */
 const BEFORE_LAUNCH = ['index.html', '__data.json', '404.html', 'sitemap.xml', 'app'];
 

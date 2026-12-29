@@ -2,7 +2,9 @@
 // the front page and /history.
 import { places } from '#lib/lookup/built.ts';
 import { pageMap } from '#lib/map/page-map.ts';
-import type { Frame, Label, MapData } from '#lib/map/types.ts';
+import { stillMap } from '#lib/map/still-map.ts';
+import type { StillMap } from '#lib/map/still-map.ts';
+import type { Frame, Label } from '#lib/map/types.ts';
 
 /** The whole network, up to where the data of today's streets ends, just past the last stop in San Pablo. */
 const WHOLE: Frame = [-122.4, 37.655, -122.062, 37.9605];
@@ -18,12 +20,15 @@ const SAN_PABLO: Label = {
 };
 
 export interface Whole {
-    map: MapData;
+    map: StillMap;
     /** Each place the lookup covers, with the name `/near` knows it by in its address. */
     places: { name: string; place: string }[];
 }
 
-export const whole = (): Whole => ({
-    map: pageMap(WHOLE, { labels: [SAN_PABLO] }),
+/** `key` names the page it is for, as `stillMap()` asks. */
+export const whole = (key: string): Whole => ({
+    map: stillMap(key, pageMap(WHOLE, { labels: [SAN_PABLO] }), {
+        alt: "Map of the East Bay's old tram and train lines, from Richmond through Berkeley and Oakland to Hayward.",
+    }),
     places: places.map(({ name, file }) => ({ name, place: file.replace(/\.json$/v, '') })),
 });

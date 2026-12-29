@@ -1,5 +1,6 @@
 // The map every page of the old network draws: the whole network over today's shore, streets and landmarks, the
-// towns named, and each service that has a page a link with a card. A page gives its frame, and PickMap.svelte draws it.
+// towns named, and each service that has a page a link with a card. A page gives its frame, and stillMap() of
+// still-map.ts draws it.
 import water from '#maps/data/water.json';
 import { baseFor } from '#lib/map/base.ts';
 import type { Frame, Label, MapData } from '#lib/map/types.ts';

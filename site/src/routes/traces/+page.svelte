@@ -8,7 +8,7 @@ town, each by the question its page answers. docs/history-pages.md plans it, und
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
-    import PickMap from '#lib/map/PickMap.svelte';
+    import StillPickMap from '#lib/map/StillPickMap.svelte';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -35,11 +35,7 @@ town, each by the question its page answers. docs/history-pages.md plans it, und
     </PageTitle>
 
     <MapFigure>
-        <PickMap
-            map={data.map}
-            marks={data.marks}
-            alt="Map of the East Bay's historic tram and train lines, with a ring at each trace that has a known place."
-        />
+        <StillPickMap map={data.map} />
     </MapFigure>
 
     {#each towns as town (town)}

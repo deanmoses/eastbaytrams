@@ -7,7 +7,7 @@ import { pages as traces } from '#lib/traces/built.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => ({
-    ...whole(),
+    ...whole('history'),
     services: list.length,
     /** Every town with a page, north to south. */
     towns: towns.map(({ name, slug }) => ({ name, slug })),

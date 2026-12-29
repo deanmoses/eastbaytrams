@@ -9,6 +9,7 @@
 //     under the 600 kB that the strictest preview takes, and no two pages sharing one
 //   - structured data that parses, whose nodes name only nodes that are there, with whole addresses, and a
 //     breadcrumb trail on every page but the front page
+//   - HTML of no more than PAGE_BYTES
 //   - `lang` on the page, exactly one h1, no heading level skipped, and words for every picture
 //   - a sitemap that lists every such page once and nothing else, once launched
 //
@@ -33,6 +34,11 @@ interface Element {
 
 const DESCRIPTION = { least: 70, most: 160 };
 const PICTURE = { width: 1200, height: 630, bytes: 600_000 };
+/**
+ * The most a page's HTML may weigh, before compression. Apple's link preview reads 1 MB of a page. A page with a
+ * map this heavy most likely holds the map's data again: site/CLAUDE.md, under "The network map".
+ */
+const PAGE_BYTES = 1_000_000;
 const OG = ['og:type', 'og:site_name', 'og:url', 'og:title', 'og:description', 'og:image', 'og:image:alt'];
 
 function all(node: Element, test: (node: Element) => boolean, found: Element[] = []): Element[] {
@@ -90,7 +96,11 @@ export async function faultsOf(folder: string, launched: boolean): Promise<strin
         const fault = (words: string): void => {
             faults.push(`${page}: ${words}`);
         };
-        const document: Element = parseDocument(readFileSync(file, 'utf8'));
+        const source = readFileSync(file, 'utf8');
+        const bytes = Buffer.byteLength(source);
+        if (bytes > PAGE_BYTES)
+            fault(`it weighs ${String(Math.round(bytes / 1000))} kB, over ${String(PAGE_BYTES / 1000)} kB`);
+        const document: Element = parseDocument(source);
         const [head] = named(document, 'head');
         if (head === undefined) {
             fault('it has no head');

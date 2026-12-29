@@ -2,6 +2,7 @@
 import { error } from '@sveltejs/kit';
 import { photographsBy } from '#lib/photos/built.ts';
 import { pageMap } from '#lib/map/page-map.ts';
+import { stillMap } from '#lib/map/still-map.ts';
 import { pages } from '#lib/companies/built.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -12,7 +13,12 @@ export const load: PageServerLoad = ({ params }) => {
     if (page === undefined) error(404, 'There is no company page at this address.');
     return {
         page,
-        map: pageMap(page.frame, { labels: page.labels }),
+        map: stillMap(`companies/${page.slug}`, pageMap(page.frame, { labels: page.labels }), {
+            lit: page.lit,
+            // Lines of one kind are drawn heavier.
+            strong: new Set(page.services.map((service) => service.kind)).size === 1,
+            alt: `The lines of the ${page.name}, lit up on a map of the East Bay's historic tram and train lines.`,
+        }),
         /** The old photographs of the company. */
         photos: photographsBy(page),
     };

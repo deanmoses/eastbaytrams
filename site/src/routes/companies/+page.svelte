@@ -9,7 +9,7 @@ pages".
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
-    import PickMap from '#lib/map/PickMap.svelte';
+    import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described } from '#lib/head.ts';
     import { inMiles } from '#lib/words.ts';
     import type { PageProps } from './$types';
@@ -75,9 +75,6 @@ pages".
     </section>
 
     <MapFigure>
-        <PickMap
-            map={data.map}
-            alt="Map of the East Bay's historic tram and train lines, from Richmond through Berkeley and Oakland to Hayward."
-        />
+        <StillPickMap map={data.map} />
     </MapFigure>
 </main>

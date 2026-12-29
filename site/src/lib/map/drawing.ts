@@ -375,19 +375,12 @@ export function clearCorner(
     network: Network,
     id: string,
     frame: Frame,
-    [wide, tall]: [number, number],
+    share: [number, number],
     keep?: Selection,
 ): Corner {
     const view = projection(frame, 1000);
-    const fresh = (): Map<Corner, number> => new Map(CORNERS.map((corner) => [corner, Infinity]));
-    const own = fresh();
-    const all = fresh();
-    /** How far a spot is from the box in a corner. Inside the box it is below zero, by how deep the spot is in. */
-    const away = ([x, y]: Pixel, corner: Corner): number => {
-        const across = corner.endsWith('left') ? x - wide * view.width : (1 - wide) * view.width - x;
-        const down = corner.startsWith('top') ? y - tall * view.height : (1 - tall) * view.height - y;
-        return across < 0 && down < 0 ? Math.max(across, down) : Math.hypot(Math.max(across, 0), Math.max(down, 0));
-    };
+    const own: Pixel[] = [];
+    const kept: Pixel[] = [];
     for (const stretch of network.features) {
         if (!isStretch(stretch)) continue;
         const isOwn = stretch.properties.services.some((service) => service.id === id);
@@ -395,15 +388,56 @@ export function clearCorner(
         if (!isOwn && !isKept) continue;
         // A spot every 10 px along the way, so that a long straight street is not only its two ends.
         const pixels = stretch.geometry.coordinates.map((point) => view.xy(point));
-        for (const spot of spotsAlong(pixels, 10)) {
-            if (spot[0] < 0 || spot[0] > view.width || spot[1] < 0 || spot[1] > view.height) continue;
+        (isOwn ? own : kept).push(...spotsAlong(pixels, 10));
+    }
+    return cornerClearOf(own, kept, [view.width, view.height], share);
+}
+
+/**
+ * The share of a map a service's card takes, across and down, for a map `wide` by `tall` px on the page and a card
+ * `high` px tall. Each is 0 until the browser has laid it out. The card is 30% of the map wide and no less than
+ * 240 px, with a margin, so on a small map it takes more of it; it is taken as 220 px tall until measured.
+ */
+export function cardShare(wide: number, tall: number, high: number): [number, number] {
+    if (wide <= 0 || tall <= 0) return [0.36, 0.36];
+    return [
+        Math.min(0.6, (Math.max(0.3 * wide, 240) + 24) / wide),
+        Math.min(0.6, ((high > 0 ? high : 220) + 24) / tall),
+    ];
+}
+
+/**
+ * The corner of a drawing where a card lies clearest of spots along its own line, and then of spots along other
+ * lines it should keep off. The spots are in the px of a drawing 1000 wide, `size` is that drawing's width and
+ * height, and `share` is the card's width and height as parts of them.
+ */
+export function cornerClearOf(
+    ownSpots: Pixel[],
+    keptSpots: Pixel[],
+    [width, height]: [number, number],
+    [wide, tall]: [number, number],
+): Corner {
+    const fresh = (): Map<Corner, number> => new Map(CORNERS.map((corner) => [corner, Infinity]));
+    const own = fresh();
+    const all = fresh();
+    /** How far a spot is from the box in a corner. Inside the box it is below zero, by how deep the spot is in. */
+    const away = ([x, y]: Pixel, corner: Corner): number => {
+        const across = corner.endsWith('left') ? x - wide * width : (1 - wide) * width - x;
+        const down = corner.startsWith('top') ? y - tall * height : (1 - tall) * height - y;
+        return across < 0 && down < 0 ? Math.max(across, down) : Math.hypot(Math.max(across, 0), Math.max(down, 0));
+    };
+    const mark = (spots: Pixel[], isOwn: boolean): void => {
+        for (const spot of spots) {
+            if (spot[0] < 0 || spot[0] > width || spot[1] < 0 || spot[1] > height) continue;
             for (const corner of CORNERS) {
                 const far = away(spot, corner);
                 if (isOwn) own.set(corner, Math.min(own.get(corner) ?? 0, far));
                 all.set(corner, Math.min(all.get(corner) ?? 0, far));
             }
         }
-    }
+    };
+    mark(ownSpots, true);
+    mark(keptSpots, false);
     // A corner has to be clearly better to be taken over one more wanted.
     const best = (clear: Map<Corner, number>, among: Corner[]): Corner =>
         among.reduce((most, corner) => ((clear.get(corner) ?? 0) > (clear.get(most) ?? 0) + 20 ? corner : most));

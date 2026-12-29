@@ -4,4 +4,4 @@ import { launched } from '#lib/launch.ts';
 import { whole } from '#lib/map/whole.ts';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = () => ({ old: launched ? whole() : undefined });
+export const load: PageServerLoad = () => ({ old: launched ? whole('front') : undefined });

@@ -92,6 +92,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
          * with the map: the one exception to the rule that only Frame.svelte draws the double border.
          */
         border?: boolean;
+        /**
+         * The drawing is made once, at build time, and nothing redraws it in the browser: StillPickMap.svelte lays
+         * it in the page as finished markup. It then holds an empty band and line for a picked service, which that
+         * component fills, and each link says its service and its kind of line.
+         */
+        still?: boolean;
     }
 
     let {
@@ -112,6 +118,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         plate,
         plateKey = [],
         border = true,
+        still = false,
     }: Props = $props();
 
     // Names the clipping shape, which keeps lines that run off the frame from showing when a page's CSS gives the
@@ -130,7 +137,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const linked = $derived(
         links.flatMap((link) => {
             const way = drawn.ways.find((candidate) => candidate.id === link.id);
-            return way ? [{ ...link, d: way.d }] : [];
+            return way ? [{ ...link, d: way.d, kind: way.kind }] : [];
         }),
     );
     // A dot is faint with the line it ends.
@@ -273,6 +280,9 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
                 <path class="glow" d={chosen.d} />
                 <path class={['line', 'chosen', chosen.kind]} d={chosen.d} pathLength="1" />
             {/key}
+        {:else if still}
+            <path class="glow" data-pick="glow" d="" />
+            <path class={['line', 'chosen']} data-pick="line" d="" pathLength="1" />
         {/if}
         {#if strong}
             <!-- A wider edge under the lines that are the page's subject. -->
@@ -301,6 +311,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
             <a
                 href={link.href}
                 aria-label={link.label}
+                data-id={still ? link.id : undefined}
+                data-kind={still ? link.kind : undefined}
                 onclick={(event) => {
                     // A click that asks for a new tab or window is left to the browser.
                     if (!onpick || event.metaKey || event.ctrlKey || event.shiftKey) return;
