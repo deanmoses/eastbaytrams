@@ -125,13 +125,13 @@ The addresses:
 - `/traces` and `/traces/<slug>`.
 - `/trams-came-first`, how the lines came before the neighborhoods: a page of the history half, written by hand.
 - `/near`, street lookup, with the files it fetches under `/near/base/` and `/near/places/`.
-- `/tram`, the tram the campaign proposes, `/about`, what the campaign wants, why now and who is behind it, `/contact`, where to write to the campaign, and `/reuse`, the terms of reuse and the privacy note, all three of which the footer links to.
+- `/tram`, the kind of tram the campaign has in mind, `/about`, what the campaign wants, why now and who is behind it, `/press`, facts, quotes and pictures for reporters, `/contact`, where to write to the campaign, and `/reuse`, the terms of reuse and the privacy note, all four of which the footer links to.
 
 The site has two halves, each with a front door: the campaign's, `/`, and the history's, `/history`. The menu in the header, `src/lib/blocks/SiteHeader.svelte`, lists the pages of each.
 
 - **Never call the first half "the campaign" where a visitor reads it.** The menu's headings are "Bring trams back to the East Bay" and "The East Bay Historic Rail Network". They are labels, not links.
 - **On the front page the header is the menu's button alone,** over the poster, which gives the site's name itself. Its place is worked out from the sizes in `src/lib/blocks/Frame.svelte`, so change both together.
-- **The links above a title** are the `above` of `src/lib/blocks/PageTitle.svelte`, the widest first: an index of the history has `/history`, and a page under an index has `/history` and then its index. The same steps go in the `trail` of its `PageHead`. The two front doors, `/about`, `/contact` and `/reuse` have none.
+- **The links above a title** are the `above` of `src/lib/blocks/PageTitle.svelte`, the widest first: an index of the history has `/history`, and a page under an index has `/history` and then its index. The same steps go in the `trail` of its `PageHead`. The two front doors, `/about`, `/press`, `/contact` and `/reuse` have none.
 - **`/reuse` makes promises about privacy.** A change that collects something from a visitor, or brings in another company, changes that page in the same commit. It says a visitor's address is used to write back and for nothing else, so never add one to a list.
 - **A page with a map weighs 350 to 620 kB of HTML, some 60 to 170 kB as Cloudflare sends it.** Most of it is the map's drawing. The build fails at a page over 1 MB, which is as much as Apple's link preview reads: `check-heads.ts` holds the limit.
 - **Every link is a whole page load:** `data-sveltekit-reload` on the `<body>` of `src/app.html`. Never take it off: a page that SvelteKit swaps in has no map, as "The network map" explains.

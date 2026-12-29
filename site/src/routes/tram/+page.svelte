@@ -1,6 +1,7 @@
 <!--
 @component
-The tram the campaign proposes: how small it is, what it does for a street, and Coventry's, which it is modeled on.
+The kind of tram the campaign has in mind: how small it is, what it does for a street, and Coventry's, where the idea
+comes from. The tram in the pictures is a stand-in, not a design, and the page says so: its size is Coventry's.
 What is said of Coventry's rests on docs/research/comparables.md, which gives the source of each figure.
 -->
 <script lang="ts">
@@ -19,12 +20,16 @@ What is said of Coventry's rests on docs/research/comparables.md, which gives th
 
 <PageHead
     title="A new kind of tram"
-    description="Small enough for Solano. Frequent enough to forget the timetable. The small, battery-powered tram we want on East Bay streets."
+    description="So frequent, you can forget the timetable. The small, battery-powered tram we want on East Bay streets."
 />
 
 <main>
     <PageTitle title="A new kind of tram" above={[{ href: resolve('/'), text: 'Bring trams back to the East Bay' }]}>
-        <p class="line">Small enough for Solano. Frequent enough to forget the timetable.</p>
+        <p class="line">So frequent, you can forget the timetable.</p>
+        <p>
+            San Francisco&rsquo;s East&nbsp;Bay was tram territory for nearly 80 years. We want to bring trams back, and
+            this is the kind we have in mind.
+        </p>
     </PageTitle>
 
     <figure class="picture">
@@ -36,11 +41,11 @@ What is said of Coventry's rests on docs/research/comparables.md, which gives th
                 alt="A small teal and cream tram with tall windows and a cream bow-tie across its nose. There are no wires above it."
             />
         </Frame>
-        <figcaption>How an East Bay tram could look.</figcaption>
+        <figcaption>A stand-in, to show the idea. Nobody has designed the real one yet.</figcaption>
     </figure>
 
     <section>
-        <p>We propose a type of tram you may not have seen before:</p>
+        <p>Picture a kind of tram you may not have seen before:</p>
         <ul class="points" role="list">
             <li><b>Small &amp; light.</b> Cheaper: shallow tracks leave most utilities where they are.</li>
             <li><b>Battery-powered.</b> No overhead wires or poles.</li>
@@ -52,11 +57,11 @@ What is said of Coventry's rests on docs/research/comparables.md, which gives th
     <section class="wide">
         <h2>Smaller than a bus</h2>
         <p>
-            One car, 36 feet from end to end. It&rsquo;s shorter than a standard AC Transit bus and much shorter than
-            the streetcar that ran here a century ago.
+            Picture one car, about 36 feet long. That&rsquo;s shorter than a standard AC Transit bus, and much shorter
+            than the streetcars that ran here a century ago. There&rsquo;d be room for more than 50 people, about 20 of
+            them sitting down.
         </p>
         <ScaleDrawing />
-        <p>There&rsquo;s room inside for 56 people, 20 of them sitting down.</p>
     </section>
 
     <section>
@@ -81,10 +86,10 @@ What is said of Coventry's rests on docs/research/comparables.md, which gives th
     </section>
 
     <section class="beside">
-        <h2>The idea started in Coventry</h2>
+        <h2>Borrowed from England</h2>
         <p>
-            Coventry, England, set out with the University of Warwick to develop a tram that is smaller, lighter and
-            cheaper to build a line for. Our tram is modeled on it.
+            The city of Coventry, England, set out with the University of Warwick to develop a tram that was smaller,
+            lighter and cheaper to install.
         </p>
         <!-- The photograph's files are where photos/CLAUDE.md says, with no record in data/: it is not of the historic network. -->
         <figure>
@@ -110,13 +115,11 @@ What is said of Coventry's rests on docs/research/comparables.md, which gives th
             </figcaption>
         </figure>
         <p>
-            In 2025 the city laid 720 feet of track in the middle of town in about eight weeks. The tram ran for over
-            six weeks, and more than 3,000 people rode it.
+            In 2025 the city laid 720 feet of track in the middle of town in just eight weeks. The prototype tram ran
+            for over six weeks and more than 3,000 people rode it. A longer test track has now been laid, and the city
+            is talking to manufacturers about building the next tram.
         </p>
-        <p>
-            Those are the city&rsquo;s own figures, from a short trial. That first tram was a prototype and has been
-            retired. A longer test track is laid, and the city is looking for a manufacturer to build the next tram.
-        </p>
+        <p>The tram we picture has the same size and passenger capacity as Coventry&rsquo;s.</p>
         <p>
             <a href="https://www.coventry.gov.uk/coventry-light-rail/coventry-light-rail-vehicle">
                 Coventry&rsquo;s page about its tram
@@ -129,8 +132,9 @@ What is said of Coventry's rests on docs/research/comparables.md, which gives th
         <h3>Has anyone done driverless yet?</h3>
         <p>
             Yes. Moscow already has driverless trams. Coventry says its tram could go driverless within weeks: the
-            hurdle is regulation, not technology. The Bay Area is the birthplace of self-driving cars, so why not here?
+            hurdle is regulation, not technology.
         </p>
+        <p>The Bay Area is the home of self-driving cars. Why not self-driving trams too?</p>
         <h3>Could we buy Coventry&rsquo;s?</h3>
         <p>
             Perhaps. The city says it can sell its tram to other cities. The Bay Area could also build its own. What
@@ -153,7 +157,7 @@ What is said of Coventry's rests on docs/research/comparables.md, which gives th
 
 <style>
     .line {
-        margin-block: var(--space-m) 0;
+        margin-block: var(--space-m) var(--space-s);
         font-family: var(--display);
         font-weight: 700;
         font-size: var(--size-lead);

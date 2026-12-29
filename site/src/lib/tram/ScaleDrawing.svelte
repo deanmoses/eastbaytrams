@@ -29,8 +29,12 @@ gives no height, so the streetcar's is estimated.
 <figure>
     <ol role="list">
         <li>
-            <h3>Our tram <span>36 feet</span></h3>
-            <svg viewBox="0 240 1620 365" role="img" aria-label="Our tram from the side, beside a person.">
+            <h3>The small tram we want <span>36 feet</span></h3>
+            <svg
+                viewBox="0 240 1620 365"
+                role="img"
+                aria-label="The small tram we want, from the side, beside a person."
+            >
                 {@render person()}
                 <!-- The side view alone, cut out of the drawing that holds the front view too. -->
                 <svg aria-hidden="true" x={FRONT} y="280" width="1080" height="325" viewBox="440 280 1080 325">
