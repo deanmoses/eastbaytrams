@@ -12,12 +12,12 @@ and its founder is a short part of it. It is the one page that names the founder
 
 <PageHead
     title="About the campaign"
-    description="East Bay Trams is a campaign to bring trams back to the East Bay, from Richmond to Hayward. What it wants, why now, and who is behind it."
+    description="East Bay Trams is a campaign to bring trams back to the East Bay. What it wants, why now, and who is behind it."
 />
 
 <main>
     <PageTitle title="About the campaign">
-        <p>East&nbsp;Bay Trams is a campaign to bring trams back to the East&nbsp;Bay, from Richmond to Hayward.</p>
+        <p>East&nbsp;Bay Trams is a campaign to bring trams back to the East&nbsp;Bay.</p>
     </PageTitle>
 
     <section>

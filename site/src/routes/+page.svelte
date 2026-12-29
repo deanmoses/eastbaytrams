@@ -21,8 +21,8 @@ reader to write in.
     kind="home"
     title="East Bay Trams"
     tab="East Bay Trams: bring trams back to the East Bay"
-    description="The East Bay is tram territory. A campaign to bring trams back to eleven towns, from Richmond to Hayward."
-    shareDescription="It's time to bring trams back to eleven towns, from Richmond to Hayward."
+    description="The East Bay is tram territory. Trams ran here for decades, and it's time to bring them back."
+    shareDescription="It's time to bring trams back to the East Bay."
 />
 
 <main>

@@ -33,6 +33,8 @@ Read `docs/brief.md` before any creative work. It is the founding brief.
 
 The campaign is about identity, not practicality. The thesis is that Berkeley was a tram town and now should be reclaiming its own heritage: trams built this place. Don't argue from cost alone, because that framing favors bus rapid transit. We suspect arguing about one line in isolation is also a losing battle, because the NIMBYs will be more engaged at the City Council level. The way this wins is by broad public support for the concept that the East Bay and Berkeley is tram territory.
 
+**Never put a boundary on what the campaign proposes,** such as "from Richmond to Hayward" or "eleven towns": it reads as a limit on where trams can go. That is how far the old network reached, so say it of the history only. For the campaign, say "the East Bay".
+
 ## Terminology
 
 - Say "tram" for what the campaign proposes.
