@@ -83,7 +83,7 @@ under "Trams and land".
         <p>
             Francis &ldquo;Borax&rdquo; Smith had made a fortune mining borax in the desert. He bought up the
             East&nbsp;Bay&rsquo;s tram lines. With his partner, Frank Havens, he also bought land: about 13,000 acres,
-            more than 20 square miles.
+            roughly twice the size of Berkeley.
         </p>
         <p>
             They ran trams to the land, then sold it off in lots for houses. Smith expected to lose money on the trams
