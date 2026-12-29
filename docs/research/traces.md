@@ -253,7 +253,7 @@ Nothing left to see was found.
 
 ### Fountain Walk
 
-- **Judged:** `fountain-walk` and `berkeley-paths` in `data/rail/traces/`. Each path is a trace of its own, and one needs a source of its own that ties it to the trams. Fountain Walk has such a source. No other Berkeley path has one yet, so none has a record.
+- **Judged:** `fountain-walk` and `berkeley-paths` in `data/rail/traces/`. Each path is a trace of its own, and one needs a source of its own that ties it to the trams. Fountain Walk has such a source. Rose Walk, below, has one too, found later, and has no record yet. No other Berkeley path has one.
 - **Spot:** Fountain Walk runs down from the Circle, at Marin Avenue, to Sutter Street by the tunnel's south end, at 37.8892, -122.2723. The other paths are all over the Berkeley hills, numbered 1 to 140 by the city.
 - **Today:** public footpaths and stairs between houses, most with a sign at each end.
 - **What the trains had to do with it:** the developers of the hill tracts built the paths so that buyers with no horse and no car could walk straight down to the trains and trams.
@@ -265,6 +265,19 @@ Nothing left to see was found.
     - [American Planning Association, "Northbrae: Berkeley, California"](https://planning.org/greatplaces/neighborhoods/2011/northbrae.htm), 2011: "The circle's Fountain Walk connected to a train station at the end of a tunnel where shops are clustered." And the subdivision was "designed so every lot was convenient to a train".
     - [KALW, "What's the story behind the Berkeley hills' hidden staircases?"](https://www.kalw.org/health-science-environment/2019-02-12/whats-the-story-behind-the-berkeley-hills-hidden-staircases), 12 February 2019: "The Euclid streetcar is a thing of the past, but the paths remain".
 - **Photographs:** two Commons searches for the Circle and Fountain Walk found none. The category for the Circle was not found by name.
+
+### Rose Walk
+
+- **Spot:** between Euclid Avenue and Le Roy Avenue, a block north of Rose Street. No point was read from a source.
+- **Today:** a walk and a curved double stair in pink concrete among houses and cottages, a city landmark, finished in 1913 to Bernard Maybeck's design.
+- **What the trams had to do with it:** it joined the houses up the hill to the trams on Euclid Avenue, by the paths' own association.
+- **Line:** the trams on Euclid Avenue, `key-4`.
+- **How sure:** one source in its own words, the paths' association in 2025. Wikipedia says the same and cites the heritage association's tour of 2014, whose page as fetched has no word of trams, so it does not count as a second.
+- **Sources:**
+    - [Berkeley Path Wanderers Association, "Rose Walk: The Jewel in the Crown"](https://berkeleypaths.org/pathstories/2025/3/10/rose-walk-the-jewel-in-the-crown), 10 March 2025: "Like many of the paths and stairways that traverse the Berkeley hills, this walk was conceived to accommodate local commuters using the Key System’s trains and streetcars. The walkway linked the Euclid Avenue streetcar line with residences higher up the hill."
+    - [Wikipedia, Rose Walk](<https://en.wikipedia.org/wiki/Rose_Walk_(Berkeley,_California)>): "The path was designed to connect its residents to the Key System of streetcars and trains, specifically the Euclid Avenue streetcar line."
+    - [Berkeley Daily Planet, 6 July 2002](https://www.berkeleydailyplanet.com/issue/2002-07-06/article/13278), of the hill tracts as a whole: "To make a trip to the streetcar lines more direct, a network of pedestrian pathways, some with stairs, was created." It then calls Rose Walk "Berkeley's most beautiful pedestrian pathway" and does not tie it to a line.
+- **Photographs, today:** [Rose Walk, Berkeley, California.png](https://commons.wikimedia.org/wiki/File:Rose_Walk,_Berkeley,_California.png), 12 October 2012, CC BY-SA 4.0, credit PigeonChickenFish.
 
 ### The Circle, the stone pillars and the name Northbrae
 
@@ -454,7 +467,48 @@ Nothing left to see was found.
 
 ### Stairs and paths to the trams
 
-Judged: the owner turned it down and then took it back, on 28 December 2026, with each stair a trace of its own. The records are `oakland-stairs`, `trestle-glen-stairs` and `davidson-stairs` in `data/rail/traces/`, and `oakland-stairs` says what was not read. The stairs to Northvale station, which a web search reports the East Bay Hills Project as naming, have no record: that page was not read.
+Judged: the owner turned it down and then took it back, on 28 December 2026, with each stair a trace of its own. The records are `oakland-stairs`, `trestle-glen-stairs` and `davidson-stairs` in `data/rail/traces/`, and `oakland-stairs` says what was not read. The stairs to Northvale station have an entry below: the page was read, and what is left of them is on private land.
+
+What follows was read on 28 December 2026 for stairs and paths one at a time, in every town. A stair has an entry where a source of its own ties it to the trams. The list of those looked up with nothing found is under "In every town" at the foot of this file.
+
+### The Oakmore stairs from Leimert Boulevard
+
+- **Spot:** from Leimert Boulevard up to Arden Place by way of Bridgeview Drive, in Oakmore, east of the Leimert Bridge. No point was read from a source.
+- **Today:** public stairs in two flights, which the homes association calls stairs 1 and 2 of its four. The city rebuilt the worst of them after 2001.
+- **What the trams had to do with it:** by one magazine, built in the 1920s for the way down to the trams that crossed the bridge.
+- **Line:** the Park Boulevard trams, `key-18`.
+- **How sure:** hearsay. One magazine's list of stairs says it and names no source. The homes association's own page gives other reasons and no word of trams, though its history page says the bridge was built to carry them.
+- **Sources:**
+    - [The Bold Italic, "5 Best Hidden Staircases in the East Bay"](https://thebolditalic.com/tbis-5-best-hidden-staircases-in-the-east-bay-8ebbcf821c2d): "In the 1920s, this lengthy staircase was built to offer locals gorgeous views and easy access to the streetcar line that ran across the Leimert Bridge." And: "From Leimert Boulevard, walk up to Arden Place".
+    - [Oakmore Homes Association, "OHA's Public Stairs & Paths"](https://oakmorehomes.com/ohas-public-stairs/): "When Oakmore was first being developed in the 1920’s, multiple stairs/paths were included in the planning. They were intended to allow pedestrians to cut through the hills both as a convenience and as a means to safety in an emergency." Its four are "Arden Place to Bridgeview Drive (stairs #1)", "Bridgeview Drive to Leimert Boulevard (stairs #2)", "Leimert Boulevard to Oakview Drive (stairs #3)" and "Hoover Avenue to Oakview Drive (stairs #4)".
+    - [The association's history page](https://oakmorehomes.com/oakmore-highlands-history/): the bridge was designed "to safely accommodate vehicle traffic, Park Boulevard Streetcars (Key System trolleys) and pedestrians."
+- **Photographs:** none found. Commons would not answer a search that day.
+
+### The stairs off 14th Avenue by Highland Hospital
+
+- **Spot:** the east side of 14th Avenue across from Highland Hospital. The source names no stair and no cross street.
+- **Today:** several public stairs up the hill, some with houses reached only by them. One had a sidewalk stamp of 1922, by the walk's leader.
+- **What the trams had to do with it:** built to bring the neighbors down to the trams on 14th Avenue, by the walking group.
+- **Line:** the trams on 14th Avenue. Which service was not worked out: four records name the avenue.
+- **How sure:** one source, a walking group's report of its own walk, with no source of its own. No stair has a name here, so none can have a page yet.
+- **Sources:**
+    - [Oakland Urban Paths, August 2012](https://www.oaklandurbanpaths.org/2012/08/577/): "Then it was across 14th Avenue to explore various stairs that were built to connect residents of the nearby neighborhoods to the streetcars that ran on 14th Avenue. The stairs are unusual, in that some of the residences along them can only be accessed via the stairways."
+    - [Oakland Urban Paths, May 2017](https://www.oaklandurbanpaths.org/2017/05/oup-walk-highland-hospital-area-steps/): "After a look at the old Key System stop in front of the hospital, we crossed 14th Avenue to our first set of steps." So something of a tram stop was there to look at in 2017. What it is was not said.
+
+### The steps to Northvale and Underhills stations
+
+- **Not for a page as it stands: what is left is on private land.** The source is the best there is on any Oakland stair, and it shows these were the railway's own steps.
+- **Spot:** Trestle Glen. Northvale station's shelter was behind the houses of Trestle Glen Road, across from what is now Warren Hook Park at Trestle Glen and Brookwood roads. Underhills was the end of the line.
+- **Today:** two flights of the Key System's own steps beside a private driveway, and the bottom few steps of the long stair at Underhills behind a house. The wooden stair down from Northvale Road is gone and its place is not known. **A public stair** runs from Rosemount Road down to Northvale Road: the source shows it and does not say it was built for the trains.
+- **Line:** the B, `key-22nd`.
+- **How sure:** one source, at first hand, with photographs, a fire insurance map of 1929 and air views.
+- **Sources:**
+    - [East Bay Hills Project, "The Steps to Northvale"](https://eastbayhillsproject.org/?p=31786):
+        - "The park sits at Trestle Glen and Brookwood Rds, coincidentally across where commuters took the stairs up the hill to the Northvale station."
+        - "This north-oriented Sanborn map from the 1929 version indicates the location of the station shelter and the wood stairs to access the shelter from the north."
+        - "Following up the driveway, and to the left side, are the first set of original Key System steps".
+        - "The most prominent stairway exclusive to the B-line in Trestle Glen was at Underhills". "Only the bottom few steps of this long staircase remain".
+- **A thing to see from the street:** the park has an exhibit on the station, by the same page, which says its picture is of Sunnyhills station and not Northvale.
 
 ### The name Trestle Glen
 
@@ -561,6 +615,17 @@ Judged: the owner turned it down and then took it back, on 28 December 2026, wit
     - **Private houses.** Do not send visitors to the five houses or the "station house" by address.
 - **Not found:** anything from the Piedmont Historical Society. One web search.
 - **Photographs:** one Commons search for Highland Avenue found none.
+
+### The Hall Fenway
+
+- **Spot:** a path between Wildwood Avenue and Crocker Avenue, by the gate of Crocker Park. No point was read from a source.
+- **Today:** a planted public path, the city's since 1963.
+- **What the trams had to do with it:** it is the tram line's own strip. When the line closed most of the strip was sold for houses, and a neighbor had the city take this piece for a path.
+- **Line:** route 10, `key-10`, to 1948.
+- **How sure:** one source, a local paper's piece of 2025. The walking group under Highland Avenue above walked it "near the end of the No. 10 route", which agrees.
+- **Sources:**
+    - [Piedmont Exedra, "The history and beauty of Piedmont's Hall Fenway"](https://piedmontexedra.com/2025/01/the-history-and-beauty-of-piedmonts-hall-fenway), January 2025: "Piedmont’s Fenway is a scenic path connecting Wildwood Avenue and Crocker Avenue near the entrance to Crocker Park. Originally, this area served as the right-of-way for the Key System’s #10 Streetcar, which ran through Piedmont until 1948." And: "The City acquired the land in 1963".
+- **Photographs:** none found. Commons would not answer a search that day.
 
 ### The path to Holly Place station
 
@@ -749,3 +814,24 @@ Nothing left to see was found. Three things are worth a walk to check.
     - Wikipedia, Westbrae: "AC Transit operates a Transbay express bus line along Key Route designated G, and also an H line to this day; the designations are inherited from the Key System lines."
     - The 1963 article under the Northbrae Tunnel has the F bus running through the tunnel the trains had used: AC Transit "has been able to cut three to four minutes from the schedule" of "the "F" transbay bus service."
     - The journalism school's article under the car barn, in Oakland: "Line 51 corresponds to the first bus route run by the Key system-tagged 51 because 1 through 50 were reserved for streetcars. Line 15 runs much of the Key System's Number 15 streetcar route." Undated, and the lines have been renumbered since: hearsay until checked against today's map. `maps/buses/` holds which of today's buses run along each old line.
+
+### Stairs and paths looked up, with nothing found
+
+Read on 28 December 2026 for a source that ties one stair or path to the trams. Those with such a source have entries above: Fountain Walk and Rose Walk in Berkeley; the Oakmore stairs, the stairs off 14th Avenue, the steps to Northvale and Underhills, and the Trestle Glen and Davidson stairs in Oakland; the Hall Fenway and the path to Holly Place station in Piedmont.
+
+- **What was read:**
+    - **Oakland Urban Paths' site,** all 93 of its posts. Three say the stairs as a whole were built for the Key System. Only the 14th Avenue stairs are tied to a line.
+    - **The Berkeley Path Wanderers' site:** its 121 "path stories", its 42 walk leaflets and its history page. Only Rose Walk is tied to a line. Its page for each path, about 100 of them, holds a map and no words a script can read.
+    - **The East Bay Hills Project's** page on Northvale, above.
+    - **Articles on the stairs:** the East Bay Express twice, Oaklandside in 2021, Bay Nature, the Berkeley Daily Planet in 2002, a radio program's transcript, BART's two walks, and the Bold Italic. All say the stairs as a whole were for the trams. Bay Nature names the engineer who "designed a series of pathways" in Berkeley for "a more direct route to the trains and streetcars", Charles Huggins.
+- **Nothing found for:**
+    - **Berkeley:** Orchard Lane, whose landmark page and whose hill's article have no word of trams; Indian Rock Path, which the planners' page ties to Solano Avenue's shops and not to a stop; Tamalpais Steps; Bancroft Steps; La Loma Steps; Billie Jean Walk; Terrace Walk; Yosemite Steps; Stoddard Path; and every other path of the association's list.
+    - **Jacque Ensign Way,** by the tunnel: a founder of the association remembers that "The engineer on the red Southern Pacific train would always wave to us" as children walked it. A memory of the trains beside the path, not a path to them.
+    - **Oakland:** the Oakmore stairs 3 and 4, at Oakview Drive; the Merriewood stairs; the stairs of Thornhill in Montclair; Locarno Path in Rockridge; the Cleveland Cascade, which is a fountain's steps; and the first stair off Lakeshore Avenue above Mandana Boulevard, where a walk's leader spoke of the Key System in general.
+    - **Piedmont:** the Highland-Guilford steps, which the city calls a park path.
+- **Outside the eleven cities:** Kensington's paths. The Berkeley association in 2025: "The original purpose of the paths was to make it easier to get to streetcar stops for rail transportation of the Key System."
+- **Not read:**
+    - **"Secret Stairs: East Bay"** by Charles Fleming, 2011 and 2020. No text of it is on the web. It is the likeliest source for more stairs, and a library has it.
+    - **The City of Oakland's words** on stairs "mostly constructed between 1915 and 1940 when the Key Route system was expanding". A web search reports them from the city's page on the Eastmont Hills stairs, and twice the page as fetched showed only its menus.
+    - **El Cerrito's and Albany's paths.** The Berkeley association's leaflets for both have no word of trams. Nothing else was looked for.
+- **Photographs:** Commons would not answer a search for any stair that day. One was found by its article, of Rose Walk.
