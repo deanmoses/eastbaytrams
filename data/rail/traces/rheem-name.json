@@ -1,0 +1,16 @@
+{
+    "id": "rheem-name",
+    "status": "rejected",
+    "name": "The name Rheem",
+    "kind": "name",
+    "town": "Richmond",
+    "where": "Rheem Avenue in Richmond, and Rheem Creek through San Pablo",
+    "basis": {
+        "claims": ["wikipedia/rheem-avenue-and-creek-named-for-william-rheem"]
+    },
+    "rejection": {
+        "rule": "not-of-the-trams",
+        "reasoning": "The owner turned it down on 28 December 2026. The avenue and the creek are named for a man, who also ran an oil refinery, and not for the trams or their company.",
+        "reopen": "A source that says the street was named for him as the tram company's founder, or that the trams named it."
+    }
+}

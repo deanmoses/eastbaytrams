@@ -1,0 +1,21 @@
+{
+    "id": "beach-school-strip",
+    "status": "published",
+    "name": "The tram’s strip beside Beach School",
+    "kind": "street",
+    "town": "Piedmont",
+    "where": "Linda Avenue near Lake Avenue",
+    "services": ["key-11"],
+    "basis": {
+        "claims": ["east-bay-hills-project/right-of-way-past-lake-avenue-still-intact"],
+        "reasoning": "Route 11 is the service the research names for the line up Oakland Avenue. No point: the source gives no corner."
+    },
+    "page": {
+        "slug": "beach-school-strip",
+        "title": "What is the strip of land beside Beach School?",
+        "summary": "The tram’s own way up the hill. Route 11 left the street past Lake Avenue and climbed on a strip of its own to reach Oakland Avenue.",
+        "text": [
+            "A photograph of 1944 shows a tram on it, with the school behind. A railway historians’ site found the strip “still intact” in 2017. What is on it now was not found."
+        ]
+    }
+}

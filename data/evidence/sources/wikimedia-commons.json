@@ -1,0 +1,12 @@
+{
+    "id": "wikimedia-commons",
+    "type": "website",
+    "primary": false,
+    "title": "Wikimedia Commons",
+    "creator": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "A photograph's caption there is its uploader's word, with no source asked for."
+}

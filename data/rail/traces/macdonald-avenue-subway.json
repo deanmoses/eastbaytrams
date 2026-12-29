@@ -1,0 +1,31 @@
+{
+    "id": "macdonald-avenue-subway",
+    "status": "published",
+    "name": "The dip of Macdonald Avenue under the railroad",
+    "kind": "structure",
+    "town": "Richmond",
+    "where": "Macdonald Avenue, between Marina Way and 19th Street",
+    "point": [-122.353, 37.9357],
+    "services": ["ess-macdonald"],
+    "basis": {
+        "claims": [
+            "el-cerrito-chronology/1905-riders-walk-across-the-southern-pacific",
+            "el-cerrito-chronology/1907-09-01-subway-contract-signed",
+            "el-cerrito-chronology/1908-05-10-macdonald-avenue-subway-in-service",
+            "el-cerrito-chronology/1923-05-subway-double-tracked-and-a-lane-for-cars",
+            "sfmemory/streetcar-48-entering-the-subway",
+            "wikipedia/richmond-station-lowered-macdonald-avenue"
+        ],
+        "reasoning": "The point was read from a map by the research, not from a source. The Railroad Commission's decision of 1920 on the rebuilding was not quoted: its scan's text is rough. Wikipedia's article on the railway has April 1909 for the underpass, and the chronology's day is followed, which the photograph of about 1908 supports."
+    },
+    "page": {
+        "slug": "macdonald-avenue-subway",
+        "title": "Why does Macdonald Avenue dip under the railroad?",
+        "summary": "The underpass was dug for the trams. It opened on May 10, 1908, so that riders no longer had to get off and walk across the main line.",
+        "text": [
+            "From 1905 the trams ran on Macdonald Avenue on both sides of the Southern Pacific’s tracks. A city law forbade a loaded tram to cross them. So, a local history says, “passengers must walk across the SP tracks from one streetcar to another.”",
+            "The contract for an underpass, which was called the subway, was signed on September 1, 1907. Trams ran through it from May 10, 1908. A lane for cars was finished in it only in May 1923.",
+            "How much of the work of 1908 is left is not known. The underpass was rebuilt in the 1920s, and the railroad above it has been rebuilt since. The dip is the trams’."
+        ]
+    }
+}

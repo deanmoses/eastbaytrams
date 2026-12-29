@@ -1,0 +1,25 @@
+{
+    "id": "red-train-shops",
+    "status": "published",
+    "name": "The red trains’ shops",
+    "kind": "building",
+    "town": "Alameda",
+    "where": "2900 Main Street, by the ferry terminal",
+    "point": [-122.2922, 37.7892],
+    "basis": {
+        "claims": [
+            "haer-ca-295/shops-built-in-1911-for-the-electric-cars",
+            "alameda-museum-quarterly-2022/shops-building-still-in-use"
+        ],
+        "reasoning": "No service is named: the shops served every line of the Southern Pacific's electric trains. The point is as the research gives it. That boat yards rent the building, and the sawtooth roof, are the research's words with no quote behind them: the page's heading takes the roof from it."
+    },
+    "page": {
+        "slug": "red-train-shops",
+        "title": "What was the big building with the sawtooth roof on Main Street?",
+        "summary": "The shops of the Southern Pacific’s red electric trains. From 1911 every one of them was inspected, mended and painted here.",
+        "text": [
+            "The yard was laid out in 1911. The building had three bays: one for inspecting the cars, one for repairs and machine work, and one for painting.",
+            "The trains of Berkeley and Oakland came here too, as well as Alameda’s. The building was still in use in 2022, the Alameda Museum says."
+        ]
+    }
+}

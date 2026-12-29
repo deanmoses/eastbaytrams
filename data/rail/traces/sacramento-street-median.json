@@ -1,0 +1,17 @@
+{
+    "id": "sacramento-street-median",
+    "status": "rejected",
+    "name": "Sacramento Street’s median",
+    "kind": "street",
+    "town": "Berkeley",
+    "where": "From about Dwight Way north to Hopkins Street",
+    "services": ["key-sacramento"],
+    "basis": {
+        "claims": ["from-horses-to-hybrid/key-cars-ran-down-sacramento"]
+    },
+    "rejection": {
+        "rule": "not-of-the-trams",
+        "reasoning": "The Key Route's trains ran down the street, and it has a wide planted median. No source read says the median is the trains' strip. A web search reports that a freight track was moved to the middle of the street about 1942, which may be what the median is.",
+        "reopen": "The East Bay Hills Project's pages on the Sacramento Street line, which were not read through, may say what the median was."
+    }
+}

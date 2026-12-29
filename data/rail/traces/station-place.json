@@ -1,0 +1,19 @@
+{
+    "id": "station-place",
+    "status": "published",
+    "name": "Station Place",
+    "kind": "name",
+    "town": "Berkeley",
+    "where": "Off Solano Avenue, by Colusa Avenue",
+    "services": ["sp-ninth", "sp-california"],
+    "hearsay": "Wikipedia says so in two sentences with no source of their own, and does not say outright that the street is named for the substation. Nobody has looked for a better source, or at the street.",
+    "basis": {
+        "claims": ["wikipedia/station-place-off-solano-avenue"],
+        "reasoning": "The two services are those the research names as meeting at the junction by Colusa Avenue. No point: the street was not found in a source."
+    },
+    "page": {
+        "slug": "station-place",
+        "title": "Where does Station Place get its name?",
+        "summary": "It is said to be named for the Southern Pacific’s electric substation, which stood beside it where two of the red trains’ lines met."
+    }
+}

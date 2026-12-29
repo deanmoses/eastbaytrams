@@ -1,0 +1,24 @@
+{
+    "id": "16th-street-station-platforms",
+    "status": "published",
+    "name": "The raised platforms at 16th Street station",
+    "kind": "structure",
+    "town": "Oakland",
+    "where": "16th Street and Wood Street",
+    "point": [-122.2971, 37.8155],
+    "services": ["sp-shattuck", "sp-california", "sp-ninth", "sp-ellsworth"],
+    "hearsay": "Wikipedia says so in two articles, and neither gives a source for what the platforms were for. The station's landmark file would settle it and was not looked for.",
+    "basis": {
+        "claims": [
+            "wikipedia/elevated-platforms-at-16th-street-station",
+            "wikipedia/16th-street-station-largely-intact"
+        ],
+        "reasoning": "The four services are the Southern Pacific's lines from Berkeley, which the research has calling here. The point is as the research gives it."
+    },
+    "page": {
+        "slug": "16th-street-station-platforms",
+        "title": "Why does Oakland’s old 16th Street station have platforms upstairs?",
+        "summary": "They are said to have been built for the Southern Pacific’s electric trains, which crossed over the main line here.",
+        "text": ["The station of 1912 stands empty. Its ironwork platforms, raised above the ground, are still there."]
+    }
+}

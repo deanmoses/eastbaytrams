@@ -1,0 +1,17 @@
+{
+    "id": "solano-avenue-albany",
+    "status": "rejected",
+    "name": "Solano Avenue in Albany",
+    "kind": "street",
+    "town": "Albany",
+    "where": "From San Pablo Avenue east to the Berkeley line",
+    "services": ["sp-ninth"],
+    "basis": {
+        "claims": ["albany-scanner-2026/red-train-stops-along-solano-avenue"]
+    },
+    "rejection": {
+        "rule": "nothing-left",
+        "reasoning": "The red trains ran down the middle of the avenue and stopped at its corners. Nothing of them is claimed to be left on Albany's part of it, and no source says the avenue is wide because of them.",
+        "reopen": "A source that says the avenue's width, or anything on it, is the trains'. Nobody has looked at the turn at Jackson Street on a map."
+    }
+}

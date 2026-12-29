@@ -1,0 +1,10 @@
+{
+    "id": "historical-marker-database/streetcars-in-el-cerrito-words",
+    "source": "historical-marker-database",
+    "url": "https://www.hmdb.org/m.asp?m=94194",
+    "quote": "Streetcars in El Cerrito. In the early 1900s, streetcars ran the length of San Pablo Avenue. In those days, people could ride from the county line to Grand Canyon Park (now Alvarado Park) or out to MacDonald Avenue to the San Rafael Ferry.",
+    "statement": "The marker is at the southwest corner of San Pablo and Potrero avenues.",
+    "medium": "web page",
+    "accessed": "2026-12-28",
+    "context": "The words on the marker, as the database's page for marker 94194 gives them. Read in the Wayback Machine's copy of 20 April 2024. The page spells the avenue \"Portrero\". Read by the session that wrote docs/research/traces.md, and copied from there."
+}

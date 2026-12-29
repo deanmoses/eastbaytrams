@@ -1,0 +1,27 @@
+{
+    "id": "california-and-rose-crossing",
+    "status": "published",
+    "name": "The crossing at California and Rose streets",
+    "kind": "street",
+    "town": "Berkeley",
+    "where": "California Street at Rose Street, and the blocks north to Hopkins Street",
+    "point": [-122.2776, 37.8817],
+    "services": ["sp-california", "key-sacramento"],
+    "basis": {
+        "claims": [
+            "east-bay-hills-project/railing-over-an-underpass-at-california-and-rose",
+            "east-bay-hills-project/two-rights-of-way-crossing"
+        ],
+        "reasoning": "The straight line is taken to be the Southern Pacific's California Street service and the curve the Key Route's from Sacramento Street, by the streets each left: the source's words read here name the two companies and not which line was whose. Which passed under which was not checked, so the page does not say. The point is the corner, as the research gives it."
+    },
+    "page": {
+        "slug": "california-and-rose-crossing",
+        "title": "Why do the houses on Rose Street sit at an angle?",
+        "summary": "Two rival railways crossed here, each on its own strip of land through the blocks. The lots still follow the strips.",
+        "text": [
+            "One line ran straight, off California Street and on through the blocks to the north. The other came off Sacramento Street in a long double curve, crossed Rose Street, and went on through the blocks to Hopkins Street.",
+            "One passed under the other. At California and Rose streets a railing still stands over what was the underpass, and California Street carries on to the north a little out of line.",
+            "From the air, a railway historians’ site says, there are “telltale signs of two former right-of-ways crossing each other through the area.”"
+        ]
+    }
+}

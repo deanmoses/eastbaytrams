@@ -1,0 +1,25 @@
+{
+    "id": "bridge-yard-building",
+    "status": "published",
+    "name": "The Bridge Yard building",
+    "kind": "building",
+    "town": "Oakland",
+    "where": "Judge John Sutter Regional Shoreline, off Burma Road",
+    "point": [-122.315, 37.8228],
+    "basis": {
+        "claims": [
+            "haer-ca-164/bridge-yard-shop-of-1938",
+            "east-bay-regional-park-district/bridge-yard-building-was-the-trains-shop"
+        ],
+        "reasoning": "No service is named: it served every train that crossed the bridge, and the records have no one service for that. The point is as the research gives it."
+    },
+    "page": {
+        "slug": "bridge-yard-building",
+        "title": "What was the Bridge Yard building at the foot of the Bay Bridge?",
+        "summary": "The shop, built in 1938, where the electric trains that crossed the bridge were kept and mended.",
+        "text": [
+            "It was built for the Southern Pacific’s electric trains, which began crossing the Bay Bridge in 1939. The federal record of the building calls it “a rare surviving element” of that railway.",
+            "The state restored it, and since 2017 it has been the hall of the shoreline park. The park stands where the Key System’s trains ran out over the water on a trestle from 1903 to 1958."
+        ]
+    }
+}

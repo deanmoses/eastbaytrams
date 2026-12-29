@@ -1,0 +1,29 @@
+{
+    "id": "alameda-stations",
+    "status": "published",
+    "name": "Alameda’s “stations”",
+    "kind": "name",
+    "town": "Alameda",
+    "where": "Corners along Lincoln, Central and Encinal avenues",
+    "point": [-122.2553, 37.7727],
+    "services": ["sp-lincoln", "sp-encinal"],
+    "basis": {
+        "claims": [
+            "alameda-general-plan-2040/neighborhood-districts-began-as-stations",
+            "alameda-post/caroline-station-name-from-a-train-stop",
+            "alameda-post/grand-station-the-name-that-remains",
+            "alameda-museum-quarterly-2022/morton-station-became-a-shopping-district"
+        ],
+        "reasoning": "The point is Grand Station's, at Lincoln Avenue and Grand Street, one of the two a source places in words. The list of seven names is the research's: sources read name Grand, Caroline and Morton in their own words, and the others are placed by the station's name and the line's street."
+    },
+    "page": {
+        "slug": "alameda-stations",
+        "title": "Why do people in Alameda call a corner of shops a “station”?",
+        "summary": "Each one grew up at a stop of the trains. The trains went, and the shops and the word stayed.",
+        "text": [
+            "Grand Station, Bay Station, Caroline Station, Morton Station, Chestnut Station, Versailles Station, High Street Station: each is a small cluster of shops among streets of houses, and each was a stop of the steam trains and then of the red electric trains.",
+            "Grand Station has had the name since 1881. A local paper calls it “the name that remains today, long after the trains have disappeared.”",
+            "The city’s plan still classes these corners by where they came from: they “were originally developed to serve neighborhood stations for the Alameda commuter rail system”."
+        ]
+    }
+}

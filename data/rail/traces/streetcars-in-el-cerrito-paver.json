@@ -1,0 +1,28 @@
+{
+    "id": "streetcars-in-el-cerrito-paver",
+    "status": "published",
+    "name": "The “Streetcars in El Cerrito” paver",
+    "kind": "marker",
+    "town": "El Cerrito",
+    "where": "The southwest corner of San Pablo Avenue and Potrero Avenue",
+    "point": [-122.3153, 37.9206],
+    "services": ["ess-san-pablo"],
+    "basis": {
+        "claims": [
+            "historical-marker-database/streetcars-in-el-cerrito-words",
+            "patch-el-cerrito-2011/sidewalk-plaques-to-be-installed",
+            "el-cerrito-historical-trail-2020/look-for-the-streetcars-marker"
+        ],
+        "reasoning": "The point is as the research gives it, by 11299 San Pablo Avenue. The marker's \"early 1900s\" is loose: the chronology has the line to Grand Canyon Park open in June 1909 and the one to the San Rafael ferry on 2 September 1924."
+    },
+    "page": {
+        "slug": "streetcars-in-el-cerrito-paver",
+        "title": "What is the “Streetcars in El Cerrito” marker in the sidewalk?",
+        "summary": "The city’s own memorial to its trams: a concrete paver set in the sidewalk of San Pablo Avenue in 2011.",
+        "text": [
+            "It reads: “In the early 1900s, streetcars ran the length of San Pablo Avenue. In those days, people could ride from the county line to Grand Canyon Park (now Alvarado Park) or out to MacDonald Avenue to the San Rafael Ferry.”",
+            "It is one of more than two dozen pavers on the city’s history, each two feet square, that the city began setting along the avenue in May 2011.",
+            "A walk written in 2020 still sent people to look for it. The avenue has had street works since, and nobody has checked that the paver came through them."
+        ]
+    }
+}

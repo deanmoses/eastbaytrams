@@ -1,0 +1,12 @@
+{
+    "id": "east-bay-regional-park-district",
+    "type": "website",
+    "primary": false,
+    "title": "Judge John Sutter Regional Shoreline",
+    "creator": "East Bay Regional Park District",
+    "url": "https://ebparks.org/parks/john-sutter",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "The park district's own page for the park the building stands in."
+}

@@ -1,0 +1,26 @@
+{
+    "id": "tilden-way-and-marshall-way",
+    "status": "published",
+    "name": "Tilden Way and Marshall Way",
+    "kind": "street",
+    "town": "Alameda",
+    "where": "Tilden Way from Park Street, and Marshall Way from Lincoln Avenue at Fifth Street",
+    "point": [-122.2408, 37.7666],
+    "services": ["sp-lincoln"],
+    "basis": {
+        "claims": [
+            "alameda-museum-quarterly-2022/right-of-way-that-became-tilden-way",
+            "alameda-post/1864-train-veered-on-marshall-way"
+        ],
+        "reasoning": "The point is where Tilden Way meets Park Street and Lincoln Avenue, as the research gives it. The quarterly has the turn at Fifth Street to the northeast: on the ground it is to the northwest, so the page gives no direction."
+    },
+    "page": {
+        "slug": "tilden-way-and-marshall-way",
+        "title": "Why do Tilden Way and Marshall Way cut across the grid?",
+        "summary": "Both are the railroad’s own strips of land: the trains’ way onto Lincoln Avenue at one end and off it at the other.",
+        "text": [
+            "Marshall Way is one block long. The first railroad of 1864 swung along it from Pacific Avenue onto what is now Lincoln Avenue, and the red electric trains took the same turn.",
+            "At the avenue’s other end, the trains left by the strip that became Tilden Way."
+        ]
+    }
+}

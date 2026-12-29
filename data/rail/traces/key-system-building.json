@@ -1,0 +1,25 @@
+{
+    "id": "key-system-building",
+    "status": "published",
+    "name": "The Key System Building",
+    "kind": "name",
+    "town": "Oakland",
+    "where": "1100 Broadway, at 11th Street",
+    "point": [-122.2719, 37.8025],
+    "basis": {
+        "claims": [
+            "localwiki/key-system-building-headquarters-from-1943",
+            "sfgate-2023/key-headquarters-in-the-key-at-12th"
+        ],
+        "reasoning": "The sources differ on the year the building went up, so the page gives none. No service: it was the company's office. The point is as the research gives it."
+    },
+    "page": {
+        "slug": "key-system-building",
+        "title": "Why is an Oakland office tower called The Key?",
+        "summary": "The old building at its foot was the Key System’s head office from 1943, and the tower took the name.",
+        "text": [
+            "The building went up for a bank, and in 1943 the Key System made it its headquarters. It has been an Oakland landmark since January 31, 1984.",
+            "It is now part of an office tower called The Key at 12th."
+        ]
+    }
+}

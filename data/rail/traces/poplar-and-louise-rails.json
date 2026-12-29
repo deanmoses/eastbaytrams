@@ -1,0 +1,16 @@
+{
+    "id": "poplar-and-louise-rails",
+    "status": "rejected",
+    "name": "Rails in Poplar and Louise streets",
+    "kind": "street",
+    "town": "Oakland",
+    "where": "Poplar Street and Louise Street, north of 26th Street",
+    "basis": {
+        "claims": ["sfgate-2023/tracks-in-poplar-and-louise-streets"]
+    },
+    "rejection": {
+        "rule": "not-of-the-trams",
+        "reasoning": "The owner turned it down on 28 December 2026. The Key System's trains ran here, but the rails in the street are not theirs: a freight railroad relaid them in 1958, the year the trains stopped, and used them until 1999.",
+        "reopen": "A source that says some of the rail in the street is the Key System's own."
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "id": "trestle-glen-name",
+    "status": "published",
+    "name": "The name Trestle Glen",
+    "kind": "name",
+    "town": "Oakland",
+    "where": "The valley and neighborhood east of Lakeshore Avenue",
+    "basis": {
+        "claims": [
+            "localwiki/trestle-glen-named-for-the-trestle",
+            "east-bay-hills-project/trestle-gave-trestle-glen-its-name"
+        ],
+        "reasoning": "No service is named: the East Oakland Street Railway's line is not in the records. The two sources differ on what the trestle led to, so the page says only a pleasure ground."
+    },
+    "page": {
+        "slug": "trestle-glen-name",
+        "title": "Where does Trestle Glen get its name?",
+        "summary": "From a tram line’s trestle, which crossed the valley at treetop height from 1893 to 1906.",
+        "text": [
+            "The tram line was new in 1893, and it ran to a pleasure ground in the valley. To get there it crossed the valley on a large wooden trestle.",
+            "The trestle was taken down in 1906, when the line was moved to run along the creek. Nothing of it is left, and where exactly it stood is still argued over. The name stayed, for the valley and then for the neighborhood built in it."
+        ]
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "id": "alameda-post",
+    "type": "newspaper",
+    "primary": false,
+    "title": "Alameda Post",
+    "creator": "Alameda Post",
+    "url": "https://alamedapost.com/",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "A local news site whose history pieces draw on the Alameda Museum and on Robert Ford's book Red Trains in the East Bay."
+}

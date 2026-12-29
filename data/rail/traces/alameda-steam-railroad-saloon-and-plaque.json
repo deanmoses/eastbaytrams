@@ -1,0 +1,16 @@
+{
+    "id": "alameda-steam-railroad-saloon-and-plaque",
+    "status": "rejected",
+    "name": "The steam railroad’s saloon and plaque",
+    "kind": "building",
+    "town": "Alameda",
+    "where": "2320 Lincoln Avenue, and Lincoln Avenue at Webster Street",
+    "basis": {
+        "claims": ["alameda-post/saloon-and-plaque-of-the-steam-railroad"]
+    },
+    "rejection": {
+        "rule": "not-of-the-trams",
+        "reasoning": "The owner turned it down on 28 December 2026. Both are of the steam railroad of the 1860s. The red electric trains later used the same track, but neither the saloon nor the plaque is theirs.",
+        "reopen": "A source that ties either to the electric trains, or a decision of the owner's to take in the steam railroads."
+    }
+}

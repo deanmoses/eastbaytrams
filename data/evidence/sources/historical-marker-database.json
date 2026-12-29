@@ -1,0 +1,12 @@
+{
+    "id": "historical-marker-database",
+    "type": "website",
+    "primary": false,
+    "title": "The Historical Marker Database",
+    "creator": "The Historical Marker Database",
+    "url": "https://www.hmdb.org/",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "Volunteers copy down the words on markers and say where each stands. Read in an archive's copies, since the site refuses a script."
+}

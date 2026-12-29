@@ -1,0 +1,16 @@
+{
+    "id": "montclair-railroad-trail",
+    "status": "rejected",
+    "name": "The Montclair Railroad Trail",
+    "kind": "path",
+    "town": "Oakland",
+    "where": "From behind Montclair Village up Shepherd Canyon",
+    "basis": {
+        "claims": ["localwiki/montclair-railroad-trail-on-the-sacramento-northern"]
+    },
+    "rejection": {
+        "rule": "not-of-the-trams",
+        "reasoning": "The owner turned it down on 28 December 2026. The trail is the roadbed of the Sacramento Northern, the electric railway to Sacramento. That was neither a tram nor a ferry train of the two companies the records hold, though it ran through Oakland to the Key Route's pier.",
+        "reopen": "A decision of the owner's to take in the Sacramento Northern."
+    }
+}

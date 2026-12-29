@@ -1,0 +1,12 @@
+{
+    "id": "sfmemory",
+    "type": "website",
+    "primary": false,
+    "title": "SFMemory",
+    "creator": "SFMemory",
+    "url": "https://sfmemory.org/",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "A collection of old photographs with captions. Who wrote a caption, and from what, is not given."
+}
