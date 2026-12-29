@@ -43,8 +43,12 @@ and its founder is a short part of it. It is the one page that names the founder
         </p>
         <p>
             And there&rsquo;s <a href={resolve('/tram')}>a new kind of tram</a>, small and light, like the one being
-            developed in Coventry, England. Ours would drive themselves, so they can come every few minutes. If AI is
-            going to scare the bejeesus out of everyone, the least it can do is get us to dinner on time.
+            developed in Coventry, England.
+        </p>
+        <p>
+            Ours would drive themselves. Without a driver to pay for on every tram, we could afford to run one every few
+            minutes. Yes, that&rsquo;s AI, and AI scares the bejeesus out of a lot of people. But if it&rsquo;s coming
+            anyway, let&rsquo;s get something good out of it: a tram that&rsquo;s there when you want one.
         </p>
     </section>
 
