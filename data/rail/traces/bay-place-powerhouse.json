@@ -3,14 +3,25 @@
     "name": "The powerhouse at Bay Place",
     "kind": "building",
     "town": "Oakland",
-    "where": "Bay Place and Harrison Street",
+    "where": "230 Bay Place, at Harrison Street",
     "point": [-122.26149, 37.81303],
+    "services": ["key-11"],
     "basis": {
-        "claims": ["wikipedia/bay-place-powerhouse-1890"]
+        "claims": [
+            "localwiki/cox-cadillac-showroom-was-the-cable-powerhouse",
+            "localwiki/cable-powerhouse-now-whole-foods",
+            "oakland-tribune/1890-08-01-piedmont-cable",
+            "wikipedia/bay-place-powerhouse-1890"
+        ],
+        "reasoning": "Route 11 is the tram service the map has past the door, on the cable line's own way up Oakland Avenue. The sources do not agree on the cable company's name, so the page gives none."
     },
     "page": {
         "slug": "bay-place-powerhouse",
         "title": "What was the Whole Foods at Bay Place before it was a market?",
-        "summary": "It was built in 1890 as the powerhouse and car barn of the Piedmont cable car company."
+        "summary": "It was built in 1890 as the powerhouse and car barn of the cable cars to Piedmont.",
+        "text": [
+            "The cable ran from downtown past this spot, the middle of the line, and straight up today’s Oakland Avenue into Piedmont. It opened on the morning of August 1, 1890.",
+            "The building has been made over twice. An architect turned the “skeleton” of the car barn and powerhouse into a car showroom, and the showroom became the market. It has been an Oakland landmark since April 9, 2002."
+        ]
     }
 }

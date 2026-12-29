@@ -3,15 +3,30 @@
     "name": "The Claremont Hotel",
     "kind": "building",
     "town": "Oakland",
+    "where": "41 Tunnel Road",
+    "point": [-122.2418, 37.8588],
     "services": ["key-claremont"],
     "basis": {
-        "claims": ["east-bay-express-2010/claremont-hotel-end-of-e-line", "wikipedia/claremont-hotel-realty-syndicate"],
-        "reasoning": "The E line is the Key Route's Claremont line, as the service's record names it."
+        "claims": [
+            "claremont-hotel-register-form-2003/shares-waited-on-the-key-route",
+            "claremont-hotel-register-form-2003/a-grand-example-of-the-practice",
+            "claremont-hotel-register-form-2003/passageway-between-the-courts",
+            "claremont-hotel-register-form-2003/doorway-for-train-riders",
+            "claremont-resort/trains-stopped-between-the-tennis-courts",
+            "east-bay-express-2010/claremont-hotel-end-of-e-line"
+        ],
+        "reasoning": "The E line is the Key Route's Claremont line, as the service's record names it. The point is the hotel's address, as the research places it."
     },
     "page": {
         "slug": "claremont-hotel",
-        "title": "Who built the Claremont Hotel?",
-        "summary": "The company behind the Key System built it, and the Key Route’s E train ended there.",
-        "text": ["The builder was the Realty Syndicate, a company allied to the Key System."]
+        "title": "Why was the Claremont Hotel built where it is?",
+        "summary": "To give people a reason to ride the train. The hotel and the Key Route’s line to it were one scheme, and the path between the tennis courts below it is where the track lay.",
+        "text": [
+            "The first people to buy shares in the hotel did so on a condition. Their money was not bound “until the San Francisco, Oakland and San Jose Railway Company has agreed in writing to extend a line of the Key Route to the entrance to the hotel grounds.”",
+            "The men behind the Key Route often put something at the end of a line to draw riders who might then buy land nearby: an amusement park, for one. The form that put the hotel on the National Register calls it “an especially grand example of that practice”.",
+            "The E train stopped between the tennis courts below the hotel. When the tennis club was built, “a narrow passageway between courts was kept open for the track”. The tracks came up in 1958, and the path is still there.",
+            "In the stone base of the hotel’s southwest face is the doorway meant for people coming up from the train. In 2003 a sign on it said “no public access”.",
+            "The hotel’s own history says its founders wanted the trains to run right into the lobby. It names no source for that, and says itself that it never happened."
+        ]
     }
 }

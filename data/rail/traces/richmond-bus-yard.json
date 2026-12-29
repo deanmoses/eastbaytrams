@@ -1,14 +1,27 @@
 {
     "id": "richmond-bus-yard",
-    "name": "The Richmond bus yard",
+    "name": "The bus yard on Macdonald Avenue",
     "kind": "building",
     "town": "Richmond",
+    "where": "Macdonald Avenue at 19th Street",
+    "point": [-122.35175, 37.9357],
+    "services": ["ess-macdonald"],
     "basis": {
-        "claims": ["wikipedia/richmond-bus-yard-northern-carhouse"]
+        "claims": [
+            "ac-transit-2017/car-barn-on-macdonald-avenue",
+            "el-cerrito-chronology/1905-11-car-barn-land-bought",
+            "dreyfuss-blackford/yard-built-in-the-late-1980s"
+        ],
+        "reasoning": "The point is the corner of 19th Street, where the chronology puts the car barn. The Macdonald Avenue service is the one that passed its door."
     },
     "page": {
         "slug": "richmond-bus-yard",
         "title": "What was Richmond’s bus yard before the buses?",
-        "summary": "AC Transit’s bus yard in Richmond was the trams’ Northern Carhouse."
+        "summary": "It was the car barn of Richmond’s trams. AC Transit’s buses are kept on the same ground today.",
+        "text": [
+            "The East Shore and Suburban Railway bought four acres beside the railroad tracks on Macdonald Avenue and built what AC Transit calls the region’s first fully equipped car barn. A local history has the land bought in November 1905.",
+            "By the 1930s the barn had become a bus garage.",
+            "No building of the tram years is known to stand. The architects who reopened the yard in 2017 say it was built in the late 1980s. What is left is the use: this is where Richmond has kept its trams and buses for more than a century."
+        ]
     }
 }

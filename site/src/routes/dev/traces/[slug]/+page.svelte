@@ -36,7 +36,10 @@ off. A development page for now: the build leaves it out. docs/history-pages.md 
                       label: 'Belonged to',
                       links: trace.services.map((service) => ({
                           text: service.heading,
-                          href: resolve('/dev/services/[slug]', { slug: service.slug }),
+                          href:
+                              service.slug === undefined
+                                  ? undefined
+                                  : resolve('/dev/services/[slug]', { slug: service.slug }),
                       })),
                   },
               ]

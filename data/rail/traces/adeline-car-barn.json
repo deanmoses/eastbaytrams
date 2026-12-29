@@ -1,18 +1,26 @@
 {
     "id": "adeline-car-barn",
-    "name": "The car barn off Martin Luther King Jr. Way",
+    "name": "The Grove Street car barn",
     "kind": "building",
     "town": "Oakland",
-    "where": "Near Adeline Street and Martin Luther King Jr. Way",
+    "where": "4629 Martin Luther King Jr. Way, near 47th Street",
+    "point": [-122.2674, 37.8346],
+    "services": ["key-3"],
     "basis": {
-        "claims": ["from-horses-to-hybrid/car-barn-off-martin-luther-king-jr-way"]
+        "claims": [
+            "oakland-heritage-properties/car-barn-at-4629-martin-luther-king-jr-way",
+            "localwiki/1891-05-12-grove-street-line-and-its-car-barn",
+            "from-horses-to-hybrid/car-barn-off-martin-luther-king-jr-way"
+        ],
+        "reasoning": "That the building the city lists is the one the article describes is our reading, from the street and the description: the article gives no address, and puts it near Adeline Street, which is four blocks off. Route 3 is the service that came to ride the Grove Street line. The point is the address, as the research places it."
     },
     "page": {
-        "slug": "adeline-car-barn",
-        "title": "What is the old barn off Martin Luther King Jr. Way?",
-        "summary": "A tram barn that dates to the 1890s.",
+        "slug": "grove-street-car-barn",
+        "title": "What is the old brick barn on Martin Luther King Jr. Way?",
+        "summary": "The car barn of Oakland’s first electric tram line, which began running up this street to Berkeley on May 12, 1891.",
         "text": [
-            "It stands near the corner of Adeline Street and Martin Luther King Jr. Way, tucked away off the street. The article that describes it gives no address and has no date on it."
+            "The street was Grove Street then, and the company was the Oakland Consolidated Street Railway. Its powerhouse stood across 47th Street.",
+            "The City of Oakland lists the building as a heritage property, under the railway’s name. A writer who went to see it found an old gray streetcar barn, tucked away off the street."
         ]
     }
 }

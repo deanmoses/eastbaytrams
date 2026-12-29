@@ -31,7 +31,7 @@ const services = servicePages(
 );
 const towns = (read('maps/network/data/towns.json') as Limits[]).map((town) => town.name);
 const traces = readTraces();
-const pages = tracePages(traces, claims, sources, services, towns);
+const pages = tracePages(traces, claims, sources, services, records, towns);
 const page = (id: string) => {
     const found = pages.find((candidate) => candidate.id === id);
     assert.ok(found, `no page for ${id}`);
@@ -59,7 +59,7 @@ test('every page says who says so, in words', () => {
 
 test('a trace that one work alone speaks for is marked so', () => {
     assert.equal(page('key-route-boulevard').single, false);
-    assert.equal(page('bay-place-powerhouse').single, true);
+    assert.equal(page('highland-avenue').single, true);
 });
 
 test('a trace with a point has a map with the point in it, and one without has none', () => {

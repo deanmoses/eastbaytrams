@@ -2,6 +2,8 @@
 // their contents, and traces.test.ts does the same from disk. site/CLAUDE.md says more, under "Trace pages".
 import type { Trace } from '../../built/schemas/trace.d.ts';
 import type { Frame, Point } from '../map/types.ts';
+import { calledOf } from '../rail/records.ts';
+import type { Records } from '../rail/records.ts';
 import type { Claim } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
 import { kindOf } from '../sources/sources.ts';
@@ -25,11 +27,13 @@ interface TraceSource {
     says: { words: string; quoted: boolean }[];
 }
 
-/** A service a trace belonged to, with its page's address. */
+/** A service a trace belonged to. */
 interface TraceService {
     id: string;
+    /** As its page's heading names it, or for a service with no page, as its record names it. */
     heading: string;
-    slug: string;
+    /** Its page's address. A service with no page has none: it is named and not linked. */
+    slug: string | undefined;
 }
 
 /** Everything a trace's page shows. */
@@ -73,13 +77,14 @@ function pointOf(trace: Trace): Point | undefined {
 
 /**
  * Every trace's page, in the order of `towns`, the cities north to south, and by name within a city. It fails where a
- * trace names a claim, a source, a city or a service's page that is not there, or two share an address.
+ * trace names a claim, a source, a city or a service that is not there, or two share an address.
  */
 export function tracePages(
     traces: Trace[],
     claims: Claim[],
     sources: Sources,
     services: ServicePage[],
+    records: Records,
     towns: string[],
 ): TracePage[] {
     const claimed = new Map(claims.map((claim) => [claim.id, claim]));
@@ -107,8 +112,10 @@ export function tracePages(
             single: works.length === 1,
             services: (trace.services ?? []).map((id) => {
                 const page = services.find((candidate) => candidate.id === id);
-                if (page === undefined) throw new Error(`${from} names the service ${id}, which has no page.`);
-                return { id, heading: page.heading, slug: page.slug };
+                if (page !== undefined) return { id, heading: page.heading, slug: page.slug };
+                const service = records.services.find((candidate) => candidate.id === id);
+                if (service === undefined) throw new Error(`${from} names the service ${id}, which is not there.`);
+                return { id, heading: calledOf(records, service).name, slug: undefined };
             }),
             frame: point === undefined ? undefined : frameAround(point),
             photo: trace.page.photo,

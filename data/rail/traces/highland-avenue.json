@@ -3,23 +3,27 @@
     "name": "Highland Avenue",
     "kind": "street",
     "town": "Piedmont",
+    "where": "From Park Way to Vista Avenue, and on to Hampton Road at Indian Road",
     "point": [-122.23214, 37.82485],
     "services": ["key-10"],
+    "hearsay": "The particulars come from one member of a Piedmont walking group, as a local history site reports him. The site gives the report no date and no source.",
     "basis": {
         "claims": [
             "history-of-piedmont/highland-avenue-widened",
             "history-of-piedmont/community-hall-parking-lot",
-            "history-of-piedmont/turnaround-at-indian-road"
+            "history-of-piedmont/turnaround-at-indian-road",
+            "history-of-piedmont/right-of-way-went-to-other-uses"
         ],
         "reasoning": "The point is the corner of Highland Avenue and Vista Avenue, the end of the four lanes. Route 10 is the service the map has on Highland Avenue."
     },
     "page": {
         "slug": "highland-avenue",
         "title": "Why is Highland Avenue four lanes wide?",
-        "summary": "It was widened over the trams’ land when they stopped running.",
+        "summary": "It is said to have been widened over the trams’ own land when they stopped running.",
         "text": [
-            "Highland Avenue is four lanes as far as Vista Avenue. The trams had a right of way of their own beside it, and when they stopped the street took the land.",
-            "The right of way in front of Piedmont Community Hall became its parking lot. Further up, the planted triangle where Hampton Road meets Indian Road is where the cars turned round."
+            "Highland Avenue is four lanes as far as Vista Avenue. The trams had a strip of land of their own beside it, and when they stopped, the story goes, the street took the land.",
+            "The same account has the strip in front of Piedmont Community Hall become its parking lot, and the planted triangle where Hampton Road meets Indian Road mark where the cars turned round.",
+            "The city’s own plan, as the same site quotes it, says only that the right of way went to other uses, parks and private homes among them."
         ]
     }
 }

@@ -3,20 +3,24 @@
     "name": "The subway under the Southern Pacific tracks",
     "kind": "structure",
     "town": "Emeryville",
-    "hearsay": "Wikipedia’s article on the Key System says a tunnel the trains used under the Southern Pacific tracks still exists. It was not found to say where, and no source read shows it standing.",
+    "where": "Under Beach Street and the railroad, in line with Yerba Buena Avenue",
+    "point": [-122.2912, 37.8275],
+    "services": ["key-berkeley", "key-piedmont", "key-claremont", "key-22nd", "key-sacramento"],
     "basis": {
         "claims": [
-            "wikipedia/subway-under-the-southern-pacific",
-            "wikipedia/tunnel-under-the-southern-pacific-still-exists"
+            "city-of-emeryville/subway-used-by-the-water-district",
+            "sfgate-2023/subway-under-beach-street",
+            "wikipedia/subway-under-the-southern-pacific"
         ],
-        "reasoning": "The tunnel said to exist is taken to be the subway of the 1909 caption, the one way the Key Route's trains are known to have passed under the Southern Pacific."
+        "reasoning": "The point is the middle of a way that an OpenStreetMap mapper has named for the Key System and marked as a closed tunnel: it is no survey. Every Key Route train to the pier or the bridge is taken to have used the one subway, so all five train services are named."
     },
     "page": {
         "slug": "emeryville-tunnel",
-        "title": "Is the Key Route’s tunnel under the railroad still there?",
-        "summary": "It is said to be.",
+        "title": "Where did the Key Route’s trains go under the railroad?",
+        "summary": "Through a short subway under the main line in Emeryville. It is still there, paved and gated, and the water district uses it to reach its treatment plant.",
         "text": [
-            "On their way to the ferry pier the Key Route’s trains dropped into a cutting and passed under the Southern Pacific’s main line. The underpass was known as the subway."
+            "On their way to the ferry pier, and later to the Bay Bridge, the Key Route’s trains dropped into a cutting and passed under the Southern Pacific’s main line. The underpass was known as the subway, and it was being built in 1909.",
+            "You cannot walk through it. A writer who went looking in 2023 found it “now paved and gated”."
         ]
     }
 }
