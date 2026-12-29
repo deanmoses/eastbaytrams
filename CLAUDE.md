@@ -2,7 +2,7 @@
 
 This repo holds the website eastbaytrams.org and the digital assets for a public campaign to bring trams back to San Francisco's East Bay. The campaign's short name is East Bay Trams, in full San Francisco East Bay Trams. Town pride is strong, so using local names like "Berkeley Trams", "Oakland Trams" in assets is also supported.
 
-The repo is worked on by AI agents, not read by people. Write docs for an agent that arrives with no context. The repo is public: never put names, contact information or other private details about the people involved in it.
+The repo is worked on by AI agents, not read by people. Write docs for an agent that arrives with no context. The repo is public: never put names, contact information or other private details about the people involved in it. The one exception is what the website's About page, `site/src/routes/about/+page.svelte`, says of the campaign's founder.
 
 Read `docs/brief.md` before any creative work. It is the founding brief.
 
