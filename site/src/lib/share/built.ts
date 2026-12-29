@@ -65,6 +65,7 @@ export const shares: Share[] = [
     ),
     share('/tram', 'A new kind of tram', undefined, undefined, ''),
     share('/reuse', 'Reuse and privacy', undefined, undefined, ''),
+    share('/contact', 'Get in touch', undefined, undefined, ''),
     ...services.map((page) =>
         share(
             `/services/${page.slug}`,

@@ -1,9 +1,10 @@
 <!--
 @component
-What may be reused from the site and on what terms, and how the site counts its visits. The footer links here. The
+What may be reused from the site and on what terms, how the site counts its visits, and what happens to a letter sent to the campaign. The footer links here. The
 terms are those of the repo's README.md, and site/CLAUDE.md says what the analytics are, under "Rules".
 -->
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
 </script>
@@ -38,6 +39,10 @@ terms are those of the repo's README.md, and site/CLAUDE.md says what the analyt
         <p>
             Cloudflare hosts the site and counts its visits for us, without cookies. No other company is involved in
             running the site.
+        </p>
+        <p>
+            If you <a href={resolve('/contact')}>write to us</a>, a forwarding service, Mailcast, carries your email to
+            our inbox. We use your address to write back, and for nothing else.
         </p>
     </section>
 </main>

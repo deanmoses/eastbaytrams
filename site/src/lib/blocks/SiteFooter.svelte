@@ -1,11 +1,11 @@
 <!--
 @component
-The foot of a page: whose site it is, and the way to the terms and the privacy note.
+The foot of a page: whose site it is, where to write, and the way to the terms and the privacy note.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
     import { launched } from '#lib/launch.ts';
-    import { SITE_NAME } from '#lib/site.ts';
+    import { MAIL, SITE_NAME } from '#lib/site.ts';
     import Squares from './Squares.svelte';
 </script>
 
@@ -13,10 +13,15 @@ The foot of a page: whose site it is, and the way to the terms and the privacy n
     <Squares />
     <p class="name">{SITE_NAME}</p>
     <p>The campaign to bring trams back to the&nbsp;East&nbsp;Bay.</p>
-    <!-- Before the launch the page of terms is not published, so the terms are here. -->
+    <!-- Before the launch neither page is published, so the address and the terms are here. -->
     {#if launched}
-        <p><a href={resolve('/reuse')}>Reuse and privacy</a></p>
+        <p>
+            <a href={resolve('/contact')}>Get in touch</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href={resolve('/reuse')}>Reuse and privacy</a>
+        </p>
     {:else}
+        <p>Write to us: <a href="mailto:{MAIL.hello}">{MAIL.hello}</a></p>
         <p>The campaign&rsquo;s drawings and writing are in the public domain: use them for anything.</p>
     {/if}
 </footer>

@@ -123,7 +123,7 @@ From here to "Rules", a line stays only if an agent without it would likely do s
 
 The history pages are at their final addresses and are not published. `LAUNCHED` in `launch.ts` is the one switch, and it is `false`. **Only the owner says when it turns:** the front page's words are the owner's to rewrite first. The owner has approved the map for the launch.
 
-- **While it is false,** every build still renders every page and its share picture, which proves they build, and checks every page's head. `vite.config.ts` then leaves in `build/` only `index.html`, `__data.json`, `404.html`, `sitemap.xml`, `app/` and the files of `static/`; the sitemap lists the front page alone; the header is not drawn; the front page has no map and no street lookup; and the footer gives the terms of reuse in words, since the page it would link to is not published. `__data.json` is the front page's data, which the 404 page's link to the front page fetches: without it that link draws "404 Not Found". `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
+- **While it is false,** every build still renders every page and its share picture, which proves they build, and checks every page's head. `vite.config.ts` then leaves in `build/` only `index.html`, `__data.json`, `404.html`, `sitemap.xml`, `app/` and the files of `static/`; the sitemap lists the front page alone; the header is not drawn; the front page has no map and no street lookup; and the footer gives one address to write to and the terms of reuse in words, since the pages it would link to are not published. `__data.json` is the front page's data, which the 404 page's link to the front page fetches: without it that link draws "404 Not Found". `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
 - **To launch,** set it to `true` in a commit that changes nothing else, and push. Everything outside `src/routes/dev/` is then published and listed, and `scripts/check.sh` asks for a page of each kind instead.
 - **To see the launched site first,** `npm run build:launched` and then `npm run preview`. The dev server always shows it.
 - **A page or a block asks `launched` of `src/lib/launch.ts`,** never the file `launch.ts`: `vite.config.ts` writes the answer in, true on the dev server and in a preview build. Use it only for what the live front page and 404 page would otherwise show early.
@@ -137,14 +137,14 @@ The addresses:
 - `/companies` and `/companies/<slug>`.
 - `/traces` and `/traces/<slug>`.
 - `/near`, street lookup, with the files it fetches under `/near/base/` and `/near/places/`.
-- `/tram`, the tram the campaign proposes, and `/reuse`, the terms of reuse and the privacy note, which the footer links to.
+- `/tram`, the tram the campaign proposes, and `/contact`, where to write to the campaign, and `/reuse`, the terms of reuse and the privacy note, both of which the footer links to.
 
 The site has two halves, each with a front door: the campaign's, `/`, and the history's, `/history`. The menu in the header, `src/lib/blocks/SiteHeader.svelte`, lists the pages of each.
 
 - **Never call the first half "the campaign" where a visitor reads it.** The menu's headings are "Bring trams back to the East Bay" and "The East Bay Historic Rail Network". They are labels, not links.
 - **On the front page the header is the menu's button alone,** over the poster, which gives the site's name itself. Its place is worked out from the sizes in `src/lib/blocks/Frame.svelte`, so change both together.
 - **The links above a title** are the `above` of `src/lib/blocks/PageTitle.svelte`, the widest first: an index of the history has `/history`, and a page under an index has `/history` and then its index. The same steps go in the `trail` of its `PageHead`. The two front doors and `/reuse` have none.
-- **`/reuse` makes promises about privacy.** A change that collects something from a visitor, or brings in another company, changes that page in the same commit.
+- **`/reuse` makes promises about privacy.** A change that collects something from a visitor, or brings in another company, changes that page in the same commit. It says a visitor's address is used to write back and for nothing else, so never add one to a list.
 - **A page weighs about 1 MB of HTML, 110 to 230 kB compressed.** Some 60% is the map's data, written into the page a second time for the browser to take over the drawing that is already there. Cutting it is a design choice not yet made: a map with no script on it, or the data in one file every page shares.
 
 ## Development pages
@@ -243,7 +243,7 @@ A service's page shows the old photographs taken where it ran, a town's those ta
 - **Colors.** Never write a color value in a page, a component or CSS. Use a variable from `src/built/colors.css`, or one of the short names `src/style.css` gives them. A new color goes in `style/colors.tokens.json` first.
 - **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026 as the site's only analytics. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under a local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. Add no other analytics. The old photographs are not a third party's: they load from `photos.eastbaytrams.org`, the campaign's own store, on the history pages.
 - **The content security policy** is set in `vite.config.ts`, under `csp`, and SvelteKit writes it into each built page. It allows the site's own scripts, styles, pictures and fonts, pictures from the campaign's photograph store, and nothing from another host but the analytics. `static/_headers` adds the ban on framing. Before a page loads something from elsewhere, widen the policy in the same commit. `npm run preview` serves the built site with the policy in force: a blocked thing shows in the browser's console there.
-- **No contact details.** The domain has no mail service, and the repo is public.
+- **Contact details are the three addresses in `MAIL` of `src/lib/site.ts`,** each a role, and nothing else: never a person's name, address or phone number, since the repo is public. `infra/CLAUDE.md` says what carries the mail, under "Email". Never publish an address there before the owner has said it takes mail.
 
 ## How the page is made
 
