@@ -59,7 +59,7 @@ under "Trams and land".
         title="The trams came first"
         above={[{ href: resolve('/history'), text: 'East Bay Historic Rail Network' }]}
     >
-        <p>In many East&nbsp;Bay neighborhoods, the tram was there before the houses. That was the plan.</p>
+        <p>In many East&nbsp;Bay neighborhoods, the tram was there before the houses.</p>
     </PageTitle>
 
     <Photographs photos={[data.billboard]} />
