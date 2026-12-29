@@ -76,8 +76,9 @@ function pointOf(trace: Trace): Point | undefined {
 }
 
 /**
- * Every trace's page, in the order of `towns`, the cities north to south, and by name within a city. It fails where a
- * trace names a claim, a source, a city or a service that is not there, or two share an address.
+ * Every published trace's page, in the order of `towns`, the cities north to south, and by name within a city. It fails where a
+ * trace names a claim, a source, a city or a service that is not there, or two share an address. A rejected trace
+ * has no page: its record is kept for what was read and why it failed.
  */
 export function tracePages(
     traces: Trace[],
@@ -88,8 +89,10 @@ export function tracePages(
     towns: string[],
 ): TracePage[] {
     const claimed = new Map(claims.map((claim) => [claim.id, claim]));
-    const pages = traces.map((trace): TracePage => {
+    const pages = traces.flatMap((trace): TracePage[] => {
         const from = `data/rail/traces/${trace.id}.json`;
+        const written = trace.page;
+        if (trace.status === 'rejected' || written === undefined) return [];
         if (!towns.includes(trace.town)) throw new Error(`${from} is in ${trace.town}, which is no city with a page.`);
         const rests = (trace.basis.claims ?? []).map((id) => {
             const claim = claimed.get(id);
@@ -98,13 +101,13 @@ export function tracePages(
         });
         const works = [...new Set(rests.map((claim) => claim.source))];
         const point = pointOf(trace);
-        return {
+        const made: TracePage = {
             id: trace.id,
-            slug: trace.page.slug,
+            slug: written.slug,
             name: trace.name,
-            title: trace.page.title,
-            summary: trace.page.summary,
-            text: trace.page.text ?? [],
+            title: written.title,
+            summary: written.summary,
+            text: written.text ?? [],
             town: trace.town,
             where: trace.where,
             point,
@@ -118,7 +121,7 @@ export function tracePages(
                 return { id, heading: calledOf(records, service).name, slug: undefined };
             }),
             frame: point === undefined ? undefined : frameAround(point),
-            photo: trace.page.photo,
+            photo: written.photo,
             sources: works.map((id) => {
                 const source = sources.sources[id];
                 const said = rests.filter((claim) => claim.source === id);
@@ -135,6 +138,7 @@ export function tracePages(
                 };
             }),
         };
+        return [made];
     });
     const slugs = pages.map((page) => page.slug);
     const twice = slugs.find((slug, index) => slugs.indexOf(slug) !== index);

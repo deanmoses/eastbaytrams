@@ -1,7 +1,7 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
 // when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
 // a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a trace's town and services exist, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a trace's town and services exist and that it has a page or a rejection as its status says, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -308,6 +308,7 @@ for (const id of Object.keys(isRecord(images) ? images : {})) {
     if (!photos.has(id)) problems.push(`${IMAGES}: no photograph ${id} in data/rail/photos/`);
 }
 // A trace is in a town that has a record, names services that are there, and shares its page's address with no other.
+// A rejected one has its rejection and no page, and a published one its page and no rejection.
 const traceSlugs = new Map<string, string>();
 for (const [id, trace] of traces) {
     if (!townNames.has(String(trace['town']))) {
@@ -316,7 +317,15 @@ for (const [id, trace] of traces) {
     for (const service of strings(trace['services'])) {
         if (!services.has(service)) problems.push(`trace ${id}: no service ${service} in data/rail/services/`);
     }
-    const slug = String(isRecord(trace['page']) ? trace['page']['slug'] : undefined);
+    const rejected = trace['status'] === 'rejected';
+    if (rejected !== isRecord(trace['rejection'])) {
+        problems.push(`trace ${id}: a rejected trace has a rejection, and a published one has none`);
+    }
+    if (rejected === isRecord(trace['page'])) {
+        problems.push(`trace ${id}: a published trace has a page, and a rejected one has none`);
+    }
+    if (!isRecord(trace['page'])) continue;
+    const slug = String(trace['page']['slug']);
     const taken = traceSlugs.get(slug);
     if (taken !== undefined) problems.push(`trace ${id}: its page's slug is trace ${taken}'s too`);
     traceSlugs.set(slug, id);

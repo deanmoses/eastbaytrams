@@ -37,8 +37,12 @@ const page = (id: string) => {
     return found;
 };
 
-test('every trace has one page, and the pages run north to south', () => {
-    assert.equal(pages.length, traces.length);
+test('every published trace has one page, a rejected one has none, and the pages run north to south', () => {
+    assert.equal(pages.length, traces.filter((trace) => trace.status === 'published').length);
+    assert.equal(
+        pages.some((one) => one.id === 'oakland-stairs'),
+        false,
+    );
     const order = pages.map((one) => towns.indexOf(one.town));
     assert.deepEqual(
         order,

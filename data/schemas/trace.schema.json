@@ -2,11 +2,15 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "trace.schema.json",
     "title": "Trace",
-    "description": "Something the old trams or trains left that is still there today, out in the world: a street's shape, a building, a tunnel, a plaque, a name or a saying. Nothing kept in a museum is one, nor a place of which nothing is left, nor a tour or a business about the old system. A trace that rests on one source's word is worked out from its claims, never written.",
+    "description": "Something the old trams or trains left that is still there today, out in the world: a street's shape, a building, a tunnel, a plaque, a name or a saying. Nothing kept in a museum is one, nor a place of which nothing is left, nor a tour or a business about the old system. A candidate that was judged and turned down is a record too, with `status` `rejected`, so that what was read and why it failed are kept. A trace that rests on one source's word is worked out from its claims, never written.",
     "type": "object",
     "properties": {
         "id": {
             "$ref": "common.schema.json#/$defs/id"
+        },
+        "status": {
+            "description": "`published` where the website has a page for it: it has a `page` and no `rejection`. `rejected` where it was judged and is no trace: it has a `rejection` and no `page`. site/check-data.ts holds a record to this.",
+            "enum": ["published", "rejected"]
         },
         "name": {
             "description": "What it is called, as `Key Route Boulevard` or `The Northbrae Tunnel`.",
@@ -53,8 +57,30 @@
             "minLength": 1
         },
         "basis": {
-            "description": "Why we hold that it is a trace of the trams or trains, and that it is there.",
+            "description": "Why we hold that it is a trace of the trams or trains, and that it is there. For a rejected candidate, what was read for it.",
             "$ref": "common.schema.json#/$defs/basis"
+        },
+        "rejection": {
+            "description": "Why a rejected candidate is no trace. Held only where `status` is `rejected`.",
+            "type": "object",
+            "properties": {
+                "rule": {
+                    "description": "The rule it fails, of those in data/CLAUDE.md under \"Traces\": `museum` for a thing kept in one, `nothing-left` where nothing is there to see and no name or saying lives on, `business` for a tour or a business about the old system, `not-of-the-trams` where no source ties the thing itself to a line or a station.",
+                    "enum": ["museum", "nothing-left", "business", "not-of-the-trams"]
+                },
+                "reasoning": {
+                    "description": "Why it fails the rule, and who decided where it was the owner.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "reopen": {
+                    "description": "What evidence would overturn it, and where it might be found.",
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": ["rule", "reasoning"],
+            "additionalProperties": false
         },
         "page": {
             "description": "What the website's page about the trace says that is written for a reader: copy, which states no more than the claims of `basis` do.",
@@ -93,6 +119,6 @@
             "additionalProperties": false
         }
     },
-    "required": ["id", "name", "kind", "town", "basis", "page"],
+    "required": ["id", "status", "name", "kind", "town", "basis"],
     "additionalProperties": false
 }

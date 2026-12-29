@@ -1,0 +1,22 @@
+{
+    "id": "oakland-stairs",
+    "status": "rejected",
+    "name": "Oakland’s stairs and paths",
+    "kind": "path",
+    "town": "Oakland",
+    "where": "All over the Oakland hills. Two are named by a source: the Trestle Glen Stairs, between Park Boulevard and Trestle Glen Road, and the Davidson Stairs, from Grand Avenue up to Walker Avenue",
+    "basis": {
+        "claims": [
+            "east-bay-express-secret-staircases/developers-built-staircases-for-commuters",
+            "localwiki/stairways-built-to-reach-the-key-system",
+            "localwiki/trestle-glen-stairs-built-for-the-streetcars",
+            "localwiki/davidson-stairs-built-for-the-streetcars"
+        ],
+        "reasoning": "A newspaper says in general that developers built the hills' stairs as shortcuts for commuters. A wiki says of each named stair, in one line with no source of its own, that it was built to reach the streetcars, and names no station."
+    },
+    "rejection": {
+        "rule": "not-of-the-trams",
+        "reasoning": "The owner turned it down on 28 December 2026. Berkeley has stairways too, and stairs suit people on foot whether or not trams exist. A stair or path is a trace only where a source ties that one to a station or a line, and none read does: the newspaper speaks of the hills in general, and the wiki's lines name no station.",
+        "reopen": "A source that ties one stair to one station or line makes that stair a trace of its own. A web search reports that the East Bay Hills Project names stairs to Northvale station, on the Key Route's line in Trestle Glen, across from what is now a small park: that page was not read. Nor were the book Secret Stairs: East Bay, of 2011, or Oakland Urban Paths' site. A web search reports the City of Oakland as saying its stairs were mostly built between 1915 and 1940, as the Key Route grew; the words were not found on the city's page."
+    }
+}

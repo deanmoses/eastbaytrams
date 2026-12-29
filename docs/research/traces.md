@@ -8,6 +8,8 @@ The owner decided on 28 December 2026 what a trace is:
 - **Hearsay is welcome,** labeled as hearsay, with who says it. It may be among the most interesting.
 - **Not a trace:** anything kept in a museum, such as a preserved car; anything of which nothing is left; a tour or a business built around the old system.
 
+A candidate here has not been judged. Once one is judged, its record in `data/rail/traces/` says so, published or rejected with the reason, and `data/CLAUDE.md` says how.
+
 ## How an entry is written
 
 - **How sure** is one of three. **Confirmed:** a source of the time, a record such as a landmark file, or the thing's own words, as on a plaque, says it, or two sources that do not copy each other do. **One source:** one page says it and nothing else was found. **Hearsay:** someone is reported as saying it, or a page says it with no source of its own.
@@ -452,23 +454,7 @@ Nothing left to see was found.
 
 ### Stairs and paths to the trams: not a trace
 
-- **Not a trace,** by the owner's decision of 28 December 2026. Berkeley has many stairs too, and stairs make sense for people on foot whether or not there are trams. A stair or path is a trace only where a source ties that one path to a station or a line. Neither named stair below passes: each has a wiki's one line, with no source of its own, and no station named. What was read is kept here so that it is not looked for again.
-- **Spot:** all over the Oakland hills. Three with a source that names the trams:
-    - **The Trestle Glen Stairs,** between Park Boulevard and Trestle Glen Road.
-    - **The Davidson Stairs,** "two sets of stairs that go up the hill from Grand Avenue to Walker Avenue, then to Vermont Street", near Davidson Way at 37.8148, -122.2445.
-    - **The stairs to Northvale station** on the B line in Trestle Glen, across from what is now a small park, by a web search's report of the East Bay Hills Project. Not read.
-- **Today:** public stairs. The city rebuilt the Trestle Glen Stairs by 2007 and the Davidson Stairs about 2013.
-- **What the trams had to do with it:** developers of the hill tracts built stairs as shortcuts to the tram and train stops.
-- **Line:** the Trestle Glen Stairs: the trams on Park Boulevard, `key-18`, or the B trains in the glen, `key-22nd`; the source does not say which. The Davidson Stairs: the trams and trains on Grand Avenue, `key-12` and `key-22nd`.
-- **How sure:** confirmed in general, by a newspaper that quotes the author of the standard guide, which is not enough to make a trace. One source, a wiki with no source of its own, for each named stair: hearsay. **The stairs to Northvale station** would pass the test if the page that names the station were read and said so.
-- **Sources:**
-    - [East Bay Express, "Secret Staircases to the Past"](https://eastbayexpress.com/?p=26144): "So that commuters could avoid trekking up and down the narrow winding streets, real estate developers built hundreds of staircases as shortcuts through early hills neighborhoods, such as Berkeley's Northbrae and Oakland's Crocker Highlands and Upper Rockridge." It quotes the author of _Secret Stairs: East Bay_ (2011): "Urban planners knew they were making neighborhoods for middle class families that … would need access to public buses and trolleys".
-    - [Oakland LocalWiki, Trestle Glen Stairs](https://localwiki.org/oakland/Trestle_Glen_Stairs): "The stairs were originally built after the 1906 earthquake to connect the Key System streetcars to the surrounding "suburbs" of Trestle Glen."
-    - [Oakland LocalWiki, Davidson Stairs](https://localwiki.org/oakland/Davidson_Stairs): "The stairs were originally built for access to the Key System streetcars on Grand. About 2013, they were rebuilt by the city".
-    - [Oakland LocalWiki, Key System](https://localwiki.org/oakland/Key_System): "Many of Oakland's stairways and pathways were built to give people better access to the Key System lines."
-    - A web search reports the City of Oakland's page on its stairway projects as saying there are "approximately 210 public stairs citywide, mostly constructed between 1915 and 1940 when the Key Route system was expanding". The words were not found on the page when it was fetched, which showed only its menus.
-- **Not read:** _Secret Stairs: East Bay_, and Oakland Urban Paths' site, which would name more.
-- **Photographs:** two Commons searches found none.
+Judged and turned down. The record is `data/rail/traces/oakland-stairs.json`: it holds what was read, why it fails, and what evidence would overturn it.
 
 ### The name Trestle Glen
 

@@ -18,7 +18,9 @@
 -- Those that may have been, which counts each whose first or last day is not known:
 --   select id from services where (began.earliest > '1915-06-01') is not true and (ended.latest < '1915-06-01') is not true
 -- Traces that rest on hearsay or on one source alone:
---   select id, town, sources, hearsay from traces where hearsay is not null or sources < 2
+--   select id, town, sources, hearsay from traces where status = 'published' and (hearsay is not null or sources < 2)
+-- Candidates that were judged and are no trace, with why, and what would overturn it:
+--   select id, town, rejected_by, rejection, reopen from traces where status = 'rejected'
 -- Every service that rode a track:
 --   select distinct service from legs where track = 'ot-telegraph'
 -- Photographs taken on a track's street, oldest first:
@@ -189,7 +191,9 @@ from legs;
 
 create view staging.traces as
 select
-    record->>'$.id' as id, record->>'$.name' as name, record->>'$.kind' as kind, record->>'$.town' as town,
+    record->>'$.id' as id, record->>'$.status' as status, record->>'$.name' as name, record->>'$.kind' as kind,
+    record->>'$.town' as town, record->>'$.rejection.rule' as rejected_by,
+    record->>'$.rejection.reasoning' as rejection, record->>'$.rejection.reopen' as reopen,
     record->>'$.where' as place, (record->>'$.point[0]')::double as longitude,
     (record->>'$.point[1]')::double as latitude, coalesce(record->>'$.services[*]', []) as services,
     record->>'$.hearsay' as hearsay, coalesce(record->>'$.basis.claims[*]', []) as claims,
@@ -254,7 +258,8 @@ create view photo_cars as from staging.photo_cars;
 create view towns as from staging.towns;
 create view town_sources as from staging.town_sources;
 create view tracks as from staging.tracks;
--- `sources` counts the works a trace's claims come from: one is a single source's word.
+-- `sources` counts the works a trace's claims come from: one is a single source's word. A trace whose `status` is
+-- `rejected` has no page: `rejected_by` is the rule it fails, `rejection` why, and `reopen` what would overturn it.
 create view traces as
 select t.*, (select count(distinct c.source) from staging.claims c where list_contains(t.claims, c.id)) as sources
 from staging.traces t;

@@ -178,6 +178,7 @@ A page for each company that operated a service, which `docs/history-pages.md` p
 A page for each trace of `data/rail/traces/`: something the trams or trains left that is still out in the world. All are development pages, with an index at `/dev/traces`. **No trace page is live,** for the reasons no service page is. `src/lib/traces/` makes them, and what "Service pages" above rules holds here too. `data/CLAUDE.md` says what a trace is, under "Traces".
 
 - **A trace's page links to its city and its services, and their pages do not link back.** The owner settled this on 28 December 2026. Never list traces on a city's page.
+- **A rejected trace has no page.** A record whose `status` is `rejected` is kept for what was read and why it failed, and `tracePages()` leaves it out.
 - **Hearsay is labeled, never left out.** A trace with `hearsay` shows it in the tablet under the page's opening words.
 - **The page shows the words of every claim the trace rests on,** under "Who says so".
 - **A trace with no point has no map,** and one with no photograph has no picture. Never draw a stand-in for either.

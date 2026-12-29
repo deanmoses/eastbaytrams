@@ -1,5 +1,6 @@
 {
     "id": "bay-place-powerhouse",
+    "status": "published",
     "name": "The powerhouse at Bay Place",
     "kind": "building",
     "town": "Oakland",

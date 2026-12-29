@@ -1,5 +1,6 @@
 {
     "id": "richmond-bus-yard",
+    "status": "published",
     "name": "The bus yard on Macdonald Avenue",
     "kind": "building",
     "town": "Richmond",
