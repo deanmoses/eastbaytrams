@@ -17,6 +17,8 @@ The foot of a page: whose site it is, where to write, and the way to the terms a
         <span aria-hidden="true">&middot;</span>
         <a href={resolve('/contact')}>Contact</a>
         <span aria-hidden="true">&middot;</span>
+        <a href={resolve('/press')}>Press</a>
+        <span aria-hidden="true">&middot;</span>
         <a href={resolve('/reuse')}>Reuse &amp; privacy</a>
     </p>
 </footer>

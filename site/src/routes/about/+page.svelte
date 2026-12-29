@@ -1,7 +1,7 @@
 <!--
 @component
 What the campaign wants, why now, who is behind it and how to join. The footer links here. It is about the campaign,
-and its founder is a short part of it. It is the one page that names the founder.
+and its founder is a short part of it.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -77,6 +77,6 @@ and its founder is a short part of it. It is the one page that names the founder
             It will take a lot of us to bring trams back. Want them in your town? Want to get involved?
             <a href={resolve('/contact')}>Tell us so</a>.
         </p>
-        <p>Writing a story? <a href={resolve('/contact')}>Get in touch</a>.</p>
+        <p>Writing a story? <a href={resolve('/press')}>Here are facts, quotes and pictures</a>.</p>
     </section>
 </main>

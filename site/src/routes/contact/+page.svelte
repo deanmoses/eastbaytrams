@@ -4,6 +4,7 @@ Where to write to the campaign, by what the letter is about. The footer links he
 src/lib/site.ts, and each is a role, never a person.
 -->
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import { MAIL } from '#lib/site.ts';
@@ -30,7 +31,10 @@ src/lib/site.ts, and each is a role, never a person.
 
     <section>
         <h2>Press</h2>
-        <p>Writing about transit or urban development?</p>
+        <p>
+            Writing about transit or urban development? Our <a href={resolve('/press')}>press page</a> has facts, quotes and
+            pictures.
+        </p>
         <p class="address"><a href={letter(MAIL.press, 'Press')}>{MAIL.press}</a></p>
     </section>
 
