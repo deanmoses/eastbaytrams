@@ -9,6 +9,8 @@
     "assets": {
         "directory": "./build",
         // An address that matches no file answers with build/404.html and status 404.
+        // Never "single-page-application": it answers a missing file with a page and status 200, and the caching rule in
+        // infra/eastbaytrams.tf would have a browser keep that in the file's place for a year.
         "not_found_handling": "404-page",
     },
     // The site's only address. Attaching a custom domain has Cloudflare make its DNS record and certificate, so

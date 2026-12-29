@@ -10,10 +10,11 @@
 #
 # Strict-Transport-Security and X-Content-Type-Options are set for the whole zone, in infra/eastbaytrams.tf.
 #
-# No Cache-Control, not even for /app/immutable/, whose files are named after their contents. Cloudflare puts a header
-# set here on its "not found" answers too, and for a few seconds of every deploy a new page can ask for a file that is
-# not there yet. With a year's caching, a browser that did so kept the "not found", and the page stayed broken in it.
-# Cloudflare's default has the browser ask each time whether its copy is still good, which costs no second download.
+# No Cache-Control here, not even for /app/immutable/, whose files are named after their contents. Cloudflare puts a
+# header set here on its "not found" answers too, and while a deploy spreads, which can take minutes, a new page can
+# ask for a file that is not there yet. With a year's caching, a browser that did so kept the "not found", and the page
+# stayed broken in it. A rule in infra/eastbaytrams.tf sets the year's caching instead, on files that were found.
+# Everything else keeps Cloudflare's default, which has the browser ask each time whether its copy is still good.
 /*
   Content-Security-Policy: frame-ancestors 'none'
   X-Frame-Options: DENY

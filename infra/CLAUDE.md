@@ -9,6 +9,7 @@ OpenTofu config for the campaign's Cloudflare account, EastBayTrams, which holds
 - The zone's transport settings, in the same file: plain HTTP redirects to HTTPS, TLS below 1.2 is refused, and every answer carries a `Strict-Transport-Security` header, which has browsers use HTTPS for the domain and its subdomains for six months. So every name added under the domain must answer over HTTPS.
 - DNSSEC, in the same file: the zone's answers are signed, and Cloudflare Registrar gives the registry the key. Never turn it off casually: while the registry still publishes the key, an unsigned zone fails to resolve.
 - The redirect from `www.eastbaytrams.org` to the bare domain, in the same file: a proxied `www` record with nothing behind it, and a redirect rule that answers for it at Cloudflare's edge. The site has one address, and `site/wrangler.jsonc` attaches the Worker to the bare domain only.
+- The year's caching of the site's built files, in the same file: a rule that sets the header on a file that was found and never on a "not found". `site/static/_headers` says why it is not set there.
 
 The domain is registered with Cloudflare Registrar, which made the zone and holds its nameservers. The config names the zone by its id and never creates or destroys it. The registration itself, its renewal and its contact details are not managed here.
 
@@ -44,6 +45,6 @@ A run killed mid-way leaves its lock behind. Remove it with the id the refusal p
 These are made by hand in the Cloudflare dashboard, since the config cannot create what it needs in order to run.
 
 1. **The `opentofu-state` R2 bucket**, which needs R2 turned on for the account.
-2. **The account API token**, made under Manage Account, Account API Tokens, not under the user's profile, since the script verifies it as an account token. Its permissions: DNS Write, Dynamic URL Redirects Write and Zone Settings Write on the account's zones, and Workers R2 Storage Write on the account, which the state needs and the photographs' buckets use. It goes in `infra/.env` as `CLOUDFLARE_TERRAFORM_API_TOKEN`; `.env.example` shows the form. A resource of a new kind needs its permission added to the token.
+2. **The account API token**, made under Manage Account, Account API Tokens, not under the user's profile, since the script verifies it as an account token. Its permissions: DNS Write, Dynamic URL Redirects Write, Transform Rules Write and Zone Settings Write on the account's zones, and Workers R2 Storage Write on the account, which the state needs and the photographs' buckets use. It goes in `infra/.env` as `CLOUDFLARE_TERRAFORM_API_TOKEN`; `.env.example` shows the form. A resource of a new kind needs its permission added to the token.
 
 Then `infra/tofu.sh init`, once per checkout.

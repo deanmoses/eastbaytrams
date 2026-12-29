@@ -97,6 +97,34 @@ resource "cloudflare_ruleset" "eastbaytrams_redirects" {
   ]
 }
 
+# A browser keeps the site's built files for a year without asking again. The build names each file under
+# /app/immutable/ after its contents, so a changed file has a new name. It is a rule here and not a line in
+# site/static/_headers because Cloudflare puts that file's headers on a "not found" answer too, and while a deploy
+# spreads a browser can ask for a file that is not there yet: it would keep the "not found" for the year. So this
+# matches a file that was found (200) or that the browser already holds (304), and nothing else.
+resource "cloudflare_ruleset" "eastbaytrams_response_headers" {
+  zone_id = local.eastbaytrams_zone_id
+  name    = "default"
+  kind    = "zone"
+  phase   = "http_response_headers_transform"
+  rules = [
+    {
+      ref         = "cache_built_files"
+      description = "A year's caching for the site's built files, once found"
+      action      = "rewrite"
+      expression  = "(http.host eq \"eastbaytrams.org\" and starts_with(http.request.uri.path, \"/app/immutable/\") and http.response.code in {200 304})"
+      action_parameters = {
+        headers = {
+          "Cache-Control" = {
+            operation = "set"
+            value     = "public, max-age=31536000, immutable"
+          }
+        }
+      }
+    },
+  ]
+}
+
 # The zone's answers are signed, and the registry publishes the key that checks them, so a resolver can tell a forged
 # answer from a real one. Cloudflare Registrar hands the key to the registry by itself. Never set this to anything but
 # active without a plan for the registry's copy of the key: turning signing off while the registry still publishes it

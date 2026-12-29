@@ -38,7 +38,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/pictures.d.ts` — the type of a picture imported with its widths.
 - `src/app.d.ts`, `src/opentype.d.ts` — the type of what every page's data holds for its head, and of the part of `opentype.js` the share pictures use, which comes without types.
 - `static/` — files published as they are, at the same path: `static/robots.txt` is served at `/robots.txt`.
-- `static/_headers` — the headers Cloudflare adds to the files it serves: the ban on framing and the referrer policy. **Never set long caching there:** Cloudflare puts it on "not found" answers too, so a visitor during a deploy could keep a broken page for as long as it lasts. It is read by Cloudflare and never served. No local server sends them.
+- `static/_headers` — the headers Cloudflare adds to the files it serves: the ban on framing and the referrer policy. **Never set long caching there:** Cloudflare puts it on "not found" answers too, so a visitor during a deploy could keep a broken page for as long as it lasts. The year's caching of the files under `/app/immutable/` is a rule in `infra/eastbaytrams.tf`, so renaming that folder means changing the rule. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt` — what search engines read first: everyone may index the site, and where its sitemap is.
 - `src/routes/sitemap.xml/+server.ts` — writes `sitemap.xml`, the list of the site's pages, from the pages under `src/routes/`: the front page alone before the launch.
 - `src/routes/share/` — draws each page's share picture to `/share/<the page's path>.jpg`.
