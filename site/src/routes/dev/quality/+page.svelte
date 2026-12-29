@@ -44,7 +44,7 @@ page is built, so none of it is written here. A development page: the build leav
 {/snippet}
 
 <main>
-    <PageTitle title="Data quality" above={{ href: resolve('/dev'), text: 'Development pages' }}>
+    <PageTitle title="Data quality" above={[{ href: resolve('/dev'), text: 'Development pages' }]}>
         <p>
             Known problems in the historic rail network’s data. It’s generated from the data, so it’s always current.
             Gaps in the research such as missing lines are in <code>docs/research/open-questions.md</code> and

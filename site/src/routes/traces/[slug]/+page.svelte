@@ -67,13 +67,22 @@ off. docs/history-pages.md plans it, under "Traces pages".
     kind="article"
     title={trace.title}
     description={described([trace.summary, ...trace.text].flatMap((paragraph) => paragraph.split(/(?<=\.) /v)))}
-    trail={[{ name: 'Traces of the trams', path: resolve('/traces') }]}
+    trail={[
+        { name: 'East Bay Historic Rail Network', path: resolve('/history') },
+        { name: 'Traces of the trams', path: resolve('/traces') },
+    ]}
     about={{ kind: 'place', name: trace.name, town: trace.town, point: trace.point }}
     photo={data.photos[0]}
 />
 
 <main>
-    <PageTitle title={trace.title} above={{ href: resolve('/traces'), text: 'Traces of the trams' }}>
+    <PageTitle
+        title={trace.title}
+        above={[
+            { href: resolve('/history'), text: 'East Bay Historic Rail Network' },
+            { href: resolve('/traces'), text: 'Traces of the trams' },
+        ]}
+    >
         <p>{trace.summary}</p>
         <Facts {facts} />
     </PageTitle>

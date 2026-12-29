@@ -40,6 +40,7 @@ docs/history-pages.md plans it, under "Service pages".
 </script>
 
 <PageHead
+    trail={[{ name: 'East Bay Historic Rail Network', path: resolve('/history') }]}
     kind="collection"
     items={data.companies.flatMap((company) =>
         company.services.flatMap((service) =>
@@ -53,7 +54,10 @@ docs/history-pages.md plans it, under "Service pages".
 />
 
 <main>
-    <PageTitle title="The tram and train lines" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
+    <PageTitle
+        title="The tram and train lines"
+        above={[{ href: resolve('/history'), text: 'East Bay Historic Rail Network' }]}
+    >
         <p>
             Every tram and train line of the historic East Bay rail network. The oldest opened in {years[0]} and the last
             closed in

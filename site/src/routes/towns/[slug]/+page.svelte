@@ -76,7 +76,10 @@ its sources. Everything on it comes from data, and a section with no data is lef
     kind="article"
     title={townTitle(town.name)}
     {description}
-    trail={[{ name: 'The tram towns', path: resolve('/towns') }]}
+    trail={[
+        { name: 'East Bay Historic Rail Network', path: resolve('/history') },
+        { name: 'Tram towns', path: resolve('/towns') },
+    ]}
     about={{ kind: 'town', name: town.name }}
     photo={data.photos[0]}
 />
@@ -90,7 +93,13 @@ its sources. Everything on it comes from data, and a section with no data is lef
 {/snippet}
 
 <main>
-    <PageTitle title={town.heading} above={{ href: resolve('/towns'), text: 'The tram towns' }}>
+    <PageTitle
+        title={town.heading}
+        above={[
+            { href: resolve('/history'), text: 'East Bay Historic Rail Network' },
+            { href: resolve('/towns'), text: 'Tram towns' },
+        ]}
+    >
         <p>{answer}</p>
         <Facts {facts} />
     </PageTitle>

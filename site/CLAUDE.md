@@ -12,19 +12,19 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 
 ## What is here
 
-- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the header over every page, once launched, and the footer under it. The history pages are in `services/`, `towns/`, `companies/`, `traces/` and `near/`.
+- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the header over every page, once launched, and the footer under it. The history pages are in `history/`, `services/`, `towns/`, `companies/`, `traces/` and `near/`.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
 - `launch.ts` — the launch switch. `src/lib/launch.ts` is what a page or a block reads of it. "The launch switch" below.
 - `src/app.html` — the frame every page is set in, with the icons. It names no stylesheet and no font: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
 - **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `src/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
-- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares, the head of a plain page (`PageTitle.svelte`), the ruled list of facts under it (`Facts.svelte`), the figure a map sits in on a page of text (`MapFigure.svelte`), and a note under a table cell's own words (`CellNote.svelte`), which the service and town pages use, though a service's page has no list of facts, a date in words marked up as a `<time>` (`DateInWords.svelte`), the tablet that says a page is provisional (`Notice.svelte`), the old photographs of a page (`Photographs.svelte`) with what is said under one (`PhotoCaption.svelte`), the header (`SiteHeader.svelte`) and the footer.
+- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares, the head of a plain page (`PageTitle.svelte`), the ruled list of facts under it (`Facts.svelte`), the figure a map sits in on a page of text (`MapFigure.svelte`), and a note under a table cell's own words (`CellNote.svelte`), which the service and town pages use, though a service's page has no list of facts, a date in words marked up as a `<time>` (`DateInWords.svelte`), the tablet that says a page is provisional (`Notice.svelte`), the old photographs of a page (`Photographs.svelte`) with what is said under one (`PhotoCaption.svelte`), the map of the whole network with its line of help (`WholeMap.svelte`), the form that leads into street lookup (`StreetForm.svelte`), the header (`SiteHeader.svelte`) with its tram (`TramFront.svelte`), and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
 - `src/lib/services/` — joins the files a service's page is made from. "Service pages" below.
 - `src/lib/sources/` — the sources in `data/evidence/sources/`, by id, for every page that cites one.
 - `src/lib/words.ts` — how a page puts the data in words: a street's name spelled out, a date, a length.
 - `src/lib/head.ts` — holds a page's description to the length a search result shows, and names the site after its title.
 - `src/lib/structured-data.ts`, `src/lib/share/`, `src/lib/modified.ts`, `check-heads.ts` — a page's structured data, its share picture, the day its record last changed, and the check of every built page's head. "Search engines and shared links" below.
-- `src/lib/sections.ts` — the sections the header and the footer link to.
+- `src/lib/sections.ts` — the pages of the history half that the menu lists, with each one's name there and the title on its share picture.
 - `src/lib/towns/` — the same for a town page. "Town pages" below.
 - `src/lib/companies/` — the same for a company page. "Company pages" below.
 - `src/lib/traces/` — the same for a trace's page. "Trace pages" below.
@@ -123,7 +123,7 @@ From here to "Rules", a line stays only if an agent without it would likely do s
 
 The history pages are at their final addresses and are not published. `LAUNCHED` in `launch.ts` is the one switch, and it is `false`. **Only the owner says when it turns:** the front page's words are the owner's to rewrite first. The owner has approved the map for the launch.
 
-- **While it is false,** every build still renders every page and its share picture, which proves they build, and checks every page's head. `vite.config.ts` then leaves in `build/` only `index.html`, `404.html`, `sitemap.xml`, `_app/` and the files of `static/`; the sitemap lists the front page alone; and the header and the footer's links are not drawn. `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
+- **While it is false,** every build still renders every page and its share picture, which proves they build, and checks every page's head. `vite.config.ts` then leaves in `build/` only `index.html`, `404.html`, `sitemap.xml`, `_app/` and the files of `static/`; the sitemap lists the front page alone; the header is not drawn; the front page has no map and no street lookup; and the footer gives the terms of reuse in words, since the page it would link to is not published. `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
 - **To launch,** set it to `true` in a commit that changes nothing else, and push. Everything outside `src/routes/dev/` is then published and listed, and `scripts/check.sh` asks for a page of each kind instead.
 - **To see the launched site first,** `npm run build:launched` and then `npm run preview`. The dev server always shows it.
 - **A page or a block asks `launched` of `src/lib/launch.ts`,** never the file `launch.ts`: `vite.config.ts` writes the answer in, true on the dev server and in a preview build. Use it only for what the live front page and 404 page would otherwise show early.
@@ -131,14 +131,20 @@ The history pages are at their final addresses and are not published. `LAUNCHED`
 
 The addresses:
 
+- `/history`, the front door of the history half: the whole network's map and the ways into the rest.
 - `/services` and `/services/<slug>`, a service's page.
 - `/towns` and `/towns/<slug>`, as `/towns/berkeley`. The owner settled this on 28 December 2026: no town page at the top level, as `/berkeley`, and no redirect from there.
 - `/companies` and `/companies/<slug>`.
 - `/traces` and `/traces/<slug>`.
 - `/near`, street lookup, with the files it fetches under `/near/base/` and `/near/places/`.
+- `/tram`, the tram the campaign proposes, and `/reuse`, the terms of reuse and the privacy note, which the footer links to.
 
-Every page has the header, `src/lib/blocks/SiteHeader.svelte`: the site's name and four sections, as plain links that wrap on a phone, with no script. `src/lib/sections.ts` lists the sections, and the footer links all five. The small link above a page's title goes up to its index, and an index's to the front page.
+The site has two halves, each with a front door: the campaign's, `/`, and the history's, `/history`. The menu in the header, `src/lib/blocks/SiteHeader.svelte`, lists the pages of each.
 
+- **Never call the first half "the campaign" where a visitor reads it.** The menu's headings are "Bring trams back to the East Bay" and "The East Bay Historic Rail Network". They are labels, not links.
+- **On the front page the header is the menu's button alone,** over the poster, which gives the site's name itself. Its place is worked out from the sizes in `src/lib/blocks/Frame.svelte`, so change both together.
+- **The links above a title** are the `above` of `src/lib/blocks/PageTitle.svelte`, the widest first: an index of the history has `/history`, and a page under an index has `/history` and then its index. The same steps go in the `trail` of its `PageHead`. The two front doors and `/reuse` have none.
+- **`/reuse` makes promises about privacy.** A change that collects something from a visitor, or brings in another company, changes that page in the same commit.
 - **A page weighs about 1 MB of HTML, 110 to 230 kB compressed.** Some 60% is the map's data, written into the page a second time for the browser to take over the drawing that is already there. Cutting it is a design choice not yet made: a map with no script on it, or the data in one file every page shares.
 
 ## Development pages
@@ -152,10 +158,11 @@ A page under `src/routes/dev/` is a tool for the owner: the data's weak spots, t
 
 ## The network map
 
-`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". **No map is live before the launch:** the history pages hold it, and "The launch switch" above holds them. The network data is a first reading with known gaps, which `/dev/quality` shows. Ask the owner before putting the component on the front page.
+`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". **No map is live before the launch:** the history pages hold it, and "The launch switch" above holds them. The network data is a first reading with known gaps, which `/dev/quality` shows. The front page shows it only once launched, through `src/routes/+page.server.ts`.
 
 - **The site only reads `maps/network/`,** through the `#maps` alias. Never edit it from here.
-- **A new page's map is two calls:** `pageMap(frame)` from `src/lib/map/page-map.ts` in its `+page.server.ts`, and `PickMap.svelte` to draw what that returns. The look comes with them, so a page sets none of its own. `/dev/maps` shows the component's other uses.
+- **The whole network's map** is `whole()` from `src/lib/map/whole.ts`, drawn by `src/lib/blocks/WholeMap.svelte`, on the front page and `/history`.
+- **Any other new page's map is two calls:** `pageMap(frame)` from `src/lib/map/page-map.ts` in its `+page.server.ts`, and `PickMap.svelte` to draw what that returns. The look comes with them, so a page sets none of its own. `/dev/maps` shows the component's other uses.
 - **It draws at build time,** so the map is in the page's HTML and shows without JavaScript. Keep it so.
 - **The map file holds ids and no names.** `maps/network/data/network.geojson` is built from the records in `data/rail/`, and `data/schemas/network-map.schema.json` is its shape. A service's name, its page and its company's name come from its record, by id: `src/lib/rail/records.ts` works them out. A service with no name and no page is called by the `name` of its tracks. Never make a name up.
 - **Read the records in one place:** `src/lib/rail/built.ts` in a build, and `src/lib/rail/read-records.ts` in a test. Read the network from `src/lib/map/built.ts`, which makes it once, not from the file.
@@ -248,7 +255,7 @@ A service's page shows the old photographs taken where it ran, a town's those ta
 
 `src/lib/blocks/PageHead.svelte` writes everything a search engine or a link preview reads of a page, with the icons in `src/app.html`. It is all static. `docs/history-pages.md` gives the aim: to win searches such as "were there trams in Berkeley?", to be what an AI summary cites, and for a shared link to look good.
 
-- **A new page** puts `<PageHead>` at its top with its own `title`, without the site's name, its `description`, its `kind` and, under an index, its `trail`. The component works out the page's address, and writes the canonical link, the `og:` tags and the structured data. The sitemap lists the page by itself. **A new page also needs a line in `shares` in `src/lib/share/built.ts`,** or the build stops: two pages may not share a picture.
+- **A new page** puts `<PageHead>` at its top with its own `title`, without the site's name, its `description`, its `kind` and, in the history half, its `trail`. The component works out the page's address, and writes the canonical link, the `og:` tags and the structured data. The sitemap lists the page by itself. **A new page also needs a line in `shares` in `src/lib/share/built.ts`,** or the build stops: two pages may not share a picture.
 - **`check-heads.ts` holds every built page to all of this,** and its header lists what it asks. `vite.config.ts` runs it on every build, before the pages that are not published are taken out, so a fault stops any build. Run it alone with `node check-heads.ts build --launched` after `npm run build:launched`.
 - **A title is never cut.** A browser tab shows the page's title and then the site's name, whatever the length: a search engine cuts from the end, which is the name, and shows the site's name above the title anyway. `og:title` is the title alone. The check refuses a page's own title over 70 characters, so shorten the record's title, not the code.
 - **A description is whole sentences,** by `described()` of `src/lib/head.ts`, under about 160 characters. The check refuses one under 70, and two pages with the same one.
@@ -260,7 +267,7 @@ A service's page shows the old photographs taken where it ran, a town's those ta
     - **A trace's page is not a `QAPage` or an `FAQPage`,** though a question heads it. Google keeps `QAPage` for pages where readers send in the answers, and stopped showing FAQ results in May 2026. Do not add either.
     - **The types are checked against schema.org by the type check:** the builder's nodes are typed by `schema-dts`, which is made from the vocabulary, so `npm run check` refuses a type or a property schema.org lacks. Keep each node typed. Read Google's current page for a type before adding one: it has retired several.
 - **Every page but the front page has a share picture of its own,** 1200 by 630, which the build draws: no Chrome, and nothing committed. `src/lib/share/built.ts` lists them and `src/lib/share/card.ts` draws them with `sharp`, lettering the title from Northbrae's own outlines with `opentype.js`. Look at a few in `build/share/` after changing either.
-    - **What one shows:** the title beside the photograph picked to lead a service's, a town's or a company's page, or else its map with its lines lit; a trace's first photograph, or else its place ringed on the map; the whole network for the indexes of lines and towns; the tram where a page has none of these.
+    - **What one shows:** the title beside the photograph picked to lead a service's, a town's or a company's page, or else its map with its lines lit; a trace's first photograph, or else its place ringed on the map; the whole network for `/history` and the indexes of lines and towns; the tram where a page has none of these.
     - **A photograph under a license has its credit and the license's name on the picture,** which the license asks for wherever the photograph is shown. Keep it.
     - **The build fetches each photograph from `photos.eastbaytrams.org`,** three tries and then it stops, and keeps it in `node_modules/.cache/share-photographs/`. So a build needs the network, in CI too.
     - **Northbrae must have every letter of a title:** the build stops at one it lacks.

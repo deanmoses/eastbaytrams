@@ -118,7 +118,10 @@ it, under "Service pages".
     kind="article"
     title={service.heading}
     {description}
-    trail={[{ name: 'The tram and train lines', path: resolve('/services') }]}
+    trail={[
+        { name: 'East Bay Historic Rail Network', path: resolve('/history') },
+        { name: 'Tram and train lines', path: resolve('/services') },
+    ]}
     photo={data.photos[0]}
 />
 
@@ -130,7 +133,10 @@ it, under "Service pages".
     <PageTitle
         title={service.heading}
         under={years}
-        above={{ href: resolve('/services'), text: 'The tram and train lines' }}
+        above={[
+            { href: resolve('/history'), text: 'East Bay Historic Rail Network' },
+            { href: resolve('/services'), text: 'Tram and train lines' },
+        ]}
     >
         <p class="lead">
             {#if service.stub}Rails lay here{:else}{opening} was a {train ? 'train' : 'tram'}

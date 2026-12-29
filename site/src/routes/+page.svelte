@@ -6,9 +6,14 @@ The front page, the campaign's front door: the hero poster and three short secti
     import { resolve } from '$app/paths';
     import Hero from '#lib/blocks/Hero.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
+    import StreetForm from '#lib/blocks/StreetForm.svelte';
+    import WholeMap from '#lib/blocks/WholeMap.svelte';
     import { launched } from '#lib/launch.ts';
     // The widths the build writes the picture at, in px. The file itself is 1536 wide.
     import tramOnStreet from '#lib/pictures/tram-on-street.webp?w=1536;1152;768;540&enhanced';
+    import type { PageProps } from './$types';
+
+    let { data }: PageProps = $props();
 </script>
 
 <PageHead
@@ -63,6 +68,17 @@ The front page, the campaign's front door: the hero poster and three short secti
         {#if launched}<p class="more"><a href={resolve('/tram')}>Meet the tram</a></p>{/if}
     </section>
 
+    <!-- Held back until the launch, as the search it leads to is. -->
+    {#if data.old}
+        <section class="old">
+            <h2>The East&nbsp;Bay Historic&nbsp;Rail&nbsp;Network</h2>
+            <WholeMap map={data.old.map} />
+            <p><small>{data.old.credit}</small></p>
+            <h3>Were there trams near&nbsp;you?</h3>
+            <StreetForm places={data.old.places} />
+        </section>
+    {/if}
+
     <section>
         <h2>More is coming</h2>
         <p>Stay tuned. This campaign is just beginning.</p>
@@ -84,6 +100,17 @@ The front page, the campaign's front door: the hero poster and three short secti
 
     .more {
         margin-top: var(--space-m);
+    }
+
+    /* The map runs wider than the text round it. */
+    .old {
+        max-width: var(--measure-wide);
+    }
+
+    .old > h2,
+    .old > h3 {
+        max-width: var(--measure);
+        margin-inline: auto;
     }
 
     .points b {

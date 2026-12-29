@@ -290,12 +290,16 @@ the place's streets are fetched as a file, and what is typed goes nowhere. docs/
 
 <PageHead
     kind="tool"
+    trail={[{ name: 'East Bay Historic Rail Network', path: resolve('/history') }]}
     title="Were there trams on your street?"
     description="Give an East Bay street and a house number or a cross street, and see which historic tram and train lines ran within a ten-minute walk, on a map."
 />
 
 <main>
-    <PageTitle title="Were there trams near you?" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
+    <PageTitle
+        title="Were there trams near you?"
+        above={[{ href: resolve('/history'), text: 'East Bay Historic Rail Network' }]}
+    >
         <p>See which of the East Bay’s historic tram and train lines ran within a ten-minute walk of you.</p>
     </PageTitle>
 

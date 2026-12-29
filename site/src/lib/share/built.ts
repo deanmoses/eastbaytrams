@@ -57,13 +57,14 @@ export const shares: Share[] = [
     ...SECTIONS.map((section) =>
         share(
             section.route,
-            section.name,
+            section.title,
             undefined,
-            section.route === '/services' || section.route === '/towns' ? whole : undefined,
+            ['/history', '/services', '/towns'].includes(section.route) ? whole : undefined,
             '',
         ),
     ),
     share('/tram', 'A new kind of tram', undefined, undefined, ''),
+    share('/reuse', 'Reuse and privacy', undefined, undefined, ''),
     ...services.map((page) =>
         share(
             `/services/${page.slug}`,

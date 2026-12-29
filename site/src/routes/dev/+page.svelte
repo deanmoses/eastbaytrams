@@ -89,7 +89,7 @@ development page itself: no build publishes it.
 </svelte:head>
 
 <main>
-    <PageTitle title="Development pages" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
+    <PageTitle title="Development pages" above={[{ href: resolve('/'), text: 'East Bay Trams' }]}>
         <p>
             The owner’s tools, which no build publishes, and the history pages, which stay off the live site until its
             launch.

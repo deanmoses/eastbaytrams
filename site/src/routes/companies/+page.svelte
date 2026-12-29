@@ -22,6 +22,7 @@ pages".
 </script>
 
 <PageHead
+    trail={[{ name: 'East Bay Historic Rail Network', path: resolve('/history') }]}
     kind="collection"
     items={data.companies.map((company) => ({
         name: company.name,
@@ -35,7 +36,7 @@ pages".
 />
 
 <main>
-    <PageTitle title="The companies" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
+    <PageTitle title="The companies" above={[{ href: resolve('/history'), text: 'East Bay Historic Rail Network' }]}>
         <p>Several companies owned and operated trams and trains in the historic East Bay rail network.</p>
     </PageTitle>
 

@@ -26,7 +26,7 @@ A Svelte component that draws the old network from the records of it. It is not 
 - **It draws SVG.** Pages are built ahead of time, so the finished map is in the HTML and shows without JavaScript.
 - **Lettering is text in the Northbrae web font,** not outlines. An SVG inside a page can use the page's fonts, so the step that turns letters into outlines is not needed. A picture that must stand alone as a file, such as a link preview, is made by taking a picture of the page.
 - **The same component draws in the browser** for the features that need it, such as street lookup and the year slider.
-- **The whole network with nothing lit up** goes on an existing page, such as the front page or the Key System's page.
+- **The whole network with nothing lit up** is on the front page and on `/history`, the front door of the history pages.
 
 ### Service pages
 

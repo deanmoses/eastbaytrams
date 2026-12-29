@@ -18,6 +18,7 @@ town, each by the question its page answers. docs/history-pages.md plans it, und
 </script>
 
 <PageHead
+    trail={[{ name: 'East Bay Historic Rail Network', path: resolve('/history') }]}
     kind="collection"
     items={data.traces.map((trace) => ({ name: trace.title, path: resolve('/traces/[slug]', { slug: trace.slug }) }))}
     title="What the East Bay’s trams left behind"
@@ -26,7 +27,10 @@ town, each by the question its page answers. docs/history-pages.md plans it, und
 />
 
 <main>
-    <PageTitle title="Traces of the trams" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
+    <PageTitle
+        title="Traces of the trams"
+        above={[{ href: resolve('/history'), text: 'East Bay Historic Rail Network' }]}
+    >
         <p>The trams are gone. What they built is still here, and you can walk to it.</p>
     </PageTitle>
 

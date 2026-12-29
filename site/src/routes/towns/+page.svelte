@@ -21,6 +21,7 @@ The index of the town pages: the map of the whole old network, and a row for eac
 </script>
 
 <PageHead
+    trail={[{ name: 'East Bay Historic Rail Network', path: resolve('/history') }]}
     kind="collection"
     items={data.towns.map((town) => ({ name: town.name, path: resolve('/towns/[slug]', { slug: town.slug }) }))}
     title="The East Bay’s tram towns"
@@ -30,7 +31,7 @@ The index of the town pages: the map of the whole old network, and a row for eac
 />
 
 <main>
-    <PageTitle title="The tram towns" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
+    <PageTitle title="The tram towns" above={[{ href: resolve('/history'), text: 'East Bay Historic Rail Network' }]}>
         <p>
             Trams ran in {data.towns.length} towns of the East Bay, from {data.towns[0]?.name} to {data.towns.at(-1)
                 ?.name}.

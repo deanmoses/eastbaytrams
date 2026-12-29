@@ -83,14 +83,23 @@ on it comes from data, and a section with no data is left off. docs/history-page
 <PageHead
     kind="article"
     title={company.title}
-    trail={[{ name: 'The companies', path: resolve('/companies') }]}
+    trail={[
+        { name: 'East Bay Historic Rail Network', path: resolve('/history') },
+        { name: 'Tram companies', path: resolve('/companies') },
+    ]}
     about={{ kind: 'company', name: company.name }}
     photo={data.photos[0]}
     description={described([...company.summary.split(/(?<=\.) /v), 'The map, the lines, the towns and the dates.'])}
 />
 
 <main>
-    <PageTitle title={company.title} above={{ href: resolve('/companies'), text: 'The companies' }}>
+    <PageTitle
+        title={company.title}
+        above={[
+            { href: resolve('/history'), text: 'East Bay Historic Rail Network' },
+            { href: resolve('/companies'), text: 'Tram companies' },
+        ]}
+    >
         <p>{company.summary}</p>
         <Facts {facts} />
     </PageTitle>

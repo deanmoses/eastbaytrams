@@ -28,7 +28,7 @@ tag itself, and src/routes/sitemap.xml/+server.ts must leave it out.
          * (`collection`), a tool, the front page (`home`), or a plain page.
          */
         kind?: Described['kind'];
-        /** The pages above it, from the one under the front page down. An index has none. */
+        /** The pages above it, from the one under the front page down: in the history half, `/history` first. */
         trail?: Crumb[];
         /** What the page is about, where its structured data can say. */
         about?: About | undefined;

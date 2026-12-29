@@ -23,7 +23,7 @@ What is said of Coventry's rests on docs/research/comparables.md, which gives th
 />
 
 <main>
-    <PageTitle title="A new kind of tram" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
+    <PageTitle title="A new kind of tram" above={[{ href: resolve('/'), text: 'Bring trams back to the East Bay' }]}>
         <p class="line">Small enough for Solano. Frequent enough to forget the timetable.</p>
     </PageTitle>
 

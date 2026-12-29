@@ -1,18 +1,12 @@
-// The sections of the site: what the header and the footer link to, and which of them a page is in.
+// The sections of the history half of the site, which the header's menu links to. The front page and the
+// tram's page are the other half, the campaign.
 
-/** Each section's index page, its name in the footer, and its shorter name in the header where it is there. */
+/** Each section's index page, its name in the menu, and its title on its share picture. */
 export const SECTIONS = [
-    { route: '/towns', name: 'The tram towns', short: 'Towns' },
-    { route: '/services', name: 'The tram and train lines', short: 'Lines' },
-    { route: '/companies', name: 'The companies', short: undefined },
-    { route: '/traces', name: 'Traces of the trams', short: 'Traces' },
-    { route: '/near', name: 'Were there trams near you?', short: 'Near you' },
+    { route: '/history', name: 'Map of the network', title: 'The East Bay Historic Rail Network' },
+    { route: '/near', name: 'Trams near you', title: 'Were there trams near you?' },
+    { route: '/services', name: 'Tram and train lines', title: 'The tram and train lines' },
+    { route: '/towns', name: 'Tram towns', title: 'The tram towns' },
+    { route: '/traces', name: 'Traces of the trams', title: 'Traces of the trams' },
+    { route: '/companies', name: 'Tram companies', title: 'The companies' },
 ] as const;
-
-type Section = (typeof SECTIONS)[number]['route'];
-
-/** The section a page is in, from its route. */
-export function sectionOf(route: string | null): Section | undefined {
-    return SECTIONS.find((section) => route === section.route || route?.startsWith(`${section.route}/`) === true)
-        ?.route;
-}
