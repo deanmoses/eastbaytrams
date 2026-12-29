@@ -27,6 +27,8 @@
 --   select distinct service from legs where track = 'ot-telegraph'
 -- Photographs taken on a track's street, oldest first:
 --   select id, date, place, sure from photos where list_contains(tracks, 'ot-telegraph-ave') order by date
+-- Photographs no page can show, for want of a copy:
+--   select id, file from photos where not has_copy
 -- Photographs by the work they were printed in:
 --   select printed_in, count(*) from photos where printed_in is not null group by all order by 2 desc
 -- Each town's first and last tram, and the tracks that name it:
@@ -53,6 +55,10 @@ create view raw.companies as
 select filename, json as record from read_json_objects('data/rail/companies/*.json', filename = true);
 create view raw.photos as
 select filename, json as record from read_json_objects('data/rail/photos/*.json', filename = true);
+-- What photos/publish.py stored of each photograph, which is one file and no record: a row for each id in it.
+create view raw.photo_images as
+select id, json_extract(json, '$."' || id || '"') as record
+from (select json, unnest(json_keys(json)) as id from read_json_objects('photos/images.json'));
 create view raw.services as
 select filename, json as record from read_json_objects('data/rail/services/*.json', filename = true);
 create view raw.towns as
@@ -206,7 +212,7 @@ select
 from raw.traces;
 
 -- A photograph's `date` is plain, and `when` is `by`, `after` or `about` where it is not outright. `printed_in` is a
--- source's id. Whether it has a copy for the web is not here: photos/images.json, which is no record, holds that.
+-- source's id.
 create view staging.photos as
 select
     record->>'$.id' as id, record->>'$.title' as title, record->>'$.shows' as shows, record->>'$.kind' as kind,
@@ -214,7 +220,7 @@ select
     record->>'$."printed in".source' as printed_in, try_cast(record->>'$."printed in".issued' as date) as printed_issued,
     record->>'$."printed in".locator' as printed_locator, record->>'$.page' as page, record->>'$.file' as file,
     coalesce((record->>'$."whole page"')::boolean, false) as is_whole_page,
-    (record->>'$.crop[*]')::double[] as crop, (record->>'$.turn')::integer as turn,
+    case when (record->'$.crop') is not null then (record->>'$.crop[*]')::double[] end as crop, (record->>'$.turn')::integer as turn,
     record->>'$.quality' as quality, record->>'$.holder' as holder, record->>'$.maker' as maker,
     record->>'$.date' as date, record->>'$.when' as "when", record->>'$."date from"' as date_from,
     record->>'$.rights.reason' as rights, record->>'$.rights.evidence' as rights_evidence,
@@ -228,6 +234,15 @@ select
     coalesce(record->>'$.tracks[*]', []) as tracks, coalesce(record->>'$.services[*]', []) as services,
     coalesce(record->>'$.traces[*]', []) as traces, coalesce(record->>'$.companies[*]', []) as companies
 from raw.photos;
+
+-- What photos/publish.py stored of a photograph. One with no `path` has no copy for the web, and is on no page.
+create view staging.photo_images as
+select
+    id as photo, (record->>'$.original[0]')::integer as original_width,
+    (record->>'$.original[1]')::integer as original_height, record->>'$.path' as path,
+    (record->>'$.widths[*]')::integer[] as widths, (record->>'$.pixels[0]')::integer as width,
+    (record->>'$.pixels[1]')::integer as height
+from raw.photo_images;
 
 -- Each kind of car in view in a photograph. A photograph of an empty street has `has_cars` and no row here.
 create view staging.photo_cars as
@@ -255,7 +270,10 @@ from (
 
 create view sources as from staging.sources;
 create view companies as from staging.companies;
-create view photos as from staging.photos;
+-- `has_copy` is whether a page can show it, with the size of the picture its copies are cut from.
+create view photos as
+select p.*, i.path is not null as has_copy, i.width, i.height, i.original_width, i.original_height
+from staging.photos p left join staging.photo_images i on i.photo = p.id;
 create view photo_cars as from staging.photo_cars;
 create view towns as from staging.towns;
 create view town_sources as from staging.town_sources;

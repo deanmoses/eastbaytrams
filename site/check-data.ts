@@ -161,6 +161,8 @@ for (const [kind, all] of [
         if (isRecord(rights)) {
             const needed = NEEDED_BY_REASON.get(String(rights['reason'])) ?? ['evidence'];
             for (const field of needed) {
+                // A work given to the public domain by its license asks for no credit.
+                if (field === 'credit' && rights['license'] === 'CC0 1.0') continue;
                 if (rights[field] === undefined) {
                     problems.push(`${kind} ${id}: rights of "${String(rights['reason'])}" need \`${field}\``);
                 }

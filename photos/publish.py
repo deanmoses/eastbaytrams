@@ -171,7 +171,8 @@ def main() -> None:
         kept += 1
         stored = images.setdefault(photo["id"], {})
         if "original" not in stored:
-            stored["original"] = list(Image.open(io.BytesIO(data)).size)
+            # Turned as the camera says, as the copies are, so that a `crop` reads on a file of this size.
+            stored["original"] = list(ImageOps.exif_transpose(Image.open(io.BytesIO(data))).size)
         # A scan of a whole printed page is not shown until someone has said where on the page the picture is.
         crop = photo.get("crop")
         if photo.get("whole page") and not crop:

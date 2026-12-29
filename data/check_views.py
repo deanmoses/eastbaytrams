@@ -58,6 +58,8 @@ def made_up(schema: dict, file: str, form: int) -> object:
         return True
     if schema.get("type") == "number":
         return 1.5
+    if schema.get("type") == "integer":
+        return 2
     if schema.get("type") == "string":
         return "2026-12-28" if "[0-9]{4}-[0-9]{2}-[0-9]{2}" in schema.get("pattern", "") else "words"
     sys.exit(f"check_views.py cannot make up a value for this part of {file}: {json.dumps(schema)[:200]}")
@@ -98,6 +100,12 @@ def against_schemas() -> list[str]:
             for form in range(2):
                 record = made_up(schema, file, form)
                 (Path(folder) / where / f"{form}.json").write_text(json.dumps(record))
+        # The one file the views read that is no record: what photos/publish.py stored, by a photograph's id.
+        stored = json.loads((HERE / "schemas" / "photo-images.schema.json").read_text())["additionalProperties"]
+        (Path(folder) / "photos").mkdir()
+        (Path(folder) / "photos" / "images.json").write_text(
+            json.dumps({"made-up": made_up(stored, "photo-images.schema.json", 0)})
+        )
         db = views(Path(folder))
         faults = []
         listed = db.execute("select schema_name, view_name, sql from duckdb_views() where not internal").fetchall()
@@ -138,6 +146,9 @@ def against_records() -> list[str]:
         "select count(*) from sources": len(list(HERE.glob("evidence/sources/*.json"))),
         "select count(*) from companies": len(list(HERE.glob("rail/companies/*.json"))),
         "select count(*) from photos": len(list(HERE.glob("rail/photos/*.json"))),
+        "select count(*) from photos where has_copy": sum(
+            "path" in image for image in json.loads((HERE / "../photos/images.json").read_text()).values()
+        ),
         "select count(*) from services": len(list(HERE.glob("rail/services/*.json"))),
         "select count(*) from towns": len(list(HERE.glob("rail/towns/*.json"))),
         "select count(*) from tracks": len(tracks),
