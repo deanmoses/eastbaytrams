@@ -1,6 +1,6 @@
 # Bay Area history
 
-Research on the East Bay's old tram and ferry systems.
+Research on the East Bay's historic tram and ferry systems.
 
 ## The University & Ferries line
 
@@ -14,7 +14,7 @@ All of this section rests on one web page. Find a second source before building 
 
 ## The network and its towns
 
-The old network was several companies' lines, most of them later joined in the Key System, plus Southern Pacific's electric trains. Town by town, what is left to see is in `tram-towns.md`.
+The historic network was several companies' lines, most of them later joined in the Key System, plus Southern Pacific's electric trains. Town by town, what is left to see is in `tram-towns.md`.
 
 - **Extent.** Francis "Borax" Smith's network of lines "eventually stretched from Richmond to San Leandro". Source: [KQED](https://www.kqed.org/news/12073762/the-rise-and-fall-of-bay-area-streetcar-transit-system).
 - **Hayward.** The line through San Leandro reached Hayward from 1892 until 10 March 1935. Source: [Hayward Area Historical Society](https://www.haywardareahistory.org/history-of-the-electric-railway).

@@ -1,4 +1,4 @@
-"""Stores the old photographs in R2 and makes the copies the site shows.
+"""Stores the historic photographs in R2 and makes the copies the site shows.
 
 For each photograph in data/rail/photos/ this fetches the picture as its holder serves it, keeps it in the private
 bucket, cuts and sizes copies for the web, puts those in the public bucket, and writes where they are into

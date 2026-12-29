@@ -1,4 +1,4 @@
-// The two old photographs of the page: a tram beside a billboard for house lots, and trams over a valley with no houses.
+// The two historic photographs of the page: a tram beside a billboard for house lots, and trams over a valley with no houses.
 import { photograph } from '#lib/photos/built.ts';
 import type { PageServerLoad } from './$types';
 

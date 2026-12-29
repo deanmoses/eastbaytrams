@@ -19,7 +19,7 @@ export const load: PageServerLoad = ({ params }) => {
             outside: page.name,
             alt: `The historic tram and train lines of ${page.name}, lit up on a map of the lines around them.`,
         }),
-        /** The old photographs taken in the town. */
+        /** The historic photographs taken in the town. */
         photos: photographsIn(page.name),
         /** The companies that ran in the town, each with its page's address, the one with the most services first. */
         companies: companies

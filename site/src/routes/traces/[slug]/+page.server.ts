@@ -38,7 +38,7 @@ export const load: PageServerLoad = ({ params }) => {
                   ),
         /** The address of the page of the town it is in. */
         town: slugs[page.town],
-        /** The old photographs of its place. */
+        /** The historic photographs of its place. */
         photos: photographsAt(page.id, page.photo),
     };
 };

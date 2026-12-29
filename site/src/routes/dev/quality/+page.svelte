@@ -1,6 +1,6 @@
 <!--
 @component
-The known weak spots of the old network's data: what is a guess, what is missing, what has no day, what a source
+The known weak spots of the historic network's data: what is a guess, what is missing, what has no day, what a source
 disputes or nobody read, and the faults that are known and let stand. All of it is worked out from the records as the
 page is built, so none of it is written here. A development page: the build leaves it out.
 -->

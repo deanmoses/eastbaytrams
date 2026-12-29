@@ -1,5 +1,5 @@
 {
-  "about": "The bus operators whose routes build.py matches to the old lines, written by hand. fetch.py downloads each one's GTFS feed. 'page' is the operator's own page that offers the feed. The feed's address is either 'url', or read off the page each time with the pattern 'link', where the link carries a key that must not be written into the repo. 'terms', 'license', 'credit' and 'disclaimer' record what the operator asks of anyone who uses the data. 'school' is the range of route numbers the operator keeps for school routes, if it has one.",
+  "about": "The bus operators whose routes build.py matches to the historic lines, written by hand. fetch.py downloads each one's GTFS feed. 'page' is the operator's own page that offers the feed. The feed's address is either 'url', or read off the page each time with the pattern 'link', where the link carries a key that must not be written into the repo. 'terms', 'license', 'credit' and 'disclaimer' record what the operator asks of anyone who uses the data. 'school' is the range of route numbers the operator keeps for school routes, if it has one.",
   "operators": [
     {
       "key": "ac-transit",

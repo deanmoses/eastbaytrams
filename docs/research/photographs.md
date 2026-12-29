@@ -1,6 +1,6 @@
-# Old photographs
+# Historic photographs
 
-Which old photographs of the trams and trains the campaign may publish, where they were looked for and what was not found. The owner decided on 27 December 2026 to use photographs in the public domain, and photographs under a free license with the credit it asks for, and to record why each one may be used. Each photograph has a record in `data/rail/photos/`, whose fields `data/schemas/photo.schema.json` describes. This file is the search behind that list.
+Which historic photographs of the trams and trains the campaign may publish, where they were looked for and what was not found. The owner decided on 27 December 2026 to use photographs in the public domain, and photographs under a free license with the credit it asks for, and to record why each one may be used. Each photograph has a record in `data/rail/photos/`, whose fields `data/schemas/photo.schema.json` describes. This file is the search behind that list.
 
 The survey was made on 27 December 2026 by seven searches, one for each group of sources below. Each search looked at every picture it kept.
 

@@ -1,6 +1,6 @@
 <!--
 @component
-The tram drawn to one scale with a bus of today and a streetcar of the old network, each beside the same person. A
+The tram drawn to one scale with a bus of today and a streetcar of the historic network, each beside the same person. A
 drawing's units are the tram drawings' own: 30 to a foot, with the ground at y=600.
 
 The lengths are published ones: the tram's in docs/research/comparables.md; the bus's 40 feet by AC Transit
@@ -66,7 +66,7 @@ gives no height, so the streetcar's is estimated.
             </svg>
         </li>
         <li>
-            <h3>An old East Bay streetcar <span>49 feet</span></h3>
+            <h3>A historic East Bay streetcar <span>49 feet</span></h3>
             <svg viewBox="0 240 1620 365" role="img" aria-label="A streetcar of 1911 from the side, longer than both.">
                 {@render person()}
                 <g transform="translate({FRONT} 0)">

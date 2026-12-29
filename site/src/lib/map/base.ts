@@ -16,7 +16,7 @@ const main = streets.filter((street) => street.class !== 'minor');
 /** Whether a landmark is a town's middle, which a town's name stands for on a map that shows many towns. */
 const central = (place: Landmark): boolean => place.kind === 'point' && place.name.startsWith('Downtown ');
 
-/** What a map of this frame draws under the old lines. */
+/** What a map of this frame draws under the historic lines. */
 export function baseFor(frame: Frame): Base;
 export function baseFor(frame: Frame | undefined): Base | undefined;
 export function baseFor(frame: Frame | undefined): Base | undefined {

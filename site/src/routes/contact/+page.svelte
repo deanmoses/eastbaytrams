@@ -14,7 +14,7 @@ src/lib/site.ts, and each is a role, never a person.
 
 <PageHead
     title="Get in touch"
-    description="Tell us you want trams back, ask a question for a story, or add to our history of the old rail network. Here is where to write."
+    description="Tell us you want trams back, ask a question for a story, or add to our history of the East Bay’s trams and trains. Here is where to write."
 />
 
 <main>
@@ -41,7 +41,7 @@ src/lib/site.ts, and each is a role, never a person.
             and company records, and it has gaps and errors. Notice a line is missing or a date is wrong? Have
             photographs to share?
         </p>
-        <p class="address"><a href={letter(MAIL.history, 'The old lines')}>{MAIL.history}</a></p>
+        <p class="address"><a href={letter(MAIL.history, 'The historic lines')}>{MAIL.history}</a></p>
     </section>
 
     <section>

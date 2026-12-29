@@ -1,6 +1,6 @@
 # Lines and streets the map data lacks
 
-What sources say about lines of the old network that the records in `data/rail/` do not hold, and about the streets of lines it holds only in part. Written for a session with no browser, to draw from. Started on 27 December 2026. `open-questions.md` says where each search was made and what is still not known.
+What sources say about lines of the historic network that the records in `data/rail/` do not hold, and about the streets of lines it holds only in part. Written for a session with no browser, to draw from. Started on 27 December 2026. `open-questions.md` says where each search was made and what is still not known.
 
 ## How to read this file
 

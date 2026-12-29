@@ -1,6 +1,6 @@
 # The old shoreline
 
-The shore of San Francisco Bay as it was when the trams ran, as data: the water, the ferry piers and the track on them. It is for the maps of the old network in `maps/network/`, which still draw today's shore. Wiring it into that build is a later change, not done here.
+The shore of San Francisco Bay as it was when the trams ran, as data: the water, the ferry piers and the track on them. It is for the maps of the historic network in `maps/network/`, which still draw today's shore. Wiring it into that build is a later change, not done here.
 
 There are two dates:
 

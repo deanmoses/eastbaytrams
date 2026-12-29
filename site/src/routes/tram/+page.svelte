@@ -86,7 +86,7 @@ What is said of Coventry's rests on docs/research/comparables.md, which gives th
             Coventry, England, set out with the University of Warwick to develop a tram that is smaller, lighter and
             cheaper to build a line for. Our tram is modeled on it.
         </p>
-        <!-- The photograph's files are where photos/CLAUDE.md says, with no record in data/: it is not of the old network. -->
+        <!-- The photograph's files are where photos/CLAUDE.md says, with no record in data/: it is not of the historic network. -->
         <figure>
             <img
                 src="{PROTOTYPE}-480.webp"

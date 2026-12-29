@@ -1,6 +1,6 @@
 <!--
 @component
-A page's old photographs, as a section of it that runs wider than the text, and nothing where there are none. One is
+A page's historic photographs, as a section of it that runs wider than the text, and nothing where there are none. One is
 shown large with its caption, and under it is a row of small squares, one for each. A click on a
 square puts that photograph in the large one's place. The first few squares are shown, and the last of their row is
 "more", which brings the rest and then, as "Show fewer" after the last of them, takes them away again. The large picture is a link to its widest copy, and with scripts off so is each square.

@@ -1,12 +1,12 @@
 # Traces
 
-Things the old trams and trains left that a resident can still walk to and see, town by town, with the sources behind each. The website gives each one a page headed by a question a neighbor might ask. This file is the research behind those pages: the records in `data/rail/traces/` hold what the pages say.
+Things the historic trams and trains left that a resident can still walk to and see, town by town, with the sources behind each. The website gives each one a page headed by a question a neighbor might ask. This file is the research behind those pages: the records in `data/rail/traces/` hold what the pages say.
 
 The owner decided on 28 December 2026 what a trace is:
 
 - **Something is left to see,** or a concept survives: a street's or a building's name, or a local expression, that comes from the trams.
 - **Hearsay is welcome,** labeled as hearsay, with who says it. It may be among the most interesting.
-- **Not a trace:** anything kept in a museum, such as a preserved car; anything of which nothing is left; a tour or a business built around the old system.
+- **Not a trace:** anything kept in a museum, such as a preserved car; anything of which nothing is left; a tour or a business built around the historic system.
 
 A candidate here has not been judged. Once one is judged, its record in `data/rail/traces/` says so, published or rejected with the reason, and `data/CLAUDE.md` says how.
 
@@ -816,7 +816,7 @@ Nothing left to see was found. Three things are worth a walk to check.
     - [Wikipedia, C (AC Transit)](<https://en.wikipedia.org/wiki/C_(AC_Transit)>): "The Key System adopted letter designations for its transbay routes at this time, with the Piedmont Line designated as route C." It speaks of the C bus in the past tense: check which letters AC Transit runs today before a page says so.
     - Wikipedia, Westbrae: "AC Transit operates a Transbay express bus line along Key Route designated G, and also an H line to this day; the designations are inherited from the Key System lines."
     - The 1963 article under the Northbrae Tunnel has the F bus running through the tunnel the trains had used: AC Transit "has been able to cut three to four minutes from the schedule" of "the "F" transbay bus service."
-    - The journalism school's article under the car barn, in Oakland: "Line 51 corresponds to the first bus route run by the Key system-tagged 51 because 1 through 50 were reserved for streetcars. Line 15 runs much of the Key System's Number 15 streetcar route." Undated, and the lines have been renumbered since: hearsay until checked against today's map. `maps/buses/` holds which of today's buses run along each old line.
+    - The journalism school's article under the car barn, in Oakland: "Line 51 corresponds to the first bus route run by the Key system-tagged 51 because 1 through 50 were reserved for streetcars. Line 15 runs much of the Key System's Number 15 streetcar route." Undated, and the lines have been renumbered since: hearsay until checked against today's map. `maps/buses/` holds which of today's buses run along each historic line.
 
 ### Stairs and paths looked up, with nothing found
 

@@ -1,4 +1,4 @@
-// The arithmetic of the network map: turning the old network, as network.ts makes it from the built map file, into
+// The arithmetic of the network map: turning the historic network, as network.ts makes it from the built map file, into
 // what NetworkMap.svelte draws. It has no part in tracing streets, which maps/network/build.py does. Nothing here
 // touches the page, so it runs the same at build time and in the browser.
 

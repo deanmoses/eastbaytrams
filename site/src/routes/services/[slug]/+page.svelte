@@ -1,6 +1,6 @@
 <!--
 @component
-The page of one old service, a tram or a train: where it ran, lit up on the map of the whole network, the
+The page of one historic service, a tram or a train: where it ran, lit up on the map of the whole network, the
 streets it used, its story, the buses on those streets now, the services it met and its sources. Everything on it comes from data, and a
 section with no data is left off. docs/history-pages.md plans
 it, under "Service pages".
@@ -246,16 +246,16 @@ it, under "Service pages".
                             <b>{bus.operator} {bus.route}</b>{bus.name === '' || bus.name === bus.route
                                 ? ''
                                 : `, ${bus.name}`}. It runs along {along(bus)}:
-                            {percent(bus.share)} of the old {thing}.
+                            {percent(bus.share)} of the historic {thing}.
                         </li>
                     {/each}
                 </ul>
                 {#if service.covered < 0.995}
                     <p>
-                        An all-day bus runs along {percent(service.covered)} of the old {thing}. The rest has none.
+                        An all-day bus runs along {percent(service.covered)} of the historic {thing}. The rest has none.
                     </p>
                 {:else}
-                    <p>An all-day bus runs along the whole of the old {thing}.</p>
+                    <p>An all-day bus runs along the whole of the historic {thing}.</p>
                 {/if}
             {:else}
                 <p>No all-day bus follows these streets today.</p>

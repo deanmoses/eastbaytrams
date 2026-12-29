@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "town.schema.json",
     "title": "Town",
-    "description": "A town the old network ran in, as it stands today: a city, or a place that belongs to no city. Every town the Census Bureau's file of places gives limits for and that holds track has one record, and maps/network/fetch.py fetches the limits of each from that file, into maps/network/data/towns.json. The services that ran in a town, its streets and its length of track are worked out from the built map, and are not repeated here.",
+    "description": "A town the historic network ran in, as it stands today: a city, or a place that belongs to no city. Every town the Census Bureau's file of places gives limits for and that holds track has one record, and maps/network/fetch.py fetches the limits of each from that file, into maps/network/data/towns.json. The services that ran in a town, its streets and its length of track are worked out from the built map, and are not repeated here.",
     "type": "object",
     "properties": {
         "id": {

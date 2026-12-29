@@ -112,7 +112,7 @@ test("Berkeley's 2500 block of Hillegass Avenue starts at Dwight Way", () => {
     assert.ok(south && south.at[1] < found.at[1] && metres(south.at, found.at) > 300);
 });
 
-test('a corner the old lines met at is on those lines', () => {
+test('a corner the historic lines met at is on those lines', () => {
     const records = readRecords();
     const read = networkOf(readMap(), records.services);
     const called = allCalled(records);

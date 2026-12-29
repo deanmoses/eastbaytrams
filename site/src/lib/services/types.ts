@@ -11,10 +11,10 @@ export type { Source, Sources } from '../sources/sources.ts';
 /** How often a bus route runs, as `maps/buses/CLAUDE.md` works it out. */
 type Runs = 'all-day' | 'rush-hour' | 'school' | 'weekend' | 'overnight';
 
-/** One street of an old service that a bus runs along. */
+/** One street of a historic service that a bus runs along. */
 export interface SharedStretch {
     street: string;
-    /** The cross streets, in the order the old service is drawn. Either is null where none was found near. */
+    /** The cross streets, in the order the historic service is drawn. Either is null where none was found near. */
     from: string | null;
     to: string | null;
     metres: number;

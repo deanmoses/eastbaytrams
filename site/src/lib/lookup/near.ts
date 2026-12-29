@@ -1,5 +1,5 @@
-// Street lookup's measuring: which old services ran near a place, and how far off. docs/history-pages.md plans the
-// feature, under "Street lookup". It reads the old network and what each service is called, and runs in the browser.
+// Street lookup's measuring: which historic services ran near a place, and how far off. docs/history-pages.md plans the
+// feature, under "Street lookup". It reads the historic network and what each service is called, and runs in the browser.
 import { bestBasis, isStretch } from '../map/drawing.ts';
 import type { Basis, Kind, Network, Point } from '../map/types.ts';
 import type { Called } from '../rail/records.ts';
@@ -11,7 +11,7 @@ const M_SQUASH = Math.cos((37.8 * Math.PI) / 180);
 /** How far a visitor is taken to walk to a service, in metres: about ten minutes. */
 export const WALK = 800;
 
-/** An old service and how near it came to a place. */
+/** A historic service and how near it came to a place. */
 export interface Near {
     /** The service's permanent id, such as `key-6` or `key-berkeley`. */
     id: string;

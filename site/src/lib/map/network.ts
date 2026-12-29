@@ -1,4 +1,4 @@
-// Makes the old network as the site holds it from the built map file, maps/network/data/network.geojson. The file
+// Makes the historic network as the site holds it from the built map file, maps/network/data/network.geojson. The file
 // says what type of service rode each track and whose it was, and holds no kind: the kind, which says how a stretch
 // is drawn, is worked out here. It reads no file itself: built.ts hands it the file, and a test does the same from
 // disk.

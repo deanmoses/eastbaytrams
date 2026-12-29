@@ -2,7 +2,7 @@
 @component
 Today's streets and landmarks from maps/base/, drawn plainly and at full strength to check the data by eye: which
 streets are classed as freeway, major or minor, and where each landmark is. The site's maps draw the same data faintly
-under the old lines. A development page: the build leaves it out.
+under the historic lines. A development page: the build leaves it out.
 -->
 <script lang="ts">
     import type { PageProps } from './$types';

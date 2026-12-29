@@ -19,7 +19,7 @@ export const load: PageServerLoad = ({ params }) => {
             strong: new Set(page.services.map((service) => service.kind)).size === 1,
             alt: `The lines of the ${page.name}, lit up on a map of the East Bay's historic tram and train lines.`,
         }),
-        /** The old photographs of the company. */
+        /** The historic photographs of the company. */
         photos: photographsBy(page),
     };
 };

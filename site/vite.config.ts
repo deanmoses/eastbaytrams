@@ -64,7 +64,7 @@ export default defineConfig({
                     'script-src': ['self', 'https://static.cloudflareinsights.com'],
                     'style-src': ['self'],
                     'style-src-attr': ['unsafe-inline'],
-                    // The old photographs come from the campaign's own store, which photos/CLAUDE.md describes.
+                    // The historic photographs come from the campaign's own store, which photos/CLAUDE.md describes.
                     'img-src': ['self', 'data:', 'https://photos.eastbaytrams.org'],
                     'font-src': ['self'],
                     'connect-src': ['self', 'https://cloudflareinsights.com'],
@@ -76,7 +76,7 @@ export default defineConfig({
     ],
     resolve: {
         // What the site reads from the rest of the repo and never writes: the map data that maps/network/ builds
-        // and commits, the buses that maps/buses/ matches to the old lines, today's streets and landmarks that maps/base/ builds, the address files that maps/addresses/ builds, the
+        // and commits, the buses that maps/buses/ matches to the historic lines, today's streets and landmarks that maps/base/ builds, the address files that maps/addresses/ builds, the
         // records under data/, and what photos/publish.py stored of each photograph.
         alias: {
             '#maps': path.resolve('../maps/network'),

@@ -1,4 +1,4 @@
-// The old photographs, read once at build time from the records in data/rail/photos/ and photos/images.json, which this
+// The historic photographs, read once at build time from the records in data/rail/photos/ and photos/images.json, which this
 // file alone reads for a build, with each page's lead from its service's record,
 // its town's record, its company's record or its trace's, and each service's kind, dates and companies from data/rail/.
 // site/CLAUDE.md says more, under "Photographs".

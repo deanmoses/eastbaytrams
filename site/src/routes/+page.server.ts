@@ -2,4 +2,4 @@
 import { whole } from '#lib/map/whole.ts';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = () => ({ old: whole('front') });
+export const load: PageServerLoad = () => ({ historic: whole('front') });

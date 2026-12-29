@@ -1,6 +1,6 @@
 # The research
 
-What has been found out about the old network, the towns and other cities' systems. The root `CLAUDE.md` says what each file covers. This file is about the two that hold the research together: the claims and the open questions. The owner agreed to both on 27 December 2026, to make a fact easy to trace to its source and to stop a session searching where another already looked.
+What has been found out about the historic network, the towns and other cities' systems. The root `CLAUDE.md` says what each file covers. This file is about the two that hold the research together: the claims and the open questions. The owner agreed to both on 27 December 2026, to make a fact easy to trace to its source and to stop a session searching where another already looked.
 
 ## Claims
 

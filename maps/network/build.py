@@ -1,4 +1,4 @@
-"""Trace the old network along today's streets and write it as geometry.
+"""Trace the historic network along today's streets and write it as geometry.
 
     python3 build.py            write data/network.geojson
     python3 build.py --check    fail if the file is not what the records make
@@ -66,7 +66,7 @@ M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, for measuring in metres anywhere in the East Bay.
 M_SQUASH = math.cos(math.radians(37.8))
 ABOUT = (
-    "Built by maps/network/build.py from the records in data/rail/: do not edit. The old network, with each "
+    "Built by maps/network/build.py from the records in data/rail/: do not edit. The historic network, with each "
     "stretch of street drawn once. data/schemas/network-map.schema.json gives its shape. A line is a stretch of "
     "one street on which the same is known from end to end: the `tracks` that lay there, each with the `evidence` "
     "its rails rest on, the dated `use` that holds there and the `services` that rode those rails. A point is where a "

@@ -18,7 +18,7 @@ Thesis: the way to drum up support is not to talk about the practicalities (like
 
 ## The end goal
 
-Our ambition is to restore something like the old tram network connecting the East Bay, including routes such as the one running down Solano Avenue shopping corridor and through the Northbrae tunnel through Gourmet Ghetto to UC Berkeley. The entire East Bay would eventually be connected by a dense tram network. For example, popping over from Berkeley’s Northbrae neighborhood to Oakland’s Temescal neighborhood for lunch should be able to be done without a second thought, just walk to the tram and hop on.
+Our ambition is to restore something like the historic tram network connecting the East Bay, including routes such as the one running down Solano Avenue shopping corridor and through the Northbrae tunnel through Gourmet Ghetto to UC Berkeley. The entire East Bay would eventually be connected by a dense tram network. For example, popping over from Berkeley’s Northbrae neighborhood to Oakland’s Temescal neighborhood for lunch should be able to be done without a second thought, just walk to the tram and hop on.
 
 ## The shape of the public campaign
 

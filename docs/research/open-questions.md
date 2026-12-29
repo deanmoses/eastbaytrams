@@ -1,6 +1,6 @@
-# Open questions about the old network
+# Open questions about the historic network
 
-What is not known or not settled about the old tram and train network, in one place, so that a session does not search again where another already looked. Started on 27 December 2026 from the notes in the old network data, the research files here and the sessions of that day. `CLAUDE.md` in this folder says how a question is written and when to change one.
+What is not known or not settled about the historic tram and train network, in one place, so that a session does not search again where another already looked. Started on 27 December 2026 from the notes in the old network data, the research files here and the sessions of that day. `CLAUDE.md` in this folder says how a question is written and when to change one.
 
 Each question says what would settle it, where it has been looked for, and what stands in the way. A question that is settled moves to "Settled" at the foot, with what settled it.
 

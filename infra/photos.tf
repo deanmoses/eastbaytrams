@@ -1,4 +1,4 @@
-# The old photographs the site shows, which data/rail/photos/ holds a record of each. They are kept out of git: the originals are large,
+# The historic photographs the site shows, which data/rail/photos/ holds a record of each. They are kept out of git: the originals are large,
 # and some are under a license that the repo's own does not cover. photos/CLAUDE.md says what goes in each bucket and
 # how.
 

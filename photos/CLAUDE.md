@@ -1,6 +1,6 @@
 # The photographs' files
 
-The old photographs that have a record in `data/rail/photos/` are stored in Cloudflare R2, not in git. The owner decided this on 27 December 2026. The originals are large, and the repo's license, which `README.md` gives, does not cover them: each photograph is in the public domain or under its own license, as its record's `rights` says. Never commit a photograph's file.
+The historic photographs that have a record in `data/rail/photos/` are stored in Cloudflare R2, not in git. The owner decided this on 27 December 2026. The originals are large, and the repo's license, which `README.md` gives, does not cover them: each photograph is in the public domain or under its own license, as its record's `rights` says. Never commit a photograph's file.
 
 ## Where they are
 

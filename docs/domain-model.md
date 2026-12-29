@@ -1,6 +1,6 @@
 # Domain model
 
-This domain model is the terminology we use to discuss the concepts involved in the old rail network and how they relate. It helps us speak precisely about the subject, and guides the project's data model.
+This domain model is the terminology we use to discuss the concepts involved in the historic rail network and how they relate. It helps us speak precisely about the subject, and guides the project's data model.
 
 ## Track
 

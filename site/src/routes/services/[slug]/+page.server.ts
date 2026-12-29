@@ -30,7 +30,7 @@ export const load: PageServerLoad = ({ params }) => {
         /** The page address of the company that ran the service. */
         companyPage: companyPageOf(companies, page.id)?.slug,
         credit,
-        /** The old photographs taken where the service ran. */
+        /** The historic photographs taken where the service ran. */
         photos: photographsOf(page.id),
     };
 };

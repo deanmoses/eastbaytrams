@@ -27,7 +27,7 @@ build publishes it.
                 {
                     href: resolve('/services'),
                     name: 'Services',
-                    shows: 'Every old service, tram or train, listed by its company, and a page for each that has one. Each has its map, streets, dates, buses of today and sources.',
+                    shows: 'Every historic service, tram or train, listed by its company, and a page for each that has one. Each has its map, streets, dates, buses of today and sources.',
                 },
                 {
                     href: resolve('/towns'),
@@ -47,7 +47,7 @@ build publishes it.
                 {
                     href: resolve('/near'),
                     name: 'Street lookup',
-                    shows: 'Were there trams near you? Give a place, a street and a house number or cross street, and see which old lines ran within a walk, with a map of the spot.',
+                    shows: 'Were there trams near you? Give a place, a street and a house number or cross street, and see which historic lines ran within a walk, with a map of the spot.',
                 },
             ],
         },

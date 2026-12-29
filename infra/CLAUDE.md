@@ -4,7 +4,7 @@ OpenTofu config for the campaign's Cloudflare account, EastBayTrams, which holds
 
 ## What it manages
 
-- The two R2 buckets of the old photographs, in `photos.tf`, and the public address of one of them, `photos.eastbaytrams.org`. Attaching that address has Cloudflare make its DNS record and certificate, so no record for it is in `eastbaytrams.tf`. `photos/CLAUDE.md` says what the buckets hold.
+- The two R2 buckets of the historic photographs, in `photos.tf`, and the public address of one of them, `photos.eastbaytrams.org`. Attaching that address has Cloudflare make its DNS record and certificate, so no record for it is in `eastbaytrams.tf`. `photos/CLAUDE.md` says what the buckets hold.
 - The DNS records of `eastbaytrams.org`, in `eastbaytrams.tf`. Add a record to `local.eastbaytrams_records`.
 - The zone's transport settings, in the same file: plain HTTP redirects to HTTPS, TLS below 1.2 is refused, and every answer carries a `Strict-Transport-Security` header, which has browsers use HTTPS for the domain and its subdomains for six months. So every name added under the domain must answer over HTTPS.
 - DNSSEC, in the same file: the zone's answers are signed, and Cloudflare Registrar gives the registry the key. Never turn it off casually: while the registry still publishes the key, an unsigned zone fails to resolve.

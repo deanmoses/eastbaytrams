@@ -1,6 +1,6 @@
 # The base map
 
-Today's East Bay as data, for the website's map to draw faintly under the old tram lines: the streets, and a few places a local knows at a glance. Bare lines on blank paper do not look like the East Bay; the grid and the landmarks are what make a map of it recognizable. This folder makes the data only. Drawing it is the work of the map component in `site/src/lib/map/`, which reads it for a development page.
+Today's East Bay as data, for the website's map to draw faintly under the historic tram lines: the streets, and a few places a local knows at a glance. Bare lines on blank paper do not look like the East Bay; the grid and the landmarks are what make a map of it recognizable. This folder makes the data only. Drawing it is the work of the map component in `site/src/lib/map/`, which reads it for a development page.
 
 The water is not here. Today's is in `maps/network/data/water.json` and the tram era's in `maps/shoreline/`.
 
@@ -20,7 +20,7 @@ Everything is cut to the frame of the network map, `frame` in `base.json`: 122.4
 
 ## The source
 
-All of it is the US Census Bureau's TIGER/Line files of 2024, the same source `maps/network/fetch.py` traces the old lines along, so a tram line lies on the street under it. They are a work of the US government, so in the public domain, and the data here is covered by the repo's CC0 like the other map data. `sources.json` has the addresses.
+All of it is the US Census Bureau's TIGER/Line files of 2024, the same source `maps/network/fetch.py` traces the historic lines along, so a tram line lies on the street under it. They are a work of the US government, so in the public domain, and the data here is covered by the repo's CC0 like the other map data. `sources.json` has the addresses.
 
 The streets come from the roads layer, which has one line for each name of each road, where `maps/network/` uses the edges layer, which has one for each block. The roads of San Francisco and San Mateo counties are read too, because the frame's west edge takes in a strip of their shore, Treasure Island and the west half of the Bay Bridge.
 

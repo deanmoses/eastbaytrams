@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "network-map.schema.json",
     "title": "NetworkMap",
-    "description": "The old network as lines on today's streets: `maps/network/data/network.geojson`, which a build traces from the records in `data/rail/`. GeoJSON. It holds where things are and the ids of what is there, and nothing a record says in words: a reader takes names, sources and reasons from the records, by id. `names` is the one exception, held in words until old street names are records. It is the only built file of the network: the files of one layer each are gone.",
+    "description": "The historic network as lines on today's streets: `maps/network/data/network.geojson`, which a build traces from the records in `data/rail/`. GeoJSON. It holds where things are and the ids of what is there, and nothing a record says in words: a reader takes names, sources and reasons from the records, by id. `names` is the one exception, held in words until old street names are records. It is the only built file of the network: the files of one layer each are gone.",
     "type": "object",
     "properties": {
         "type": {

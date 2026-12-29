@@ -1,4 +1,4 @@
-// Every service's page, made once at build time from what holds the old network: the records in data/rail/, with each
+// Every service's page, made once at build time from what holds the historic network: the records in data/rail/, with each
 // page's own words, the claims in data/evidence/claims/, the map from maps/network/ and the buses from maps/buses/.
 // The service pages and their index both read it. site/CLAUDE.md says more, under "Service pages".
 import { resolve } from '$app/paths';

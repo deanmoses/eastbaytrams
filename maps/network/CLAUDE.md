@@ -1,6 +1,6 @@
 # The network map
 
-The old East Bay tram network as a map. **The build reads the records in `data/rail/`,** traces each service along today's streets and writes one geometry file, `data/network.geojson`. So a change to the network is made in the records, which `data/CLAUDE.md` describes. The network was first written here by hand as lists of street names, in two layers, and the notes below still speak of them:
+The historic East Bay tram network as a map. **The build reads the records in `data/rail/`,** traces each service along today's streets and writes one geometry file, `data/network.geojson`. So a change to the network is made in the records, which `data/CLAUDE.md` describes. The network was first written here by hand as lists of street names, in two layers, and the notes below still speak of them:
 
 - **The routes of 1932:** all 23 of the Key System's tram routes, from Richmond to Hayward, ten of them only in part.
 - **The track of about 1916:** the tram track, the Key Route's transbay trains and the Southern Pacific's electric trains, read closely in Berkeley and Oakland. It is a first reading of the 1911, 1916 and 1927 maps.

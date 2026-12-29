@@ -1,4 +1,4 @@
-// The shapes of what the map component reads: the old network as the site holds it, which network.ts makes from the
+// The shapes of what the map component reads: the historic network as the site holds it, which network.ts makes from the
 // built map file and the service records, and the files of maps/network/ beside it. The built map file's own shape is
 // not written here: data/schemas/network-map.schema.json gives it, and src/built/schemas/ its type. Nothing checks
 // the other types against their files but the build and drawing.test.ts, which read every one.
@@ -78,7 +78,7 @@ export interface End {
 }
 
 /**
- * The whole old network, each stretch of street once, as the site holds it: the built map file with a kind on
+ * The whole historic network, each stretch of street once, as the site holds it: the built map file with a kind on
  * everything, which the file leaves to the service records. `networkOf()` in `network.ts` makes it. A page hands it
  * to the browser, so it holds nothing no page reads.
  */
@@ -238,7 +238,7 @@ export type Landmark = { name: string; source: string; note?: string; lines?: st
     | { kind: 'point'; at: Point; place?: 'below' }
 );
 
-/** Today's East Bay, drawn faintly under the old lines so that a reader knows the place. */
+/** Today's East Bay, drawn faintly under the historic lines so that a reader knows the place. */
 export interface Base {
     /** A street's name is left behind: the drawing has no use for it, and it is nearly half of the file. */
     streets: Pick<Street, 'class' | 'points'>[];

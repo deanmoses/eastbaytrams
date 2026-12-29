@@ -2,7 +2,7 @@
 
     python3 build.py
 
-Writes data/streets.json and data/landmarks.json, for the website's map to draw under the old tram
+Writes data/streets.json and data/landmarks.json, for the website's map to draw under the historic tram
 lines. To check them by eye, look at /dev/base-map on the site's dev server.
 
 The streets are the US Census Bureau's TIGER/Line roads of Alameda and Contra Costa counties and of

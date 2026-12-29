@@ -1,4 +1,4 @@
-// The weak spots of the old network's data are worked out from the records, the claims and the built map file. This
+// The weak spots of the historic network's data are worked out from the records, the claims and the built map file. This
 // holds the working out on a network made up to have one of each kind, and then on the real records.
 import assert from 'node:assert/strict';
 import test from 'node:test';

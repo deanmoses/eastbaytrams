@@ -1,4 +1,4 @@
-// The street lookup page. What it needs before a visitor chooses a place: the places, the old network and the water,
+// The street lookup page. What it needs before a visitor chooses a place: the places, the historic network and the water,
 // what each service is called, and each line's page. The place's own streets come later, from the two addresses under this folder.
 import { places } from '#lib/lookup/built.ts';
 import { network } from '#lib/map/built.ts';

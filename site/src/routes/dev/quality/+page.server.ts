@@ -1,4 +1,4 @@
-// The known weak spots of the old network's data, worked out at build time: what the records, the claims and the built
+// The known weak spots of the historic network's data, worked out at build time: what the records, the claims and the built
 // map file show of themselves, by #lib/rail/quality.ts, and the two lists of faults that are known and let stand, each
 // with its reason: the shapes that look wrong in maps/network/, and the corners that do not fit today's streets in
 // data/. The lines and the water are for the maps of them.

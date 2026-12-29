@@ -1,6 +1,6 @@
 <!--
 @component
-The old network, drawn as SVG from the built map file, maps/network/data/network.geojson. It draws the same at
+The historic network, drawn as SVG from the built map file, maps/network/data/network.geojson. It draws the same at
 build time, so the map is in the page's HTML and shows without JavaScript, and in the browser.
 
 It does not trace streets and holds no data of the network: a page hands it the network and the water, says what area to
@@ -39,7 +39,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const LIFT = 7;
 
     interface Props {
-        /** The old network, as `networkOf()` makes it from maps/network/data/network.geojson. */
+        /** The historic network, as `networkOf()` makes it from maps/network/data/network.geojson. */
         network: Network;
         /** The contents of maps/network/data/water.json. */
         water: Water[];

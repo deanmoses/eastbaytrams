@@ -1,6 +1,6 @@
 <!--
 @component
-What is said under an old photograph: its title, its date and place, and where it comes from. A photograph under a
+What is said under a historic photograph: its title, its date and place, and where it comes from. A photograph under a
 license shows its credit and names the license, which the license asks for.
 -->
 <script lang="ts">

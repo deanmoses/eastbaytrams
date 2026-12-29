@@ -10,7 +10,7 @@ export type { Company } from '../../built/schemas/company.d.ts';
 export type { Service } from '../../built/schemas/service.d.ts';
 export type { Track } from '../../built/schemas/track.d.ts';
 
-/** The records of the old network. */
+/** The records of the historic network. */
 export interface Records {
     services: Service[];
     tracks: Track[];

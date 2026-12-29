@@ -28,7 +28,7 @@ export interface Whole {
 /** `key` names the page it is for, as `stillMap()` asks. */
 export const whole = (key: string): Whole => ({
     map: stillMap(key, pageMap(WHOLE, { labels: [SAN_PABLO] }), {
-        alt: "Map of the East Bay's old tram and train lines, from Richmond through Berkeley and Oakland to Hayward.",
+        alt: "Map of the East Bay's historic tram and train lines, from Richmond through Berkeley and Oakland to Hayward.",
     }),
     places: places.map(({ name, file }) => ({ name, place: file.replace(/\.json$/v, '') })),
 });

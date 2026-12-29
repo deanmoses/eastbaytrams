@@ -1,6 +1,6 @@
 <!--
 @component
-The network map component, drawing the old network in several ways. A development page: the build leaves it out.
+The network map component, drawing the historic network in several ways. A development page: the build leaves it out.
 -->
 <script lang="ts">
     import { browser } from '$app/env';

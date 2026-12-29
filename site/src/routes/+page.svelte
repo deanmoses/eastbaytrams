@@ -67,11 +67,11 @@ reader to write in.
         <p class="more"><a href={resolve('/tram')}>Meet the tram</a></p>
     </section>
 
-    <section class="old">
+    <section class="historic">
         <h2>The East&nbsp;Bay Historic&nbsp;Rail&nbsp;Network</h2>
-        <WholeMap map={data.old.map} />
+        <WholeMap map={data.historic.map} />
         <h3>Were there trams near&nbsp;you?</h3>
-        <StreetForm places={data.old.places} />
+        <StreetForm places={data.historic.places} />
     </section>
 
     <section>
@@ -101,12 +101,12 @@ reader to write in.
     }
 
     /* The map runs wider than the text round it. */
-    .old {
+    .historic {
         max-width: var(--measure-wide);
     }
 
-    .old > h2,
-    .old > h3 {
+    .historic > h2,
+    .historic > h3 {
         max-width: var(--measure);
         margin-inline: auto;
     }

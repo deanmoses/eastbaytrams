@@ -6,7 +6,7 @@ __pycache__/
 # Photos with no confirmed license. Keep out of the public repo.
 /reference/
 
-# The old photographs as their holders serve them, which photos/publish.py fetches into here and stores in R2.
+# The historic photographs as their holders serve them, which photos/publish.py fetches into here and stores in R2.
 /photos/originals/
 
 # Each Claude session's own checkout, and settings for this machine alone

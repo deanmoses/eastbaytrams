@@ -1,15 +1,15 @@
-"""Work out which of today's bus routes run along the streets of each old tram and train line.
+"""Work out which of today's bus routes run along the streets of each historic tram and train line.
 
     python3 build.py            write overlaps.json
     python3 build.py --check    also draw a picture of each line in CHECK, with its buses, into .cache/check/
 
-Reads the geometry files maps/network/ builds (the old lines, street by street) and what fetch.py keeps in
+Reads the geometry files maps/network/ builds (the historic lines, street by street) and what fetch.py keeps in
 .cache/ (each bus operator's GTFS feed and the Census street files). Run fetch.py first. Writes overlaps.json:
-for every old line, the bus routes that follow it, each with its share of the line's length, the
+for every historic line, the bus routes that follow it, each with its share of the line's length, the
 stretches of street they share and what kind of service it is. A line no bus follows is there too,
 with an empty list.
 
-How a bus is matched: every old line is cut into short pieces. A piece is followed by a bus route if
+How a bus is matched: every historic line is cut into short pieces. A piece is followed by a bus route if
 the bus's path passes within NEAR metres to one side of it, heading within TURN degrees of the same way. So
 a bus that only crosses the line does not count, and a stretch ends where the bus turns off. CLAUDE.md in
 this folder gives each threshold and why.
@@ -33,15 +33,15 @@ CACHE = HERE / ".cache"
 FEEDS = CACHE / "feeds"
 # The bus operators to match, written by hand.
 OPERATORS = json.loads((HERE / "operators.json").read_text())["operators"]
-# The old network, which maps/network/ builds: each stretch of street with the services that rode it.
+# The historic network, which maps/network/ builds: each stretch of street with the services that rode it.
 NETWORK = HERE.parent / "network" / "data" / "network.geojson"
 # The records the map is built from, for the order a service rode its streets in.
 RAIL = HERE.parents[1] / "data" / "rail"
 OUT = HERE / "overlaps.json"
 
-# The old lines are cut into pieces this long, in metres.
+# The historic lines are cut into pieces this long, in metres.
 STEP = 10
-# A bus follows a piece of an old line if its path comes this close, in metres. A wide street with a median
+# A bus follows a piece of a historic line if its path comes this close, in metres. A wide street with a median
 # puts a bus's path up to about 15 m from the Census centerline; parallel streets are 60 m apart or more.
 NEAR = 30
 # ... and runs within this many degrees of the line's own direction, either way along it.
@@ -101,16 +101,16 @@ CHECK = [
 ]
 
 ABOUT = (
-    "Built by maps/buses/build.py: do not edit. For each old tram or train service on the map that "
+    "Built by maps/buses/build.py: do not edit. For each historic tram or train service on the map that "
     "maps/network/ builds, the bus routes that run along its streets today, from the feeds of the operators in "
     "'feeds'. Show 'credit' wherever this data is shown. Join an entry of 'services' to other files "
     "on its 'id', the service's id in data/rail/services/. A bus's 'share' is the part "
-    "of the old line's length it runs along, and 'stretches' are the streets they share, each from one cross "
-    "street to another, in the order the old line is drawn; a cross street is null where none was found near. "
+    "of the historic line's length it runs along, and 'stretches' are the streets they share, each from one cross "
+    "street to another, in the order the historic line is drawn; a cross street is null where none was found near. "
     "'ways' is 'one' where the bus uses the street in one direction only. "
     "'service' is all-day, rush-hour, school, weekend or overnight, worked out from the timetable. "
     "A line no bus follows has an empty 'buses' list. 'covered' is the part of the line that at least one "
-    "bus runs along. The old lines are a first reading with known gaps, so a share is of what is drawn, "
+    "bus runs along. The historic lines are a first reading with known gaps, so a share is of what is drawn, "
     "not of the whole line as it was."
 )
 
@@ -138,7 +138,7 @@ def same_way(a, b):
 def beside(px, py, ax, ay, bx, by):
     """The distance from a point to a segment, or None if the point is not beside it but beyond one of its ends.
 
-    So a piece of an old line past the corner where a bus turns off is not near the bus, however close the
+    So a piece of a historic line past the corner where a bus turns off is not near the bus, however close the
     corner is.
     """
     dx, dy = bx - ax, by - ay
@@ -162,11 +162,11 @@ def minutes(clock):
     return int(h) * 60 + int(m)
 
 
-# ---------------------------------------------------------------- the old lines
+# ---------------------------------------------------------------- the historic lines
 
 
 class Piece:
-    """A short piece of one street of an old line."""
+    """A short piece of one street of a historic line."""
 
     __slots__ = ("at", "bearing", "length", "x", "y")
 
@@ -239,7 +239,7 @@ def in_order(parts, runs, ends):
 
 
 def old_lines():
-    """Every old line, which is a service: its id and its streets, each street cut into pieces.
+    """Every historic line, which is a service: its id and its streets, each street cut into pieces.
 
     The map file cuts a street wherever what is known of it changes. A service's stretches of one street that
     join end to end are put together again here, so a bus is matched along the whole of the street the service rode.
@@ -601,7 +601,7 @@ def read_shp(path):
 
 
 def census_streets(lines):
-    """Every named street near the old lines, from the Census files, as (name, points in metres)."""
+    """Every named street near the historic lines, from the Census files, as (name, points in metres)."""
     xs = [x for line in lines for street in line["streets"] for x, _ in street["points"]]
     ys = [y for line in lines for street in line["streets"] for _, y in street["points"]]
     west, east, south, north = min(xs) - 500, max(xs) + 500, min(ys) - 500, max(ys) + 500
@@ -787,7 +787,7 @@ def write(lines, routes):
             for n in sorted(used)
         },
     }
-    # One old line to a row, so a change to one line shows as a small diff.
+    # One historic line to a row, so a change to one line shows as a small diff.
     text = json.dumps(doc_head, indent=1, ensure_ascii=False)[:-2] + ',\n "services": [\n'
     text += ",\n".join("  " + json.dumps(line, ensure_ascii=False) for line in lines) + "\n ]\n}\n"
     OUT.write_text(text)
@@ -799,7 +799,7 @@ COLORS = ["#C4572A", "#1F5A5E", "#7A3E9D", "#2F7D32", "#B8860B", "#C2185B", "#15
 
 
 def draw(line, entry, routes, shapes, streets):
-    """Draw one old line with every bus path near it: matched routes in color, the rest in grey."""
+    """Draw one historic line with every bus path near it: matched routes in color, the rest in grey."""
     xs = [x for street in line["streets"] for x, _ in street["points"]]
     ys = [y for street in line["streets"] for _, y in street["points"]]
     pad = 350
@@ -846,7 +846,7 @@ def draw(line, entry, routes, shapes, streets):
                         f'<path d="{path(shapes[shape])}" fill="none" stroke="#8fa3b5" '
                         f'stroke-width="1.2" stroke-dasharray="5 4"/>'
                     )
-    # The matched stretches, in black, down the middle of the old line.
+    # The matched stretches, in black, down the middle of the historic line.
     for bus in entry["buses"]:
         for s, i, j in stretches(line, bus["route"]):
             pieces = line["streets"][s]["pieces"][i : j + 1]
@@ -861,7 +861,7 @@ def draw(line, entry, routes, shapes, streets):
     y = h + 22
     out.append(
         f'<text x="8" y="{y:.0f}" font-weight="bold">{escape(line["id"])} '
-        f"({entry['metres']} m). Yellow: the old line. Black: matched stretches. Grey dashes: other buses.</text>"
+        f"({entry['metres']} m). Yellow: the historic line. Black: matched stretches. Grey dashes: other buses.</text>"
     )
     for bus in entry["buses"]:
         y += 22
@@ -888,7 +888,7 @@ def main():
     write(entries, routes)
     most = sum(1 for e in entries if e["covered"]["all-day"] > 0.5)
     none = sum(1 for e in entries if not e["buses"])
-    print(f"{len(entries)} old lines: {most} with all-day buses along most of their length, {none} with no bus")
+    print(f"{len(entries)} historic lines: {most} with all-day buses along most of their length, {none} with no bus")
     if "--check" in sys.argv:
         (CACHE / "check").mkdir(exist_ok=True)
         for k, wanted in enumerate(CHECK):

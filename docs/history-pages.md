@@ -1,6 +1,6 @@
 # History pages and features
 
-This document contains ideas for interactive features and web pages about the old East Bay network.
+This document contains ideas for interactive features and web pages about the historic East Bay network.
 
 ## Goals
 
@@ -9,7 +9,7 @@ The overall goal is to build interest in and support for East Bay Trams. Methods
 - **Provide content for us to share.** To build interest we can post on social media and have paid content, which would drive visitors to these pages. We'd see the analytics on Facebook AND on this site.
 - **Let people share.** When someone sees something worth posting, sharing it is easy. Whether that means share buttons, good URLs or something else is open.
 - **Give journalists a story.** That includes data to play with, such as the year slider below.
-- **In time, build a community** around a town, a neighborhood or an old route, where people post and add photos. Not in v1.
+- **In time, build a community** around a town, a neighborhood or a historic route, where people post and add photos. Not in v1.
 - **See what grabs attention.** Each page has copy and artwork made for its subject. Look at the web analytics of what gets hit, search terms that are coming to that page.
 - **Eventually, win the searches.** As SEO builds, when people type questions like "were there trains, rail or trams in town X?" and "what happened to the trains in town X?", we have the right content and the right SEO to be the top result, or the result that AI summaries cite.
 
@@ -19,7 +19,7 @@ Roughly in implementation order, at least the first ones.
 
 ### Network map
 
-A Svelte component that draws the old network from the records of it. It is not a page of its own. Every page uses it to show its own part, such as a service or a town, lit up within the whole network.
+A Svelte component that draws the historic network from the records of it. It is not a page of its own. Every page uses it to show its own part, such as a service or a town, lit up within the whole network.
 
 - **It takes what to light up and what area to frame.**
 - **It reads the geometry file,** described under Architecture: every line already traced to coordinates. It does not trace streets itself.
@@ -30,7 +30,7 @@ A Svelte component that draws the old network from the records of it. It is not 
 
 ### Service pages
 
-A page for each old service, a tram or a train, with historical photos and generated maps. A service is what a passenger rode, as `docs/domain-model.md` says. "Route" and "line" are a reader's words for one, and stay in headings and copy: the code, the data and the addresses say "service". The pages are at `/services/<slug>`, with their index at `/services`.
+A page for each historic service, a tram or a train, with historical photos and generated maps. A service is what a passenger rode, as `docs/domain-model.md` says. "Route" and "line" are a reader's words for one, and stay in headings and copy: the code, the data and the addresses say "service". The pages are at `/services/<slug>`, with their index at `/services`.
 
 - **Every route gets its own page,** even a tiny one.
 - **Include the lettered transbay lines** (A, B, C, E, F, H) as its own clearly marked set. They are more famous than the trams.
@@ -99,7 +99,7 @@ A page for each company that operated a service. It answers "what was the Key Sy
 
 ### Street lookup
 
-**"Were there any trams near my street?"** A visitor gives a street and a house number or a cross street, and the page says which old lines ran within a walk of it, with a map of the spot. Built, at `/near`. `site/CLAUDE.md` says how it works, under "Street lookup", and `maps/addresses/CLAUDE.md` where its street data comes from.
+**"Were there any trams near my street?"** A visitor gives a street and a house number or a cross street, and the page says which historic lines ran within a walk of it, with a map of the spot. Built, at `/near`. `site/CLAUDE.md` says how it works, under "Street lookup", and `maps/addresses/CLAUDE.md` where its street data comes from.
 
 - **It runs wholly in the visitor's browser.** Nothing is sent to an outside geocoding service, and the Worker stays without code. An answer's link does hold what was asked, so opening or reloading one sends that to the site's own host as any page address is sent.
 - **Distance is measured to a line, not to a stop.** No source read gives stops. A tram stopped at any corner where someone rang the bell or flagged it, so the line is near enough the same answer.

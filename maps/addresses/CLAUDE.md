@@ -2,7 +2,7 @@
 
 Where each block of each street is today, and which house numbers it holds. The website's street lookup, which `docs/history-pages.md` plans under "Street lookup", turns what a visitor gives it into a point with these files: a house number on a street, or a corner of two streets. It does so in the visitor's browser, so an address is never sent anywhere. That is why the campaign keeps its own files and uses no outside geocoding service.
 
-The files hold nothing about the old lines. How far a point is from a line is measured afterwards, by `site/src/lib/lookup/near.ts`.
+The files hold nothing about the historic lines. How far a point is from a line is measured afterwards, by `site/src/lib/lookup/near.ts`.
 
 ## Files
 
@@ -10,7 +10,7 @@ The files hold nothing about the old lines. How far a point is from a line is me
 - `data/places.json` — built. The towns that have a file, north to south, each with its `name`, its `file` and how many `streets` and `blocks` the file holds.
 - `data/berkeley.json` and the rest — built, one for each town. Never edit one by hand.
 
-To rebuild: `python3 build.py`. It takes under a minute once the downloads are cached, and prints each file's size. With the same Census files it writes the same bytes. No check rebuilds them. Rebuild when a town's record is added or taken away, or to take a newer year of the Census files, by `YEAR`; then run `npm --prefix site test`, which reads every file, and `python3 data/check_legs.py`, which holds the old network's records to these streets and may find a corner moved, and commit them all.
+To rebuild: `python3 build.py`. It takes under a minute once the downloads are cached, and prints each file's size. With the same Census files it writes the same bytes. No check rebuilds them. Rebuild when a town's record is added or taken away, or to take a newer year of the Census files, by `YEAR`; then run `npm --prefix site test`, which reads every file, and `python3 data/check_legs.py`, which holds the historic network's records to these streets and may find a corner moved, and commit them all.
 
 ## A place's file
 
@@ -24,7 +24,7 @@ To rebuild: `python3 build.py`. It takes under a minute once the downloads are c
 
 ## Which towns, and which side of a limit
 
-A file for each town that has a record in `data/rail/towns/`, a city or a place of no city, in the order of `maps/network/data/towns.json`. The build reads the records, and holds no list of its own. So a new town gets its file by its record: run `maps/network/fetch.py` first, then this build. A place the old network did not run in has no file, though a line may pass within a walk of its edge: the owner dropped El Sobrante, Rollingwood and Castro Valley on 28 December 2026 to keep one list of towns. San Lorenzo had a branch of its own until 1927, which is not drawn: `docs/research/open-questions.md` has it, and it gets a record when that branch is drawn. The build does not delete the file of a town whose record is taken away: delete it by hand. Ground that is in no place the Census draws, such as the regional parks, is in no file.
+A file for each town that has a record in `data/rail/towns/`, a city or a place of no city, in the order of `maps/network/data/towns.json`. The build reads the records, and holds no list of its own. So a new town gets its file by its record: run `maps/network/fetch.py` first, then this build. A place the historic network did not run in has no file, though a line may pass within a walk of its edge: the owner dropped El Sobrante, Rollingwood and Castro Valley on 28 December 2026 to keep one list of towns. San Lorenzo had a branch of its own until 1927, which is not drawn: `docs/research/open-questions.md` has it, and it gets a record when that branch is drawn. The build does not delete the file of a town whose record is taken away: delete it by hand. Ground that is in no place the Census draws, such as the regional parks, is in no file.
 
 - **A block belongs to the place its houses are in.** The Census says which place lies on each side of every block. A street along a town limit is in both towns' files, each with its own side's numbers and zeros for the other.
 - **A street that runs through several places** is in each one's file, with its blocks there. San Pablo Avenue is in seven.

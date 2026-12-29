@@ -1,4 +1,4 @@
-// The known weak spots of the old network's data, worked out from the records under data/rail/, the claims under
+// The known weak spots of the historic network's data, worked out from the records under data/rail/, the claims under
 // data/evidence/claims/ and the built map file: what is a guess, what is missing, what has no day, and what a source
 // disputes or nobody read. /dev/quality shows them. Nothing here is a list written by hand: a weak spot goes when its
 // record is mended. It reads no file itself: the build hands it the records, and a test does the same from disk.
@@ -576,7 +576,7 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
                     title: 'Ends that went on, with no word of where to',
                     about:
                         'The record says the cars or the rails carried on from these ends and does not say where. ' +
-                        'Some are only where one old line met the next.',
+                        'Some are only where one historic line met the next.',
                     items: goesOn(false),
                 },
             ],
