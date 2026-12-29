@@ -16,9 +16,9 @@ The foot of a page: whose site it is, where to write, and the way to the terms a
     <!-- Before the launch neither page is published, so the address and the terms are here. -->
     {#if launched}
         <p>
-            <a href={resolve('/contact')}>Get in touch</a>
+            <a href={resolve('/contact')}>Contact</a>
             <span aria-hidden="true">&middot;</span>
-            <a href={resolve('/reuse')}>Reuse and privacy</a>
+            <a href={resolve('/reuse')}>Reuse &amp; privacy</a>
         </p>
     {:else}
         <p>Write to us: <a href="mailto:{MAIL.hello}">{MAIL.hello}</a></p>

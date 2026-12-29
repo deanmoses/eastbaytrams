@@ -10,12 +10,12 @@ terms are those of the repo's README.md, and site/CLAUDE.md says what the analyt
 </script>
 
 <PageHead
-    title="Reuse and privacy"
+    title="Reuse & privacy"
     description="Our drawings and writing are free for anyone to use, for anything. We don’t sell your data, show you ads or use cookies."
 />
 
 <main>
-    <PageTitle title="Reuse and privacy" />
+    <PageTitle title="Reuse & privacy" />
 
     <section>
         <h2>Reuse</h2>
