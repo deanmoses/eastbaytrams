@@ -107,7 +107,15 @@ export default defineConfig(({ command }) => ({
         port: givenPort ?? 5183,
         strictPort: givenPort !== undefined,
         fs: {
-            allow: ['../maps/network', '../maps/buses', '../maps/base', '../maps/addresses', '../data', '../photos'],
+            allow: [
+                '../maps/network',
+                '../maps/buses',
+                '../maps/base',
+                '../maps/addresses',
+                '../data',
+                '../photos',
+                '../models/tram_car/drawings',
+            ],
         },
     },
 }));

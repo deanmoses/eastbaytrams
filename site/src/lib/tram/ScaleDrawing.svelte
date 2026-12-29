@@ -10,7 +10,7 @@ feet apart, by the Western Railway Museum
 gives no height, so the streetcar's is estimated.
 -->
 <script lang="ts">
-    import { asset } from '$app/paths';
+    import tram from '../../../../models/tram_car/drawings/tram-bowtie.svg';
 
     /** Where the front of each vehicle stands, past the person. */
     const FRONT = 110;
@@ -34,7 +34,7 @@ gives no height, so the streetcar's is estimated.
                 {@render person()}
                 <!-- The side view alone, cut out of the drawing that holds the front view too. -->
                 <svg aria-hidden="true" x={FRONT} y="280" width="1080" height="325" viewBox="440 280 1080 325">
-                    <image href={asset('built/tram-bowtie.svg')} x="60" y="270" width="1500" height="350" />
+                    <image href={tram} x="60" y="270" width="1500" height="350" />
                 </svg>
                 <path class="ground" d="M0 602.5H1620" />
             </svg>
