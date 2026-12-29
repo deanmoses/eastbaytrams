@@ -16,7 +16,7 @@ import { compilerOptions } from './svelte-options.ts';
 // src/routes/dev/ are left out: those are the owner's tools. scripts/check.sh fails if a page gets through.
 // `npm run build:launched` builds the launched site whatever the switch says, to look at before the launch, and
 // `npm run build:dev-pages` keeps the development pages too. Never publish either.
-const launched = process.env['LAUNCH'] === '1' ? true : LAUNCHED;
+const launched = process.env['LAUNCH'] === '1' || LAUNCHED;
 const keepDevPages = process.env['DEV_PAGES'] === '1';
 
 // The Claude app's launcher hands the dev server a free port in PORT, so sessions in different worktrees can each
