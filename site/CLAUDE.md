@@ -137,7 +137,7 @@ The addresses:
 - `/companies` and `/companies/<slug>`.
 - `/traces` and `/traces/<slug>`.
 - `/near`, street lookup, with the files it fetches under `/near/base/` and `/near/places/`.
-- `/tram`, the tram the campaign proposes, `/about`, who is behind the campaign and why, in the founder's own voice, `/contact`, where to write to the campaign, and `/reuse`, the terms of reuse and the privacy note, all three of which the footer links to.
+- `/tram`, the tram the campaign proposes, `/about`, what the campaign wants, why now and who is behind it, `/contact`, where to write to the campaign, and `/reuse`, the terms of reuse and the privacy note, all three of which the footer links to.
 
 The site has two halves, each with a front door: the campaign's, `/`, and the history's, `/history`. The menu in the header, `src/lib/blocks/SiteHeader.svelte`, lists the pages of each.
 
