@@ -22,6 +22,10 @@ locals {
     # A receiver should reject a message that claims to come from the domain and fails those checks, with an exact
     # match of the domain required. Mailcast signs as the domain itself, so its mail passes.
     { name = "_dmarc.eastbaytrams.org", type = "TXT", content = "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s" },
+    # Google Search Console's proof that the campaign owns the domain, which Google put here itself with the owner's
+    # leave. Google reads it again from time to time, so removing it loses the Search Console property. The quotes are
+    # part of the value as Google wrote it.
+    { name = "eastbaytrams.org", type = "TXT", content = "\"google-site-verification=wO87fqO3vghq59JTEfTOq0djuqYDAa3cOKR8b9OZpew\"" },
     # www has nothing behind it: the redirect below answers at Cloudflare's edge before any server is asked. 100:: is
     # the address that discards whatever is sent to it, there because a proxied name must have a record.
     { name = "www.eastbaytrams.org", type = "AAAA", content = "100::", proxied = true },
