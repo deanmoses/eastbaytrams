@@ -1,0 +1,43 @@
+{
+    "id": "tracks-into-the-southern-pacific-oakland-mole",
+    "title": "Tracks into the Southern Pacific Oakland Mole",
+    "shows": "A broad throat of many curving tracks leads to the train sheds at the end of the mole, with hills across the bay beyond.",
+    "caption": "SOUTHERN PACIFIC OAKLAND MOLE",
+    "printed in": {
+        "source": "hegemann-1915",
+        "locator": "p. 67"
+    },
+    "page": "https://archive.org/details/reportoncityplan00hegerich/page/n72",
+    "file": "https://archive.org/download/reportoncityplan00hegerich/page/n72.jpg",
+    "whole page": true,
+    "crop": [0.0649, 0.1393, 0.8787, 0.5143],
+    "quality": "good; about 2200 px wide",
+    "holder": "Prelinger Library",
+    "date": "1915",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Report on a City Plan for the Municipalities of Oakland & Berkeley, Oakland: Kelley-Davis Co., printers, 1915",
+        "holder says": "NOT_IN_COPYRIGHT",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Southern Pacific Oakland Mole (Oakland Pier)",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "steam",
+            "company": "southern-pacific"
+        },
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "southern-pacific"
+        }
+    ],
+    "companies": ["southern-pacific"]
+}

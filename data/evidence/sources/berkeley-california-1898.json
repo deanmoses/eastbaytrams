@@ -1,0 +1,13 @@
+{
+    "id": "berkeley-california-1898",
+    "type": "book",
+    "primary": true,
+    "title": "Berkeley, California",
+    "creator": "Berkeley Evening World",
+    "issued": "1898",
+    "url": "https://archive.org/details/berkeleycaliforn00berk",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Berkeley, California, Berkeley, 1898"
+    }
+}

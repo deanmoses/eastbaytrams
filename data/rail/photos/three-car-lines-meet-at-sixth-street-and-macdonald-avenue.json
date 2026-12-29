@@ -1,0 +1,36 @@
+{
+    "id": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue",
+    "title": "Three car lines meet at Sixth Street and Macdonald Avenue, Richmond",
+    "shows": "Three electric cars stand on different tracks at a wide dirt junction in front of a two-storey corner building with awnings, under a web of overhead wire.",
+    "page": "https://digicoll.lib.berkeley.edu/record/210871",
+    "file": "https://digicoll.lib.berkeley.edu/record/210871/files/cubanc_25_3_00402465a_ii.jpg",
+    "crop": [0.0357, 0.0757, 0.9657, 0.8047],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:043--ALB",
+    "maker": "Turrill & Miller",
+    "date": "1910",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "A view by the San Francisco firm Turrill & Miller with its title lettered in the negative, '6th St. & McDonald Av., Richmond. Junction, Three Electric Car Lines': the form the firm sold its views in. The library's caption names the firm. The cars and the automobile are of about 1910.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Sixth Street at Macdonald Avenue, Richmond",
+        "town": "Richmond",
+        "point": [-122.36374, 37.9357],
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "east-shore-and-suburban"
+        }
+    ],
+    "tracks": ["ess-macdonald-ave"],
+    "services": ["ess-sixth", "key-1"],
+    "companies": ["east-shore-and-suburban", "key-system"]
+}

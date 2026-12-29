@@ -1,0 +1,29 @@
+{
+    "id": "interior-of-the-erection-shop-1909",
+    "title": "Interior of the erection shop, 1909",
+    "shows": "Inside a timber-roofed shop, car body frames stand in a row with stacks of lumber and men at work.",
+    "weak": "engineering plate",
+    "caption": "Oakland Electric Railways—Interior of Erection Shop",
+    "printed in": {
+        "source": "electric-railway-journal-1909",
+        "issued": "1909-10-02",
+        "locator": "no. 14, plate XXXVI (article on the Oakland electric railways)"
+    },
+    "page": "https://archive.org/details/electricrailway341909newy/page/n619",
+    "file": "https://archive.org/download/electricrailway341909newy/page/n619.jpg",
+    "whole page": true,
+    "crop": [0.5179, 0.5189, 0.9036, 0.9387],
+    "turn": 90,
+    "quality": "fair; plate printed sideways (turn 90 degrees), one of four photographs, about 1650 px wide",
+    "holder": "Smithsonian Libraries",
+    "date": "1909-10",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., October 2 1909",
+        "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+        "checked": "2026-12-27"
+    },
+    "cars": [],
+    "companies": ["key-system"]
+}

@@ -1,0 +1,36 @@
+{
+    "id": "early-piedmont-street-car-with-its-passengers-1887",
+    "title": "Early Piedmont street car with its passengers, 1887",
+    "shows": "A small open electric car with a flat canopy roof and a tall frame above it to take the current, crowded with men in hats, stands on track on open ground.",
+    "caption": "OVERHEAD CABLE CAR, ONE OF THE FIRST STREET CARS IN PIEDMONT\nThis picture was taken in 1887 between Moraga Road and Bonita Avenue. Walter Blair is wearing the silk hat and Mark Requa is sitting near him",
+    "printed in": {
+        "source": "merritt-1928",
+        "locator": "unnumbered plate facing p. 535"
+    },
+    "page": "https://archive.org/details/historyofalameda01merr/page/n540",
+    "file": "https://archive.org/download/historyofalameda01merr/page/n540.jpg",
+    "whole page": true,
+    "crop": [0.1924, 0.0305, 0.6938, 0.4585],
+    "quality": "fair, coarse halftone; about 1080 px wide",
+    "holder": "San Francisco Public Library",
+    "date": "1928",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "between Moraga Road and Bonita Avenue",
+        "town": "Piedmont",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "companies": ["key-system"]
+}

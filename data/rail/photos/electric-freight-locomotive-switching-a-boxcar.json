@@ -1,0 +1,29 @@
+{
+    "id": "electric-freight-locomotive-switching-a-boxcar",
+    "title": "Electric freight locomotive switching a boxcar",
+    "shows": "A steeple-cab electric locomotive with a pantograph and a trolley pole is coupled to a boxcar, with a crewman in the cab door and two men on the car roof.",
+    "caption": "Switching by Eectric Locomotives in Certain Sections of Industrial District.",
+    "printed in": {
+        "source": "alameda-county-ideal-place-1915",
+        "locator": "p. 45"
+    },
+    "page": "https://archive.org/details/cu31924014115806/page/n176",
+    "file": "https://archive.org/download/cu31924014115806/page/n176.jpg",
+    "whole page": true,
+    "crop": [0.0974, 0.0681, 0.8726, 0.3798],
+    "quality": "good, hard contrast; about 1300 px wide on the 1487 px page",
+    "holder": "Cornell University Library",
+    "date": "1915",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Alameda County, the Ideal Place for Your California Home, Oakland: Board of Supervisors, 1915",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric"
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "id": "first-electric-cars-from-oakland-to-hayward-1892",
+    "title": "First electric cars from Oakland to Hayward, 1892",
+    "shows": "A line of decorated single-truck electric cars stands in the street in front of a two-storey hotel with verandas, surrounded by a crowd of men and boys. It is the lower of two photographs on the plate.",
+    "weak": "repeat",
+    "repeat of": "decorated-cars-outside-the-oakes-hotel",
+    "caption": "FIRST STREET CARS FROM OAKLAND TO HAYWARD, 1892",
+    "printed in": {
+        "source": "merritt-1928",
+        "locator": "unnumbered plate facing p. 581"
+    },
+    "page": "https://archive.org/details/historyofalameda01merr/page/n586",
+    "file": "https://archive.org/download/historyofalameda01merr/page/n586.jpg",
+    "whole page": true,
+    "crop": [0.0312, 0.564, 0.8535, 0.9336],
+    "quality": "fair to good; about 1750 px wide",
+    "holder": "San Francisco Public Library",
+    "date": "1928",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "outside the Oakes Hotel, Hayward",
+        "town": "Hayward",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "companies": ["key-system"]
+}

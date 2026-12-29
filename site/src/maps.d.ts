@@ -74,9 +74,9 @@ declare module '#addresses/data/places.json' {
     export default value;
 }
 
-declare module '#data/photos.json' {
-    import type { PhotoFile } from '#lib/photos/types.ts';
+declare module '#photos/images.json' {
+    import type { PhotoImages } from '#lib/photos/types.ts';
 
-    const value: PhotoFile;
+    const value: PhotoImages;
     export default value;
 }

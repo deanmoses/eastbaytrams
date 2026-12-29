@@ -1,0 +1,28 @@
+{
+    "id": "motorman-of-an-a-train-bound-for-san",
+    "title": "Motorman of an A train bound for San Francisco",
+    "shows": "A close view of the riveted front of an articulated unit with 'San Francisco' on its sign and a large 'A' plate; the motorman leans out of his side window and passengers look out of the windows behind him. It is dark or indoors and lit by flash.",
+    "page": "https://commons.wikimedia.org/wiki/File:Key_System_Train_(20662869034).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/7/71/Key_System_Train_%2820662869034%29.jpg",
+    "holder": "AC Transit, on Flickr",
+    "date": "1958",
+    "when": "by",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "companies": ["key-system"]
+}

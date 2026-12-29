@@ -21,6 +21,10 @@
 --   select id, town, sources, hearsay from traces where hearsay is not null or sources < 2
 -- Every service that rode a track:
 --   select distinct service from legs where track = 'ot-telegraph'
+-- Photographs taken on a track's street, oldest first:
+--   select id, date, place, sure from photos where list_contains(tracks, 'ot-telegraph-ave') order by date
+-- Photographs by the work they were printed in:
+--   select printed_in, count(*) from photos where printed_in is not null group by all order by 2 desc
 -- Each town's first and last tram, and the tracks that name it:
 --   select name, type, first_tram.date, last_tram.date, (select count(*) from tracks where town = towns.name) from towns
 --
@@ -43,6 +47,8 @@ create view raw.sources as
 select filename, json as record from read_json_objects('data/evidence/sources/*.json', filename = true);
 create view raw.companies as
 select filename, json as record from read_json_objects('data/rail/companies/*.json', filename = true);
+create view raw.photos as
+select filename, json as record from read_json_objects('data/rail/photos/*.json', filename = true);
 create view raw.services as
 select filename, json as record from read_json_objects('data/rail/services/*.json', filename = true);
 create view raw.towns as
@@ -193,6 +199,37 @@ select
     coalesce(record->>'$.page.text[*]', []) as story, record->>'$.page.photo' as photo
 from raw.traces;
 
+-- A photograph's `date` is plain, and `when` is `by`, `after` or `about` where it is not outright. `printed_in` is a
+-- source's id. Whether it has a copy for the web is not here: photos/images.json, which is no record, holds that.
+create view staging.photos as
+select
+    record->>'$.id' as id, record->>'$.title' as title, record->>'$.shows' as shows, record->>'$.kind' as kind,
+    record->>'$.weak' as weak, record->>'$."repeat of"' as repeat_of, record->>'$.caption' as caption,
+    record->>'$."printed in".source' as printed_in, try_cast(record->>'$."printed in".issued' as date) as printed_issued,
+    record->>'$."printed in".locator' as printed_locator, record->>'$.page' as page, record->>'$.file' as file,
+    coalesce((record->>'$."whole page"')::boolean, false) as is_whole_page,
+    (record->>'$.crop[*]')::double[] as crop, (record->>'$.turn')::integer as turn,
+    record->>'$.quality' as quality, record->>'$.holder' as holder, record->>'$.maker' as maker,
+    record->>'$.date' as date, record->>'$.when' as "when", record->>'$."date from"' as date_from,
+    record->>'$.rights.reason' as rights, record->>'$.rights.evidence' as rights_evidence,
+    record->>'$.rights."holder says"' as holder_says, record->>'$.rights.license' as license,
+    record->>'$.rights."license url"' as license_url, record->>'$.rights.credit' as credit,
+    try_cast(record->>'$.rights.checked' as date) as rights_checked,
+    record->>'$.place.where' as place, record->>'$.place.town' as town, record->>'$.place.sure' as sure,
+    (record->>'$.place.point[0]')::double as longitude, (record->>'$.place.point[1]')::double as latitude,
+    record->>'$.place.facing' as facing, record->>'$.place.from' as place_from,
+    (record->'$.cars') is not null as has_cars,
+    coalesce(record->>'$.tracks[*]', []) as tracks, coalesce(record->>'$.services[*]', []) as services,
+    coalesce(record->>'$.traces[*]', []) as traces, coalesce(record->>'$.companies[*]', []) as companies
+from raw.photos;
+
+-- Each kind of car in view in a photograph. A photograph of an empty street has `has_cars` and no row here.
+create view staging.photo_cars as
+select
+    photo, c->>'$.type' as type, c->>'$.power' as power, c->>'$.company' as company, c->>'$.service' as service,
+    c->>'$.number' as number
+from (select record->>'$.id' as photo, unnest(record->'$.cars[*]') as c from raw.photos);
+
 -- The tracks a stub stands for.
 create view staging.stub_tracks as
 select service, t->>'$.track' as track, t->>'$.between[0]' as between_start, t->>'$.between[1]' as between_end
@@ -212,6 +249,8 @@ from (
 
 create view sources as from staging.sources;
 create view companies as from staging.companies;
+create view photos as from staging.photos;
+create view photo_cars as from staging.photo_cars;
 create view towns as from staging.towns;
 create view town_sources as from staging.town_sources;
 create view tracks as from staging.tracks;

@@ -1,0 +1,27 @@
+{
+    "id": "broadway-oakland-1906",
+    "title": "Broadway, Oakland, 1906",
+    "shows": "Street-level view along Broadway with a crowd on the left sidewalk, horse-drawn wagons, tall poles carrying many wires and a flag at half-mast. Two streetcar tracks run along the paved street and trolley wire hangs overhead.",
+    "page": "https://www.loc.gov/pictures/item/2003653968/",
+    "file": "https://tile.loc.gov/storage-services/master/pnp/cph/3b10000/3b17000/3b17700/3b17749u.tif",
+    "holder": "Library of Congress, Prints & Photographs Division, LOT 9057; LC-USZ62-70351",
+    "maker": "Detroit Publishing Co., no. 09350",
+    "date": "1906",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Library of Congress dates it \"c1906\", its notation for a copyright claim of that year, and a round copyright stamp dated 1906 is on the print's lower left corner: a copyright-deposit print registered in 1906. The catalog note says \"Photograph by the Detroit Publishing Co.\", a commercial publisher of views.",
+        "holder says": "No known restrictions on publication. For information see \"Detroit Publishing Company Rights and Restrictions Information,\" https://hdl.loc.gov/loc.pnp/res.102.det",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Broadway, downtown Oakland",
+        "town": "Oakland",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-broadway"],
+    "services": ["key-10", "key-18", "key-6", "key-4", "key-5"],
+    "companies": ["key-system"]
+}

@@ -1,0 +1,32 @@
+{
+    "id": "oakland-consolidated-car-on-the-eighth-street-branch",
+    "title": "Oakland Consolidated car on the Eighth Street branch",
+    "shows": "A long electric car with a sign reading Eighth on its end stands under trees with four uniformed men on its step and beside it.",
+    "page": "https://digicoll.lib.berkeley.edu/record/211355",
+    "file": "https://digicoll.lib.berkeley.edu/record/211355/files/cubanc_25_3_00402606a_ii.jpg",
+    "crop": [0.09, 0.094, 0.932, 0.742],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:220--ALB",
+    "date": "1898",
+    "when": "by",
+    "date from": "reading",
+    "rights": {
+        "reason": "unpublished, made before 1906, maker unknown",
+        "evidence": "The library's caption names the Oakland Consolidated Street Railway Company and the Eighth Street branch of the Grove Street line. Wikipedia's Key System article lists that company among the six merged in 1898, so the picture is older than 1906. No maker is named and nothing shows it was published.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Eighth Street branch of the Grove Street line, Oakland",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "number": "25"
+        }
+    ],
+    "companies": ["key-system"]
+}

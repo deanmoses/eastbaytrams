@@ -1,0 +1,27 @@
+{
+    "id": "catenary-bridge-over-four-tracks-on-the-southern",
+    "title": "Catenary bridge over four tracks on the Southern Pacific electric lines",
+    "shows": "Four straight tracks run to the horizon under a row of steel bridges carrying catenary wire and semaphore signals, with open water at the right.",
+    "weak": "engineering plate",
+    "caption": "Fig. 14—Southern Pacific 1200-Volt Lines—Catenary Bridge Construction on a Four-Track Tangent Section",
+    "printed in": {
+        "source": "electric-railway-journal-1911",
+        "issued": "1911-10-21",
+        "locator": "no. 17, p. 905"
+    },
+    "page": "https://archive.org/details/transit-journal-1932_1911-10-21_38_17/page/n8",
+    "file": "https://archive.org/download/transit-journal-1932_1911-10-21_38_17/page/n8.jpg",
+    "whole page": true,
+    "crop": [0.0539, 0.6106, 0.9341, 0.8765],
+    "quality": "good; about 2500 px wide; grey camera scan of a halftone",
+    "holder": "Internet Archive",
+    "date": "1911-10",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. XXXVIII, no. 17, October 21 1911",
+        "checked": "2026-12-27"
+    },
+    "cars": [],
+    "companies": ["southern-pacific"]
+}

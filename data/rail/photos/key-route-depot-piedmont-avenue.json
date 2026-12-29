@@ -1,0 +1,36 @@
+{
+    "id": "key-route-depot-piedmont-avenue",
+    "title": "Key Route depot, Piedmont Avenue",
+    "shows": "A low brick and shingle station with two large gilded keys flanking its arched entrance and 'KEY' on the gable. Yellow Key Route cars stand at both sides of the building, and a woman in white stands on the unpaved forecourt.",
+    "page": "https://commons.wikimedia.org/wiki/File:Piedmont_station_1908_postcard.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Piedmont_station_1908_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "holder": "Bob Cozby's Railroad Line, Passenger Train, and Station Index (website scan), as stated",
+    "maker": "Edward H. Mitchell, San Francisco; card no. 1685 (as stated)",
+    "date": "1908",
+    "when": "by",
+    "date from": "postmark",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Mitchell card no. 1685, 'Key Route Depot, Piedmont, Oakland, California'; the Commons page says it is postmarked 1908.",
+        "holder says": "{{PD-scan|PD-old-auto-expired|deathyear=1932}}",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key Route Piedmont station, Piedmont Avenue, Oakland",
+        "town": "Oakland",
+        "point": [-122.25344, 37.82572],
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "service": "key-piedmont"
+        }
+    ],
+    "services": ["key-40th", "key-piedmont", "key-10"],
+    "traces": ["key-route-plaza"],
+    "companies": ["key-system"]
+}

@@ -1,0 +1,33 @@
+{
+    "id": "telegraph-avenue-berkeley-1920s",
+    "title": "Telegraph Avenue, Berkeley, 1920s",
+    "shows": "A business street with parked automobiles, an Owl Drug Co. store at the left and a \"Varsity\" sign at the right, under trolley wires. The rails do not show clearly.",
+    "caption": "TELEGRAPH AVENUE, BERKELEY",
+    "printed in": {
+        "source": "merritt-1928",
+        "locator": "unnumbered plate, upper photograph"
+    },
+    "page": "https://archive.org/details/historyofalameda01merr/page/n586",
+    "file": "https://archive.org/download/historyofalameda01merr/page/n586.jpg",
+    "whole page": true,
+    "crop": [0.0288, 0.0938, 0.8478, 0.4585],
+    "quality": "fair; upper of two photographs on the leaf, about 1750 px wide",
+    "holder": "San Francisco Public Library",
+    "date": "1928",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Telegraph Avenue",
+        "town": "Berkeley",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-telegraph-ave"],
+    "services": ["key-5"],
+    "companies": ["key-system"]
+}

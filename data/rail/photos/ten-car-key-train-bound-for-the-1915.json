@@ -1,0 +1,33 @@
+{
+    "id": "ten-car-key-train-bound-for-the-1915",
+    "title": "Ten-car Key train bound for the 1915 exposition",
+    "shows": "A long train headed by car 506 recedes into the distance, with a roller pantograph on the roof and uniformed men leaning from the windows. The picture is a vignette with a faded edge.",
+    "caption": "Ten-Car Key Division Special Train of University of California Cadets Going to the Exposition",
+    "printed in": {
+        "source": "electric-railway-journal-1915",
+        "issued": "1915-09-18",
+        "locator": "annual convention number, p. 532"
+    },
+    "page": "https://archive.org/details/transit-journal-1932_1915-09-18_46_annual-convention/page/n61",
+    "file": "https://archive.org/download/transit-journal-1932_1915-09-18_46_annual-convention/page/n61.jpg",
+    "whole page": true,
+    "crop": [0.108, 0.489, 0.886, 0.877],
+    "quality": "good; about 2000 px wide; grey camera scan of a halftone",
+    "holder": "Internet Archive",
+    "date": "1915-09",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. XLVI, annual convention number, September 18 1915",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "number": "506"
+        }
+    ],
+    "companies": ["key-system"]
+}

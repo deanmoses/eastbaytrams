@@ -1,0 +1,37 @@
+{
+    "id": "horse-car-of-the-broadway-and-piedmont-railroad",
+    "title": "Horse car of the Broadway and Piedmont Railroad on Broadway",
+    "shows": "One horse draws an open car with a fringed canopy, its dash lettered 'Piedmont', with a driver standing at the front and one passenger, past a four-storey institutional building. A typed strip calls it Broadway & Piedmont Railroad horse car number 8 on Broadway at St. Mary's College in 1878.",
+    "page": "https://www.flickr.com/photos/rideact/14989844584/",
+    "file": "https://live.staticflickr.com/5605/14989844584_b3b9d99dbb_b.jpg",
+    "crop": [0, 0, 1, 0.905],
+    "quality": "The file is the largest Flickr serves without signing in. The original is 1768 by 1200 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1108",
+    "date": "1878",
+    "date from": "source",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Broadway at St. Mary's College, Oakland",
+        "town": "Oakland",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "horse",
+            "number": "8"
+        }
+    ],
+    "tracks": ["ot-broadway"],
+    "services": ["key-10", "key-6"],
+    "companies": ["key-system"]
+}

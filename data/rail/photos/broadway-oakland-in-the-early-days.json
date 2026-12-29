@@ -1,0 +1,36 @@
+{
+    "id": "broadway-oakland-in-the-early-days",
+    "title": "Broadway, Oakland, in the early days",
+    "shows": "A wide dirt street with a large oak tree and a horseman. A long low building with a signboard under its eave stands at the left.",
+    "weak": "nothing to see",
+    "caption": "Broadway, Oakland, in the Early Days, now the Heart of the Business District",
+    "printed in": {
+        "source": "greater-oakland-1911",
+        "locator": "p. 128"
+    },
+    "page": "https://archive.org/details/greateroakland1901blak/page/n143",
+    "file": "https://archive.org/download/greateroakland1901blak/page/n143.jpg",
+    "whole page": true,
+    "crop": [0.0528, 0.2682, 0.9014, 0.6924],
+    "quality": "good; photograph about 2100 px wide",
+    "holder": "The Library of Congress",
+    "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+    "date": "1911",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+        "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Broadway",
+        "town": "Oakland",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-broadway"],
+    "services": ["key-10", "key-18", "key-6", "key-4", "key-5"],
+    "companies": ["key-system"]
+}

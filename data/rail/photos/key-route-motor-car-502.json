@@ -1,0 +1,34 @@
+{
+    "id": "key-route-motor-car-502",
+    "title": "Key Route motor car 502",
+    "shows": "Broadside view of wooden car 502, lettered SAN FRANCISCO, OAKLAND & SAN JOSE RAILWAY, with two diamond-shaped roller pantographs on the roof and a motorman in the end door.",
+    "caption": "FIG. 36.—STANDARD MOTOR CAR WITH DIAMOND TROLLEY",
+    "printed in": {
+        "source": "street-railway-journal-1904",
+        "issued": "1904-02-20",
+        "locator": "no. 8, p. 281 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")"
+    },
+    "page": "https://archive.org/details/streetrailwayjo231904newy/page/n296",
+    "file": "https://archive.org/download/streetrailwayjo231904newy/page/n296.jpg",
+    "whole page": true,
+    "crop": [0.094, 0.1109, 0.6222, 0.274],
+    "quality": "good; about 1500 px wide",
+    "holder": "Smithsonian Libraries",
+    "date": "1904-02",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 20 1904",
+        "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "number": "502"
+        }
+    ],
+    "companies": ["key-system"]
+}

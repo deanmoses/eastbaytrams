@@ -1,0 +1,44 @@
+{
+    "id": "steam-and-electric-trains-on-the-oakland-mole",
+    "title": "Steam and electric trains on the Oakland Mole, 1923",
+    "shows": "From above: a steam switch engine with main-line cars at the left and electric trains at the right, under a signal bridge, with men standing between the tracks and the bay beyond. It is the lower of two photographs on the page.",
+    "weak": "poor print",
+    "caption": "Typical View of Traffic on Oakland Mole",
+    "printed in": {
+        "source": "electric-railway-journal-1923",
+        "issued": "1923-04-14",
+        "locator": "no. 15, p. 634"
+    },
+    "page": "https://archive.org/details/transit-journal-1932_1923-04-14_61_15/page/n3",
+    "file": "https://archive.org/download/transit-journal-1932_1923-04-14_61_15/page/n3.jpg",
+    "whole page": true,
+    "crop": [0.0996, 0.6749, 0.9678, 0.9046],
+    "quality": "fair to good; about 2350 px wide; grey camera scan of a halftone",
+    "holder": "Internet Archive",
+    "date": "1923-04",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. 61, no. 15, April 14 1923",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Southern Pacific Oakland Mole (Oakland Pier)",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "steam",
+            "company": "southern-pacific"
+        },
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "southern-pacific"
+        }
+    ],
+    "companies": ["southern-pacific"]
+}

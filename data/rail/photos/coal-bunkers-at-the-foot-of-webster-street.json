@@ -1,0 +1,39 @@
+{
+    "id": "coal-bunkers-at-the-foot-of-webster-street",
+    "title": "Coal bunkers at the foot of Webster Street, Oakland, 1896",
+    "shows": "Waterfront coal bunkers with ships' masts behind. An electric streetcar stands at the right edge.",
+    "weak": "nothing to see",
+    "caption": "COAL BUNKERS, FOOT OF WEBSTER STREET, OAKLAND, 1896",
+    "printed in": {
+        "source": "merritt-1928",
+        "locator": "unnumbered plate, middle photograph"
+    },
+    "page": "https://archive.org/details/historyofalameda01merr/page/n226",
+    "file": "https://archive.org/download/historyofalameda01merr/page/n226.jpg",
+    "whole page": true,
+    "crop": [0.0888, 0.3475, 0.7188, 0.6147],
+    "quality": "fair; middle of three photographs on the leaf, about 1350 px wide",
+    "holder": "San Francisco Public Library",
+    "date": "1928",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "foot of Webster Street",
+        "town": "Oakland",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "tracks": ["key-webster-st-oakland", "ot-webster-st-oakland", "sp-webster-st-oakland"],
+    "services": ["ot-santa-clara", "sp-webster"],
+    "companies": ["key-system"]
+}

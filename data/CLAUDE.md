@@ -1,6 +1,6 @@
 # The data written by hand
 
-Two kinds of file are here. The page content, which the rest of this file describes field by field, and the records that have a schema, which this section covers and whose fields are described in their schemas and nowhere else.
+Everything here is a record with a schema, and a field is described in its schema and nowhere else. This file says what no schema can hold. Its later sections do so for the words of a page, the traces and the photographs.
 
 ## Records with a schema
 
@@ -8,6 +8,7 @@ The old rail network as records that follow `docs/domain-model.md`: every line o
 
 - `rail/services/`, `rail/tracks/`, `rail/companies/` — one record to a file, named by its id.
 - `rail/towns/` — the towns the network ran in, one record to a file: a city, or a place of no city. **`maps/network/fetch.py` fetches the limits of each town that has a record,** by its `name` and `type`, into `maps/network/data/towns.json`, north to south, so run it and the map's build after adding one. The check refuses a town that is in one and not the other. A town's `page` is copy, as a service's is: its first and last tram are the page's words with the page's source, not facts with a basis, since no claim record holds them yet.
+- `rail/photos/` — one old photograph to a file, named by its id. "Photographs" below.
 - `rail/traces/` — one trace to a file, named by its id: something the trams or trains left that is still there. "Traces" below.
 - `evidence/sources/` — the works that claims are read from, one to a file. **These are read:** the network's build and date check and the website's pages cite them by id, so a source's id never changes.
 - `evidence/claims/` — what one source says about one thing, in a folder for each source. A claim's id is its path there.
@@ -49,7 +50,7 @@ The check and the types:
 
 ## Page content
 
-One file holds what the website's history pages say that no build can work out, and the `page` of a service's, a company's, a town's or a trace's record holds it for those pages: `photos.json` for the old photographs. A town's `page` is described in `schemas/town.schema.json` alone. All are written by hand, from the research in `docs/research/`.
+The `page` of a service's, a company's, a town's or a trace's record holds what the website's page says that no build can work out. A town's `page` is described in `schemas/town.schema.json` alone. All are written by hand, from the research in `docs/research/`.
 
 ## A service's page
 
@@ -58,7 +59,7 @@ A service's `page`, in its record under `rail/services/`, is what its page on th
 Everything else on the page is worked out: its number and name from the service's `names`, its ends and the order of its streets from its runs, its openings and closings from the `use` of the tracks it rides, the lines from `maps/network/data/network.geojson` and the buses from `maps/buses/overlaps.json`. Do not repeat in `page` what those hold.
 
 - **`slug`** is the page's address: the number and the name, as `24-dwight-way`. A train line's is its company and its name, as `key-route-berkeley` and `southern-pacific-shattuck-avenue`, so that it cannot be taken for the tram line of the same street. Lower case, with hyphens. Once a page is live, its slug does not change without a redirect from the old one.
-- **`photo`** is the photograph that leads the page, by its `id` in `photos.json`, picked by hand. It has to be one whose `services` name this service and that has an `image`, or the site's build stops. `site/CLAUDE.md` says how to choose one, under "Photographs". Left out where the service has no photograph.
+- **`photo`** is the photograph that leads the page, by its id in `rail/photos/`, picked by hand. It has to be one whose `services` name this service and that has copies for the web, or the site's build stops. `site/CLAUDE.md` says how to choose one, under "Photographs". Left out where the service has no photograph.
 - **`title`** is the Key System's name for the route with every word spelled out: `East 18th and West 16th` for "E 18th & W 16th". A line of track is named by its street or place, as `Broadway Terrace`. A train line is named without its company: `Ninth Street`. The page's heading is built from it, and adds a train line's company.
 - **A service's towns are not written.** The site works them out from the built map: the towns that hold 150 m or more of its line, in the order it ran. So they are today's limits, not those of the trams' time, and say nothing of a part of a route that is not drawn. A town that is no city, as Ashland and Cherryland, is among them, and has no page to link to.
 - **A name it had at another time** is an entry of the service's `names`, after the first, and a fact with a basis like any other. `docs/history-pages.md` plans a redirect from each. A Key Route train line has the letter of the later transbay service, as `F`, only where `docs/research/line-dates.md` ties the line to it, and with no `from`: sources disagree on whether the letters came in 1934 or 1939, and the history says so.
@@ -71,7 +72,7 @@ A company's `page`, in its record under `rail/companies/`, is what its page on t
 
 - **`slug`** is the page's address: the name in lower case, with hyphens, as `key-system`.
 - **`title`** is the page's heading: `The Key System`.
-- **`photo`** is the photograph that leads the page, by its `id` in `photos.json`, picked by hand. It has to be one the page shows, as `companies` under "A photograph's entry" says, or the site's build stops.
+- **`photo`** is the photograph that leads the page, by its id in `rail/photos/`, picked by hand. It has to be one the page shows, as `companies` in `schemas/photo.schema.json` says, or the site's build stops.
 - **`summary`** says what the company was, in a sentence or two. It goes under the page's heading.
 - **`dates`** lists what happened to the company and when. Each has a `date`, as `1904-07-28`, `1933-11` or `1904`; `when`, which is `by`, `after` or `about` where the source does not give the date outright; `what`, a sentence for a visitor; and `source`, a `title` and a `url`. One with a `label`, such as `Last tram`, is also among the facts at the head of the page, under that name. A service's own openings and closings are in its tracks and its record: give here only the dates of the company as a whole.
 - **`history`** is the company's story, a paragraph to an entry. Left out where there is nothing sourced to say.
@@ -90,43 +91,22 @@ A trace is something the trams or trains left that is still there today, out in 
 - **Hearsay is welcome, and labeled.** A trace no source shows at first hand holds `hearsay`, which says who says it and what they do not show. Its page puts those words under "Not confirmed". Never drop a trace for being hearsay, and never word one as settled.
 - **A page says who says so.** It lists each source with the words of its claims, so every claim of a trace's `basis` has to read well to a visitor. A trace whose claims come from one work is told as one source's word: that is worked out, never written.
 - **Oakland's stairs and paths are no trace.** The owner dropped them on 28 December 2026: Berkeley has stairways too, and stairs suit people on foot whether or not trams exist. A stair or path is a trace only where a source ties that one to a station or a line.
-- **A photograph names its traces,** in `traces` of its entry in `photos.json`. A trace names only the one that leads its page.
+- **A photograph names its traces,** in `traces` of its record in `rail/photos/`. A trace names only the one that leads its page.
 - **A city's page lists no traces.** A trace's page links to its city, its services and their pages, and none of those links back.
 - **No claim of a trace uses the word the traces had before,** which the owner wants nowhere in the repo. Where a source uses it, give the claim a `statement` in our words and no `quote`.
 
-## A photograph's entry
+## Photographs
 
-`photos.json` lists the old photographs the campaign may publish. The owner decided on 27 December 2026 that these are photographs in the public domain, or under a free license with the credit it asks for, and that each entry says which and why. `docs/research/photographs.md` gives the rules it goes by, where photographs were looked for, and those whose rights are not settled, which stay out of this file. No image file is in the repo. `check_photos.py`, which `scripts/lint.sh` runs, refuses an entry that lacks its rights or names a service, town or company that is not there.
+`rail/photos/` holds the old photographs the campaign may publish, one to a file. The owner decided on 27 December 2026 that these are photographs in the public domain, or under a free license with the credit it asks for, and that each record says which and why. `docs/research/photographs.md` gives the rules it goes by, where photographs were looked for, and those whose rights are not settled, which get no record. No image file is in the repo.
 
-- **`id`** is permanent and readable, as `broadway-oakland-1906`.
-- **`title`** is what a caption calls it. **`shows`** says what is in the picture, written by looking at it and not from the source's caption.
-- **`caption`** is the caption as printed with it, copied exactly. **`printed in`** is the book or journal, with its date and page. Both only for a photograph taken from print.
-- **`page`** is where the holder shows it. **`file`** is the address of the picture itself, to fetch it again. Left out where the holder's address does not last. **`file is`** says `the whole page` where the file is a page of a book and the photograph has to be cut from it.
-- **`crop`** cuts the picture out of its file: the left, top, right and bottom edges, each as a part of the file's width or height from 0 to 1. **`weak`** is what an editor found weak in the picture: `repeat`, with the better copy's id in `repeat of`, `nothing to see`, `engineering plate` or `poor print`. It keeps nothing off a page by itself: `site/src/lib/photos/photos.ts` says which kinds a page skips. **`turn`** turns the cut picture upright, by 90, 180 or 270 degrees clockwise, where a plate is printed sideways. **`image`** is where the copies the site shows are stored. `photos/publish.py` writes it, so never write it by hand. `photos/CLAUDE.md` describes both.
-- **`pixels`** is the file's width and height, where measured. **`quality`** is a note on a printed photograph: how good the print is and about how wide the photograph is on the page.
-- **`holder`** is the library or archive, with its collection and number where known. **`maker`** is the photographer or publisher, as the source states. Left out where none is named.
-- **`date`** is as `1908`, `1908-05` or `1908-05-24`. **`when`** is `by`, `after` or `about` where the date is not outright: a photograph in a book of 1915 is `by` 1915, whatever year its caption claims. **`date from`** says whose date it is: `source`, `postmark`, or `reading` for a session's own reading of the picture.
-- **`rights`** says why the campaign may publish it:
-    - `reason` is the rule it rests on, one of those `docs/research/photographs.md` gives: `published before 1931`, `US government work`, `unpublished, made before 1906, maker unknown`, `unpublished, maker died before 1956`, `holder says public domain`, or `free license`.
-    - `license`, `license url` and `credit` are for a `free license` only: the license by its short name, as `CC BY 2.0`, the address of its terms, and the credit line it asks for. A page that shows the picture must show the credit and link the license.
-    - `evidence` is what shows that the rule holds, such as the imprint and card number, the issue it was printed in, or where the holder states the license.
-    - `holder says` is the holder's own statement of rights, copied exactly, where it makes one. It is kept so that a page can give the credit a holder asks for.
-    - `checked` is the day it was looked at.
-- **`place`** is where the picture was taken. Left out where nothing tells.
-    - `where` says it in words, and `town` is the town, by the `name` of its record in `rail/towns/`. A city's page shows every photograph with its `town`. The Key Route's pier is given to Oakland.
-    - `sure` is `corner` where it is known to the block, `street` where only the street is, and `area` for anything wider, such as the pier.
-    - `point` is the longitude and latitude, only where `sure` is `corner`. It is the corner's point in `maps/addresses/data/`, so it is today's corner, and the camera stood somewhere near it.
-    - `facing` is the way the camera looked, where it can be told. `from` says whose place it is: `source`, or `reading`.
-- **`cars`** lists the cars in view, one entry for each kind of car, and is an empty list where the street is empty. Every photograph with `services` and an `image` has it, since a service's page leaves out a photograph whose every car is surely another service's. An entry has `type`, `tram` or `train`, and `power`, `horse`, `cable`, `steam` or `electric`. It has `company`, an id in `data/rail/companies/`, only where the car or the date settles it, and `service`, an id in `data/rail/services/`, only where a sign on the car or the place settles it: a steam train at Berkeley station is the Southern Pacific's Shattuck Avenue service, and a tram at a corner ten services used is left with none. `number` is the car's number where it can be read.
-- **`streets`** lists the streets whose rails are in view, each by its name in `maps/network/data/network.geojson` for the entry's town, as `San Pablo Ave`, so that a street's photographs can be found by the name the map data uses. That is today's name: Castro Street in Hayward is `Mission Blvd`. A street the network data does not have is told in `where` only.
-- **`services`** lists the services that ran at the place, by their ids in `data/rail/services/`. For a `corner` they are those the built map has within 40 m of the point. For a `street` they were picked by hand. They say what ran there, at any time, not what the picture shows: a view of 1870 on Broadway lists the electric lines that came later.
-- **`traces`** lists the traces whose place the picture shows, by their ids in `rail/traces/`. A trace's page shows every photograph that names it.
-- **`companies`** lists the companies the picture belongs to, by their `id` in `rail/companies/`. A picture of a car with no place has this and no `services`. A picture of a bus with no tram or train in it belongs to no company here: the pages are of trams and trains, and a company's page shows its photographs. One with both, as a tram beside the bus that met it, keeps its company. A company's page shows every photograph that names it, unless the date puts it outside the company's years or `cars` says every car in view is another company's. So where a place had two companies' rails and the cars are one's, say so in `cars`. A picture of an Oakland Traction car names Oakland Traction, not the Key System that took it over.
-- **`kind`** is `film` for a moving picture. Left out for a photograph.
+- **Add a photograph only when its rights are sure,** and say what makes them sure in `evidence`. One that is likely goes in the research doc's "Not settled" until what it lacks is found.
+- **Keep the set varied:** a ninth view of the pier adds less than a first of a line that has none.
+- **Never write what `photos/publish.py` stores.** Where a photograph's copies for the web are, and its file's size, are in `photos/images.json`, which that script alone writes. A record with no copy there is on no page. `photos/CLAUDE.md` says more.
+- **A photograph from a book or journal names it in `printed in`,** by a source's id. Add the source's record first where it has none: a journal's is one volume, as `electric-railway-journal-1909`.
+- **`tracks` and `services` say what was at the place at any time,** not what the picture shows. What it shows goes in `cars`.
+- **`python3 data/check_photos.py`,** which `scripts/lint.sh` runs, holds what the schema and `site/check-data.ts` cannot: a license that lets anyone publish, a point only at a corner and in the East Bay, services only where the place is known to the street, `cars` on every photograph a service's page can show, each track in the photograph's town, and a crop on every whole page that has copies.
 
-**To find photographs:** by service, `services`; by city, `place.town`; by street, `streets` with the town; by company, `companies`; by trace, `traces`; by place on the map, `place.point`, which only a `corner` has; by year, `date`.
-
-Add a photograph only when its rights are sure, and say what makes them sure in `evidence`. One that is likely goes in the research doc's "Not settled" until what it lacks is found. Keep the set varied: a ninth view of the pier adds less than a first of a line that has none.
+**To find photographs,** use the `photos` and `photo_cars` views of `data/views.sql`.
 
 ## Rules
 

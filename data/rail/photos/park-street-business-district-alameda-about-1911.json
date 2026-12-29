@@ -1,0 +1,39 @@
+{
+    "id": "park-street-business-district-alameda-about-1911",
+    "title": "Park Street business district, Alameda, about 1911",
+    "shows": "A business street with double track and overhead wire, a streetcar in the distance, an early automobile at the kerb and a PARK sign on a building. The plate is printed sideways and carries no caption.",
+    "printed in": {
+        "source": "alameda-california-1911",
+        "locator": "unnumbered plate"
+    },
+    "page": "https://archive.org/details/alamedacaliforni00irvi/page/n33",
+    "file": "https://archive.org/download/alamedacaliforni00irvi/page/n33.jpg",
+    "whole page": true,
+    "crop": [0.0979, 0.0863, 0.9187, 0.9028],
+    "turn": 90,
+    "quality": "good; about 3700 px wide (rotate the page a quarter turn)",
+    "holder": "Harold B. Lee Library",
+    "date": "1911",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Alameda, California, San Francisco: Sunset Magazine Homeseekers' Bureau, 1911",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Park Street (read from a sign in the picture)",
+        "town": "Alameda",
+        "sure": "street",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "oakland-traction"
+        }
+    ],
+    "tracks": ["ot-park-st"],
+    "services": ["key-9"],
+    "companies": ["oakland-traction"]
+}

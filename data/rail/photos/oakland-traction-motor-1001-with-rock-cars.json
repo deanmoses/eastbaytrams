@@ -1,0 +1,30 @@
+{
+    "id": "oakland-traction-motor-1001-with-rock-cars",
+    "title": "Oakland Traction motor 1001 with rock cars at a hillside car barn",
+    "shows": "A steeple-cab electric locomotive lettered 'Oakland Traction Co.' and numbered 1001 heads a string of open cars loaded with rock, on track fanning out from a two-stall wooden car barn set among wooded hills.",
+    "page": "https://www.flickr.com/photos/rideact/15424590047/",
+    "file": "https://live.staticflickr.com/3954/15424590047_c2c2f99507_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1200 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1125",
+    "date": "1908",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "oakland-traction",
+            "number": "1001"
+        }
+    ],
+    "companies": ["oakland-traction"]
+}

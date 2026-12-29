@@ -1,0 +1,39 @@
+{
+    "id": "key-system-train-passing-the-pier-substation-1926",
+    "title": "Key System train passing the pier substation, 1926",
+    "shows": "A four-car train passes a square concrete substation with a hipped roof on the low fill, among poles and wires. The picture is a wide shallow strip.",
+    "weak": "engineering plate",
+    "caption": "A Four-Car Train of the Key System Transit Company Passing the New Substation Located at the End of the Earth-Filled Portion of the Key System Pier Well Out into the Middle of San Francisco Bay",
+    "printed in": {
+        "source": "electric-railway-journal-1926",
+        "issued": "1926-07-10",
+        "locator": "no. 2, p. 54"
+    },
+    "page": "https://archive.org/details/transit-journal-1932_1926-07-10_68_2/page/n5",
+    "file": "https://archive.org/download/transit-journal-1932_1926-07-10_68_2/page/n5.jpg",
+    "whole page": true,
+    "crop": [0.1122, 0.0934, 0.9732, 0.2592],
+    "quality": "fair to good; about 2300 px wide but a short strip; grey camera scan of a halftone",
+    "holder": "Internet Archive",
+    "date": "1926-07",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. 68, no. 2, July 10 1926",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key System pier, at the end of the earth fill",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "companies": ["key-system"]
+}

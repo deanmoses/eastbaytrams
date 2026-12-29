@@ -1,0 +1,27 @@
+{
+    "id": "track-of-the-oakland-lines-heaved",
+    "title": "Track of the Oakland lines heaved by the 1906 earthquake",
+    "shows": "Ballasted double track thrown out of line and sunk, with a gang of men at work and leaning poles on open flat ground. The right-hand photograph of a pair on the page.",
+    "caption": "TWO SCENES ALONG THE LINES OF THE OAKLAND CONSOLIDATED TRACTION COMPANY, SHOWING THE UPHEAVAL OF THE ROADBED AND TWISTING AND BREAKING OF THE RAILS",
+    "printed in": {
+        "source": "street-railway-journal-1906",
+        "issued": "1906-05-05",
+        "locator": "no. 18, p. 727"
+    },
+    "page": "https://archive.org/details/streetrailwayjo271906newy/page/n218",
+    "file": "https://archive.org/download/streetrailwayjo271906newy/page/n218.jpg",
+    "whole page": true,
+    "crop": [0.518, 0.139, 0.925, 0.352],
+    "quality": "good; each photograph about 1180 px wide on the 2855 px page",
+    "holder": "Smithsonian Libraries",
+    "date": "1906-05",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Street Railway Journal, New York: McGraw Publishing Co., May 5 1906",
+        "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+        "checked": "2026-12-27"
+    },
+    "cars": [],
+    "companies": ["key-system"]
+}

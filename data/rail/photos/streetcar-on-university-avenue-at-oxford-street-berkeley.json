@@ -1,0 +1,42 @@
+{
+    "id": "streetcar-on-university-avenue-at-oxford-street-berkeley",
+    "title": "Streetcar on University Avenue at Oxford Street, Berkeley",
+    "shows": "A streetcar comes round the curve beside a four-storey brick block, with horse-drawn wagons at the kerb, rails in the street and the hills behind.",
+    "caption": "UNIVERSITY AVENUE AT OXFORD STREET. THE WHITE BUILDING IN THE DISTANCE IS THE COLLEGE OF AGRICULTURE, ONE OF THE NEW STRUCTURES ON THE CAMPUS",
+    "printed in": {
+        "source": "berkeley-california-1912",
+        "locator": "p. 40"
+    },
+    "page": "https://archive.org/details/berkeleycaliforn00drur/page/n41",
+    "file": "https://archive.org/download/berkeleycaliforn00drur/page/n41.jpg",
+    "whole page": true,
+    "crop": [0.1359, 0.0902, 0.8838, 0.9024],
+    "turn": 90,
+    "quality": "good; about 2950 px wide (plate printed sideways; rotate a quarter turn)",
+    "holder": "The Library of Congress",
+    "date": "1912",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Berkeley, California, San Francisco: Sunset Magazine Homeseekers' Bureau for the Berkeley Chamber of Commerce, 1912",
+        "holder says": "NOT_IN_COPYRIGHT",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "University Avenue at Oxford Street",
+        "town": "Berkeley",
+        "point": [-122.26616, 37.87239],
+        "sure": "corner",
+        "facing": "east",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "tracks": ["ot-university-ave", "ot-oxford-st"],
+    "services": ["key-3", "key-4", "key-5", "key-6"],
+    "companies": ["key-system"]
+}

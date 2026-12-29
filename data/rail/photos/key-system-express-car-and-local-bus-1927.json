@@ -1,0 +1,34 @@
+{
+    "id": "key-system-express-car-and-local-bus-1927",
+    "title": "Key System express car and local bus, 1927",
+    "shows": "A Key System streetcar and a bus stand side by side at the curb beside a tile-roofed building while passengers cross between them. An automobile is parked at the left.",
+    "caption": "Express car and local bus in the co-ordinated service recently established by Key System Transit Company",
+    "printed in": {
+        "source": "electric-railway-journal-1927",
+        "issued": "1927-04-02",
+        "locator": "no. 14, p. 607 (George H. Harris, \"Buses and Cars Give Co-ordinated Local and Express Service\")"
+    },
+    "page": "https://archive.org/details/electricrailwayj691mcgrrich/page/n554",
+    "file": "https://archive.org/download/electricrailwayj691mcgrrich/page/n554.jpg",
+    "whole page": true,
+    "crop": [0.032, 0.3784, 0.9254, 0.6919],
+    "quality": "good; cut-out photograph with a ragged edge, about 2000 px wide",
+    "holder": "Prelinger Library",
+    "date": "1927-04",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw-Hill Publishing Co., April 2 1927",
+        "holder says": "NOT_IN_COPYRIGHT",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "key-system",
+            "number": "923"
+        }
+    ],
+    "companies": ["key-system"]
+}

@@ -1,0 +1,33 @@
+{
+    "id": "key-route-ferry-depot-and-train-shed-1904",
+    "title": "Key Route ferry depot and train shed, 1904",
+    "shows": "Tracks curve along the pier into a gabled timber train shed beside the depot building, with a ferryboat pulling out at the left. A man stands at the railing in the foreground.",
+    "caption": "FIG. 5.—KEY ROUTE FERRY DEPOT, TRAIN SHED AT RIGHT AND FERRYBOAT LEAVING SLIP AT LEFT",
+    "printed in": {
+        "source": "street-railway-journal-1904",
+        "issued": "1904-02-13",
+        "locator": "no. 7, p. 247 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")"
+    },
+    "page": "https://archive.org/details/streetrailwayjo231904newy/page/n262",
+    "file": "https://archive.org/download/streetrailwayjo231904newy/page/n262.jpg",
+    "whole page": true,
+    "crop": [0.079, 0.5453, 0.9285, 0.9275],
+    "quality": "good; photograph about 2600 px wide on the 2938 px page",
+    "holder": "Smithsonian Libraries",
+    "date": "1904-02",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 13 1904",
+        "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key Route pier terminal, at the bay end of the pier",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [],
+    "companies": ["key-system"]
+}

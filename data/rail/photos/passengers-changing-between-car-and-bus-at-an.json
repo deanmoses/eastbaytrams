@@ -1,0 +1,33 @@
+{
+    "id": "passengers-changing-between-car-and-bus-at-an",
+    "title": "Passengers changing between car and bus at an express stop, 1927",
+    "shows": "A Key System streetcar and a bus stand end to end on a tree-lined street. A woman steps down from the car and people board the bus.",
+    "caption": "Passengers transferring between car and bus at an express stop",
+    "printed in": {
+        "source": "electric-railway-journal-1927",
+        "issued": "1927-04-02",
+        "locator": "no. 14, p. 608 (George H. Harris, \"Buses and Cars Give Co-ordinated Local and Express Service\")"
+    },
+    "page": "https://archive.org/details/electricrailwayj691mcgrrich/page/n555",
+    "file": "https://archive.org/download/electricrailwayj691mcgrrich/page/n555.jpg",
+    "whole page": true,
+    "crop": [0.0639, 0.5828, 0.9565, 0.925],
+    "quality": "good; lower half of the page, cut-out photograph about 2050 px wide",
+    "holder": "Prelinger Library",
+    "date": "1927-04",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw-Hill Publishing Co., April 2 1927",
+        "holder says": "NOT_IN_COPYRIGHT",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "companies": ["key-system"]
+}

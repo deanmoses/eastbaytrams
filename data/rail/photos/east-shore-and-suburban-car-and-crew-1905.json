@@ -1,0 +1,31 @@
+{
+    "id": "east-shore-and-suburban-car-and-crew-1905",
+    "title": "East Shore and Suburban car and its crew, 1905",
+    "shows": "A single-truck electric car lettered East Shore and Suburban Railway stands beside a board building with a painted sign, two men in uniform in front of it.",
+    "page": "https://digicoll.lib.berkeley.edu/record/216352",
+    "file": "https://digicoll.lib.berkeley.edu/record/216352/files/cubanc_25_3_00397602a_ii.jpg",
+    "crop": [0.1247, 0.1245, 0.878, 0.7415],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.46:208--ALB",
+    "date": "1905",
+    "date from": "source",
+    "rights": {
+        "reason": "unpublished, made before 1906, maker unknown",
+        "evidence": "The library's caption reads 'East Shore and Suburban Railroad. 1905'. No maker is named and nothing shows it was published. The rule turns on that year: a photograph of 1906 would not count until 2027.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Richmond",
+        "town": "Richmond",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "east-shore-and-suburban"
+        }
+    ],
+    "companies": ["east-shore-and-suburban"]
+}

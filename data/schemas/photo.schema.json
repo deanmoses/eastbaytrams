@@ -1,0 +1,235 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "photo.schema.json",
+    "title": "Photograph",
+    "description": "An old photograph of the trams or trains that the campaign may publish: one in the public domain, or under a free license with the credit it asks for. A record says which and why, where the picture is held and where it was taken. Its file is not in the repo, and what photos/publish.py stores of it is in photos/images.json, never here. docs/research/photographs.md gives the rules of rights, and holds the photographs whose rights are not settled, which get no record.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+            "description": "What a caption calls it.",
+            "type": "string",
+            "minLength": 1
+        },
+        "shows": {
+            "description": "What is in the picture, written by looking at it and not from the source's caption. A page uses it as the picture's alt text.",
+            "type": "string",
+            "minLength": 1
+        },
+        "kind": {
+            "description": "`film` for a moving picture, which stays with its holder and gets no copy. Left out for a photograph.",
+            "enum": ["film"]
+        },
+        "weak": {
+            "description": "What an editor found weak in the picture. It keeps nothing off a page by itself: site/src/lib/photos/photos.ts says which kinds a page skips. A `repeat` is a second print of a photograph that has a better record, named in `repeat of`.",
+            "enum": ["repeat", "nothing to see", "engineering plate", "poor print"]
+        },
+        "repeat of": {
+            "description": "The better copy of the same photograph, by its id. Only with a `weak` of `repeat`.",
+            "$ref": "common.schema.json#/$defs/id"
+        },
+        "caption": {
+            "description": "The caption as printed with it, copied exactly. Only for a photograph taken from print.",
+            "type": "string",
+            "minLength": 1
+        },
+        "printed in": {
+            "title": "PrintedIn",
+            "description": "The book or journal the photograph was taken from. Only for a photograph taken from print.",
+            "type": "object",
+            "properties": {
+                "source": {
+                    "description": "The work, by its id in data/evidence/sources/. A journal's record is one volume.",
+                    "$ref": "common.schema.json#/$defs/id"
+                },
+                "issued": {
+                    "description": "The day of the issue, as 1904-02-13, where the work is a run of issues.",
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "locator": {
+                    "description": "Where in the work it is: the issue's number, the page or the plate, and the article where it is named, as `no. 7, p. 247`.",
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": ["source", "locator"],
+            "additionalProperties": false
+        },
+        "page": {
+            "description": "Where the holder shows it.",
+            "type": "string",
+            "pattern": "^https://"
+        },
+        "file": {
+            "description": "The address of the picture itself, to fetch it again. Left out where the holder's address does not last.",
+            "type": "string",
+            "pattern": "^https://"
+        },
+        "whole page": {
+            "description": "Held where the file is a whole page of a book or journal, which the photograph has to be cut from with `crop`.",
+            "type": "boolean",
+            "const": true
+        },
+        "crop": {
+            "description": "Cuts the picture out of its file: the left, top, right and bottom edges, each as a part of the file's width or height. It holds the photograph alone: no caption, margin, printed rule or neighboring picture. photos/CLAUDE.md says more.",
+            "type": "array",
+            "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+            },
+            "minItems": 4,
+            "maxItems": 4
+        },
+        "turn": {
+            "description": "Turns the cut picture upright, in degrees clockwise, where a plate is printed sideways. The `crop` is read on the file as it is, before the turn.",
+            "enum": [90, 180, 270]
+        },
+        "quality": {
+            "description": "A note on a printed photograph: how good the print is and about how wide the photograph is on the page.",
+            "type": "string",
+            "minLength": 1
+        },
+        "holder": {
+            "description": "The library or archive, with its collection and number where known.",
+            "type": "string",
+            "minLength": 1
+        },
+        "maker": {
+            "description": "The photographer or publisher, as the source states. Left out where none is named.",
+            "type": "string",
+            "minLength": 1
+        },
+        "date": {
+            "description": "When it was taken: a year, a month or a day, as `1908`, `1908-05` or `1908-05-24`.",
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+        },
+        "when": {
+            "description": "How to read the date where it is not outright. A photograph in a book of 1915 is `by` 1915, whatever year its caption claims.",
+            "enum": ["by", "after", "about"]
+        },
+        "date from": {
+            "description": "Whose date it is: the `source`'s, a `postmark`'s, or a session's own `reading` of the picture.",
+            "enum": ["source", "postmark", "reading"]
+        },
+        "rights": {
+            "$ref": "common.schema.json#/$defs/rights"
+        },
+        "place": {
+            "title": "PhotoPlace",
+            "description": "Where the picture was taken. Left out where nothing tells.",
+            "type": "object",
+            "properties": {
+                "where": {
+                    "description": "The place in words.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "town": {
+                    "description": "The town, by its `name` in data/rail/towns/. A city's page shows every photograph with its town. The Key Route's pier is given to Oakland.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "sure": {
+                    "description": "How closely it is known: `corner` to the block, `street` where only the street is, and `area` for anything wider, such as the pier.",
+                    "enum": ["corner", "street", "area"]
+                },
+                "point": {
+                    "description": "The longitude and latitude, only where `sure` is `corner`. It is the corner's point in maps/addresses/data/, so it is today's corner, and the camera stood somewhere near it.",
+                    "type": "array",
+                    "items": {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                },
+                "facing": {
+                    "description": "The way the camera looked, where it can be told.",
+                    "enum": ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
+                },
+                "from": {
+                    "description": "Whose place it is: the `source`'s, or a session's own `reading` of the picture.",
+                    "enum": ["source", "reading"]
+                }
+            },
+            "required": ["where", "sure"],
+            "additionalProperties": false
+        },
+        "cars": {
+            "description": "The cars in view, one entry for each kind of car, and an empty list where the street is empty. Every photograph with `services` and a copy for the web has it, since a service's page leaves out a photograph whose every car is surely another service's.",
+            "type": "array",
+            "items": {
+                "title": "Car",
+                "description": "A car in a photograph, or several alike.",
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "enum": ["tram", "train"]
+                    },
+                    "power": {
+                        "$ref": "common.schema.json#/$defs/power"
+                    },
+                    "company": {
+                        "description": "The company whose car it is, by its id in data/rail/companies/, only where the car or the date settles it.",
+                        "$ref": "common.schema.json#/$defs/id"
+                    },
+                    "service": {
+                        "description": "The service it was running, by its id in data/rail/services/, only where a sign on the car or the place settles it: a steam train at Berkeley station is the Southern Pacific's Shattuck Avenue service, and a tram at a corner ten services used is left with none.",
+                        "$ref": "common.schema.json#/$defs/id"
+                    },
+                    "number": {
+                        "description": "The car's number, where it can be read.",
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": ["type", "power"],
+                "additionalProperties": false
+            }
+        },
+        "tracks": {
+            "description": "The tracks that lay in the streets in view, by their ids in data/rail/tracks/, each in the photograph's town. Like `services` they say what lay there at any time, not which rails the picture shows: where two companies had rails in a street, both are named. A street with no track record is told in `place.where` only.",
+            "type": "array",
+            "items": {
+                "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "services": {
+            "description": "The services that ran at the place, by their ids in data/rail/services/. For a `corner` they are those the built map has within 40 m of the point. For a `street` they were picked by hand. They say what ran there, at any time, not what the picture shows: a view of 1870 on Broadway lists the electric lines that came later.",
+            "type": "array",
+            "items": {
+                "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "traces": {
+            "description": "The traces whose place the picture shows, by their ids in data/rail/traces/. A trace's page shows every photograph that names it.",
+            "type": "array",
+            "items": {
+                "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "companies": {
+            "description": "The companies the picture belongs to, by their ids in data/rail/companies/. A picture of a car with no place has this and no `services`. A picture of a bus with no tram or train in it belongs to none: a company's page shows its photographs, and the pages are of trams and trains. A company's page leaves out one whose date is outside the company's years or whose `cars` are all another company's, so where a place had two companies' rails and the cars are one's, say so in `cars`. A picture of an Oakland Traction car names Oakland Traction, not the Key System that took it over.",
+            "type": "array",
+            "items": {
+                "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        }
+    },
+    "required": ["id", "title", "shows", "page", "holder", "date", "rights"],
+    "additionalProperties": false
+}

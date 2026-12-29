@@ -85,7 +85,7 @@
                     "minItems": 1
                 },
                 "photo": {
-                    "description": "The photograph that leads the page, by its id in data/photos.json.",
+                    "description": "The photograph that leads the page, by its id in data/rail/photos/.",
                     "$ref": "common.schema.json#/$defs/id"
                 }
             },

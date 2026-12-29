@@ -1,7 +1,7 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
 // when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
 // a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a trace's town and services exist, that every town a track, a photograph or the built map names is a record, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a trace's town and services exist, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -22,6 +22,7 @@ const FOLDERS = {
     'evidence/sources': 'source.schema.json',
     'evidence/claims': 'claim.schema.json',
     'rail/companies': 'company.schema.json',
+    'rail/photos': 'photo.schema.json',
     'rail/tracks': 'track.schema.json',
     'rail/services': 'service.schema.json',
     'rail/towns': 'town.schema.json',
@@ -98,6 +99,7 @@ const services = loaded.get('rail/services') ?? new Map<string, Json>();
 
 const sources = loaded.get('evidence/sources') ?? new Map<string, Json>();
 const traces = loaded.get('rail/traces') ?? new Map<string, Json>();
+const photos = loaded.get('rail/photos') ?? new Map<string, Json>();
 
 for (const [id, claim] of claims) {
     if (claim['quote'] === undefined && claim['statement'] === undefined) {
@@ -135,6 +137,7 @@ for (const [kind, all] of [
     ['track', tracks],
     ['service', services],
     ['trace', traces],
+    ['photo', photos],
 ] as const) {
     for (const [id, record] of all) {
         for (const claim of [...held(record, 'claims'), ...held(record, 'against')].flatMap((list) => strings(list))) {
@@ -212,13 +215,10 @@ for (const [id, service] of services) {
     slugs.set(slug, id);
 }
 // The towns are those whose limits the map is cut by, each once, and no two pages share an address. A town named by
-// a track, a trace, a photograph or the built map is one of them, and a town's photograph is in data/photos.json.
+// a track, a trace, a photograph or the built map is one of them, and a town's photograph is a record.
 const places = loaded.get('rail/towns') ?? new Map<string, Json>();
 const townNames = new Set<string>();
 const townSlugs = new Set<unknown>();
-const wholePhotos = read(path.join(DATA, 'photos.json'));
-const photos = records(isRecord(wholePhotos) ? wholePhotos['photos'] : undefined);
-const photoIds = new Set(photos.map((photo) => photo['id']));
 for (const [id, town] of places) {
     const name = String(town['name']);
     const page = isRecord(town['page']) ? town['page'] : {};
@@ -227,8 +227,8 @@ for (const [id, town] of places) {
     if (townSlugs.has(slug)) problems.push(`town ${id}: its page's slug is another town's too`);
     townNames.add(name);
     if (slug !== undefined) townSlugs.add(slug);
-    if (typeof photo === 'string' && !photoIds.has(photo)) {
-        problems.push(`town ${id}: no photograph ${photo} in data/photos.json`);
+    if (typeof photo === 'string' && !photos.has(photo)) {
+        problems.push(`town ${id}: no photograph ${photo} in data/rail/photos/`);
     }
 }
 const TOWNS = 'maps/network/data/towns.json';
@@ -243,10 +243,69 @@ const noTown = (town: unknown): town is string => typeof town === 'string' && !t
 for (const [id, track] of tracks) {
     if (noTown(track['town'])) problems.push(`track ${id}: no town named ${track['town']} in data/rail/towns/`);
 }
-for (const photo of photos) {
+// A photograph names only what is there, and the photograph that leads a page is a record.
+for (const [id, photo] of photos) {
     const town = isRecord(photo['place']) ? photo['place']['town'] : undefined;
-    if (noTown(town))
-        problems.push(`data/photos.json: ${String(photo['id'])} is in ${town}, no town of data/rail/towns/`);
+    if (noTown(town)) problems.push(`photo ${id}: it is in ${town}, no town of data/rail/towns/`);
+    for (const [field, all, folder] of [
+        ['tracks', tracks, 'rail/tracks'],
+        ['services', services, 'rail/services'],
+        ['traces', traces, 'rail/traces'],
+        ['companies', companies, 'rail/companies'],
+    ] as const) {
+        for (const name of strings(photo[field])) {
+            if (!all.has(name))
+                problems.push(`photo ${id}: no ${name} in data/${folder}/, which its \`${field}\` name`);
+        }
+    }
+    for (const car of records(photo['cars'])) {
+        const { service } = car;
+        if (typeof service === 'string' && !services.has(service)) {
+            problems.push(`photo ${id}: a car of it is of ${service}, which is not in data/rail/services/`);
+        }
+    }
+    const source = isRecord(photo['printed in']) ? photo['printed in']['source'] : undefined;
+    if (typeof source === 'string' && !sources.has(source)) {
+        problems.push(`photo ${id}: it was printed in ${source}, which is not in data/evidence/sources/`);
+    }
+    const better = photo['repeat of'];
+    if (typeof better === 'string' && (!photos.has(better) || better === id)) {
+        problems.push(`photo ${id}: it is a repeat of ${better}, which is no other photograph`);
+    }
+    if ((photo['weak'] === 'repeat') !== (better !== undefined)) {
+        problems.push(
+            `photo ${id}: a \`repeat\` names the photograph it repeats in \`repeat of\`, and no other has one`,
+        );
+    }
+    // The campaign publishes it, so its rights are never copyright, and say when they were looked at.
+    const rights = isRecord(photo['rights']) ? photo['rights'] : {};
+    if (rights['reason'] === 'in copyright') problems.push(`photo ${id}: a photograph in copyright gets no record`);
+    if (rights['checked'] === undefined) problems.push(`photo ${id}: its rights do not say when they were checked`);
+}
+for (const [kind, all] of [
+    ['service', services],
+    ['company', companies],
+    ['trace', traces],
+] as const) {
+    for (const [id, record] of all) {
+        const lead = isRecord(record['page']) ? record['page']['photo'] : undefined;
+        if (typeof lead === 'string' && !photos.has(lead)) {
+            problems.push(`${kind} ${id}: no photograph ${lead} in data/rail/photos/`);
+        }
+    }
+}
+// What photos/publish.py stored is of photographs that have a record.
+const fitsImages = ajv.getSchema('photo-images.schema.json');
+if (fitsImages === undefined) throw new Error('data/schemas/photo-images.schema.json is missing.');
+const IMAGES = 'photos/images.json';
+const images = read(path.join(DATA, '..', IMAGES));
+if (fitsImages(images) !== true) {
+    problems.push(
+        ...(fitsImages.errors ?? []).map((error) => `${IMAGES}: ${error.instancePath} ${error.message ?? ''}`),
+    );
+}
+for (const id of Object.keys(isRecord(images) ? images : {})) {
+    if (!photos.has(id)) problems.push(`${IMAGES}: no photograph ${id} in data/rail/photos/`);
 }
 // A trace is in a town that has a record, names services that are there, and shares its page's address with no other.
 const traceSlugs = new Map<string, string>();

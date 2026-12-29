@@ -1,0 +1,43 @@
+{
+    "id": "a-typical-key-route-suburban-station-1909",
+    "title": "A typical Key Route suburban station, 1909",
+    "shows": "A low shingled station shelter among trees beside the track, with houses behind.",
+    "weak": "nothing to see",
+    "caption": "Oakland Electric Railways—Typical Suburban Station",
+    "printed in": {
+        "source": "electric-railway-journal-1909",
+        "issued": "1909-10-02",
+        "locator": "no. 14, plate XXXVII (article on the Oakland electric railways)"
+    },
+    "page": "https://archive.org/details/electricrailway341909newy/page/n620",
+    "file": "https://archive.org/download/electricrailway341909newy/page/n620.jpg",
+    "whole page": true,
+    "crop": [0.5186, 0.3556, 0.9419, 0.498],
+    "quality": "fair; small, about 1200 px wide",
+    "holder": "Smithsonian Libraries",
+    "date": "1909-10",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., October 2 1909",
+        "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key Route Piedmont station, 40th Street at Piedmont Avenue, Oakland",
+        "town": "Oakland",
+        "point": [-122.25344, 37.82572],
+        "sure": "corner",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "service": "key-piedmont"
+        }
+    ],
+    "services": ["key-40th", "key-piedmont", "key-10"],
+    "companies": ["key-system"]
+}

@@ -1,0 +1,37 @@
+{
+    "id": "derailed-southern-pacific-electric-train-east-oakland-1928",
+    "title": "Derailed Southern Pacific electric train, East Oakland, 1928",
+    "shows": "A three-car steel electric train with pantographs stands beside a steam locomotive, with a crowd of men along the track. Coarse newspaper halftone, though the scan is very large.",
+    "weak": "poor print",
+    "page": "https://commons.wikimedia.org/wiki/File:EBEL_derailment_at_8th_Avenue,_July_1928.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/3/3f/EBEL_derailment_at_8th_Avenue%2C_July_1928.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "holder": "Newspapers.com clipping of The Oakland Post Enquirer, as stated",
+    "maker": "The Oakland Post Enquirer; photographer unknown",
+    "date": "1928-07",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Printed in The Oakland Post Enquirer of 27 July 1928, the day of the derailment; works published in 1928 entered the US public domain in 2024.",
+        "holder says": "{{PD-scan|PD-US-expired}}",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "near East 7th Street and 8th Avenue, East Oakland",
+        "town": "Oakland",
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "southern-pacific"
+        },
+        {
+            "type": "train",
+            "power": "steam",
+            "company": "southern-pacific"
+        }
+    ],
+    "companies": ["southern-pacific"]
+}

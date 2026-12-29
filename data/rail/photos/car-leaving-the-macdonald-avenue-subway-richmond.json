@@ -1,0 +1,36 @@
+{
+    "id": "car-leaving-the-macdonald-avenue-subway-richmond",
+    "title": "Car leaving the Macdonald Avenue subway, Richmond",
+    "shows": "An electric car climbs out of a concrete underpass beneath the railroad, with the Southern Pacific depot on the left, an automobile at the fence and wires overhead.",
+    "page": "https://digicoll.lib.berkeley.edu/record/210870",
+    "file": "https://digicoll.lib.berkeley.edu/record/210870/files/cubanc_25_3_00402464a_ii.jpg",
+    "crop": [0.02, 0.058, 0.98, 0.825],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:042--ALB",
+    "maker": "Turrill & Miller",
+    "date": "1910",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "A view by the San Francisco firm Turrill & Miller with its title lettered in the negative, 'New 50,000 Dollar Subway under Southern Pacific R.R. Showing S.P. Depot. 20th St. & McDonald Av., Richmond': the form the firm sold its views in. The library's caption names the firm. The cars and the automobile are of about 1910.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Macdonald Avenue subway under the Southern Pacific, at 20th Street, Richmond",
+        "town": "Richmond",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "east-shore-and-suburban",
+            "number": "48"
+        }
+    ],
+    "tracks": ["ess-macdonald-ave"],
+    "services": ["key-1"],
+    "companies": ["east-shore-and-suburban", "key-system"]
+}

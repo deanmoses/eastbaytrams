@@ -1,0 +1,38 @@
+{
+    "id": "loading-station-at-the-key-route-pier-terminal",
+    "title": "Loading station at the Key Route pier terminal",
+    "shows": "Inside the open timber-trussed train shed at the pier: one train, its lead car numbered 502, stands at the platform beside ticket gates, and two more trains, one led by car 504, wait on the tracks to the right. Arc lamps hang from the roof.",
+    "page": "https://commons.wikimedia.org/wiki/File:Key_Pier_(cropped).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/7/78/Key_Pier_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "holder": "Smithsonian Libraries, via Internet Archive Book Images on Flickr",
+    "maker": "Electric Railway Journal (McGraw Publishing Co., New York)",
+    "date": "1909",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Cropped from Plate XXXIX of Electric Railway Journal vol. 34 (1909), captioned 'Oakland Electric Railways - Loading Station at Key Route Pier Terminal'; Internet Archive page n620 of electricrailway341909newy.",
+        "holder says": "{{Flickr-no known copyright restrictions}}",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key Route pier terminal train shed, San Francisco Bay off Oakland",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "number": "502"
+        },
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "number": "504"
+        }
+    ],
+    "companies": ["key-system"]
+}

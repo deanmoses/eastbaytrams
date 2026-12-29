@@ -1,7 +1,7 @@
-// Picks the old photographs a page shows from data/photos.json. It reads no file, so a page and the test both hand
-// it the file's contents. site/CLAUDE.md says more, under "Photographs".
+// Picks the old photographs a page shows from the records in data/rail/photos/. It reads no file, so a page and the
+// test both hand it the photographs. site/CLAUDE.md says more, under "Photographs".
 import { inWords } from '../words.ts';
-import type { Car, Fleet, Photo, PhotoEntry, PhotoFile, Ran } from './types.ts';
+import type { Car, Fleet, Photo, PhotoEntry, PhotoImages, Photograph, Ran } from './types.ts';
 
 /** Where the copies for the web are served from: the photos-derived bucket, as photos/CLAUDE.md describes. */
 export const PHOTO_HOST = 'https://photos.eastbaytrams.org';
@@ -36,6 +36,18 @@ function shown(entry: PhotoEntry): Photo | undefined {
                 ? undefined
                 : { name: rights.license, url: rights['license url'], credit: rights.credit ?? '' },
     };
+}
+
+/**
+ * Each photograph's record with its copies for the web, where photos/images.json has any. This is the one place the two
+ * are joined: a build does it in built.ts and a test in ../rail/read-records.ts.
+ */
+export function withImages(records: Photograph[], images: PhotoImages): PhotoEntry[] {
+    return records.map((record) => {
+        const { path, widths, pixels } = images[record.id] ?? {};
+        if (path === undefined || widths === undefined || pixels === undefined) return record;
+        return { ...record, image: { path, widths, pixels } };
+    });
 }
 
 /** How far out a date told as `about` may be, in years: a photograph's, then a service's. */
@@ -78,8 +90,8 @@ function rank(entry: PhotoEntry, service: Ran): number {
 const SKIPPED: ReadonlySet<string> = new Set(['repeat', 'nothing to see', 'engineering plate', 'poor print']);
 
 /** The photographs with copies for the web and no weakness a page skips. */
-const copied = (file: PhotoFile): PhotoEntry[] =>
-    file.photos.filter((entry) => entry.image !== undefined && (entry.weak === undefined || !SKIPPED.has(entry.weak)));
+const copied = (file: PhotoEntry[]): PhotoEntry[] =>
+    file.filter((entry) => entry.image !== undefined && (entry.weak === undefined || !SKIPPED.has(entry.weak)));
 
 /**
  * A page's photographs as it shows them: the one picked by hand to lead it first, then the rest in their order.
@@ -102,7 +114,7 @@ function led(chosen: PhotoEntry[], lead: string | undefined, gives: string, must
  * the service's own cars first, then closest first: a photograph of a place few services passed is more likely
  * to show this one than a photograph of a corner that ten did. Then oldest first.
  */
-export function photosOf(file: PhotoFile, service: Ran, lead?: string): Photo[] {
+export function photosOf(file: PhotoEntry[], service: Ran, lead?: string): Photo[] {
     const here = copied(file)
         .filter(
             (entry) =>
@@ -133,7 +145,7 @@ const oldestFirst = (a: PhotoEntry, b: PhotoEntry): number => a.date.localeCompa
  * is the city's, so none is left out. `lead` is the id of the one picked by hand, which comes first. The rest are
  * oldest first.
  */
-export function photosIn(file: PhotoFile, town: string, lead?: string): Photo[] {
+export function photosIn(file: PhotoEntry[], town: string, lead?: string): Photo[] {
     const here = copied(file)
         .filter((entry) => entry.place?.town === town)
         .toSorted(oldestFirst);
@@ -149,7 +161,7 @@ export function photosIn(file: PhotoFile, town: string, lead?: string): Photo[] 
  * The photographs of a trace, by its id, and only those with copies for the web: those that name it. `lead` is the
  * id of the one picked by hand, which comes first. The rest are oldest first.
  */
-export function photosAt(file: PhotoFile, trace: string, lead?: string): Photo[] {
+export function photosAt(file: PhotoEntry[], trace: string, lead?: string): Photo[] {
     const here = copied(file)
         .filter((entry) => entry.traces?.includes(trace) === true)
         .toSorted(oldestFirst);
@@ -162,7 +174,7 @@ export function photosAt(file: PhotoFile, trace: string, lead?: string): Photo[]
  * and the empty street is kept. `lead` is the id of the one picked by hand, which comes first. The rest are oldest
  * first.
  */
-export function photosBy(file: PhotoFile, fleet: Fleet, lead?: string): Photo[] {
+export function photosBy(file: PhotoEntry[], fleet: Fleet, lead?: string): Photo[] {
     const own = (car: Car): boolean =>
         fleet.types.includes(car.type) && (car.company === undefined || car.company === fleet.company);
     const its = copied(file)

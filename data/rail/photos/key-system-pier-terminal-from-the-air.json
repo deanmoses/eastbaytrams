@@ -1,0 +1,35 @@
+{
+    "id": "key-system-pier-terminal-from-the-air",
+    "title": "Key System pier terminal from the air",
+    "shows": "An aerial view of the pier end: a terminal building with a dark domed roof and a ferry slip, trains standing at four long platform canopies, a curving road on a rock-edged fill, a water tank at the right and open bay all round.",
+    "page": "https://www.flickr.com/photos/rideact/15610576285/",
+    "file": "https://live.staticflickr.com/5613/15610576285_44a1042b5c_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1062",
+    "date": "1936",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key System pier terminal",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "companies": ["key-system"]
+}

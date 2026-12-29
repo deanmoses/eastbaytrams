@@ -1,0 +1,32 @@
+{
+    "id": "trams-on-the-trestle-at-trestle-glen",
+    "title": "Trams on the trestle at Trestle Glen",
+    "shows": "A long, high timber trestle crosses a bare valley, with two open electric cars and people standing on it and a framed tower at its far end.",
+    "page": "https://digicoll.lib.berkeley.edu/record/73937",
+    "file": "https://digicoll.lib.berkeley.edu/record/73937/files/I0001437A.jpg",
+    "crop": [0.058, 0.075, 0.9427, 0.927],
+    "holder": "UC Berkeley, Bancroft Library, Frank B. Rodolph Photograph Collection, BANC PIC 1905.17161:056--PIC",
+    "maker": "Rodolph, Frank B. (Frank Bequette), 1843-1923",
+    "date": "1893",
+    "when": "after",
+    "date from": "source",
+    "rights": {
+        "reason": "unpublished, maker died before 1956",
+        "evidence": "The library names the photographer, Frank B. Rodolph, who died in 1923, and dates the print 1893 to 1900.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Trestle Glen, Oakland",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "companies": ["key-system"]
+}

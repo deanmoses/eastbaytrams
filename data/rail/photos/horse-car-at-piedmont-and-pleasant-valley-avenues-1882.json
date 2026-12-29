@@ -1,0 +1,32 @@
+{
+    "id": "horse-car-at-piedmont-and-pleasant-valley-avenues-1882",
+    "title": "Horse car at Piedmont and Pleasant Valley avenues, 1882",
+    "shows": "An open horse car with a striped awning stands behind a board fence, its driver at the front, with a small house and trees beyond.",
+    "page": "https://digicoll.lib.berkeley.edu/record/210935",
+    "file": "https://digicoll.lib.berkeley.edu/record/210935/files/cubanc_25_3_00402529a_ii.jpg",
+    "crop": [0.036, 0.208, 0.954, 0.7905],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:140--ALB",
+    "date": "1882",
+    "date from": "source",
+    "rights": {
+        "reason": "unpublished, made before 1906, maker unknown",
+        "evidence": "The caption typed on the print begins 'Taken 1882'. No maker is named and nothing shows it was published.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Piedmont Avenue at Pleasant Valley Avenue, Oakland",
+        "town": "Oakland",
+        "point": [-122.24743, 37.83025],
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "horse"
+        }
+    ],
+    "services": ["key-10", "key-27"],
+    "companies": ["key-system"]
+}

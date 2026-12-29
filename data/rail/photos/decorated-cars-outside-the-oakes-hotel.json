@@ -1,0 +1,34 @@
+{
+    "id": "decorated-cars-outside-the-oakes-hotel",
+    "title": "Decorated cars outside the Oakes Hotel",
+    "shows": "Four electric cars hung with bunting stand nose to tail in a dirt street in front of a three-storey hotel whose parapet reads 'Oakes Hotel'; the leading car is lettered 'Oakland San Leandro and Haywards' and dozens of men and boys pose beside it.",
+    "page": "https://www.flickr.com/photos/rideact/15423931579/",
+    "file": "https://live.staticflickr.com/3953/15423931579_a1ff99b1a3_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 1800 by 1200 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1098",
+    "date": "1892",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "outside the Oakes Hotel, Hayward",
+        "town": "Hayward",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "companies": ["key-system"]
+}

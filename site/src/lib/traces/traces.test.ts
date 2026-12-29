@@ -5,8 +5,7 @@ import { test } from 'node:test';
 import type { Limits } from '../cities/types.ts';
 import { networkOf } from '../map/network.ts';
 import { photosAt } from '../photos/photos.ts';
-import type { PhotoFile } from '../photos/types.ts';
-import { readClaims, readMap, readRecords, readTraces } from '../rail/read-records.ts';
+import { readClaims, readMap, readPhotos, readRecords, readTraces } from '../rail/read-records.ts';
 import { toldOf } from '../rail/told.ts';
 import { servicePages } from '../services/services.ts';
 import type { Overlaps } from '../services/types.ts';
@@ -82,7 +81,7 @@ test('the Northbrae Tunnel links to the trains that ran through it', () => {
 });
 
 test('a photograph that names a trace is on its page, and the lead is one of them', () => {
-    const photos = read('data/photos.json') as PhotoFile;
+    const photos = readPhotos();
     for (const one of pages) {
         const shown = photosAt(photos, one.id, one.photo);
         if (one.photo !== undefined) assert.equal(shown[0]?.id, one.photo, one.id);

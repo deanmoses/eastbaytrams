@@ -1,0 +1,38 @@
+{
+    "id": "seven-car-southern-pacific-electric-train-on-an",
+    "title": "Seven-car Southern Pacific electric train on an Alameda street",
+    "shows": "A seven-car electric train with pantographs runs on track along a residential street beside a sidewalk, fence and houses.",
+    "caption": "Seven-Car Train Operating Out of Alameda Mole",
+    "printed in": {
+        "source": "electric-railway-journal-1923",
+        "issued": "1923-04-14",
+        "locator": "no. 15, p. 636"
+    },
+    "page": "https://archive.org/details/transit-journal-1932_1923-04-14_61_15/page/n5",
+    "file": "https://archive.org/download/transit-journal-1932_1923-04-14_61_15/page/n5.jpg",
+    "whole page": true,
+    "crop": [0.1033, 0.2991, 0.9662, 0.6552],
+    "quality": "fair to good; about 2350 px wide; grey camera scan of a halftone",
+    "holder": "Internet Archive",
+    "date": "1923-04",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. 61, no. 15, April 14 1923",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "a residential street in Alameda",
+        "town": "Alameda",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "southern-pacific"
+        }
+    ],
+    "companies": ["southern-pacific"]
+}

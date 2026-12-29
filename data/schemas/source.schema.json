@@ -10,7 +10,7 @@
         },
         "type": {
             "description": "What kind of work it is. A `newspaper` or a `magazine` is a run of issues, and an `article` is one piece in one issue.",
-            "enum": ["map", "newspaper", "magazine", "article", "government record", "report", "website"]
+            "enum": ["map", "newspaper", "magazine", "article", "book", "government record", "report", "website"]
         },
         "primary": {
             "description": "True where it was made at the time of what it reports, and false where it was written later, looking back.",

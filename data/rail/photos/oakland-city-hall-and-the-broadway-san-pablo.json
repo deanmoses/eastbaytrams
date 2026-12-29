@@ -1,0 +1,35 @@
+{
+    "id": "oakland-city-hall-and-the-broadway-san-pablo",
+    "title": "Oakland City Hall and the Broadway, San Pablo and Telegraph junction, 1923 postcard",
+    "shows": "View from a rooftop over the City Hall and its plaza to the flatiron building where the avenues fork. Several streetcars are in the streets on both sides of the flatiron and beside the plaza, and tracks show in the paving.",
+    "page": "https://www.loc.gov/pictures/item/2025662411/",
+    "file": "https://tile.loc.gov/storage-services/master/pnp/pcrd/1a00000/1a00000/1a00700/1a00788u.tif",
+    "crop": [0.068, 0.1, 0.925, 0.87],
+    "holder": "Library of Congress, Prints & Photographs Division, Postcard collection, PCRD 1 - California - Oakland, no. 3s; LC-DIG-pcrd-1a00788",
+    "maker": "J.C. Bardell (copyright claimant); Pacific Novelty Co.",
+    "date": "1923",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "A printed souvenir picture card captioned \"Oakland, Cal.\" in the image; the Library of Congress dates it 1923 and notes \"Copyright by: J.C. Bardell\".",
+        "holder says": "No known restrictions on publication.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "City Hall plaza and the junction of Broadway, San Pablo Avenue and Telegraph Avenue at 14th Street, Oakland",
+        "town": "Oakland",
+        "point": [-122.27114, 37.80431],
+        "sure": "corner",
+        "facing": "north",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "services": ["key-12", "key-3", "key-10", "key-18", "key-4", "key-5", "key-6"],
+    "companies": ["key-system"]
+}

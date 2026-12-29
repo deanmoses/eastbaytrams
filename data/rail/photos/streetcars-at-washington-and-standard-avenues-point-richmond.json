@@ -1,0 +1,38 @@
+{
+    "id": "streetcars-at-washington-and-standard-avenues-point-richmond",
+    "title": "Streetcars at Washington and Standard avenues, Point Richmond",
+    "shows": "Two streetcars stand among false-front wooden saloons and shops with awnings at a dirt junction, with men walking in the street.",
+    "caption": "JUNCTION OF WASHINGTON AVENUE AND STANDARD AVENUE",
+    "printed in": {
+        "source": "richmond-pittsburg-of-the-west-1907",
+        "locator": "unnumbered page"
+    },
+    "page": "https://archive.org/details/cua_000422/page/n52",
+    "file": "https://archive.org/download/cua_000422/page/n52.jpg",
+    "whole page": true,
+    "crop": [0.1097, 0.0911, 0.8636, 0.3878],
+    "quality": "fair, pale; about 1500 px wide",
+    "holder": "UC Davis Library, Special Collections (California Revealed)",
+    "date": "1907",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Richmond, the Pittsburg of the West, Richmond Chamber of Commerce, 1907",
+        "holder says": "Public Domain. No restrictions on use.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Washington Avenue at Standard Avenue, Point Richmond",
+        "town": "Richmond",
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "east-shore-and-suburban"
+        }
+    ],
+    "companies": ["east-shore-and-suburban"]
+}

@@ -1,0 +1,36 @@
+{
+    "id": "steam-engine-on-telegraph-avenue-at-temescal-1887",
+    "title": "Steam engine on Telegraph Avenue at Temescal, 1887",
+    "shows": "A small steam locomotive stands on track laid in an unpaved street, with men beside it, wooden buildings on both sides and a fence advertising 'Old Judge Cigarettes'; in the foreground two tracks cross a plank bridge. A typed sheet below says it is the Temescal terminus in 1887, the planking is the bridge over the creek, and horse car barns stand beyond the bridge at the right.",
+    "page": "https://www.flickr.com/photos/rideact/20662849254/",
+    "file": "https://live.staticflickr.com/710/20662849254_736ba4d5c9_b.jpg",
+    "crop": [0, 0, 1, 0.69],
+    "quality": "The file is the largest Flickr serves without signing in. The original is 5571 by 5427 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr",
+    "date": "1887",
+    "date from": "source",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Telegraph Avenue at Temescal Creek, Oakland",
+        "town": "Oakland",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "steam"
+        }
+    ],
+    "tracks": ["key-telegraph-ave", "ot-telegraph-ave", "sp-telegraph-ave"],
+    "services": ["key-5"],
+    "companies": ["key-system"]
+}

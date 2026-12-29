@@ -1,0 +1,29 @@
+{
+    "id": "12th-and-broadway-streets-oakland-1923-postcard",
+    "title": "12th and Broadway Streets, Oakland, 1923 postcard",
+    "shows": "Postcard view from above of a tall office building on the corner. In the street below, streetcar tracks cross and curve through the intersection, with a few automobiles and a group of people standing at the corner.",
+    "weak": "nothing to see",
+    "page": "https://www.loc.gov/pictures/item/2025662410/",
+    "file": "https://tile.loc.gov/storage-services/master/pnp/pcrd/1a00000/1a00000/1a00700/1a00787u.tif",
+    "holder": "Library of Congress, Prints & Photographs Division, Postcard collection, PCRD 1 - California - Oakland, no. 3r; LC-DIG-pcrd-1a00787",
+    "maker": "J.C. Bardell (copyright claimant); Pacific Novelty Co.",
+    "date": "1923",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "A printed picture postcard with its caption lettered in the image; the Library of Congress dates it 1923 and notes \"Copyright by: J.C. Bardell\" and \"Associated names: Bardell; Pacific Novelty Co.\"",
+        "holder says": "No known restrictions on publication.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Broadway at 12th Street, Oakland",
+        "town": "Oakland",
+        "point": [-122.27203, 37.80293],
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-broadway", "ot-12th-st"],
+    "services": ["key-1", "key-14", "key-8", "key-4", "key-5", "key-6", "key-10", "key-18"],
+    "companies": ["key-system"]
+}

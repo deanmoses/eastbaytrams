@@ -1,0 +1,39 @@
+{
+    "id": "key-route-inn-broadway-at-22nd-street-oakland",
+    "title": "Key Route Inn, Broadway at 22nd Street, Oakland",
+    "shows": "A streetcar with open end sections passes a large half-timbered hotel with a square tower and a sign reading 'Key Route Inn', on a muddy street with rails. The print is lettered 'BROADWAY AT 22ND STREET, OAKLAND'.",
+    "page": "https://www.flickr.com/photos/rideact/12094587903/",
+    "file": "https://live.staticflickr.com/3761/12094587903_0875fed486_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 4278 by 3544 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, s4-039-001-s",
+    "date": "1908",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence. (This one is filed among the company negatives as a copy negative.).",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Broadway at 22nd Street, Oakland",
+        "town": "Oakland",
+        "point": [-122.26677, 37.81155],
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "oakland-traction",
+            "number": "174"
+        }
+    ],
+    "tracks": ["ot-broadway"],
+    "services": ["key-10", "key-18", "key-6", "key-22nd"],
+    "companies": ["oakland-traction"]
+}

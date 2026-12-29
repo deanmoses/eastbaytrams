@@ -1,0 +1,33 @@
+{
+    "id": "east-fourteenth-street-san-leandro-1920s",
+    "title": "East Fourteenth Street, San Leandro, 1920s",
+    "shows": "Double track runs down the middle of a paved main street past a columned bank with a STATE BANK sign, with parked automobiles and span wires overhead.",
+    "caption": "EAST FOURTEENTH STREET, SAN LEANDRO",
+    "printed in": {
+        "source": "merritt-1928",
+        "locator": "unnumbered plate facing p. 567"
+    },
+    "page": "https://archive.org/details/historyofalameda01merr/page/n570",
+    "file": "https://archive.org/download/historyofalameda01merr/page/n570.jpg",
+    "whole page": true,
+    "crop": [0.0835, 0.2017, 0.7515, 0.7404],
+    "quality": "good; about 1420 px wide",
+    "holder": "San Francisco Public Library",
+    "date": "1928",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "East Fourteenth Street",
+        "town": "San Leandro",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-international-blvd"],
+    "services": ["key-1"],
+    "companies": ["key-system"]
+}

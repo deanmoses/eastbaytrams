@@ -1,0 +1,25 @@
+{
+    "id": "open-car-for-piedmont-under-the-eucalyptus",
+    "title": "Open car for Piedmont under the eucalyptus",
+    "shows": "An open-sided cable car full of passengers, with a board on its end reading This car direct to Piedmont, stands on a dirt road beneath tall eucalyptus trees.",
+    "page": "https://digicoll.lib.berkeley.edu/record/211408",
+    "file": "https://digicoll.lib.berkeley.edu/record/211408/files/cubanc_25_3_00402639a_ii.jpg",
+    "crop": [0.0453, 0.0505, 0.9573, 0.8659],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:247--ALB",
+    "date": "1898",
+    "when": "by",
+    "date from": "source",
+    "rights": {
+        "reason": "unpublished, made before 1906, maker unknown",
+        "evidence": "The library's caption names the Piedmont and Mountain View Railway. Wikipedia's Key System article lists that company among the six merged in 1898, so the picture is older than 1906. No maker is named and nothing shows it was published.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "cable"
+        }
+    ],
+    "companies": ["key-system"]
+}

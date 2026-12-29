@@ -1,0 +1,26 @@
+{
+    "id": "piedmont-and-mountain-view-railway-car-114",
+    "title": "Piedmont and Mountain View Railway car 114",
+    "shows": "An electric car numbered 114 and lettered Pied. & Mt. View Ry. stands with three uniformed men at its rear step.",
+    "page": "https://digicoll.lib.berkeley.edu/record/211415",
+    "file": "https://digicoll.lib.berkeley.edu/record/211415/files/cubanc_25_3_00402643a_ii.jpg",
+    "crop": [0.078, 0.0925, 0.9093, 0.719],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:251--ALB",
+    "date": "1898",
+    "when": "by",
+    "date from": "reading",
+    "rights": {
+        "reason": "unpublished, made before 1906, maker unknown",
+        "evidence": "The car is lettered for the Piedmont and Mountain View Railway. Wikipedia's Key System article lists that company among the six merged in 1898, so the picture is older than 1906. No maker is named and nothing shows it was published.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "number": "114"
+        }
+    ],
+    "companies": ["key-system"]
+}

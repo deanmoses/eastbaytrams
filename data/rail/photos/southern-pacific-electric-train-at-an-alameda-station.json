@@ -1,0 +1,37 @@
+{
+    "id": "southern-pacific-electric-train-at-an-alameda-station",
+    "title": "Southern Pacific electric train at an Alameda station, about 1911",
+    "shows": "Passengers walk along a platform beside a steel electric train with a pantograph, with a station shelter at the left and bracket-arm poles overhead.",
+    "caption": "ALAMEDA'S SUPERB ELECTRIC SUBURBAN SERVICE",
+    "printed in": {
+        "source": "alameda-california-1911",
+        "locator": "p. 39"
+    },
+    "page": "https://archive.org/details/alamedacaliforni00irvi/page/n41",
+    "file": "https://archive.org/download/alamedacaliforni00irvi/page/n41.jpg",
+    "whole page": true,
+    "crop": [0.0461, 0.0787, 0.8727, 0.41],
+    "quality": "good; about 2150 px wide",
+    "holder": "Harold B. Lee Library",
+    "date": "1911",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Alameda, California, San Francisco: Sunset Magazine Homeseekers' Bureau, 1911",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "a station in Alameda",
+        "town": "Alameda",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "southern-pacific"
+        }
+    ],
+    "companies": ["southern-pacific"]
+}

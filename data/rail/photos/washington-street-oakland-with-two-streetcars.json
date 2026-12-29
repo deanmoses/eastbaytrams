@@ -1,0 +1,34 @@
+{
+    "id": "washington-street-oakland-with-two-streetcars",
+    "title": "Washington Street, Oakland, with two streetcars",
+    "shows": "Colour-printed view up Washington Street: a yellow and green open-ended streetcar in the right foreground and a second car beyond, under trolley wires, with pedestrians, a horse wagon, 'Abrahamson Dry Goods' and 'Drugs' signs and the clock-towered City Hall closing the street.",
+    "page": "https://commons.wikimedia.org/wiki/File:Oakland_CA_-_Washington_Street_(NBY_432071).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Oakland_CA_-_Washington_Street_%28NBY_432071%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "holder": "Newberry Library, Curt Teich Postcard Archives, Detroit Publishing Company Collection (via CARLI Digital Collections)",
+    "maker": "Detroit Publishing Co.; card no. 8561",
+    "date": "1909",
+    "when": "by",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Detroit Publishing Co. card no. 8561, 'Washington Street, Oakland, Cal.'; the Newberry catalogues it in the decade 1900-1909, and the company ceased trading in the early 1930s.",
+        "holder says": "The Newberry makes its collections available for any lawful purpose, commercial or non-commercial, without licensing or permission fees to the library, subject to the following terms and conditions: https://www.newberry.org/rights-and-reproductions",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Washington Street, looking toward City Hall, Oakland",
+        "town": "Oakland",
+        "sure": "street",
+        "facing": "north",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "tracks": ["ot-washington-st"],
+    "services": ["ot-washington", "key-3"],
+    "companies": ["key-system"]
+}

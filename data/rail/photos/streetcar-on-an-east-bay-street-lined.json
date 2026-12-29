@@ -1,0 +1,31 @@
+{
+    "id": "streetcar-on-an-east-bay-street-lined",
+    "title": "Streetcar on an East Bay street lined with flats",
+    "shows": "A streetcar runs on double track in a paved street past a row of bay-windowed wooden flats and a billboard.",
+    "caption": "AN EAST BAY ARTERY OF TRAFFIC IN PROCESS OF TRANSFORMATION",
+    "printed in": {
+        "source": "hegemann-1915",
+        "locator": "p. 14"
+    },
+    "page": "https://archive.org/details/reportoncityplan00hegerich/page/n19",
+    "file": "https://archive.org/download/reportoncityplan00hegerich/page/n19.jpg",
+    "whole page": true,
+    "crop": [0.1306, 0.1052, 0.9453, 0.4055],
+    "quality": "good; about 2200 px wide",
+    "holder": "Prelinger Library",
+    "date": "1915",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Report on a City Plan for the Municipalities of Oakland & Berkeley, Oakland: Kelley-Davis Co., printers, 1915",
+        "holder says": "NOT_IN_COPYRIGHT",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "companies": ["key-system"]
+}

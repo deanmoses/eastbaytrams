@@ -57,7 +57,7 @@ A page for each old service, a tram or a train, with historical photos and gener
 - **A line that came and went before about 1911** may be in neither the data nor the research. "Every tram line" means every one found.
 - **To answer:** when a tram route ended its life as a transbay line, as the 31 did as the K, which page is the canonical one.
 - **To answer:** whether a service's page goes live before its facts are checked in print. The 1932 list comes from one compilation that names no sources.
-- **A service's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/photos.json` lists those the project can publish, each with the lines that ran at its place, and `photos/CLAUDE.md` says where their copies for the web are. `site/CLAUDE.md` says how a page shows them, under "Photographs". The city and company pages show them too. Not built: photographs on the map.
+- **A service's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/rail/photos/` holds those the project can publish, each with the lines that ran at its place, and `photos/CLAUDE.md` says where their copies for the web are. `site/CLAUDE.md` says how a page shows them, under "Photographs". The city and company pages show them too. Not built: photographs on the map.
 
 ### City pages
 

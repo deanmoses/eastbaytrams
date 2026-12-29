@@ -1,0 +1,26 @@
+{
+    "id": "oakland-railroad-company-cars-and-their-crews",
+    "title": "Oakland Railroad Company cars and their crews",
+    "shows": "Two small cars lettered Oakland Railroad Co. stand end to end under trees, with two men in work clothes leaning on the nearer one.",
+    "page": "https://digicoll.lib.berkeley.edu/record/210995",
+    "file": "https://digicoll.lib.berkeley.edu/record/210995/files/cubanc_25_3_00402560a_ii.jpg",
+    "crop": [0.03, 0.03, 0.9693, 0.85],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:171--ALB",
+    "date": "1901",
+    "when": "by",
+    "date from": "reading",
+    "rights": {
+        "reason": "unpublished, made before 1906, maker unknown",
+        "evidence": "The cars are lettered for the Oakland Railroad Company, which the Oakland LocalWiki says the Oakland Transit Company acquired in February 1901. No maker is named and nothing shows it was published.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "steam",
+            "number": "1"
+        }
+    ],
+    "companies": ["key-system"]
+}

@@ -1,0 +1,31 @@
+{
+    "id": "chestnut-street-station-alameda-with-a-local-train",
+    "title": "Chestnut Street station, Alameda, with a local train",
+    "shows": "A train of wooden coaches stands in the middle of the street, passengers and children beside it, opposite a small station shelter with a steep conical roof and a row of bay-windowed stores. Smoke rises from the far end of the train. A handwritten message and a 'Stockton, Feb 11, 08' postmark are on the picture side.",
+    "page": "https://commons.wikimedia.org/wiki/File:Alameda_Chestnut_Street_station_1908_postcard.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Alameda_Chestnut_Street_station_1908_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "holder": "eBay auction listing (scan of the card), as the Commons page states",
+    "date": "1908-02",
+    "when": "by",
+    "date from": "postmark",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "The postmark dated 11 February 1908 is struck on the picture side of the printed card, card no. 928, 'Chestnut Station of the Southern Pacific Co., Alameda, California'.",
+        "holder says": "{{PD-scan|PD-US-expired}}",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Chestnut Street station, Alameda",
+        "town": "Alameda",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "steam",
+            "company": "southern-pacific"
+        }
+    ],
+    "companies": ["southern-pacific"]
+}

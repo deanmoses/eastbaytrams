@@ -1,0 +1,26 @@
+{
+    "id": "oakland-consolidated-car-9-before-a-row-of-houses",
+    "title": "Oakland Consolidated car 9 before a row of houses",
+    "shows": "A single-truck electric car lettered O.C. St. Ry. Co., with open ends and a closed middle, stands in a street of two-storey houses with bay windows.",
+    "page": "https://digicoll.lib.berkeley.edu/record/211352",
+    "file": "https://digicoll.lib.berkeley.edu/record/211352/files/cubanc_25_3_00402603a_ii.jpg",
+    "crop": [0.0507, 0.059, 0.9527, 0.79],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:217--ALB",
+    "date": "1898",
+    "when": "by",
+    "date from": "reading",
+    "rights": {
+        "reason": "unpublished, made before 1906, maker unknown",
+        "evidence": "The car is lettered for the Oakland Consolidated Street Railway. Wikipedia's Key System article lists that company among the six merged in 1898, so the picture is older than 1906. No maker is named and nothing shows it was published.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "number": "9"
+        }
+    ],
+    "companies": ["key-system"]
+}

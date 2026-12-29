@@ -27,7 +27,7 @@
                     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
                 },
                 "photo": {
-                    "description": "The photograph that leads the page, by its id in data/photos.json, picked by hand. It has to be one whose `place.town` is this town and that has an `image`, or the site's build stops. Left out where the town has no photograph.",
+                    "description": "The photograph that leads the page, by its id in data/rail/photos/, picked by hand. It has to be one whose `place.town` is this town and that has copies for the web, or the site's build stops. Left out where the town has no photograph.",
                     "$ref": "common.schema.json#/$defs/id"
                 },
                 "first": {

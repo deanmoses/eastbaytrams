@@ -1,8 +1,8 @@
 """Stores the old photographs in R2 and makes the copies the site shows.
 
-For each photograph in data/photos.json this fetches the picture as its holder serves it, keeps it in the private
-bucket, cuts and sizes copies for the web, puts those in the public bucket, and writes where they are back into the
-photograph's entry as `image`. CLAUDE.md, beside this file, says what goes where.
+For each photograph in data/rail/photos/ this fetches the picture as its holder serves it, keeps it in the private
+bucket, cuts and sizes copies for the web, puts those in the public bucket, and writes where they are into
+images.json, beside this file. It never writes a photograph's record. CLAUDE.md, beside this file, says what goes where.
 
 It does only what is missing, so it is safe to run again. Run it by hand after adding photographs:
 
@@ -27,7 +27,9 @@ import boto3
 from PIL import Image, ImageOps
 
 REPO = Path(__file__).resolve().parent.parent
-PHOTOS = REPO / "data" / "photos.json"
+PHOTOS = REPO / "data" / "rail" / "photos"
+# What this script stored of each photograph, by its id. Only this script writes it.
+IMAGES = REPO / "photos" / "images.json"
 PUBLIC = "photos-derived"
 ORIGINALS = "photos-originals"
 # The widths of the web copies, in pixels. A picture narrower than one of these gets its own width in its place, and
@@ -150,12 +152,13 @@ def main() -> None:
     args = parser.parse_args()
     args.originals.mkdir(parents=True, exist_ok=True)
 
-    doc = json.loads(PHOTOS.read_text())
+    photos = [json.loads(path.read_text()) for path in sorted(PHOTOS.glob("*.json"))]
+    images = json.loads(IMAGES.read_text())
     client = r2()
     have = {bucket: keys(client, bucket) for bucket in (PUBLIC, ORIGINALS)}
     kept = shown = 0
     waiting = []
-    for photo in doc["photos"]:
+    for photo in photos:
         # A film is not a picture, and the one in the list is over a gigabyte: it stays with its holder.
         if "file" not in photo or photo.get("kind") == "film" or (args.ids and photo["id"] not in args.ids):
             continue
@@ -166,9 +169,12 @@ def main() -> None:
         if path.name not in have[ORIGINALS] and not args.dry_run:
             client.put_object(Bucket=ORIGINALS, Key=path.name, Body=data, ContentType=TYPES[path.suffix])
         kept += 1
+        stored = images.setdefault(photo["id"], {})
+        if "original" not in stored:
+            stored["original"] = list(Image.open(io.BytesIO(data)).size)
         # A scan of a whole printed page is not shown until someone has said where on the page the picture is.
         crop = photo.get("crop")
-        if photo.get("file is") == "the whole page" and not crop:
+        if photo.get("whole page") and not crop:
             waiting.append(photo["id"])
             continue
         turn = photo.get("turn", 0)
@@ -176,8 +182,7 @@ def main() -> None:
         recipe = [crop, WIDTHS, QUALITY, RECIPE] + ([turn] if turn else [])
         mark = hashlib.sha256(data + json.dumps(recipe).encode()).hexdigest()[:8]
         stem = f"{photo['id']}/{mark}"
-        image = photo.get("image")
-        if image and image["path"] == stem and all(f"{stem}-{w}.webp" in have[PUBLIC] for w in image["widths"]):
+        if stored.get("path") == stem and all(f"{stem}-{w}.webp" in have[PUBLIC] for w in stored["widths"]):
             shown += 1
             continue
         size, made = copies(data, crop, turn)
@@ -191,11 +196,13 @@ def main() -> None:
                     # The name changes whenever the picture does, so a browser may keep a copy for good.
                     CacheControl="public, max-age=31536000, immutable",
                 )
-        photo["image"] = {"path": stem, "widths": sorted(made), "pixels": list(size)}
+        stored.update(path=stem, widths=sorted(made), pixels=list(size))
         shown += 1
         print(f"  {photo['id']}: {size[0]} by {size[1]}, widths {sorted(made)}")
     if not args.dry_run:
-        PHOTOS.write_text(json.dumps(doc, indent=4, ensure_ascii=False) + "\n")
+        ids = {photo["id"] for photo in photos}
+        kept_images = {name: images[name] for name in sorted(images) if name in ids}
+        IMAGES.write_text(json.dumps(kept_images, indent=4, ensure_ascii=False) + "\n")
     print(f"{kept} originals kept, {shown} photographs with web copies, {len(waiting)} whole pages waiting for a crop")
 
 

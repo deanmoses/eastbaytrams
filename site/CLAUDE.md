@@ -185,7 +185,7 @@ A page for each trace of `data/rail/traces/`: something the trams or trains left
 
 ## Photographs
 
-A service's page shows the old photographs taken where it ran, a city's those taken in it, a company's those that name it, and a trace's those that name it. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
+A service's page shows the old photographs taken where it ran, a city's those taken in it, a company's those that name it, and a trace's those that name it. `data/rail/photos/` holds a record of each, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. **Read them in one place:** `src/lib/photos/built.ts` in a build and `readPhotos()` of `src/lib/rail/read-records.ts` in a test, which both join a record to its copies in `photos/images.json`. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
 
 - **One leads the page, picked by hand:** the `photo` of the `page` in a service's record, or of a company's record, or of a trace's record, or of a town's record. The build stops when it names one the page does not show. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
 - **A photograph under a license shows its credit and names the license,** which the license asks for.

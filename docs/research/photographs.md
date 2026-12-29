@@ -1,6 +1,6 @@
 # Old photographs
 
-Which old photographs of the trams and trains the campaign may publish, where they were looked for and what was not found. The owner decided on 27 December 2026 to use photographs in the public domain, and photographs under a free license with the credit it asks for, and to record why each one may be used. The photographs themselves are listed in `data/photos.json`, and `data/CLAUDE.md` describes a photograph's entry. This file is the search behind that list.
+Which old photographs of the trams and trains the campaign may publish, where they were looked for and what was not found. The owner decided on 27 December 2026 to use photographs in the public domain, and photographs under a free license with the credit it asks for, and to record why each one may be used. Each photograph has a record in `data/rail/photos/`, whose fields `data/schemas/photo.schema.json` describes. This file is the search behind that list.
 
 The survey was made on 27 December 2026 by seven searches, one for each group of sources below. Each search looked at every picture it kept.
 
@@ -24,7 +24,7 @@ A scan gives its maker no new right over a photograph that is in the public doma
 
 ## What was found
 
-`data/photos.json` holds 167 photographs, and one of them is a film.
+`data/rail/photos/` holds 167 photographs, and one of them is a film.
 
 - **By rule:** 95 were published before 1931, 46 are under AC Transit's license, 13 were never published and are older than 1906 with no maker known, 6 are works of the government, 5 are by a maker who died before 1956, and 2 rest on the holder's word.
 - **By town:** Oakland 65, Berkeley 19, Richmond 8, Alameda 6, Emeryville 5, San Leandro 4, Hayward 3 and Piedmont 1. 56 name no place: most are a car or a train with nothing behind it to tell.
@@ -108,7 +108,7 @@ Read on the Internet Archive. 36 photographs are in the list.
 
 - **How:** its Flickr account is `flickr.com/photos/rideact`. All 7,630 photographs were listed, and every one that is not in color was looked at. Nearly all the rest are of buses today.
 - **Its pages have no caption, date or place.** A title is a scan number. So every date is read from the picture unless the print carries one, and 22 of the 46 have no place.
-- **The file in an entry is 1,024 pixels wide.** Flickr serves the original, 1,800 to 5,500 pixels wide, only to someone signed in. Each entry gives the original's size.
+- **The file in an entry is 1,024 pixels wide.** Flickr serves the original, 1,800 to 5,500 pixels wide, only to someone signed in. `photos/images.json` gives the size of the file each entry has.
 - **How many more:** about 70. Among them about 15 of the Shipyard Railway's track, 10 of car houses being pulled down, 5 of the bridge yard, and more of the pier.
 - **Two of its rail photographs are on Wikimedia Commons** at full size: "Key System Train (20662869034).jpg" and "Key System train on Bay Bridge s4-002-001-s (12094649463).jpg".
 - **No other holder was found** that gives East Bay photographs of before 1960 under a free license.
@@ -123,7 +123,7 @@ Read on the Internet Archive. 36 photographs are in the list.
 
 ## Not settled
 
-These were found and would be worth having. Each is likely in the public domain, and each lacks one thing. None is in `data/photos.json`.
+These were found and would be worth having. Each is likely in the public domain, and each lacks one thing. None is in `data/rail/photos/`.
 
 - **From the Bancroft Library's Graves collection,** fetched and in `photos/originals/`: Broadway with an electric car and tall buildings, record 211439, and the old City Hall up Washington Street, 211392, which are later than 1906 or cannot be shown older; Shattuck Avenue, 25548, and a street of trams and automobiles, 25574, with no date; three horse-car views with no date, 210967 at 14th and Center streets, 210966 at the Fourteenth Street Railroad's car house and 210937 at 40th Street, which need the year the horse cars stopped; the car to Blair's Park, 216248; the cars at Thirteenth and Grove streets, 211359; "Electric Ry., Richmond Cal.", 210869; and the double-deck car on Eighth Street in 1895, 217033, whose title names "M. Blaisdell", who may be its maker.
 - **Three with a printed caption, cut from a booklet not found:** the Piedmont depot, 210731, a Key Route car, 210709, and the pier's ferry depot, 216233. The booklet may be "Key Route Views", whose cover the collection also has.

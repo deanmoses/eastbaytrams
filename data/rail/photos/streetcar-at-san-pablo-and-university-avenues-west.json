@@ -1,0 +1,41 @@
+{
+    "id": "streetcar-at-san-pablo-and-university-avenues-west",
+    "title": "Streetcar at San Pablo and University avenues, West Berkeley",
+    "shows": "Seen from a shaded sidewalk under a theatre sign, a streetcar crosses a wide sunlit intersection toward a one-storey bank building, with horse wagons and many poles.",
+    "caption": "AT SAN PABLO AND UNIVERSITY AVENUES, SHOWING A THEATRE, A BANK AND OTHER COMMERCIAL BUILDINGS. THIS CENTER HAS A HEAVY CROSSTOWN TRAFFIC",
+    "printed in": {
+        "source": "berkeley-california-1912",
+        "locator": "p. 54"
+    },
+    "page": "https://archive.org/details/berkeleycaliforn00drur/page/n55",
+    "file": "https://archive.org/download/berkeleycaliforn00drur/page/n55.jpg",
+    "whole page": true,
+    "crop": [0.1549, 0.0927, 0.8883, 0.9034],
+    "turn": 90,
+    "quality": "good; about 2950 px wide (plate printed sideways; rotate a quarter turn)",
+    "holder": "The Library of Congress",
+    "date": "1912",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Berkeley, California, San Francisco: Sunset Magazine Homeseekers' Bureau for the Berkeley Chamber of Commerce, 1912",
+        "holder says": "NOT_IN_COPYRIGHT",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "San Pablo Avenue at University Avenue",
+        "town": "Berkeley",
+        "point": [-122.29223, 37.86904],
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "tracks": ["ot-san-pablo-ave", "ot-university-ave"],
+    "services": ["key-1", "key-5"],
+    "companies": ["key-system"]
+}

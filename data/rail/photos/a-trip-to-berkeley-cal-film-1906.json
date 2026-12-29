@@ -1,0 +1,26 @@
+{
+    "id": "a-trip-to-berkeley-cal-film-1906",
+    "title": "A Trip to Berkeley, Cal. (film, 1906)",
+    "shows": "A three-minute moving picture shot from the front of a streetcar. Single-truck electric streetcars with trolley poles pass on a tree-lined street, a track sweeper with a broom throws a switch, and the car then climbs a street beside the university grounds past fences, hedges and a horse-drawn buggy; rails and overhead wire are in view throughout.",
+    "kind": "film",
+    "page": "https://www.loc.gov/item/00694420/",
+    "file": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045931/00045931.mov",
+    "holder": "Library of Congress, Motion Picture, Broadcasting and Recorded Sound Division, Paper Print Collection, FLA 5239 / FEB 1335; digital id ntscrm 00045931",
+    "maker": "American Mutoscope & Biograph Co.; camera, Otis M. Gove",
+    "date": "1906-05-24",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Catalog note: \"Copyright: American Mutoscope & Biograph Co.; 23Jun1906; H79820\" - registered and deposited as a paper print in 1906.",
+        "holder says": "The contents of the Library of Congress Before and After the Great Earthquake and Fire: Early Films of San Francisco, 1897 to 1916 Collection are in the public domain and are free to use and reuse.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Oxford Street near Berkeley Way, then east up Hearst Avenue, Berkeley",
+        "town": "Berkeley",
+        "sure": "area",
+        "from": "source"
+    },
+    "tracks": ["ot-oxford-st", "ot-hearst-ave"],
+    "companies": ["key-system"]
+}

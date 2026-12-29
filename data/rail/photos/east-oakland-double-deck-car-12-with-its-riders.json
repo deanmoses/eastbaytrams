@@ -1,0 +1,26 @@
+{
+    "id": "east-oakland-double-deck-car-12-with-its-riders",
+    "title": "East Oakland double-deck car 12 with its riders",
+    "shows": "Men in dark suits and bowler hats fill the open upper deck and the stairs of double-deck car 12, which stands on a low timber trestle among eucalyptus.",
+    "page": "https://digicoll.lib.berkeley.edu/record/217035",
+    "file": "https://digicoll.lib.berkeley.edu/record/217035/files/cubanc_25_3_00402589a_ii.jpg",
+    "crop": [0.0367, 0.0375, 0.9513, 0.811],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:200--ALB",
+    "date": "1897",
+    "when": "about",
+    "date from": "source",
+    "rights": {
+        "reason": "unpublished, made before 1906, maker unknown",
+        "evidence": "The library's caption names the East Oakland Street Railroad Company, which the Oakland LocalWiki says the Realty Syndicate bought and merged in 1897; the dress is of the 1890s. No maker is named and nothing shows it was published.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "number": "12"
+        }
+    ],
+    "companies": ["key-system"]
+}

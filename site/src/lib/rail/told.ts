@@ -54,7 +54,7 @@ interface PageWords {
     slug: string;
     /** The service's name, every word spelled out. One with no name is called by its street or place. */
     title: string;
-    /** The photograph that leads the page, by its id in data/photos.json, picked by hand. */
+    /** The photograph that leads the page, by its id in data/rail/photos/, picked by hand. */
     photo?: string;
     otherNames: OtherName[];
     /** The service's story, a paragraph to an entry. */

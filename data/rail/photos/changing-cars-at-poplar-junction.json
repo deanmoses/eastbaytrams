@@ -1,0 +1,40 @@
+{
+    "id": "changing-cars-at-poplar-junction",
+    "title": "Changing cars at Poplar Junction",
+    "shows": "A crowd of men in dark coats changes between a Key Route train at the left and streetcar 345 at the right, beside a small shelter whose board reads 'Poplar Junction'; the streetcar carries a 'Key Route' roof sign and a placard saying it stops only for San Francisco passengers.",
+    "page": "https://www.flickr.com/photos/rideact/14990452333/",
+    "file": "https://live.staticflickr.com/3944/14990452333_34fb80ecc9_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 3175 by 2268 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1131",
+    "date": "1908",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Poplar Junction",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "oakland-traction",
+            "number": "345"
+        },
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "companies": ["key-system", "oakland-traction"]
+}

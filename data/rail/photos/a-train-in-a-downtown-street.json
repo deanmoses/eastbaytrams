@@ -1,0 +1,41 @@
+{
+    "id": "a-train-in-a-downtown-street",
+    "title": "A train in a downtown street",
+    "shows": "Seen from an upper window: a two-unit articulated train, number 175 with a letter 'A' on its front and a diamond-shaped collector on the roof, runs down the middle of a shopping street past 'The Owl Drug Co.' and a shoe repair shop, with a single streetcar further up the street and 1930s cars parked on both sides. The scan shows the whole print with its border.",
+    "page": "https://www.flickr.com/photos/rideact/12193248694/",
+    "file": "https://live.staticflickr.com/3667/12193248694_9a5ded1880_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 3508 by 2480 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, Scan 128",
+    "date": "1940",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "downtown Oakland",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "number": "175"
+        },
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "companies": ["key-system"]
+}

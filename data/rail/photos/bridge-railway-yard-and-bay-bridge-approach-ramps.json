@@ -1,0 +1,32 @@
+{
+    "id": "bridge-railway-yard-and-bay-bridge-approach-ramps",
+    "title": "Bridge railway yard and Bay Bridge approach ramps, Oakland, 1941",
+    "shows": "Near-vertical view of the bridge approach: a curving concrete highway viaduct crosses over a railway yard where rows of light-coloured Key System trains, jointed in pairs, stand on storage tracks beside a long shop building. More tracks run along the shore.",
+    "weak": "nothing to see",
+    "page": "https://catalog.archives.gov/id/23934715",
+    "file": "https://catalog.archives.gov/medialz/stillpix/018-aa/Box_19/Folder_188/18-AA-19-010.jpg",
+    "holder": "National Archives at College Park, Record Group 18 (Army Air Forces), series 18-AA \"Airscapes\" of American and Foreign Areas, file California - Oakland, 18-AA-19-10 (NAID 23934715)",
+    "maker": "U.S. Army Air Corps",
+    "date": "1941-07-10",
+    "date from": "source",
+    "rights": {
+        "reason": "US government work",
+        "evidence": "Army Air Corps negative caption printed on the image: \"[V2-321-82][7-10-41-2:30P][12-3000] Congested Area: Oakland Harbor & G.D.\". Filed in the Army Air Forces' Airscapes series.",
+        "holder says": "Use Restriction(s): Unrestricted",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Bridge yard at the east end of the San Francisco-Oakland Bay Bridge, Oakland",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "companies": ["key-system"]
+}

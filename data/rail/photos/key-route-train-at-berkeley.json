@@ -1,0 +1,39 @@
+{
+    "id": "key-route-train-at-berkeley",
+    "title": "Key Route train at Berkeley",
+    "shows": "A wooden Key Route train with a large roller pantograph and a 'BERKELEY' sign on its front stands in the street, passengers boarding at its side. A small streetcar waits behind on the right and a turreted building stands behind an iron fence on the left. Sepia card captioned '1804 - Key Route Train, Berkeley, California'.",
+    "page": "https://commons.wikimedia.org/wiki/File:Key_Route_train_at_Berkeley_postcard.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/3/38/Key_Route_train_at_Berkeley_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "holder": "eBay auction listing (scan of the card), as the Commons page states",
+    "date": "1907",
+    "when": "after",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Printed divided-back postcard no. 1804; page dates it about 1907-1915 and the eBay listing called it about 1910.",
+        "holder says": "{{PD-scan|PD-1923}}",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key Route terminus by Berkeley station, Shattuck Avenue, Berkeley",
+        "town": "Berkeley",
+        "point": [-122.2678, 37.87037],
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "service": "key-berkeley"
+        },
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "tracks": ["key-shattuck-ave", "ot-shattuck-ave-south", "sp-shattuck-ave"],
+    "services": ["key-berkeley", "sp-shattuck", "key-4"],
+    "companies": ["key-system", "southern-pacific"]
+}

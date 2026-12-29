@@ -1,0 +1,33 @@
+{
+    "id": "tram-on-the-trestle-above-old-boilers-trestle-glen",
+    "title": "Tram on the trestle above old boilers, Trestle Glen",
+    "shows": "An open electric car full of people stands on a timber trestle, seen from below past two large iron boilers lying in the weeds.",
+    "page": "https://digicoll.lib.berkeley.edu/record/74310",
+    "file": "https://digicoll.lib.berkeley.edu/record/74310/files/I0001438A.jpg",
+    "crop": [0.0613, 0.0767, 0.938, 0.9254],
+    "holder": "UC Berkeley, Bancroft Library, Frank B. Rodolph Photograph Collection, BANC PIC 1905.17161:057--PIC",
+    "maker": "Rodolph, Frank B. (Frank Bequette), 1843-1923",
+    "date": "1893",
+    "when": "after",
+    "date from": "source",
+    "rights": {
+        "reason": "unpublished, maker died before 1956",
+        "evidence": "The library names the photographer, Frank B. Rodolph, who died in 1923, and dates the print 1893 to 1900.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Trestle Glen, Oakland",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "number": "12"
+        }
+    ],
+    "companies": ["key-system"]
+}

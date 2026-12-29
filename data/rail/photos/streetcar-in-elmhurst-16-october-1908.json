@@ -1,0 +1,31 @@
+{
+    "id": "streetcar-in-elmhurst-16-october-1908",
+    "title": "Streetcar in Elmhurst, 16 October 1908",
+    "shows": "A wide unpaved street with rails along it and a single-truck electric streetcar stopped in the middle distance. On the right are the Highland Improvement Club, a shoe shop and a meat market; written on the print: 'Swanets Photo, Souvenir of Highland Improvement Club, Oct. 16, 1908, Elmhurst'.",
+    "weak": "poor print",
+    "page": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990013945030205115&vid=01CSL_INST:CSL",
+    "file": "https://na-img02.ext.exlibrisgroup.com/iiif/2/eyJyZWdpb24iOiJ1cy1lYXN0LTEiLCJidWNrZXQiOiJuYS1zdDAxLmV4dC5leGxpYnJpc2dyb3VwLmNvbSIsImtleSI6IjAxQ1NMX0lOU1Qvc3RvcmFnZS9hbG1hLzA4L0QzLzZFLzJCL0E3L0NFLzRGLzgzL0JBLzFDLzExLzM5LzNFLzFGL0U4Lzk0LzIwMDktMjkwN18wMDAwMTcxNDcuanBnIiwicmVwX2lkIjoiMTIxMzU4NzM2OTAwMDUxMTUiLCJpbnN0YW5jZSI6Im5hMDQiLCJpbnN0aXR1dGlvbiI6IjAxQ1NMX0lOU1QiLCJ3aWR0aCI6IiIsImhlaWdodCI6IiIsIndtS2V5IjpudWxsLCJ3bVdpZHRoIjpudWxsLCJ3bUhlaWdodCI6bnVsbCwid21Qb3NpdGlvbiI6bnVsbCwid21SZXBlYXQiOmZhbHNlLCJuYTkxIjpudWxsfQ%3D%3D/full/full/0/default.jpg",
+    "holder": "California State Library, California History Room, Picture Collection; E. F. Mueller Postcard Collection, F866.E23, PHOTO: ALAMEDA COUNTY: ELMHURST, 2009-2907 (MMS 990013945030205115)",
+    "maker": "Swanets Photo (as lettered on the card)",
+    "date": "1908-10",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Real-photo postcard lettered in the negative as a souvenir of a club event, with the photographer's name and the date 16 October 1908: made to be handed out or sold.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Elmhurst, Oakland",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "oakland-traction"
+        }
+    ],
+    "companies": ["oakland-traction"]
+}

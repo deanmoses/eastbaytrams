@@ -1,0 +1,37 @@
+{
+    "id": "piedmont-car-942-beside-the-h-c-capwell",
+    "title": "Piedmont car 942 beside the H. C. Capwell store",
+    "shows": "Streetcar 942, with '10' on its roof and 'Piedmont' on its front sign, stands in a wide downtown street as a woman boards and a couple cross in front; behind it is a big department store signed 'The H. C. Capwell Co.', with signs for 'Smith Brothers Stationers' and 'Latham Square' further off and motor cars of the 1920s at the kerb.",
+    "page": "https://www.flickr.com/photos/rideact/15607916411/",
+    "file": "https://live.staticflickr.com/5601/15607916411_85b02b7505_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1120",
+    "date": "1925",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "beside the H. C. Capwell store, downtown Oakland",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "key-system",
+            "service": "key-10",
+            "number": "942"
+        }
+    ],
+    "companies": ["key-system"]
+}

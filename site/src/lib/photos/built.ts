@@ -1,15 +1,26 @@
-// The old photographs, read once at build time from data/photos.json, with each page's lead from its service's record,
+// The old photographs, read once at build time from the records in data/rail/photos/ and photos/images.json, which this
+// file alone reads for a build, with each page's lead from its service's record,
 // its town's record, its company's record or its trace's, and each service's kind, dates and companies from data/rail/.
 // site/CLAUDE.md says more, under "Photographs".
-import file from '#data/photos.json';
-import { photosAt, photosBy, photosIn, photosOf } from '#lib/photos/photos.ts';
-import type { Photo, Ran } from '#lib/photos/types.ts';
+import images from '#photos/images.json';
+import { photosAt, photosBy, photosIn, photosOf, withImages } from '#lib/photos/photos.ts';
+import type { Photo, Photograph, Ran } from '#lib/photos/types.ts';
 import { records, towns } from '#lib/rail/built.ts';
 import { plain, spanOf } from '#lib/rail/records.ts';
 import type { Service } from '#lib/rail/records.ts';
 import type { CompanyPage } from '#lib/companies/types.ts';
 
 const { services, tracks, companies } = records;
+
+const photographs: Record<string, Photograph> = import.meta.glob('#data/rail/photos/*.json', {
+    eager: true,
+    import: 'default',
+});
+/** Every photograph, in the order of its id. */
+const file = withImages(
+    Object.values(photographs).toSorted((a, b) => a.id.localeCompare(b.id)),
+    images,
+);
 
 /** A company with those it grew out of and into: a car of any of them may be on a service of any other. */
 function kin(company: string): string[] {

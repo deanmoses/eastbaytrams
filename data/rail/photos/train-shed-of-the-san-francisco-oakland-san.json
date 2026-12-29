@@ -1,0 +1,42 @@
+{
+    "id": "train-shed-of-the-san-francisco-oakland-san",
+    "title": "Train shed of the San Francisco, Oakland & San Jose Railway",
+    "shows": "Two electric trains, cars 501 and 513, stand on planked track at the mouth of a wide train shed whose gable carries a large key and the words 'San Francisco Oakland & San Jose Railway'; a man stands on the roof of car 501 beside its collector. The initials 'RLS' are inked on the print.",
+    "page": "https://www.flickr.com/photos/rideact/15611410602/",
+    "file": "https://live.staticflickr.com/5597/15611410602_fcef3ca308_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1064",
+    "date": "1905",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence. The inked initials 'RLS' may be a photographer's or collector's mark.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key Route pier terminal",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "number": "501"
+        },
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "number": "513"
+        }
+    ],
+    "companies": ["key-system"]
+}

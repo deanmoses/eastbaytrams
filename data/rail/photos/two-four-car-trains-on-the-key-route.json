@@ -1,0 +1,41 @@
+{
+    "id": "two-four-car-trains-on-the-key-route",
+    "title": "Two four-car trains on the Key Route pier, 1904",
+    "shows": "A long double-track timber trestle runs across open water toward the shore, with two electric trains on it and a line of poles down the middle.",
+    "caption": "FIG. 10.—VIEW OF PIER LOOKING TOWARD LAND, SHOWING TWO REGULAR 4-CAR TRAINS",
+    "printed in": {
+        "source": "street-railway-journal-1904",
+        "issued": "1904-02-13",
+        "locator": "no. 7, p. 249 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")"
+    },
+    "page": "https://archive.org/details/streetrailwayjo231904newy/page/n264",
+    "file": "https://archive.org/download/streetrailwayjo231904newy/page/n264.jpg",
+    "whole page": true,
+    "crop": [0.0827, 0.5472, 0.934, 0.7584],
+    "quality": "good; about 2500 px wide",
+    "holder": "Smithsonian Libraries",
+    "date": "1904-02",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 13 1904",
+        "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key Route pier, looking toward the shore",
+        "town": "Oakland",
+        "sure": "area",
+        "facing": "east",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "service": "key-berkeley"
+        }
+    ],
+    "companies": ["key-system"]
+}

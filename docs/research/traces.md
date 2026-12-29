@@ -13,7 +13,7 @@ The owner decided on 28 December 2026 what a trace is:
 - **How sure** is one of three. **Confirmed:** a source of the time, a record such as a landmark file, or the thing's own words, as on a plaque, says it, or two sources that do not copy each other do. **One source:** one page says it and nothing else was found. **Hearsay:** someone is reported as saying it, or a page says it with no source of its own.
 - **A quote is the source's own words,** copied exactly. Each was read on 28 December 2026 unless the entry says otherwise. Words from a newspaper of the time are OCR unless the entry says the scan was read.
 - **Today** is what sources say is there, with the year of the source. Nobody from the campaign has stood at any of these spots: a page that says what a visitor sees should be checked on the ground first.
-- **Photographs** are ones found on Wikimedia Commons under a free license, with the credit the license asks for, by the rules in `photographs.md`. None was added to `data/photos.json`.
+- **Photographs** are ones found on Wikimedia Commons under a free license, with the credit the license asks for, by the rules in `photographs.md`. None was added to `data/rail/photos/`.
 - **The texts read** are kept as `web/traces/` in the research sources, which `CLAUDE.md` in this folder describes.
 
 ## Sources that would not open
@@ -370,7 +370,7 @@ Nothing left to see was found.
 - **Photographs, today:**
     - [Piedmont Avenue former train station](https://commons.wikimedia.org/wiki/File:Piedmont_Avenue_former_train_station.jpg), CC BY-SA 4.0, credit EponineBunnyKickQueen, taken 8 September 2018. The building from Piedmont Avenue.
     - None found on Commons of the plaque or of the mural. LocalWiki's page has photographs of both by a named contributor; LocalWiki's text is under CC BY, but a photograph there may have its own terms, which were not read.
-- **Photographs, old:** `data/photos.json` already has two of this corner, both published before 1931: `key-route-depot-piedmont-avenue` and `40th-street-at-piedmont-avenue-oakland`, each of 1908. Commons also has [Piedmont station 1908 postcard](https://commons.wikimedia.org/wiki/File:Piedmont_station_1908_postcard.jpg), which may be the first of those.
+- **Photographs, old:** `data/rail/photos/` already has two of this corner, both published before 1931: `key-route-depot-piedmont-avenue` and `40th-street-at-piedmont-avenue-oakland`, each of 1908. Commons also has [Piedmont station 1908 postcard](https://commons.wikimedia.org/wiki/File:Piedmont_station_1908_postcard.jpg), which may be the first of those.
 
 ### The Claremont Hotel and the path between the tennis courts
 
@@ -749,7 +749,7 @@ Nothing left to see was found. Three things are worth a walk to check.
 - **Sources:** [Hayward Area Historical Society, "History of the Electric Railway"](https://www.haywardareahistory.org/history-of-the-electric-railway) and ["Hayward's Railroad History"](https://www.haywardareahistory.org/railroads-of-hayward). Neither names a thing that stands. The first ends: "On March 10, 1935, the last car left Hayward."
 - **Line:** `key-1` in its last years; the Oakland, San Leandro and Haywards Electric Railway of 7 May 1892.
 - **San Lorenzo,** between the two towns and in neither, had the branch of 1893 along today's Lewelling Boulevard, `ot-san-lorenzo`. The society's sheet ["Transportation in San Lorenzo"](https://www.haywardareahistory.org/s/SLZ4_Transportation-in-San-Lorenzo.pdf) has a photograph captioned "Trolley car on Lewelling Blvd. in San Lorenzo, c. 1900" and names nothing left.
-- **Photographs, old:** Commons has [Streetcar on Castro Street, Hayward - 1906 postcard](https://commons.wikimedia.org/wiki/File:Streetcar_on_Castro_Street,_Hayward_-_1906_postcard.png), a postcard postmarked 1906, so published before 1931. `data/photos.json` has three of Hayward; whether this is one was not checked.
+- **Photographs, old:** Commons has [Streetcar on Castro Street, Hayward - 1906 postcard](https://commons.wikimedia.org/wiki/File:Streetcar_on_Castro_Street,_Hayward_-_1906_postcard.png), a postcard postmarked 1906, so published before 1931. `data/rail/photos/` has three of Hayward; whether this is one was not checked.
 - **Looked on 28 December 2026:** one web search for a mural, plaque or marker of the trams downtown; the society's two pages and its San Lorenzo sheet.
 
 ## In every town

@@ -1,0 +1,42 @@
+{
+    "id": "oakland-traction-central-division-headquarters-1908",
+    "title": "Oakland Traction Central Division headquarters, 1908",
+    "shows": "A two-story brick and timber office at the corner of a fenced car yard, with a streetcar at the left edge and rails in the street. The same photograph, trimmed, is in the journal of October 2 1909, plate XXXV.",
+    "weak": "engineering plate",
+    "caption": "Oakland Traction Company—Central Division Headquarters, with Yards and Inspection Shed",
+    "printed in": {
+        "source": "electric-railway-journal-1908",
+        "issued": "1908-08-22",
+        "locator": "no. 12, p. 509 (article \"Central Division Station of the Oakland Traction Company\")"
+    },
+    "page": "https://archive.org/details/electricrailway321908newy/page/n524",
+    "file": "https://archive.org/download/electricrailway321908newy/page/n524.jpg",
+    "whole page": true,
+    "crop": [0.0506, 0.6995, 0.9259, 0.884],
+    "quality": "good; lower of two photographs on the page, about 2400 px wide",
+    "holder": "Smithsonian Libraries",
+    "date": "1908-08",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., August 22 1908",
+        "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Oakland Traction Company Central Division, East 18th Street between Second and Third Avenues (from the plan printed on the same page)",
+        "town": "Oakland",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "oakland-traction"
+        }
+    ],
+    "tracks": ["ot-e-18th-st"],
+    "services": ["key-14"],
+    "companies": ["oakland-traction"]
+}

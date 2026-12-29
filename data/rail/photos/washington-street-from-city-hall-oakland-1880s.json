@@ -1,0 +1,30 @@
+{
+    "id": "washington-street-from-city-hall-oakland-1880s",
+    "title": "Washington Street from City Hall, Oakland, 1880s",
+    "shows": "Looking down a broad street with two tracks in its middle, past a tall bay-windowed corner building on the right and a row of trees on the left.",
+    "page": "https://digicoll.lib.berkeley.edu/record/74412",
+    "file": "https://digicoll.lib.berkeley.edu/record/74412/files/I0001442A.jpg",
+    "crop": [0.0393, 0.076, 0.9607, 0.9064],
+    "holder": "UC Berkeley, Bancroft Library, Frank B. Rodolph Photograph Collection, BANC PIC 1905.17161:061--PIC",
+    "maker": "Rodolph, Frank B. (Frank Bequette), 1843-1923",
+    "date": "1880",
+    "when": "after",
+    "date from": "source",
+    "rights": {
+        "reason": "unpublished, maker died before 1956",
+        "evidence": "The library names the photographer, Frank B. Rodolph, who died in 1923, and dates the print about 1880 to 1895.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Washington Street from City Hall, at 14th Street, Oakland",
+        "town": "Oakland",
+        "point": [-122.27246, 37.80482],
+        "sure": "corner",
+        "facing": "south",
+        "from": "source"
+    },
+    "cars": [],
+    "services": ["key-12", "key-3", "ot-washington"],
+    "companies": ["key-system"]
+}

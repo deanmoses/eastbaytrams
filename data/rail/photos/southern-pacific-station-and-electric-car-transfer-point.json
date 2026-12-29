@@ -1,0 +1,31 @@
+{
+    "id": "southern-pacific-station-and-electric-car-transfer-point",
+    "title": "Southern Pacific station and electric-car transfer point, Richmond",
+    "shows": "Looking along the Southern Pacific main-line tracks at Richmond. An electric streetcar stands on each side, by the small wooden station on the left and by a shed on the right, with people waiting beside them.",
+    "page": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990013952140205115&vid=01CSL_INST:CSL",
+    "file": "https://na-img02.ext.exlibrisgroup.com/iiif/2/eyJyZWdpb24iOiJ1cy1lYXN0LTEiLCJidWNrZXQiOiJuYS1zdDAxLmV4dC5leGxpYnJpc2dyb3VwLmNvbSIsImtleSI6IjAxQ1NMX0lOU1Qvc3RvcmFnZS9hbG1hLzFCLzlFL0ZGLzA3LzkwLzQwLzU0LzQ2LzdBL0MxLzdFLzVBLzAwLzY3LzM0L0Q3LzIwMDktMzIwNl8wMDAwMTgwNDkuanBnIiwicmVwX2lkIjoiMTIxMzU3MjQxMTAwMDUxMTUiLCJpbnN0YW5jZSI6Im5hMDQiLCJpbnN0aXR1dGlvbiI6IjAxQ1NMX0lOU1QiLCJ3aWR0aCI6IjgwMCIsImhlaWdodCI6IjUxNCIsIndtS2V5IjpudWxsLCJ3bVdpZHRoIjpudWxsLCJ3bUhlaWdodCI6bnVsbCwid21Qb3NpdGlvbiI6bnVsbCwid21SZXBlYXQiOmZhbHNlLCJuYTkxIjpudWxsfQ%3D%3D/full/full/0/default.jpg",
+    "holder": "California State Library, California History Room, Picture Collection; E. F. Mueller Postcard Collection, F866.E23, PHOTO: CONTRA COSTA COUNTY: RICHMOND, 2009-3206 (MMS 990013952140205115)",
+    "date": "1907",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Printed (photomechanical) postcard with a printed caption 'S. P. R. R. Station and Transfer Point of Electric R. R. for Berkeley, Oakland and other Suburbs of Richmond, Cal.'; a postmark shows across the top of the picture side; the library dates it 1907.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Southern Pacific station, Richmond",
+        "town": "Richmond",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "east-shore-and-suburban"
+        }
+    ],
+    "tracks": ["ess-macdonald-ave"],
+    "services": ["key-1"],
+    "companies": ["east-shore-and-suburban"]
+}

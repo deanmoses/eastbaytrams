@@ -1,0 +1,44 @@
+{
+    "id": "steam-local-train-at-berkeley-station-1898",
+    "title": "Steam local train at Berkeley station, 1898",
+    "shows": "A steam locomotive and train stand in the wide street beside Berkeley station, with track in the foreground, a domed corner building at the left and a row of turreted business blocks. The caption refers back to the facing plate, \"BERKELEY STATION Looking North\".",
+    "caption": "THE SAME IN 1898",
+    "printed in": {
+        "source": "berkeley-california-1898",
+        "locator": "unnumbered plate"
+    },
+    "page": "https://archive.org/details/berkeleycaliforn00berk/page/n12",
+    "file": "https://archive.org/download/berkeleycaliforn00berk/page/n12.jpg",
+    "whole page": true,
+    "crop": [0.1244, 0.0991, 0.9459, 0.8706],
+    "quality": "good; about 2200 px wide",
+    "holder": "The Library of Congress",
+    "maker": "O. V. Lange",
+    "date": "1898",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Berkeley, California, Berkeley, 1898",
+        "holder says": "NOT_IN_COPYRIGHT",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Berkeley station, Shattuck Avenue",
+        "town": "Berkeley",
+        "point": [-122.2678, 37.87037],
+        "sure": "corner",
+        "facing": "north",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "steam",
+            "company": "southern-pacific",
+            "service": "sp-shattuck"
+        }
+    ],
+    "tracks": ["key-shattuck-ave", "ot-shattuck-ave-south", "sp-shattuck-ave"],
+    "services": ["key-berkeley", "sp-shattuck", "key-4"],
+    "companies": ["southern-pacific", "key-system"]
+}

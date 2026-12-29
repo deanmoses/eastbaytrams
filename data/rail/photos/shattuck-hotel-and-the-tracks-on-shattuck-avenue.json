@@ -1,0 +1,29 @@
+{
+    "id": "shattuck-hotel-and-the-tracks-on-shattuck-avenue",
+    "title": "Shattuck Hotel and the tracks on Shattuck Avenue, Berkeley",
+    "shows": "High view across Shattuck Avenue to the Shattuck Hotel. Several railway tracks with centre poles and overhead wires run along the avenue in the foreground, with a few early automobiles and horse wagons at the kerb.",
+    "weak": "poor print",
+    "page": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990013945010205115&vid=01CSL_INST:CSL",
+    "file": "https://na-img02.ext.exlibrisgroup.com/iiif/2/eyJyZWdpb24iOiJ1cy1lYXN0LTEiLCJidWNrZXQiOiJuYS1zdDAxLmV4dC5leGxpYnJpc2dyb3VwLmNvbSIsImtleSI6IjAxQ1NMX0lOU1Qvc3RvcmFnZS9hbG1hLzUyL0E5L0ZCLzY3L0FBLzBCLzJBLzM2LzdDLzAwL0IyL0Q5LzVCLzZBLzIxLzdFLzIwMDktMjkwNV8wMDAwMTcxNDEuanBnIiwicmVwX2lkIjoiMTIxMzU4NzM3MTAwMDUxMTUiLCJpbnN0YW5jZSI6Im5hMDQiLCJpbnN0aXR1dGlvbiI6IjAxQ1NMX0lOU1QiLCJ3aWR0aCI6IiIsImhlaWdodCI6IiIsIndtS2V5IjpudWxsLCJ3bVdpZHRoIjpudWxsLCJ3bUhlaWdodCI6bnVsbCwid21Qb3NpdGlvbiI6bnVsbCwid21SZXBlYXQiOmZhbHNlLCJuYTkxIjpudWxsfQ%3D%3D/full/full/0/default.jpg",
+    "holder": "California State Library, California History Room, Picture Collection; E. F. Mueller Postcard Collection, F866.E23, PHOTO: ALAMEDA COUNTY: BERKELEY, 2009-2905 (MMS 990013945010205115)",
+    "maker": "Glessner Morse & Geary Inc., Berkeley (publisher)",
+    "date": "1930",
+    "when": "by",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Real-photo postcard with caption lettered in the negative and a named publisher, Glessner Morse & Geary Inc., Berkeley; the library dates it between 1918 and 1930. The vehicles look like the 1910s.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Shattuck Avenue at Allston Way, Berkeley",
+        "town": "Berkeley",
+        "point": [-122.26789, 37.86942],
+        "sure": "corner",
+        "from": "reading"
+    },
+    "cars": [],
+    "tracks": ["key-shattuck-ave", "ot-shattuck-ave-south", "sp-shattuck-ave"],
+    "services": ["key-berkeley", "sp-shattuck", "key-4"],
+    "companies": ["key-system", "southern-pacific"]
+}

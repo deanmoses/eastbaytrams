@@ -1,0 +1,39 @@
+{
+    "id": "broadway-at-14th-street-oakland",
+    "title": "Broadway at 14th Street, Oakland",
+    "shows": "Streetcar 318 stands in a wide unpaved junction with a second car crossing behind it, a horse cab waiting beside a street clock, and tall office blocks around. The print is lettered 'BROADWAY AT 14TH STREET, OAKLAND'.",
+    "page": "https://www.flickr.com/photos/rideact/15607900751/",
+    "file": "https://live.staticflickr.com/5614/15607900751_5d69c0e7b3_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 2100 by 1500 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1051",
+    "date": "1908",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Broadway at 14th Street, Oakland",
+        "town": "Oakland",
+        "point": [-122.27114, 37.80431],
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "oakland-traction",
+            "number": "318"
+        }
+    ],
+    "tracks": ["ot-broadway", "ot-14th-st"],
+    "services": ["key-12", "key-3", "key-10", "key-18", "key-4", "key-5", "key-6"],
+    "companies": ["oakland-traction"]
+}

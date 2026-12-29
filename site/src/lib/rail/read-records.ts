@@ -4,9 +4,13 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import type { NetworkMap } from '../../built/schemas/network-map.d.ts';
+import type { PhotoImages } from '../../built/schemas/photo-images.d.ts';
+import type { Photograph } from '../../built/schemas/photo.d.ts';
 import type { Trace } from '../../built/schemas/trace.d.ts';
 import { DATA, validator } from '../../../data-schemas.ts';
 import type { Town } from '../cities/types.ts';
+import { withImages } from '../photos/photos.ts';
+import type { PhotoEntry } from '../photos/types.ts';
 import type { Company, Records, Service, Track } from './records.ts';
 import type { Claim } from './told.ts';
 
@@ -48,6 +52,14 @@ export function readClaims(): Claim[] {
 /** Every trace of data/rail/traces/. */
 export function readTraces(): Trace[] {
     return folder<Trace>('rail/traces', 'trace.schema.json');
+}
+
+/** Every photograph of data/rail/photos/, with its copies for the web from photos/images.json. */
+export function readPhotos(): PhotoEntry[] {
+    const fits = ajv.compile<PhotoImages>({ $ref: 'photo-images.schema.json' });
+    const images: unknown = JSON.parse(readFileSync(path.join(DATA, '..', 'photos', 'images.json'), 'utf8'));
+    if (!fits(images)) throw new Error(`photos/images.json: ${ajv.errorsText(fits.errors)}`);
+    return withImages(folder<Photograph>('rail/photos', 'photo.schema.json'), images);
 }
 
 /** The built map file, maps/network/data/network.geojson. */

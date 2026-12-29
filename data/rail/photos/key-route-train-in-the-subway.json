@@ -1,0 +1,33 @@
+{
+    "id": "key-route-train-in-the-subway",
+    "title": "Key Route train in the subway under the Southern Pacific main line",
+    "shows": "A Key Route electric train with its pantograph raised climbs out of a concrete-walled cutting on double track; a footbridge and the Southern Pacific line cross above, and tall poles line both walls. Crisp halftone from a journal plate.",
+    "page": "https://commons.wikimedia.org/wiki/File:1909_Key_System,_oakland_(cropped).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/a/ac/1909_Key_System%2C_oakland_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "holder": "Smithsonian Libraries, via Internet Archive Book Images on Flickr",
+    "maker": "Electric Railway Journal (McGraw Publishing Co., New York)",
+    "date": "1909",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Cropped from a plate headed 'Oakland Electric Railways' in Electric Railway Journal vol. 34 (1909), Internet Archive identifier electricrailway341909newy.",
+        "holder says": "{{Flickr-no known copyright restrictions}}",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key Route subway under the Southern Pacific main line at the land end of the pier",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "number": "503"
+        }
+    ],
+    "traces": ["emeryville-tunnel"],
+    "companies": ["key-system"]
+}

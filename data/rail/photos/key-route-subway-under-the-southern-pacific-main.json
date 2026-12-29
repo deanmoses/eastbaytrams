@@ -1,0 +1,34 @@
+{
+    "id": "key-route-subway-under-the-southern-pacific-main",
+    "title": "Key Route subway under the Southern Pacific main line",
+    "shows": "Double track drops into a concrete-walled cut and passes under a low bridge carrying the steam railroad, with trolley poles on either side.",
+    "weak": "engineering plate",
+    "caption": "FIG. 14.—CONCRETE SUBWAY UNDER SOUTHERN PACIFIC MAIN LINE AT END OF PIER. METHOD OF CARRYING FEEDERS UNDER SOUTHERN PACIFIC TRACKS SHOWN AT RIGHT",
+    "printed in": {
+        "source": "street-railway-journal-1904",
+        "issued": "1904-02-13",
+        "locator": "no. 7, p. 251 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")"
+    },
+    "page": "https://archive.org/details/streetrailwayjo231904newy/page/n266",
+    "file": "https://archive.org/download/streetrailwayjo231904newy/page/n266.jpg",
+    "whole page": true,
+    "crop": [0.3928, 0.1384, 0.92, 0.4566],
+    "quality": "good; about 1560 px wide (one of two photographs side by side on the page)",
+    "holder": "Smithsonian Libraries",
+    "date": "1904-02",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 13 1904",
+        "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Subway under the Southern Pacific main line at the shore end of the Key Route pier",
+        "town": "Emeryville",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [],
+    "companies": ["key-system"]
+}

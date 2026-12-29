@@ -1,0 +1,39 @@
+{
+    "id": "streetcars-at-the-flatiron-corner-of-broadway-oakland",
+    "title": "Streetcars at the flatiron corner of Broadway, Oakland",
+    "shows": "A busy downtown fork seen from above the street: a tall flatiron office block in the centre, a 'Kahn's' sign to its left, the tower of City Hall beyond, streetcars lined up at the left and another coming down the middle among 1920s motor cars and crowded pavements. A photographer's stamp is at the lower right, too faint to read; the scan shows the whole print with its border.",
+    "page": "https://www.flickr.com/photos/rideact/12192917985/",
+    "file": "https://live.staticflickr.com/2844/12192917985_ca96aa40be_b.jpg",
+    "crop": [0.18, 0.08, 0.962, 0.89],
+    "quality": "The file is the largest Flickr serves without signing in. The original is 3508 by 2480 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, Scan 388",
+    "date": "1922",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. The print carries a photographer's stamp at the lower right, illegible at this size, so it is the work of a commercial photographer and not of AC Transit or the Key System.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Broadway at San Pablo Avenue and 14th Street, Oakland",
+        "town": "Oakland",
+        "point": [-122.27114, 37.80431],
+        "sure": "corner",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "tracks": ["ot-broadway", "ot-san-pablo-ave"],
+    "services": ["key-12", "key-3", "key-10", "key-18", "key-4", "key-5", "key-6"],
+    "companies": ["key-system"]
+}

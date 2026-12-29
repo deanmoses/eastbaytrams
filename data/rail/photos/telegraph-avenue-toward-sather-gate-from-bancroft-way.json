@@ -1,0 +1,42 @@
+{
+    "id": "telegraph-avenue-toward-sather-gate-from-bancroft-way",
+    "title": "Telegraph Avenue toward Sather Gate from Bancroft Way",
+    "shows": "Double track runs up the street to a streetcar in the distance, between a brick hotel block and a stone church tower. Two men shake hands on the corner.",
+    "caption": "LOOKING TOWARD SATHER GATE, ON THE EDGE OF THE U. C. CAMPUS, FROM THE BUSY COMMERCIAL SECTION OF BANCROFT WAY AND TELEGRAPH AVENUE",
+    "printed in": {
+        "source": "berkeley-california-1912",
+        "locator": "p. 42"
+    },
+    "page": "https://archive.org/details/berkeleycaliforn00drur/page/n43",
+    "file": "https://archive.org/download/berkeleycaliforn00drur/page/n43.jpg",
+    "whole page": true,
+    "crop": [0.1634, 0.0916, 0.894, 0.9024],
+    "turn": 90,
+    "quality": "good; about 2950 px wide (plate printed sideways; rotate a quarter turn)",
+    "holder": "The Library of Congress",
+    "date": "1912",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Berkeley, California, San Francisco: Sunset Magazine Homeseekers' Bureau for the Berkeley Chamber of Commerce, 1912",
+        "holder says": "NOT_IN_COPYRIGHT",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Telegraph Avenue at Bancroft Way",
+        "town": "Berkeley",
+        "point": [-122.2592, 37.86872],
+        "sure": "corner",
+        "facing": "north",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric"
+        }
+    ],
+    "tracks": ["ot-telegraph-ave"],
+    "services": ["key-5", "key-6", "key-31"],
+    "companies": ["key-system"]
+}

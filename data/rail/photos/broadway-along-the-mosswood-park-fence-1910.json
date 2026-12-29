@@ -1,0 +1,34 @@
+{
+    "id": "broadway-along-the-mosswood-park-fence-1910",
+    "title": "Broadway along the Mosswood Park fence, 1910",
+    "shows": "The park fence and trees seen along Broadway, with poles and overhead wires above the street.",
+    "weak": "nothing to see",
+    "caption": "NEW FENCE, MOSSWOOD PARK, BROADWAY SIDE.",
+    "printed in": {
+        "source": "oakland-park-system-1910",
+        "locator": "unnumbered plate"
+    },
+    "page": "https://archive.org/details/C104717443/page/n48",
+    "file": "https://archive.org/download/C104717443/page/n48.jpg",
+    "whole page": true,
+    "crop": [0.1079, 0.1985, 0.8781, 0.9241],
+    "quality": "good; photograph about 2300 px wide",
+    "holder": "Institute of Governmental Studies Library, University of California, Berkeley",
+    "date": "1910",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "The Park System of Oakland, California, Oakland Park Commission, fiscal year ending June 30 1910",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Broadway along Mosswood Park",
+        "town": "Oakland",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-broadway"],
+    "services": ["key-6"],
+    "companies": ["key-system"]
+}

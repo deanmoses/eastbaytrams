@@ -1,0 +1,34 @@
+{
+    "id": "twelfth-street-dam-and-lake-merritt-boulevard-1898",
+    "title": "Twelfth Street dam and Lake Merritt boulevard, 1898",
+    "shows": "A double streetcar track with poles and wires runs across the dam at the foot of Lake Merritt.",
+    "caption": "SECTION OF LAKE MERRITT BOULEVARD AND TWELFTH STREET DAM.",
+    "printed in": {
+        "source": "alameda-county-illustrated-1898",
+        "locator": "p. 60"
+    },
+    "page": "https://archive.org/details/cafrwtm_001846/page/n63",
+    "file": "https://archive.org/download/cafrwtm_001846/page/n63.jpg",
+    "whole page": true,
+    "crop": [0.1542, 0.4905, 0.6378, 0.7839],
+    "quality": "good; lower photograph on the page, about 2600 px wide on the 600 ppi scan",
+    "holder": "Washington Township Museum of Local History, through California Revealed",
+    "date": "1898",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Alameda County, the Eden of the Pacific, Oakland: Oakland Tribune, 1898",
+        "holder says": "Public Domain. No restrictions on use.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Twelfth Street dam at the foot of Lake Merritt",
+        "town": "Oakland",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-12th-st"],
+    "services": ["key-1", "key-14", "key-8"],
+    "companies": ["key-system"]
+}

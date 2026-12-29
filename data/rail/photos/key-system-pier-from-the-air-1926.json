@@ -1,0 +1,40 @@
+{
+    "id": "key-system-pier-from-the-air-1926",
+    "title": "Key System pier from the air, 1926",
+    "shows": "Aerial view from over the terminal: tracks and poles run back along the pier to the shore, with ferry slips, terminal roofs and a moored vessel in the foreground and the hills on the horizon.",
+    "weak": "engineering plate",
+    "caption": "Where the Key System Transfers Its Passengers to the San Francisco Ferries, 3 Miles Out in San Francisco Bay",
+    "printed in": {
+        "source": "electric-railway-journal-1926",
+        "issued": "1926-07-10",
+        "locator": "no. 2, p. 53"
+    },
+    "page": "https://archive.org/details/transit-journal-1932_1926-07-10_68_2/page/n4",
+    "file": "https://archive.org/download/transit-journal-1932_1926-07-10_68_2/page/n4.jpg",
+    "whole page": true,
+    "crop": [0.0192, 0.2926, 0.8901, 0.5901],
+    "quality": "good; about 2250 px wide; grey camera scan of a halftone",
+    "holder": "Internet Archive",
+    "date": "1926-07",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. 68, no. 2, July 10 1926",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key System pier",
+        "town": "Oakland",
+        "sure": "area",
+        "facing": "east",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "companies": ["key-system"]
+}

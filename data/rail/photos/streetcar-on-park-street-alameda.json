@@ -1,0 +1,37 @@
+{
+    "id": "streetcar-on-park-street-alameda",
+    "title": "Streetcar on Park Street, Alameda",
+    "shows": "A single streetcar with a star in a circle on its front comes down the middle of a double-track shopping street of Victorian buildings, with horse-drawn wagons at both kerbs and no motor cars. The print is lettered 'PARK STREET, ALAMEDA'.",
+    "page": "https://www.flickr.com/photos/rideact/15607897581/",
+    "file": "https://live.staticflickr.com/3937/15607897581_9df51b669f_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 3384 by 2093 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1065",
+    "date": "1908",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Park Street, Alameda",
+        "town": "Alameda",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "oakland-traction"
+        }
+    ],
+    "tracks": ["ot-park-st"],
+    "services": ["key-9"],
+    "companies": ["oakland-traction"]
+}

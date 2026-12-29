@@ -1,0 +1,26 @@
+{
+    "id": "east-oakland-street-railroad-car-8-and-its-crew",
+    "title": "East Oakland Street Railroad car 8 and its crew",
+    "shows": "A small electric car numbered 8, with a board for 4th Avenue, Peralta Heights and East Oakland along its roof, stands on a bare hillside with four men posed in front.",
+    "page": "https://digicoll.lib.berkeley.edu/record/217032",
+    "file": "https://digicoll.lib.berkeley.edu/record/217032/files/cubanc_25_3_00402586a_ii.jpg",
+    "crop": [0.0573, 0.064, 0.942, 0.8176],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.41:197--ALB",
+    "date": "1897",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "unpublished, made before 1906, maker unknown",
+        "evidence": "The car is lettered for the East Oakland Street Railroad Company, which the Oakland LocalWiki says the Realty Syndicate bought and merged in 1897. No maker is named and nothing shows it was published.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "number": "8"
+        }
+    ],
+    "companies": ["key-system"]
+}

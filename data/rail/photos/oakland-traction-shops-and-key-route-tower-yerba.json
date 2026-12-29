@@ -1,0 +1,41 @@
+{
+    "id": "oakland-traction-shops-and-key-route-tower-yerba",
+    "title": "Oakland Traction shops and Key Route tower, Yerba Buena Avenue, 1911",
+    "shows": "A high view over long shop buildings and yards full of materials and stored cars. A Key Route train rounds a curve past an interlocking tower in the foreground.",
+    "caption": "Birdseye view of the Oakland Traction Co. Shops, Material Yards and Storage Yards on Yerba Buena Ave. with Key Route Interlocking Tower No. 2 and Key Route Train rounding curve in foreground",
+    "printed in": {
+        "source": "greater-oakland-1911",
+        "locator": "p. 40"
+    },
+    "page": "https://archive.org/details/greateroakland1901blak/page/n55",
+    "file": "https://archive.org/download/greateroakland1901blak/page/n55.jpg",
+    "whole page": true,
+    "crop": [0.1762, 0.1935, 0.8584, 0.8509],
+    "turn": 90,
+    "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1500 px wide",
+    "holder": "The Library of Congress",
+    "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+    "date": "1911",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+        "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Oakland Traction Company shops on Yerba Buena Avenue",
+        "town": "Emeryville",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "tracks": ["key-yerba-buena-ave", "ot-yerba-buena-ave"],
+    "companies": ["key-system"]
+}

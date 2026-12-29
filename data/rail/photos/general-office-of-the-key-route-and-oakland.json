@@ -1,0 +1,36 @@
+{
+    "id": "general-office-of-the-key-route-and-oakland",
+    "title": "General office of the Key Route and Oakland Traction, San Pablo Avenue and Jones Street, 1911",
+    "shows": "A large gabled brick building on a street corner, with three automobiles standing in front and streetcar rails in the street.",
+    "weak": "engineering plate",
+    "caption": "General Office of the Key Route and Oakland Traction Co., corner San Pablo Ave. and Jones Street, Oakland, Cal.",
+    "printed in": {
+        "source": "greater-oakland-1911",
+        "locator": "p. 42"
+    },
+    "page": "https://archive.org/details/greateroakland1901blak/page/n57",
+    "file": "https://archive.org/download/greateroakland1901blak/page/n57.jpg",
+    "whole page": true,
+    "crop": [0.0, 0.2842, 1.0, 0.7245],
+    "quality": "good; photograph about 2300 px wide, the full width of the page",
+    "holder": "The Library of Congress",
+    "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+    "date": "1911",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+        "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "San Pablo Avenue at Jones Street",
+        "town": "Oakland",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-san-pablo-ave"],
+    "services": ["key-1", "key-2"],
+    "companies": ["key-system"]
+}

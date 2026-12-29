@@ -1,0 +1,36 @@
+{
+    "id": "train-yard-with-overhead-wire-gantries-and-shops",
+    "title": "Train yard with overhead wire gantries and shops",
+    "shows": "Tracks fan out under steel gantries carrying overhead wire; articulated trains are lined up in front of a long shop building with a saw-tooth roof, and a single unit stands further off at the left.",
+    "weak": "poor print",
+    "page": "https://www.flickr.com/photos/rideact/12094931036/",
+    "file": "https://live.staticflickr.com/2825/12094931036_e2d9753e61_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 5563 by 4325 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, s4-053-005-s",
+    "date": "1958",
+    "when": "by",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Scan of a large-format negative from the numbered company files (title is a stack-sheet-frame number), so most likely Key System company photography that passed to AC Transit in 1960. Least doubtful group, but no maker is named.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Bridge yard at the east end of the San Francisco-Oakland Bay Bridge, Oakland",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "reading"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system"
+        }
+    ],
+    "companies": ["key-system"]
+}

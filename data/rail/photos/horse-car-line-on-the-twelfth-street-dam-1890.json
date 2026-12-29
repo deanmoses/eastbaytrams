@@ -1,0 +1,27 @@
+{
+    "id": "horse-car-line-on-the-twelfth-street-dam-1890",
+    "title": "Horse-car line on the Twelfth Street dam, 1890",
+    "shows": "A muddy road with a single track runs toward a low bridge and a few buildings, with large oaks and a white fence on the left and a pole line beside the track.",
+    "page": "https://digicoll.lib.berkeley.edu/record/216082",
+    "file": "https://digicoll.lib.berkeley.edu/record/216082/files/cubanc_25_3_00397346a_ii.jpg",
+    "crop": [0.042, 0.0434, 0.959, 0.8466],
+    "holder": "UC Berkeley, Bancroft Library, Roy D. Graves Pictorial Collection, BANC PIC 1905.17500.46:006--ALB",
+    "date": "1890",
+    "date from": "source",
+    "rights": {
+        "reason": "unpublished, made before 1906, maker unknown",
+        "evidence": "The library's caption reads 'Twelfth Street Dam in 1890' and the mount is marked 'ca. 1890'. No maker is named and nothing shows it was published.",
+        "holder says": "Researchers may make free and open use of the UC Berkeley Library’s digitized public domain materials. However, some materials in our online collections may be protected by U.S. copyright law (Title 17, U.S.C.).",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Twelfth Street dam at Lake Merritt, Oakland",
+        "town": "Oakland",
+        "sure": "street",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-12th-st"],
+    "services": ["key-1", "key-14", "key-8"],
+    "companies": ["key-system"]
+}

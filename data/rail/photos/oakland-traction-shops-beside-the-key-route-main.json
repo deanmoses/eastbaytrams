@@ -1,0 +1,34 @@
+{
+    "id": "oakland-traction-shops-beside-the-key-route-main",
+    "title": "Oakland Traction shops beside the Key Route main line, Emeryville, 1909",
+    "shows": "A long row of gabled shop buildings behind a fence, with the Key Route tracks in the foreground and eucalyptus trees behind.",
+    "weak": "nothing to see",
+    "caption": "Oakland Electric Railways—Shops of the Oakland Traction Company Located on the Key Route Main Line in Emeryville",
+    "printed in": {
+        "source": "electric-railway-journal-1909",
+        "issued": "1909-10-02",
+        "locator": "no. 14, plate XXXV (article on the Oakland electric railways)"
+    },
+    "page": "https://archive.org/details/electricrailway341909newy/page/n618",
+    "file": "https://archive.org/download/electricrailway341909newy/page/n618.jpg",
+    "whole page": true,
+    "crop": [0.065, 0.4806, 0.9426, 0.6378],
+    "quality": "good; third of four photographs on the plate, a wide strip about 2450 px wide",
+    "holder": "Smithsonian Libraries",
+    "date": "1909-10",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., October 2 1909",
+        "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Oakland Traction Company shops on the Key Route main line",
+        "town": "Emeryville",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [],
+    "companies": ["key-system"]
+}

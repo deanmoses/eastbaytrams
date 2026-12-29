@@ -1,0 +1,30 @@
+{
+    "id": "oakland-traction-car-48-for-san-pablo-avenue",
+    "title": "Oakland Traction car 48 for San Pablo Avenue",
+    "shows": "A short single-truck car numbered 48 with a tall roller collector on its roof instead of a trolley pole, a '40th St.' roof sign and a round dash sign reading 'Oakland Traction Co. San Pablo Ave.'; two crewmen stand beside it on ballasted double track next to a lumber yard.",
+    "page": "https://www.flickr.com/photos/rideact/15586908276/",
+    "file": "https://live.staticflickr.com/5606/15586908276_dbafa7e95c_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 2100 by 1500 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1052",
+    "date": "1908",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "oakland-traction",
+            "number": "48"
+        }
+    ],
+    "companies": ["oakland-traction"]
+}

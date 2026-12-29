@@ -1,0 +1,38 @@
+{
+    "id": "broadway-at-12th-street-oakland",
+    "title": "Broadway at 12th Street, Oakland",
+    "shows": "An open-ended streetcar crosses a busy junction while people in long coats and skirts walk over the rails; a second car waits up the street and shop signs read 'Cigars' and 'Real Estate'. The print is lettered 'BROADWAY AT 12TH STREET, OAKLAND'.",
+    "page": "https://www.flickr.com/photos/rideact/15610535675/",
+    "file": "https://live.staticflickr.com/3935/15610535675_a0a1ba63e7_b.jpg",
+    "quality": "The file is the largest Flickr serves without signing in. The original is 2100 by 1500 pixels and needs a Flickr sign-in to fetch.",
+    "holder": "AC Transit, on Flickr, ACT1023",
+    "date": "1908",
+    "when": "about",
+    "date from": "reading",
+    "rights": {
+        "reason": "free license",
+        "license": "CC BY 2.0",
+        "license url": "https://creativecommons.org/licenses/by/2.0/",
+        "credit": "AC Transit",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
+        "holder says": "Some rights reserved",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Broadway at 12th Street, Oakland",
+        "town": "Oakland",
+        "point": [-122.27203, 37.80293],
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "tram",
+            "power": "electric",
+            "company": "oakland-traction"
+        }
+    ],
+    "tracks": ["ot-broadway", "ot-12th-st"],
+    "services": ["key-1", "key-14", "key-8", "key-4", "key-5", "key-6", "key-10", "key-18"],
+    "companies": ["oakland-traction"]
+}

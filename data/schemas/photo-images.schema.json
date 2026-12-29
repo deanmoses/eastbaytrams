@@ -1,0 +1,57 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "photo-images.schema.json",
+    "title": "PhotoImages",
+    "description": "The shape of photos/images.json, which is no record: photos/publish.py writes it, and it is never written by hand. It holds what that script stored of each photograph, by the photograph's id in data/rail/photos/. photos/CLAUDE.md describes the copies.",
+    "type": "object",
+    "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "additionalProperties": {
+        "title": "PhotoImage",
+        "description": "What is stored of one photograph. One with no `path` has no copy for the web, and no page shows it.",
+        "type": "object",
+        "properties": {
+            "original": {
+                "description": "The width and height of the file as its holder serves it, in pixels.",
+                "type": "array",
+                "items": {
+                    "type": "number",
+                    "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+            },
+            "path": {
+                "description": "The address of its copies for the web, up to the width: a copy is at https://photos.eastbaytrams.org/ then this, a hyphen, a width and `.webp`.",
+                "type": "string",
+                "minLength": 1
+            },
+            "widths": {
+                "description": "The widths its copies have, in pixels, narrowest first.",
+                "type": "array",
+                "items": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "minItems": 1
+            },
+            "pixels": {
+                "description": "The width and height of the picture the copies are cut from, after the crop and the turn.",
+                "type": "array",
+                "items": {
+                    "type": "number",
+                    "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+            }
+        },
+        "additionalProperties": false,
+        "dependentRequired": {
+            "path": ["widths", "pixels"],
+            "widths": ["path"],
+            "pixels": ["path"]
+        }
+    }
+}

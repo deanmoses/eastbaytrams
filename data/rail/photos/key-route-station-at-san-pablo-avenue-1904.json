@@ -1,0 +1,43 @@
+{
+    "id": "key-route-station-at-san-pablo-avenue-1904",
+    "title": "Key Route station at San Pablo Avenue, 1904",
+    "shows": "A Key Route train stands at a small wooden station with people waiting, where the double track crosses a wide dirt street with other rails in it.",
+    "caption": "FIG. 15.—KEY ROUTE STATION AT SAN PABLO AVENUE, AND CROSSING",
+    "printed in": {
+        "source": "street-railway-journal-1904",
+        "issued": "1904-02-13",
+        "locator": "no. 7, p. 251 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")"
+    },
+    "page": "https://archive.org/details/streetrailwayjo231904newy/page/n266",
+    "file": "https://archive.org/download/streetrailwayjo231904newy/page/n266.jpg",
+    "whole page": true,
+    "crop": [0.3945, 0.5912, 0.921, 0.8171],
+    "quality": "fair to good; about 1560 px wide",
+    "holder": "Smithsonian Libraries",
+    "date": "1904-02",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 13 1904",
+        "holder says": "Not in copyright. The Library knows of no copyright restrictions on this item.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Key Route station at San Pablo Avenue",
+        "town": "Emeryville",
+        "point": [-122.28, 37.83107],
+        "sure": "corner",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "service": "key-berkeley"
+        }
+    ],
+    "tracks": ["ot-san-pablo-ave"],
+    "services": ["key-40th", "key-1", "key-2"],
+    "companies": ["key-system"]
+}

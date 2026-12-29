@@ -1,0 +1,40 @@
+{
+    "id": "southern-pacific-electric-car-at-a-wigwag-crossing",
+    "title": "Southern Pacific electric car at a wigwag crossing signal, Berkeley",
+    "shows": "A single steel electric car with a pantograph crosses a street beside a wigwag signal and a crossing sign, with large wooden houses and hills behind.",
+    "weak": "poor print",
+    "caption": "Automatic Wigwag Danger Signal at Berkeley",
+    "printed in": {
+        "source": "electric-railway-journal-1915",
+        "issued": "1915-09-18",
+        "locator": "annual convention number, p. 545"
+    },
+    "page": "https://archive.org/details/transit-journal-1932_1915-09-18_46_annual-convention/page/n74",
+    "file": "https://archive.org/download/transit-journal-1932_1915-09-18_46_annual-convention/page/n74.jpg",
+    "whole page": true,
+    "crop": [0.0659, 0.6275, 0.8837, 0.8985],
+    "quality": "good; about 2100 px wide; grey camera scan of a halftone",
+    "holder": "Internet Archive",
+    "date": "1915-09",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. XLVI, annual convention number, September 18 1915",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "crossing not named in the source",
+        "town": "Berkeley",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "southern-pacific",
+            "number": "310"
+        }
+    ],
+    "companies": ["southern-pacific"]
+}

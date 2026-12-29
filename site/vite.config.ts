@@ -66,21 +66,22 @@ export default defineConfig({
     ],
     resolve: {
         // What the site reads from the rest of the repo and never writes: the map data that maps/network/ builds
-        // and commits, the buses that maps/buses/ matches to the old lines, today's streets and landmarks that maps/base/ builds, the address files that maps/addresses/ builds, and the
-        // service pages' content.
+        // and commits, the buses that maps/buses/ matches to the old lines, today's streets and landmarks that maps/base/ builds, the address files that maps/addresses/ builds, the
+        // records under data/, and what photos/publish.py stored of each photograph.
         alias: {
             '#maps': path.resolve('../maps/network'),
             '#buses': path.resolve('../maps/buses'),
             '#base': path.resolve('../maps/base'),
             '#addresses': path.resolve('../maps/addresses'),
             '#data': path.resolve('../data'),
+            '#photos': path.resolve('../photos'),
         },
     },
     server: {
         port: givenPort ?? 5183,
         strictPort: givenPort !== undefined,
         fs: {
-            allow: ['../maps/network', '../maps/buses', '../maps/base', '../maps/addresses', '../data'],
+            allow: ['../maps/network', '../maps/buses', '../maps/base', '../maps/addresses', '../data', '../photos'],
         },
     },
 });

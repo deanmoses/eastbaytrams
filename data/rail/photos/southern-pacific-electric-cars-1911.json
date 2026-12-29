@@ -1,0 +1,35 @@
+{
+    "id": "southern-pacific-electric-cars-1911",
+    "title": "Southern Pacific electric cars, 1911",
+    "shows": "A close view of two coupled Southern Pacific electric cars, the nearer numbered 600, with a pantograph on the roof.",
+    "weak": "engineering plate",
+    "caption": "Southern Pacific Electric Cars",
+    "printed in": {
+        "source": "greater-oakland-1911",
+        "locator": "p. 63"
+    },
+    "page": "https://archive.org/details/greateroakland1901blak/page/n78",
+    "file": "https://archive.org/download/greateroakland1901blak/page/n78.jpg",
+    "whole page": true,
+    "crop": [0.1281, 0.331, 0.7977, 0.6433],
+    "quality": "good; photograph about 1600 px wide",
+    "holder": "The Library of Congress",
+    "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
+    "date": "1911",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
+        "holder says": "The Library of Congress is unaware of any copyright restrictions for this item.",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "southern-pacific",
+            "number": "600"
+        }
+    ],
+    "companies": ["southern-pacific"]
+}

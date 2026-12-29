@@ -1,0 +1,33 @@
+{
+    "id": "key-route-car-554-new-in-1910",
+    "title": "Key Route car 554, new in 1910",
+    "shows": "Three-quarter view of long wooden car 554, lettered SAN FRANCISCO OAKLAND & SAN JOSE CON. RAILWAY, standing on track in front of trees and a shed.",
+    "caption": "Key Route Cars—Exterior View",
+    "printed in": {
+        "source": "electric-railway-journal-1910",
+        "issued": "1910-01-15",
+        "locator": "no. 3, p. 98"
+    },
+    "page": "https://archive.org/details/transit-journal-1932_1910-01-15_35_3/page/n5",
+    "file": "https://archive.org/download/transit-journal-1932_1910-01-15_35_3/page/n5.jpg",
+    "whole page": true,
+    "crop": [0.1016, 0.6462, 0.9506, 0.8396],
+    "quality": "fair to good; about 2450 px wide; grey camera scan of a halftone",
+    "holder": "Internet Archive",
+    "date": "1910-01",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. XXXV, no. 3, January 15 1910",
+        "checked": "2026-12-27"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "key-system",
+            "number": "554"
+        }
+    ],
+    "companies": ["key-system"]
+}

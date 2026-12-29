@@ -1,0 +1,26 @@
+{
+    "id": "broadway-at-13th-street-oakland-with-the-streetcar",
+    "title": "Broadway at 13th Street, Oakland, with the streetcar track dug up, about 1910",
+    "shows": "The ten-storey Union Bank building on the corner, seen along Broadway. In the foreground the paving is broken up along a line of streetcar rails; a streetcar stands at the left by Bowman & Co., and men cross the street.",
+    "page": "https://doi.org/10.25549/chs-m6894",
+    "holder": "USC Digital Library, California Historical Society Collection, 1860-1960; CHS-11678 (USC id UC121657)",
+    "date": "1910",
+    "when": "about",
+    "date from": "source",
+    "rights": {
+        "reason": "holder says public domain",
+        "evidence": "The USC item record's Rights field reads 'Public Domain'.",
+        "holder says": "Public Domain. Please credit both “University of Southern California. Libraries” and “California Historical Society” as the source. Digitally reproduced by the USC Digital Library.",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Broadway at 13th Street, Oakland",
+        "town": "Oakland",
+        "point": [-122.27168, 37.80368],
+        "sure": "corner",
+        "from": "source"
+    },
+    "tracks": ["ot-broadway"],
+    "services": ["key-10", "key-18", "key-4", "key-5", "key-6"],
+    "companies": ["key-system"]
+}

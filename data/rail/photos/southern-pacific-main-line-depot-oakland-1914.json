@@ -1,0 +1,39 @@
+{
+    "id": "southern-pacific-main-line-depot-oakland-1914",
+    "title": "Southern Pacific main line depot, Oakland, 1914",
+    "shows": "The large stone station building with a curve of track in the foreground, and an electric train car standing on it at ground level.",
+    "weak": "nothing to see",
+    "caption": "A MAIN LINE PASSENGER DEPOT OF THE SOUTHERN PACIFIC, OAKLAND",
+    "printed in": {
+        "source": "baker-1914",
+        "locator": "unnumbered plate, upper photograph"
+    },
+    "page": "https://archive.org/details/pastpresentofala001bake/page/n456",
+    "file": "https://archive.org/download/pastpresentofala001bake/page/n456.jpg",
+    "whole page": true,
+    "crop": [0.1041, 0.1185, 0.9189, 0.425],
+    "quality": "fair; upper of two photographs on the leaf, about 1600 px wide",
+    "holder": "Allen County Public Library Genealogy Center",
+    "date": "1914",
+    "when": "by",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Past and Present of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1914",
+        "holder says": "NOT_IN_COPYRIGHT",
+        "checked": "2026-12-27"
+    },
+    "place": {
+        "where": "Southern Pacific main line passenger depot",
+        "town": "Oakland",
+        "sure": "area",
+        "from": "source"
+    },
+    "cars": [
+        {
+            "type": "train",
+            "power": "electric",
+            "company": "southern-pacific"
+        }
+    ],
+    "companies": ["southern-pacific"]
+}
