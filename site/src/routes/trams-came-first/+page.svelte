@@ -49,7 +49,7 @@ under "Trams and land".
 <PageHead
     kind="article"
     title="The trams came first"
-    description="In many East Bay neighborhoods, the tram was there before the houses. How tram owners bought open land, ran a tram to it and sold it in lots."
+    description="In many East Bay neighborhoods, the tram arrived before the houses. How tram owners bought open land, ran a tram to it and sold it in lots."
     trail={[{ name: 'East Bay Historic Rail Network', path: resolve('/history') }]}
     photo={data.billboard}
 />
@@ -59,7 +59,7 @@ under "Trams and land".
         title="The trams came first"
         above={[{ href: resolve('/history'), text: 'East Bay Historic Rail Network' }]}
     >
-        <p>In many East&nbsp;Bay neighborhoods, the tram was there before the houses.</p>
+        <p>In many East&nbsp;Bay neighborhoods, the tram arrived before the houses.</p>
     </PageTitle>
 
     <Photographs photos={[data.billboard]} />
