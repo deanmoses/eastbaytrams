@@ -36,7 +36,7 @@ Town by town, north to south: each town's trams, the cars a museum keeps, and th
 - **The first horsecar,** in 1869, ran on Telegraph and Broadway. It is in `bay-area-history.md`.
 - **Shopping streets.** Grand Lake, Rockridge and Piedmont Avenue grew up as streetcar districts. The quotation and source are under "Trams and land" in `bay-area-history.md`.
 - **Idora Park,** between Telegraph and Shattuck at 56th to 58th streets, was an amusement park built by the Realty Syndicate to encourage streetcar use, open from 1903 to 1929. Houses stand there now. Source: [Oakland LocalWiki](https://localwiki.org/oakland/Idora_Park).
-- **To see:** Key Route Plaza, the Claremont Hotel, the powerhouse at Bay Place, the car barn on Martin Luther King Jr. Way, the stairs and more, in `traces.md`.
+- **To see:** Key Route Plaza, the Claremont Hotel, the powerhouse at Bay Place, the car barn on Martin Luther King Jr. Way and more, in `traces.md`.
 
 ## Piedmont
 

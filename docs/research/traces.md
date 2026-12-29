@@ -249,13 +249,14 @@ Nothing left to see was found.
 - **Sources:** [East Bay Hills Project, "Railway Battle for Berkeley – Introduction"](https://eastbayhillsproject.org/?p=43832), as quoted. It calls these "the remnants of an intense battle that took place between the Key System" and "the Southern Pacific".
 - **Photographs:** none looked for on Commons. The East Bay Hills Project's own photographs of 2026 are not under a free license.
 
-### Fountain Walk and the paths to the trains
+### Fountain Walk
 
+- **Only Fountain Walk is the trace.** The owner's test of 28 December 2026, under Oakland's stairs below, keeps a path only where a source ties that one path to a station or a line. Fountain Walk has such a source. Berkeley's other paths have none, and what is said of them here is background.
 - **Spot:** Fountain Walk runs down from the Circle, at Marin Avenue, to Sutter Street by the tunnel's south end, at 37.8892, -122.2723. The other paths are all over the Berkeley hills, numbered 1 to 140 by the city.
 - **Today:** public footpaths and stairs between houses, most with a sign at each end.
 - **What the trains had to do with it:** the developers of the hill tracts built the paths so that buyers with no horse and no car could walk straight down to the trains and trams.
 - **Line:** Fountain Walk led to Northbrae station on `sp-shattuck`. The city names the tram lines on Arlington Avenue, The Alameda and Solano Avenue, and a radio report the Euclid Avenue trams.
-- **How sure:** confirmed for the paths as a whole, by the city and the paths' own association. One source for Fountain Walk. No source was found that ties any other named path to a named stop.
+- **How sure:** one source for Fountain Walk, the planners' association, which names its station. Confirmed for the paths as a whole, by the city and the paths' own association, but no source was found that ties any other named path to a named stop, so none of them is a trace.
 - **Sources:**
     - [City of Berkeley, council item of 24 September 2019, "Naming Berkeley Paths for Women"](https://berkeleyca.gov/sites/default/files/documents/2019-09-24%20Item%2025%20Naming%20Berkeley%20Paths%20for%20Women.pdf): "Berkeley paths were originally built in the early 1900s to help people get to and from streetcar routes on Arlington, the Alameda, Solano, and other thoroughfares." And: "The solution was a series of pathways that provided shortcuts through the winding streets to rail and streetcar lines."
     - [Berkeley Path Wanderers Association, "Our history"](https://berkeleypaths.org/history): "The extension of rail and streetcar lines into Berkeley made it feasible for the developers to build street systems upon what was then open land and to offer lots for sale." And: "Purchasers of lots in the new subdivisions would need good pedestrian access to the rail lines, so a wide network of pathways was built to provide shortcuts through the long blocks."
@@ -449,8 +450,9 @@ Nothing left to see was found.
 - **Line:** the Southern Pacific's trains by Fruitvale to Alameda, `sp-lincoln` and `sp-encinal`.
 - **Not done:** whether either pole stands in 2026 was not looked for.
 
-### Stairs and paths to the trams
+### Stairs and paths to the trams: not a trace
 
+- **Not a trace,** by the owner's decision of 28 December 2026. Berkeley has many stairs too, and stairs make sense for people on foot whether or not there are trams. A stair or path is a trace only where a source ties that one path to a station or a line. Neither named stair below passes: each has a wiki's one line, with no source of its own, and no station named. What was read is kept here so that it is not looked for again.
 - **Spot:** all over the Oakland hills. Three with a source that names the trams:
     - **The Trestle Glen Stairs,** between Park Boulevard and Trestle Glen Road.
     - **The Davidson Stairs,** "two sets of stairs that go up the hill from Grand Avenue to Walker Avenue, then to Vermont Street", near Davidson Way at 37.8148, -122.2445.
@@ -458,7 +460,7 @@ Nothing left to see was found.
 - **Today:** public stairs. The city rebuilt the Trestle Glen Stairs by 2007 and the Davidson Stairs about 2013.
 - **What the trams had to do with it:** developers of the hill tracts built stairs as shortcuts to the tram and train stops.
 - **Line:** the Trestle Glen Stairs: the trams on Park Boulevard, `key-18`, or the B trains in the glen, `key-22nd`; the source does not say which. The Davidson Stairs: the trams and trains on Grand Avenue, `key-12` and `key-22nd`.
-- **How sure:** confirmed in general, by a newspaper that quotes the author of the standard guide. One source, a wiki with no source of its own, for each named stair: treat those as hearsay until the guide is read.
+- **How sure:** confirmed in general, by a newspaper that quotes the author of the standard guide, which is not enough to make a trace. One source, a wiki with no source of its own, for each named stair: hearsay. **The stairs to Northvale station** would pass the test if the page that names the station were read and said so.
 - **Sources:**
     - [East Bay Express, "Secret Staircases to the Past"](https://eastbayexpress.com/?p=26144): "So that commuters could avoid trekking up and down the narrow winding streets, real estate developers built hundreds of staircases as shortcuts through early hills neighborhoods, such as Berkeley's Northbrae and Oakland's Crocker Highlands and Upper Rockridge." It quotes the author of _Secret Stairs: East Bay_ (2011): "Urban planners knew they were making neighborhoods for middle class families that … would need access to public buses and trolleys".
     - [Oakland LocalWiki, Trestle Glen Stairs](https://localwiki.org/oakland/Trestle_Glen_Stairs): "The stairs were originally built after the 1906 earthquake to connect the Key System streetcars to the surrounding "suburbs" of Trestle Glen."
@@ -580,7 +582,7 @@ Nothing left to see was found.
 - **Today:** a neighborhood shortcut between houses.
 - **What the trains had to do with it:** the C trains ran behind the houses of the two streets from 1924 to 1958, and the path led from each street to the stop.
 - **Line:** `key-piedmont`, the C, on its extension of 21 November 1924.
-- **How sure:** one source, a newspaper that walked it with a man who rode the trains.
+- **How sure:** one source, a newspaper that walked it with a man who rode the trains. It names the path's station and line, so the path passes the owner's test for stairs and paths, which is under Oakland above.
 - **Sources:**
     - SFGate, July 2023: "Another holdover in Piedmont is the footpath between houses on York Drive and Ricardo Avenue. From 1924 until 1958, the Key's C line ran behind homes on the two parallel streets, and the path connected the streets to the Holly Place neighborhood railroad stop. The homes' backyards were extended to absorb the right of way after the tracks and station were removed, but the path lives on as a neighborhood shortcut."
     - The Piedmont history page, with no source named: "Though much of the station area and the sweeping view of the track between people's houses has been turned into backyards, Holly Place station is a great place to visit."
