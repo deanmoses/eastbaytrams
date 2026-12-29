@@ -40,6 +40,10 @@ scripts/lint.sh || fail "the repo's lint failed. 'scripts/lint.sh --fix' fixes f
     LAUNCH='' DEV_PAGES='' npm run build --silent >/dev/null ||
         fail "the site did not build. Run 'npm run build' in site/."
     [ -f build/index.html ] || fail "the build wrote no site/build/index.html."
+    # Cloudflare puts a header of static/_headers on its "not found" answers too, and a browser once kept one for a year.
+    if grep -qi '^ *cache-control' static/_headers; then
+        fail "site/static/_headers sets Cache-Control, which a browser would keep on a \"not found\" answer too."
+    fi
     if [ -e build/dev ] || [ -e build/dev.html ]; then
         fail "a development page is in site/build/."
     fi
@@ -63,7 +67,7 @@ scripts/lint.sh || fail "the repo's lint failed. 'scripts/lint.sh --fix' fixes f
             fail "the site is not launched, and the sitemap lists more than the front page."
         for ENTRY in build/*; do
             NAME="${ENTRY#build/}"
-            case "$NAME" in index.html | 404.html | sitemap.xml | app) continue ;; esac
+            case "$NAME" in index.html | __data.json | 404.html | sitemap.xml | app) continue ;; esac
             [ -e "static/$NAME" ] || fail "the site is not launched, and site/build/ holds $NAME."
         done
     fi

@@ -23,8 +23,11 @@ const keepDevPages = process.env['DEV_PAGES'] === '1';
 // run one. Started by hand, it takes 5183 or the next free port.
 const givenPort = Number(process.env['PORT']) || undefined;
 
-/** What the build writes at the top of build/ for the front page and the 404 page, beside the files of static/. */
-const BEFORE_LAUNCH = ['index.html', '404.html', 'sitemap.xml', 'app'];
+/**
+ * What the build writes at the top of build/ for the front page and the 404 page, beside the files of static/.
+ * __data.json is the front page's data: the 404 page's link to the front page fetches it.
+ */
+const BEFORE_LAUNCH = ['index.html', '__data.json', '404.html', 'sitemap.xml', 'app'];
 
 /** adapter-static, which writes every page to a plain file in build/, minus the pages that are not published. */
 function adapter(): Adapter {
