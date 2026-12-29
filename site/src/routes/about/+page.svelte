@@ -64,16 +64,17 @@ and its founder is a short part of it. It is the one page that names the founder
             training.
         </p>
         <p>
-            He pays the costs, which are small, and has no ties to any transit agency, tram maker or developer. All of
-            the work is
-            <a href="https://github.com/deanmoses/eastbaytrams">public on GitHub</a>.
+            He pays the costs, which are small, and has no ties to any transit agency, tram maker or property developer.
+        </p>
+        <p>
+            All of the work is <a href="https://github.com/deanmoses/eastbaytrams">public on GitHub</a>.
         </p>
     </section>
 
     <section>
         <h2>Count me in</h2>
         <p>
-            This belongs to everyone who wants trams back. Want them in your town? Want to get involved?
+            It will take a lot of us to bring trams back. Want them in your town? Want to get involved?
             <a href={resolve('/contact')}>Tell us so</a>.
         </p>
         <p>Writing a story? <a href={resolve('/contact')}>Get in touch</a>.</p>
