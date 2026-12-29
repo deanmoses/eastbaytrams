@@ -18,7 +18,9 @@ town, each by the question its page answers. docs/history-pages.md plans it, und
 </script>
 
 <PageHead
-    title="What the East Bay’s trams left behind · East Bay Trams"
+    kind="collection"
+    items={data.traces.map((trace) => ({ name: trace.title, path: resolve('/traces/[slug]', { slug: trace.slug }) }))}
+    title="What the East Bay’s trams left behind"
     description="What the East Bay’s trams and trains left that you can still walk to: a wide street, a tunnel, a flight of stairs, a name. {data
         .traces.length} of them, town by town."
 />

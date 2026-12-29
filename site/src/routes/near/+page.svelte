@@ -289,7 +289,8 @@ the place's streets are fetched as a file, and what is typed goes nowhere. docs/
 </script>
 
 <PageHead
-    title="Were there trams on your street? · East Bay Trams"
+    kind="tool"
+    title="Were there trams on your street?"
     description="Give an East Bay street and a house number or a cross street, and see which historic tram and train lines ran within a ten-minute walk, on a map."
 />
 

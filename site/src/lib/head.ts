@@ -1,15 +1,24 @@
-// What a page hands to PageHead.svelte, held to the lengths a search result shows: a title of about 60 characters
-// and a description of about 160.
+// What a page hands to PageHead.svelte, and how its head words them: a description held to the 160 characters or so
+// that a search result shows, and a title with the site's name after it.
 import { SITE_NAME } from './site.ts';
 
-const TITLE = 60;
 const DESCRIPTION = 160;
 
-/** A page's title with the site's name after it, or alone where the two would run past what a search result shows. */
+/**
+ * What a browser tab shows of a page: its title, then the site's name. A long title keeps the name too. A search
+ * engine cuts what it has no room for from the end, which is the name, and shows the site's name above the title
+ * anyway, while a tab, a bookmark and a history list show the start. So a title is never cut here, and
+ * check-heads.ts holds a page's own title to OWN_TITLE.
+ */
 export function titled(title: string): string {
-    const whole = `${title} · ${SITE_NAME}`;
-    return whole.length <= TITLE ? whole : title;
+    return `${title} · ${SITE_NAME}`;
 }
+
+/** The most a page's own title may run to, in characters: a question a search result shows whole on a desk. */
+export const OWN_TITLE = 70;
+
+/** The title of a town's page: the question a search asks. */
+export const townTitle = (town: string): string => `Were there trams in ${town}?`;
 
 /**
  * A description made of whole sentences, in order, leaving out each one that would run it past what a search result

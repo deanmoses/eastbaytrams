@@ -15,7 +15,7 @@ it, under "Service pages".
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
-    import { described, listed, titled } from '#lib/head.ts';
+    import { described, listed } from '#lib/head.ts';
     import { inMiles, inWords, wasCalled } from '#lib/words.ts';
     import { kindOf } from '#lib/sources/sources.ts';
     import type { BusNow, ServiceMet } from '#lib/services/types.ts';
@@ -114,7 +114,13 @@ it, under "Service pages".
     }
 </script>
 
-<PageHead title={titled(service.heading)} {description} />
+<PageHead
+    kind="article"
+    title={service.heading}
+    {description}
+    trail={[{ name: 'The tram and train lines', path: resolve('/services') }]}
+    photo={data.photos[0]}
+/>
 
 {#snippet other(met: ServiceMet)}
     <a href={resolve('/services/[slug]', { slug: met.slug })}>{met.heading}</a>

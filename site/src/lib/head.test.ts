@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { described, listed, titled } from './head.ts';
 
-test('a title names the site only where both fit a search result', () => {
+test('a title names the site after it, however long it is, and is never cut', () => {
     assert.equal(titled('The trams of Berkeley'), 'The trams of Berkeley · East Bay Trams');
     const long = 'Why does Oakland’s old 16th Street station have platforms upstairs?';
-    assert.equal(titled(long), long);
+    assert.equal(titled(long), `${long} · East Bay Trams`);
 });
 
 test('a description keeps whole sentences and leaves out one that does not fit', () => {

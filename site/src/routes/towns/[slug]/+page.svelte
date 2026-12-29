@@ -15,7 +15,7 @@ its sources. Everything on it comes from data, and a section with no data is lef
     import Photographs from '#lib/blocks/Photographs.svelte';
     import type { TramHere } from '#lib/towns/types.ts';
     import PickMap from '#lib/map/PickMap.svelte';
-    import { described, titled } from '#lib/head.ts';
+    import { described, townTitle } from '#lib/head.ts';
     import { inMiles, wasCalled } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
@@ -72,7 +72,14 @@ its sources. Everything on it comes from data, and a section with no data is lef
     );
 </script>
 
-<PageHead title={titled(`Were there trams in ${town.name}?`)} {description} />
+<PageHead
+    kind="article"
+    title={townTitle(town.name)}
+    {description}
+    trail={[{ name: 'The tram towns', path: resolve('/towns') }]}
+    about={{ kind: 'town', name: town.name }}
+    photo={data.photos[0]}
+/>
 
 {#snippet named(tram: TramHere)}
     {#if tram.slug === undefined}

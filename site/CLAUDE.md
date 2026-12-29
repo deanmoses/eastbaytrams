@@ -22,7 +22,8 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/lib/services/` — joins the files a service's page is made from. "Service pages" below.
 - `src/lib/sources/` — the sources in `data/evidence/sources/`, by id, for every page that cites one.
 - `src/lib/words.ts` — how a page puts the data in words: a street's name spelled out, a date, a length.
-- `src/lib/head.ts` — holds a page's title and description to the lengths a search result shows.
+- `src/lib/head.ts` — holds a page's description to the length a search result shows, and names the site after its title.
+- `src/lib/structured-data.ts`, `src/lib/share/`, `src/lib/modified.ts`, `check-heads.ts` — a page's structured data, its share picture, the day its record last changed, and the check of every built page's head. "Search engines and shared links" below.
 - `src/lib/sections.ts` — the sections the header and the footer link to.
 - `src/lib/towns/` — the same for a town page. "Town pages" below.
 - `src/lib/companies/` — the same for a company page. "Company pages" below.
@@ -35,10 +36,13 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/lib/pictures/` — the pictures pages show. The build writes each at several widths and in newer formats, as `.claude/rules/svelte.md` says.
 - `src/hooks.server.ts` — runs as each page is built, and has the page's head preload the bold face of the typeface, which the title is set in. The regular face, used by map lettering alone, is left to load when needed.
 - `src/pictures.d.ts` — the type of a picture imported with its widths.
+- `src/app.d.ts`, `src/opentype.d.ts` — the type of what every page's data holds for its head, and of the part of `opentype.js` the share pictures use, which comes without types.
 - `static/` — files published as they are, at the same path: `static/robots.txt` is served at `/robots.txt`.
 - `static/_headers` — the headers Cloudflare adds to the files it serves: the ban on framing and the referrer policy on every file, and a year's caching on the files under `/_app/immutable/`, which the build names after their contents. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt` — what search engines read first: everyone may index the site, and where its sitemap is.
 - `src/routes/sitemap.xml/+server.ts` — writes `sitemap.xml`, the list of the site's pages, from the pages under `src/routes/`: the front page alone before the launch.
+- `src/routes/share/` — draws each page's share picture to `/share/<the page's path>.jpg`.
+- `src/routes/+layout.server.ts` — hands every page's head its share picture and the day its record last changed.
 - `src/lib/site.ts` — the site's address and names, for the places that must give a whole address.
 - `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
 - `assets.ts` — the part of the build that copies shared assets from the rest of the repo into `static/built/` and `src/built/`.
@@ -54,7 +58,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `package.json`, `package-lock.json` — the Node packages, at exact versions. Dependabot raises them, as "Dependency updates" below says. To raise one by hand, commit the lockfile with it. `allowScripts` in `package.json` says which packages may run a script when installed: none do.
 - **TypeScript stays at 6,** not 7. The owner chose 6 on 27 December 2026, because `svelte-check` calls its TypeScript 7 support experimental and needs a helper package for it. The lint's typed rules also need it: they come from typescript-eslint, which does not take TypeScript 7 yet (8.76 allows below 6.1). TypeScript has no part in building the site.
 - `wrangler.jsonc` — the config of the Cloudflare Worker that serves `build/`.
-- `art/` — small pages that draw the site's pictures: the icons and the link-preview picture. They are sources, not part of the site.
+- `art/` — small pages that draw the site's pictures: the icons and the front page's link-preview picture. They are sources, not part of the site.
 - `render.py` — photographs the pages in `art/` into `static/built/`. It needs a Mac with Google Chrome, and Node.
 - `build/`, `.svelte-kit/`, `node_modules/` — made by the build and by `npm ci`. Git ignores them.
 
@@ -73,7 +77,7 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 - `npm run quality` — format, lint, type check and tests in one, to run before a commit. It does not build: `scripts/check.sh` does.
 - `npm test` — the tests of the code in `src/`, run by Node's own test runner.
 
-`scripts/check.sh` runs the repo's lint, then this lint, the type check, the tests and the build, and fails if `build/` holds a development page or, before the launch, anything but the front page and the 404. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
+`scripts/check.sh` runs the repo's lint, then this lint, the type check, the tests and the build, which itself stops at a page whose head `check-heads.ts` faults, and fails if `build/` holds a development page or, before the launch, anything but the front page and the 404. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
 
 `assets.ts` runs at the start of every build and when the dev server starts. Git ignores what it writes. It writes `colors.css` and the font into `src/built/`, for the build to bundle under addresses named after their contents, and the tram drawings into `static/built/`, to be published as they are:
 
@@ -86,7 +90,7 @@ It needs Node 24 or later. `.node-version` names the version CI and the deploy u
 - `favicon.ico` — the tab icon: 16 px from `art/icon-tiny.html`, 32 and 48 px from `art/icon-small.html`.
 - `icon-192.png` — the same icon, larger, for search results, from `art/icon.html`.
 - `apple-touch-icon.png` — the icon on a phone's home screen, from `art/touch-icon.html`.
-- `og.png` — the picture in a shared link's preview, 1200 by 630, from `art/og.html`.
+- `og.png` — the picture in a preview of a link to the front page, 1200 by 630, from `art/og.html`. Every other page's is drawn by the build.
 
 Run `python3 site/render.py` after changing a page in `art/`, a color, the font or the tram, then look at each picture and commit them. It runs `assets.ts` first. No check runs it, because it needs Chrome and two runs do not give the same bytes. So a stale picture is not caught: running it is on whoever makes the change. The plan is to move it to JavaScript.
 
@@ -119,7 +123,7 @@ From here to "Rules", a line stays only if an agent without it would likely do s
 
 The history pages are at their final addresses and are not published. `LAUNCHED` in `launch.ts` is the one switch, and it is `false`. **Only the owner says when it turns:** the front page's words are the owner's to rewrite first. The owner has approved the map for the launch.
 
-- **While it is false,** every build still renders every page, which proves they build. `vite.config.ts` then leaves in `build/` only `index.html`, `404.html`, `sitemap.xml`, `_app/` and the files of `static/`; the sitemap lists the front page alone; and the header and the footer's links are not drawn. `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
+- **While it is false,** every build still renders every page and its share picture, which proves they build, and checks every page's head. `vite.config.ts` then leaves in `build/` only `index.html`, `404.html`, `sitemap.xml`, `_app/` and the files of `static/`; the sitemap lists the front page alone; and the header and the footer's links are not drawn. `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
 - **To launch,** set it to `true` in a commit that changes nothing else, and push. Everything outside `src/routes/dev/` is then published and listed, and `scripts/check.sh` asks for a page of each kind instead.
 - **To see the launched site first,** `npm run build:launched` and then `npm run preview`. The dev server always shows it.
 - **A page or a block asks `launched` of `src/lib/launch.ts`,** never the file `launch.ts`: `vite.config.ts` writes the answer in, true on the dev server and in a preview build. Use it only for what the live front page and 404 page would otherwise show early.
@@ -135,7 +139,6 @@ The addresses:
 
 Every page has the header, `src/lib/blocks/SiteHeader.svelte`: the site's name and four sections, as plain links that wrap on a phone, with no script. `src/lib/sections.ts` lists the sections, and the footer links all five. The small link above a page's title goes up to its index, and an index's to the front page.
 
-- **A history page's head is `PageHead`,** with a title from `titled()` and a description from `described()` of `src/lib/head.ts`, which hold them to what a search result shows. Structured data and a share picture of its own are not done.
 - **A page weighs about 1 MB of HTML, 110 to 230 kB compressed.** Some 60% is the map's data, written into the page a second time for the browser to take over the drawing that is already there. Cutting it is a design choice not yet made: a map with no script on it, or the data in one file every page shares.
 
 ## Development pages
@@ -243,17 +246,33 @@ A service's page shows the old photographs taken where it ran, a town's those ta
 
 ## Search engines and shared links
 
-`src/lib/blocks/PageHead.svelte` writes what a search engine or a link preview reads of a page, with the icons in `src/app.html`. The front page adds the structured data in a `<svelte:head>` of its own. It is all static.
+`src/lib/blocks/PageHead.svelte` writes everything a search engine or a link preview reads of a page, with the icons in `src/app.html`. It is all static. `docs/history-pages.md` gives the aim: to win searches such as "were there trams in Berkeley?", to be what an AI summary cites, and for a shared link to look good.
 
-- **Title and description** are what a search result shows. Keep the title under about 60 characters and the description under about 160.
+- **A new page** puts `<PageHead>` at its top with its own `title`, without the site's name, its `description`, its `kind` and, under an index, its `trail`. The component works out the page's address, and writes the canonical link, the `og:` tags and the structured data. The sitemap lists the page by itself. **A new page also needs a line in `shares` in `src/lib/share/built.ts`,** or the build stops: two pages may not share a picture.
+- **`check-heads.ts` holds every built page to all of this,** and its header lists what it asks. `vite.config.ts` runs it on every build, before the pages that are not published are taken out, so a fault stops any build. Run it alone with `node check-heads.ts build --launched` after `npm run build:launched`.
+- **A title is never cut.** A browser tab shows the page's title and then the site's name, whatever the length: a search engine cuts from the end, which is the name, and shows the site's name above the title anyway. `og:title` is the title alone. The check refuses a page's own title over 70 characters, so shorten the record's title, not the code.
+- **A description is whole sentences,** by `described()` of `src/lib/head.ts`, under about 160 characters. The check refuses one under 70, and two pages with the same one.
 - **Whole addresses.** The canonical link, the `og:` tags and the structured data need addresses with the domain, `https://eastbaytrams.org/...`. Everything else in the page stays relative.
-- **Structured data** is written into the head by `structuredDataTag()` of `src/lib/structured-data.ts`, which a new page with data of its own uses too. It names the site and the campaign as "East Bay Trams", with "San Francisco East Bay Trams" as the other name. It names no person.
+- **Structured data is one graph a page,** made by `graphOf()` of `src/lib/structured-data.ts`. It names the site and the campaign as "East Bay Trams", with "San Francisco East Bay Trams" as the other name on the front page, where a search engine reads a site's name. **It names no person:** an article's author is the campaign.
+    - **Every page:** `WebSite`, `Organization`, a `WebPage` and its picture, and under the front page a `BreadcrumbList`.
+    - **A service's, town's, company's and trace's page** is an `Article`, with the photograph that opens the page as an `ImageObject` with its credit and license, and what it is `about` where schema.org has a type: a town a `City`, a trace a `Place` with its point, a company an `Organization`.
+    - **An index** is a `CollectionPage` with an `ItemList` of its pages. **`/near`** is a `WebApplication`, free, with no rating: none is made up, so it earns no special search result.
+    - **A trace's page is not a `QAPage` or an `FAQPage`,** though a question heads it. Google keeps `QAPage` for pages where readers send in the answers, and stopped showing FAQ results in May 2026. Do not add either.
+    - **The types are checked against schema.org by the type check:** the builder's nodes are typed by `schema-dts`, which is made from the vocabulary, so `npm run check` refuses a type or a property schema.org lacks. Keep each node typed. Read Google's current page for a type before adding one: it has retired several.
+- **Every page but the front page has a share picture of its own,** 1200 by 630, which the build draws: no Chrome, and nothing committed. `src/lib/share/built.ts` lists them and `src/lib/share/card.ts` draws them with `sharp`, lettering the title from Northbrae's own outlines with `opentype.js`. Look at a few in `build/share/` after changing either.
+    - **What one shows:** the title beside the photograph picked to lead a service's, a town's or a company's page, or else its map with its lines lit; a trace's first photograph, or else its place ringed on the map; the whole network for the indexes of lines and towns; the tram where a page has none of these.
+    - **A photograph under a license has its credit and the license's name on the picture,** which the license asks for wherever the photograph is shown. Keep it.
+    - **The build fetches each photograph from `photos.eastbaytrams.org`,** three tries and then it stops, and keeps it in `node_modules/.cache/share-photographs/`. So a build needs the network, in CI too.
+    - **Northbrae must have every letter of a title:** the build stops at one it lacks.
+    - **Under 600 kB each,** WhatsApp's limit, which the check holds.
+    - **They cost a build about 5 seconds,** 18 against 13. Moving the icons and the front page's `og.png` off `render.py` the same way is not done.
+- **A page's date is the day its record last changed,** from git, by `src/lib/modified.ts`: the sitemap's `lastmod`, the `Article`'s `dateModified` and `article:modified_time`. Never write a build's date into any of them: a search engine trusts them only while they are true. An index has none. **The build needs the whole git history,** and stops in a shallow checkout: the workflows check out with `fetch-depth: 0`.
+- **`max-image-preview:large`** is the one robots tag a listed page has. Add no `nosnippet` or `max-snippet`: a snippet is what an AI summary cites. No `llms.txt`: Google reads none.
 - **The icon is the tram's front view.** At 192 px and on a phone's home screen it is the drawing in `built/`, cropped. In a browser tab that drawing turns to mush, so 32 and 48 px use a simplified drawing of the same car: same outline and colors, a shorter windscreen, a taller teal band, a larger bow-tie and headlight, and no roll sign, corner lamps or wheels. At 16 px even that is too much, so the icon is the bow-tie alone, with the headlight where its points meet, on the livery's teal. The owner chose both on 26 December 2026. A browser picks the size, so an ordinary screen shows the bow-tie and a high-density one the small tram. If the tram's front or the Bow-tie livery changes, redraw `art/icon-small.html` and `art/icon-tiny.html` to match.
 - **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
-- **A new page** puts `<PageHead>` from `src/lib/blocks/PageHead.svelte` at its top, with its own title and description. The component writes the canonical link and the `og:` tags, working the page's address out from where it is, and the sitemap lists the page by itself.
 - **A page that should not be listed** does not use `PageHead`: it writes its `<title>` and `<meta name="robots" content="noindex" />` itself, as the 404 page does, and its path goes in `UNLISTED` in `src/routes/sitemap.xml/+server.ts`.
 - **A page whose address is filled in from data,** in a folder named like `[slug]`, stops the build at the sitemap until its real addresses are given in `FILLED` there.
-- **Not done:** the site is not registered with Google Search Console or Bing Webmaster Tools. That is the owner's to do, and proving ownership takes a DNS record in `infra/`.
+- **Not done:** the site is not registered with Google Search Console or Bing Webmaster Tools. That is the owner's to do, and proving ownership takes a DNS record in `infra/`. The development pages are not marked `noindex`: no build publishes them.
 
 ## Publishing
 

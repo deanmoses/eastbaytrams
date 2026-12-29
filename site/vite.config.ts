@@ -6,6 +6,7 @@ import type { Adapter } from '@sveltejs/kit';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import { sharedAssets } from './assets.ts';
+import { faultsOf } from './check-heads.ts';
 import { LAUNCHED } from './launch.ts';
 import { compilerOptions } from './svelte-options.ts';
 
@@ -32,6 +33,12 @@ function adapter(): Adapter {
         ...inner,
         async adapt(builder) {
             await inner.adapt(builder);
+            // Every page's head is checked while every page is still there, launched or not.
+            const faults = await faultsOf('build', launched);
+            if (faults.length > 0) {
+                throw new Error(`What search engines and link previews read is wrong:\n${faults.join('\n')}`);
+            }
+
             if (!keepDevPages) {
                 rmSync(path.resolve('build', 'dev'), { recursive: true, force: true });
                 rmSync(path.resolve('build', 'dev.html'), { force: true });

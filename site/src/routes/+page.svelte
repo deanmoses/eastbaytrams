@@ -1,53 +1,21 @@
 <!--
 @component
-The front page, the campaign's front door: the hero poster and three short sections. Its head also tells search
-engines the site's name and whose it is, which "Search engines and shared links" in site/CLAUDE.md explains.
+The front page, the campaign's front door: the hero poster and three short sections.
 -->
 <script lang="ts">
     import Hero from '#lib/blocks/Hero.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     // The widths the build writes the picture at, in px. The file itself is 1536 wide.
     import tramOnStreet from '#lib/pictures/tram-on-street.webp?w=1536;1152;768;540&enhanced';
-    import { ORIGIN, SITE_FULL_NAME, SITE_NAME } from '#lib/site.ts';
-    import { structuredDataTag } from '#lib/structured-data.ts';
-
-    // Tells search engines the site's name and whose it is. It names no person.
-    const structuredData = {
-        '@context': 'https://schema.org',
-        '@graph': [
-            {
-                '@type': 'WebSite',
-                '@id': `${ORIGIN}/#website`,
-                url: `${ORIGIN}/`,
-                name: SITE_NAME,
-                alternateName: SITE_FULL_NAME,
-                inLanguage: 'en-US',
-                publisher: { '@id': `${ORIGIN}/#organization` },
-            },
-            {
-                '@type': 'Organization',
-                '@id': `${ORIGIN}/#organization`,
-                name: SITE_NAME,
-                alternateName: SITE_FULL_NAME,
-                url: `${ORIGIN}/`,
-                logo: `${ORIGIN}/built/icon-192.png`,
-                description: "A public campaign to bring trams back to San Francisco's East Bay.",
-            },
-        ],
-    };
 </script>
 
 <PageHead
-    title="East Bay Trams: bring trams back to the East Bay"
+    kind="home"
+    title="East Bay Trams"
+    tab="East Bay Trams: bring trams back to the East Bay"
     description="Trams built the East Bay. A campaign to bring them back to eleven towns, from Richmond to Hayward."
-    shareTitle="East Bay Trams"
     shareDescription="Trams built this place. Bring them back to eleven towns, from Richmond to Hayward."
 />
-
-<svelte:head>
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -- the data is written above, in this file, and structuredDataTag() escapes its "<" -->
-    {@html structuredDataTag(structuredData)}
-</svelte:head>
 
 <main>
     <Hero

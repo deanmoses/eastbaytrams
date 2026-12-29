@@ -21,7 +21,9 @@ The index of the town pages: the map of the whole old network, and a row for eac
 </script>
 
 <PageHead
-    title="The East Bay’s tram towns · East Bay Trams"
+    kind="collection"
+    items={data.towns.map((town) => ({ name: town.name, path: resolve('/towns/[slug]', { slug: town.slug }) }))}
+    title="The East Bay’s tram towns"
     description="Trams ran in {data.towns.length} towns of the East Bay, from {data.towns[0]?.name} to {data.towns.at(
         -1,
     )?.name}. Was yours one? A page for each town, with its map, its lines and its streets."

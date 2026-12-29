@@ -14,7 +14,7 @@ on it comes from data, and a section with no data is left off. docs/history-page
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
-    import { described, titled } from '#lib/head.ts';
+    import { described } from '#lib/head.ts';
     import { inMiles } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
@@ -81,7 +81,11 @@ on it comes from data, and a section with no data is left off. docs/history-page
 </script>
 
 <PageHead
-    title={titled(company.title)}
+    kind="article"
+    title={company.title}
+    trail={[{ name: 'The companies', path: resolve('/companies') }]}
+    about={{ kind: 'company', name: company.name }}
+    photo={data.photos[0]}
     description={described([...company.summary.split(/(?<=\.) /v), 'The map, the lines, the towns and the dates.'])}
 />
 

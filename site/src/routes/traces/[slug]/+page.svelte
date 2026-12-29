@@ -14,7 +14,7 @@ off. docs/history-pages.md plans it, under "Traces pages".
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
-    import { described, titled } from '#lib/head.ts';
+    import { described } from '#lib/head.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -62,7 +62,15 @@ off. docs/history-pages.md plans it, under "Traces pages".
     ]);
 </script>
 
-<PageHead title={titled(trace.title)} description={described(trace.summary.split(/(?<=\.) /v))} />
+<!-- The answer first, then as much of the story as a search result has room for. -->
+<PageHead
+    kind="article"
+    title={trace.title}
+    description={described([trace.summary, ...trace.text].flatMap((paragraph) => paragraph.split(/(?<=\.) /v)))}
+    trail={[{ name: 'Traces of the trams', path: resolve('/traces') }]}
+    about={{ kind: 'place', name: trace.name, town: trace.town, point: trace.point }}
+    photo={data.photos[0]}
+/>
 
 <main>
     <PageTitle title={trace.title} above={{ href: resolve('/traces'), text: 'Traces of the trams' }}>

@@ -3,6 +3,7 @@
 // Before the launch it lists the front page alone, since no other page is published: site/launch.ts is the switch.
 import { pages as companies } from '#lib/companies/built.ts';
 import { launched } from '#lib/launch.ts';
+import { modified } from '#lib/modified.ts';
 import { pages as services } from '#lib/services/built.ts';
 import { ORIGIN } from '#lib/site.ts';
 import { pages as towns } from '#lib/towns/built.ts';
@@ -11,7 +12,7 @@ import type { RequestHandler } from './$types';
 
 export const prerender = true;
 
-/** Pages that are not listed: the 404 page and the development pages, which are marked `noindex` too. */
+/** Pages that are not listed: the 404 page, which is marked `noindex` too, and the development pages. */
 const UNLISTED = [/^\/404$/v, /^\/dev(?:\/|$)/v];
 
 /**
@@ -49,7 +50,11 @@ export const GET: RequestHandler = () => {
     const body = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        ...(launched ? listed : ['/']).map((path) => `  <url><loc>${ORIGIN}${path}</loc></url>`),
+        ...(launched ? listed : ['/']).map((path) => {
+            // The day the page's record last changed, where it has a record: never the day of the build.
+            const day = modified[path];
+            return `  <url><loc>${ORIGIN}${path}</loc>${day === undefined ? '' : `<lastmod>${day}</lastmod>`}</url>`;
+        }),
         '</urlset>',
         '',
     ].join('\n');

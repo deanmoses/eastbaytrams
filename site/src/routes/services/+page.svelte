@@ -40,7 +40,15 @@ docs/history-pages.md plans it, under "Service pages".
 </script>
 
 <PageHead
-    title="The East Bay’s tram and train lines · East Bay Trams"
+    kind="collection"
+    items={data.companies.flatMap((company) =>
+        company.services.flatMap((service) =>
+            service.slug === undefined
+                ? []
+                : [{ name: service.name, path: resolve('/services/[slug]', { slug: service.slug }) }],
+        ),
+    )}
+    title="The East Bay’s tram and train lines"
     description="Every tram and train line of the East Bay’s historic network, {years[0]} to {years[1]}, on one map and listed by the company that ran it, with a page for each."
 />
 

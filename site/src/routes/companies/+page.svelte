@@ -22,7 +22,12 @@ pages".
 </script>
 
 <PageHead
-    title="Who ran the East Bay’s trams and trains? · East Bay Trams"
+    kind="collection"
+    items={data.companies.map((company) => ({
+        name: company.name,
+        path: resolve('/companies/[slug]', { slug: company.slug }),
+    }))}
+    title="Who ran the East Bay’s trams and trains?"
     description={described([
         `The companies that ran the East Bay\u{2019}s trams and trains: ${list.format(data.companies.map((company) => company.name))}.`,
         'A page for each.',
