@@ -172,6 +172,15 @@ Many questions below end at the same few sources, none of which a session can re
 - **Would settle it:** the 1911 map, which colors the Southern Pacific's lines; the Call of late March 1912 and of 2 August 1913.
 - **Drawn on 27 December 2026,** by the session that draws the map: `sp-18th` by 18th Street west of Market Street, 20th Street, and 21st and 22nd streets, and Eighth Street in Alameda from Lincoln Avenue to Central Avenue as a run of `sp-webster`, with the two dates from the Call. Not drawn: the two crossings of private land between Curtis Street and 18th Street at Market Street, and the way from 14th and Franklin streets to Webster Street. The questions above stay open.
 
+### How did route 1 get between San Pablo Avenue and 12th Street in downtown Oakland?
+
+- **Bears on:** `key-1`, and the tracks `ot-broadway` and `ot-12th-st`. No track holds 11th Street.
+- **Known:** through cars ran from Hayward to the Richmond ferry from 1 October 1932 to 7 November 1933, by Hanson's history of 1958: `data/evidence/claims/hanson-1958/1932-10-01-through-service-hayward-to-richmond.json`. The 1932 list has "San Pablo Av., 11th St. (back: 12th St.), 14th St.", so east on 11th Street and back on 12th Street, and names no street between those and San Pablo Avenue, which ends at 14th Street and Broadway. After 7 November 1933 the cars "again operated over the Washington Street loop". Hanson has the Hayward cars of about 1927 "inbound via Oak Street to 13th Street and Washington, outbound via 12th Street", and the routing recommended in 1925, in `missing-lines.md`, has the Hayward-Elmhurst line loop by 12th, Jefferson and 13th streets. Neither names 11th Street.
+- **Looked,** on 29 December 2026: `scripts/search_sources.py` over all the texts for 11th Street with San Pablo Avenue, East 14th Street, Broadway, tracks, rails and loops, and for Hayward with Richmond and through service; The Western Railroader's issues and its Key System chronology; the second reading of the maps, which has no 11th Street; the saved decisions of 1933 on application 18684, which are of buses in Berkeley and East Oakland; and two web searches, which found only the 1932 list.
+- **Blocked:** the saved file of decision 26438 of 16 October 1933, which ended the Richmond line, is an error page of the Wayback Machine and not the decision.
+- **Would settle it:** Sappers' _Key System Streetcars_; the Oakland Tribune of late September and 1 October 1932; decision 26438; a Key System map or timetable of 1932 or 1933.
+- **In the data, 29 December 2026:** the owner chose to draw the route as one run, joined by Broadway from 14th Street to 12th Street as a guess, and on 12th Street in both directions. 11th Street is not drawn, and the routing's `incomplete` and the page's caveat say so.
+
 ### How did route 14 get from 25th Avenue to 26th Avenue?
 
 - **Bears on:** `key-14`, the tracks `ot-25th-ave` and `ot-26th-ave`.

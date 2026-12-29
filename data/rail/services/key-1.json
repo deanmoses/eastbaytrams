@@ -51,7 +51,7 @@
         "slug": "1-hayward-richmond",
         "title": "Hayward to Richmond",
         "photo": "streetcar-on-castro-street-hayward",
-        "caveat": "The end at the San Rafael ferry, west of Garrard Boulevard in Richmond, is not drawn. The sources do not name the streets through Richmond, past Lake Merritt or at the Hayward end: those are drawn on a best reading. Between Potrero Avenue and Macdonald Avenue in Richmond the trams on San Pablo Avenue were stopped from October 1916, and in 1921 for ten years more, so the route of 1932 may have gone by Potrero Avenue, Carlson Boulevard and 23rd Street; it is drawn as a route list of December 1932 gives it."
+        "caveat": "The end at the San Rafael ferry, west of Garrard Boulevard in Richmond, is not drawn. The sources do not name the streets through Richmond, past Lake Merritt or at the Hayward end: those are drawn on a best reading. Nor do they name the streets that joined San Pablo Avenue to 12th Street in downtown Oakland: Broadway is a guess. A route list of December 1932 has the cars going east on 11th Street, which is not drawn. Between Potrero Avenue and Macdonald Avenue in Richmond the trams on San Pablo Avenue were stopped from October 1916, and in 1921 for ten years more, so the route of 1932 may have gone by Potrero Avenue, Carlson Boulevard and 23rd Street; it is drawn as a route list of December 1932 gives it."
     },
     "routings": [
         {
@@ -77,38 +77,18 @@
                         },
                         {
                             "track": "ot-san-pablo-ave",
-                            "between": ["Central Ave", "downtown Oakland"]
-                        }
-                    ],
-                    "basis": {
-                        "claims": ["tundria-1932/route-1"],
-                        "against": [
-                            "railroad-commission-volumes/1921-12-31-san-pablo-avenue-suspended-again",
-                            "railroad-commission-volumes/1916-10-19-by-potrero-pullman-and-twenty-third"
-                        ],
-                        "reasoning": "Assumed: Macdonald Avenue through Richmond, the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. East 14th Street is now International Boulevard in Oakland and Mission Boulevard in Hayward. The two halves were joined into one route on 1 October 1932, nine weeks before the list's date. A doubt not resolved: the list puts the route on San Pablo Avenue all the way to Macdonald Avenue, but the Railroad Commission's decisions have no cars on San Pablo Avenue between Potrero Avenue and Macdonald Avenue from 19 October 1916, with service suspended for five years and then for ten more from 31 December 1921, and the El Cerrito chronology has that stretch given up in 1918. The way to Richmond then was by Potrero Avenue, Carlson Boulevard and 23rd Street. Whether cars were back on San Pablo Avenue here by 1932 was not found, and the run is left as the list has it."
-                    },
-                    "goes on": [
+                            "between": ["Central Ave", "14th St"]
+                        },
                         {
-                            "at": "Garrard Blvd",
-                            "where": "To the San Rafael ferry, west of Garrard Boulevard.",
+                            "track": "ot-broadway",
+                            "between": ["14th St", "12th St"],
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "reasoning": "A guess: no source names the street the through cars took between the foot of San Pablo Avenue, at 14th Street and Broadway, and 12th Street. Broadway joins the two and had rails."
                             }
                         },
                         {
-                            "at": "downtown Oakland",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-                            }
-                        }
-                    ]
-                },
-                {
-                    "legs": [
-                        {
                             "track": "ot-12th-st",
-                            "between": ["Jefferson St", "Lake Merritt Blvd"]
+                            "between": ["Broadway", "Lake Merritt Blvd"]
                         },
                         {
                             "track": "ot-lake-merritt-blvd",
@@ -134,10 +114,33 @@
                         }
                     ],
                     "basis": {
-                        "claims": ["tundria-1932/route-1"]
-                    }
+                        "claims": [
+                            "tundria-1932/route-1",
+                            "hanson-1958/1932-10-01-through-service-hayward-to-richmond"
+                        ],
+                        "against": [
+                            "railroad-commission-volumes/1921-12-31-san-pablo-avenue-suspended-again",
+                            "railroad-commission-volumes/1916-10-19-by-potrero-pullman-and-twenty-third"
+                        ],
+                        "reasoning": "One run, since a history of 1958 has through service from Hayward to the Richmond ferry from 1 October 1932, nine weeks before the list's date, until 7 November 1933. Neither it nor the list names the streets that joined San Pablo Avenue to 12th Street: Broadway from 14th Street to 12th Street is a guess. The list has the cars go east on 11th Street and back on 12th Street. Only 12th Street is drawn, in both directions: the list alone names 11th Street, and nothing says which blocks of it the cars rode or how they left it. Assumed: Macdonald Avenue through Richmond, the 12th Street dam, now Lake Merritt Boulevard, and First Avenue between 12th Street and East 14th Street, and an end at A Street in Hayward. East 14th Street is now International Boulevard in Oakland and Mission Boulevard in Hayward. A doubt not resolved: the list puts the route on San Pablo Avenue all the way to Macdonald Avenue, but the Railroad Commission's decisions have no cars on San Pablo Avenue between Potrero Avenue and Macdonald Avenue from 19 October 1916, with service suspended for five years and then for ten more from 31 December 1921, and the El Cerrito chronology has that stretch given up in 1918. The way to Richmond then was by Potrero Avenue, Carlson Boulevard and 23rd Street. Whether cars were back on San Pablo Avenue here by 1932 was not found, and the run is left as the list has it."
+                    },
+                    "goes on": [
+                        {
+                            "at": "Garrard Blvd",
+                            "where": "To the San Rafael ferry, west of Garrard Boulevard.",
+                            "basis": {
+                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                            }
+                        }
+                    ]
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["tundria-1932/route-1"],
+                    "reasoning": "The eastbound way by 11th Street is not held: the list names the street and not its ends. The streets between San Pablo Avenue and 12th Street are named by no source."
+                }
+            }
         }
     ]
 }
