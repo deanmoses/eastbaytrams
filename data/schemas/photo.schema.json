@@ -130,7 +130,7 @@
                     "minLength": 1
                 },
                 "town": {
-                    "description": "The town, by its `name` in data/rail/towns/. A city's page shows every photograph with its town. The Key Route's pier is given to Oakland.",
+                    "description": "The town, by its `name` in data/rail/towns/. A town's page shows every photograph with its town. The Key Route's pier is given to Oakland.",
                     "type": "string",
                     "minLength": 1
                 },

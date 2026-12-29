@@ -80,7 +80,7 @@ function ran(id: string): Ran {
 export const photographsOf = (id: string): Photo[] =>
     photosOf(file, ran(id), services.find((service) => service.id === id)?.page?.photo);
 
-/** The photographs taken in a city, by its name, the one that leads its page first. */
+/** The photographs taken in a town, by its name, the one that leads its page first. */
 export const photographsIn = (town: string): Photo[] =>
     photosIn(file, town, towns.find((one) => one.name === town)?.page?.photo);
 

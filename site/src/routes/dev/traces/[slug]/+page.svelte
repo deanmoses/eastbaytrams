@@ -1,7 +1,7 @@
 <!--
 @component
 The page of one trace: the question a neighbor might ask of it and the answer, a label where it is hearsay, its old
-photographs, its place ringed on the map with the lines it belonged to lit, its story, the lines and the city it
+photographs, its place ringed on the map with the lines it belonged to lit, its story, the lines and the town it
 belongs to, the wider trace it is one of or the traces that are part of it, and who says so, in their words. Everything on it comes from data, and a section with no data is left
 off. A development page for now: the build leaves it out. docs/history-pages.md plans it, under "Traces pages".
 -->
@@ -22,11 +22,11 @@ off. A development page for now: the build leaves it out. docs/history-pages.md 
         { label: 'What', text: trace.name },
         ...(trace.where === undefined ? [] : [{ label: 'Where', text: trace.where }]),
         {
-            label: 'City',
+            label: 'Town',
             links: [
                 {
                     text: trace.town,
-                    href: data.city === undefined ? undefined : resolve('/dev/cities/[slug]', { slug: data.city }),
+                    href: data.town === undefined ? undefined : resolve('/dev/towns/[slug]', { slug: data.town }),
                 },
             ],
         },

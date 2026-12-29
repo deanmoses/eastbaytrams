@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { cityPages } from '../cities/cities.ts';
-import type { Limits } from '../cities/types.ts';
+import { townPages } from '../towns/towns.ts';
+import type { Limits } from '../towns/types.ts';
 import { isStretch, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
 import { readClaims, readMap, readRecords, readTowns } from '../rail/read-records.ts';
@@ -24,7 +24,7 @@ const network = networkOf(file, records.services);
 const sources = readSources();
 const told = toldOf(records, file, readClaims());
 const services = servicePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
-const cities = cityPages(
+const towns = townPages(
     readTowns(),
     read('maps/network/data/towns.json') as Limits[],
     told,
@@ -35,7 +35,7 @@ const cities = cityPages(
     sources,
 );
 
-const pages = companyPages(told, network, records, services, cities, sources);
+const pages = companyPages(told, network, records, services, towns, sources);
 const page = (slug: string) => {
     const found = pages.find((candidate) => candidate.slug === slug);
     assert.ok(found, `no page at ${slug}`);
@@ -72,13 +72,13 @@ test('a company that operated a service and has no page stops the build', () => 
             company.id === 'southern-pacific' ? { id: company.id, name: company.name } : company,
         ),
     };
-    assert.throws(() => companyPages(told, network, short, services, cities, sources), /has no page/v);
+    assert.throws(() => companyPages(told, network, short, services, towns, sources), /has no page/v);
 });
 
-test('every company has services, cities, a length and a map, and its dates in order', () => {
+test('every company has services, towns, a length and a map, and its dates in order', () => {
     for (const company of pages) {
         assert.ok(company.services.length > 0, `${company.name} has no services`);
-        assert.ok(company.cities.length > 0, `${company.name} ran in no city`);
+        assert.ok(company.towns.length > 0, `${company.name} ran in no town`);
         assert.ok(company.metres.tram + company.metres.train > 0, `${company.name} has no length`);
         assert.ok(company.frame, `${company.name} has no map`);
         assert.deepEqual(
@@ -189,9 +189,9 @@ test('the companies come out as the records have them', () => {
 
     const richmond = page('east-shore-and-suburban');
     assert.equal(richmond.into?.slug, 'key-system');
-    // Its cities are those its own services are drawn in, north to south.
+    // Its towns are those its own services are drawn in, north to south.
     assert.deepEqual(
-        richmond.cities.map((city) => city.name),
+        richmond.towns.map((town) => town.name),
         ['San Pablo', 'Richmond', 'El Cerrito'],
     );
     // Its first service, on Macdonald Avenue, is a stub of its own on the rails the Key System's route 1 later ran

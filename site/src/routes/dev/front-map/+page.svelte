@@ -24,8 +24,8 @@ page: the build leaves it out.
     // The town names of the show lead to each town's page.
     const linkedTowns: Label[] = $derived(
         data.towns.map((town) => {
-            const slug = Object.entries(data.cities).find(([name]) => name.toUpperCase() === town.text)?.[1];
-            return slug === undefined ? town : { ...town, href: resolve('/dev/cities/[slug]', { slug }) };
+            const slug = Object.entries(data.pages).find(([name]) => name.toUpperCase() === town.text)?.[1];
+            return slug === undefined ? town : { ...town, href: resolve('/dev/towns/[slug]', { slug }) };
         }),
     );
 </script>

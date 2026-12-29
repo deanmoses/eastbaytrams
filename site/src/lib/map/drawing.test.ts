@@ -129,7 +129,7 @@ test('a route is found by its id', () => {
     assert.equal(strands(network, { ids: [id] }).length, on.length);
 });
 
-test('a city is found by its name, and its lines are those the file puts in it', () => {
+test('a town is found by its name, and its lines are those the file puts in it', () => {
     const inTown = stretches.filter((stretch) => stretch.properties.town === 'Berkeley');
     assert.ok(inTown.length > 0, 'no stretch is in Berkeley');
     const found = strands(network, { towns: ['Berkeley'] });

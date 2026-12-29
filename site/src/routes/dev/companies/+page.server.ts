@@ -8,13 +8,13 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = () => ({
     /** The map of every service, in the frame of the Python build's picture of the network. */
     map: pageMap(labels.frame),
-    companies: pages.map(({ slug, name, title, summary, services, cities, metres, ran }) => ({
+    companies: pages.map(({ slug, name, title, summary, services, towns, metres, ran }) => ({
         slug,
         name,
         title,
         summary,
         services: services.length,
-        cities: cities.length,
+        towns: towns.length,
         metres,
         /** The years the first of its services opened and the last of them closed. */
         ran,

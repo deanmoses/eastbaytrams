@@ -342,15 +342,15 @@ for (const [id, trace] of traces) {
 for (const id of tracks.keys()) {
     if (services.has(id)) problems.push(`track ${id}: a service has this id, so the track needs another`);
 }
-// A street name that is in two cities says which on every track that has it.
+// A street name that is in two towns says which on every track that has it.
 const towns = new Map<string, Set<unknown>>();
 for (const track of tracks.values()) {
     const street = String(track['street']);
     towns.set(street, (towns.get(street) ?? new Set()).add(track['town']));
 }
 for (const [id, track] of tracks) {
-    const cities = towns.get(String(track['street']));
-    if (cities !== undefined && cities.size > 1 && track['town'] === undefined) {
+    const among = towns.get(String(track['street']));
+    if (among !== undefined && among.size > 1 && track['town'] === undefined) {
         problems.push(`track ${id}: another track in a street of its name has a \`town\`, so it needs one`);
     }
 }

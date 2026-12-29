@@ -39,7 +39,7 @@ declare module '#buses/overlaps.json' {
 }
 
 declare module '#maps/data/towns.json' {
-    import type { Limits } from '#lib/cities/types.ts';
+    import type { Limits } from '#lib/towns/types.ts';
 
     const value: Limits[];
     export default value;

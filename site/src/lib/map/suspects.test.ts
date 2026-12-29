@@ -57,7 +57,7 @@ test('a step sideways and back is a step, counted once', () => {
 test('a street whose whole run is 20 m is a stub, and a short stretch of a longer run is not', () => {
     const street = stretch('Stub St', place(0, 0), place(2, 0));
     assert.deepEqual(found([street], [place(0, 0), place(2, 0)]), ['short Stub St']);
-    // Split at a city limit: a short piece that carries on as the same street.
+    // Split at a town limit: a short piece that carries on as the same street.
     const pieces = [stretch('Limit St', place(0, 0), place(2, 0)), stretch('Limit St', place(2, 0), place(40, 0))];
     assert.deepEqual(found(pieces, [place(0, 0), place(40, 0)]), []);
 });

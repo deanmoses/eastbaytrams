@@ -161,7 +161,7 @@ function stubs(stretches: Stretch[]): Suspect[] {
  * - `turn`: a single turn sharper than a street corner, which is a hook or a spike.
  * - `step`: a step sideways and back within a short way.
  * - `short`: a street's whole run of one kind of line is so short it draws as a stub. A run is counted across
- *   the stretches it is split into, since the file splits a stretch at each city limit.
+ *   the stretches it is split into, since the file splits a stretch at each town limit.
  * - `end`: a kind of line stops where the file marks no end.
  */
 export function suspects(network: Network): Suspect[] {

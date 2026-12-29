@@ -8,7 +8,7 @@ import type { PhotoImages } from '../../built/schemas/photo-images.d.ts';
 import type { Photograph } from '../../built/schemas/photo.d.ts';
 import type { Trace } from '../../built/schemas/trace.d.ts';
 import { DATA, validator } from '../../../data-schemas.ts';
-import type { Town } from '../cities/types.ts';
+import type { Town } from '../towns/types.ts';
 import { withImages } from '../photos/photos.ts';
 import type { PhotoEntry } from '../photos/types.ts';
 import type { Company, Records, Service, Track } from './records.ts';

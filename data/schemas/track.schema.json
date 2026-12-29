@@ -19,7 +19,7 @@
             "minLength": 1
         },
         "town": {
-            "description": "The city the street is in, by today's limits, where another track's street has the same name in another city: `8th St` is three streets, in Richmond, Oakland and Alameda.",
+            "description": "The town the street is in, by today's limits, where another track's street has the same name in another town: `8th St` is three streets, in Richmond, Oakland and Alameda.",
             "type": "string",
             "minLength": 1
         },

@@ -1,7 +1,7 @@
 <!--
 @component
 The page of one old company: what it was and when, its services lit up on the map of the
-whole network, the services themselves, the cities it ran in, its story, what is not certain and its sources. Everything
+whole network, the services themselves, the towns it ran in, its story, what is not certain and its sources. Everything
 on it comes from data, and a section with no data is left off. A development page for now: the build leaves it out.
 docs/history-pages.md plans it, under "Company pages".
 -->
@@ -41,13 +41,13 @@ docs/history-pages.md plans it, under "Company pages".
         ...(company.metres.train > 0
             ? [{ label: 'Train streets', text: `${inMiles(company.metres.train)} miles` }]
             : []),
-        ...(company.cities.length > 0
+        ...(company.towns.length > 0
             ? [
                   {
                       label: 'Ran in',
-                      links: company.cities.map((city) => ({
-                          text: city.name,
-                          href: resolve('/dev/cities/[slug]', { slug: city.slug }),
+                      links: company.towns.map((town) => ({
+                          text: town.name,
+                          href: resolve('/dev/towns/[slug]', { slug: town.slug }),
                       })),
                   },
               ]
@@ -81,7 +81,7 @@ docs/history-pages.md plans it, under "Company pages".
 
 <svelte:head>
     <title>{company.title} · East Bay Trams</title>
-    <meta name="description" content="{company.summary} The map, the lines, the cities and the dates." />
+    <meta name="description" content="{company.summary} The map, the lines, the towns and the dates." />
 </svelte:head>
 
 <main>
@@ -158,25 +158,25 @@ docs/history-pages.md plans it, under "Company pages".
         </section>
     {/if}
 
-    {#if company.cities.length > 0}
+    {#if company.towns.length > 0}
         <section>
-            <h2>Its cities</h2>
+            <h2>Its towns</h2>
             <table>
                 <thead>
-                    <tr><th scope="col">City</th><th scope="col">Miles of streets</th></tr>
+                    <tr><th scope="col">Town</th><th scope="col">Miles of streets</th></tr>
                 </thead>
                 <tbody>
-                    {#each company.cities as city (city.slug)}
+                    {#each company.towns as town (town.slug)}
                         <tr>
                             <th scope="row">
-                                <a href={resolve('/dev/cities/[slug]', { slug: city.slug })}>{city.name}</a>
+                                <a href={resolve('/dev/towns/[slug]', { slug: town.slug })}>{town.name}</a>
                             </th>
-                            <td>{miles(city.metres)}</td>
+                            <td>{miles(town.metres)}</td>
                         </tr>
                     {/each}
                 </tbody>
             </table>
-            <p><small>A city is the ground inside its limits of today.</small></p>
+            <p><small>A town is the ground inside its limits of today.</small></p>
         </section>
     {/if}
 

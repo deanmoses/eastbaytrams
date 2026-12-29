@@ -29,14 +29,14 @@ shows. A development page itself: the build leaves it out.
                     shows: 'Every old service, tram or train, listed by its company, and a page for each that has one. Each has its map, streets, dates, buses of today and sources.',
                 },
                 {
-                    href: resolve('/dev/cities'),
-                    name: 'Cities',
-                    shows: 'A page for each of the 11 cities: whether trams ran there and when, its lines and its streets.',
+                    href: resolve('/dev/towns'),
+                    name: 'Towns',
+                    shows: 'A page for each of the 11 towns: whether trams ran there and when, its lines and its streets.',
                 },
                 {
                     href: resolve('/dev/companies'),
                     name: 'Companies',
-                    shows: 'A page for each company: the Key System, Oakland Traction, the Southern Pacific and the East Shore and Suburban, each with its services, cities and dates.',
+                    shows: 'A page for each company: the Key System, Oakland Traction, the Southern Pacific and the East Shore and Suburban, each with its services, towns and dates.',
                 },
                 {
                     href: resolve('/dev/traces'),

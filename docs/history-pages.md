@@ -9,9 +9,9 @@ The overall goal is to build interest in and support for East Bay Trams. Methods
 - **Provide content for us to share.** To build interest we can post on social media and have paid content, which would drive visitors to these pages. We'd see the analytics on Facebook AND on this site.
 - **Let people share.** When someone sees something worth posting, sharing it is easy. Whether that means share buttons, good URLs or something else is open.
 - **Give journalists a story.** That includes data to play with, such as the year slider below.
-- **In time, build a community** around a city, a neighborhood or an old route, where people post and add photos. Not in v1.
+- **In time, build a community** around a town, a neighborhood or an old route, where people post and add photos. Not in v1.
 - **See what grabs attention.** Each page has copy and artwork made for its subject. Look at the web analytics of what gets hit, search terms that are coming to that page.
-- **Eventually, win the searches.** As SEO builds, when people type questions like "were there trains, rail or trams in city X?" and "what happened to the trains in city X?", we have the right content and the right SEO to be the top result, or the result that AI summaries cite.
+- **Eventually, win the searches.** As SEO builds, when people type questions like "were there trains, rail or trams in town X?" and "what happened to the trains in town X?", we have the right content and the right SEO to be the top result, or the result that AI summaries cite.
 
 ## Feature ideas
 
@@ -19,7 +19,7 @@ Roughly in implementation order, at least the first ones.
 
 ### Network map
 
-A Svelte component that draws the old network from the records of it. It is not a page of its own. Every page uses it to show its own part, such as a service or a city, lit up within the whole network.
+A Svelte component that draws the old network from the records of it. It is not a page of its own. Every page uses it to show its own part, such as a service or a town, lit up within the whole network.
 
 - **It takes what to light up and what area to frame.**
 - **It reads the geometry file,** described under Architecture: every line already traced to coordinates. It does not trace streets itself.
@@ -57,41 +57,41 @@ A page for each old service, a tram or a train, with historical photos and gener
 - **A line that came and went before about 1911** may be in neither the data nor the research. "Every tram line" means every one found.
 - **To answer:** when a tram route ended its life as a transbay line, as the 31 did as the K, which page is the canonical one.
 - **To answer:** whether a service's page goes live before its facts are checked in print. The 1932 list comes from one compilation that names no sources.
-- **A service's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/rail/photos/` holds those the project can publish, each with the lines that ran at its place, and `photos/CLAUDE.md` says where their copies for the web are. `site/CLAUDE.md` says how a page shows them, under "Photographs". The city and company pages show them too. Not built: photographs on the map.
+- **A service's page shows photographs where there are any.** The owner settled this on 27 December 2026. `data/rail/photos/` holds those the project can publish, each with the lines that ran at its place, and `photos/CLAUDE.md` says where their copies for the web are. `site/CLAUDE.md` says how a page shows them, under "Photographs". The town and company pages show them too. Not built: photographs on the map.
 
-### City pages
+### Town pages
 
-A page for each city, which answers "were there trams in Berkeley?" and "what happened to them?". It is the page a search lands on, and the service pages are the detail it links to. Built as development pages, at `/dev/cities`.
+A page for each town, which answers "were there trams in Berkeley?" and "what happened to them?". It is the page a search lands on, and the service pages are the detail it links to. Built as development pages, at `/dev/towns`.
 
-- **Eleven cities get a page:** Richmond, San Pablo, El Cerrito, Albany, Berkeley, Emeryville, Oakland, Piedmont, Alameda, San Leandro and Hayward. Kensington, Ashland and Cherryland are not cities, and wait.
-- **The address is the city's name at the top level,** as `/berkeley`. It is the page shared most, and it matches the local names the campaign uses, such as "Berkeley Trams". A later neighborhood page cannot take a city's name.
-- **A city is the ground inside today's city limits,** as the towns of a route already are, and the page says so. The limits of the trams' time were not the same.
+- **Eleven towns get a page, the cities:** Richmond, San Pablo, El Cerrito, Albany, Berkeley, Emeryville, Oakland, Piedmont, Alameda, San Leandro and Hayward. The towns that are no city, as Kensington, Ashland and Cherryland, have a record and no page, and wait.
+- **The address is the town's name at the top level,** as `/berkeley`. It is the page shared most, and it matches the local names the campaign uses, such as "Berkeley Trams". A later neighborhood page cannot take a town's name.
+- **A town is the ground inside its limits of today,** as the towns of a route already are, and the page says so. The limits of the trams' time were not the same.
 - **The page answers the question first.** The heading and the first paragraph say outright that trams ran there and when they stopped, where a source gives it.
-- **What a page holds,** in order: the heading and the answer, with the first and last tram where sourced, how many tram lines ran there and the miles of street that carried rails; the map with the city framed and its lines lit up in the whole network; the routes that ran there, each linked to its page, and the train lines; the streets that carried rails in the city, with their old names; what is left to see; the neighboring cities; the pitch for the whole network; and the sources.
-- **A section shows only when its data exists,** as on a service page. A city with thin research gets its page with the sections it has, and the gaps fill as research lands.
+- **What a page holds,** in order: the heading and the answer, with the first and last tram where sourced, how many tram lines ran there and the miles of street that carried rails; the map with the town framed and its lines lit up in the whole network; the routes that ran there, each linked to its page, and the train lines; the streets that carried rails in the town, with their old names; what is left to see; the neighboring towns; the pitch for the whole network; and the sources.
+- **A section shows only when its data exists,** as on a service page. A town with thin research gets its page with the sections it has, and the gaps fill as research lands.
 - **It shows more than the routes of 1932.** The map and the lists take both layers of the geometry file: the 23 routes of 1932 and the track of about 1916, with the Key Route and Southern Pacific trains. The routes alone would leave San Pablo with no line, Richmond with route 1 only and Alameda without its red trains.
-- **A city's first and last tram are written by hand,** each with its source, in the town's record. They cannot be worked out: a line's dates belong to parts of it told in words, not to stretches of the geometry. Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram.
-- **It is made the way a service page is.** A cities file in `data/`, written by hand, holds each city's address, name, dates and prose. A module in `site/src/lib/`, beside the services' one and with a test of its own, joins it to the built files. The pages start under `site/src/routes/dev/`, since no map is approved for the live site.
-- **Service pages link to it.** Each town a service page names becomes a link to that city's page, and the city's page links to each of its services.
-- **What is left to see comes from the traces database,** a file in `data/` in which each trace names its town. It starts with what `docs/research/tram-towns.md` holds. City pages read it first and the traces pages later.
+- **A town's first and last tram are written by hand,** each with its source, in the town's record. They cannot be worked out: a line's dates belong to parts of it told in words, not to stretches of the geometry. Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram.
+- **It is made the way a service page is.** Each town's record in `data/rail/towns/`, written by hand, holds its address, name, dates and prose. A module in `site/src/lib/`, beside the services' one and with a test of its own, joins it to the built files. The pages start under `site/src/routes/dev/`, since no map is approved for the live site.
+- **Service pages link to it.** Each town a service page names becomes a link to that town's page, and the town's page links to each of its services.
+- **What is left to see comes from the traces database,** a file in `data/` in which each trace names its town. It starts with what `docs/research/tram-towns.md` holds. Town pages read it first and the traces pages later.
 
 It needs these, in order:
 
-1. **City limits in the map data.** `maps/network/fetch.py` fetches today's limits from the Census, and `maps/network/build.py` cuts each line of the geometry file where it crosses a limit and writes on it the town it lies in. Done. That gives a page its frame, lines, streets and length of track.
+1. **Town limits in the map data.** `maps/network/fetch.py` fetches today's limits from the Census, and `maps/network/build.py` cuts each line of the geometry file where it crosses a limit and writes on it the town it lies in. Done. That gives a page its frame, lines, streets and length of track.
 2. **The towns' records and the traces' records,** `data/rail/towns/` and `data/rail/traces/`, with their description in their schemas and `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`. Done.
-3. **The join, its test and the development pages:** an index of the cities and a page for each, and the links from the service pages. Done: `site/CLAUDE.md` describes them, under "City pages".
-4. **Research for each city:** its first and last tram, and anything for San Pablo and San Leandro, which have nothing to see yet. Done for the dates: every city has both, in its record in `data/rail/towns/`, and `docs/research/tram-towns.md` says what each rests on and where it is weak. Nothing to see was found in San Pablo or San Leandro.
+3. **The join, its test and the development pages:** an index of the towns and a page for each, and the links from the service pages. Done: `site/CLAUDE.md` describes them, under "Town pages".
+4. **Research for each town:** its first and last tram, and anything for San Pablo and San Leandro, which have nothing to see yet. Done for the dates: every town has both, in its record in `data/rail/towns/`, and `docs/research/tram-towns.md` says what each rests on and where it is weak. Nothing to see was found in San Pablo or San Leandro.
 
 ### Company pages
 
 A page for each company that operated a service. It answers "what was the Key System?" and "who ran the red trains?". Built as development pages, at `/dev/companies`. A company is the enterprise as the public knew it, as `docs/domain-model.md` says.
 
 - **Four companies have a page:** the Key System, Oakland Traction, the Southern Pacific, and Richmond's East Shore and Suburban.
-- **To answer: the address.** The development pages are at `/dev/companies/key-system` and the like. Where they go when live is not decided: under a folder, or at the top level as the cities are.
+- **To answer: the address.** The development pages are at `/dev/companies/key-system` and the like. Where they go when live is not decided: under a folder, or at the top level as the towns are.
 - **A service is on the page of the company that operated it,** which its record names. The Key Route was a name of the Key System, so its trains are on the Key System's page.
 - **A company that was taken over has its own page.** Oakland Traction and the East Shore and Suburban were merged into the Key System's forerunner in 1912. Each page says so and links to the Key System's, which links back. The Key System's route 1 ran on the East Shore and Suburban's first line, along Macdonald Avenue, so that street is counted on both pages.
 - **No page says a company ran a line after it was merged away in 1912.** The East Shore and Suburban's page tells the later years as those of "the lines the railway had built".
-- **What a page holds,** in order: the heading and what the company was; its dates that have a name, such as its first and last tram, its miles of street, its cities and the company it joined; the map with its services lit up in the whole network; its services, each linked to its page where it has one, as numbered routes, other tram lines and trains; the cities it ran in, each linked to its page; its story, and a table of its dates; what is not certain; its photographs; and its sources.
+- **What a page holds,** in order: the heading and what the company was; its dates that have a name, such as its first and last tram, its miles of street, its towns and the company it joined; the map with its services lit up in the whole network; its services, each linked to its page where it has one, as numbered routes, other tram lines and trains; the towns it ran in, each linked to its page; its story, and a table of its dates; what is not certain; its photographs; and its sources.
 - **A section shows only when its data exists,** as on a service page. Oakland Traction's page has no story and no dates of its own yet: those of its lines' early years are still told on the Key System's page.
 - **It is made the way a service page is.** A company's record in `data/rail/companies/` holds the page's address, heading, dates and prose under `page`. A module in `site/src/lib/`, with a test of its own, joins it to the records and the built map. `site/CLAUDE.md` describes them, under "Company pages".
 - **To answer:** whether the Southern Pacific's page is named for the red trains or for the East Bay Electric Lines, the company's own name for them. No source read says the trains were red: the name is from the title of a book that was not read.
@@ -129,7 +129,7 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 - **The map shows more than trams.** The historic ferries and the Southern Pacific trains go on the map as well.
 - **Street names then and now.** Grove Street is now Martin Luther King Jr. Way. Show the new names and maybe the old.
 - **Every state has its own URL.** Any particular state of a lookup or of the map needs a unique URL so it can be shared and linked to.
-- **Dense hyperlinks.** Pages should link to each other. Route to city to neighborhood to street. That web of links is what makes the collection feel like a network, and it helps SEO too.
+- **Dense hyperlinks.** Pages should link to each other. Route to town to neighborhood to street. That web of links is what makes the collection feel like a network, and it helps SEO too.
 - **Make it data driven.** Don't hard-code info on pages, drive the pages from JSON files or databases. Prose is stored in the database, not hard-coded in HTML pages.
 - Server-side HTML. Serve the HTML from the server; don't generate client-side. Search engines want to read everything without javascript rendering. This means either SSR or build-time generation.
 
@@ -139,7 +139,7 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 - **A database of routes** with rich metadata: the dates each route existed, its stops on any given date, since some routes grew, and which bus routes overlap it now. A JSON file will do for now.
 - **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. It is what the network map component draws, what street lookup measures against and what the year slider filters. `maps/network/` builds it and commits it, and `maps/network/CLAUDE.md` says what it holds today.
 - **A database of maps:** what the East Bay, and maybe Treasure Island and San Francisco, looked like on a given date.
-- **A database of traces.** A JSON file will do. Each trace names its town, and the city pages are its first reader.
+- **A database of traces.** A JSON file will do. Each trace names its town, and the town pages are its first reader.
 - **A database of neighborhoods.** A JSON file will do.
 - **Version 1 needs one date,** not many.
 - **The data set is public,** and goes on sites that host public data sets.

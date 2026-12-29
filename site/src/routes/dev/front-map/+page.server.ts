@@ -2,7 +2,7 @@
 import water from '#maps/data/water.json';
 import { baseFor } from '#lib/map/base.ts';
 import type { Frame } from '#lib/map/types.ts';
-import { slugs } from '#lib/cities/built.ts';
+import { slugs } from '#lib/towns/built.ts';
 import { cards } from '#lib/services/built.ts';
 import { townNames } from '#lib/map/towns.ts';
 import { network } from '#lib/map/built.ts';
@@ -22,6 +22,6 @@ export const load: PageServerLoad = () => ({
     cards,
     /** The towns' names, placed as on every other map. */
     towns: townNames(SHOW_FRAME),
-    /** Each city's page address, by the city's name. */
-    cities: slugs,
+    /** Each town's page address, by the town's name. */
+    pages: slugs,
 });

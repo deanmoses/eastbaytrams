@@ -46,7 +46,7 @@ export interface Stretch {
     properties: {
         /** Today's name of the street. */
         street: string;
-        /** The city whose limits of today it lies in. Nothing outside every city. */
+        /** The town whose limits of today it lies in. Nothing outside every town. */
         town?: string;
         /** Every kind of line that ran there: the kinds of its services. */
         kinds: Kind[];
@@ -184,7 +184,7 @@ export interface Selection {
      * from its rails does not count.
      */
     routed?: true;
-    /** Lines inside these cities' limits of today, by name, such as `['Berkeley']`. */
+    /** Lines inside these towns' limits of today, by name, such as `['Berkeley']`. */
     towns?: string[];
     /**
      * Lines that a source of this date shows, or that a service rode on it. A date matches by how it starts, so

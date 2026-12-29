@@ -119,8 +119,8 @@ it, under "Service pages".
             {#if service.stub}Rails lay here{:else}{opening} was a {train ? 'train' : 'tram'}
                 {thing} that ran{/if}{length}{between}{service.towns.length > 0 ? ' through' : '.'}
             {#each service.towns as town, at (town)}
-                {#if data.cities[town] === undefined}{town}{:else}<a
-                        href={resolve('/dev/cities/[slug]', { slug: data.cities[town] })}
+                {#if data.towns[town] === undefined}{town}{:else}<a
+                        href={resolve('/dev/towns/[slug]', { slug: data.towns[town] })}
                     >
                         {town}
                     </a>{/if}{after(at)}

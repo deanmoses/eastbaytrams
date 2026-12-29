@@ -1,6 +1,6 @@
 // The shape of a company page's facts once they are joined. What the page says that no build can work out is the
 // `page` of the company's record, whose type is made from data/schemas/company.schema.json.
-import type { Cited } from '../cities/types.ts';
+import type { Cited } from '../towns/types.ts';
 import type { Frame, Kind, Label, Selection } from '../map/types.ts';
 
 /** A date of a company, in words for a page. */
@@ -34,12 +34,12 @@ export interface CompanyService {
     told: { slug: string; heading: string }[];
 }
 
-/** A city a company ran in. */
-export interface CompanyCity {
+/** A town a company ran in. */
+export interface CompanyTown {
     name: string;
     /** Its page's address. */
     slug: string;
-    /** The length of the company's streets inside the city's limits of today. */
+    /** The length of the company's streets inside the town's limits of today. */
     metres: number;
 }
 
@@ -67,8 +67,8 @@ export interface CompanyPage {
     uncertain: string[];
     /** Its services: the numbered trams, then the other trams, then the trains. */
     services: CompanyService[];
-    /** The cities it ran in, north to south. */
-    cities: CompanyCity[];
+    /** The towns it ran in, north to south. */
+    towns: CompanyTown[];
     /** The year the first of its services opened and the year the last of them closed, as the records have them. */
     ran: { opened: string | undefined; closed: string | undefined };
     /** The length of the streets that carried its trams, and of those that carried its trains. */

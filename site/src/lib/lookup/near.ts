@@ -31,7 +31,7 @@ export interface Near {
     at: Point;
     /** The street the service ran along there, by today's name. */
     street: string;
-    /** The city that stretch lies in, where it lies in one. */
+    /** The town that stretch lies in, where it lies in one. */
     town?: string;
     /** The best evidence that the service ran along that stretch. */
     basis?: Basis;

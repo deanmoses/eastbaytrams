@@ -137,12 +137,12 @@ export function photosOf(file: PhotoEntry[], service: Ran, lead?: string): Photo
     );
 }
 
-/** Oldest first, which is how a city's page and a company's page show theirs. */
+/** Oldest first, which is how a town's page and a company's page show theirs. */
 const oldestFirst = (a: PhotoEntry, b: PhotoEntry): number => a.date.localeCompare(b.date) || a.id.localeCompare(b.id);
 
 /**
- * The photographs taken in a city, by its name, and only those with copies for the web. Every year and every car
- * is the city's, so none is left out. `lead` is the id of the one picked by hand, which comes first. The rest are
+ * The photographs taken in a town, by its name, and only those with copies for the web. Every year and every car
+ * is the town's, so none is left out. `lead` is the id of the one picked by hand, which comes first. The rest are
  * oldest first.
  */
 export function photosIn(file: PhotoEntry[], town: string, lead?: string): Photo[] {
@@ -153,7 +153,7 @@ export function photosIn(file: PhotoEntry[], town: string, lead?: string): Photo
         here,
         lead,
         `Its record in data/rail/towns/ gives ${town}`,
-        'it must have a copy and be taken in the city',
+        'it must have a copy and be taken in the town',
     );
 }
 

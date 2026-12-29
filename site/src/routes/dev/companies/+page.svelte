@@ -38,9 +38,7 @@ pages".
         <table>
             <thead>
                 <tr>
-                    <th scope="col">Company</th><th scope="col">Lines ran</th><th scope="col">Cities</th><th
-                        scope="col"
-                    >
+                    <th scope="col">Company</th><th scope="col">Lines ran</th><th scope="col">Towns</th><th scope="col">
                         Miles of tram streets
                     </th><th scope="col">Miles of train streets</th>
                 </tr>
@@ -54,7 +52,7 @@ pages".
                         <td>
                             {[company.ran.opened, company.ran.closed].filter((year) => year !== undefined).join(' to ')}
                         </td>
-                        <td>{company.cities}</td>
+                        <td>{company.towns}</td>
                         <td>{miles(company.metres.tram)}</td>
                         <td>{miles(company.metres.train)}</td>
                     </tr>

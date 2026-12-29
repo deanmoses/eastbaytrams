@@ -1,6 +1,6 @@
 // A trace's page. Every record of data/rail/traces/ has one. site/CLAUDE.md says more, under "Trace pages".
 import { error } from '@sveltejs/kit';
-import { slugs } from '#lib/cities/built.ts';
+import { slugs } from '#lib/towns/built.ts';
 import { network } from '#lib/map/built.ts';
 import { isStretch } from '#lib/map/drawing.ts';
 import { labelsOf } from '#lib/map/measure.ts';
@@ -21,8 +21,8 @@ export const load: PageServerLoad = ({ params }) => {
     return {
         page,
         map: pageMap(page.frame, { labels: page.frame === undefined ? [] : labelsOf(own, stretches, page.frame) }),
-        /** The address of the page of the city it is in. */
-        city: slugs[page.town],
+        /** The address of the page of the town it is in. */
+        town: slugs[page.town],
         /** The old photographs of its place. */
         photos: photographsAt(page.id, page.photo),
     };

@@ -88,8 +88,8 @@ function pointOf(trace: Trace): Point | undefined {
 }
 
 /**
- * Every published trace's page, in the order of `towns`, the cities north to south, and by name within a city. It fails where a
- * trace names a claim, a source, a city or a service that is not there, or two share an address. A rejected trace
+ * Every published trace's page, in the order of `towns`, the towns north to south, and by name within a town. It fails where a
+ * trace names a claim, a source, a town or a service that is not there, or two share an address. A rejected trace
  * has no page: its record is kept for what was read and why it failed.
  */
 export function tracePages(
@@ -105,7 +105,7 @@ export function tracePages(
         const from = `data/rail/traces/${trace.id}.json`;
         const written = trace.page;
         if (trace.status === 'rejected' || written === undefined) return [];
-        if (!towns.includes(trace.town)) throw new Error(`${from} is in ${trace.town}, which is no city with a page.`);
+        if (!towns.includes(trace.town)) throw new Error(`${from} is in ${trace.town}, which is no town with a page.`);
         const rests = (trace.basis.claims ?? []).map((id) => {
             const claim = claimed.get(id);
             if (claim === undefined) throw new Error(`${from} rests on the claim ${id}, which is not there.`);

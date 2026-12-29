@@ -16,12 +16,12 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
 - `src/app.html` — the frame every page is set in, with the icons. It names no stylesheet and no font: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
 - **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `src/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
-- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares, the head of a plain page (`PageTitle.svelte`), the ruled list of facts under it (`Facts.svelte`), the figure a map sits in on a page of text (`MapFigure.svelte`), and a note under a table cell's own words (`CellNote.svelte`), which the service and city pages use, though a service's page has no list of facts, a date in words marked up as a `<time>` (`DateInWords.svelte`), the tablet that says a page is provisional (`Notice.svelte`), the old photographs of a page (`Photographs.svelte`) with what is said under one (`PhotoCaption.svelte`), and the footer.
+- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares, the head of a plain page (`PageTitle.svelte`), the ruled list of facts under it (`Facts.svelte`), the figure a map sits in on a page of text (`MapFigure.svelte`), and a note under a table cell's own words (`CellNote.svelte`), which the service and town pages use, though a service's page has no list of facts, a date in words marked up as a `<time>` (`DateInWords.svelte`), the tablet that says a page is provisional (`Notice.svelte`), the old photographs of a page (`Photographs.svelte`) with what is said under one (`PhotoCaption.svelte`), and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
 - `src/lib/services/` — joins the files a service's page is made from. "Service pages" below.
 - `src/lib/sources/` — the sources in `data/evidence/sources/`, by id, for every page that cites one.
 - `src/lib/words.ts` — how a page puts the data in words: a street's name spelled out, a date, a length.
-- `src/lib/cities/` — the same for a city page. "City pages" below.
+- `src/lib/towns/` — the same for a town page. "Town pages" below.
 - `src/lib/companies/` — the same for a company page. "Company pages" below.
 - `src/lib/traces/` — the same for a trace's page. "Trace pages" below.
 - `src/lib/photos/` — picks the old photographs a page shows. "Photographs" below.
@@ -136,7 +136,7 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 - **Two lines of one kind side by side on a street are a fault in the data,** not something to work around here. `maps/network/CLAUDE.md` says where to look, under "A divided street is traced along one roadway".
 - **Never write the map file's type by hand.** `schema-types.ts` makes it from the schema. `src/lib/map/types.ts` holds what `networkOf()` returns and the shapes of the other files of `maps/network/`, written by hand: nothing checks those against the files but the build and the test, and a file of a new shape needs its type there and a line in `src/maps.d.ts`.
 - **The base map and the links cost page weight,** some hundreds of kilobytes a page, which a live page would need brought down.
-- **Nothing tests the SVG the component writes.** Look at `/dev/maps` after a change. A town name's place was set by eye: look at the city pages and the indexes after moving one.
+- **Nothing tests the SVG the component writes.** Look at `/dev/maps` after a change. A town name's place was set by eye: look at the town pages and the indexes after moving one.
 
 ## Service pages
 
@@ -154,13 +154,13 @@ A page for each old service that has one, a tram or a train, which `docs/history
 - **The bus operators' credit** is kept wherever the buses show. Their terms ask for it.
 - **To go live,** a page needs these, none done yet: the owner's approval of a map; a move out of `dev/`; `PageHead` for its head, in place of the title and description it writes itself; its addresses taught to `src/routes/sitemap.xml/+server.ts`; and `data/**`, `maps/network/**` and `maps/buses/**` added to the paths that start the deploy in `.github/workflows/deploy.yml`.
 
-## City pages
+## Town pages
 
-A page for each of the 11 cities the old network ran in, which `docs/history-pages.md` plans under "City pages". All are development pages, with an index at `/dev/cities`. **No city page is live,** for the reasons no service page is. `src/lib/cities/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
+A page for each town that is a city, 11 of them, which `docs/history-pages.md` plans under "Town pages". All are development pages, with an index at `/dev/towns`. **No town page is live,** for the reasons no service page is. `src/lib/towns/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
 
-- **A city is today's city limits.** A town that is no city, as Kensington or Ashland, has a record and no page: a service's page names it without a link.
+- **Only a city has a page, and it is today's limits.** A town that is no city, as Kensington or Ashland, has a record and no page: a service's page names it without a link.
 - **No count of the numbered routes alone is given.** Those are the routes of the 1932 list, which was not the network's peak.
-- **To go live,** a city page needs what a service page does, and a move to its address at the top level, as `/berkeley`, which `docs/history-pages.md` gives.
+- **To go live,** a town page needs what a service page does, and a move to its address at the top level, as `/berkeley`, which `docs/history-pages.md` gives.
 
 ## Company pages
 
@@ -170,14 +170,14 @@ A page for each company that operated a service, which `docs/history-pages.md` p
 - **A company's page lists its own services only.** One it took over has a page of its own, and each links to the other by the record's `successor`.
 - **Rails one company laid and only another's service is known on are that other's here.** The East Shore and Suburban's Macdonald Avenue is the Key System's route 1 alone, until a service of its own rides those tracks in `data/rail/`.
 - **No page says a company ran a service after it was merged away in 1912.** The years beside a service are its own, whoever ran it.
-- **Read the companies from `src/lib/companies/built.ts` in a page's `+page.server.ts`,** not in `src/lib/services/built.ts` or `src/lib/cities/built.ts`, which it imports.
+- **Read the companies from `src/lib/companies/built.ts` in a page's `+page.server.ts`,** not in `src/lib/services/built.ts` or `src/lib/towns/built.ts`, which it imports.
 - **To go live,** a company page needs what a service page does, and an address, which is not decided: `docs/history-pages.md` says so.
 
 ## Trace pages
 
 A page for each trace of `data/rail/traces/`: something the trams or trains left that is still out in the world. All are development pages, with an index at `/dev/traces`. **No trace page is live,** for the reasons no service page is. `src/lib/traces/` makes them, and what "Service pages" above rules holds here too. `data/CLAUDE.md` says what a trace is, under "Traces".
 
-- **A trace's page links to its city and its services, and their pages do not link back.** The owner settled this on 28 December 2026. Never list traces on a city's page.
+- **A trace's page links to its town and its services, and their pages do not link back.** The owner settled this on 28 December 2026. Never list traces on a town's page.
 - **A rejected trace has no page.** A record whose `status` is `rejected` is kept for what was read and why it failed, and `tracePages()` leaves it out.
 - **A trace that is part of a wider one links to it, and the wider one lists its parts:** a stair and its town's stairs. `partOf` of the record says which.
 - **Hearsay is labeled, never left out.** A trace with `hearsay` shows it in the tablet under the page's opening words.
@@ -187,13 +187,13 @@ A page for each trace of `data/rail/traces/`: something the trams or trains left
 
 ## Photographs
 
-A service's page shows the old photographs taken where it ran, a city's those taken in it, a company's those that name it, and a trace's those that name it. `data/rail/photos/` holds a record of each, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. **Read them in one place:** `src/lib/photos/built.ts` in a build and `readPhotos()` of `src/lib/rail/read-records.ts` in a test, which both join a record to its copies in `photos/images.json`. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
+A service's page shows the old photographs taken where it ran, a town's those taken in it, a company's those that name it, and a trace's those that name it. `data/rail/photos/` holds a record of each, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. **Read them in one place:** `src/lib/photos/built.ts` in a build and `readPhotos()` of `src/lib/rail/read-records.ts` in a test, which both join a record to its copies in `photos/images.json`. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
 
 - **One leads the page, picked by hand:** the `photo` of the `page` in a service's record, or of a company's record, or of a trace's record, or of a town's record. The build stops when it names one the page does not show. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
 - **A photograph under a license shows its credit and names the license,** which the license asks for.
 - **The pictures are plain `<img>` elements from `photos.eastbaytrams.org`,** the one exception to the rule that a picture is an `<enhanced:img>`. The content security policy in `vite.config.ts` names that host.
 - **A page writes `<Photographs photos={data.photos} />` and nothing round it.** The block is its own section and draws nothing where there are none.
-- **Not done:** a photograph placed only to an area has no `services`, so it is on no service's page; one with no town is on no city's; and the map shows none.
+- **Not done:** a photograph placed only to an area has no `services`, so it is on no service's page; one with no town is on no town's; and the map shows none.
 
 ## Street lookup
 

@@ -9,7 +9,7 @@ import limits from '#maps/data/towns.json';
 
 const files: Record<string, Trace> = import.meta.glob('#data/rail/traces/*.json', { eager: true, import: 'default' });
 
-/** Every trace's page, by city north to south. */
+/** Every trace's page, by town north to south. */
 export const pages = tracePages(
     Object.values(files),
     claims,

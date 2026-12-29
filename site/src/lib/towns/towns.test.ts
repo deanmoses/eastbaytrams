@@ -1,4 +1,4 @@
-// Checks the city pages against the files they are made from: run by `npm test`.
+// Checks the town pages against the files they are made from: run by `npm test`.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -10,7 +10,7 @@ import { toldOf } from '../rail/told.ts';
 import { servicePages } from '../services/services.ts';
 import { readSources } from '../sources/read-sources.ts';
 import type { Overlaps } from '../services/types.ts';
-import { cityPages } from './cities.ts';
+import { townPages } from './towns.ts';
 import type { Limits } from './types.ts';
 
 const repo = new URL('../../../../', import.meta.url);
@@ -26,7 +26,7 @@ const sources = readSources();
 const told = toldOf(records, file, readClaims());
 const services = servicePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
 
-const pages = cityPages(contents, towns, told, network, names, records, services, sources);
+const pages = townPages(contents, towns, told, network, names, records, services, sources);
 const page = (name: string) => {
     const found = pages.find((candidate) => candidate.name === name);
     assert.ok(found, `no page for ${name}`);
@@ -36,27 +36,27 @@ const page = (name: string) => {
 test('every town whose record has a page has one, in the order of the limits file, at an address of its own', () => {
     const paged = new Set(contents.filter((town) => town.page !== undefined).map((town) => town.name));
     assert.deepEqual(
-        pages.map((city) => city.name),
+        pages.map((town) => town.name),
         towns.map((town) => town.name).filter((name) => paged.has(name)),
     );
-    assert.equal(new Set(pages.map((city) => city.slug)).size, pages.length);
+    assert.equal(new Set(pages.map((town) => town.slug)).size, pages.length);
 });
 
-test('every city has lines, streets and a map that lights them by its name', () => {
-    for (const city of pages) {
-        assert.ok(city.frame, `${city.name} has no map`);
-        assert.ok(city.streets.length > 0, `${city.name} has no streets`);
-        assert.ok(city.metres.tram > 0, `${city.name} has no tram line`);
-        const lit = strands(network, undefined, city.lit).filter((strand) => strand.lit);
-        assert.ok(lit.length > 0, `the map lights nothing in ${city.name}`);
+test('every town has lines, streets and a map that lights them by its name', () => {
+    for (const town of pages) {
+        assert.ok(town.frame, `${town.name} has no map`);
+        assert.ok(town.streets.length > 0, `${town.name} has no streets`);
+        assert.ok(town.metres.tram > 0, `${town.name} has no tram line`);
+        const lit = strands(network, undefined, town.lit).filter((strand) => strand.lit);
+        assert.ok(lit.length > 0, `the map lights nothing in ${town.name}`);
         assert.ok(
-            lit.every((strand) => strand.stretch.properties.town === city.name),
-            `the map lights a line outside ${city.name}`,
+            lit.every((strand) => strand.stretch.properties.town === town.name),
+            `the map lights a line outside ${town.name}`,
         );
     }
 });
 
-test('every line of the file lies in a town that has a record, and every city has a line', () => {
+test('every line of the file lies in a town that has a record, and every town has a line', () => {
     const stretches = network.features.filter((feature) => isStretch(feature));
     const placed = new Set(stretches.flatMap((stretch) => stretch.properties.town ?? []));
     assert.ok(stretches.every((stretch) => stretch.properties.town !== undefined));
@@ -72,14 +72,14 @@ test('Berkeley comes out as the files have it', () => {
     assert.equal(berkeley.trams.find((tram) => tram.slug === '24-dwight-way')?.metres, dwight?.metres);
     assert.ok(berkeley.trains.some((train) => train.kind === 'key'));
     assert.ok(berkeley.trains.some((train) => train.kind === 'sp'));
-    // Every train line has a page, and the city links to it and counts it among no tram lines.
-    for (const city of pages) {
-        for (const train of city.trains) {
+    // Every train line has a page, and the town links to it and counts it among no tram lines.
+    for (const town of pages) {
+        for (const train of town.trains) {
             const own = services.find((service) => service.slug === train.slug);
-            assert.equal(own?.type, 'train', `${train.name} in ${city.name}`);
+            assert.equal(own?.type, 'train', `${train.name} in ${town.name}`);
             assert.equal(train.name, own.heading);
         }
-        assert.ok(city.trams.every((tram) => services.find((own) => own.slug === tram.slug)?.type !== 'train'));
+        assert.ok(town.trams.every((tram) => services.find((own) => own.slug === tram.slug)?.type !== 'train'));
     }
     assert.ok(berkeley.trains.some((train) => train.slug === 'key-route-berkeley'));
     assert.deepEqual(
@@ -101,8 +101,8 @@ test('a first and a last tram are told in words, with their source', () => {
 });
 
 test('no source is listed twice on a page', () => {
-    for (const city of pages)
-        assert.equal(new Set(city.sources.map((source) => source.url)).size, city.sources.length, city.name);
+    for (const town of pages)
+        assert.equal(new Set(town.sources.map((source) => source.url)).size, town.sources.length, town.name);
 });
 
 test('a tram service with no page is named by its tracks, and only where no page covers its street', () => {
@@ -110,18 +110,18 @@ test('a tram service with no page is named by its tracks, and only where no page
     const stretches = network.features.filter((feature) => isStretch(feature));
     const unpaged = records.services.filter((service) => service.type === 'tram' && !paged.has(service.id));
     let named = 0;
-    for (const city of pages) {
-        for (const unlinked of city.trams.filter((tram) => tram.slug === undefined)) {
+    for (const town of pages) {
+        for (const unlinked of town.trams.filter((tram) => tram.slug === undefined)) {
             const service = unpaged.find((each) => calledOf(records, each).name === unlinked.heading);
             assert.ok(service, `${unlinked.heading} is no tram service without a page`);
             assert.equal(unlinked.numbered, false);
             const alone = stretches.some(
                 (stretch) =>
-                    stretch.properties.town === city.name &&
+                    stretch.properties.town === town.name &&
                     stretch.properties.services.some((use) => use.id === service.id) &&
                     stretch.properties.services.every((use) => !paged.has(use.id)),
             );
-            assert.ok(alone, `a page covers all of ${unlinked.heading} in ${city.name}`);
+            assert.ok(alone, `a page covers all of ${unlinked.heading} in ${town.name}`);
             named += 1;
         }
     }
@@ -131,12 +131,12 @@ test('a tram service with no page is named by its tracks, and only where no page
     assert.ok(sixteenth !== undefined && sixteenth.slug === undefined && sixteenth.metres > 0);
 });
 
-test('two cities whose lines meet each name the other', () => {
-    for (const city of pages) {
-        for (const other of city.neighbors)
+test('two towns whose lines meet each name the other', () => {
+    for (const town of pages) {
+        for (const other of town.neighbors)
             assert.ok(
-                page(other.name).neighbors.some((back) => back.name === city.name),
-                `${other.name} does not name ${city.name}`,
+                page(other.name).neighbors.some((back) => back.name === town.name),
+                `${other.name} does not name ${town.name}`,
             );
     }
     assert.deepEqual(page('Hayward').neighbors, []);

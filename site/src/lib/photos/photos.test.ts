@@ -7,7 +7,7 @@ import type { Fleet, PhotoEntry, Ran } from './types.ts';
 
 const file = readPhotos();
 const { services } = readRecords();
-const cities = readTowns();
+const towns = readTowns();
 const records = readRecords();
 
 /** A tram service of the Key System and the company it grew out of, which ran for as long as is asked. */
@@ -128,7 +128,7 @@ test('a service with no photograph shows none', () => {
     assert.deepEqual(photosOf(file, tram('no-such-service')), []);
 });
 
-test('a city shows the photographs taken in it, of every year and car, oldest first behind its lead', () => {
+test('a town shows the photographs taken in it, of every year and car, oldest first behind its lead', () => {
     const made: PhotoEntry[] = [
         entry('later', { date: '1940', place: { where: 'a yard', town: 'Albany', sure: 'area' } }),
         entry('a-train', { date: '1920', place: { where: 'a station', town: 'Albany', sure: 'area' } }),
@@ -166,10 +166,10 @@ test("a company shows the photographs that name it, less those of another's cars
     assert.throws(() => photosBy(made, fleet, 'a-tram'));
 });
 
-test('every lead picked in a city\u{2019}s record and in a company\u{2019}s record is a photograph of that page', () => {
-    const picked = cities.filter((city) => city.page?.photo !== undefined);
+test('every lead picked in a town\u{2019}s record and in a company\u{2019}s record is a photograph of that page', () => {
+    const picked = towns.filter((town) => town.page?.photo !== undefined);
     assert.ok(picked.length > 0);
-    for (const city of picked) assert.equal(photosIn(file, city.name, city.page?.photo)[0]?.id, city.page?.photo);
+    for (const town of picked) assert.equal(photosIn(file, town.name, town.page?.photo)[0]?.id, town.page?.photo);
     for (const company of records.companies) {
         if (company.page?.photo === undefined) continue;
         // The tag and the cars' company: the page's own check, with the company's dates and kinds, runs in the build.

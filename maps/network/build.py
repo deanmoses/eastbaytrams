@@ -75,10 +75,10 @@ ABOUT = (
     "Census Bureau's places. `names`, at the top, gives what each street was called then, by today's name. "
     "The street geometry is from the US Census Bureau's TIGER/Line files."
 )
-# A line is tried against the city limits every this many metres.
+# A line is tried against the towns' limits every this many metres.
 TOWN_STEP = 10
 # A piece of a line shorter than this many metres, with more of the line on both sides of it, is counted with the
-# piece before it. A street that runs along a city limit would otherwise be cut wherever the two drawings of it cross.
+# piece before it. A street that runs along a town limit would otherwise be cut wherever the two drawings of it cross.
 SLIVER = 100
 
 
@@ -535,7 +535,7 @@ def joined(legs):
 
 
 class Towns:
-    """Today's city limits, from data/towns.json, and which city a point lies in."""
+    """The towns' limits of today, from data/towns.json, and which town a point lies in."""
 
     def __init__(self, towns):
         self.towns = []
@@ -545,8 +545,8 @@ class Towns:
             self.towns.append((town["name"], (min(xs), min(ys), max(xs), max(ys)), town["rings"]))
 
     def at(self, point):
-        """The city a point lies in, or None. A point is inside when a ray from it crosses the rings an odd number
-        of times, so a hole in a city, as Piedmont is in Oakland, is outside it."""
+        """The town a point lies in, or None. A point is inside when a ray from it crosses the rings an odd number
+        of times, so a hole in a town, as Piedmont is in Oakland, is outside it."""
         x, y = point
         for name, (west, south, east, north), rings in self.towns:
             if not (west <= x <= east and south <= y <= north):
@@ -561,7 +561,7 @@ class Towns:
         return None
 
     def cut(self, points):
-        """Cut a line where it crosses a city limit. Return a list of (town, points), in the line's order."""
+        """Cut a line where it crosses a town limit. Return a list of (town, points), in the line's order."""
 
         def along(a, b, t):
             return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
@@ -722,10 +722,10 @@ class Network:
             if self.lines[name] is not None and len(self.lines[name]) < 2:
                 # Its two ends are one spot, which data/legs-accepted.json lets stand: a line of no length.
                 self.lines[name] = self.lines[name] * 2
-            # A street name in two cities: the stretch that both ends meet has to be the one in the track's town.
+            # A street name in two towns: the stretch that both ends meet has to be the one in the track's town.
             found = self.towns.at(middle(self.lines[name])) if self.lines[name] and "town" in track else None
             if "town" in track and self.lines[name] and found != track["town"]:
-                self.fail(f"track {name}: it is traced in {found or 'no city'}, and its `town` is {track['town']}")
+                self.fail(f"track {name}: it is traced in {found or 'no town'}, and its `town` is {track['town']}")
         return self.lines[name]
 
     def spots(self, name, cross):

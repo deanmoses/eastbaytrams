@@ -1,7 +1,7 @@
 <!--
 @component
-The index of the trace pages: the map of the whole old network with each placed trace ringed, and the traces city by
-city, each by the question its page answers. A development page for now: the build leaves it out.
+The index of the trace pages: the map of the whole old network with each placed trace ringed, and the traces town by
+town, each by the question its page answers. A development page for now: the build leaves it out.
 docs/history-pages.md plans it, under "Traces pages".
 -->
 <script lang="ts">
@@ -13,7 +13,7 @@ docs/history-pages.md plans it, under "Traces pages".
 
     let { data }: PageProps = $props();
 
-    /** The cities that have a trace, in the order of the traces: north to south. */
+    /** The towns that have a trace, in the order of the traces: north to south. */
     const towns = $derived([...new Set(data.traces.map((trace) => trace.town))]);
 </script>
 

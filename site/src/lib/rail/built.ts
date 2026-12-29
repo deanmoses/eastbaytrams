@@ -1,7 +1,7 @@
 // The records under data/rail/ and the claims under data/evidence/claims/, read once at build time.
 // Every page that needs a service, a track, a company or a town reads them here. A test reads them through
 // read-records.ts.
-import type { Town } from '#lib/cities/types.ts';
+import type { Town } from '#lib/towns/types.ts';
 import type { Company, Records, Service, Track } from '#lib/rail/records.ts';
 import type { Claim } from '#lib/rail/told.ts';
 

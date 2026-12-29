@@ -1,7 +1,7 @@
 // Joins what a company's page is made from into the facts each page shows: the company's record, with the page's own
 // words, its services and the map. It reads no file itself: built.ts hands it their contents, and companies.test.ts
 // does the same from disk. site/CLAUDE.md says more, under "Company pages".
-import type { Cited } from '../cities/types.ts';
+import type { Cited } from '../towns/types.ts';
 import { isStretch } from '../map/drawing.ts';
 import { frameOf, labelsOf, lengthOf } from '../map/measure.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
@@ -10,7 +10,7 @@ import type { Company, Records } from '../rail/records.ts';
 import type { Dated, Told } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
 import { inWords } from '../words.ts';
-import type { CompanyCity, CompanyPage, CompanyService } from './types.ts';
+import type { CompanyTown, CompanyPage, CompanyService } from './types.ts';
 
 // A map wider than this, in degrees of longitude, is too far out for street names: it gets the towns' names alone.
 const NAMED_WITHIN = 0.12;
@@ -68,7 +68,7 @@ export function companyPageOf(pages: CompanyPage[], id: string): CompanyPage | u
 
 /**
  * Every company's page: the companies whose record has a `page`, the one with the most services first. `told` is what
- * the records tell of every service, `services` the service pages and `cities` the cities with a page, north to
+ * the records tell of every service, `services` the service pages and `towns` the towns with a page, north to
  * south, both of which a company's page links to. It fails when a company that operated a service has no page.
  */
 export function companyPages(
@@ -76,7 +76,7 @@ export function companyPages(
     network: Network,
     records: Records,
     services: ServicePage[],
-    cities: { name: string; slug: string }[],
+    towns: { name: string; slug: string }[],
     sources: Sources,
 ): CompanyPage[] {
     // What the records tell of a service: the years it opened and closed.
@@ -153,9 +153,9 @@ export function companyPages(
             ];
         });
 
-        const here = cities.flatMap((city): CompanyCity[] => {
-            const inside = laid.filter((stretch) => stretch.properties.town === city.name);
-            return inside.length === 0 ? [] : [{ name: city.name, slug: city.slug, metres: total(inside) }];
+        const here = towns.flatMap((town): CompanyTown[] => {
+            const inside = laid.filter((stretch) => stretch.properties.town === town.name);
+            return inside.length === 0 ? [] : [{ name: town.name, slug: town.slug, metres: total(inside) }];
         });
 
         const frame = frameOf(laid);
@@ -192,7 +192,7 @@ export function companyPages(
             services: (['numbered', 'tram', 'train'] satisfies CompanyService['group'][]).flatMap((group) =>
                 shown.filter((service) => service.group === group),
             ),
-            cities: here,
+            towns: here,
             ran: {
                 opened: mine.flatMap((service) => yearOf(listed.get(service.id)?.opened, 'first') ?? []).toSorted()[0],
                 closed: mine

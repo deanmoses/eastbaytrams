@@ -1,6 +1,6 @@
 // A service's page. Every service whose record has a `page` has one. site/CLAUDE.md says more, under "Service pages".
 import { error } from '@sveltejs/kit';
-import { slugs } from '#lib/cities/built.ts';
+import { slugs } from '#lib/towns/built.ts';
 import { photographsOf } from '#lib/photos/built.ts';
 import { pages as companies } from '#lib/companies/built.ts';
 import { companyPageOf } from '#lib/companies/companies.ts';
@@ -17,8 +17,8 @@ export const load: PageServerLoad = ({ params }) => {
         page,
         /** The map, with every other service that has a page a link. */
         map: pageMap(page.frame, { labels: page.labels, without: page.id }),
-        /** Each city's page address, by the city's name, for the towns the page names. */
-        cities: slugs,
+        /** Each town's page address, by the town's name, for the towns the page names. */
+        towns: slugs,
         /** The page address of the company that ran the service. */
         companyPage: companyPageOf(companies, page.id)?.slug,
         credit,

@@ -1,5 +1,5 @@
-// Joins the files a city page is made from into the facts each page shows. It reads no file itself: built.ts hands it
-// their contents, and cities.test.ts does the same from disk. site/CLAUDE.md says more, under "City pages".
+// Joins the files a town page is made from into the facts each page shows. It reads no file itself: built.ts hands it
+// their contents, and towns.test.ts does the same from disk. site/CLAUDE.md says more, under "Town pages".
 import { isStretch } from '../map/drawing.ts';
 import type { OldNames } from '../map/network.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
@@ -9,7 +9,7 @@ import { formerNames, inWords, spelledOut } from '../words.ts';
 import { frameOf, labelsOf, lengthOf } from '../map/measure.ts';
 import type { Told } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
-import type { Cited, Limits, CityEvent, CityPage, TramHere, StreetHere, Town, TrainHere } from './types.ts';
+import type { Cited, Limits, TownEvent, TownPage, TramHere, StreetHere, Town, TrainHere } from './types.ts';
 
 /** Fails when the files disagree about which towns there are, or two pages share an address. */
 function checked(towns: Town[], limits: Limits[], services: ServicePage[]): void {
@@ -31,14 +31,14 @@ function checked(towns: Town[], limits: Limits[], services: ServicePage[]): void
 const total = (inside: Stretch[]): number => Math.round(inside.reduce((sum, stretch) => sum + lengthOf(stretch), 0));
 
 /** The first or last tram, in words. */
-function eventOf(entry: NonNullable<Town['page']>['first']): CityEvent | undefined {
+function eventOf(entry: NonNullable<Town['page']>['first']): TownEvent | undefined {
     if (entry === undefined) return undefined;
     return { date: entry.date, when: inWords(entry.date, entry.when), what: entry.what, source: entry.source };
 }
 
-/** The streets of a city that carried rails, longest first, each with what it was called then in that city. */
+/** The streets of a town that carried rails, longest first, each with what it was called then in that town. */
 function streetsOf(
-    city: string,
+    town: string,
     inside: Stretch[],
     names: OldNames,
     firstOf: (stretch: Stretch) => string | undefined,
@@ -54,7 +54,7 @@ function streetsOf(
                 metres: total(stretches),
                 kinds: (['tram', 'key', 'sp'] satisfies Kind[]).filter((kind) => kinds.has(kind)),
                 // A name that went before the street's first rails is not one its trams ran under.
-                formerly: formerNames(names[street], (towns) => towns.includes(city), first).map(
+                formerly: formerNames(names[street], (towns) => towns.includes(town), first).map(
                     ({ name, where, until }) => ({ name, where, until }),
                 ),
             };
@@ -66,10 +66,10 @@ function streetsOf(
 const spot = (point: readonly number[]): string => point.join(',');
 
 /**
- * Every city's page, north to south. `told` is what the records tell of every service, `names` the map file's old
- * street names, and `services` the service pages, which a city's page links to. It fails when the files disagree about which cities there are.
+ * Every town's page, north to south. `told` is what the records tell of every service, `names` the map file's old
+ * street names, and `services` the service pages, which a town's page links to. It fails when the files disagree about which towns there are.
  */
-export function cityPages(
+export function townPages(
     towns: Town[],
     limits: Limits[],
     told: Told[],
@@ -78,14 +78,14 @@ export function cityPages(
     records: Records,
     services: ServicePage[],
     sources: Sources,
-): CityPage[] {
+): TownPage[] {
     checked(towns, limits, services);
     const ordered = limits.flatMap((drawn) => {
         const town = towns.find((one) => one.name === drawn.name);
         return town?.page === undefined ? [] : [{ name: town.name, page: town.page }];
     });
     const stretches = network.features.filter((feature) => isStretch(feature));
-    // Which cities have a line that ends at each point. A line is cut at a city limit, so two cities share the point
+    // Which towns have a line that ends at each point. A line is cut at a town limit, so two towns share the point
     // where a line runs from one into the other.
     const at = new Map<string, Set<string>>();
     for (const stretch of stretches) {
@@ -102,7 +102,7 @@ export function cityPages(
     );
     const firstOf = (stretch: Stretch): string | undefined =>
         stretch.properties.services.flatMap((use) => opened.get(use.id) ?? []).toSorted()[0];
-    return ordered.map(({ name, page: city }): CityPage => {
+    return ordered.map(({ name, page: town }): TownPage => {
         const inside = stretches.filter((stretch) => stretch.properties.town === name);
         const ids = (stretch: Stretch): string[] => [...new Set(stretch.properties.services.map((use) => use.id))];
         // A train line's page is linked from the trains, below.
@@ -174,19 +174,19 @@ export function cityPages(
             ...records.services.filter((service) => riding.has(service.id)).flatMap((service) => sourcesOf(service)),
         ]);
         const cited: Cited[] = [
-            ...[city.first, city.last].flatMap((entry) => (entry === undefined ? [] : [entry.source])),
-            ...(city.sources ?? []),
+            ...[town.first, town.last].flatMap((entry) => (entry === undefined ? [] : [entry.source])),
+            ...(town.sources ?? []),
             ...Object.entries(sources.sources)
                 .filter(([id]) => read.has(id))
                 .map(([, source]) => ({ title: `${source.title}, ${source.creator}`, url: source.url })),
         ];
         return {
             name,
-            slug: city.slug,
+            slug: town.slug,
             heading: `The trams of ${name}`,
-            first: eventOf(city.first),
-            last: eventOf(city.last),
-            history: city.history ?? [],
+            first: eventOf(town.first),
+            last: eventOf(town.last),
+            history: town.history ?? [],
             trams: [...here.filter((tram) => tram.numbered), ...here.filter((tram) => !tram.numbered), ...unpaged],
             trains,
             streets: streetsOf(name, inside, names, firstOf),

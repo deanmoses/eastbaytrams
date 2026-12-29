@@ -1,7 +1,7 @@
 <!--
 @component
-The index of the city pages: the map of the whole old network, and a row for each city with a link to its page. A
-development page for now: the build leaves it out. docs/history-pages.md plans it, under "City pages".
+The index of the town pages: the map of the whole old network, and a row for each town with a link to its page. A
+development page for now: the build leaves it out. docs/history-pages.md plans it, under "Town pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -15,24 +15,24 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
 
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
     /** The years the trams ran, where a source gives them: "1892 to 1935". */
-    const ran = (city: (typeof data.cities)[number]): string =>
-        [city.first, city.last]
+    const ran = (town: (typeof data.towns)[number]): string =>
+        [town.first, town.last]
             .map((event) => event?.date.slice(0, 4) ?? '')
-            .join(city.first && city.last ? ' to ' : '');
+            .join(town.first && town.last ? ' to ' : '');
 </script>
 
 <svelte:head>
     <title>The tram towns · East Bay Trams</title>
     <meta
         name="description"
-        content="Trams ran in {list.format(data.cities.map((city) => city.name))}. A page for each city, with its map."
+        content="Trams ran in {list.format(data.towns.map((town) => town.name))}. A page for each town, with its map."
     />
 </svelte:head>
 
 <main>
     <PageTitle title="The tram towns" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
         <p>
-            Trams ran in {data.cities.length} cities of the East Bay, from {data.cities[0]?.name} to {data.cities.at(-1)
+            Trams ran in {data.towns.length} towns of the East Bay, from {data.towns[0]?.name} to {data.towns.at(-1)
                 ?.name}.
         </p>
     </PageTitle>
@@ -48,27 +48,27 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
         <table>
             <thead>
                 <tr>
-                    <th scope="col">City</th><th scope="col">Tram lines</th><th scope="col">
+                    <th scope="col">Town</th><th scope="col">Tram lines</th><th scope="col">
                         Miles of tram streets
                     </th><th scope="col">Trams ran</th>
                 </tr>
             </thead>
             <tbody>
-                {#each data.cities as city (city.slug)}
+                {#each data.towns as town (town.slug)}
                     <tr>
                         <th scope="row">
-                            <a href={resolve('/dev/cities/[slug]', { slug: city.slug })}>{city.name}</a>
+                            <a href={resolve('/dev/towns/[slug]', { slug: town.slug })}>{town.name}</a>
                         </th>
-                        <td>{city.trams}</td>
-                        <td>{inMiles(city.metres.tram)}</td>
-                        <td>{ran(city)}</td>
+                        <td>{town.trams}</td>
+                        <td>{inMiles(town.metres.tram)}</td>
+                        <td>{ran(town)}</td>
                     </tr>
                 {/each}
             </tbody>
         </table>
         <p>
             <small>
-                A city is the ground inside its limits of today. Lengths are of the lines as far as they are drawn.
+                A town is the ground inside its limits of today. Lengths are of the lines as far as they are drawn.
             </small>
         </p>
     </section>

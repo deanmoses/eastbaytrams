@@ -1,6 +1,6 @@
-// The shapes of the files a city page is made from, and of the page's facts once they are joined. data/CLAUDE.md and
+// The shapes of the files a town page is made from, and of the page's facts once they are joined. data/CLAUDE.md and
 // maps/network/CLAUDE.md describe the files. Nothing checks these types against them but the build and
-// cities.test.ts, which read every one. A town's record is not among them: its type is made from
+// towns.test.ts, which read every one. A town's record is not among them: its type is made from
 // data/schemas/town.schema.json.
 import type { Frame, Kind, Label, Point, Selection } from '../map/types.ts';
 
@@ -19,7 +19,7 @@ export interface Cited {
 }
 
 /**
- * A tram service that ran in the city: one with a page of its own, or a service with none that ran here on a
+ * A tram service that ran in the town: one with a page of its own, or a service with none that ran here on a
  * street no page covers.
  */
 export interface TramHere {
@@ -29,11 +29,11 @@ export interface TramHere {
     heading: string;
     /** Whether it had a number in the list of 1932. */
     numbered: boolean;
-    /** How much of it lies in the city. */
+    /** How much of it lies in the town. */
     metres: number;
 }
 
-/** A train line that ran in the city: a service that is not a tram's. */
+/** A train line that ran in the town: a service that is not a tram's. */
 export interface TrainHere {
     /** As its page's heading names it, or for a line with no page, as its record names it. */
     name: string;
@@ -43,19 +43,19 @@ export interface TrainHere {
     metres: number;
 }
 
-/** A street of the city that carried rails. */
+/** A street of the town that carried rails. */
 export interface StreetHere {
     /** Today's name, spelled out. */
     name: string;
     metres: number;
     /** What ran along it. */
     kinds: Kind[];
-    /** What it was called in the trams' time, in this city. */
+    /** What it was called in the trams' time, in this town. */
     formerly: { name: string; where: string; until: string | undefined }[];
 }
 
 /** The first or last tram, in words for a page. */
-export interface CityEvent {
+export interface TownEvent {
     /** The date as the data has it. */
     date: string;
     /** The date in words, such as `May 7, 1892` or `about 1905`. */
@@ -64,20 +64,20 @@ export interface CityEvent {
     source: Cited;
 }
 
-/** Another city with a page. */
-export interface CityLink {
+/** Another town with a page. */
+export interface TownLink {
     name: string;
     slug: string;
 }
 
-/** Everything a city's page shows, joined from the files. */
-export interface CityPage {
+/** Everything a town's page shows, joined from the files. */
+export interface TownPage {
     name: string;
     slug: string;
     /** The page's heading: "The trams of Berkeley". */
     heading: string;
-    first: CityEvent | undefined;
-    last: CityEvent | undefined;
+    first: TownEvent | undefined;
+    last: TownEvent | undefined;
     history: string[];
     /** The tram services that ran here: the numbered ones first. */
     trams: TramHere[];
@@ -86,11 +86,11 @@ export interface CityPage {
     streets: StreetHere[];
     /** The length of the streets that carried trams, and of those that carried trains. A street with both is in both. */
     metres: { tram: number; train: number };
-    /** The cities its lines ran on into, north to south. */
-    neighbors: CityLink[];
+    /** The towns its lines ran on into, north to south. */
+    neighbors: TownLink[];
     /** What the map lights up. */
     lit: Selection;
-    /** The part of the world a map of it shows, and nothing where no line is drawn in the city. */
+    /** The part of the world a map of it shows, and nothing where no line is drawn in the town. */
     frame: Frame | undefined;
     /** The street names of that map. */
     labels: Label[];

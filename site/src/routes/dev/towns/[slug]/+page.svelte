@@ -1,9 +1,9 @@
 <!--
 @component
-The page of one city: whether trams ran there and when, its lines lit up on the map of the whole network, the services
-and trains that ran there, its streets that carried rails, its story, the cities next to it and
+The page of one town: whether trams ran there and when, its lines lit up on the map of the whole network, the services
+and trains that ran there, its streets that carried rails, its story, the towns next to it and
 its sources. Everything on it comes from data, and a section with no data is left off. A development page for now: the
-build leaves it out. docs/history-pages.md plans it, under "City pages".
+build leaves it out. docs/history-pages.md plans it, under "Town pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -13,37 +13,37 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
-    import type { TramHere } from '#lib/cities/types.ts';
+    import type { TramHere } from '#lib/towns/types.ts';
     import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles, wasCalled } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
-    const city = $derived(data.page);
+    const town = $derived(data.page);
 
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
     const ran = { tram: 'Trams', key: 'Key Route trains', sp: 'Southern Pacific trains' };
     /** A length for a table: one too short to show as a tenth of a mile says so. */
     const miles = (metres: number): string => (metres < 80 ? 'under 0.1' : inMiles(metres));
-    const numbered = $derived(city.trams.filter((tram) => tram.numbered));
-    const others = $derived(city.trams.filter((tram) => !tram.numbered));
+    const numbered = $derived(town.trams.filter((tram) => tram.numbered));
+    const others = $derived(town.trams.filter((tram) => !tram.numbered));
     /** The answer to "were there trams here?", in a sentence. */
     const answer = $derived(
-        city.metres.tram > 0
-            ? `Trams ran along ${inMiles(city.metres.tram)} miles of ${city.name}\u{2019}s streets.`
-            : `No tram line is drawn inside ${city.name}\u{2019}s limits of today.`,
+        town.metres.tram > 0
+            ? `Trams ran along ${inMiles(town.metres.tram)} miles of ${town.name}\u{2019}s streets.`
+            : `No tram line is drawn inside ${town.name}\u{2019}s limits of today.`,
     );
     /** The first and the last tram, where a source gives them. */
     const events = $derived([
-        ...(city.first === undefined ? [] : [{ label: 'First tram', ...city.first }]),
-        ...(city.last === undefined ? [] : [{ label: 'Last tram', ...city.last }]),
+        ...(town.first === undefined ? [] : [{ label: 'First tram', ...town.first }]),
+        ...(town.last === undefined ? [] : [{ label: 'Last tram', ...town.last }]),
     ]);
     /** The facts at the head of the page. One with nothing to say is left out. */
     const facts: Fact[] = $derived([
         ...events.map((event) => ({ label: event.label, text: event.when, date: event.date })),
-        ...(city.trams.length > 0 ? [{ label: 'Tram lines', text: String(city.trams.length) }] : []),
-        ...(city.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(city.metres.tram)} miles` }] : []),
-        ...(city.metres.train > 0 ? [{ label: 'Train streets', text: `${inMiles(city.metres.train)} miles` }] : []),
+        ...(town.trams.length > 0 ? [{ label: 'Tram lines', text: String(town.trams.length) }] : []),
+        ...(town.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(town.metres.tram)} miles` }] : []),
+        ...(town.metres.train > 0 ? [{ label: 'Train streets', text: `${inMiles(town.metres.train)} miles` }] : []),
         ...(data.companies.length > 0
             ? [
                   {
@@ -56,11 +56,11 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
               ]
             : []),
     ]);
-    const description = $derived(`Were there trams in ${city.name}? ${answer} The map, the routes and the streets.`);
+    const description = $derived(`Were there trams in ${town.name}? ${answer} The map, the routes and the streets.`);
 </script>
 
 <svelte:head>
-    <title>{city.heading} · East Bay Trams</title>
+    <title>{town.heading} · East Bay Trams</title>
     <meta name="description" content={description} />
 </svelte:head>
 
@@ -73,7 +73,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
 {/snippet}
 
 <main>
-    <PageTitle title={city.heading} above={{ href: resolve('/dev/cities'), text: 'The tram towns' }}>
+    <PageTitle title={town.heading} above={{ href: resolve('/dev/towns'), text: 'The tram towns' }}>
         <p>{answer}</p>
         <Facts {facts} />
     </PageTitle>
@@ -82,9 +82,9 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         <MapFigure>
             <PickMap
                 map={data.map}
-                lit={city.lit}
-                outside={city.name}
-                alt="The historic tram and train lines of {city.name}, lit up on a map of the lines around them."
+                lit={town.lit}
+                outside={town.name}
+                alt="The historic tram and train lines of {town.name}, lit up on a map of the lines around them."
             />
         </MapFigure>
     {/if}
@@ -113,14 +113,14 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         </section>
     {/if}
 
-    {#if city.trams.length > 0 || city.trains.length > 0}
+    {#if town.trams.length > 0 || town.trains.length > 0}
         <section>
             <h2>The lines that ran here</h2>
             {#if numbered.length > 0}
                 <h3>Numbered tram routes</h3>
                 <table>
                     <thead>
-                        <tr><th scope="col">Route</th><th scope="col">Miles in {city.name}</th></tr>
+                        <tr><th scope="col">Route</th><th scope="col">Miles in {town.name}</th></tr>
                     </thead>
                     <tbody>
                         {#each numbered as tram (tram.heading)}
@@ -138,7 +138,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                 <h3>{numbered.length > 0 ? 'Other tram lines' : 'Tram lines'}</h3>
                 <table>
                     <thead>
-                        <tr><th scope="col">Line</th><th scope="col">Miles in {city.name}</th></tr>
+                        <tr><th scope="col">Line</th><th scope="col">Miles in {town.name}</th></tr>
                     </thead>
                     <tbody>
                         {#each others as tram (tram.heading)}
@@ -152,14 +152,14 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                     </tbody>
                 </table>
             {/if}
-            {#if city.trains.length > 0}
+            {#if town.trains.length > 0}
                 <h3>Trains</h3>
                 <table>
                     <thead>
-                        <tr><th scope="col">Line</th><th scope="col">Miles in {city.name}</th></tr>
+                        <tr><th scope="col">Line</th><th scope="col">Miles in {town.name}</th></tr>
                     </thead>
                     <tbody>
-                        {#each city.trains as train (train.name)}
+                        {#each town.trains as train (train.name)}
                             <tr>
                                 <th scope="row">
                                     {#if train.slug === undefined}
@@ -177,7 +177,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         </section>
     {/if}
 
-    {#if city.streets.length > 0}
+    {#if town.streets.length > 0}
         <section>
             <h2>The streets that carried rails</h2>
             <table>
@@ -185,7 +185,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
                     <tr><th scope="col">Street</th><th scope="col">Miles</th><th scope="col">What ran</th></tr>
                 </thead>
                 <tbody>
-                    {#each city.streets as street (street.name)}
+                    {#each town.streets as street (street.name)}
                         <tr>
                             <th scope="row">{street.name}</th>
                             <td>{miles(street.metres)}</td>
@@ -201,26 +201,26 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
             </table>
             <p>
                 <small>
-                    Streets are given their names of today, and {city.name} is the ground inside its limits of today. Lengths
+                    Streets are given their names of today, and {town.name} is the ground inside its limits of today. Lengths
                     are of the lines as far as they are drawn.
                 </small>
             </p>
         </section>
     {/if}
 
-    {#if city.history.length > 0}
+    {#if town.history.length > 0}
         <section>
             <h2>Its story</h2>
-            {#each city.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+            {#each town.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
         </section>
     {/if}
 
-    {#if city.neighbors.length > 0}
+    {#if town.neighbors.length > 0}
         <section>
             <h2>Where the lines went on to</h2>
             <ul>
-                {#each city.neighbors as other (other.slug)}
-                    <li><a href={resolve('/dev/cities/[slug]', { slug: other.slug })}>{other.name}</a></li>
+                {#each town.neighbors as other (other.slug)}
+                    <li><a href={resolve('/dev/towns/[slug]', { slug: other.slug })}>{other.name}</a></li>
                 {/each}
             </ul>
         </section>
@@ -232,11 +232,11 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         <p><a href={resolve('/')}>East Bay Trams</a> is a campaign to bring that network back.</p>
     </section>
 
-    {#if city.sources.length > 0}
+    {#if town.sources.length > 0}
         <section>
             <h2>Sources</h2>
             <ul>
-                {#each city.sources as source (source.url)}
+                {#each town.sources as source (source.url)}
                     <li><a href={source.url}>{source.title}</a></li>
                 {/each}
             </ul>

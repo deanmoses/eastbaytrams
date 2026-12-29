@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import type { Limits } from '../cities/types.ts';
+import type { Limits } from '../towns/types.ts';
 import { networkOf } from '../map/network.ts';
 import { photosAt } from '../photos/photos.ts';
 import { readClaims, readMap, readPhotos, readRecords, readTraces } from '../rail/read-records.ts';
