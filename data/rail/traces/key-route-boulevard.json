@@ -3,18 +3,26 @@
     "name": "Key Route Boulevard",
     "kind": "street",
     "town": "Albany",
+    "where": "From Solano Avenue north to the county line",
     "point": [-122.29299, 37.89486],
     "basis": {
-        "claims": ["east-bay-express-2010/key-route-boulevard-median", "wikipedia/key-route-boulevard-median"],
-        "reasoning": "The point is the corner of Portland Avenue, about the middle of the street: no source says which blocks have the median."
+        "claims": [
+            "oakland-tribune/1907-04-28-key-route-boulevard-reserved",
+            "east-bay-times-2008/key-route-boulevard-laid-out-and-not-built",
+            "east-bay-times-2008/no-train-on-key-route-boulevard",
+            "east-bay-express-2010/key-route-boulevard-median",
+            "wikipedia/key-route-boulevard-median"
+        ],
+        "reasoning": "The point is the corner of Portland Avenue, about the middle of the street: no source says which blocks have the median. That the street runs from Solano Avenue to the county line is from today's map."
     },
     "page": {
         "slug": "key-route-boulevard",
         "title": "Why is Key Route Boulevard so wide?",
-        "summary": "It was built with a wide median to carry a Key System train line. The line was never built, and the median is still there.",
+        "summary": "It was laid out in 1907 to carry the Key Route’s trains to Richmond. The trains never came, and the wide median is still there.",
         "text": [
-            "The Key System planned to carry one of its train lines on through Albany, and the street was laid out with room for the tracks down its middle.",
-            "The trains never came. The street kept its width, and its name."
+            "In April 1907 a company selling house lots beside it advertised that a strip had been reserved for “the Key Route Boulevard”, and promised that “on the western side of this boulevard will run the double tracks of the Key Route to Richmond.”",
+            "The Key Route wanted a line through Richmond to compete with the East Shore and Suburban Railway, whose trams ran there. A man of the Western Railway Museum told the East Bay Times in 2008 what happened next: “They laid out Key Route Boulevard. Then they ended up buying the East Shore & Suburban Railway. They didn’t need their own line, so they didn’t build it.”",
+            "No train ever ran along the street. It kept its width, and its name."
         ]
     }
 }

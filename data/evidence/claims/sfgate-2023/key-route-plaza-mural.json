@@ -1,0 +1,10 @@
+{
+    "id": "sfgate-2023/key-route-plaza-mural",
+    "source": "sfgate-2023",
+    "url": "https://www.sfgate.com/travel/article/bay-area-key-system-transit-remembered-18214791.php",
+    "quote": "Windows replaced a big part of the mural in 2014, but you can still make out Smith and much of the crowd.",
+    "statement": "In 2005 Rocky Rische-Baird painted a mural here of the Key Route's founder, Francis Marion \"Borax\" Smith, holding a big key above an electric train and a crowd.",
+    "medium": "web page",
+    "accessed": "2026-12-28",
+    "context": "The statement is from the sentence before the quote. Read by the session that wrote docs/research/traces.md, and copied from there."
+}

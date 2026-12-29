@@ -1,0 +1,11 @@
+{
+    "id": "california-highways-1963/northbrae-tunnel-opened-to-traffic-1962",
+    "source": "california-highways-1963",
+    "url": "http://libraryarchives.metro.net/DPGTL/Californiahighways/chpw_1963_marapr.pdf",
+    "locator": "pages 61 to 64",
+    "quote": "On December 15, 1962, the City of Berkeley inaugurated traffic service on a new major city street link, the extension of Solano Avenue through the historic Northbrae Tunnel.",
+    "statement": "At the opening the mayor cut a chain that joined two lengths of railroad rail, and the new roadway lies on 5 inches of the railroad's ballast.",
+    "medium": "PDF text",
+    "accessed": "2026-12-28",
+    "context": "The scan's text is broken at the quote and was mended by eye. The statement is from two other passages: the mayor \"cut a chain connecting two lengths of railroad rail\", and \"5 inches of salvaged railroad ballast\". Read by the session that wrote docs/research/traces.md, and copied from there."
+}

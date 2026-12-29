@@ -3,30 +3,36 @@
     "name": "The Northbrae Tunnel",
     "kind": "structure",
     "town": "Berkeley",
-    "where": "Between Solano Avenue at The Alameda and Sutter Street",
-    "point": [-122.27715, 37.89147],
+    "where": "Under the ridge just west of the Circle, from Sutter Street to Solano Avenue",
+    "point": [-122.2728, 37.8903],
     "services": ["sp-shattuck", "key-berkeley"],
     "basis": {
         "claims": [
+            "california-highways-1963/northbrae-tunnel-designed",
+            "california-highways-1963/northbrae-tunnel-completed-1911",
+            "california-highways-1963/northbrae-tunnel-donated-1958",
+            "california-highways-1963/northbrae-tunnel-opened-to-traffic-1962",
             "wikipedia/northbrae-tunnel-opened-1912",
             "wikipedia/northbrae-tunnel-key-system-1942",
             "wikipedia/northbrae-tunnel-road-1962",
             "wikipedia/northbrae-tunnel-under-marin-circle",
+            "sfgate-2023/northbrae-tunnel-f-line",
             "gribblenation/northbrae-tunnel-opened-1912",
             "gribblenation/northbrae-tunnel-key-system-to-1958",
-            "gribblenation/northbrae-tunnel-road-1962",
             "gribblenation/northbrae-tunnel-solano-to-sutter"
         ],
-        "reasoning": "The point is the corner of Solano Avenue and The Alameda, the tunnel's west end. The Southern Pacific service is the one the map has on Sutter Street, and the F line is the Key Route's Berkeley line, as the service's record names it."
+        "against": ["gribblenation/northbrae-tunnel-road-1962"],
+        "reasoning": "Gribblenation says the city bought the tunnel. The city's own director of public works, writing in 1963, says it was donated, and his word is followed. The point is the middle of the tunnel as Wikipedia gives it. The Southern Pacific service is the one the map has on Sutter Street, and the F line is the Key Route's Berkeley line, as the service's record names it."
     },
     "page": {
         "slug": "northbrae-tunnel",
         "title": "Why does Solano Avenue end in a tunnel?",
         "summary": "The tunnel was built for trains. Southern Pacific electric trains ran through it from January 1, 1912, Key System trains from December 6, 1942, until April 1958, and cars since December 15, 1962.",
         "text": [
-            "It runs under Marin and Los Angeles avenues just west of the Circle, from the end of Solano Avenue at The Alameda to Sutter Street.",
-            "The Southern Pacific built it for its electric trains. Later its tracks in Berkeley were made available to the Key System, which ran its F train through the tunnel to a new end of the line at Solano Avenue and The Alameda.",
-            "The City of Berkeley bought the tunnel, paved it and opened it to traffic as an extension of Solano Avenue."
+            "The Southern Pacific wanted its electric trains to reach Solano Avenue, and the lie of the land near Marin Avenue was against it. So its engineers designed a 464-foot tunnel for two tracks, to join Sutter Street to a right of way of its own that led to Solano Avenue at The Alameda. It was finished in 1911.",
+            "“For many years, riding the ‘Red Trains’ to San Francisco was a North Berkeley tradition,” the city’s director of public works wrote in 1963.",
+            "Later the tracks were made available to the Key System, which ran its F train through the tunnel to a new end of the line at Solano Avenue and The Alameda. In 1958 the Key System gave up its trains too, and the tunnel was given to the City of Berkeley.",
+            "The city laid a roadway on five inches of the railroad’s own ballast. At the opening the mayor cut a chain that joined two lengths of rail."
         ]
     }
 }
