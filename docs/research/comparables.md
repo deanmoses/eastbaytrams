@@ -87,7 +87,7 @@ Keep these in mind whenever Coventry is used.
 - Utility companies still need to reach their pipes and cables under the track. The trials of that have no published result. Rail Engineer says the companies' agreement is essential: [Rail Engineer, February 2026](https://www.railengineer.co.uk/new-demonstrator-line-for-coventry-very-light-rail/).
 - Utility work still happened on Mile Lane.
 - The system has no working vehicle as of December 2026.
-- Nothing has been checked about East Bay streets, where utility depths, rules and costs differ.
+- The East Bay's minimum depths for pipes and cables differ from Britain's: `bay-area-today.md` has them, under "Pipes and cables under the street". Nothing has been checked about the actual depths in any street, or the costs.
 
 ### Wording the sources support
 

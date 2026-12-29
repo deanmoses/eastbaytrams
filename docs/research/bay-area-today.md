@@ -39,3 +39,15 @@ Research on current politics, plans and rules in Berkeley, the East Bay and Cali
 ## California rules
 
 - **Headlights.** General Order 143-B requires "a headlight or headlights" on a light rail vehicle, with two red taillights and at least two red stoplights at the trailing end. Source: [California Public Utilities Commission, General Order 143-B](https://docs.cpuc.ca.gov/published/general_order/1295.htm).
+
+## Pipes and cables under the street
+
+The least cover allowed over new pipes and cables under a street, read on 29 December 2026. The drawing on the website's page about the tram, `site/src/lib/tram/TrackDepth.svelte`, uses these.
+
+- **Phone and other communication cables.** 18 in under a thoroughfare, by state rule. Source: [California Public Utilities Commission, General Order 128, rule 41.4](https://ia.cpuc.ca.gov/gos/GO128/Go_128_rule_41_4.htm).
+- **Gas mains.** 24 in, by PG&E's standard of 2021 and by federal rule. Source: [PG&E, Gas Design Standard A-04, table 2](https://pge.com/assets/pge/docs/account/service-requests/a-04.pdf), [49 CFR 192.327](https://www.law.cornell.edu/cfr/text/49/192.327).
+- **Power.** 30 in to the top of the conduit in a public street, by PG&E's standard of 2023. Source: [PG&E, document 038193](https://www.pge.com/content/dam/pge/docs/account/service-requests/038193-r-16-minimum-requirements-for-the-design-and-installation-of-electric-conduit-insulated-cable-and-facilities.pdf). The state's rule is 24 in up to 35,000 volts: [General Order 128, rule 33.4](https://ia.cpuc.ca.gov/GOs/GO128/go_128_rule_33_4.html).
+- **Water mains.** 36 in to finished grade for pipes under 16 in across, and 42 in for larger ones, by the East Bay Municipal Utility District's drawing of 2022. Source: [EBMUD, standard drawing 1992-A](https://www.ebmud.com/download_file/force/21224/2906).
+- **Berkeley's own standard is deeper.** "36" minimum all utilities" under the street, on a drawing of 2000. It shows where upgrades should go and "does not represent the existing utility locations". Source: [City of Berkeley, standard details, plan 7597](https://berkeleyca.gov/sites/default/files/documents/Streets-Sidewalks_Berkeley-Standard-Details.pdf). Lines laid to it would sit just below even a conventional track of 35 in.
+- **Fiber can be shallower.** Berkeley allows fiber in a narrow slot, a microtrench, with 12 in of cover on residential streets and 16 in on collector streets. Source: [City of Berkeley, standard details, plan ST-01, 2024](https://berkeleyca.gov/sites/default/files/documents/Streets-Sidewalks_Berkeley-Standard-Details.pdf). A track 12 in deep would reach the first. Whether any has been laid where a tram would run was not looked into.
+- **Not known.** How deep the pipes and cables in any given street lie. These are rules for new work, and older lines may be shallower or deeper.

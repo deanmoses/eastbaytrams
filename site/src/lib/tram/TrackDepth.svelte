@@ -1,12 +1,15 @@
 <!--
 @component
 How deep a street is dug for Coventry's track and for a conventional tram's, over the pipes and cables below. One unit
-is one inch, down and across, with the street's surface at y=0. The depths are in docs/research/comparables.md, under
-"The track": those of the pipes and cables are Britain's usual minimums, not measured in the East Bay.
+is one inch, down and across, with the street's surface at y=0. The tracks' depths are in docs/research/comparables.md,
+under "The track". Those of the pipes and cables are the least allowed for new ones in the East Bay, not measured, and
+are in docs/research/bay-area-today.md, under "Pipes and cables under the street".
 -->
 <script lang="ts">
     interface Dig {
         name: string;
+        /** Its name in the drawing, line by line. */
+        lines: string[];
         depth: string;
         /** The least that is dug, in inches, and the most. */
         least: number;
@@ -17,26 +20,28 @@ is one inch, down and across, with the street's surface at y=0. The depths are i
     const DIGS: Dig[] = [
         {
             name: 'A light tram track',
+            lines: ['Light track'],
             depth: 'about 1 foot',
             least: 12,
             most: 12,
-            label: 'A street cut through. The track is 12 inches deep, and every pipe and cable lies below it.',
+            label: 'A street cut through. The track is 12 inches deep, and the phone, gas, power and water lines all lie below it.',
         },
         {
             name: 'Conventional tram track',
+            lines: ['Conventional', 'track'],
             depth: '2 to 3 feet',
             least: 24,
             most: 35,
-            label: 'A street cut through. The track is 24 to 35 inches deep, down among the pipes and cables.',
+            label: 'A street cut through. The track is 24 to 35 inches deep, down among the phone, gas and power lines. The water main lies just below it.',
         },
     ];
 
     /** Each with the depth its top lies at, in inches. */
     const BURIED = [
         { name: 'Phone', x: 31, top: 18, size: 5 },
-        { name: 'Power', x: 57, top: 24, size: 5 },
-        { name: 'Gas', x: 83, top: 30, size: 7 },
-        { name: 'Water', x: 109, top: 30, size: 9 },
+        { name: 'Gas', x: 57, top: 24, size: 7 },
+        { name: 'Power', x: 83, top: 30, size: 5 },
+        { name: 'Water', x: 109, top: 36, size: 9 },
     ];
 </script>
 
@@ -45,17 +50,43 @@ is one inch, down and across, with the street's surface at y=0. The depths are i
         {#each DIGS as dig (dig.name)}
             <div>
                 <h3>{dig.name} <span>{dig.depth}</span></h3>
-                <svg viewBox="0 -4 140 60" role="img" aria-label={dig.label}>
-                    <rect class="earth" width="140" height="56" />
-                    <rect class="road" width="140" height="6" />
+                <svg viewBox="-6 -4 152 60" role="img" aria-label={dig.label}>
+                    <rect class="earth" x="-6" width="152" height="56" />
+                    <rect class="road" x="-6" width="152" height="6" />
                     {#if dig.most > dig.least}
                         <rect class="more" x="18" width="104" height={dig.most} />
                     {/if}
                     <rect class="dig" x="18" width="104" height={dig.least} />
-                    <!-- The rails are 4 feet 8 1/2 inches apart. -->
-                    <path class="rail" d="M40.25 0h3v6h-3ZM96.75 0h3v6h-3Z" />
+                    <!--
+                    The rails are 4 feet 8 1/2 inches apart. They start above the street, or a line of green shows
+                    over them.
+                    -->
+                    <path class="rail" d="M40.25-1h3v7h-3ZM96.75-1h3v7h-3Z" />
+                    <text class="part" x="6" y="5.3" font-size="6.5" text-anchor="middle">Road</text>
+                    {#each dig.lines as line, i (line)}
+                        <text
+                            class="part"
+                            x="70"
+                            y={dig.least / 2 + 2.3 + (i - (dig.lines.length - 1) / 2) * 7}
+                            font-size="6.5"
+                            text-anchor="middle"
+                        >
+                            {line}
+                        </text>
+                    {/each}
+                    <!-- Beside the foot of each band, to the nearest foot. The light track has one band. -->
+                    {#each new Set([dig.least, dig.most]) as inches (inches)}
+                        <text class="depth" x="124.5" y={inches + 1.8} font-size="5">
+                            {Math.round(inches / 12)} ft
+                        </text>
+                    {/each}
                     {#each BURIED as one (one.name)}
-                        <circle class="pipe" cx={one.x} cy={one.top + one.size / 2} r={one.size / 2} />
+                        <circle
+                            class={['pipe', { hit: one.top < dig.most }]}
+                            cx={one.x}
+                            cy={one.top + one.size / 2}
+                            r={one.size / 2}
+                        />
                         <text x={one.x} y={one.top + one.size + 7} font-size="6.5" text-anchor="middle">
                             {one.name}
                         </text>
@@ -65,8 +96,7 @@ is one inch, down and across, with the street's surface at y=0. The depths are i
         {/each}
     </div>
     <figcaption>
-        The street, cut through. Dark green is what is dug out, and light green is how much deeper it can go. Pipes and
-        cables are drawn at Britain&rsquo;s usual minimum depths. The East Bay&rsquo;s will differ.
+        Pipes and cables are shown at the usual minimum depths for new ones in the East Bay. Older ones may differ.
     </figcaption>
 </figure>
 
@@ -113,7 +143,8 @@ is one inch, down and across, with the street's surface at y=0. The depths are i
     }
 
     .more {
-        fill: var(--color-landscape-meadow-green);
+        fill: var(--green);
+        opacity: 0.65;
     }
 
     .rail {
@@ -121,9 +152,15 @@ is one inch, down and across, with the street's surface at y=0. The depths are i
     }
 
     .pipe {
-        fill: var(--brick);
+        fill: var(--teal);
         stroke: var(--paper);
         stroke-width: 0.8;
+    }
+
+    /* One the track would run into: an outline, for a pipe that has to go. */
+    .hit {
+        fill: none;
+        stroke-dasharray: 1.6 1;
     }
 
     text {
@@ -133,5 +170,15 @@ is one inch, down and across, with the street's surface at y=0. The depths are i
         stroke: var(--paper);
         stroke-width: 1.6;
         paint-order: stroke;
+    }
+
+    /* The road and the track are named on their own color, with no outline, apart from what is buried. */
+    .part {
+        fill: var(--paper);
+        stroke: none;
+    }
+
+    .depth {
+        stroke: none;
     }
 </style>
