@@ -12,11 +12,16 @@ license shows its credit and names the license, which the license asks for.
     }
 
     let { photo }: Props = $props();
+
+    /** The place as a sentence of its own: a record may begin one in lower case, as "below North Cragmont". */
+    const place = $derived(
+        photo.where === undefined ? '' : `. ${photo.where.charAt(0).toUpperCase()}${photo.where.slice(1)}`,
+    );
 </script>
 
 <b>{photo.title}</b>
 <span>
-    <DateInWords date={photo.date} words={photo.when} capital />{photo.where === undefined ? '' : `. ${photo.where}`}.
+    <DateInWords date={photo.date} words={photo.when} capital />{place}.
 </span>
 <small>
     {#if photo.license === undefined}
