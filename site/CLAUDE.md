@@ -1,6 +1,6 @@
 # The website
 
-The source of eastbaytrams.org. Until the launch it has one page a visitor sees, the campaign's front door: the history pages are built and held back by one switch, as "The launch switch" below explains. A push to `main` publishes, as "Publishing" explains.
+The source of eastbaytrams.org. It launched on 29 December 2026: the campaign's pages and the history pages are all live. "The launch switch" below explains the switch that held them back. A push to `main` publishes, as "Publishing" explains.
 
 ## SvelteKit, built to plain files
 
@@ -121,13 +121,13 @@ Dependabot proposes updates every Monday, as pull requests: the packages of `sit
 
 From here to "Rules", a line stays only if an agent without it would likely do something wrong: no account of what a page shows, which the code gives.
 
-The history pages are at their final addresses and are not published. `LAUNCHED` in `launch.ts` is the one switch, and it is `false`. **Only the owner says when it turns:** the front page's words are the owner's to rewrite first. The owner has approved the map for the launch.
+The site launched on 29 December 2026. `LAUNCHED` in `launch.ts` is the one switch, and it is `true`. **Never turn it back without the owner's word:** that takes every page but the front page off the live site. The owner has approved the map for the launch.
 
 - **While it is false,** every build still renders every page and its share picture, which proves they build, and checks every page's head. `vite.config.ts` then leaves in `build/` only `index.html`, `__data.json`, `404.html`, `sitemap.xml`, `app/` and the files of `static/`; the sitemap lists the front page alone; the header is not drawn; the front page has no map and no street lookup; and the footer gives one address to write to and the terms of reuse in words, since the pages it would link to are not published. `__data.json` is the front page's data. No page fetches it now that every link is a whole page load, but a browser still holding the site's scripts from before that does: without it the 404 page's link to the front page draws "404 Not Found" there. `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
 - **To launch,** set it to `true` in a commit that changes nothing else, and push. Everything outside `src/routes/dev/` is then published and listed, and `scripts/check.sh` asks for a page of each kind instead.
 - **To see the launched site first,** `npm run build:launched` and then `npm run preview`. The dev server always shows it.
 - **A page or a block asks `launched` of `src/lib/launch.ts`,** never the file `launch.ts`: `vite.config.ts` writes the answer in, true on the dev server and in a preview build. Use it only for what the live front page and 404 page would otherwise show early.
-- **A new page outside `dev/` is held back with the rest** before the launch, and published by its own push after it.
+- **A new page outside `dev/` is published by its own push.**
 
 The addresses:
 
@@ -159,7 +159,7 @@ A page under `src/routes/dev/` is a tool for the owner: the data's weak spots, t
 
 ## The network map
 
-`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". **No map is live before the launch:** the history pages hold it, and "The launch switch" above holds them. The network data is a first reading with known gaps, which `/dev/quality` shows. The front page shows it only once launched, through `src/routes/+page.server.ts`.
+`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". The network data is a first reading with known gaps, which `/dev/quality` shows. The front page shows it only once launched, through `src/routes/+page.server.ts`.
 
 - **The site only reads `maps/network/`,** through the `#maps` alias. Never edit it from here.
 - **The whole network's map** is `whole()` from `src/lib/map/whole.ts`, drawn by `src/lib/blocks/WholeMap.svelte`, on the front page and `/history`.
@@ -181,7 +181,7 @@ A page under `src/routes/dev/` is a tool for the owner: the data's weak spots, t
 
 ## Service pages
 
-A page for each old service that has one, a tram or a train, which `docs/history-pages.md` plans under "Service pages". `/services` is their index: every service of the records under the company that operated it, trams and trains together, and one with no page named without a link. **No service page is live before the launch.**
+A page for each old service that has one, a tram or a train, which `docs/history-pages.md` plans under "Service pages". `/services` is their index: every service of the records under the company that operated it, trams and trains together, and one with no page named without a link.
 
 - **A page holds no fact of its own.** `src/lib/services/services.ts` joins it from the records in `data/rail/`, the built map file and `maps/buses/overlaps.json`, on a service's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A service whose record has a `page` gets a page with no change here: look at it after, since a page's map and wording are only as good as its data.
 - **Everything a page says of a service is worked out from the records,** by `toldOf()` in `src/lib/rail/told.ts`: its number, its page's words, its streets in order, its ends and its dates. No file under `site/` reads a list of services written by hand, and none may again.
@@ -196,14 +196,14 @@ A page for each old service that has one, a tram or a train, which `docs/history
 
 ## Town pages
 
-A page for each town that is a city, 11 of them, which `docs/history-pages.md` plans under "Town pages". Each is under `/towns`, as `/towns/berkeley`, with the index at `/towns`. **No town page is live before the launch.** `src/lib/towns/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
+A page for each town that is a city, 11 of them, which `docs/history-pages.md` plans under "Town pages". Each is under `/towns`, as `/towns/berkeley`, with the index at `/towns`. `src/lib/towns/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
 
 - **Only a city has a page, and it is today's limits.** A town that is no city, as Kensington or Ashland, has a record and no page: a service's page names it without a link.
 - **No count of the numbered routes alone is given.** Those are the routes of the 1932 list, which was not the network's peak.
 
 ## Company pages
 
-A page for each company that operated a service, which `docs/history-pages.md` plans under "Company pages". Their index is `/companies`. **No company page is live before the launch.** `src/lib/companies/` makes them, and what "Service pages" above rules holds here too.
+A page for each company that operated a service, which `docs/history-pages.md` plans under "Company pages". Their index is `/companies`. `src/lib/companies/` makes them, and what "Service pages" above rules holds here too.
 
 - **A service is on the page of the company that operated it,** the first `operators` entry of its record: `operatorOf()` in `src/lib/rail/records.ts`. A company gets a page when its record in `data/rail/companies/` has a `page`, and the build stops at a service whose company has none.
 - **A company's page lists its own services only.** One it took over has a page of its own, and each links to the other by the record's `successor`.
@@ -213,7 +213,7 @@ A page for each company that operated a service, which `docs/history-pages.md` p
 
 ## Trace pages
 
-A page for each trace of `data/rail/traces/`: something the trams or trains left that is still out in the world. Their index is `/traces`. **No trace page is live before the launch.** `src/lib/traces/` makes them, and what "Service pages" above rules holds here too. `data/CLAUDE.md` says what a trace is, under "Traces".
+A page for each trace of `data/rail/traces/`: something the trams or trains left that is still out in the world. Their index is `/traces`. `src/lib/traces/` makes them, and what "Service pages" above rules holds here too. `data/CLAUDE.md` says what a trace is, under "Traces".
 
 - **A trace's page links to its town and its services, and their pages do not link back.** The owner settled this on 28 December 2026. Never list traces on a town's page.
 - **A rejected trace has no page.** A record whose `status` is `rejected` is kept for what was read and why it failed, and `tracePages()` leaves it out.
@@ -234,7 +234,7 @@ A service's page shows the old photographs taken where it ran, a town's those ta
 
 ## Street lookup
 
-"Were there trams near you?", which `docs/history-pages.md` plans under "Street lookup". It is `/near`, made by `src/lib/lookup/`. **It is not live before the launch.**
+"Were there trams near you?", which `docs/history-pages.md` plans under "Street lookup". It is `/near`, made by `src/lib/lookup/`.
 
 - **The answer is worked out in the browser.** Never send an address to a geocoding service or to code on a server. The answer's own link does hold what was asked, so opening one sends it to the site's host as a page address.
 - **The page makes no promise of privacy,** such as "What you type stays on your device": none could check it.
@@ -282,7 +282,7 @@ A service's page shows the old photographs taken where it ran, a town's those ta
 - **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
 - **A page that should not be listed** does not use `PageHead`: it writes its `<title>` and `<meta name="robots" content="noindex" />` itself, as the 404 page does, and its path goes in `UNLISTED` in `src/routes/sitemap.xml/+server.ts`.
 - **A page whose address is filled in from data,** in a folder named like `[slug]`, stops the build at the sitemap until its real addresses are given in `FILLED` there.
-- **Not done:** the site is not registered with Bing Webmaster Tools. That is the owner's to do, and proving ownership takes a DNS record in `infra/`, as Google Search Console's did. The development pages are not marked `noindex`: no build publishes them.
+- **Not done:** the site is not registered with Bing Webmaster Tools. That is the owner's to do: importing the site from Google Search Console needs no DNS record. The development pages are not marked `noindex`: no build publishes them.
 
 ## Publishing
 
