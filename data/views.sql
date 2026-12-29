@@ -165,7 +165,10 @@ select
     record->>'$.where' as place, (record->>'$.point[0]')::double as longitude,
     (record->>'$.point[1]')::double as latitude, coalesce(record->>'$.services[*]', []) as services,
     record->>'$.hearsay' as hearsay, coalesce(record->>'$.basis.claims[*]', []) as claims,
-    record->>'$.basis.reasoning' as reasoning, record->>'$.page.slug' as slug, record->>'$.page.title' as title
+    coalesce(record->>'$.basis.against[*]', []) as against, record->>'$.basis.reasoning' as reasoning,
+    coalesce((record->>'$.basis.inferred')::boolean, false) as is_inferred,
+    record->>'$.page.slug' as slug, record->>'$.page.title' as title, record->>'$.page.summary' as summary,
+    coalesce(record->>'$.page.text[*]', []) as story, record->>'$.page.photo' as photo
 from raw.traces;
 
 -- The tracks a stub stands for.
