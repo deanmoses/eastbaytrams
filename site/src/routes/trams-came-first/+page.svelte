@@ -129,7 +129,7 @@ under "Trams and land".
     </section>
 
     <section>
-        <h2>It&rsquo;s still a tram town</h2>
+        <h2>It&rsquo;s still tram territory</h2>
         <p>
             By 1912, more than 50,000 house lots had been laid out near Oakland&rsquo;s tram lines. The shops of
             Rockridge, Grand Lake and Piedmont Avenue grew up along the tracks. In the Berkeley hills, you can still
