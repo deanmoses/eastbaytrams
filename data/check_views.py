@@ -28,6 +28,7 @@ FOLDERS = {
     "source": "data/evidence/sources",
     "company": "data/rail/companies",
     "service": "data/rail/services",
+    "town": "data/rail/towns",
     "track": "data/rail/tracks",
     "trace": "data/rail/traces",
 }
@@ -136,6 +137,7 @@ def against_records() -> list[str]:
         "select count(*) from sources": len(list(HERE.glob("evidence/sources/*.json"))),
         "select count(*) from companies": len(list(HERE.glob("rail/companies/*.json"))),
         "select count(*) from services": len(list(HERE.glob("rail/services/*.json"))),
+        "select count(*) from towns": len(list(HERE.glob("rail/towns/*.json"))),
         "select count(*) from tracks": len(tracks),
         "select count(*) from traces": len(list(HERE.glob("rail/traces/*.json"))),
         # Every claim a record names is there, and a date has at least one end that can be compared.

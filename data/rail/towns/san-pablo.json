@@ -1,0 +1,31 @@
+{
+    "id": "san-pablo",
+    "name": "San Pablo",
+    "type": "city",
+    "page": {
+        "slug": "san-pablo",
+        "first": {
+            "date": "1906-02",
+            "what": "The East Shore and Suburban Railway opened a line to San Pablo, north from Macdonald Avenue on 23rd Street and east on Market Avenue to Church Lane.",
+            "source": {
+                "title": "El Cerrito Historical Society, East Shore and Suburban Railway chronology",
+                "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+            }
+        },
+        "last": {
+            "date": "1932-08-01",
+            "what": "The line to San Pablo by 23rd Street closed.",
+            "source": {
+                "title": "El Cerrito Historical Society, East Shore and Suburban Railway chronology",
+                "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+            }
+        },
+        "history": ["The East Shore and Suburban Railway ran trams in Richmond, San Pablo and El Cerrito."],
+        "sources": [
+            {
+                "title": "Wikipedia, East Shore and Suburban Railway",
+                "url": "https://en.wikipedia.org/wiki/East_Shore_and_Suburban_Railway"
+            }
+        ]
+    }
+}

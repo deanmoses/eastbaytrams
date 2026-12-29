@@ -9,43 +9,29 @@ import { formerNames, inWords, spelledOut } from '../words.ts';
 import { frameOf, labelsOf, lengthOf } from '../map/measure.ts';
 import type { Told } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
-import type {
-    Cited,
-    CityContents,
-    CityDate,
-    CityEvent,
-    CityPage,
-    TramHere,
-    StreetHere,
-    Town,
-    TrainHere,
-} from './types.ts';
+import type { Cited, Limits, CityEvent, CityPage, TramHere, StreetHere, Town, TrainHere } from './types.ts';
 
-const PLAIN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/v;
-
-/** Fails when the files disagree about which cities there are, or two pages share an address. */
-function checked(contents: CityContents, towns: Town[], services: ServicePage[]): void {
-    const names = contents.cities.map((city) => city.name);
-    const limits = towns.map((town) => town.name);
-    if (names.join(', ') !== limits.join(', '))
+/** Fails when the files disagree about which towns there are, or two pages share an address. */
+function checked(towns: Town[], limits: Limits[], services: ServicePage[]): void {
+    const names = towns.map((town) => town.name);
+    const drawn = limits.map((town) => town.name);
+    if (names.toSorted().join(', ') !== drawn.toSorted().join(', '))
         throw new Error(
-            `data/cities.json and maps/network/data/towns.json do not hold the same cities in the same order: ` +
-                `${names.join(', ')} against ${limits.join(', ')}.`,
+            `data/rail/towns/ and maps/network/data/towns.json do not hold the same towns: ` +
+                `${names.toSorted().join(', ')} against ${drawn.toSorted().join(', ')}.`,
         );
-    const slugs = contents.cities.map((city) => city.slug);
+    const slugs = towns.flatMap((town) => town.page?.slug ?? []);
     const twice = slugs.find((slug, index) => slugs.indexOf(slug) !== index);
-    if (twice !== undefined) throw new Error(`data/cities.json gives two cities the address ${twice}.`);
-    const odd = slugs.find((slug) => !PLAIN.test(slug));
-    if (odd !== undefined) throw new Error(`data/cities.json has an address that is not plain: ${odd}.`);
+    if (twice !== undefined) throw new Error(`data/rail/towns/ gives two towns the address ${twice}.`);
     const stray = services.flatMap((page) => page.towns).find((town) => !names.includes(town));
     if (stray !== undefined)
-        throw new Error(`A service's page names the town ${stray}, which is no city of data/cities.json.`);
+        throw new Error(`A service's page names the town ${stray}, which is no town of data/rail/towns/.`);
 }
 
 const total = (inside: Stretch[]): number => Math.round(inside.reduce((sum, stretch) => sum + lengthOf(stretch), 0));
 
 /** The first or last tram, in words. */
-function eventOf(entry: CityDate | undefined): CityEvent | undefined {
+function eventOf(entry: NonNullable<Town['page']>['first']): CityEvent | undefined {
     if (entry === undefined) return undefined;
     return { date: entry.date, when: inWords(entry.date, entry.when), what: entry.what, source: entry.source };
 }
@@ -84,8 +70,8 @@ const spot = (point: readonly number[]): string => point.join(',');
  * street names, and `services` the service pages, which a city's page links to. It fails when the files disagree about which cities there are.
  */
 export function cityPages(
-    contents: CityContents,
     towns: Town[],
+    limits: Limits[],
     told: Told[],
     network: Network,
     names: OldNames,
@@ -93,7 +79,11 @@ export function cityPages(
     services: ServicePage[],
     sources: Sources,
 ): CityPage[] {
-    checked(contents, towns, services);
+    checked(towns, limits, services);
+    const ordered = limits.flatMap((drawn) => {
+        const town = towns.find((one) => one.name === drawn.name);
+        return town?.page === undefined ? [] : [{ name: town.name, page: town.page }];
+    });
     const stretches = network.features.filter((feature) => isStretch(feature));
     // Which cities have a line that ends at each point. A line is cut at a city limit, so two cities share the point
     // where a line runs from one into the other.
@@ -112,10 +102,8 @@ export function cityPages(
     );
     const firstOf = (stretch: Stretch): string | undefined =>
         stretch.properties.services.flatMap((use) => opened.get(use.id) ?? []).toSorted()[0];
-    const slugOf = new Map(contents.cities.map((city) => [city.name, city.slug]));
-
-    return contents.cities.map((city): CityPage => {
-        const inside = stretches.filter((stretch) => stretch.properties.town === city.name);
+    return ordered.map(({ name, page: city }): CityPage => {
+        const inside = stretches.filter((stretch) => stretch.properties.town === name);
         const ids = (stretch: Stretch): string[] => [...new Set(stretch.properties.services.map((use) => use.id))];
         // A train line's page is linked from the trains, below.
         const here = services.flatMap((page): TramHere[] => {
@@ -193,23 +181,23 @@ export function cityPages(
                 .map(([, source]) => ({ title: `${source.title}, ${source.creator}`, url: source.url })),
         ];
         return {
-            name: city.name,
+            name,
             slug: city.slug,
-            heading: `The trams of ${city.name}`,
+            heading: `The trams of ${name}`,
             first: eventOf(city.first),
             last: eventOf(city.last),
             history: city.history ?? [],
             trams: [...here.filter((tram) => tram.numbered), ...here.filter((tram) => !tram.numbered), ...unpaged],
             trains,
-            streets: streetsOf(city.name, inside, names, firstOf),
+            streets: streetsOf(name, inside, names, firstOf),
             metres: {
                 tram: total(inside.filter((stretch) => stretch.properties.kinds.includes('tram'))),
                 train: total(inside.filter((stretch) => stretch.properties.kinds.some((kind) => kind !== 'tram'))),
             },
-            neighbors: contents.cities
-                .filter((other) => other.name !== city.name && met.has(other.name))
-                .map((other) => ({ name: other.name, slug: slugOf.get(other.name) ?? other.slug })),
-            lit: { towns: [city.name] },
+            neighbors: ordered
+                .filter((other) => other.name !== name && met.has(other.name))
+                .map((other) => ({ name: other.name, slug: other.page.slug })),
+            lit: { towns: [name] },
             frame,
             labels: frame === undefined ? [] : labelsOf(inside, stretches, frame),
             // A source cited twice is listed once.

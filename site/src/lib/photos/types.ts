@@ -12,7 +12,7 @@ export interface PhotoEntry {
     date: string;
     when?: string;
     rights: { reason: string; license?: string; 'license url'?: string; credit?: string };
-    /** Where it was taken, with the city by its name in data/cities.json, where that is known. */
+    /** Where it was taken, with the city by its `name` in data/rail/towns/, where that is known. */
     place?: { where: string; town?: string };
     /** The services that ran at the place, by their ids. */
     services?: string[];

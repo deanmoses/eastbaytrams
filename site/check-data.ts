@@ -1,7 +1,7 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
 // when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
 // a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a trace's town and services exist, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a trace's town and services exist, that every town a track, a photograph or the built map names is a record, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -24,6 +24,7 @@ const FOLDERS = {
     'rail/companies': 'company.schema.json',
     'rail/tracks': 'track.schema.json',
     'rail/services': 'service.schema.json',
+    'rail/towns': 'town.schema.json',
     'rail/traces': 'trace.schema.json',
 } as const;
 
@@ -210,15 +211,48 @@ for (const [id, service] of services) {
     if (taken !== undefined) problems.push(`service ${id}: its page's slug is service ${taken}'s too`);
     slugs.set(slug, id);
 }
-// A trace is in a city that has a page, names services that are there, and shares its page's address with no other.
-const cityFile = read(path.join(DATA, 'cities.json'));
-const cityNames = new Set(
-    records(isRecord(cityFile) ? cityFile['cities'] : undefined).map((city) => String(city['name'])),
-);
+// The towns are those whose limits the map is cut by, each once, and no two pages share an address. A town named by
+// a track, a trace, a photograph or the built map is one of them, and a town's photograph is in data/photos.json.
+const places = loaded.get('rail/towns') ?? new Map<string, Json>();
+const townNames = new Set<string>();
+const townSlugs = new Set<unknown>();
+const wholePhotos = read(path.join(DATA, 'photos.json'));
+const photos = records(isRecord(wholePhotos) ? wholePhotos['photos'] : undefined);
+const photoIds = new Set(photos.map((photo) => photo['id']));
+for (const [id, town] of places) {
+    const name = String(town['name']);
+    const page = isRecord(town['page']) ? town['page'] : {};
+    const { photo, slug } = page;
+    if (townNames.has(name)) problems.push(`town ${id}: another town has its name, ${name}`);
+    if (townSlugs.has(slug)) problems.push(`town ${id}: its page's slug is another town's too`);
+    townNames.add(name);
+    if (slug !== undefined) townSlugs.add(slug);
+    if (typeof photo === 'string' && !photoIds.has(photo)) {
+        problems.push(`town ${id}: no photograph ${photo} in data/photos.json`);
+    }
+}
+const TOWNS = 'maps/network/data/towns.json';
+const limits = records(read(path.join(DATA, '..', TOWNS))).map((town) => String(town['name']));
+for (const name of limits) {
+    if (!townNames.has(name)) problems.push(`${TOWNS}: ${name} has no record in data/rail/towns/`);
+}
+for (const [id, town] of places) {
+    if (!limits.includes(String(town['name']))) problems.push(`town ${id}: ${TOWNS} has no ${String(town['name'])}`);
+}
+const noTown = (town: unknown): town is string => typeof town === 'string' && !townNames.has(town);
+for (const [id, track] of tracks) {
+    if (noTown(track['town'])) problems.push(`track ${id}: no town named ${track['town']} in data/rail/towns/`);
+}
+for (const photo of photos) {
+    const town = isRecord(photo['place']) ? photo['place']['town'] : undefined;
+    if (noTown(town))
+        problems.push(`data/photos.json: ${String(photo['id'])} is in ${town}, no town of data/rail/towns/`);
+}
+// A trace is in a town that has a record, names services that are there, and shares its page's address with no other.
 const traceSlugs = new Map<string, string>();
 for (const [id, trace] of traces) {
-    if (!cityNames.has(String(trace['town']))) {
-        problems.push(`trace ${id}: its town ${String(trace['town'])} is no city of data/cities.json`);
+    if (!townNames.has(String(trace['town']))) {
+        problems.push(`trace ${id}: its town ${String(trace['town'])} is no town of data/rail/towns/`);
     }
     for (const service of strings(trace['services'])) {
         if (!services.has(service)) problems.push(`trace ${id}: no service ${service} in data/rail/services/`);
@@ -310,6 +344,7 @@ const map = read(path.join(DATA, '..', MAP));
 if (fitsMap(map) !== true) {
     problems.push(...(fitsMap.errors ?? []).map((error) => `${MAP}: ${error.instancePath} ${error.message ?? ''}`));
 }
+const strays = new Set<string>();
 const named = { track: new Set<string>(), service: new Set<string>(), claim: new Set<string>() };
 for (const feature of records(isRecord(map) ? map['features'] : undefined)) {
     const properties = isRecord(feature['properties']) ? feature['properties'] : {};
@@ -321,7 +356,9 @@ for (const feature of records(isRecord(map) ? map['features'] : undefined)) {
     for (const id of strings(properties['tracks'])) named.track.add(id);
     for (const id of strings(properties['services'])) named.service.add(id);
     for (const claim of held(properties, 'claims').flatMap((list) => strings(list))) named.claim.add(claim);
+    if (noTown(properties['town'])) strays.add(properties['town']);
 }
+for (const town of strays) problems.push(`${MAP}: no town named ${town} in data/rail/towns/`);
 for (const [kind, all, folder] of [
     ['track', tracks, 'rail/tracks'],
     ['service', services, 'rail/services'],

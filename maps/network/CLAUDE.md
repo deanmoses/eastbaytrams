@@ -15,7 +15,7 @@ This folder draws nothing. The website's map component, `site/src/lib/map/Networ
 - `labels.json`, `labels-1916.json` — a framing of each layer for the website's map, the routes of 1932 and the track of about 1916: the `frame` of the world it shows, its `width`, the lettering and the title plate. Written by hand. `site/src/lib/map/types.ts` has their shape, as `Picture`.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `suspects-accepted.json` — the shape faults in `data/network.geojson` that are known and let stand, each with a reason. Written by hand. "Shape faults" below.
-- `data/streets.json`, `data/water.json`, `data/towns.json` — built by `fetch.py`: the streets the lines are traced along, the water, and today's limits of the 11 cities the network ran in, from the Census Bureau's file of places. `TOWNS` in `fetch.py` lists the cities. Never edit them by hand.
+- `data/streets.json`, `data/water.json`, `data/towns.json` — built by `fetch.py`: the streets the lines are traced along, the water, and today's limits of each town that has a record in `data/rail/towns/`, from the Census Bureau's file of places, north to south by the middle of each. Never edit them by hand.
 - `build.py` — traces every service of `data/rail/` along the streets and writes the geometry file. Standard library only. "The build" below.
 - `data/network.geojson` — the geometry file, built by `build.py`. Never edit it by hand. `data/schemas/network-map.schema.json` gives its shape, and the website's map, street lookup and pages and `maps/buses/` read it, so its shape is a contract: change the schema first, with care.
 

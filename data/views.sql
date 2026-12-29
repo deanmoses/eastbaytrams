@@ -21,6 +21,8 @@
 --   select id, town, sources, hearsay from traces where hearsay is not null or sources < 2
 -- Every service that rode a track:
 --   select distinct service from legs where track = 'ot-telegraph'
+-- Each town's first and last tram, and the tracks that name it:
+--   select name, type, first_tram.date, last_tram.date, (select count(*) from tracks where town = towns.name) from towns
 --
 -- There are three layers, and each reads only the one before it:
 --   raw       a row for each file, with the record as JSON. It names no field.
@@ -43,6 +45,8 @@ create view raw.companies as
 select filename, json as record from read_json_objects('data/rail/companies/*.json', filename = true);
 create view raw.services as
 select filename, json as record from read_json_objects('data/rail/services/*.json', filename = true);
+create view raw.towns as
+select filename, json as record from read_json_objects('data/rail/towns/*.json', filename = true);
 create view raw.tracks as
 select filename, json as record from read_json_objects('data/rail/tracks/*.json', filename = true);
 create view raw.traces as
@@ -96,6 +100,24 @@ select
     staging.moment(record->'$.when.from') as began, staging.moment(record->'$.when.to') as ended,
     record->>'$.successor.company' as successor
 from raw.companies;
+
+-- A town's first and last tram are its page's words for a date, each with the page's own source, not facts with a
+-- basis: `when` is `by`, `after` or `about` where the date is not outright. A town with no page has only the first three.
+create view staging.towns as
+select
+    record->>'$.id' as id, record->>'$.name' as name, record->>'$.type' as type,
+    record->>'$.page.slug' as slug, record->>'$.page.photo' as photo,
+    {date: record->>'$.page.first.date', "when": record->>'$.page.first.when', what: record->>'$.page.first.what',
+     source: record->>'$.page.first.source.title', url: record->>'$.page.first.source.url'} as first_tram,
+    {date: record->>'$.page.last.date', "when": record->>'$.page.last.when', what: record->>'$.page.last.what',
+     source: record->>'$.page.last.source.title', url: record->>'$.page.last.source.url'} as last_tram,
+    coalesce(record->>'$.page.history[*]', []) as history
+from raw.towns;
+
+-- What a town's history rests on, as its page lists it.
+create view staging.town_sources as
+select town, s->>'$.title' as title, s->>'$.url' as url
+from (select record->>'$.id' as town, unnest(record->'$.page.sources[*]') as s from raw.towns);
 
 create view staging.tracks as
 select
@@ -190,6 +212,8 @@ from (
 
 create view sources as from staging.sources;
 create view companies as from staging.companies;
+create view towns as from staging.towns;
+create view town_sources as from staging.town_sources;
 create view tracks as from staging.tracks;
 -- `sources` counts the works a trace's claims come from: one is a single source's word.
 create view traces as

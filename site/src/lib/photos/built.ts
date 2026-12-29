@@ -1,11 +1,10 @@
 // The old photographs, read once at build time from data/photos.json, with each page's lead from its service's record,
-// data/cities.json, its company's record or its trace's, and each service's kind, dates and companies from data/rail/.
+// its town's record, its company's record or its trace's, and each service's kind, dates and companies from data/rail/.
 // site/CLAUDE.md says more, under "Photographs".
-import towns from '#data/cities.json';
 import file from '#data/photos.json';
 import { photosAt, photosBy, photosIn, photosOf } from '#lib/photos/photos.ts';
 import type { Photo, Ran } from '#lib/photos/types.ts';
-import { records } from '#lib/rail/built.ts';
+import { records, towns } from '#lib/rail/built.ts';
 import { plain, spanOf } from '#lib/rail/records.ts';
 import type { Service } from '#lib/rail/records.ts';
 import type { CompanyPage } from '#lib/companies/types.ts';
@@ -72,7 +71,7 @@ export const photographsOf = (id: string): Photo[] =>
 
 /** The photographs taken in a city, by its name, the one that leads its page first. */
 export const photographsIn = (town: string): Photo[] =>
-    photosIn(file, town, towns.cities.find((city) => city.name === town)?.photo);
+    photosIn(file, town, towns.find((one) => one.name === town)?.page?.photo);
 
 /** The photographs that show a trace's place, by its id, the one that leads its page first. */
 export const photographsAt = (trace: string, lead: string | undefined): Photo[] => photosAt(file, trace, lead);

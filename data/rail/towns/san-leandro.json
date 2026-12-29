@@ -1,0 +1,39 @@
+{
+    "id": "san-leandro",
+    "name": "San Leandro",
+    "type": "city",
+    "page": {
+        "slug": "san-leandro",
+        "photo": "first-day-of-the-oakland-san-leandro",
+        "first": {
+            "date": "1892-05-07",
+            "what": "The Oakland, San Leandro and Haywards Electric Railway opened, from Hayward through San Leandro to East Oakland.",
+            "source": {
+                "title": "Erle C. Hanson, History of the Oakland, San Leandro and Haywards Electric Railway, The Western Railroader, May 1958",
+                "url": "https://archive.org/details/wr-1958-05"
+            }
+        },
+        "last": {
+            "date": "1936",
+            "what": "The line was cut back to Durant Avenue, on the Oakland side of the city line. Only one history gives this, and it gives no day.",
+            "source": {
+                "title": "Erle C. Hanson, History of the Oakland, San Leandro and Haywards Electric Railway, The Western Railroader, May 1958",
+                "url": "https://archive.org/details/wr-1958-05"
+            }
+        },
+        "history": [
+            "The electric line of 1892 from Oakland to Hayward ran through San Leandro, and stopped at the Estudillo Hotel.",
+            "Trams stopped running between San Leandro and Hayward on March 10, 1935, when buses began. For a time after that they still came from Oakland as far as Dutton Avenue."
+        ],
+        "sources": [
+            {
+                "title": "Hayward Area Historical Society, History of the Electric Railway",
+                "url": "https://www.haywardareahistory.org/history-of-the-electric-railway"
+            },
+            {
+                "title": "East Bay Labor Journal, March 8, 1935",
+                "url": "https://archive.org/details/csfst_000789"
+            }
+        ]
+    }
+}

@@ -1,5 +1,7 @@
-// The records under data/rail/ and the claims under data/evidence/claims/, read once at build time. Every page that
-// needs a service, a track or a company reads them here. A test reads them through read-records.ts.
+// The records under data/rail/ and the claims under data/evidence/claims/, read once at build time.
+// Every page that needs a service, a track, a company or a town reads them here. A test reads them through
+// read-records.ts.
+import type { Town } from '#lib/cities/types.ts';
 import type { Company, Records, Service, Track } from '#lib/rail/records.ts';
 import type { Claim } from '#lib/rail/told.ts';
 
@@ -21,6 +23,14 @@ export const records: Records = {
     tracks: Object.values(tracks),
     companies: Object.values(companies),
 };
+
+const places: Record<string, Town> = import.meta.glob('#data/rail/towns/*.json', {
+    eager: true,
+    import: 'default',
+});
+
+/** Every town's record, in no order: maps/network/data/towns.json holds the order, north to south. */
+export const towns: Town[] = Object.values(places);
 
 const said: Record<string, Claim> = import.meta.glob('#data/evidence/claims/**/*.json', {
     eager: true,

@@ -137,7 +137,12 @@ export function photosIn(file: PhotoFile, town: string, lead?: string): Photo[] 
     const here = copied(file)
         .filter((entry) => entry.place?.town === town)
         .toSorted(oldestFirst);
-    return led(here, lead, `data/cities.json gives ${town}`, 'it must have a copy and be taken in the city');
+    return led(
+        here,
+        lead,
+        `Its record in data/rail/towns/ gives ${town}`,
+        'it must have a copy and be taken in the city',
+    );
 }
 
 /**

@@ -2,8 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { readRecords } from '../rail/read-records.ts';
-import type { CityContents } from '../cities/types.ts';
+import { readRecords, readTowns } from '../rail/read-records.ts';
 import { PHOTO_HOST, photosBy, photosIn, photosOf } from './photos.ts';
 import type { Fleet, PhotoEntry, PhotoFile, Ran } from './types.ts';
 
@@ -11,7 +10,7 @@ const repo = new URL('../../../../', import.meta.url);
 const read = (name: string): unknown => JSON.parse(readFileSync(new URL(name, repo), 'utf8'));
 const file = read('data/photos.json') as PhotoFile;
 const { services } = readRecords();
-const cities = read('data/cities.json') as CityContents;
+const cities = readTowns();
 const records = readRecords();
 
 /** A tram service of the Key System and the company it grew out of, which ran for as long as is asked. */
@@ -179,10 +178,10 @@ test("a company shows the photographs that name it, less those of another's cars
     assert.throws(() => photosBy(made, fleet, 'a-tram'));
 });
 
-test('every lead picked in data/cities.json and in a company\u{2019}s record is a photograph of that page', () => {
-    const picked = cities.cities.filter((city) => city.photo !== undefined);
+test('every lead picked in a city\u{2019}s record and in a company\u{2019}s record is a photograph of that page', () => {
+    const picked = cities.filter((city) => city.page?.photo !== undefined);
     assert.ok(picked.length > 0);
-    for (const city of picked) assert.equal(photosIn(file, city.name, city.photo)[0]?.id, city.photo);
+    for (const city of picked) assert.equal(photosIn(file, city.name, city.page?.photo)[0]?.id, city.page?.photo);
     for (const company of records.companies) {
         if (company.page?.photo === undefined) continue;
         // The tag and the cars' company: the page's own check, with the company's dates and kinds, runs in the build.

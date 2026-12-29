@@ -1,0 +1,108 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "town.schema.json",
+    "title": "Town",
+    "description": "A town the old network ran in, as it stands today: a city, or a place that belongs to no city. Every town the Census Bureau's file of places gives limits for and that holds track has one record, and maps/network/fetch.py fetches the limits of each from that file, into maps/network/data/towns.json. The services that ran in a town, its streets and its length of track are worked out from the built map, and are not repeated here.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+            "description": "The town's name, as the Census Bureau's file of places has it: `San Pablo`. A track, a remnant, a photograph and the built map name a town by it.",
+            "type": "string",
+            "minLength": 1
+        },
+        "type": {
+            "description": "`city` for an incorporated city, whose limits are its legal ones. `unincorporated` for a place with no government of its own, as Kensington: its limits are the area the Census Bureau draws for its counts, and no law fixes them.",
+            "enum": ["city", "unincorporated"]
+        },
+        "page": {
+            "description": "What the website's page about the town says that no build can work out: copy, with no basis. Only a city has one.",
+            "type": "object",
+            "properties": {
+                "slug": {
+                    "description": "The page's address: the name in lower case with hyphens, as `san-pablo`. Once the page is live it does not change without a redirect.",
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "photo": {
+                    "description": "The photograph that leads the page, by its id in data/photos.json, picked by hand. It has to be one whose `place.town` is this town and that has an `image`, or the site's build stops. Left out where the town has no photograph.",
+                    "$ref": "common.schema.json#/$defs/id"
+                },
+                "first": {
+                    "$ref": "#/$defs/day"
+                },
+                "last": {
+                    "$ref": "#/$defs/day"
+                },
+                "history": {
+                    "description": "The town's story, a paragraph to an entry. Left out where there is nothing sourced to say.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "sources": {
+                    "description": "What the history rests on, as the page lists it.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/cited"
+                    }
+                }
+            },
+            "required": ["slug"],
+            "additionalProperties": false
+        }
+    },
+    "required": ["id", "name", "type"],
+    "additionalProperties": false,
+    "$defs": {
+        "day": {
+            "title": "TownDay",
+            "description": "The first or the last day a tram ran in the town, as `first` or `last`. Left out where no source gives one. No build can work it out: a track's dates are for parts of it told in words, and Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram. A train of the Key Route or the Southern Pacific is not a tram: its dates go in `history`.",
+            "type": "object",
+            "properties": {
+                "date": {
+                    "description": "A year, a year and month, or a day: `1892`, `1892-05`, `1892-05-07`.",
+                    "type": "string",
+                    "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+                },
+                "when": {
+                    "description": "How to read the date where the source does not give it outright.",
+                    "enum": ["by", "after", "about"]
+                },
+                "what": {
+                    "description": "What happened that day, in a sentence for a visitor.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "source": {
+                    "$ref": "#/$defs/cited"
+                }
+            },
+            "required": ["date", "what", "source"],
+            "additionalProperties": false
+        },
+        "cited": {
+            "title": "Cited",
+            "description": "A work the page cites, as the page lists it.",
+            "type": "object",
+            "properties": {
+                "title": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "url": {
+                    "type": "string",
+                    "pattern": "^https?://"
+                }
+            },
+            "required": ["title", "url"],
+            "additionalProperties": false
+        }
+    }
+}

@@ -1,4 +1,4 @@
-// A city's page. Every city of data/cities.json has one. site/CLAUDE.md says more, under "City pages".
+// A city's page. Every town of data/rail/towns/ with a `page` has one. site/CLAUDE.md says more, under "City pages".
 import { error } from '@sveltejs/kit';
 import { pages } from '#lib/cities/built.ts';
 import { photographsIn } from '#lib/photos/built.ts';

@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { cityPages } from '../cities/cities.ts';
-import type { CityContents, Town } from '../cities/types.ts';
+import type { Limits } from '../cities/types.ts';
 import { isStretch, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
-import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
+import { readClaims, readMap, readRecords, readTowns } from '../rail/read-records.ts';
 import { kindOf, operatorOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { servicePages } from '../services/services.ts';
@@ -25,8 +25,8 @@ const sources = readSources();
 const told = toldOf(records, file, readClaims());
 const services = servicePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
 const cities = cityPages(
-    read('data/cities.json') as CityContents,
-    read('maps/network/data/towns.json') as Town[],
+    readTowns(),
+    read('maps/network/data/towns.json') as Limits[],
     told,
     network,
     names,
@@ -192,7 +192,7 @@ test('the companies come out as the records have them', () => {
     // Its cities are those its own services are drawn in, north to south.
     assert.deepEqual(
         richmond.cities.map((city) => city.name),
-        ['Richmond', 'San Pablo', 'El Cerrito'],
+        ['San Pablo', 'Richmond', 'El Cerrito'],
     );
     // Its first service, on Macdonald Avenue, is a stub of its own on the rails the Key System's route 1 later ran
     // on, so the avenue is lit on this company's map though route 1 is not its service.

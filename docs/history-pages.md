@@ -70,7 +70,7 @@ A page for each city, which answers "were there trams in Berkeley?" and "what ha
 - **What a page holds,** in order: the heading and the answer, with the first and last tram where sourced, how many tram lines ran there and the miles of street that carried rails; the map with the city framed and its lines lit up in the whole network; the routes that ran there, each linked to its page, and the train lines; the streets that carried rails in the city, with their old names; what is left to see; the neighboring cities; the pitch for the whole network; and the sources.
 - **A section shows only when its data exists,** as on a service page. A city with thin research gets its page with the sections it has, and the gaps fill as research lands.
 - **It shows more than the routes of 1932.** The map and the lists take both layers of the geometry file: the 23 routes of 1932 and the track of about 1916, with the Key Route and Southern Pacific trains. The routes alone would leave San Pablo with no line, Richmond with route 1 only and Alameda without its red trains.
-- **A city's first and last tram are written by hand,** each with its source, in the cities file. They cannot be worked out: a line's dates belong to parts of it told in words, not to stretches of the geometry. Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram.
+- **A city's first and last tram are written by hand,** each with its source, in the town's record. They cannot be worked out: a line's dates belong to parts of it told in words, not to stretches of the geometry. Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram.
 - **It is made the way a service page is.** A cities file in `data/`, written by hand, holds each city's address, name, dates and prose. A module in `site/src/lib/`, beside the services' one and with a test of its own, joins it to the built files. The pages start under `site/src/routes/dev/`, since no map is approved for the live site.
 - **Service pages link to it.** Each town a service page names becomes a link to that city's page, and the city's page links to each of its services.
 - **What is left to see comes from the traces database,** a file in `data/` in which each trace names its town. It starts with what `docs/research/tram-towns.md` holds. City pages read it first and the traces pages later.
@@ -78,9 +78,9 @@ A page for each city, which answers "were there trams in Berkeley?" and "what ha
 It needs these, in order:
 
 1. **City limits in the map data.** `maps/network/fetch.py` fetches today's limits from the Census, and `maps/network/build.py` cuts each line of the geometry file where it crosses a limit and writes on it the town it lies in. Done. That gives a page its frame, lines, streets and length of track.
-2. **The cities file and the traces file,** `data/cities.json` and `data/rail/traces/`, with their description in `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`. Done.
+2. **The towns' records and the traces' records,** `data/rail/towns/` and `data/rail/traces/`, with their description in their schemas and `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`. Done.
 3. **The join, its test and the development pages:** an index of the cities and a page for each, and the links from the service pages. Done: `site/CLAUDE.md` describes them, under "City pages".
-4. **Research for each city:** its first and last tram, and anything for San Pablo and San Leandro, which have nothing to see yet. Done for the dates: every city has both, in `data/cities.json`, and `docs/research/tram-towns.md` says what each rests on and where it is weak. Nothing to see was found in San Pablo or San Leandro.
+4. **Research for each city:** its first and last tram, and anything for San Pablo and San Leandro, which have nothing to see yet. Done for the dates: every city has both, in its record in `data/rail/towns/`, and `docs/research/tram-towns.md` says what each rests on and where it is weak. Nothing to see was found in San Pablo or San Leandro.
 
 ### Company pages
 

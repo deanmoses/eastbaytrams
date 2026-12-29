@@ -1,10 +1,13 @@
 // The shapes of the files a city page is made from, and of the page's facts once they are joined. data/CLAUDE.md and
 // maps/network/CLAUDE.md describe the files. Nothing checks these types against them but the build and
-// cities.test.ts, which read every one.
+// cities.test.ts, which read every one. A town's record is not among them: its type is made from
+// data/schemas/town.schema.json.
 import type { Frame, Kind, Label, Point, Selection } from '../map/types.ts';
 
-/** A city's limits of today: an entry of `maps/network/data/towns.json`. */
-export interface Town {
+export type { Town } from '../../built/schemas/town.d.ts';
+
+/** A town's limits of today: an entry of `maps/network/data/towns.json`. */
+export interface Limits {
     name: string;
     rings: Point[][];
 }
@@ -13,37 +16,6 @@ export interface Town {
 export interface Cited {
     title: string;
     url: string;
-}
-
-/** The first or the last day a tram ran in a city, as `data/cities.json` records it. */
-export interface CityDate {
-    /** A year, a year and month, or a day: `1892`, `1892-05`, `1892-05-07`. */
-    date: string;
-    when?: 'by' | 'after' | 'about';
-    /** What happened that day, in a sentence for a visitor. */
-    what: string;
-    source: Cited;
-}
-
-/** What the page says of a city that no build can work out: an entry of `data/cities.json`. */
-export interface CityContent {
-    /** The city's name, as `maps/network/data/towns.json` has it. */
-    name: string;
-    /** The page's address. */
-    slug: string;
-    /** The photograph that leads the page, by its id in data/photos.json, picked by hand. */
-    photo?: string;
-    first?: CityDate;
-    last?: CityDate;
-    /** The city's story, a paragraph to an entry. */
-    history?: string[];
-    /** What the story rests on. */
-    sources?: Cited[];
-}
-
-/** `data/cities.json`. */
-export interface CityContents {
-    cities: CityContent[];
 }
 
 /**

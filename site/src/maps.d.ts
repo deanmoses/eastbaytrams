@@ -39,16 +39,9 @@ declare module '#buses/overlaps.json' {
 }
 
 declare module '#maps/data/towns.json' {
-    import type { Town } from '#lib/cities/types.ts';
+    import type { Limits } from '#lib/cities/types.ts';
 
-    const value: Town[];
-    export default value;
-}
-
-declare module '#data/cities.json' {
-    import type { CityContents } from '#lib/cities/types.ts';
-
-    const value: CityContents;
+    const value: Limits[];
     export default value;
 }
 

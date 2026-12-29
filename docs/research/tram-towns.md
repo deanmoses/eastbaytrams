@@ -58,7 +58,7 @@ Town by town, north to south: each town's trams, the cars a museum keeps, and th
 
 ## First and last tram, city by city
 
-For the website's city pages, which take them from `data/cities.json`. A city is today's city limits. Each date is one already in `line-dates.md` or `line-dates-evidence.md`, which give the source for it, unless a source is named here. A tram here is any car on street rails: horse, cable or electric. The Key Route's and the Southern Pacific's trains are not counted.
+For the website's city pages, which take them from the towns' records in `data/rail/towns/`. A city is today's city limits. Each date is one already in `line-dates.md` or `line-dates-evidence.md`, which give the source for it, unless a source is named here. A tram here is any car on street rails: horse, cable or electric. The Key Route's and the Southern Pacific's trains are not counted.
 
 | City        | First                                                                                          | Last                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |

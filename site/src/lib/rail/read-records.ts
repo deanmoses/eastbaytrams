@@ -6,6 +6,7 @@ import path from 'node:path';
 import type { NetworkMap } from '../../built/schemas/network-map.d.ts';
 import type { Trace } from '../../built/schemas/trace.d.ts';
 import { DATA, validator } from '../../../data-schemas.ts';
+import type { Town } from '../cities/types.ts';
 import type { Company, Records, Service, Track } from './records.ts';
 import type { Claim } from './told.ts';
 
@@ -32,6 +33,11 @@ export function readRecords(): Records {
         tracks: folder<Track>('rail/tracks', 'track.schema.json'),
         companies: folder<Company>('rail/companies', 'company.schema.json'),
     };
+}
+
+/** Every town's record. */
+export function readTowns(): Town[] {
+    return folder<Town>('rail/towns', 'town.schema.json');
 }
 
 /** Every claim of data/evidence/claims/. */

@@ -11,7 +11,8 @@ small extracts in data/:
                 the Census files under several names is gathered under the one
                 name the records use, by the "also called" list of settings.json
   water.json    the outlines of the bay, the harbor and the lakes
-  towns.json    today's limits of each city the old network ran in
+  towns.json    today's limits of each town that has a record in data/rail/towns/,
+                north to south
 
 Run it after a record names a street that data/streets.json lacks, then run build.py. The
 downloads are kept in .cache/, which git ignores. Uses only the Python
@@ -19,6 +20,7 @@ standard library. TIGER/Line files are a work of the US government and are in
 the public domain.
 """
 
+import itertools
 import json
 import struct
 import urllib.request
@@ -38,20 +40,9 @@ URL = "https://www2.census.gov/geo/tiger/TIGER{year}/{kind}/tl_{year}_{county}_{
 BOX = (-122.47, 37.60, -122.03, 37.99)
 # Water smaller than this many square metres is left out.
 SMALLEST_WATER = 60_000
-# The cities the old network ran in, north to south. Each gets a page on the website.
-TOWNS = [
-    "Richmond",
-    "San Pablo",
-    "El Cerrito",
-    "Albany",
-    "Berkeley",
-    "Emeryville",
-    "Oakland",
-    "Piedmont",
-    "Alameda",
-    "San Leandro",
-    "Hayward",
-]
+# The Census Bureau's classes of place, by a town's `type` in its record: C1 is an incorporated place, and U1 and U2
+# are places it draws for its counts, which belong to no city.
+CLASSES = {"city": ("C1",), "unincorporated": ("U1", "U2")}
 # California, whose places the Census files as one layer.
 STATE = "06"
 # Water outlines are thinned until no point is more than this many degrees off. About 8 m.
@@ -149,6 +140,16 @@ def records(*parts):
     return [json.loads(path.read_text()) for path in sorted(RECORDS.joinpath(*parts).glob("*.json"))]
 
 
+def area(ring):
+    """The area a ring encloses, in square degrees, with a sign for the way it winds."""
+    return sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in itertools.pairwise(ring)) / 2
+
+
+def middle_latitude(ring):
+    """The latitude of the middle of the area a ring encloses."""
+    return sum((y1 + y2) * (x1 * y2 - x2 * y1) for (x1, y1), (x2, y2) in itertools.pairwise(ring)) / (6 * area(ring))
+
+
 def wanted_streets():
     """Every street the records name, as a dict from each name the Census uses for it to the name the records use.
 
@@ -217,22 +218,24 @@ def main():
     water.sort(key=lambda w: (w["name"], w["rings"]))
     (DATA / "water.json").write_text(json.dumps(water, separators=(",", ":")) + "\n")
 
-    # City limits. A city is several rings where it has islands or holes: Piedmont is a hole in Oakland.
-    towns = {}
+    # Town limits, of each town that has a record. A town is several rings where it has islands or holes: Piedmont
+    # is a hole in Oakland. A city and a place of no city can share a name, so the record's type picks the class.
+    wanted = {town["name"]: CLASSES[town["type"]] for town in records("rail", "towns")}
+    towns, middles = {}, {}
     stem = layer("PLACE", STATE, "place")
     for row, parts in zip(read_dbf(f"{stem}.dbf"), read_shp(f"{stem}.shp")):
-        # C1 is an incorporated place: a city, and not an unincorporated place of the same name.
-        if row["NAME"] in TOWNS and row["CLASSFP"] == "C1" and any(in_box(p) for p in parts):
+        if row["CLASSFP"] in wanted.get(row["NAME"], ()) and any(in_box(p) for p in parts):
             rings = [rounded(thin(p, THIN)) for p in parts]
             towns[row["NAME"]] = sorted(r for r in rings if len(r) >= 4)
-    for name in TOWNS:
-        if name not in towns:
-            print("no city named", repr(name))
-    found = [{"name": name, "rings": towns[name]} for name in TOWNS if name in towns]
+            middles[row["NAME"]] = middle_latitude(max(parts, key=lambda ring: abs(area(ring))))
+    for name in sorted(set(wanted) - set(towns)):
+        print("no town named", repr(name))
+    # North to south, by the middle of each town's largest ring. The website lists the towns in this order.
+    found = [{"name": name, "rings": towns[name]} for name in sorted(towns, key=lambda name: -middles[name])]
     (DATA / "towns.json").write_text(json.dumps(found, separators=(",", ":")) + "\n")
     print(
         f"{len(streets)} streets, {sum(len(v) for v in streets.values())} stretches, {len(water)} bodies of water, "
-        f"{len(found)} cities"
+        f"{len(found)} towns"
     )
 
 

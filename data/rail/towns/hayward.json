@@ -1,0 +1,34 @@
+{
+    "id": "hayward",
+    "name": "Hayward",
+    "type": "city",
+    "page": {
+        "slug": "hayward",
+        "photo": "decorated-cars-outside-the-oakes-hotel",
+        "first": {
+            "date": "1892-05-07",
+            "what": "The Oakland, San Leandro and Haywards Electric Railway opened.",
+            "source": {
+                "title": "Hayward Area Historical Society, History of the Electric Railway",
+                "url": "https://www.haywardareahistory.org/history-of-the-electric-railway"
+            }
+        },
+        "last": {
+            "date": "1935-03-10",
+            "what": "The last car left Hayward.",
+            "source": {
+                "title": "Hayward Area Historical Society, History of the Electric Railway",
+                "url": "https://www.haywardareahistory.org/history-of-the-electric-railway"
+            }
+        },
+        "history": [
+            "With its branch to San Lorenzo the line of 1892 was 20 miles long. The Hayward Area Historical Society says that made it the longest electric railroad in the country at the time."
+        ],
+        "sources": [
+            {
+                "title": "Hayward Area Historical Society, History of the Electric Railway",
+                "url": "https://www.haywardareahistory.org/history-of-the-electric-railway"
+            }
+        ]
+    }
+}

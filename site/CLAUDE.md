@@ -25,7 +25,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/lib/companies/` — the same for a company page. "Company pages" below.
 - `src/lib/traces/` — the same for a trace's page. "Trace pages" below.
 - `src/lib/photos/` — picks the old photographs a page shows. "Photographs" below.
-- `src/lib/rail/` — reads the records under `data/rail/` and the claims under `data/evidence/claims/`, for every page that needs a service, a track or a company. "The network map" and "Service pages" below.
+- `src/lib/rail/` — reads the records under `data/rail/` and the claims under `data/evidence/claims/`, for every page that needs a service, a track, a company or a town. "The network map" and "Service pages" below.
 - `src/lib/lookup/` — street lookup's code. "Street lookup" below.
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
 - `src/built/` — `colors.css` and the font files, made by `assets.ts`, below, and the types `schema-types.ts` makes. Git ignores it. Never edit it by hand.
@@ -187,7 +187,7 @@ A page for each trace of `data/rail/traces/`: something the trams or trains left
 
 A service's page shows the old photographs taken where it ran, a city's those taken in it, a company's those that name it, and a trace's those that name it. `data/photos.json` lists them, and `photos/CLAUDE.md` says where their files are kept: not in the repo, and not in the site's build. `src/lib/photos/` picks them and `src/lib/blocks/Photographs.svelte` shows them.
 
-- **One leads the page, picked by hand:** the `photo` of the `page` in a service's record, or of a company's record, or of a trace's record, or of the page's entry in `data/cities.json`. The build stops when it names one the page does not show. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
+- **One leads the page, picked by hand:** the `photo` of the `page` in a service's record, or of a company's record, or of a trace's record, or of a town's record. The build stops when it names one the page does not show. Pick one that shows a tram on a tram's page and a train on a train's, and nothing of the other kind where there is a choice. A reader cannot tell which car in a picture is the page's.
 - **A photograph under a license shows its credit and names the license,** which the license asks for.
 - **The pictures are plain `<img>` elements from `photos.eastbaytrams.org`,** the one exception to the rule that a picture is an `<enhanced:img>`. The content security policy in `vite.config.ts` names that host.
 - **A page writes `<Photographs photos={data.photos} />` and nothing round it.** The block is its own section and draws nothing where there are none.

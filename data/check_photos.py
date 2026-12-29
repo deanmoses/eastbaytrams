@@ -77,7 +77,7 @@ def faults() -> list[str]:
     """Everything wrong with the photographs, one line each."""
     photos = json.loads((HERE / "photos.json").read_text())["photos"]
     services = {path.stem for path in (RAIL / "services").glob("*.json")}
-    towns = {city["name"] for city in json.loads((HERE / "cities.json").read_text())["cities"]}
+    towns = {json.loads(path.read_text())["name"] for path in (RAIL / "towns").glob("*.json")}
     streets = {}
     for stretch in json.loads((HERE / "../maps/network/data/network.geojson").read_text())["features"]:
         about = stretch["properties"]
@@ -164,7 +164,7 @@ def faults() -> list[str]:
             if place.get("sure") not in ("corner", "street", "area"):
                 fault(f"its place is sure to `{place.get('sure')}`")
             if "town" in place and place["town"] not in towns:
-                fault(f"its town `{place['town']}` is not in cities.json")
+                fault(f"its town `{place['town']}` is no town of data/rail/towns/")
             if "point" in place:
                 east, north = place["point"]
                 if place.get("sure") != "corner":

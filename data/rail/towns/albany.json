@@ -1,0 +1,25 @@
+{
+    "id": "albany",
+    "name": "Albany",
+    "type": "city",
+    "page": {
+        "slug": "albany",
+        "first": {
+            "date": "1906",
+            "when": "by",
+            "what": "Trams from Oakland were running up San Pablo Avenue to the end of their track at the county line, Albany's northern edge. The day they first ran was not found.",
+            "source": {
+                "title": "El Cerrito Historical Society, County Line",
+                "url": "https://www.elcerritohistoricalsociety.org/countyline"
+            }
+        },
+        "last": {
+            "date": "1933-11",
+            "what": "Buses replaced the trams on San Pablo Avenue north of Ashby Avenue, all the way to Richmond.",
+            "source": {
+                "title": "Richmond Record-Herald, November 7, 1933",
+                "url": "https://archive.org/details/cric_006542"
+            }
+        }
+    }
+}

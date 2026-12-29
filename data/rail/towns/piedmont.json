@@ -1,0 +1,34 @@
+{
+    "id": "piedmont",
+    "name": "Piedmont",
+    "type": "city",
+    "page": {
+        "slug": "piedmont",
+        "photo": "early-piedmont-street-car-with-its-passengers-1887",
+        "first": {
+            "date": "1890-08",
+            "what": "The Piedmont Cable Company's cable cars began running up Oakland Avenue to Piedmont. Sources give August 1, 17 and 20.",
+            "source": {
+                "title": "Oakland LocalWiki, Piedmont Consolidated Cable Company",
+                "url": "https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company"
+            }
+        },
+        "last": {
+            "date": "1948-06",
+            "what": "Buses replaced the tram lines to Piedmont. They were announced for June 20, and other sources give later days that month.",
+            "source": {
+                "title": "The Western Railroader, June 1948",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8"
+            }
+        },
+        "history": [
+            "A city document says that Piedmont began as a streetcar suburb. Buses replaced its tram lines in June 1948."
+        ],
+        "sources": [
+            {
+                "title": "History of Piedmont, the Key System",
+                "url": "https://www.historyofpiedmont.com/keysystem"
+            }
+        ]
+    }
+}

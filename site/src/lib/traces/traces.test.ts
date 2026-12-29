@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import type { CityContents } from '../cities/types.ts';
+import type { Limits } from '../cities/types.ts';
 import { networkOf } from '../map/network.ts';
 import { photosAt } from '../photos/photos.ts';
 import type { PhotoFile } from '../photos/types.ts';
@@ -29,7 +29,7 @@ const services = servicePages(
     read('maps/buses/overlaps.json') as Overlaps,
     sources,
 );
-const towns = (read('data/cities.json') as CityContents).cities.map((city) => city.name);
+const towns = (read('maps/network/data/towns.json') as Limits[]).map((town) => town.name);
 const traces = readTraces();
 const pages = tracePages(traces, claims, sources, services, towns);
 const page = (id: string) => {
