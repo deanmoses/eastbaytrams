@@ -123,7 +123,7 @@ under "Trams and land".
             car line&rdquo; from downtown Oakland. Fifty-four sold on the first day.
         </p>
         <p>
-            Not everyone was welcome. The same company&rsquo;s ads promised that Black and Asian families would be kept
+            Not everyone was welcome. The ads for Rock Ridge Park promised that Black and Asian families would be kept
             out. The trams we want are for everyone.
         </p>
     </section>
