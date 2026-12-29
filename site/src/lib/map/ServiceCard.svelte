@@ -13,18 +13,21 @@ on one too narrow to hold it, the card goes under the map.
         card: Card;
         /** The corner of the map it lies in. */
         corner: Corner;
-        /** Whether a screen reader reads a new card out. */
-        live?: 'off' | 'polite';
         /** The card's height on the page, in px, for the map to find it a corner by. */
         tall?: number;
         /** Given, the card has a button that puts it away. */
         onclose?: (() => void) | undefined;
     }
 
-    let { card, corner, live = 'polite', onclose, tall = $bindable(0) }: Props = $props();
+    let { card, corner, onclose, tall = $bindable(0) }: Props = $props();
 </script>
 
-<div class={['card', { closes: onclose !== undefined }]} data-corner={corner} aria-live={live} bind:offsetHeight={tall}>
+<div
+    class={['card', { closes: onclose !== undefined }]}
+    data-corner={corner}
+    aria-live="polite"
+    bind:offsetHeight={tall}
+>
     <h3><a href={card.href}>{card.heading}</a></h3>
     {#if card.years !== undefined}
         <p class="years">{card.years}</p>

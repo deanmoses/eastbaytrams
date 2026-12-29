@@ -68,21 +68,17 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
          * highlighted under the pointer or when a keyboard reaches it.
          */
         links?: MapLink[];
-        /** Told which linked service the pointer or the keyboard is on, and told nothing when it leaves. */
-        onpoint?: (link: MapLink | undefined) => void;
         /**
          * Told which linked service was clicked. With this given a plain click no longer follows the link: the page
          * does something of its own, such as showing the service's card. Without scripts the link still leads.
          */
         onpick?: (link: MapLink) => void;
-        /**
-         * The id of one service to show alone: every line is drawn faint, and this one at full
-         * strength over them, drawn in from one end where the reader allows motion.
-         */
-        solo?: string | undefined;
         /** The lit lines are the page's subject, as one service on its own page: they are drawn heavier. */
         strong?: boolean;
-        /** The id of a linked service the reader has picked: it keeps its highlight and is drawn in at full strength. */
+        /**
+         * The id of a linked service the reader has picked: it keeps its highlight and is drawn at full strength, drawn
+         * in from one end where the reader allows motion.
+         */
         picked?: string | undefined;
         /** Places to ring, for a page that points something out. */
 
@@ -110,9 +106,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         marks = [],
         base,
         links = [],
-        onpoint,
         onpick,
-        solo,
         strong = false,
         picked,
         plate,
@@ -128,13 +122,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const round = (value: number): number => Math.round(value * 10) / 10;
     const drawn = $derived(drawing(network, view, show, lit));
     const casing = $derived(drawn.lines.map((line) => line.d).join(''));
-    // With one line shown alone, every line is faint.
-    const faint = $derived(drawn.lines.filter((line) => solo !== undefined || !line.lit));
-    const bright = $derived(drawn.lines.filter((line) => solo === undefined && line.lit));
-    const alone = $derived(drawn.ways.find((way) => way.id === solo));
-    // A picked service is drawn in as one shown alone is, on a band, under the lines at full strength: the page's own
-    // lines stay whole where the two share a street.
-    const chosen = $derived(solo === undefined ? drawn.ways.find((way) => way.id === picked) : undefined);
+    const faint = $derived(drawn.lines.filter((line) => !line.lit));
+    const bright = $derived(drawn.lines.filter((line) => line.lit));
+    // A picked service is drawn in on a band, under the lines at full strength: the page's own lines stay whole where
+    // the two share a street.
+    const chosen = $derived(drawn.ways.find((way) => way.id === picked));
     const linked = $derived(
         links.flatMap((link) => {
             const way = drawn.ways.find((candidate) => candidate.id === link.id);
@@ -142,9 +134,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         }),
     );
     // A dot is faint with the line it ends.
-    const dots = $derived(
-        drawn.dots.map((dot) => ({ lit: solo === undefined && dot.lit, at: dot.at.map((value) => round(value)) })),
-    );
+    const dots = $derived(drawn.dots.map((dot) => ({ lit: dot.lit, at: dot.at.map((value) => round(value)) })));
     const rings = $derived(marks.map((mark) => view.xy(mark).map((value) => round(value))));
     const sea = $derived(waterPath(water, view));
 
@@ -187,8 +177,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         };
     }
 
-    // The lines at full strength, as spots along them. With one line shown alone every line is faint.
-    const litSpots = $derived(solo === undefined ? drawn.lit.flatMap((line) => spotsAlong(line)) : []);
+    // The lines at full strength, as spots along them.
+    const litSpots = $derived(drawn.lit.flatMap((line) => spotsAlong(line)));
     // Lettering that yields is left out where it would lie on lettering already set: all that does not yield, and
     // what yields and comes before it. A name that is not set along a street yields to a line at full strength too,
     // and where it is given more than one place it takes the first that is clear.
@@ -281,7 +271,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         {#if chosen}
             {#key chosen.id}
                 <path class="glow" d={chosen.d} />
-                <path class={['line', 'alone', chosen.kind]} d={chosen.d} pathLength="1" />
+                <path class={['line', 'chosen', chosen.kind]} d={chosen.d} pathLength="1" />
             {/key}
         {/if}
         {#if strong}
@@ -293,7 +283,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         <!-- eslint-disable-next-line svelte/require-each-key -- two ends may fall on the same spot -->
         {#each dots as dot}<circle class={['end', { faint: !dot.lit }]} cx={dot.at[0]} cy={dot.at[1]} r="5" />{/each}
 
-        <!-- The names of today's places lie over the faint lines, on a paper edge, and under a line shown alone. -->
+        <!-- The names of today's places lie over the lines, on a paper edge. -->
         {#if ground}
             {#each ground.names as place (place.name)}
                 <text class="place" font-size={PLACE_SIZE} text-anchor={place.anchor}>
@@ -306,23 +296,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
             {/each}
         {/if}
 
-        {#if alone}
-            <!-- Keyed, so that a new line is a new element and is drawn in afresh. -->
-            {#key alone.id}
-                <path class="casing" d={alone.d} />
-                <path class={['line', 'alone', alone.kind]} d={alone.d} pathLength="1" />
-            {/key}
-        {/if}
-
         <!-- A wide, unseen line along each linked service takes the pointer, over everything but the lettering. -->
         {#each linked as link (link.id)}
             <a
                 href={link.href}
                 aria-label={link.label}
-                onpointerenter={() => onpoint?.(link)}
-                onpointerleave={() => onpoint?.(undefined)}
-                onfocus={() => onpoint?.(link)}
-                onblur={() => onpoint?.(undefined)}
                 onclick={(event) => {
                     // A click that asks for a new tab or window is left to the browser.
                     if (!onpick || event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -436,12 +414,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         opacity: 0.28;
     }
 
-    /* One line shown alone is drawn in from its first end. A dashed line is left as it is: its dashes are its look. */
-    .alone {
+    /* A picked service is drawn in from its first end. A dashed line is left as it is: its dashes are its look. */
+    .chosen {
         stroke-width: 6;
     }
 
-    .alone:not(.key) {
+    .chosen:not(.key) {
         stroke-dasharray: 1;
         animation: draw-in 1.8s ease-out both;
     }
@@ -457,7 +435,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .alone:not(.key) {
+        .chosen:not(.key) {
             animation: none;
         }
     }

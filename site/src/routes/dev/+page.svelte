@@ -60,11 +60,6 @@ development page itself: no build publishes it.
                     shows: 'The network map component drawing the historic network in several ways, with controls for what is drawn and lit.',
                 },
                 {
-                    href: resolve('/dev/front-map'),
-                    name: 'Front map',
-                    shows: 'The candidate for the front page: the map showing one line at a time with a card of its facts, every line and town a link.',
-                },
-                {
                     href: resolve('/dev/base'),
                     name: 'Base map',
                     shows: 'Today\u{2019}s streets and landmarks at full strength, the main streets named, to check the base data by eye.',
