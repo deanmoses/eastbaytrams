@@ -1,6 +1,6 @@
 # Traces
 
-Things the old trams and trains left that a resident can still walk to and see, town by town, with the sources behind each. The website gives each one a page headed by a question a neighbor might ask. This file is the research behind those pages: `data/` holds what the pages say.
+Things the old trams and trains left that a resident can still walk to and see, town by town, with the sources behind each. The website gives each one a page headed by a question a neighbor might ask. This file is the research behind those pages: the records in `data/rail/traces/` hold what the pages say.
 
 The owner decided on 28 December 2026 what a trace is:
 
@@ -18,7 +18,39 @@ The owner decided on 28 December 2026 what a trace is:
 
 ## Sources that would not open
 
-- **The Historical Marker Database,** `hmdb.org`, refuses a script, and so does the California Digital Newspaper Collection's article view. Their pages were not read by way of an archive's copy either. A person with a browser can read both.
+- **The Historical Marker Database,** `hmdb.org`, the Berkeley Historical Plaque Project, `berkeleyplaques.org`, and the California Digital Newspaper Collection's article view refuse a script. A person with a browser can read all three. Where an entry rests on the Wayback Machine's copy of a page, it says so.
+
+## Richmond
+
+### The bus yard on Macdonald Avenue
+
+- **Spot:** the south side of Macdonald Avenue just east of the railroad and BART tracks, from about 19th to 22nd streets, about 37.9352, -122.3515. OpenStreetMap has an address point "2016 Macdonald Avenue" at the yard; no page of AC Transit's that was read gives a number.
+- **Today:** AC Transit's Division 3, a fenced bus yard seen from the street or from a BART train. It shut in 2011 and reopened on 27 January 2017. The newest sign of use found is a photograph of March 2019. **No building of the tram years is shown to stand:** the architects of the 2017 work say the yard "was constructed in the late 1980's".
+- **What the trams had to do with it:** the East Shore and Suburban Railway bought the land and built its car barn here, and buses have been kept on it since the trams went.
+- **Line:** every line of the East Shore and Suburban; the Macdonald Avenue line, `ess-macdonald`, passed the door.
+- **How sure:** confirmed as a site: AC Transit, the El Cerrito chronology and an old photograph's caption agree and do not copy each other. One source that today's buildings are of the 1980s. The honest line is that buses still park where Richmond's trams were kept, not that the car barn stands.
+- **Sources:**
+    - AC Transit, press release of 27 January 2017, read in the Wayback Machine's copy: "AC Transit's predecessor the East Shore & Suburban Railway (later assumed by the Key System) purchased four acres parallel to the railroad tracks on Macdonald Avenue. The development served as the region's first fully equipped car barn. By the 1930's, the car barn had become a bus facility to service the region's first bus only line."
+    - [Dreyfuss + Blackford Architecture](https://www.dreyfussblackford.com/project/ac-transit-d3-reactivation): "D3 was constructed in the late 1980's, operated continuously for 20 years and deactivated in 2011."
+    - The El Cerrito Historical Society's chronology of the railway, November 2012: "Nov 1905 The land for the car barn at 19th & Macdonald is purchased."
+    - [SFMemory, photograph sfm011-00237](https://sfmemory.org/Display/sfm011-00237), of about 1920: "East Shore and Suburban Railway yard and car barn, Macdonald and 18th St."
+    - ["Shadows of Our Forgotten Railways"](https://people.well.com/user/mareev/publications/essays/Key_System.html), an essay printed in the East Bay Express in April 1983: "The only former Key System property still in transit use today is the Richmond A/C Transit yard."
+    - [Wikipedia, Key System](https://en.wikipedia.org/wiki/Key_System): "The Northern Carhouse was in Richmond where today's AC Transit has a bus yard."
+- **Take care:**
+    - **"Northern Carhouse"** is in Wikipedia only. The press release it cites does not use the name.
+    - **1905 or 1906.** The chronology has the land bought in November 1905; AC Transit puts it after the earthquake of 1906.
+    - **"The only" was 1983.** AC Transit's Emeryville yard was the Key System's too.
+    - **When the old barn came down** was not found. Hanson's book of 1961 would say.
+- **Photographs, today:** both CC BY-SA 3.0, credit Pi.1415926535: [AC Transit facility in Richmond, April 2018](https://commons.wikimedia.org/wiki/File:AC_Transit_facility_in_Richmond,_April_2018.JPG), taken 13 April 2018, and [Double-decker AC Transit buses at Richmond facility, March 2019](https://commons.wikimedia.org/wiki/File:Double-decker_AC_Transit_buses_at_Richmond_facility,_March_2019.JPG), taken 21 March 2019 from BART.
+- **Photographs, old:** SFMemory's of the car barn about 1920 has no maker and no sign it was published: do not use. Commons has two postcards of Macdonald Avenue, one postmarked 1907.
+
+## San Pablo
+
+Being researched on 28 December 2026; the entry follows in a later change.
+
+## El Cerrito
+
+Being researched on 28 December 2026; the entry follows in a later change.
 
 ## Albany
 
@@ -71,7 +103,7 @@ The owner decided on 28 December 2026 what a trace is:
     - **464 or 465 feet.** The city says 464. Wikipedia says 465.
     - **It ran under the Circle's ridge, not under the Circle.** The 1963 article says "under the Marin Avenue Circle"; Wikipedia says "just west of their intersection with The (Marin) Circle".
     - **Not read:** the San Francisco Call of 10 June 1910, "Cut ready for concrete work", which Wikipedia cites for the cut-and-cover building, and the El Cerrito Journal of 3 November 1988, "Tunnel is a surviving reminder of Solano Avenue's railroad heritage". The first is in the California Digital Newspaper Collection.
-    - **No plaque was found** at either end. One web search; nobody has looked on the ground.
+    - **No plaque was found** at either end, in one web search. The East Bay Hills Project, with photographs of 2026, says the Solano Avenue portal has "the date stamped 1910".
 - **More to see nearby,** from the same sources and not yet checked: Wikipedia says the fill that carries Henry Street across Codornices Creek was made with earth from the tunnel's cut, and that a steel bridge carried the tracks over Eunice Street until 1959 or 1960. The 1963 article says Sutter and Henry streets were to be widened to four lanes along the old tracks in 1964 and 1965.
 - **Photographs, today:** all CC BY-SA 3.0.
     - [Northbrae Tunnel](https://commons.wikimedia.org/wiki/File:Northbrae_Tunnel.jpg), the south portal, credit Maplebed, taken 28 September 2011.
@@ -80,6 +112,111 @@ The owner decided on 28 December 2026 what a trace is:
 - **Photographs, old:**
     - The 1963 article prints two of 1911, the inside and the south end before the wire was strung, "made available through the courtesy of" a collector. It is a journal of the State of California, not of the United States, so the government rule does not cover it, and the photographs' maker is not named. Rights not sure.
     - The Berkeley Historical Society's online catalog has photographs of the tunnel and of the trestle of 1911 over Codornices Creek. Its terms were not read.
+
+### Shattuck Square and Berkeley Square
+
+- **Spot:** the island that Shattuck Avenue's two legs enclose between Center Street and University Avenue, cut by Addison Street. Shattuck Square, the north part, is at 37.8717, -122.2681; Berkeley Square is the wedge to the south.
+- **Today:** two blocks of shops and offices with traffic on both sides. On Shattuck Square stand three commercial buildings of 1926.
+- **What the trains had to do with it:** the island is the railway's station ground. Shattuck Avenue splits because the station and its yard stood in the middle of it.
+- **Line:** the Berkeley Branch of 1876, steam until the Southern Pacific's electric trains of 1911, `sp-shattuck`. The Key Route's Berkeley trains, `key-berkeley`, ran on Shattuck Avenue beside it from 1903.
+- **How sure:** confirmed.
+- **Sources:**
+    - [Berkeley Architectural Heritage Association, "Berkeley Square: from transport hub"](http://old.berkeleyheritage.com/eastbay_then-now/berkeley_square.html): "Between Center Street and University Avenue, Shattuck Avenue forks into two branches, enclosing an island intersected by Addison Street." And: "The entire island served as the Berkeley terminus of the Central Pacific (later Southern Pacific) Railroad since 1876." The landowners gave the railroad "a free right-of-way through their lands along Shattuck Avenue, donating 20 acres for a station and rail yard". Of the end: "The Southern Pacific station opened in April 1908 and was demolished thirty years later." And: "In 1926, three elegant commercial buildings" were "erected on Shattuck Square."
+    - [Wikipedia, Berkeley station (Southern Pacific Railroad)](<https://en.wikipedia.org/wiki/Berkeley_station_(Southern_Pacific_Railroad)>): "The tract is today occupied by Shattuck Square and Berkeley Square."
+    - The essay of 1983 under the Richmond bus yard, below: "the big S. P. terminal at University and Shattuck was replaced by the stores that now occupy Shattuck Square."
+- **Take care:** a web search reports that the city's landmark plaque for the Shattuck Square buildings says they stand "on the site of a former railroad freight yard". The plaque project's site refuses a script, so the plaque was not read.
+- **Photographs, today:** [Berkeley, California (7044202621)](<https://commons.wikimedia.org/wiki/File:Berkeley,_California_(7044202621).jpg>), CC BY 2.0, credit Sharon Hahn Darlin, taken 3 April 2012, captioned "Shattuck Square". Not looked at.
+- **Photographs, old:** `photographs.md` says there are already too many of Berkeley station on Shattuck Avenue.
+
+### The crossing of two lines at California and Rose streets
+
+- **Spot:** California Street at Rose Street, about 37.8817, -122.2776, and the blocks north to Hopkins Street.
+- **Today:** by the East Bay Hills Project, with photographs of 2026: "A north view from California St. at Rose St. in Berkeley in 2026 reveals a railing over a previous street underpass seen toward the left edge, and an offset continuation of California St. to the north". On Rose Street are "houses on the north side set at an angle to the street". From the air there are "telltale signs of two former right-of-ways crossing each other through the area. First, one path as straight as an arrow" coming "off California St. at Buena Ave. onto a private right-of-way from the south, and splitting the intersection of Hopkins St. and Monterey Ave. from the north. The other a large reverse curve coming off a turning lane of Sacramento St. from the south, across Rose St., and then onto a private right-of-way until exiting on Hopkins St. just west of McGee Ave."
+- **What the trains had to do with it:** two rival companies' lines crossed here, one over the other, each on its own strip of land through the blocks. The strips were built on or left open, and the lots still follow them.
+- **Line:** the straight one is the Southern Pacific's California Street line, `sp-california`. The curve from Sacramento Street is the Key Route's line to Northbrae, `key-sacramento`. Which passed under which was not checked.
+- **How sure:** one source, but a good one: a railway historians' site that shows today's photographs beside the old ones.
+- **Sources:** [East Bay Hills Project, "Railway Battle for Berkeley – Introduction"](https://eastbayhillsproject.org/?p=43832), as quoted. It calls these "the remnants of an intense battle that took place between the Key System" and "the Southern Pacific".
+- **Photographs:** none looked for on Commons. The East Bay Hills Project's own photographs of 2026 are not under a free license.
+
+### Fountain Walk and the paths to the trains
+
+- **Spot:** Fountain Walk runs down from the Circle, at Marin Avenue, to Sutter Street by the tunnel's south end, at 37.8892, -122.2723. The other paths are all over the Berkeley hills, numbered 1 to 140 by the city.
+- **Today:** public footpaths and stairs between houses, most with a sign at each end.
+- **What the trains had to do with it:** the developers of the hill tracts built the paths so that buyers with no horse and no car could walk straight down to the trains and trams.
+- **Line:** Fountain Walk led to Northbrae station on `sp-shattuck`. The city names the tram lines on Arlington Avenue, The Alameda and Solano Avenue, and a radio report the Euclid Avenue trams.
+- **How sure:** confirmed for the paths as a whole, by the city and the paths' own association. One source for Fountain Walk. No source was found that ties any other named path to a named stop.
+- **Sources:**
+    - [City of Berkeley, council item of 24 September 2019, "Naming Berkeley Paths for Women"](https://berkeleyca.gov/sites/default/files/documents/2019-09-24%20Item%2025%20Naming%20Berkeley%20Paths%20for%20Women.pdf): "Berkeley paths were originally built in the early 1900s to help people get to and from streetcar routes on Arlington, the Alameda, Solano, and other thoroughfares." And: "The solution was a series of pathways that provided shortcuts through the winding streets to rail and streetcar lines."
+    - [Berkeley Path Wanderers Association, "Our history"](https://berkeleypaths.org/history): "The extension of rail and streetcar lines into Berkeley made it feasible for the developers to build street systems upon what was then open land and to offer lots for sale." And: "Purchasers of lots in the new subdivisions would need good pedestrian access to the rail lines, so a wide network of pathways was built to provide shortcuts through the long blocks."
+    - [American Planning Association, "Northbrae: Berkeley, California"](https://planning.org/greatplaces/neighborhoods/2011/northbrae.htm), 2011: "The circle's Fountain Walk connected to a train station at the end of a tunnel where shops are clustered." And the subdivision was "designed so every lot was convenient to a train".
+    - [KALW, "What's the story behind the Berkeley hills' hidden staircases?"](https://www.kalw.org/health-science-environment/2019-02-12/whats-the-story-behind-the-berkeley-hills-hidden-staircases), 12 February 2019: "The Euclid streetcar is a thing of the past, but the paths remain".
+- **Photographs:** two Commons searches for the Circle and Fountain Walk found none. The category for the Circle was not found by name.
+
+### The Circle, the stone pillars and the name Northbrae
+
+- **Spot:** the Circle at Marin Avenue, and the stone pillars at street corners through Northbrae.
+- **Today:** a traffic circle with a fountain and balustrade, restored in 1996, and stone pillars that carry the streets' names. A web search reports that some pillars have been destroyed.
+- **What the trains had to do with it:** hearsay as a trace of the trams. Northbrae was laid out and sold as the trains reached it, and the planners' association says so; no source read says the pillars or the Circle were built because of the trains.
+- **How sure:** hearsay, for the link. The things themselves are a city landmark.
+- **Sources:** [American Planning Association, 2011](https://planning.org/greatplaces/neighborhoods/2011/northbrae.htm): "With some 15,000 San Franciscans descending on Berkeley following the 1906 earthquake and commuter rail beginning to advance into the countryside, McDuffie and his partner Joseph Mason formed the Mason-McDuffie Co. and purchased 700 acres for a subdivision." And: "Stone pillars, identifying streets named for California counties, and a majestic public circle with classical balustrade and fountain, which was restored in 1996, remain as testaments to that effort."
+- **Not read:** the Berkeley Historical Plaque Project's page for the plaque "Northbrae Public Improvements", which refuses a script.
+
+### Adeline Street, and the names Lorin and Ashby Station
+
+- **Spot:** Adeline Street from the Oakland line north to Shattuck Avenue, cutting across the grid. Adeline Street and Alcatraz Avenue is the old Lorin station; Adeline Street just south of Ashby Avenue is the old Newbury, later Ashby, station, where the BART station is now.
+- **Today:** a very wide street on a diagonal. A University of California study that a web search reports gives the width as 180 feet and says part of it came from clearing houses and shops for BART. That study was not read.
+- **What the trains had to do with it:** the street is the line of the steam railway of 1876 to Berkeley, later the Southern Pacific's electric trains, with the Key Route's trains beside them. The neighborhoods' names are the stations' names.
+- **Line:** `sp-shattuck` and `sp-ellsworth`, and `key-berkeley`.
+- **How sure:** confirmed that the street follows the railway and that the names are the stations'. One source for "six tracks". Not confirmed: that the street is wide because of the tracks.
+- **Sources:**
+    - [Berkeley Architectural Heritage Association, "Ashby Station"](http://old.berkeleyheritage.com/essays/ashby_station.html): in 1876 the railroad's backers bought "a right-of-way for a steam train spur line to travel from the main Central Pacific Railway up what is now Stanford Avenue and Adeline Street". And: "Four station stops in what was to become the town of Berkeley were established on the original steam train route: Lorin Station at Adeline and Alcatraz, Newbury Station on Adeline just south of Ashby, Dwight Way Station at Dwight Way and Shattuck, and Berkeley Station at Center and Shattuck." The neighborhood grew "during the very brief time span comprising the heyday of the East Bay streetcar suburb".
+    - ["Shadows of Our Forgotten Railways"](https://people.well.com/user/mareev/publications/essays/Key_System.html), an essay of 1983 from the East Bay Express: "at one time, no less than six railroad tracks occupied the center of Adeline Street, and people made connections here for many parts of the metropolitan area. As a result of a local line which left from here and traveled up Alcatraz, stately apartment houses were built which still line both sides of that avenue."
+    - A Berkeley heritage page that a web search quotes and does not name: "the wide arterials of Adeline, Shattuck, Telegraph, and Claremont reflect the imprint of streetcar and steam train lines". A search snippet only: find the page before using it.
+- **Take care:** "the island between Shattuck and Adeline (at Oregon & Russell) where now stands a Safeway was also an S. P. depot", says the essay of 1983. That is 43 years old and was not checked.
+- **Photographs:** a Commons search for Adeline Street found none.
+
+### Sacramento Street's median
+
+- **Spot:** Sacramento Street, from about Dwight Way north to Hopkins Street.
+- **Today:** a wide street with a planted median.
+- **What the trains had to do with it:** the Key Route's trains ran down it from 1911 to 1941, with the Santa Fe's freight track moved to the middle of the street about 1942, by a web search's report of the East Bay Hills Project.
+- **Line:** `key-sacramento`.
+- **How sure:** hearsay as a trace. That the trains ran there is in the records. No source read says the median is the trains' strip.
+- **Sources:** an undated article of the university's journalism school, [the same one that names the car barn](https://projects.journalism.berkeley.edu/actransit/conis_feature.html), quoting the treasurer of the Berkeley Historical Society: the Southern Pacific "ran red cars down California Street. The Key System's cars were orange, sometimes yellow, and ran down Sacramento". "The two lines, just two blocks apart, competed".
+- **Would settle it:** the East Bay Hills Project's pages on the Sacramento Street line, which were not read through.
+
+## Emeryville
+
+### The subway under the Southern Pacific tracks
+
+- **Spot:** under Beach Street and the Union Pacific main line, in line with Yerba Buena Avenue, behind the Target store, about 37.8275, -122.2912. That point is the middle of a way an OpenStreetMap mapper has named "Key System ROW" and marked as a tunnel closed to the public; it is not a survey.
+- **Today:** a short underpass, "paved and gated", that the water district uses to reach its sewage works west of the tracks. A visitor sees a portal behind a gate and cannot go through.
+- **What the trains had to do with it:** every Key Route train to the pier, and from 1939 to the Bay Bridge, left Emeryville through it. It was being built in 1909. Trains used it until 20 April 1958.
+- **Line:** all the Key Route's trains: `key-berkeley`, `key-piedmont`, `key-claremont`, `key-22nd` and `key-sacramento`.
+- **How sure:** confirmed that it stands and what it is used for, by the city and a newspaper. Hearsay for where to stand to see it.
+- **Sources:**
+    - City of Emeryville, "Emeryville Comes of Age – 1930s to 1960s", undated, read in the Wayback Machine's copy of 22 January 2021 because the city's page refuses a script: "Its trains headed east from the Bay Bridge and crossed under the Southern Pacific tracks via a subway (which today is used by the East Bay Municipal Utility District to access their sewage treatment plant) and followed the old California and Nevada right-of-way along Yerba Buena Avenue."
+    - SFGate, July 2023: "The former railroad subway under Beach Street and the Union Pacific railroad in Emeryville: Now paved and gated, the passage leads to a water treatment plant."
+    - [Wikipedia, Key System](https://en.wikipedia.org/wiki/Key_System), citing those two: "It is visible from the Alexander Zuckerman Bike Path, the ramps of the Macarthur Maze, and at the southwest end of the Target store property in Emeryville, a locale that was once part of the Key System yards and shops." Neither source says where it can be seen from: those are a Wikipedia editor's own words.
+- **Take care:** nobody read says what the portal looks like, or whether the concrete is of 1909 or was rebuilt for the bridge trains in the 1930s. Go and look before a page describes it.
+- **Photographs, today:** none found under a free license, in four Commons searches. Someone has to take one.
+- **Photographs, old:** [1909 Key System, oakland (cropped)](<https://commons.wikimedia.org/wiki/File:1909_Key_System,_oakland_(cropped).jpg>), from the Electric Railway Journal, volume 34, 1909, a train entering the subway as it was built. Published in the United States in 1909, so in the public domain.
+
+### Key Route Lofts and the cut behind them
+
+- **Spot:** 3960 Adeline Street, at the northeast corner of Adeline Street and Yerba Buena Avenue, 37.8306, -122.2782.
+- **Today:** a block of flats of 2005. Next door, at 3986 Adeline Street, is the two-story building that was a Chinese restaurant whose back fence carried an advertisement painted for passing trains.
+- **What the trains had to do with it:** the building was never the Key System's. It is named for it, and it stands on the ground of signal tower 3, of 1910, and of the cut by which the Berkeley trains left Yerba Buena Avenue. Its odd shape is the cut's.
+- **Line:** `key-berkeley` and `key-claremont`, and from 1911 `key-sacramento`.
+- **How sure:** confirmed, as a name and a footprint. The tower and the shops are gone.
+- **Sources:**
+    - [Emeryville Historical Society, "Key System Tower 3 / Moon's Chinese Kitchen"](https://emeryvillehistorical.org/locations/key-system-tower-3-moons-chinese-kitchen/): "Here, facing the aptly named Key Route Lofts at Adeline and Yerba Buena, was once one of the most important junctions in the fabled Key System electric streetcar network".
+    - [East Bay Hills Project, "Transformation of the Linden Street Corridor", part 1](https://eastbayhillsproject.org/?p=31887): "Built in 2005, the Key Route Lofts occupy all the land previously occupied by the tower and the cut".
+    - SFGate, July 2023: "The Key Route Lofts, built in 2005 at 3960 Adeline Street in Emeryville on the former site of the railroad's Tower 3".
+- **A better thing to see nearby:** the line of the trains' strip north along Linden Street. The [Emeryville Historical Society](https://emeryvillehistorical.org/locations/adeline-linden-st-rail-corridors/): the railroads' "imprint remains in the street grid, the scale of former industrial buildings now reused as loft housing, and in small open spaces that trace unusual, linear footprints", and "Today's Linden Park rests on what was a segment of the Linden St. Corridor". The East Bay Hills Project shows in 2022 a "curved building occupying the ex-cut" north of 40th Street. This may deserve its own entry once someone has walked it.
+- **The shops** were half a mile west, at Yerba Buena Avenue and Hollis Street, and are gone: "The entire shops equipment was sold for scrap", wrote Sappers for the [historical society](https://emeryvillehistorical.org/centennial-essays/emeryville-key-system-shop/), and the buildings were torn down soon after.
+- **Not found:** any street, park or plaque in Emeryville named for the Key System. A card club called the Key on San Pablo Avenue, now flats, is on the society's walking tour; whether its name comes from the trains was not read.
+- **Photographs:** none free found, of today or of the tower.
 
 ## Oakland
 
@@ -116,3 +253,261 @@ The owner decided on 28 December 2026 what a trace is:
     - [Piedmont Avenue former train station](https://commons.wikimedia.org/wiki/File:Piedmont_Avenue_former_train_station.jpg), CC BY-SA 4.0, credit EponineBunnyKickQueen, taken 8 September 2018. The building from Piedmont Avenue.
     - None found on Commons of the plaque or of the mural. LocalWiki's page has photographs of both by a named contributor; LocalWiki's text is under CC BY, but a photograph there may have its own terms, which were not read.
 - **Photographs, old:** `data/photos.json` already has two of this corner, both published before 1931: `key-route-depot-piedmont-avenue` and `40th-street-at-piedmont-avenue-oakland`, each of 1908. Commons also has [Piedmont station 1908 postcard](https://commons.wikimedia.org/wiki/File:Piedmont_station_1908_postcard.jpg), which may be the first of those.
+
+### The Claremont Hotel and the path between the tennis courts
+
+- **Spot:** the hotel is 41 Tunnel Road, Oakland, 37.8588, -122.2418. The end of the line is the Berkeley Tennis Club below it, 1 Tunnel Road, Berkeley, about 37.8584, -122.2432.
+- **Today:**
+    - **The hotel,** open since 1915, an Oakland landmark since July 2002.
+    - **A straight path between the tennis club's two sets of courts,** where the track lay. The club is private: the path is seen from Domingo Avenue and Tunnel Road.
+    - **A doorway in the stone base of the hotel's southwest face,** built for people coming up from the train. In 2003 it had a sign, "no public access".
+- **What the trains had to do with it:** the hotel and the line were one scheme. The hotel company's shares were not to bind until the railway agreed to bring the Key Route to the grounds.
+- **Line:** the Key Route's Claremont line, `key-claremont`, the E. Track reached the grounds in 1907 or 1908; through trains to the pier began in 1910 or 1912; trains ran until April 1958.
+- **How sure:** confirmed, by the form written in 2003 to put the hotel on the National Register. One source, that form, for the doorway, which was 23 years ago.
+- **Sources:**
+    - National Register of Historic Places registration form, "Claremont Hotel", April 2003, read in the Wayback Machine's copy of a neighbors' group's file:
+        - "early stock-subscription forms for the Claremont Hotel Company contained a proviso stating that the subscriptions would not be binding "until the San Francisco, Oakland and San Jose Railway Company has agreed in writing to extend a line of the Key Route to the entrance to the hotel grounds.""
+        - "When the Berkeley Tennis Club was constructed, a narrow passageway between courts was kept open for the track".
+        - "Set within the sandstone base of the southwest facade" "is the doorway (or at least a subsequently altered version thereof) which was originally meant to be the public entry for people arriving by Key Route train". "But the trains stopped running long ago and a sign here now says, "no public access.""
+        - "In that era promoters like Smith and Havens would often establish at the end of a transit line some special feature, such as an amusement park, that would attract people to ride out and, while there, consider buying land in the surrounding area. The Claremont Hotel was an especially grand example of that practice". The scan has "whi le".
+    - [Claremont Resort & Club, "History"](https://claremontresortandclub.com/about/history/): "The "E" line never actually made it into the Lobby, but trains stopped between the tennis courts below our grounds, transporting guests from the ferries at the Oakland waterfront. The tracks were removed in 1958 when the Key Rail System ended, but the tennis courts remain with a path between them where the old rail tracks used to be."
+    - [Berkeley Daily Planet, 18 July 2002](https://www.berkeleydailyplanet.com/issue/2002-07-18/article/13596): "Surrounded on three sides by the city of Berkeley, but sitting on a finger of Oakland, the Claremont was granted "landmark" status by Oakland City Council".
+    - [Wikipedia, Claremont Resort & Club](https://en.wikipedia.org/wiki/Claremont_Resort): "The border between the neighboring cities runs down the former Key System E train right of way that now serves as a pathway between the tennis courts". No source given there.
+    - California Public Utilities Commission, [Decision 47131 of May 1952](https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D40600_to_D57800/D47131_19520513_A33345.pdf): the Key System sold a strip of 12,724 square feet "between Claremont Avenue and Domingo Avenue in the City of Berkeley" to an oil company and kept the right to run its one track across it. The scan's text is broken: read the page before quoting it.
+- **Hearsay, and good:** the hotel's own page says the founders wanted "trains running directly into the lobby". It names no source and says itself that it never happened. Wikipedia adds that "Romantic stories say it was once won in a checkers game."
+- **Take care:**
+    - **"Built by the Realty Syndicate" is loose.** The form: "In about 1903 much of the present hotel property was bought by the Realty Syndicate. In 1905 it was decided to build a large hotel here and an entity was formed called the Claremont Hotel Company". The same men ran the syndicate, the hotel company and the railway.
+    - **There is no diagonal strip to find.** The line ran in 55th Street and then in Claremont Avenue. Only the last block, between Claremont and Domingo avenues, was the railway's own land, and what stands on it now was not found.
+    - **"The Station".** The essay of 1983 says "The Claremont and Domingo station is also a restaurant, appropriately named, "The Station"", and lists it with the Southern Pacific's. Whether that building stands, and whose it was, was not checked.
+- **Photographs, today:** [Claremonthotel03192006](https://commons.wikimedia.org/wiki/File:Claremonthotel03192006.JPG), CC BY 2.5, credit David Corby, 2006. None found of the path between the courts.
+- **Photographs, old:** `photographs.md` lists a postcard of the 1940s of the Domingo Avenue station sign at the tennis club, with its doubts. Commons has two views of the hotel of about 1915 marked public domain with no maker and no sign of publication: check before use.
+- **Not read:** the Berkeley Architectural Heritage Association's landmark page for the tennis club, which serves only its site's general text.
+
+### The powerhouse at Bay Place
+
+- **Spot:** 230 Bay Place, at Harrison and 27th streets, 37.8131, -122.2607. Now a Whole Foods Market.
+- **Today:** a supermarket behind the brick front of a car showroom of the 1920s, which was itself made from the cable railway's building. The dynamos stood "approximately just inside the front entrance of Whole Foods today", says Oakland LocalWiki.
+- **What the trams had to do with it:** it was built as the powerhouse and car barn of the cable line up Oakland Avenue to Piedmont. Electric trams of route 11 later passed its door.
+- **Line:** the cable line of the Piedmont Consolidated Cable Company, opened 1 August 1890, later `ot-oakland-avenue`, route 11, `key-11`.
+- **How sure:** confirmed that the building was the cable powerhouse: it is a city landmark, and two local histories and the East Bay Hills Project agree. One source each for the year and for how much of the first building is left.
+- **Sources:**
+    - [Oakland LocalWiki, Cox Cadillac Showroom](https://localwiki.org/oakland/Cox_Cadillac_Showroom), citing the Landmarks Board's report of 16 March 2005: "The Cox Cadillac Showroom (Don Lee Cadillac) at 230 Bay Place was designated as an Oakland Landmark on April 9, 2002". And: "The building is important not only for its use as an auto showroom, but also for its original use — as the powerhouse and car barn for the Piedmont Consolidated Cable Company's cable car line. Built in 1890, this system's track ran from downtown, past this place (the midpoint of the line) and on straight up today's Oakland Ave., over wooden trestles directly into the heart of Piedmont." And an architect "is credited with converting the "skeleton" of the former car barn and powerhouse into a showroom".
+    - [Oakland LocalWiki, Piedmont Consolidated Cable Company](https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company): "The powerhouse for the system was at 24th and Harrison in what became the Cox Cadillac Showroom building, now a Whole Foods Market." And: "A cable car line up Oakland Avenue to Blair's Park opened August 1, 1890."
+    - [East Bay Hills Project](https://eastbayhillsproject.org/?p=31831), under a photograph of a tram passing on 24th Street about 1946: "The building on the right edge had both cable car and streetcar roots, and served as a car dealership, and in 2021 as Whole Foods".
+    - [Wikipedia, Key System](https://en.wikipedia.org/wiki/Key_System): "The old Key System Piedmont shops building at Bay Place and Harrison is now a Whole Foods Market retail store. This building was originally built in 1890 as the powerhouse and car barn of the Piedmont Cable Car Co." It cites the East Bay Times of 5 December 2013, "Site of Oakland's Whole Foods has complex history", whose text would not load.
+- **Take care:**
+    - **The company's name.** LocalWiki has "Piedmont Consolidated Cable Company"; the East Bay Hills Project and the Piedmont page have "Consolidated Piedmont Cable"; Wikipedia has "Piedmont Cable Car Co." Not settled.
+    - **1889 or 1890.** A web search reports a source that gives 1889 for the building. The line opened in August 1890.
+    - **How much is original.** "Skeleton" is LocalWiki's word. Say the building was made over twice, and do not call the brick front the cable company's.
+    - **The essay of 1983** lists a car barn at "27th & Harrison St." among those "no longer in existence". It is wrong or means something else: the landmark file is the better source.
+- **Photographs, today:** [Whole Foods (former cable car barn) in Oakland, April 2019](<https://commons.wikimedia.org/wiki/File:Whole_Foods_(former_cable_car_barn)_in_Oakland,_April_2019.JPG>), CC BY-SA 3.0, credit Pi.1415926535, taken 12 April 2019. LocalWiki's page shows one of 2022 marked CC BY-SA with its maker's name.
+- **Photographs, old:** LocalWiki shows an undated one of the cable company's building. Its source and rights were not traced.
+
+### The car barn on Martin Luther King Jr. Way
+
+- **Spot:** 4629 Martin Luther King Jr. Way, near 47th Street, 37.8346, -122.2674.
+- **Today:** "A squat gray brick building" of one story "nestled among a crowd of houses and a nursery school", by the journalism school's article. What it is used for was not found.
+- **What the trams had to do with it:** it is the car barn of Oakland's first electric tram line, which ran up Grove Street, now Martin Luther King Jr. Way, to Berkeley from 12 May 1891.
+- **Line:** the Oakland Consolidated Street Railway's Grove Street line, later route 3, `key-3`.
+- **How sure:** confirmed. The city lists the building by this name and address. That it is the same building as the one in the journalism school's article is this research's reading, from the street and the description.
+- **Sources:**
+    - [City of Oakland, List of Heritage Properties](https://www.oaklandca.gov/Planning-Building/Historic-Preservation/List-of-Heritage-Properties/Oakland-Consolidated-Street-Railway-Car-Barn): "7. Oakland Consolidated Street Railway Car Barn", "4629 Martin Luther King Jr. Way", "District 1 - 2008", zoning case "LM 08-100". The page has a photograph and no history.
+    - [Oakland LocalWiki, Oakland Consolidated Street Railway](https://localwiki.org/oakland/Oakland_Consolidated_Street_Railway): it "was the first electric streetcar railway in Oakland", "with a line up Grove Street (now MLK) to Berkeley which started service on May 12, 1891." The company built "their own powerhouse at Temescal", and "There was also a car barn across 47th from the powerhouse."
+    - [University of California journalism school, "From Horses to Hybrid"](https://projects.journalism.berkeley.edu/actransit/conis_feature.html), undated, written when AC Transit ran 815 buses: the building is "near the intersection of Adeline Avenue and Martin Luther King Jr. Way", "an old streetcar barn that dates to the 1890s".
+- **Take care:**
+    - **"Near Adeline" is loose.** Adeline Street is four blocks west at 47th Street. Give the address.
+    - **The essay of 1983** lists a car barn at "47th & Grove Sts." among those "no longer in existence". The city's listing of 2008 says otherwise; the essay may mean the powerhouse or another building on the corner.
+    - **A heritage property is a lower rank than a landmark** in Oakland's list.
+- **Photographs:** one Commons search found none. The city's page has a small photograph with no license stated.
+
+### Steel poles on Telegraph and San Pablo avenues
+
+- **Hearsay.** The journalism school's article says "a few steel power poles on Telegraph and San Pablo Avenues" are left, and that buses "amble past the steel streetcar poles that still line parts of Telegraph and San Pablo Avenues". It names no block and has no date. SFGate in 2023 speaks of "the old poles that supported the overhead electric wires that powered the trains" without saying where, and quotes the treasurer of the Oakland Heritage Alliance: "Some backyards on Trestle Glen Road still have trolley poles".
+- **Not found:** any source that names a pole and its corner. Telegraph Avenue has been rebuilt for bus lanes since the article was written. Somebody has to walk it.
+
+### Stairs and paths to the trams
+
+- **Spot:** all over the Oakland hills. Three with a source that names the trams:
+    - **The Trestle Glen Stairs,** between Park Boulevard and Trestle Glen Road.
+    - **The Davidson Stairs,** "two sets of stairs that go up the hill from Grand Avenue to Walker Avenue, then to Vermont Street", near Davidson Way at 37.8148, -122.2445.
+    - **The stairs to Northvale station** on the B line in Trestle Glen, across from what is now a small park, by a web search's report of the East Bay Hills Project. Not read.
+- **Today:** public stairs. The city rebuilt the Trestle Glen Stairs by 2007 and the Davidson Stairs about 2013.
+- **What the trams had to do with it:** developers of the hill tracts built stairs as shortcuts to the tram and train stops.
+- **Line:** the Trestle Glen Stairs: the trams on Park Boulevard, `key-18`, or the B trains in the glen, `key-22nd`; the source does not say which. The Davidson Stairs: the trams and trains on Grand Avenue, `key-12` and `key-22nd`.
+- **How sure:** confirmed in general, by a newspaper that quotes the author of the standard guide. One source, a wiki with no source of its own, for each named stair: treat those as hearsay until the guide is read.
+- **Sources:**
+    - [East Bay Express, "Secret Staircases to the Past"](https://eastbayexpress.com/?p=26144): "So that commuters could avoid trekking up and down the narrow winding streets, real estate developers built hundreds of staircases as shortcuts through early hills neighborhoods, such as Berkeley's Northbrae and Oakland's Crocker Highlands and Upper Rockridge." It quotes the author of _Secret Stairs: East Bay_ (2011): "Urban planners knew they were making neighborhoods for middle class families that … would need access to public buses and trolleys".
+    - [Oakland LocalWiki, Trestle Glen Stairs](https://localwiki.org/oakland/Trestle_Glen_Stairs): "The stairs were originally built after the 1906 earthquake to connect the Key System streetcars to the surrounding "suburbs" of Trestle Glen."
+    - [Oakland LocalWiki, Davidson Stairs](https://localwiki.org/oakland/Davidson_Stairs): "The stairs were originally built for access to the Key System streetcars on Grand. About 2013, they were rebuilt by the city".
+    - [Oakland LocalWiki, Key System](https://localwiki.org/oakland/Key_System): "Many of Oakland's stairways and pathways were built to give people better access to the Key System lines."
+    - A web search reports the City of Oakland's page on its stairway projects as saying there are "approximately 210 public stairs citywide, mostly constructed between 1915 and 1940 when the Key Route system was expanding". The words were not found on the page when it was fetched, which showed only its menus.
+- **Not read:** _Secret Stairs: East Bay_, and Oakland Urban Paths' site, which would name more.
+- **Photographs:** two Commons searches found none.
+
+### The name Trestle Glen
+
+- **Spot:** the valley and neighborhood east of Lakeshore Avenue.
+- **What the trams had to do with it:** the neighborhood is named for a tram line's trestle that stood from 1893 to 1906. Nothing of the trestle is left. The name is.
+- **Line:** the East Oakland Street Railway's line up Fourth Avenue, which is not in the records. The B trains, `key-22nd`, came up the glen later.
+- **How sure:** confirmed, by two sources that do not copy each other, though they differ on what the trestle led to.
+- **Sources:**
+    - [Oakland LocalWiki, Trestle Glen](https://localwiki.org/oakland/Trestle_Glen): "Trestle Glen is named after a short-lived amusement park" that "opened on April 23, 1893" "at the end of the new East Oakland Street Railway streetcar line". "A large rail trestle ran across the valley of Indian Gulch at treetop level." "The trestle was dismantled in 1906 when the line was rerouted; the new rail line ran along Trestle Glen Creek. The name stuck to the valley and later the planned neighborhood."
+    - [East Bay Hills Project](https://eastbayhillsproject.org/?p=31838): "the large trestle that would give the area one of its distinctive names, "Trestle Glen", operated by Borax Smith's East Oakland Street Railroad Co., Oakland Transit Co. and other namesakes between 1893 and 1906. The exact location often debated".
+- **More nearby, hearsay from SFGate, July 2023:** "the gentle curve in the wall of the Bank of the West branch at 3400 Lakeshore Blvd. in Oakland, influenced by the former path of the tracks", at 37.8109, -122.2427; and a man whose childhood home backed on the B line: "I think we had a little piece of old track".
+
+### The Bridge Yard building
+
+- **Spot:** at the foot of the Bay Bridge, in Judge John Sutter Regional Shoreline, off Burma Road, about 37.8228, -122.3150.
+- **Today:** a restored industrial building of 24,000 square feet, open as the park's hall for events.
+- **What the trains had to do with it:** it is the shop built in 1938 where the trains that crossed the bridge were kept and mended. The park stands where the Key Route's pier left the shore.
+- **Line:** every train that crossed the bridge from 1939: the Southern Pacific's until 1941, the Key System's until 1958.
+- **How sure:** confirmed, by the federal record of the building.
+- **Sources:**
+    - [Library of Congress, Historic American Engineering Record CA-164](https://www.loc.gov/item/ca2002/), "Interurban Electric Railway Bridge Yard Shop": "Building/structure dates: 1938 Initial Construction". And: it "has been determined eligible for inclusion on the National Register of Historic Places" "as a rare surviving element of the IER, for its historical association with the Bay Bridge, and as an excellent example of International Style theory and design as applied to industrial buildings."
+    - [East Bay Regional Park District](https://ebparks.org/parks/john-sutter): "The historic Bridge Yard Building, previously known as the Interurban Electric Railway Bridge Yard Shop Building, was a maintenance facility for the trains. The California Department of Transportation (Caltrans) recently restored this 1930s-era building and leased it to the Park District in 2017". And: "The historic electric railway Key System operated on a trestle between 1903 and 1958". And: "A substation at the site provided electrical power to the trains".
+    - [The Bridge Yard's own history page](https://thebridgeyard.com/history): the shop "was dedicated to storing, repairing, and inspecting the rolling stock that was constantly crossing the bay."
+- **Take care:** the building is named for the Southern Pacific's company, the Interurban Electric Railway, not for the Key System. Whether the substation still stands was not found.
+- **Photographs:** the record has 18 photographs made for the federal government, which are in the public domain: they show the building before its restoration. One Commons search for today's building found none.
+
+### The Key System Building
+
+- **Spot:** 1100 Broadway, at 11th Street, 37.8025, -122.2719.
+- **Today:** the old bank building, joined to an office tower that is named The Key at 12th.
+- **What the trams had to do with it:** it was the Key System's head office from 1943, and both the old building and the new tower carry the name.
+- **How sure:** confirmed.
+- **Sources:**
+    - [Oakland LocalWiki, Key System Building](https://localwiki.org/oakland/Key_System_Building): "Built in 1911 for the Security Bank and Trust, in 1943 the building became the headquarters for the Key System transit line." It is on the National Register and was "designated an Oakland Landmark" "on January 31, 1984." The page is out of date on its state: it says the building "has sat empty ever since" the earthquake of 1989.
+    - SFGate, July 2023: "The Key's Oakland headquarters after 1943: This building at 11th and Broadway has been incorporated into The Key at 12th office tower."
+    - OpenStreetMap names the address "The Key at 12th".
+- **Take care:** Wikipedia gives 1914 for the building and LocalWiki 1911, finished 1912. A name that survives, more than a thing the trams left. The Realty Syndicate's own building of 1912, at 1440 Broadway, also stands, by Wikipedia.
+- **Photographs:** one Commons search found none.
+
+### Rails in Poplar and Louise streets
+
+- **Spot:** Poplar Street and Louise Street, West Oakland, north of 26th Street.
+- **Today:** rails set in the street, as of July 2023.
+- **What the trains had to do with it:** the Key System's trains ran here; the rails now in the street were relaid for freight in the year the trains stopped.
+- **How sure:** one source, and the rails are not the trains' own.
+- **Sources:** SFGate, July 2023, from a list by three named researchers: "Tracks embedded in Poplar and Louise streets in Oakland: A successor railroad rebuilt these tracks in 1958 and then used them until 1999 to carry freight." It quotes one of them: ""Swing and sway the Key System way" was likely a ditty made up by people riding along Poplar".
+- **Gone:** the same article says a railroad crossing sign over 26th and Magnolia streets "disappeared after February 2019".
+
+### The platforms at 16th Street station
+
+- **Spot:** 16th and Wood streets, West Oakland, 37.8155, -122.2971.
+- **Today:** the station of 1912 stands empty, with its raised platforms. Wikipedia: "The station buildings are largely intact, including the interlocking tower and ironwork elevated platforms."
+- **What the trains had to do with it:** the raised platforms were for the Southern Pacific's electric trains, which crossed over the main line here.
+- **Line:** the lines from Berkeley, `sp-shattuck`, `sp-california`, `sp-ninth` and `sp-ellsworth`, until 1939.
+- **How sure:** one source, Wikipedia, in two articles, neither with a source for the platforms' purpose.
+- **Sources:** [Wikipedia, East Bay Electric Lines](https://en.wikipedia.org/wiki/East_Bay_Electric_Lines): "the elevated platforms of the IER still exist at Southern Pacific's 16th Street Station in Oakland. Although interurban service ceased to the elevated platforms in 1941, the platforms were never torn down". [Wikipedia, 16th Street station](<https://en.wikipedia.org/wiki/16th_Street_station_(Oakland)>) says the trains from Berkeley stopped calling in January 1939, which does not fit "1941".
+- **Would settle it:** the station's National Register or landmark file, which was not looked for.
+
+### The Montclair Railroad Trail
+
+- **Spot:** from behind Montclair Village up Shepherd Canyon to Saroni Drive, about 37.8273, -122.2030.
+- **Today:** a walking and cycling trail on a gentle grade, with signs about the railway.
+- **What the trains had to do with it:** it is the roadbed of the electric railway to Sacramento.
+- **Line:** the Oakland, Antioch and Eastern, later the Sacramento Northern, which the records do not hold: it was neither a tram nor a ferry train of the two companies. It ran through Oakland on Shafter Avenue and 40th Street to the Key Route's pier.
+- **How sure:** one source. Well known.
+- **Sources:** [Oakland LocalWiki, Montclair Railroad Trail](https://localwiki.org/oakland/Montclair_Railroad_Trail): it "follows the former Sacramento Northern Railway right-of-way from behind Montclair Village, up through Shepherd Canyon". "Along the trail there are a number of interpretive signs about the Sacramento Northern".
+- **Take care:** whether this counts depends on whether the campaign's "trams and trains" takes in the Sacramento Northern. The owner has not said.
+
+### A strip bought for a line to San Jose
+
+- **Hearsay.** A Commons photograph, [Never-used Key System ROW, September 2019](https://commons.wikimedia.org/wiki/File:Never-used_Key_System_ROW,_September_2019.JPG), CC BY-SA 3.0, credit Pi.1415926535, is captioned: "A parking lot near Broadway in Oakland, seen in September 2019. The long, thin lot is located on a right-of-way originally purchased by the Key System for a never-built line to San Jose." It gives no cross street and no source. The Piedmont page under Highland Avenue says the C line's extension of 1924 "went along part of the proposed and unbuilt line to San Jose". The company was first the San Francisco, Oakland and San Jose Railway. Worth finding: it would be Oakland's Key Route Boulevard.
+
+### Looked at and left out
+
+- **Idora Park,** nothing left; **the Central car barn** at Second Avenue, a shopping center since 1948; **the car barn at 51st Street and Telegraph Avenue,** "finally torn down" by the essay of 1983; **the Key Route Inn,** gone.
+- **The shopping streets** that grew at tram stops, Grand Lake, Rockridge and Piedmont Avenue, are in `bay-area-history.md`.
+- **The switchman's tower at Middle Harbor Shoreline Park,** which the East Bay Express names, is from the Southern Pacific's Oakland pier. It was not looked into.
+- **The Bay Bridge.** Not in any of the eleven cities' streets, but SFGate lists "Escape alcoves in the south wall of the Yerba Buena Tunnel on the Bay Bridge's lower deck", and a museum curator told the East Bay Times in 2008 that a metal plate down the middle of the lower deck's ceiling "is where the wires for the electric train used to be". Hearsay: the east span he spoke of was replaced in 2013.
+
+## Piedmont
+
+### Highland Avenue and the line to Crocker Park
+
+- **Spot:** Highland Avenue from Moraga Avenue through the city's center, then the line's own strip south and east by Sheridan, Caperton and Wildwood avenues to Crocker Park, at 37.8186, -122.2243, and Hampton Road at Indian Road.
+- **Today,** by a walking group's report on a Piedmont history site:
+    - **Highland Avenue** is two lanes for its first block, from Moraga Avenue to Park Way, and four from there to Vista Avenue.
+    - **The parking lot** in front of Piedmont Community Hall.
+    - **A lawn** on Highland Avenue across from Guilford Road, at the corner of Sheridan Avenue, and **a pocket park** at Sheridan and Caperton avenues.
+    - **Five houses** built on the strip after 1948, on Caperton, Sheridan and Wildwood avenues, in a later style than their neighbors.
+    - **The Hall Fenway,** a path the group walked through "near the end of the No. 10 route".
+    - **A house** at Wildwood and Crocker avenues that one walker said "was once a station house for the streetcar line".
+    - **A planted triangle** at Hampton Road and Indian Road, where the same walker said the cars turned.
+- **What the trams had to do with it:** route 10 ran on its own strip of land through Piedmont, with "the most private right-of-way of any line and a garden-like setting". When it closed the strip became street, parking, park and house lots.
+- **Line:** route 10, Piedmont Avenue, `key-10`. Buses replaced it in June 1948.
+- **How sure:** hearsay for each thing in the list. Confirmed in general by the city's plan.
+- **Sources:**
+    - [History of Piedmont, "Key System"](https://www.historyofpiedmont.com/keysystem), a site made by a Piedmont resident in 2021 that says it "is not associated with the Piedmont Historical Society". It is a scrapbook: passages from Sappers' _Key System Streetcars_, from Wikipedia and from newspapers, and a report of a weekly walking group, none with a date or a link. From the walking group's report: "they noticed that Highland Avenue is only two in the first block, from Moraga Avenue to Park Way. But Highland then becomes a 4-lane street all the way to Vista Avenue. The street was widened when the streetcars stopped running and the Key Route land became available. A similar change happened to Highland Avenue south of the city center. The right-of-way land in front of the Piedmont Community Hall became what is now the parking lot." And: a walker "informed the walkers that the home on the corner of Wildwood and Crocker was once a station house for the streetcar line. He also explained that the turnaround for the trains was further up Hampton Avenue where the landscaped triangle at the corner of Indian Road is now seen."
+    - The same page, quoting what reads as the City of Piedmont's general plan: "Piedmont originated as a "streetcar suburb" of San Francisco and Oakland". "Line 10 traversed Central Piedmont, originating near Hampton and Seaview, passing through the Civic Center and along Highland to Park Way". "The local streetcar lines were replaced by buses after World War II, with the right-of-way converted to other uses (including parks and private homes in a few cases)."
+    - The same page, quoting Sappers: "June 1, 1948 .......... Piedmont line abandoned, replaced by buses." Elsewhere it quotes him giving 27 June 1948 for the change.
+- **Take care:**
+    - **Who says it** is a walking group, told by one of its members. The page does not say where the report was printed; it reads like a local paper's column.
+    - **The general plan was not read** at the city's own site.
+    - **"Hampton Avenue"** in the report is Hampton Road.
+    - **Private houses.** Do not send visitors to the five houses or the "station house" by address.
+- **Not found:** anything from the Piedmont Historical Society. One web search.
+- **Photographs:** one Commons search for Highland Avenue found none.
+
+### The path to Holly Place station
+
+- **Spot:** a footpath between York Drive and Ricardo Avenue.
+- **Today:** a neighborhood shortcut between houses.
+- **What the trains had to do with it:** the C trains ran behind the houses of the two streets from 1924 to 1958, and the path led from each street to the stop.
+- **Line:** `key-piedmont`, the C, on its extension of 21 November 1924.
+- **How sure:** one source, a newspaper that walked it with a man who rode the trains.
+- **Sources:**
+    - SFGate, July 2023: "Another holdover in Piedmont is the footpath between houses on York Drive and Ricardo Avenue. From 1924 until 1958, the Key's C line ran behind homes on the two parallel streets, and the path connected the streets to the Holly Place neighborhood railroad stop. The homes' backyards were extended to absorb the right of way after the tracks and station were removed, but the path lives on as a neighborhood shortcut."
+    - The Piedmont history page, with no source named: "Though much of the station area and the sweeping view of the track between people's houses has been turned into backyards, Holly Place station is a great place to visit."
+- **Photographs:** none looked for.
+
+### The tram's strip beside Beach School
+
+- **Spot:** Linda Avenue near Lake Avenue, by Beach Elementary School.
+- **Today:** the East Bay Hills Project shows a tram on the strip in 1944 "with Beach Elementary School in the background" and then: "The aforementioned right-of-way is still intact as appreciated in this northeast view from 2017." What stands on it was not found; an earlier note of this research guessed a dog run.
+- **Line:** route 11, Oakland Avenue, `key-11`, until 26 June 1948.
+- **How sure:** one source.
+- **Sources:** [East Bay Hills Project](https://eastbayhillsproject.org/?p=31831): "Once past Lake Ave., a private right-of-way was built to bring the track up to grade with Oakland Ave."
+
+## Alameda
+
+Being researched on 28 December 2026; the entry follows in a later change.
+
+## San Leandro
+
+Nothing left to see was found.
+
+- **Looked on 28 December 2026:**
+    - Two web searches for a plaque, marker or remnant of the line on East 14th Street. They found markers of the Historical Marker Database on East 14th Street, at number 1300 and at Joaquin Avenue, with nothing in the search's report to say they speak of trams. That site refuses a script, so they were not read.
+    - One web search for a median or strip left by the Southern Pacific's Dutton Avenue line on Bancroft Avenue. Nothing.
+    - The Hayward Area Historical Society's pages, below, which name the Estudillo Hotel as a stop and nothing that stands.
+- **Leads not followed:**
+    - **Where the red trains ended.** Wikipedia has the Dutton Avenue line, `sp-dutton`, ending at "Dutton Avenue and Bancroft in San Leandro", reached "via Bancroft, Almond Street, then private right-of-way to 90th Avenue". A private strip through blocks leaves lot lines. Nobody has looked at the map.
+    - **The San Leandro Historical Photo Archive** has a view of about 1901 of the plaza at Washington Avenue and East 14th Street with a tram in it, by a web search's report. An old photograph, not a trace.
+    - **The city's history walk and its library's history room** were not searched.
+
+## Hayward
+
+Nothing left to see was found. Three things are worth a walk to check.
+
+- **Where the line began.** The Hayward Area Historical Society: "The line started in Hayward near Memorial Park at the Plunge and continued down Hayward County Road (now Mission Boulevard or E. 14th Street) to 13th Avenue in Oakland, a total of 14.3 miles." The Plunge is at 24176 Mission Boulevard, 37.6659, -122.0775. No source says anything marks the spot.
+- **A plaque at 878 B Street,** which a web search found listed on a waymarking site with nothing of what it says. Not read.
+- **The horse cars' street.** The same society: "a horse car line was established about 1889 from the depot up B Street, down Main Street to the Hayward's Hotel".
+- **Sources:** [Hayward Area Historical Society, "History of the Electric Railway"](https://www.haywardareahistory.org/history-of-the-electric-railway) and ["Hayward's Railroad History"](https://www.haywardareahistory.org/railroads-of-hayward). Neither names a thing that stands. The first ends: "On March 10, 1935, the last car left Hayward."
+- **Line:** `key-1` in its last years; the Oakland, San Leandro and Haywards Electric Railway of 7 May 1892.
+- **San Lorenzo,** between the two towns and in neither, had the branch of 1893 along today's Lewelling Boulevard, `ot-san-lorenzo`. The society's sheet ["Transportation in San Lorenzo"](https://www.haywardareahistory.org/s/SLZ4_Transportation-in-San-Lorenzo.pdf) has a photograph captioned "Trolley car on Lewelling Blvd. in San Lorenzo, c. 1900" and names nothing left.
+- **Photographs, old:** Commons has [Streetcar on Castro Street, Hayward - 1906 postcard](https://commons.wikimedia.org/wiki/File:Streetcar_on_Castro_Street,_Hayward_-_1906_postcard.png), a postcard postmarked 1906, so published before 1931. `data/photos.json` has three of Hayward; whether this is one was not checked.
+- **Looked on 28 December 2026:** one web search for a mural, plaque or marker of the trams downtown; the society's two pages and its San Lorenzo sheet.
+
+## In every town
+
+### The letters and numbers on the buses
+
+- **What survives:** AC Transit's buses across the bay carry the letters the Key System gave its trains in 1939, and some local buses keep a tram's number.
+- **How sure:** confirmed for the letters, which the records hold as each train line's later name: the F is `key-berkeley`, the C `key-piedmont`, the E `key-claremont`, the B `key-22nd`, the H `key-sacramento`. One source for the numbers.
+- **Sources:**
+    - [Wikipedia, C (AC Transit)](<https://en.wikipedia.org/wiki/C_(AC_Transit)>): "The Key System adopted letter designations for its transbay routes at this time, with the Piedmont Line designated as route C." It speaks of the C bus in the past tense: check which letters AC Transit runs today before a page says so.
+    - Wikipedia, Westbrae: "AC Transit operates a Transbay express bus line along Key Route designated G, and also an H line to this day; the designations are inherited from the Key System lines."
+    - The 1963 article under the Northbrae Tunnel has the F bus running through the tunnel the trains had used: AC Transit "has been able to cut three to four minutes from the schedule" of "the "F" transbay bus service."
+    - The journalism school's article under the car barn, in Oakland: "Line 51 corresponds to the first bus route run by the Key system-tagged 51 because 1 through 50 were reserved for streetcars. Line 15 runs much of the Key System's Number 15 streetcar route." Undated, and the lines have been renumbered since: hearsay until checked against today's map. `maps/buses/` holds which of today's buses run along each old line.
