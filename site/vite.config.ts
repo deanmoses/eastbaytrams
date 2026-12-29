@@ -24,7 +24,7 @@ const keepDevPages = process.env['DEV_PAGES'] === '1';
 const givenPort = Number(process.env['PORT']) || undefined;
 
 /** What the build writes at the top of build/ for the front page and the 404 page, beside the files of static/. */
-const BEFORE_LAUNCH = ['index.html', '404.html', 'sitemap.xml', '_app'];
+const BEFORE_LAUNCH = ['index.html', '404.html', 'sitemap.xml', 'app'];
 
 /** adapter-static, which writes every page to a plain file in build/, minus the pages that are not published. */
 function adapter(): Adapter {
@@ -69,6 +69,9 @@ export default defineConfig(({ command }) => ({
         sveltekit({
             compilerOptions,
             adapter: adapter(),
+            // Not SvelteKit's own `_app`: a browser may still hold a "not found" for a file there, kept for a year.
+            // static/_headers says how that came about.
+            appDir: 'app',
             // Links start at the root, not at the page, because 404.html is shown at any depth.
             paths: { relative: false },
             // What a page may load and run: this site's own files, and Cloudflare's Web Analytics beacon, which

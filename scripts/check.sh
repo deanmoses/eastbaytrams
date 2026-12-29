@@ -63,7 +63,7 @@ scripts/lint.sh || fail "the repo's lint failed. 'scripts/lint.sh --fix' fixes f
             fail "the site is not launched, and the sitemap lists more than the front page."
         for ENTRY in build/*; do
             NAME="${ENTRY#build/}"
-            case "$NAME" in index.html | 404.html | sitemap.xml | _app) continue ;; esac
+            case "$NAME" in index.html | 404.html | sitemap.xml | app) continue ;; esac
             [ -e "static/$NAME" ] || fail "the site is not launched, and site/build/ holds $NAME."
         done
     fi

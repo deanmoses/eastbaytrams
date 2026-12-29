@@ -38,7 +38,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/pictures.d.ts` — the type of a picture imported with its widths.
 - `src/app.d.ts`, `src/opentype.d.ts` — the type of what every page's data holds for its head, and of the part of `opentype.js` the share pictures use, which comes without types.
 - `static/` — files published as they are, at the same path: `static/robots.txt` is served at `/robots.txt`.
-- `static/_headers` — the headers Cloudflare adds to the files it serves: the ban on framing and the referrer policy on every file, and a year's caching on the files under `/_app/immutable/`, which the build names after their contents. It is read by Cloudflare and never served. No local server sends them.
+- `static/_headers` — the headers Cloudflare adds to the files it serves: the ban on framing and the referrer policy. **Never set long caching there:** Cloudflare puts it on "not found" answers too, so a visitor during a deploy could keep a broken page for as long as it lasts. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt` — what search engines read first: everyone may index the site, and where its sitemap is.
 - `src/routes/sitemap.xml/+server.ts` — writes `sitemap.xml`, the list of the site's pages, from the pages under `src/routes/`: the front page alone before the launch.
 - `src/routes/share/` — draws each page's share picture to `/share/<the page's path>.jpg`.
@@ -123,7 +123,7 @@ From here to "Rules", a line stays only if an agent without it would likely do s
 
 The history pages are at their final addresses and are not published. `LAUNCHED` in `launch.ts` is the one switch, and it is `false`. **Only the owner says when it turns:** the front page's words are the owner's to rewrite first. The owner has approved the map for the launch.
 
-- **While it is false,** every build still renders every page and its share picture, which proves they build, and checks every page's head. `vite.config.ts` then leaves in `build/` only `index.html`, `404.html`, `sitemap.xml`, `_app/` and the files of `static/`; the sitemap lists the front page alone; the header is not drawn; the front page has no map and no street lookup; and the footer gives the terms of reuse in words, since the page it would link to is not published. `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
+- **While it is false,** every build still renders every page and its share picture, which proves they build, and checks every page's head. `vite.config.ts` then leaves in `build/` only `index.html`, `404.html`, `sitemap.xml`, `app/` and the files of `static/`; the sitemap lists the front page alone; the header is not drawn; the front page has no map and no street lookup; and the footer gives the terms of reuse in words, since the page it would link to is not published. `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
 - **To launch,** set it to `true` in a commit that changes nothing else, and push. Everything outside `src/routes/dev/` is then published and listed, and `scripts/check.sh` asks for a page of each kind instead.
 - **To see the launched site first,** `npm run build:launched` and then `npm run preview`. The dev server always shows it.
 - **A page or a block asks `launched` of `src/lib/launch.ts`,** never the file `launch.ts`: `vite.config.ts` writes the answer in, true on the dev server and in a preview build. Use it only for what the live front page and 404 page would otherwise show early.
