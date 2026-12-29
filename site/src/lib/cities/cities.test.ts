@@ -11,13 +11,12 @@ import { servicePages } from '../services/services.ts';
 import { readSources } from '../sources/read-sources.ts';
 import type { Overlaps } from '../services/types.ts';
 import { cityPages } from './cities.ts';
-import type { CityContents, Remnants, Town } from './types.ts';
+import type { CityContents, Town } from './types.ts';
 
 const repo = new URL('../../../../', import.meta.url);
 const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, repo), 'utf8'));
 
 const contents = read('data/cities.json') as CityContents;
-const remnants = read('data/remnants.json') as Remnants;
 const towns = read('maps/network/data/towns.json') as Town[];
 const file = readMap();
 const names = file.names ?? {};
@@ -27,7 +26,7 @@ const sources = readSources();
 const told = toldOf(records, file, readClaims());
 const services = servicePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
 
-const pages = cityPages(contents, remnants, towns, told, network, names, records, services, sources);
+const pages = cityPages(contents, towns, told, network, names, records, services, sources);
 const page = (name: string) => {
     const found = pages.find((candidate) => candidate.name === name);
     assert.ok(found, `no page for ${name}`);
@@ -90,7 +89,6 @@ test('Berkeley comes out as the files have it', () => {
         grove?.formerly.some((old) => old.name === 'Grove Street'),
         true,
     );
-    assert.ok(berkeley.remnants.some((remnant) => remnant.id === 'northbrae-tunnel'));
 });
 
 test('a first and a last tram are told in words, with their source', () => {
@@ -98,16 +96,6 @@ test('a first and a last tram are told in words, with their source', () => {
     assert.equal(hayward.first?.when, 'May 7, 1892');
     assert.equal(hayward.last?.when, 'March 10, 1935');
     assert.ok(hayward.sources.some((source) => source.url === hayward.first?.source.url));
-});
-
-test('a remnant is on the page of its own city and no other', () => {
-    for (const remnant of remnants.remnants) {
-        const showing = pages.filter((city) => city.remnants.some((shown) => shown.id === remnant.id));
-        assert.deepEqual(
-            showing.map((city) => city.name),
-            [remnant.town],
-        );
-    }
 });
 
 test('no source is listed twice on a page', () => {

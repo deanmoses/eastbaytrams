@@ -15,7 +15,6 @@ import type {
     CityDate,
     CityEvent,
     CityPage,
-    Remnants,
     TramHere,
     StreetHere,
     Town,
@@ -24,8 +23,8 @@ import type {
 
 const PLAIN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/v;
 
-/** Fails when the files disagree about which cities there are, or two pages or two remnants share a name. */
-function checked(contents: CityContents, remnants: Remnants, towns: Town[], services: ServicePage[]): void {
+/** Fails when the files disagree about which cities there are, or two pages share an address. */
+function checked(contents: CityContents, towns: Town[], services: ServicePage[]): void {
     const names = contents.cities.map((city) => city.name);
     const limits = towns.map((town) => town.name);
     if (names.join(', ') !== limits.join(', '))
@@ -38,12 +37,6 @@ function checked(contents: CityContents, remnants: Remnants, towns: Town[], serv
     if (twice !== undefined) throw new Error(`data/cities.json gives two cities the address ${twice}.`);
     const odd = slugs.find((slug) => !PLAIN.test(slug));
     if (odd !== undefined) throw new Error(`data/cities.json has an address that is not plain: ${odd}.`);
-    const ids = remnants.remnants.map((remnant) => remnant.id);
-    const again = ids.find((id, index) => ids.indexOf(id) !== index || !PLAIN.test(id));
-    if (again !== undefined) throw new Error(`data/remnants.json has an id twice, or one that is not plain: ${again}.`);
-    const lost = remnants.remnants.find((remnant) => !names.includes(remnant.town));
-    if (lost !== undefined)
-        throw new Error(`data/remnants.json puts ${lost.id} in ${lost.town}, which is no city of data/cities.json.`);
     const stray = services.flatMap((page) => page.towns).find((town) => !names.includes(town));
     if (stray !== undefined)
         throw new Error(`A service's page names the town ${stray}, which is no city of data/cities.json.`);
@@ -92,7 +85,6 @@ const spot = (point: readonly number[]): string => point.join(',');
  */
 export function cityPages(
     contents: CityContents,
-    remnants: Remnants,
     towns: Town[],
     told: Told[],
     network: Network,
@@ -101,7 +93,7 @@ export function cityPages(
     services: ServicePage[],
     sources: Sources,
 ): CityPage[] {
-    checked(contents, remnants, towns, services);
+    checked(contents, towns, services);
     const stretches = network.features.filter((feature) => isStretch(feature));
     // Which cities have a line that ends at each point. A line is cut at a city limit, so two cities share the point
     // where a line runs from one into the other.
@@ -186,7 +178,6 @@ export function cityPages(
                 );
             }),
         );
-        const mine = remnants.remnants.filter((remnant) => remnant.town === city.name);
         const frame = frameOf(inside);
         // What the rails rest on, and what shows the services that rode them here.
         const riding = new Set(inside.flatMap((stretch) => ids(stretch)));
@@ -197,7 +188,6 @@ export function cityPages(
         const cited: Cited[] = [
             ...[city.first, city.last].flatMap((entry) => (entry === undefined ? [] : [entry.source])),
             ...(city.sources ?? []),
-            ...mine.flatMap((remnant) => remnant.sources),
             ...Object.entries(sources.sources)
                 .filter(([id]) => read.has(id))
                 .map(([, source]) => ({ title: `${source.title}, ${source.creator}`, url: source.url })),
@@ -216,7 +206,6 @@ export function cityPages(
                 tram: total(inside.filter((stretch) => stretch.properties.kinds.includes('tram'))),
                 train: total(inside.filter((stretch) => stretch.properties.kinds.some((kind) => kind !== 'tram'))),
             },
-            remnants: mine,
             neighbors: contents.cities
                 .filter((other) => other.name !== city.name && met.has(other.name))
                 .map((other) => ({ name: other.name, slug: slugOf.get(other.name) ?? other.slug })),

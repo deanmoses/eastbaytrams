@@ -18,6 +18,8 @@ export interface PhotoEntry {
     services?: string[];
     /** The companies it belongs to, by their ids in data/rail/companies/. */
     companies?: string[];
+    /** The traces it shows the place of, by their ids in data/rail/traces/. */
+    traces?: string[];
     /** The cars in view, one entry for each kind: none where the street is empty. */
     cars?: Car[];
     /** What an editor found weak in it. The picking code says which of these keep it off a page. */

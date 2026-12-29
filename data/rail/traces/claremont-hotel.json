@@ -1,0 +1,17 @@
+{
+    "id": "claremont-hotel",
+    "name": "The Claremont Hotel",
+    "kind": "building",
+    "town": "Oakland",
+    "services": ["key-claremont"],
+    "basis": {
+        "claims": ["east-bay-express-2010/claremont-hotel-end-of-e-line", "wikipedia/claremont-hotel-realty-syndicate"],
+        "reasoning": "The E line is the Key Route's Claremont line, as the service's record names it."
+    },
+    "page": {
+        "slug": "claremont-hotel",
+        "title": "Who built the Claremont Hotel?",
+        "summary": "The company behind the Key System built it, and the Key Route’s E train ended there.",
+        "text": ["The builder was the Realty Syndicate, a company allied to the Key System."]
+    }
+}

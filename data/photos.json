@@ -2343,6 +2343,9 @@
             "companies": [
                 "key-system"
             ],
+            "traces": [
+                "key-route-plaza"
+            ],
             "image": {
                 "path": "key-route-depot-piedmont-avenue/0b85bd50",
                 "widths": [
@@ -2391,6 +2394,9 @@
             ],
             "companies": [
                 "key-system"
+            ],
+            "traces": [
+                "emeryville-tunnel"
             ],
             "image": {
                 "path": "key-route-train-in-the-subway/4cc5d89b",
@@ -2714,6 +2720,9 @@
             ],
             "companies": [
                 "key-system"
+            ],
+            "traces": [
+                "emeryville-tunnel"
             ],
             "image": {
                 "path": "key-route-pier-from-the-shore/6d1ea9af",
@@ -6960,6 +6969,9 @@
             ],
             "companies": [
                 "key-system"
+            ],
+            "traces": [
+                "key-route-plaza"
             ],
             "image": {
                 "path": "40th-street-at-piedmont-avenue-oakland/bf38450f",

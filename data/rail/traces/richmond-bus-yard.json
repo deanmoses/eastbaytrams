@@ -1,0 +1,14 @@
+{
+    "id": "richmond-bus-yard",
+    "name": "The Richmond bus yard",
+    "kind": "building",
+    "town": "Richmond",
+    "basis": {
+        "claims": ["wikipedia/richmond-bus-yard-northern-carhouse"]
+    },
+    "page": {
+        "slug": "richmond-bus-yard",
+        "title": "What was Richmond’s bus yard before the buses?",
+        "summary": "AC Transit’s bus yard in Richmond was the trams’ Northern Carhouse."
+    }
+}

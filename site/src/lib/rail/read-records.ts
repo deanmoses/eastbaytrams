@@ -4,6 +4,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import type { NetworkMap } from '../../built/schemas/network-map.d.ts';
+import type { Trace } from '../../built/schemas/trace.d.ts';
 import { DATA, validator } from '../../../data-schemas.ts';
 import type { Company, Records, Service, Track } from './records.ts';
 import type { Claim } from './told.ts';
@@ -36,6 +37,11 @@ export function readRecords(): Records {
 /** Every claim of data/evidence/claims/. */
 export function readClaims(): Claim[] {
     return folder<Claim>('evidence/claims', 'claim.schema.json');
+}
+
+/** Every trace of data/rail/traces/. */
+export function readTraces(): Trace[] {
+    return folder<Trace>('rail/traces', 'trace.schema.json');
 }
 
 /** The built map file, maps/network/data/network.geojson. */

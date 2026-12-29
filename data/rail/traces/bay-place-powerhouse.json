@@ -1,0 +1,16 @@
+{
+    "id": "bay-place-powerhouse",
+    "name": "The powerhouse at Bay Place",
+    "kind": "building",
+    "town": "Oakland",
+    "where": "Bay Place and Harrison Street",
+    "point": [-122.26149, 37.81303],
+    "basis": {
+        "claims": ["wikipedia/bay-place-powerhouse-1890"]
+    },
+    "page": {
+        "slug": "bay-place-powerhouse",
+        "title": "What was the Whole Foods at Bay Place before it was a market?",
+        "summary": "It was built in 1890 as the powerhouse and car barn of the Piedmont cable car company."
+    }
+}

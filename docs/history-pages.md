@@ -73,12 +73,12 @@ A page for each city, which answers "were there trams in Berkeley?" and "what ha
 - **A city's first and last tram are written by hand,** each with its source, in the cities file. They cannot be worked out: a line's dates belong to parts of it told in words, not to stretches of the geometry. Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram.
 - **It is made the way a service page is.** A cities file in `data/`, written by hand, holds each city's address, name, dates and prose. A module in `site/src/lib/`, beside the services' one and with a test of its own, joins it to the built files. The pages start under `site/src/routes/dev/`, since no map is approved for the live site.
 - **Service pages link to it.** Each town a service page names becomes a link to that city's page, and the city's page links to each of its services.
-- **What is left to see comes from the remnants database,** a file in `data/` in which each remnant names its town. It starts with what `docs/research/tram-towns.md` holds. City pages read it first and the remnants pages later.
+- **What is left to see comes from the traces database,** a file in `data/` in which each trace names its town. It starts with what `docs/research/tram-towns.md` holds. City pages read it first and the traces pages later.
 
 It needs these, in order:
 
 1. **City limits in the map data.** `maps/network/fetch.py` fetches today's limits from the Census, and `maps/network/build.py` cuts each line of the geometry file where it crosses a limit and writes on it the town it lies in. Done. That gives a page its frame, lines, streets and length of track.
-2. **The cities file and the remnants file,** `data/cities.json` and `data/remnants.json`, with their description in `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`. Done.
+2. **The cities file and the traces file,** `data/cities.json` and `data/rail/traces/`, with their description in `data/CLAUDE.md`, filled from `docs/research/tram-towns.md`. Done.
 3. **The join, its test and the development pages:** an index of the cities and a page for each, and the links from the service pages. Done: `site/CLAUDE.md` describes them, under "City pages".
 4. **Research for each city:** its first and last tram, and anything for San Pablo and San Leandro, which have nothing to see yet. Done for the dates: every city has both, in `data/cities.json`, and `docs/research/tram-towns.md` says what each rests on and where it is weak. Nothing to see was found in San Pablo or San Leandro.
 
@@ -111,9 +111,9 @@ A page for each company that operated a service. It answers "what was the Key Sy
 
 Grab a year slider and watch the routes grow and shrink, in Berkeley, in Oakland or over the whole East Bay.
 
-### Remnants pages
+### Traces pages
 
-Pages explaining interesting remnants, such as why a street is oddly wide, or why a median exists. One page per remnant. Then-and-now pairs are very shareable.
+Pages explaining interesting traces, such as why a street is oddly wide, or why a median exists. One page per trace. Then-and-now pairs are very shareable.
 
 ### Neighborhood pages
 
@@ -139,7 +139,7 @@ A page on Berkeley's proposed ferry terminal. For someone searching for news of 
 - **A database of routes** with rich metadata: the dates each route existed, its stops on any given date, since some routes grew, and which bus routes overlap it now. A JSON file will do for now.
 - **A geometry file:** every line of the route database traced to coordinates, with its kind, its dates and the evidence for each stretch. It is what the network map component draws, what street lookup measures against and what the year slider filters. `maps/network/` builds it and commits it, and `maps/network/CLAUDE.md` says what it holds today.
 - **A database of maps:** what the East Bay, and maybe Treasure Island and San Francisco, looked like on a given date.
-- **A database of remnants.** A JSON file will do. Each remnant names its town, and the city pages are its first reader.
+- **A database of traces.** A JSON file will do. Each trace names its town, and the city pages are its first reader.
 - **A database of neighborhoods.** A JSON file will do.
 - **Version 1 needs one date,** not many.
 - **The data set is public,** and goes on sites that host public data sets.

@@ -1,0 +1,138 @@
+// Joins the records a trace's page is made from into what the page shows. It reads no file itself: built.ts hands it
+// their contents, and traces.test.ts does the same from disk. site/CLAUDE.md says more, under "Trace pages".
+import type { Trace } from '../../built/schemas/trace.d.ts';
+import type { Frame, Point } from '../map/types.ts';
+import type { Claim } from '../rail/told.ts';
+import type { ServicePage, Sources } from '../services/types.ts';
+import { kindOf } from '../sources/sources.ts';
+
+export type { Trace } from '../../built/schemas/trace.d.ts';
+
+/** How far a trace's map reaches to each side of it and above and below, in metres. */
+const REACH = { across: 900, up: 600 };
+const METRES_PER_DEGREE = 111_320;
+
+/** A source a trace rests on, with what it says of the trace. */
+interface TraceSource {
+    title: string;
+    /** Where it says so: the page of the first of its claims. */
+    url: string;
+    /** What kind of source it is, in a sentence. */
+    kind: string;
+    /** How far to trust it, where its record says. */
+    reliability: string | undefined;
+    /** What it says, each in its own words where they were copied, and in ours where not. */
+    says: { words: string; quoted: boolean }[];
+}
+
+/** A service a trace belonged to, with its page's address. */
+interface TraceService {
+    id: string;
+    heading: string;
+    slug: string;
+}
+
+/** Everything a trace's page shows. */
+export interface TracePage {
+    id: string;
+    slug: string;
+    name: string;
+    /** The page's heading: the question. */
+    title: string;
+    /** The answer, in a sentence or two. */
+    summary: string;
+    text: string[];
+    town: string;
+    where: string | undefined;
+    point: Point | undefined;
+    /** Why it is not confirmed, where no source read shows it at first hand. */
+    hearsay: string | undefined;
+    /** Whether one work alone says it. */
+    single: boolean;
+    services: TraceService[];
+    /** The part of the world its map shows: nothing where it has no point. */
+    frame: Frame | undefined;
+    /** The photograph that leads the page, by its id. */
+    photo: string | undefined;
+    sources: TraceSource[];
+}
+
+/** The part of the world round a point that a trace's map shows. */
+function frameAround([longitude, latitude]: Point): Frame {
+    const lon = REACH.across / (METRES_PER_DEGREE * Math.cos((latitude * Math.PI) / 180));
+    const lat = REACH.up / METRES_PER_DEGREE;
+    const round = (value: number): number => Math.round(value * 1e5) / 1e5;
+    return [round(longitude - lon), round(latitude - lat), round(longitude + lon), round(latitude + lat)];
+}
+
+/** A trace's point, where its record gives one. */
+function pointOf(trace: Trace): Point | undefined {
+    const [longitude, latitude] = trace.point ?? [];
+    return longitude === undefined || latitude === undefined ? undefined : [longitude, latitude];
+}
+
+/**
+ * Every trace's page, in the order of `towns`, the cities north to south, and by name within a city. It fails where a
+ * trace names a claim, a source, a city or a service's page that is not there, or two share an address.
+ */
+export function tracePages(
+    traces: Trace[],
+    claims: Claim[],
+    sources: Sources,
+    services: ServicePage[],
+    towns: string[],
+): TracePage[] {
+    const claimed = new Map(claims.map((claim) => [claim.id, claim]));
+    const pages = traces.map((trace): TracePage => {
+        const from = `data/rail/traces/${trace.id}.json`;
+        if (!towns.includes(trace.town)) throw new Error(`${from} is in ${trace.town}, which is no city with a page.`);
+        const rests = (trace.basis.claims ?? []).map((id) => {
+            const claim = claimed.get(id);
+            if (claim === undefined) throw new Error(`${from} rests on the claim ${id}, which is not there.`);
+            return claim;
+        });
+        const works = [...new Set(rests.map((claim) => claim.source))];
+        const point = pointOf(trace);
+        return {
+            id: trace.id,
+            slug: trace.page.slug,
+            name: trace.name,
+            title: trace.page.title,
+            summary: trace.page.summary,
+            text: trace.page.text ?? [],
+            town: trace.town,
+            where: trace.where,
+            point,
+            hearsay: trace.hearsay,
+            single: works.length === 1,
+            services: (trace.services ?? []).map((id) => {
+                const page = services.find((candidate) => candidate.id === id);
+                if (page === undefined) throw new Error(`${from} names the service ${id}, which has no page.`);
+                return { id, heading: page.heading, slug: page.slug };
+            }),
+            frame: point === undefined ? undefined : frameAround(point),
+            photo: trace.page.photo,
+            sources: works.map((id) => {
+                const source = sources.sources[id];
+                const said = rests.filter((claim) => claim.source === id);
+                if (source === undefined) throw new Error(`${from} rests on the source ${id}, which is not there.`);
+                return {
+                    title: source.isPartOf === undefined ? source.title : `${source.title}, ${source.isPartOf}`,
+                    url: said[0]?.url ?? source.url,
+                    kind: kindOf(source),
+                    reliability: source.reliability,
+                    says: said.map((claim) => ({
+                        words: claim.quote ?? claim.statement ?? '',
+                        quoted: claim.quote !== undefined,
+                    })),
+                };
+            }),
+        };
+    });
+    const slugs = pages.map((page) => page.slug);
+    const twice = slugs.find((slug, index) => slugs.indexOf(slug) !== index);
+    if (twice !== undefined) throw new Error(`Two traces have the address ${twice}.`);
+    return pages.toSorted(
+        (a, b) => towns.indexOf(a.town) - towns.indexOf(b.town) || a.name.localeCompare(b.name, 'en-US'),
+    );
+}

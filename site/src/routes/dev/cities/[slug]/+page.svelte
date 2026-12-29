@@ -1,7 +1,7 @@
 <!--
 @component
 The page of one city: whether trams ran there and when, its lines lit up on the map of the whole network, the services
-and trains that ran there, its streets that carried rails, its story, what is left to see, the cities next to it and
+and trains that ran there, its streets that carried rails, its story, the cities next to it and
 its sources. Everything on it comes from data, and a section with no data is left off. A development page for now: the
 build leaves it out. docs/history-pages.md plans it, under "City pages".
 -->
@@ -56,9 +56,7 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
               ]
             : []),
     ]);
-    const description = $derived(
-        `Were there trams in ${city.name}? ${answer} The map, the routes, the streets and what is left to see.`,
-    );
+    const description = $derived(`Were there trams in ${city.name}? ${answer} The map, the routes and the streets.`);
 </script>
 
 <svelte:head>
@@ -214,19 +212,6 @@ build leaves it out. docs/history-pages.md plans it, under "City pages".
         <section>
             <h2>Its story</h2>
             {#each city.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
-        </section>
-    {/if}
-
-    {#if city.remnants.length > 0}
-        <section>
-            <h2>What is left to see</h2>
-            {#each city.remnants as remnant (remnant.id)}
-                <h3>{remnant.name}</h3>
-                {#if remnant.where ?? remnant.at}
-                    <p><small>{remnant.where ?? `At the ${remnant.at ?? ''}`}</small></p>
-                {/if}
-                {#each remnant.text as paragraph (paragraph)}<p>{paragraph}</p>{/each}
-            {/each}
         </section>
     {/if}
 

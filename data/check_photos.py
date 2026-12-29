@@ -60,6 +60,7 @@ FIELDS = (
     "services",
     "cars",
     "companies",
+    "traces",
     "kind",
 )
 NEEDED = ("id", "title", "shows", "page", "holder", "date", "rights")
@@ -195,6 +196,9 @@ def faults() -> list[str]:
         for company in photo.get("companies", []):
             if company not in companies:
                 fault(f"its company `{company}` has no record in rail/companies/")
+        for trace in photo.get("traces", []):
+            if not (RAIL / "traces" / f"{trace}.json").exists():
+                fault(f"its trace `{trace}` has no record in rail/traces/")
     return wrong
 
 

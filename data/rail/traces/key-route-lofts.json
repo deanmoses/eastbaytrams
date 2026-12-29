@@ -1,0 +1,16 @@
+{
+    "id": "key-route-lofts",
+    "name": "Key Route Lofts",
+    "kind": "name",
+    "town": "Emeryville",
+    "where": "Adeline Street and Yerba Buena Avenue",
+    "point": [-122.27875, 37.83015],
+    "basis": {
+        "claims": ["emeryville-historical-society/key-route-lofts"]
+    },
+    "page": {
+        "slug": "key-route-lofts",
+        "title": "Where does Key Route Lofts get its name?",
+        "summary": "From the Key Route, the name the Key System’s trains ran under. The building at Adeline Street and Yerba Buena Avenue stands across from where one of the system’s signal towers stood."
+    }
+}

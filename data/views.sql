@@ -17,6 +17,8 @@
 --   select id, began.date, ended.date from services where began.latest <= '1915-06-01' and ended.earliest >= '1915-06-01'
 -- Those that may have been, which counts each whose first or last day is not known:
 --   select id from services where (began.earliest > '1915-06-01') is not true and (ended.latest < '1915-06-01') is not true
+-- Traces that rest on hearsay or on one source alone:
+--   select id, town, sources, hearsay from traces where hearsay is not null or sources < 2
 -- Every service that rode a track:
 --   select distinct service from legs where track = 'ot-telegraph'
 --
@@ -43,6 +45,8 @@ create view raw.services as
 select filename, json as record from read_json_objects('data/rail/services/*.json', filename = true);
 create view raw.tracks as
 select filename, json as record from read_json_objects('data/rail/tracks/*.json', filename = true);
+create view raw.traces as
+select filename, json as record from read_json_objects('data/rail/traces/*.json', filename = true);
 
 -- staging: dates
 -- A date is text, as `1905`, `1909-03`, `about 1891-05-12`, `by 1903` or `after 1902-12-27`, which neither sorts nor
@@ -155,6 +159,15 @@ select
     staging.moment(r->'$.when.from') as began, staging.moment(r->'$.when.to') as ended
 from legs;
 
+create view staging.traces as
+select
+    record->>'$.id' as id, record->>'$.name' as name, record->>'$.kind' as kind, record->>'$.town' as town,
+    record->>'$.where' as place, (record->>'$.point[0]')::double as longitude,
+    (record->>'$.point[1]')::double as latitude, coalesce(record->>'$.services[*]', []) as services,
+    record->>'$.hearsay' as hearsay, coalesce(record->>'$.basis.claims[*]', []) as claims,
+    record->>'$.basis.reasoning' as reasoning, record->>'$.page.slug' as slug, record->>'$.page.title' as title
+from raw.traces;
+
 -- The tracks a stub stands for.
 create view staging.stub_tracks as
 select service, t->>'$.track' as track, t->>'$.between[0]' as between_start, t->>'$.between[1]' as between_end
@@ -167,6 +180,7 @@ from (
     select 'company' as kind, record from raw.companies
     union all select 'service', record from raw.services
     union all select 'track', record from raw.tracks
+    union all select 'trace', record from raw.traces
 );
 
 -- main
@@ -174,6 +188,10 @@ from (
 create view sources as from staging.sources;
 create view companies as from staging.companies;
 create view tracks as from staging.tracks;
+-- `sources` counts the works a trace's claims come from: one is a single source's word.
+create view traces as
+select t.*, (select count(distinct c.source) from staging.claims c where list_contains(t.claims, c.id)) as sources
+from staging.traces t;
 create view cites as from staging.cites;
 create view legs as from staging.service_legs;
 

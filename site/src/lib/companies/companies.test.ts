@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { cityPages } from '../cities/cities.ts';
-import type { CityContents, Remnants, Town } from '../cities/types.ts';
+import type { CityContents, Town } from '../cities/types.ts';
 import { isStretch, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
 import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
@@ -26,7 +26,6 @@ const told = toldOf(records, file, readClaims());
 const services = servicePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
 const cities = cityPages(
     read('data/cities.json') as CityContents,
-    read('data/remnants.json') as Remnants,
     read('maps/network/data/towns.json') as Town[],
     told,
     network,

@@ -141,6 +141,17 @@ export function photosIn(file: PhotoFile, town: string, lead?: string): Photo[] 
 }
 
 /**
+ * The photographs of a trace, by its id, and only those with copies for the web: those that name it. `lead` is the
+ * id of the one picked by hand, which comes first. The rest are oldest first.
+ */
+export function photosAt(file: PhotoFile, trace: string, lead?: string): Photo[] {
+    const here = copied(file)
+        .filter((entry) => entry.traces?.includes(trace) === true)
+        .toSorted(oldestFirst);
+    return led(here, lead, `data/rail/traces/${trace}.json gives its page`, 'it must have a copy and name the trace');
+}
+
+/**
  * The photographs of a company, and only those with copies for the web: those that name it, taken while it ran, as
  * far as the date tells. One whose every car is surely another company's, or of a kind it never ran, is left out,
  * and the empty street is kept. `lead` is the id of the one picked by hand, which comes first. The rest are oldest

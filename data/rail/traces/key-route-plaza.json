@@ -1,0 +1,29 @@
+{
+    "id": "key-route-plaza",
+    "name": "Key Route Plaza",
+    "kind": "marker",
+    "town": "Oakland",
+    "where": "41st Street and Piedmont Avenue",
+    "point": [-122.25251, 37.82642],
+    "services": ["key-piedmont"],
+    "basis": {
+        "claims": [
+            "localwiki/key-route-plaza-at-41st-and-piedmont",
+            "localwiki/key-route-plaza-plaque",
+            "east-bay-express-2010/key-route-plaza-c-line-stop",
+            "localwiki/key-route-plaza-mural-destroyed"
+        ],
+        "reasoning": "The C line is the Key Route's Piedmont line, as the service's record names it."
+    },
+    "page": {
+        "slug": "key-route-plaza",
+        "title": "What is the plaque at 41st Street and Piedmont Avenue?",
+        "summary": "It marks the spot where the first Key Route train arrived, on June 1, 1904. The last one left at 6:45 pm on Saturday, April 19, 1958.",
+        "text": [
+            "Key Route Plaza was a stop of the Key Route’s Piedmont line, the C train, and the plaza is what is left of it.",
+            "The plaque tells the rest. A streamlined station was built here in 1937. From 1939 the trains ran over the Bay Bridge, and reached First and Mission streets in San Francisco in 27 minutes. The Piedmont Avenue merchants and a chapter of E Clampus Vitus put the plaque up on September 7, 1991.",
+            "A mural told the same story. A newspaper wrote of it as there in 2010, and Oakland LocalWiki says it has since been destroyed."
+        ],
+        "photo": "key-route-depot-piedmont-avenue"
+    }
+}

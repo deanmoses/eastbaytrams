@@ -4,9 +4,10 @@ Two kinds of file are here. The page content, which the rest of this file descri
 
 ## Records with a schema
 
-The old rail network as records that follow `docs/domain-model.md`: every line of track as tracks of one street each, and the services that rode them. **This is the network's data, and the one place to change it.** `maps/network/build.py` traces the map from it, `maps/buses/` matches today's buses to it, and the website's service, city and company pages, its photograph picker and its street lookup read it. So a change here can change a page or the map, or stop the build: after one, run `python3 maps/network/build.py` and commit the map file with it.
+The old rail network as records that follow `docs/domain-model.md`: every line of track as tracks of one street each, and the services that rode them. With them, the traces: what that network left that is still out in the world. **This is the network's data, and the one place to change it.** `maps/network/build.py` traces the map from it, `maps/buses/` matches today's buses to it, and the website's service, city and company pages, its photograph picker and its street lookup read it. So a change here can change a page or the map, or stop the build: after one, run `python3 maps/network/build.py` and commit the map file with it.
 
 - `rail/services/`, `rail/tracks/`, `rail/companies/` — one record to a file, named by its id.
+- `rail/traces/` — one trace to a file, named by its id: something the trams or trains left that is still there. "Traces" below.
 - `evidence/sources/` — the works that claims are read from, one to a file. **These are read:** the network's build and date check and the website's pages cite them by id, so a source's id never changes.
 - `evidence/claims/` — what one source says about one thing, in a folder for each source. A claim's id is its path there.
 - `schemas/` — what each kind of record may hold, as JSON Schema. **A field is described there and nowhere else:** never describe one in a `CLAUDE.md`. One schema there is of no record: `network-map.schema.json` is the shape of the built map file, `maps/network/data/network.geojson`, which `maps/network/build.py` makes from these records. **So after changing a track or a service, run that build and commit the file with the change:** the lint refuses a push where the file is not what the records make.
@@ -34,7 +35,7 @@ What no schema and no check can hold:
 
 The check and the types:
 
-- **`node site/check-data.ts`,** which `scripts/lint.sh` runs, refuses a record that does not fit its schema, and what no schema can say: a folder of records it has no schema for, an id that is not its file's name, a claim, company, source or track that is not there, a claim that no record cites, in `claims` or `against`, and no file in `docs/research/` names by its path, a leg with no basis or that does not begin where the one before it ends, tracks `beside` each other that do not both say so, and a service with both a routing and a `stub`, or neither.
+- **`node site/check-data.ts`,** which `scripts/lint.sh` runs, refuses a record that does not fit its schema, and what no schema can say: a folder of records it has no schema for, an id that is not its file's name, a claim, company, source, track, service or city that is not there, a claim that no record cites, in `claims` or `against`, and no file in `docs/research/` names by its path, a leg with no basis or that does not begin where the one before it ends, tracks `beside` each other that do not both say so, and a service with both a routing and a `stub`, or neither.
 - **`python3 data/check_legs.py`,** which `scripts/lint.sh` runs too, lays each track's street out block by block from `maps/addresses/data/` and finds how far along it each cross street meets it. Standard library only, and it builds no file.
     - **Every part of a track is ridden by a service,** by a leg or by a stub, and it refuses a part that is not: what ran on rails is a fact about a service, so the map cannot draw rails no service covers. Rails known only as rails get a stub, with `between` where it is part of a track.
     - **It refuses** a track end or a `between`, of a leg, of a track's `use` or of a stub, that does not meet the track's street or meets it at several spots with nothing to choose between them; a track or a `between` whose two names are one spot; a `between` beyond its track's ends, or in a `use` against the order of `from` and `to`; and a leg that begins more than 70 m from where the leg before it ends, which is a street ridden with no track.
@@ -47,7 +48,7 @@ The check and the types:
 
 ## Page content
 
-Three files hold what the website's history pages say that no build can work out, and the `page` of a service's or a company's record in `data/rail/` holds it for the service and company pages: `cities.json` for the city pages, `remnants.json` for what is left to see and `photos.json` for the old photographs. All are written by hand, from the research in `docs/research/`.
+Two files hold what the website's history pages say that no build can work out, and the `page` of a service's, a company's or a trace's record holds it for those pages: `cities.json` for the city pages and `photos.json` for the old photographs. All are written by hand, from the research in `docs/research/`.
 
 ## A service's page
 
@@ -89,18 +90,18 @@ A company's `page`, in its record under `rail/companies/`, is what its page on t
 
 Never write that a company ran a line after it was merged away. Oakland Traction, the Key Route and the East Shore and Suburban became the San Francisco-Oakland Terminal Railways on 21 March 1912, so a line of theirs that ran on after that is told as a line "the railway had built", or as part of what became the Key System.
 
-## A remnant's entry
+## Traces
 
-`remnants.json` holds what the trams and trains left that can still be seen. A city's page shows its own, and `docs/history-pages.md` plans a page for each, under "Remnants pages".
+A trace is something the trams or trains left that is still there today, out in the world. The owner settled these on 28 December 2026:
 
-- **`id`** is permanent, short and readable, as `key-route-boulevard`.
-- **`town`** is the city it belongs to, by its `name` in `cities.json`. A car in a museum belongs to the city it ran in or was built in.
-- **`name`** is what the page calls it.
-- **`where`** is the corner or address, where the name does not say. **`at`** is where it is kept, where that is not in the town: a museum.
-- **`text`** is what it is and what the trams had to do with it, a paragraph to an entry.
-- **`sources`** lists what the text rests on, each a `title` and a `url`.
-
-Only what can be seen today goes here. A place of which nothing is left, as Idora Park, goes in its city's `history`.
+- **Nothing kept in a museum is a trace,** such as a preserved car.
+- **Nothing is a trace of which nothing is left.** Such a place, as Idora Park, goes in its city's `history`. A name or a saying that lives on is a trace, though there is nothing to look at.
+- **No tour or business about the old system is a trace.**
+- **Hearsay is welcome, and labeled.** A trace no source shows at first hand holds `hearsay`, which says who says it and what they do not show. Its page puts those words under "Not confirmed". Never drop a trace for being hearsay, and never word one as settled.
+- **A page says who says so.** It lists each source with the words of its claims, so every claim of a trace's `basis` has to read well to a visitor. A trace whose claims come from one work is told as one source's word: that is worked out, never written.
+- **A photograph names its traces,** in `traces` of its entry in `photos.json`. A trace names only the one that leads its page.
+- **A city's page lists no traces.** A trace's page links to its city, its services and their pages, and none of those links back.
+- **No claim of a trace uses the word the traces had before,** which the owner wants nowhere in the repo. Where a source uses it, give the claim a `statement` in our words and no `quote`.
 
 ## A photograph's entry
 
@@ -128,15 +129,16 @@ Only what can be seen today goes here. A place of which nothing is left, as Idor
 - **`cars`** lists the cars in view, one entry for each kind of car, and is an empty list where the street is empty. Every photograph with `services` and an `image` has it, since a service's page leaves out a photograph whose every car is surely another service's. An entry has `type`, `tram` or `train`, and `power`, `horse`, `cable`, `steam` or `electric`. It has `company`, an id in `data/rail/companies/`, only where the car or the date settles it, and `service`, an id in `data/rail/services/`, only where a sign on the car or the place settles it: a steam train at Berkeley station is the Southern Pacific's Shattuck Avenue service, and a tram at a corner ten services used is left with none. `number` is the car's number where it can be read.
 - **`streets`** lists the streets whose rails are in view, each by its name in `maps/network/data/network.geojson` for the entry's town, as `San Pablo Ave`, so that a street's photographs can be found by the name the map data uses. That is today's name: Castro Street in Hayward is `Mission Blvd`. A street the network data does not have is told in `where` only.
 - **`services`** lists the services that ran at the place, by their ids in `data/rail/services/`. For a `corner` they are those the built map has within 40 m of the point. For a `street` they were picked by hand. They say what ran there, at any time, not what the picture shows: a view of 1870 on Broadway lists the electric lines that came later.
+- **`traces`** lists the traces whose place the picture shows, by their ids in `rail/traces/`. A trace's page shows every photograph that names it.
 - **`companies`** lists the companies the picture belongs to, by their `id` in `rail/companies/`. A picture of a car with no place has this and no `services`. A picture of a bus with no tram or train in it belongs to no company here: the pages are of trams and trains, and a company's page shows its photographs. One with both, as a tram beside the bus that met it, keeps its company. A company's page shows every photograph that names it, unless the date puts it outside the company's years or `cars` says every car in view is another company's. So where a place had two companies' rails and the cars are one's, say so in `cars`. A picture of an Oakland Traction car names Oakland Traction, not the Key System that took it over.
 - **`kind`** is `film` for a moving picture. Left out for a photograph.
 
-**To find photographs:** by service, `services`; by city, `place.town`; by street, `streets` with the town; by company, `companies`; by place on the map, `place.point`, which only a `corner` has; by year, `date`.
+**To find photographs:** by service, `services`; by city, `place.town`; by street, `streets` with the town; by company, `companies`; by trace, `traces`; by place on the map, `place.point`, which only a `corner` has; by year, `date`.
 
 Add a photograph only when its rights are sure, and say what makes them sure in `evidence`. One that is likely goes in the research doc's "Not settled" until what it lacks is found. Keep the set varied: a ninth view of the pier adds less than a first of a line that has none.
 
 ## Rules
 
-- **Only what a source says.** A paragraph of `history` or of a remnant's `text` states what the research in `docs/research/` or the evidence in `maps/network/` supports, and nothing else. A section of the page with no data is left off: never write to fill one.
+- **Only what a source says.** A paragraph of `history` or of a trace's `page` states what the research in `docs/research/` or the evidence in `maps/network/` supports, and nothing else. A section of the page with no data is left off: never write to fill one.
 - **The campaign's terms apply,** as the root `CLAUDE.md` gives them: "tram", and never an argument for bringing back one line.
 - **Dates in prose** are written as the site writes them, month first: February 1, 1938.

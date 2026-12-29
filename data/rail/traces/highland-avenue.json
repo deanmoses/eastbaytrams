@@ -1,0 +1,25 @@
+{
+    "id": "highland-avenue",
+    "name": "Highland Avenue",
+    "kind": "street",
+    "town": "Piedmont",
+    "point": [-122.23214, 37.82485],
+    "services": ["key-10"],
+    "basis": {
+        "claims": [
+            "history-of-piedmont/highland-avenue-widened",
+            "history-of-piedmont/community-hall-parking-lot",
+            "history-of-piedmont/turnaround-at-indian-road"
+        ],
+        "reasoning": "The point is the corner of Highland Avenue and Vista Avenue, the end of the four lanes. Route 10 is the service the map has on Highland Avenue."
+    },
+    "page": {
+        "slug": "highland-avenue",
+        "title": "Why is Highland Avenue four lanes wide?",
+        "summary": "It was widened over the trams’ land when they stopped running.",
+        "text": [
+            "Highland Avenue is four lanes as far as Vista Avenue. The trams had a right of way of their own beside it, and when they stopped the street took the land.",
+            "The right of way in front of Piedmont Community Hall became its parking lot. Further up, the planted triangle where Hampton Road meets Indian Road is where the cars turned round."
+        ]
+    }
+}

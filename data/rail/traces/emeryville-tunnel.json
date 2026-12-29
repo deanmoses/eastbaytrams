@@ -1,0 +1,22 @@
+{
+    "id": "emeryville-tunnel",
+    "name": "The subway under the Southern Pacific tracks",
+    "kind": "structure",
+    "town": "Emeryville",
+    "hearsay": "Wikipedia’s article on the Key System says a tunnel the trains used under the Southern Pacific tracks still exists. It was not found to say where, and no source read shows it standing.",
+    "basis": {
+        "claims": [
+            "wikipedia/subway-under-the-southern-pacific",
+            "wikipedia/tunnel-under-the-southern-pacific-still-exists"
+        ],
+        "reasoning": "The tunnel said to exist is taken to be the subway of the 1909 caption, the one way the Key Route's trains are known to have passed under the Southern Pacific."
+    },
+    "page": {
+        "slug": "emeryville-tunnel",
+        "title": "Is the Key Route’s tunnel under the railroad still there?",
+        "summary": "It is said to be.",
+        "text": [
+            "On their way to the ferry pier the Key Route’s trains dropped into a cutting and passed under the Southern Pacific’s main line. The underpass was known as the subway."
+        ]
+    }
+}

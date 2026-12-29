@@ -1,7 +1,7 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
 // when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
 // a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a trace's town and services exist, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -24,6 +24,7 @@ const FOLDERS = {
     'rail/companies': 'company.schema.json',
     'rail/tracks': 'track.schema.json',
     'rail/services': 'service.schema.json',
+    'rail/traces': 'trace.schema.json',
 } as const;
 
 type Json = Record<string, unknown>;
@@ -95,6 +96,7 @@ const tracks = loaded.get('rail/tracks') ?? new Map<string, Json>();
 const services = loaded.get('rail/services') ?? new Map<string, Json>();
 
 const sources = loaded.get('evidence/sources') ?? new Map<string, Json>();
+const traces = loaded.get('rail/traces') ?? new Map<string, Json>();
 
 for (const [id, claim] of claims) {
     if (claim['quote'] === undefined && claim['statement'] === undefined) {
@@ -108,7 +110,7 @@ for (const [id, claim] of claims) {
 
 // A claim has to be cited by a record, in `claims` or `against`, or named in the research, where it is something to read.
 const cited = new Set<string>();
-for (const all of [sources, companies, tracks, services]) {
+for (const all of [sources, companies, tracks, services, traces]) {
     for (const record of all.values()) {
         for (const claim of [...held(record, 'claims'), ...held(record, 'against')].flatMap((list) => strings(list))) {
             cited.add(claim);
@@ -131,6 +133,7 @@ for (const [kind, all] of [
     ['company', companies],
     ['track', tracks],
     ['service', services],
+    ['trace', traces],
 ] as const) {
     for (const [id, record] of all) {
         for (const claim of [...held(record, 'claims'), ...held(record, 'against')].flatMap((list) => strings(list))) {
@@ -206,6 +209,24 @@ for (const [id, service] of services) {
     const taken = slugs.get(slug);
     if (taken !== undefined) problems.push(`service ${id}: its page's slug is service ${taken}'s too`);
     slugs.set(slug, id);
+}
+// A trace is in a city that has a page, names services that are there, and shares its page's address with no other.
+const cityFile = read(path.join(DATA, 'cities.json'));
+const cityNames = new Set(
+    records(isRecord(cityFile) ? cityFile['cities'] : undefined).map((city) => String(city['name'])),
+);
+const traceSlugs = new Map<string, string>();
+for (const [id, trace] of traces) {
+    if (!cityNames.has(String(trace['town']))) {
+        problems.push(`trace ${id}: its town ${String(trace['town'])} is no city of data/cities.json`);
+    }
+    for (const service of strings(trace['services'])) {
+        if (!services.has(service)) problems.push(`trace ${id}: no service ${service} in data/rail/services/`);
+    }
+    const slug = String(isRecord(trace['page']) ? trace['page']['slug'] : undefined);
+    const taken = traceSlugs.get(slug);
+    if (taken !== undefined) problems.push(`trace ${id}: its page's slug is trace ${taken}'s too`);
+    traceSlugs.set(slug, id);
 }
 // A track and a service never share an id: a service's id is what the pages join on.
 for (const id of tracks.keys()) {

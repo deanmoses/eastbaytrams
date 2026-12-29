@@ -1,0 +1,18 @@
+{
+    "id": "adeline-car-barn",
+    "name": "The car barn off Martin Luther King Jr. Way",
+    "kind": "building",
+    "town": "Oakland",
+    "where": "Near Adeline Street and Martin Luther King Jr. Way",
+    "basis": {
+        "claims": ["from-horses-to-hybrid/car-barn-off-martin-luther-king-jr-way"]
+    },
+    "page": {
+        "slug": "adeline-car-barn",
+        "title": "What is the old barn off Martin Luther King Jr. Way?",
+        "summary": "A tram barn that dates to the 1890s.",
+        "text": [
+            "It stands near the corner of Adeline Street and Martin Luther King Jr. Way, tucked away off the street. The article that describes it gives no address and has no date on it."
+        ]
+    }
+}

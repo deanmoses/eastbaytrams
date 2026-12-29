@@ -1,0 +1,20 @@
+{
+    "id": "key-route-boulevard",
+    "name": "Key Route Boulevard",
+    "kind": "street",
+    "town": "Albany",
+    "point": [-122.29299, 37.89486],
+    "basis": {
+        "claims": ["east-bay-express-2010/key-route-boulevard-median", "wikipedia/key-route-boulevard-median"],
+        "reasoning": "The point is the corner of Portland Avenue, about the middle of the street: no source says which blocks have the median."
+    },
+    "page": {
+        "slug": "key-route-boulevard",
+        "title": "Why is Key Route Boulevard so wide?",
+        "summary": "It was built with a wide median to carry a Key System train line. The line was never built, and the median is still there.",
+        "text": [
+            "The Key System planned to carry one of its train lines on through Albany, and the street was laid out with room for the tracks down its middle.",
+            "The trains never came. The street kept its width, and its name."
+        ]
+    }
+}

@@ -46,25 +46,6 @@ export interface CityContents {
     cities: CityContent[];
 }
 
-/** Something the trams or trains left that can still be seen: an entry of `data/remnants.json`. */
-export interface Remnant {
-    id: string;
-    /** The city it belongs to, by name. */
-    town: string;
-    name: string;
-    /** The corner or address, where the name does not say. */
-    where?: string;
-    /** Where it is kept, where that is not in the town: a museum. */
-    at?: string;
-    text: string[];
-    sources: Cited[];
-}
-
-/** `data/remnants.json`. */
-export interface Remnants {
-    remnants: Remnant[];
-}
-
 /**
  * A tram service that ran in the city: one with a page of its own, or a service with none that ran here on a
  * street no page covers.
@@ -133,7 +114,6 @@ export interface CityPage {
     streets: StreetHere[];
     /** The length of the streets that carried trams, and of those that carried trains. A street with both is in both. */
     metres: { tram: number; train: number };
-    remnants: Remnant[];
     /** The cities its lines ran on into, north to south. */
     neighbors: CityLink[];
     /** What the map lights up. */
@@ -142,6 +122,6 @@ export interface CityPage {
     frame: Frame | undefined;
     /** The street names of that map. */
     labels: Label[];
-    /** What the history and the remnants rest on, then the maps and lists the lines were read from. */
+    /** What the history rests on, then the maps and lists the lines were read from. */
     sources: Cited[];
 }

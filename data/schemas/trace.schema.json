@@ -1,0 +1,98 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "trace.schema.json",
+    "title": "Trace",
+    "description": "Something the old trams or trains left that is still there today, out in the world: a street's shape, a building, a tunnel, a plaque, a name or a saying. Nothing kept in a museum is one, nor a place of which nothing is left, nor a tour or a business about the old system. A trace that rests on one source's word is worked out from its claims, never written.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+            "description": "What it is called, as `Key Route Boulevard` or `The Northbrae Tunnel`.",
+            "type": "string",
+            "minLength": 1
+        },
+        "kind": {
+            "description": "What sort of thing it is. A `marker` is a plaque or a sign put up to remember. A `name` is a name that lives on, and a `saying` a turn of speech: neither needs anything to look at.",
+            "enum": ["street", "building", "structure", "marker", "path", "name", "saying"]
+        },
+        "town": {
+            "description": "The city it is in, by its `name` in data/cities.json.",
+            "type": "string",
+            "minLength": 1
+        },
+        "where": {
+            "description": "The corner or address in words, where the name does not say.",
+            "type": "string",
+            "minLength": 1
+        },
+        "point": {
+            "description": "Where it is, as longitude and latitude. For a corner it is the corner's point in maps/addresses/data/. Left out where no source places it.",
+            "type": "array",
+            "items": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+            },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "services": {
+            "description": "The services it belonged to, by their ids in data/rail/services/: the trains a station was a stop of, not every line that passed.",
+            "type": "array",
+            "items": {
+                "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "hearsay": {
+            "description": "Held where no source read shows the thing at first hand: who says it, and what they do not show. A page labels such a trace as not confirmed and gives these words.",
+            "type": "string",
+            "minLength": 1
+        },
+        "basis": {
+            "description": "Why we hold that it is a trace of the trams or trains, and that it is there.",
+            "$ref": "common.schema.json#/$defs/basis"
+        },
+        "page": {
+            "description": "What the website's page about the trace says that is written for a reader: copy, which states no more than the claims of `basis` do.",
+            "type": "object",
+            "properties": {
+                "slug": {
+                    "description": "The page's address, in lower case with hyphens. Once the page is live it does not change without a redirect.",
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "title": {
+                    "description": "The page's heading: the question a neighbor might ask, as `Why is Key Route Boulevard so wide?`.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "summary": {
+                    "description": "The answer, in a sentence or two under the heading.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "text": {
+                    "description": "The rest of the story, a paragraph to an entry.",
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "minItems": 1
+                },
+                "photo": {
+                    "description": "The photograph that leads the page, by its id in data/photos.json.",
+                    "$ref": "common.schema.json#/$defs/id"
+                }
+            },
+            "required": ["slug", "title", "summary"],
+            "additionalProperties": false
+        }
+    },
+    "required": ["id", "name", "kind", "town", "basis", "page"],
+    "additionalProperties": false
+}

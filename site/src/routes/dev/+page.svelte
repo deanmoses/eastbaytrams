@@ -31,12 +31,17 @@ shows. A development page itself: the build leaves it out.
                 {
                     href: resolve('/dev/cities'),
                     name: 'Cities',
-                    shows: 'A page for each of the 11 cities: whether trams ran there and when, its lines, its streets and what is left to see.',
+                    shows: 'A page for each of the 11 cities: whether trams ran there and when, its lines and its streets.',
                 },
                 {
                     href: resolve('/dev/companies'),
                     name: 'Companies',
                     shows: 'A page for each company: the Key System, Oakland Traction, the Southern Pacific and the East Shore and Suburban, each with its services, cities and dates.',
+                },
+                {
+                    href: resolve('/dev/traces'),
+                    name: 'Traces',
+                    shows: 'What the trams and trains left that is still out there: a page for each, headed by the question a neighbor might ask, with its place on the map.',
                 },
                 {
                     href: resolve('/dev/near'),

@@ -29,6 +29,7 @@ FOLDERS = {
     "company": "data/rail/companies",
     "service": "data/rail/services",
     "track": "data/rail/tracks",
+    "trace": "data/rail/traces",
 }
 # What a made-up record holds where its schema asks for text of one form.
 TEXTS = {"id": "made-up", "claimId": "made-up/claim", "date": "1905-03-07"}
@@ -53,6 +54,8 @@ def made_up(schema: dict, file: str, form: int) -> object:
         return [made_up(schema["items"], file, form)] * 2
     if schema.get("type") == "boolean":
         return True
+    if schema.get("type") == "number":
+        return 1.5
     if schema.get("type") == "string":
         return "2026-12-28" if "[0-9]{4}-[0-9]{2}-[0-9]{2}" in schema.get("pattern", "") else "words"
     sys.exit(f"check_views.py cannot make up a value for this part of {file}: {json.dumps(schema)[:200]}")
@@ -134,6 +137,7 @@ def against_records() -> list[str]:
         "select count(*) from companies": len(list(HERE.glob("rail/companies/*.json"))),
         "select count(*) from services": len(list(HERE.glob("rail/services/*.json"))),
         "select count(*) from tracks": len(tracks),
+        "select count(*) from traces": len(list(HERE.glob("rail/traces/*.json"))),
         # Every claim a record names is there, and a date has at least one end that can be compared.
         "select count(*) from cites where claim not in (select id from claims)": 0,
         "select count(*) from dates where earliest is null and latest is null": 0,

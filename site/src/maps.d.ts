@@ -52,13 +52,6 @@ declare module '#data/cities.json' {
     export default value;
 }
 
-declare module '#data/remnants.json' {
-    import type { Remnants } from '#lib/cities/types.ts';
-
-    const value: Remnants;
-    export default value;
-}
-
 declare module '#base/base.json' {
     import type { Frame } from '#lib/map/types.ts';
 
