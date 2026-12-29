@@ -30,9 +30,11 @@ and its founder is a short part of it. It is the one page that names the founder
             kind of streets people love most, the ones made for walking.
         </p>
         <p>
-            The East&nbsp;Bay had this once. In many neighborhoods, the trams came first. The people who owned the lines
-            also owned open land, so they ran a tram out to it, then sold lots for houses along the way. Rockridge and
-            Grand Lake grew up around the tram. Trams are <a href={resolve('/trams-came-first')}>part of who we are</a>.
+            The East&nbsp;Bay had this once. In many neighborhoods, <a href={resolve('/trams-came-first')}>
+                the trams came first
+            </a>. The people who owned the lines also owned open land, so they ran a tram out to it, then sold lots for
+            houses along the way. Rockridge and Grand Lake grew up around the tram. Trams are
+            <a href={resolve('/history')}>part of who we are</a>.
         </p>
     </section>
 
