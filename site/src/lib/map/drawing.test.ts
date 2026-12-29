@@ -4,7 +4,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { readMap, readRecords } from '../rail/read-records.ts';
-import { baseDrawing, baseIn, chains, drawing, isStretch, projection, strands, waterPath } from './drawing.ts';
+import {
+    baseDrawing,
+    baseIn,
+    chains,
+    cornerClearOf,
+    drawing,
+    isStretch,
+    partOnScreen,
+    projection,
+    roomFor,
+    strands,
+    waterPath,
+} from './drawing.ts';
 import { networkOf } from './network.ts';
 import type { Base, End, Frame, Picture, Water } from './types.ts';
 
@@ -215,4 +227,26 @@ test('a list of ids lights the lines that any of those services rode, and no oth
     assert.ok(lit.some((strand) => rode(strand.stretch, 'tram', ['ot-spruce'])));
     assert.equal(lit.length, wanted.length);
     for (const strand of lit) assert.ok(rode(strand.stretch, strand.kind, ids), strand.stretch.properties.street);
+});
+
+test('a card lies in a corner of the part of the map that is on screen', () => {
+    // A map 1000 by 1200 px whose top 300 px and bottom 300 px are off a window 800 px tall.
+    const part = partOnScreen({ left: 20, top: -300, width: 1000, height: 1200 }, [1040, 600]);
+    assert.deepEqual(part, { top: 0.25, right: 0, bottom: 0.25, left: 0 });
+    // A line down the left of it sends the card right, and one across the top of the part sends it down.
+    const down = [100, 400, 700, 1000].map((y): [number, number] => [100, y]);
+    const across = [100, 500, 900].map((x): [number, number] => [x, 350]);
+    assert.equal(cornerClearOf(down, [], [1000, 1200], [0.3, 0.2], part), 'top-right');
+    assert.equal(cornerClearOf(across, [], [1000, 1200], [0.3, 0.2], part), 'bottom-left');
+});
+
+test('a part of the map too small for a card grows to hold it, and stays on the map', () => {
+    // Only the map's top 60 px are on screen: the card is 240 px wide and 220 px tall, with margins.
+    const sliver = partOnScreen({ left: 0, top: 540, width: 1000, height: 1200 }, [1000, 600]);
+    const room = roomFor(sliver, 1000, 1200, 220);
+    assert.equal(room.top, 0);
+    assert.ok(Math.abs(1 - room.bottom - (220 / 1200 + 0.07)) < 1e-9);
+    // A part with room enough is left as it is.
+    const half = { top: 0.25, right: 0, bottom: 0.25, left: 0 };
+    assert.deepEqual(roomFor(half, 1000, 1200, 220), half);
 });

@@ -365,11 +365,62 @@ export type Corner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 // The corners, the most wanted first where two are as clear as each other: the bay is on the left.
 const CORNERS: Corner[] = ['top-left', 'bottom-left', 'top-right', 'bottom-right'];
 
+/** A part of a map, by how far in it lies from each of the map's edges, as parts of the map's width and height. */
+export interface Part {
+    top: number;
+    right: number;
+    bottom: number;
+    left: number;
+}
+
+/** The whole of a map. */
+export const WHOLE: Part = { top: 0, right: 0, bottom: 0, left: 0 };
+
+// The card's margin from the edge of the part it lies in, as a part of the map. ServiceCard.svelte's styles hold it too.
+const MARGIN = 0.035;
+
+/**
+ * The part of a map that is on screen. `box` is where the map lies in a window `across` by `down` px, as
+ * `getBoundingClientRect()` gives it. A map that is all off screen gives a part with no size, at the edge nearest.
+ */
+export function partOnScreen(
+    box: { left: number; top: number; width: number; height: number },
+    [across, down]: [number, number],
+): Part {
+    if (box.width <= 0 || box.height <= 0) return WHOLE;
+    const part = (px: number, of: number): number => Math.min(1, Math.max(0, px / of));
+    return {
+        top: part(-box.top, box.height),
+        right: part(box.left + box.width - across, box.width),
+        bottom: part(box.top + box.height - down, box.height),
+        left: part(-box.left, box.width),
+    };
+}
+
+/**
+ * A part of a map grown, where it has to be, to hold a service's card and its margins: a card laid in a corner of it
+ * is then wholly on the map. The map is `wide` by `tall` px on the page and the card `high` px tall, as for
+ * `cardShare()`.
+ */
+export function roomFor(part: Part, wide: number, tall: number, high: number): Part {
+    if (wide <= 0 || tall <= 0) return part;
+    const [width, height] = cardSize(wide, tall, high);
+    const across = Math.min(1, width + 2 * MARGIN);
+    const down = Math.min(1, height + 2 * MARGIN);
+    // Both edges give way, each by its share of what is off the part.
+    const give = (from: number, to: number, need: number): number =>
+        from + to > 1 - need ? (1 - need) / (from + to) : 1;
+    const x = give(part.left, part.right, across);
+    const y = give(part.top, part.bottom, down);
+    return { top: part.top * y, right: part.right * x, bottom: part.bottom * y, left: part.left * x };
+}
+
 /**
  * The corner of a frame for a card laid over the map about a service. `box` is the card's width and
  * height as parts of the frame's. A corner is as clear as the line's nearest point is far from the card's box in
  * it. `keep` chooses more lines for the card to keep off where it can, such as a page's own service: the card's own
- * line comes first, and the card covers the others before it covers that.
+ * line comes first, and the card covers the others before it covers that. `part` is the part of the map the card is to
+ * lie in, where that is not the whole of it.
  */
 export function clearCorner(
     network: Network,
@@ -377,6 +428,7 @@ export function clearCorner(
     frame: Frame,
     share: [number, number],
     keep?: Selection,
+    part: Part = WHOLE,
 ): Corner {
     const view = projection(frame, 1000);
     const own: Pixel[] = [];
@@ -390,45 +442,57 @@ export function clearCorner(
         const pixels = stretch.geometry.coordinates.map((point) => view.xy(point));
         (isOwn ? own : kept).push(...spotsAlong(pixels, 10));
     }
-    return cornerClearOf(own, kept, [view.width, view.height], share);
+    return cornerClearOf(own, kept, [view.width, view.height], share, part);
 }
 
 /**
- * The share of a map a service's card takes, across and down, for a map `wide` by `tall` px on the page and a card
- * `high` px tall. Each is 0 until the browser has laid it out. The card is 30% of the map wide and no less than
- * 240 px, with a margin, so on a small map it takes more of it; it is taken as 220 px tall until measured.
+ * A service's card's width and height as parts of a map `wide` by `tall` px on the page, for a card `high` px tall.
+ * The card is 30% of the map wide and no less than 240 px, so on a small map it takes more of it; it is taken as
+ * 220 px tall until the browser has measured it, when `high` is 0. ServiceCard.svelte's styles set the width.
+ */
+function cardSize(wide: number, tall: number, high: number): [number, number] {
+    return [Math.max(0.3, 240 / wide), (high > 0 ? high : 220) / tall];
+}
+
+/**
+ * The share of a map a service's card takes, across and down, with room round it, for a map `wide` by `tall` px on the
+ * page and a card `high` px tall. Each is 0 until the browser has laid it out.
  */
 export function cardShare(wide: number, tall: number, high: number): [number, number] {
     if (wide <= 0 || tall <= 0) return [0.36, 0.36];
-    return [
-        Math.min(0.6, (Math.max(0.3 * wide, 240) + 24) / wide),
-        Math.min(0.6, ((high > 0 ? high : 220) + 24) / tall),
-    ];
+    const [width, height] = cardSize(wide, tall, high);
+    return [Math.min(0.6, width + 24 / wide), Math.min(0.6, height + 24 / tall)];
 }
 
 /**
  * The corner of a drawing where a card lies clearest of spots along its own line, and then of spots along other
  * lines it should keep off. The spots are in the px of a drawing 1000 wide, `size` is that drawing's width and
- * height, and `share` is the card's width and height as parts of them.
+ * height, and `share` is the card's width and height as parts of them. The corners are those of `part`, the part of
+ * the drawing the reader can see, and spots outside it do not count.
  */
 export function cornerClearOf(
     ownSpots: Pixel[],
     keptSpots: Pixel[],
     [width, height]: [number, number],
     [wide, tall]: [number, number],
+    part: Part = WHOLE,
 ): Corner {
+    const left = part.left * width;
+    const right = (1 - part.right) * width;
+    const top = part.top * height;
+    const bottom = (1 - part.bottom) * height;
     const fresh = (): Map<Corner, number> => new Map(CORNERS.map((corner) => [corner, Infinity]));
     const own = fresh();
     const all = fresh();
     /** How far a spot is from the box in a corner. Inside the box it is below zero, by how deep the spot is in. */
     const away = ([x, y]: Pixel, corner: Corner): number => {
-        const across = corner.endsWith('left') ? x - wide * width : (1 - wide) * width - x;
-        const down = corner.startsWith('top') ? y - tall * height : (1 - tall) * height - y;
+        const across = corner.endsWith('left') ? x - left - wide * width : right - wide * width - x;
+        const down = corner.startsWith('top') ? y - top - tall * height : bottom - tall * height - y;
         return across < 0 && down < 0 ? Math.max(across, down) : Math.hypot(Math.max(across, 0), Math.max(down, 0));
     };
     const mark = (spots: Pixel[], isOwn: boolean): void => {
         for (const spot of spots) {
-            if (spot[0] < 0 || spot[0] > width || spot[1] < 0 || spot[1] > height) continue;
+            if (spot[0] < left || spot[0] > right || spot[1] < top || spot[1] > bottom) continue;
             for (const corner of CORNERS) {
                 const far = away(spot, corner);
                 if (isOwn) own.set(corner, Math.min(own.get(corner) ?? 0, far));

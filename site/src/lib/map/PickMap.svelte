@@ -4,7 +4,7 @@ The network map with every service that has a page made a link: the pointer high
 of its facts on the map, which leads to the service's page. With scripts off a click on a service leads straight there.
 -->
 <script lang="ts">
-    import { cardShare, clearCorner } from './drawing.ts';
+    import { cardShare, clearCorner, partOnScreen, roomFor, WHOLE } from './drawing.ts';
     import { entries, kindsInView } from './key.ts';
     import MapKey from './MapKey.svelte';
     import ServiceCard from './ServiceCard.svelte';
@@ -39,9 +39,13 @@ of its facts on the map, which leads to the service's page. With scripts off a c
     let high = $state(0);
     // The card lies in the corner its service keeps farthest from.
     const share = $derived(cardShare(wide, tall, high));
+    let box = $state<HTMLElement>();
+    // The part of the map that was on screen at the click: the card lies in a corner of that.
+    let seen = $state(WHOLE);
+    const part = $derived(roomFor(seen, wide, tall, high));
     // On a page with one subject the card keeps off that too, where it can.
     const corner = $derived(
-        picked ? clearCorner(network, picked.id, frame, share, strong ? lit : undefined) : undefined,
+        picked ? clearCorner(network, picked.id, frame, share, strong ? lit : undefined, part) : undefined,
     );
     const onclose = (): void => {
         picked = undefined;
@@ -51,7 +55,7 @@ of its facts on the map, which leads to the service's page. With scripts off a c
 <!-- The outer box is what the card asks the width of. -->
 <div class="room">
     <div class="over">
-        <div class="map" bind:clientWidth={wide} bind:clientHeight={tall}>
+        <div class="map" bind:this={box} bind:clientWidth={wide} bind:clientHeight={tall}>
             <NetworkMap
                 {network}
                 {water}
@@ -68,10 +72,12 @@ of its facts on the map, which leads to the service's page. With scripts off a c
                     // A second click on a service puts its card away.
                     picked = picked?.id === link.id ? undefined : cards.find((card) => card.id === link.id);
                     high = 0;
+                    const { clientWidth, clientHeight } = document.documentElement;
+                    if (box) seen = partOnScreen(box.getBoundingClientRect(), [clientWidth, clientHeight]);
                 }}
             />
             {#if picked && corner}
-                <ServiceCard bind:tall={high} card={picked} {corner} {onclose} />
+                <ServiceCard bind:tall={high} card={picked} {corner} {part} {onclose} />
             {/if}
         </div>
         <MapKey entries={key} />

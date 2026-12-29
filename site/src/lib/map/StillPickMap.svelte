@@ -9,7 +9,7 @@ lays a card of its facts on the map. With scripts off a click on a service leads
 <script lang="ts">
     import { on } from 'svelte/events';
     import { browser } from '$app/env';
-    import { cardShare, cornerClearOf } from './drawing.ts';
+    import { cardShare, cornerClearOf, partOnScreen, roomFor, WHOLE } from './drawing.ts';
     import MapKey from './MapKey.svelte';
     // The drawing's styles: the component itself draws only at build time.
     import './NetworkMap.svelte';
@@ -36,6 +36,9 @@ lays a card of its facts on the map. With scripts off a click on a service leads
     // The card's own height, which is 220 px until the browser has laid it out.
     let high = $state(0);
     const share = $derived(cardShare(wide, tall, high));
+    // The part of the map that was on screen at the click: the card lies in a corner of that.
+    let seen = $state(WHOLE);
+    const part = $derived(roomFor(seen, wide, tall, high));
 
     /** Spots every 10 px along some of the drawing's paths, in the px of a drawing 1000 wide. */
     function spotsOn(paths: Iterable<SVGPathElement>, scale: number): Pixel[] {
@@ -63,7 +66,7 @@ lays a card of its facts on the map. With scripts off a click on a service leads
             size: [1000, height * scale] as [number, number],
         };
     });
-    const corner = $derived(lines ? cornerClearOf(lines.own, lines.others, lines.size, share) : undefined);
+    const corner = $derived(lines ? cornerClearOf(lines.own, lines.others, lines.size, share, part) : undefined);
 
     // The picked service's band and line, which the drawing holds empty.
     $effect(() => {
@@ -101,6 +104,8 @@ lays a card of its facts on the map. With scripts off a click on a service leads
         // A second click on a service puts its card away.
         picked = picked?.id === card.id ? undefined : card;
         high = 0;
+        const { clientWidth, clientHeight } = document.documentElement;
+        if (box) seen = partOnScreen(box.getBoundingClientRect(), [clientWidth, clientHeight]);
     }
 </script>
 
@@ -114,6 +119,7 @@ lays a card of its facts on the map. With scripts off a click on a service leads
                     bind:tall={high}
                     card={picked}
                     {corner}
+                    {part}
                     onclose={() => {
                         picked = undefined;
                     }}

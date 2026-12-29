@@ -1,31 +1,50 @@
 <!--
 @component
-The card of facts about one service, laid over the map in a corner. The whole card is a link to the service's page.
+The card of facts about one service, laid over the map in a corner of the part of it that is on screen. The whole card
+is a link to the service's page. Where the card is not all on screen, the page scrolls just far enough to show it.
 
 It goes inside a box that holds the map and is `position: relative`, within a container whose width the card asks:
 on one too narrow to hold it, the card goes under the map.
 -->
 <script lang="ts">
-    import type { Corner } from './drawing.ts';
+    import { WHOLE, type Corner, type Part } from './drawing.ts';
     import type { Card } from './types.ts';
 
     interface Props {
         card: Card;
-        /** The corner of the map it lies in. */
+        /** The corner it lies in. */
         corner: Corner;
+        /** The part of the map whose corner that is, where it is not the whole map. */
+        part?: Part;
         /** The card's height on the page, in px, for the map to find it a corner by. */
         tall?: number;
         /** Given, the card has a button that puts it away. */
         onclose?: (() => void) | undefined;
     }
 
-    let { card, corner, onclose, tall = $bindable(0) }: Props = $props();
+    let { card, corner, part = WHOLE, onclose, tall = $bindable(0) }: Props = $props();
+
+    let box = $state<HTMLElement>();
+    let shown: string | undefined;
+    $effect(() => {
+        if (!box) return;
+        // The part's edges, for the styles to lay the card in from. Set from here, since the lint allows no style
+        // attribute.
+        for (const edge of ['top', 'right', 'bottom', 'left'] as const) {
+            box.style.setProperty(`--${edge}`, `${part[edge] * 100}%`);
+        }
+        // Each new card is then scrolled to once, where it is not all on screen, as one under a narrow map can be.
+        if (card.id === shown) return;
+        shown = card.id;
+        box.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
 </script>
 
 <div
     class={['card', { closes: onclose !== undefined }]}
     data-corner={corner}
     aria-live="polite"
+    bind:this={box}
     bind:offsetHeight={tall}
 >
     <h3><a href={card.href}>{card.heading}</a></h3>
@@ -53,22 +72,24 @@ on one too narrow to hold it, the card goes under the map.
         background: var(--paper);
         border: 2px solid var(--green);
         border-radius: 4px;
+        scroll-margin: var(--space-s);
     }
 
+    /* The margin is MARGIN of drawing.ts. */
     .card[data-corner^='top'] {
-        top: 3.5%;
+        top: calc(var(--top, 0%) + 3.5%);
     }
 
     .card[data-corner^='bottom'] {
-        bottom: 3.5%;
+        bottom: calc(var(--bottom, 0%) + 3.5%);
     }
 
     .card[data-corner$='left'] {
-        left: 3.5%;
+        left: calc(var(--left, 0%) + 3.5%);
     }
 
     .card[data-corner$='right'] {
-        right: 3.5%;
+        right: calc(var(--right, 0%) + 3.5%);
     }
 
     .card h3 a::after {
