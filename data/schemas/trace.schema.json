@@ -18,7 +18,7 @@
             "minLength": 1
         },
         "kind": {
-            "description": "What sort of thing it is. A `marker` is a plaque or a sign put up to remember. A `name` is a name that lives on, and a `saying` a turn of speech: neither needs anything to look at.",
+            "description": "What sort of thing it is. A `marker` is a plaque or a sign put up to remember. A `path` is a footpath or a stair, or a town's paths and stairs as a whole. A `name` is a name that lives on, and a `saying` a turn of speech: neither needs anything to look at.",
             "enum": ["street", "building", "structure", "marker", "path", "name", "saying"]
         },
         "town": {
@@ -41,6 +41,10 @@
             },
             "minItems": 2,
             "maxItems": 2
+        },
+        "partOf": {
+            "description": "The wider trace it is one of, by its id: a stair is part of its town's stairs and paths. The wider trace's page lists its parts, and holds what sources say of them all. A part's own `basis` holds what is said of it alone.",
+            "$ref": "common.schema.json#/$defs/id"
         },
         "services": {
             "description": "The services it belonged to, by their ids in data/rail/services/: the trains a station was a stop of, not every line that passed.",

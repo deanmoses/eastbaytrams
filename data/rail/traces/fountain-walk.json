@@ -1,0 +1,23 @@
+{
+    "id": "fountain-walk",
+    "status": "published",
+    "name": "Fountain Walk",
+    "kind": "path",
+    "town": "Berkeley",
+    "where": "From the Circle, at Marin Avenue, down to Sutter Street by the tunnel’s south end",
+    "point": [-122.2723, 37.8892],
+    "partOf": "berkeley-paths",
+    "services": ["sp-shattuck"],
+    "basis": {
+        "claims": ["apa-northbrae-2011/fountain-walk-connected-to-a-train-station"],
+        "reasoning": "The station at the end of the tunnel is taken to be the Southern Pacific's Northbrae station, on the service the map has on Sutter Street: the source does not name it. The point is as the research places it, at the walk's foot."
+    },
+    "page": {
+        "slug": "fountain-walk",
+        "title": "Where does Fountain Walk go?",
+        "summary": "Down from the Circle to where the train station was, at the mouth of the tunnel.",
+        "text": [
+            "Northbrae was laid out so that every lot was near a train. Fountain Walk was the way down from the Circle and its fountain to the station, by the planners’ association’s account."
+        ]
+    }
+}

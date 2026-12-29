@@ -1,0 +1,19 @@
+{
+    "id": "trestle-glen-stairs",
+    "status": "published",
+    "name": "The Trestle Glen Stairs",
+    "kind": "path",
+    "town": "Oakland",
+    "where": "Between Park Boulevard and Trestle Glen Road",
+    "partOf": "oakland-stairs",
+    "hearsay": "Oakland LocalWiki says so in one line, with no source of its own. It names no stop and no line.",
+    "basis": {
+        "claims": ["localwiki/trestle-glen-stairs-built-for-the-streetcars"],
+        "reasoning": "No service is named: trams ran on Park Boulevard and trains in the glen, and the source does not say which the stairs were for. No point is given, since no source places the stairs more nearly."
+    },
+    "page": {
+        "slug": "trestle-glen-stairs",
+        "title": "Why are there stairs between Park Boulevard and Trestle Glen Road?",
+        "summary": "They are said to have been built after the 1906 earthquake to join the new houses of Trestle Glen to the Key System’s cars."
+    }
+}

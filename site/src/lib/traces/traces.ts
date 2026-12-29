@@ -36,6 +36,14 @@ interface TraceService {
     slug: string | undefined;
 }
 
+/** Another trace, with its page's address. */
+interface TraceLink {
+    slug: string;
+    name: string;
+    /** Its page's heading: the question. */
+    title: string;
+}
+
 /** Everything a trace's page shows. */
 export interface TracePage {
     id: string;
@@ -59,6 +67,10 @@ export interface TracePage {
     /** The photograph that leads the page, by its id. */
     photo: string | undefined;
     sources: TraceSource[];
+    /** The wider trace it is one of, as a town's stairs and paths. */
+    partOf: TraceLink | undefined;
+    /** The traces that are part of it, by name. */
+    parts: TraceLink[];
 }
 
 /** The part of the world round a point that a trace's map shows. */
@@ -101,6 +113,10 @@ export function tracePages(
         });
         const works = [...new Set(rests.map((claim) => claim.source))];
         const point = pointOf(trace);
+        const linkOf = (other: Trace): TraceLink[] =>
+            other.page === undefined || other.status === 'rejected'
+                ? []
+                : [{ slug: other.page.slug, name: other.name, title: other.page.title }];
         const made: TracePage = {
             id: trace.id,
             slug: written.slug,
@@ -122,6 +138,11 @@ export function tracePages(
             }),
             frame: point === undefined ? undefined : frameAround(point),
             photo: written.photo,
+            partOf: traces.filter((other) => other.id === trace.partOf).flatMap(linkOf)[0],
+            parts: traces
+                .filter((other) => other.partOf === trace.id)
+                .flatMap(linkOf)
+                .toSorted((a, b) => a.name.localeCompare(b.name)),
             sources: works.map((id) => {
                 const source = sources.sources[id];
                 const said = rests.filter((claim) => claim.source === id);

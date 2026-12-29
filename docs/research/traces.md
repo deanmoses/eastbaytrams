@@ -253,7 +253,7 @@ Nothing left to see was found.
 
 ### Fountain Walk
 
-- **Only Fountain Walk is the trace.** The owner's test of 28 December 2026, under Oakland's stairs below, keeps a path only where a source ties that one path to a station or a line. Fountain Walk has such a source. Berkeley's other paths have none, and what is said of them here is background.
+- **Judged:** `fountain-walk` and `berkeley-paths` in `data/rail/traces/`. Each path is a trace of its own, and one needs a source of its own that ties it to the trams. Fountain Walk has such a source. No other Berkeley path has one yet, so none has a record.
 - **Spot:** Fountain Walk runs down from the Circle, at Marin Avenue, to Sutter Street by the tunnel's south end, at 37.8892, -122.2723. The other paths are all over the Berkeley hills, numbered 1 to 140 by the city.
 - **Today:** public footpaths and stairs between houses, most with a sign at each end.
 - **What the trains had to do with it:** the developers of the hill tracts built the paths so that buyers with no horse and no car could walk straight down to the trains and trams.
@@ -452,9 +452,9 @@ Nothing left to see was found.
 - **Line:** the Southern Pacific's trains by Fruitvale to Alameda, `sp-lincoln` and `sp-encinal`.
 - **Not done:** whether either pole stands in 2026 was not looked for.
 
-### Stairs and paths to the trams: not a trace
+### Stairs and paths to the trams
 
-Judged and turned down. The record is `data/rail/traces/oakland-stairs.json`: it holds what was read, why it fails, and what evidence would overturn it.
+Judged: the owner turned it down and then took it back, on 28 December 2026, with each stair a trace of its own. The records are `oakland-stairs`, `trestle-glen-stairs` and `davidson-stairs` in `data/rail/traces/`, and `oakland-stairs` says what was not read. The stairs to Northvale station, which a web search reports the East Bay Hills Project as naming, have no record: that page was not read.
 
 ### The name Trestle Glen
 
@@ -568,7 +568,7 @@ Judged and turned down. The record is `data/rail/traces/oakland-stairs.json`: it
 - **Today:** a neighborhood shortcut between houses.
 - **What the trains had to do with it:** the C trains ran behind the houses of the two streets from 1924 to 1958, and the path led from each street to the stop.
 - **Line:** `key-piedmont`, the C, on its extension of 21 November 1924.
-- **How sure:** one source, a newspaper that walked it with a man who rode the trains. It names the path's station and line, so the path passes the owner's test for stairs and paths, which is under Oakland above.
+- **How sure:** one source, a newspaper that walked it with a man who rode the trains. It names the path's station and line. Judged: `holly-place-path` in `data/rail/traces/`.
 - **Sources:**
     - SFGate, July 2023: "Another holdover in Piedmont is the footpath between houses on York Drive and Ricardo Avenue. From 1924 until 1958, the Key's C line ran behind homes on the two parallel streets, and the path connected the streets to the Holly Place neighborhood railroad stop. The homes' backyards were extended to absorb the right of way after the tracks and station were removed, but the path lives on as a neighborhood shortcut."
     - The Piedmont history page, with no source named: "Though much of the station area and the sweeping view of the track between people's houses has been turned into backyards, Holly Place station is a great place to visit."

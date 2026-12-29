@@ -1,0 +1,21 @@
+{
+    "id": "holly-place-path",
+    "status": "published",
+    "name": "The path to Holly Place station",
+    "kind": "path",
+    "town": "Piedmont",
+    "where": "Between York Drive and Ricardo Avenue",
+    "services": ["key-piedmont"],
+    "basis": {
+        "claims": ["sfgate-2023/path-to-holly-place-station"],
+        "reasoning": "The C line is the Key Route's Piedmont line, as the service's record names it. No point is given: the source does not say where along the two streets the path is."
+    },
+    "page": {
+        "slug": "holly-place-path",
+        "title": "Why is there a footpath between York Drive and Ricardo Avenue?",
+        "summary": "It led to a train stop. From 1924 to 1958 the Key System’s C train ran behind the houses, and the path joined both streets to Holly Place station.",
+        "text": [
+            "When the tracks and the station were taken out, the back yards were stretched over the trains’ strip of land. The path was kept, and it is still the neighborhood’s shortcut."
+        ]
+    }
+}

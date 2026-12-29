@@ -1,0 +1,20 @@
+{
+    "id": "davidson-stairs",
+    "status": "published",
+    "name": "The Davidson Stairs",
+    "kind": "path",
+    "town": "Oakland",
+    "where": "From Grand Avenue up to Walker Avenue, and on to Vermont Street",
+    "point": [-122.2445, 37.8148],
+    "partOf": "oakland-stairs",
+    "hearsay": "Oakland LocalWiki says so in one line, with no source of its own. It names no stop.",
+    "basis": {
+        "claims": ["localwiki/davidson-stairs-built-for-the-streetcars"],
+        "reasoning": "No service is named: the source says only the streetcars on Grand Avenue. The point is as the research places it, near Davidson Way."
+    },
+    "page": {
+        "slug": "davidson-stairs",
+        "title": "Why are there stairs up from Grand Avenue to Walker Avenue?",
+        "summary": "They are said to have been built so that people could reach the Key System’s cars on Grand Avenue."
+    }
+}

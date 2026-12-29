@@ -2,7 +2,7 @@
 @component
 The page of one trace: the question a neighbor might ask of it and the answer, a label where it is hearsay, its old
 photographs, its place ringed on the map with the lines it belonged to lit, its story, the lines and the city it
-belongs to, and who says so, in their words. Everything on it comes from data, and a section with no data is left
+belongs to, the wider trace it is one of or the traces that are part of it, and who says so, in their words. Everything on it comes from data, and a section with no data is left
 off. A development page for now: the build leaves it out. docs/history-pages.md plans it, under "Traces pages".
 -->
 <script lang="ts">
@@ -30,6 +30,19 @@ off. A development page for now: the build leaves it out. docs/history-pages.md 
                 },
             ],
         },
+        ...(trace.partOf === undefined
+            ? []
+            : [
+                  {
+                      label: 'One of',
+                      links: [
+                          {
+                              text: trace.partOf.name,
+                              href: resolve('/dev/traces/[slug]', { slug: trace.partOf.slug }),
+                          },
+                      ],
+                  },
+              ]),
         ...(trace.services.length > 0
             ? [
                   {
@@ -79,6 +92,17 @@ off. A development page for now: the build leaves it out. docs/history-pages.md 
         <section>
             <h2>The story</h2>
             {#each trace.text as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+        </section>
+    {/if}
+
+    {#if trace.parts.length > 0}
+        <section>
+            <h2>Ones with a page of their own</h2>
+            <ul>
+                {#each trace.parts as part (part.slug)}
+                    <li><a href={resolve('/dev/traces/[slug]', { slug: part.slug })}>{part.name}</a></li>
+                {/each}
+            </ul>
         </section>
     {/if}
 

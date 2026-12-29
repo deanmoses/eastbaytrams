@@ -37,12 +37,8 @@ const page = (id: string) => {
     return found;
 };
 
-test('every published trace has one page, a rejected one has none, and the pages run north to south', () => {
+test('every published trace has one page, and the pages run north to south', () => {
     assert.equal(pages.length, traces.filter((trace) => trace.status === 'published').length);
-    assert.equal(
-        pages.some((one) => one.id === 'oakland-stairs'),
-        false,
-    );
     const order = pages.map((one) => towns.indexOf(one.town));
     assert.deepEqual(
         order,
@@ -91,4 +87,12 @@ test('a photograph that names a trace is on its page, and the lead is one of the
         if (one.photo !== undefined) assert.equal(shown[0]?.id, one.photo, one.id);
     }
     assert.ok(photosAt(photos, 'key-route-plaza').length > 0);
+});
+
+test('a stair names the stairs of its town, whose page lists it', () => {
+    assert.equal(page('fountain-walk').partOf?.slug, 'berkeley-paths');
+    assert.deepEqual(
+        page('oakland-stairs').parts.map((part) => part.slug),
+        ['davidson-stairs', 'trestle-glen-stairs'],
+    );
 });

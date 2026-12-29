@@ -21,6 +21,8 @@
 --   select id, town, sources, hearsay from traces where status = 'published' and (hearsay is not null or sources < 2)
 -- Candidates that were judged and are no trace, with why, and what would overturn it:
 --   select id, town, rejected_by, rejection, reopen from traces where status = 'rejected'
+-- Every stair and path, by town, with the wider trace each is part of:
+--   select town, id, part_of from traces where kind = 'path' and status = 'published' order by town, id
 -- Every service that rode a track:
 --   select distinct service from legs where track = 'ot-telegraph'
 -- Photographs taken on a track's street, oldest first:
@@ -194,7 +196,7 @@ select
     record->>'$.id' as id, record->>'$.status' as status, record->>'$.name' as name, record->>'$.kind' as kind,
     record->>'$.town' as town, record->>'$.rejection.rule' as rejected_by,
     record->>'$.rejection.reasoning' as rejection, record->>'$.rejection.reopen' as reopen,
-    record->>'$.where' as place, (record->>'$.point[0]')::double as longitude,
+    record->>'$.partOf' as part_of, record->>'$.where' as place, (record->>'$.point[0]')::double as longitude,
     (record->>'$.point[1]')::double as latitude, coalesce(record->>'$.services[*]', []) as services,
     record->>'$.hearsay' as hearsay, coalesce(record->>'$.basis.claims[*]', []) as claims,
     coalesce(record->>'$.basis.against[*]', []) as against, record->>'$.basis.reasoning' as reasoning,

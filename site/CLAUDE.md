@@ -179,6 +179,7 @@ A page for each trace of `data/rail/traces/`: something the trams or trains left
 
 - **A trace's page links to its city and its services, and their pages do not link back.** The owner settled this on 28 December 2026. Never list traces on a city's page.
 - **A rejected trace has no page.** A record whose `status` is `rejected` is kept for what was read and why it failed, and `tracePages()` leaves it out.
+- **A trace that is part of a wider one links to it, and the wider one lists its parts:** a stair and its town's stairs. `partOf` of the record says which.
 - **Hearsay is labeled, never left out.** A trace with `hearsay` shows it in the tablet under the page's opening words.
 - **The page shows the words of every claim the trace rests on,** under "Who says so".
 - **A trace with no point has no map,** and one with no photograph has no picture. Never draw a stand-in for either.

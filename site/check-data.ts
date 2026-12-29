@@ -317,6 +317,14 @@ for (const [id, trace] of traces) {
     for (const service of strings(trace['services'])) {
         if (!services.has(service)) problems.push(`trace ${id}: no service ${service} in data/rail/services/`);
     }
+    const partOf = typeof trace['partOf'] === 'string' ? trace['partOf'] : undefined;
+    const whole = partOf === undefined ? undefined : traces.get(partOf);
+    if (partOf !== undefined && (whole === undefined || whole['partOf'] !== undefined)) {
+        problems.push(`trace ${id}: it is part of ${partOf}, which is no trace or is a part itself`);
+    }
+    if (whole !== undefined && (whole['status'] !== trace['status'] || whole['kind'] !== trace['kind'])) {
+        problems.push(`trace ${id}: it has not the status and the kind of the trace it is part of`);
+    }
     const rejected = trace['status'] === 'rejected';
     if (rejected !== isRecord(trace['rejection'])) {
         problems.push(`trace ${id}: a rejected trace has a rejection, and a published one has none`);
