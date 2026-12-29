@@ -50,6 +50,14 @@ export function withImages(records: Photograph[], images: PhotoImages): PhotoEnt
     });
 }
 
+/** One photograph, by its id. It stops the build where there is none, or none with a copy for the web. */
+export function photoNamed(file: PhotoEntry[], id: string): Photo {
+    const entry = file.find((one) => one.id === id);
+    const photo = entry === undefined ? undefined : shown(entry);
+    if (photo === undefined) throw new Error(`A page asks for the photograph ${id}, which is none with a copy.`);
+    return photo;
+}
+
 /** How far out a date told as `about` may be, in years: a photograph's, then a service's. */
 const ABOUT_PHOTO = 5;
 const ABOUT_SERVICE = 1;

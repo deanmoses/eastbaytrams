@@ -13,7 +13,7 @@ import { pages as companies } from '#lib/companies/built.ts';
 import { townTitle } from '#lib/head.ts';
 import { baseFor } from '#lib/map/base.ts';
 import { network } from '#lib/map/built.ts';
-import { photographsAt, photographsBy, photographsIn, photographsOf } from '#lib/photos/built.ts';
+import { photograph, photographsAt, photographsBy, photographsIn, photographsOf } from '#lib/photos/built.ts';
 import type { Photo } from '#lib/photos/types.ts';
 import { records, towns as townRecords } from '#lib/rail/built.ts';
 import { SECTIONS } from '#lib/sections.ts';
@@ -64,6 +64,13 @@ export const shares: Share[] = [
         ),
     ),
     share('/tram', 'A new kind of tram', undefined, undefined, ''),
+    share(
+        '/trams-came-first',
+        'The trams came first',
+        photograph('car-720-below-a-north-cragmont-billboard'),
+        undefined,
+        '',
+    ),
     share('/reuse', 'Reuse & privacy', undefined, undefined, ''),
     share('/about', 'About the campaign', undefined, undefined, ''),
     share('/contact', 'Get in touch', undefined, undefined, ''),

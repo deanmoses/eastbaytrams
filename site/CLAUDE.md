@@ -12,7 +12,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 
 ## What is here
 
-- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the header over every page, once launched, and the footer under it. The history pages are in `history/`, `services/`, `towns/`, `companies/`, `traces/` and `near/`.
+- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the header over every page, once launched, and the footer under it. The history pages are in `history/`, `trams-came-first/`, `services/`, `towns/`, `companies/`, `traces/` and `near/`.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
 - `launch.ts` — the launch switch. `src/lib/launch.ts` is what a page or a block reads of it. "The launch switch" below.
 - `src/app.html` — the frame every page is set in, with the icons. It names no stylesheet and no font: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
@@ -136,6 +136,7 @@ The addresses:
 - `/towns` and `/towns/<slug>`, as `/towns/berkeley`. The owner settled this on 28 December 2026: no town page at the top level, as `/berkeley`, and no redirect from there.
 - `/companies` and `/companies/<slug>`.
 - `/traces` and `/traces/<slug>`.
+- `/trams-came-first`, how the lines came before the neighborhoods: a page of the history half, written by hand.
 - `/near`, street lookup, with the files it fetches under `/near/base/` and `/near/places/`.
 - `/tram`, the tram the campaign proposes, `/about`, what the campaign wants, why now and who is behind it, `/contact`, where to write to the campaign, and `/reuse`, the terms of reuse and the privacy note, all three of which the footer links to.
 
