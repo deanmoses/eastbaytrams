@@ -1,8 +1,6 @@
 // The sitemap: every page of the site that search engines should list, which static/robots.txt points them to. The
 // build writes it to sitemap.xml from the pages under src/routes/, so a new page is listed without anyone adding it.
-// Before the launch it lists the front page alone, since no other page is published: site/launch.ts is the switch.
 import { pages as companies } from '#lib/companies/built.ts';
-import { launched } from '#lib/launch.ts';
 import { modified } from '#lib/modified.ts';
 import { pages as services } from '#lib/services/built.ts';
 import { ORIGIN } from '#lib/site.ts';
@@ -50,7 +48,7 @@ export const GET: RequestHandler = () => {
     const body = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        ...(launched ? listed : ['/']).map((path) => {
+        ...listed.map((path) => {
             // The day the page's record last changed, where it has a record: never the day of the build.
             const day = modified[path];
             return `  <url><loc>${ORIGIN}${path}</loc>${day === undefined ? '' : `<lastmod>${day}</lastmod>`}</url>`;

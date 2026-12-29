@@ -1,6 +1,6 @@
 // A check of what the build wrote: what a search engine and a link preview read of every page. vite.config.ts runs
-// it on every build, on every page, before it takes out the pages that are not published, so a page that fails
-// stops the build whether the site is launched or not. It holds:
+// it on every build, on every page, before it takes out the development pages, so a page that fails stops the
+// build. It holds:
 //
 //   - one title, with the site's name; the page's own title, which is its og:title, no longer than OWN_TITLE
 //   - one description, of 70 to 160 characters; no title and no description shared by two pages
@@ -11,7 +11,7 @@
 //     breadcrumb trail on every page but the front page
 //   - HTML of no more than PAGE_BYTES
 //   - `lang` on the page, exactly one h1, no heading level skipped, and words for every picture
-//   - a sitemap that lists every such page once and nothing else, once launched
+//   - a sitemap that lists every such page once and nothing else
 //
 // A page marked `noindex` is held only to its title, its language, its headings and its pictures, and a
 // development page to nothing.
@@ -82,7 +82,7 @@ function partAddresses(value: unknown, key = ''): string[] {
 }
 
 /** What is wrong with the heads of the pages a build wrote into `folder`, each fault a line. */
-export async function faultsOf(folder: string, launched: boolean): Promise<string[]> {
+export async function faultsOf(folder: string): Promise<string[]> {
     const faults: string[] = [];
     const titles = new Map<string, string[]>();
     const descriptions = new Map<string, string[]>();
@@ -220,7 +220,7 @@ export async function faultsOf(folder: string, launched: boolean): Promise<strin
     ]
         .map((found) => found.groups?.['address'] ?? '')
         .toSorted();
-    const wanted = (launched ? listable : ['/']).map((page) => ORIGIN + page).toSorted();
+    const wanted = listable.map((page) => ORIGIN + page).toSorted();
     if (sitemap.join('\n') !== wanted.join('\n')) {
         const extra = sitemap.filter((address) => !wanted.includes(address));
         const missing = wanted.filter((address) => !sitemap.includes(address));
@@ -233,7 +233,7 @@ export async function faultsOf(folder: string, launched: boolean): Promise<strin
 
 // eslint-disable-next-line n/no-unsupported-features/node-builtins -- Node 24, which the site needs, has it
 if (import.meta.main) {
-    const faults = await faultsOf(process.argv[2] ?? 'build', process.argv.includes('--launched'));
+    const faults = await faultsOf(process.argv[2] ?? 'build');
     for (const fault of faults) console.error(`check-heads: ${fault}`);
     if (faults.length > 0) process.exitCode = 1;
     else console.log('check-heads: passed');

@@ -1,8 +1,8 @@
 <!--
 @component
 The index of the development pages: where the owner starts. It links every page under dev/, with a line on what each
-shows, and the history pages, which are at their own addresses and stay off the live site until its launch. A
-development page itself: no build publishes it.
+shows, and the history pages, which are at their own addresses on the live site. A development page itself: no
+build publishes it.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -22,7 +22,7 @@ development page itself: no build publishes it.
             ],
         },
         {
-            title: 'History pages, held for the launch',
+            title: 'History pages',
             pages: [
                 {
                     href: resolve('/services'),
@@ -85,10 +85,7 @@ development page itself: no build publishes it.
 
 <main>
     <PageTitle title="Development pages" above={[{ href: resolve('/'), text: 'East Bay Trams' }]}>
-        <p>
-            The owner’s tools, which no build publishes, and the history pages, which stay off the live site until its
-            launch.
-        </p>
+        <p>The owner’s tools, which no build publishes, and the history pages.</p>
     </PageTitle>
 
     {#each groups as group (group.title)}

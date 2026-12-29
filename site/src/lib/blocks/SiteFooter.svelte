@@ -4,8 +4,7 @@ The foot of a page: whose site it is, where to write, and the way to the terms a
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
-    import { launched } from '#lib/launch.ts';
-    import { MAIL, SITE_NAME } from '#lib/site.ts';
+    import { SITE_NAME } from '#lib/site.ts';
     import Squares from './Squares.svelte';
 </script>
 
@@ -13,19 +12,13 @@ The foot of a page: whose site it is, where to write, and the way to the terms a
     <Squares />
     <p class="name">{SITE_NAME}</p>
     <p>The campaign to bring trams back to the&nbsp;East&nbsp;Bay.</p>
-    <!-- Before the launch neither page is published, so the address and the terms are here. -->
-    {#if launched}
-        <p>
-            <a href={resolve('/about')}>About</a>
-            <span aria-hidden="true">&middot;</span>
-            <a href={resolve('/contact')}>Contact</a>
-            <span aria-hidden="true">&middot;</span>
-            <a href={resolve('/reuse')}>Reuse &amp; privacy</a>
-        </p>
-    {:else}
-        <p>Write to us: <a href="mailto:{MAIL.hello}">{MAIL.hello}</a></p>
-        <p>The campaign&rsquo;s drawings and writing are in the public domain: use them for anything.</p>
-    {/if}
+    <p>
+        <a href={resolve('/about')}>About</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href={resolve('/contact')}>Contact</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href={resolve('/reuse')}>Reuse &amp; privacy</a>
+    </p>
 </footer>
 
 <style>

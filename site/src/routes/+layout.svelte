@@ -1,8 +1,7 @@
 <!--
 @component
 What every page is set in. It loads the two stylesheets every page shares, colors first, so the build bundles them
-with the styles of the page's own blocks, and it puts the footer under the page and, once the site is launched, the
-header over every page. site/launch.ts is the launch switch.
+with the styles of the page's own blocks, and it puts the header over every page and the footer under it.
 -->
 <script lang="ts">
     import { page } from '$app/state';
@@ -10,13 +9,12 @@ header over every page. site/launch.ts is the launch switch.
     import '../style.css';
     import SiteFooter from '#lib/blocks/SiteFooter.svelte';
     import SiteHeader from '#lib/blocks/SiteHeader.svelte';
-    import { launched } from '#lib/launch.ts';
     import type { LayoutProps } from './$types';
 
     let { children }: LayoutProps = $props();
 </script>
 
-{#if launched}<SiteHeader onPoster={page.route.id === '/'} />{/if}
+<SiteHeader onPoster={page.route.id === '/'} />
 
 {@render children()}
 

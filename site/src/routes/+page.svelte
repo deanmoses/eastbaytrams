@@ -9,7 +9,6 @@ reader to write in.
     import PageHead from '#lib/blocks/PageHead.svelte';
     import StreetForm from '#lib/blocks/StreetForm.svelte';
     import WholeMap from '#lib/blocks/WholeMap.svelte';
-    import { launched } from '#lib/launch.ts';
     // The widths the build writes the picture at, in px. The file itself is 1536 wide.
     import tramOnStreet from '#lib/pictures/tram-on-street.webp?w=1536;1152;768;540&enhanced';
     import type { PageProps } from './$types';
@@ -65,35 +64,23 @@ reader to write in.
             <li><b>On time.</b> In their own lane, so traffic can&rsquo;t hold them up.</li>
             <li><b>Frequent.</b> Driverless, so they can come often.</li>
         </ul>
-        <!-- Its page is held back with the rest until the launch. -->
-        {#if launched}<p class="more"><a href={resolve('/tram')}>Meet the tram</a></p>{/if}
+        <p class="more"><a href={resolve('/tram')}>Meet the tram</a></p>
     </section>
 
-    <!-- Held back until the launch, as the search it leads to is. -->
-    {#if data.old}
-        <section class="old">
-            <h2>The East&nbsp;Bay Historic&nbsp;Rail&nbsp;Network</h2>
-            <WholeMap map={data.old.map} />
-            <h3>Were there trams near&nbsp;you?</h3>
-            <StreetForm places={data.old.places} />
-        </section>
-    {/if}
+    <section class="old">
+        <h2>The East&nbsp;Bay Historic&nbsp;Rail&nbsp;Network</h2>
+        <WholeMap map={data.old.map} />
+        <h3>Were there trams near&nbsp;you?</h3>
+        <StreetForm places={data.old.places} />
+    </section>
 
-    <!-- The contact page is held back with the rest until the launch, so until then the page ends as it did. -->
-    {#if launched}
-        <section>
-            <h2>Count me in</h2>
-            <p>
-                Want trams back in your town? Want to get involved in the campaign?
-                <a href={resolve('/contact')}>Tell us so</a>.
-            </p>
-        </section>
-    {:else}
-        <section>
-            <h2>More is coming</h2>
-            <p>Stay tuned. This campaign is just beginning.</p>
-        </section>
-    {/if}
+    <section>
+        <h2>Count me in</h2>
+        <p>
+            Want trams back in your town? Want to get involved in the campaign?
+            <a href={resolve('/contact')}>Tell us so</a>.
+        </p>
+    </section>
 </main>
 
 <style>

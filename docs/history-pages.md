@@ -30,7 +30,7 @@ A Svelte component that draws the old network from the records of it. It is not 
 
 ### Service pages
 
-A page for each old service, a tram or a train, with historical photos and generated maps. A service is what a passenger rode, as `docs/domain-model.md` says. "Route" and "line" are a reader's words for one, and stay in headings and copy: the code, the data and the addresses say "service". The pages are at `/services/<slug>`, with their index at `/services`, held back until the launch as `site/CLAUDE.md` says under "The launch switch".
+A page for each old service, a tram or a train, with historical photos and generated maps. A service is what a passenger rode, as `docs/domain-model.md` says. "Route" and "line" are a reader's words for one, and stay in headings and copy: the code, the data and the addresses say "service". The pages are at `/services/<slug>`, with their index at `/services`.
 
 - **Every route gets its own page,** even a tiny one.
 - **Include the lettered transbay lines** (A, B, C, E, F, H) as its own clearly marked set. They are more famous than the trams.

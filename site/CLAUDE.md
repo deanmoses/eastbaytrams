@@ -1,6 +1,6 @@
 # The website
 
-The source of eastbaytrams.org. It launched on 29 December 2026: the campaign's pages and the history pages are all live. "The launch switch" below explains the switch that held them back. A push to `main` publishes, as "Publishing" explains.
+The source of eastbaytrams.org. The campaign's pages and the history pages are all live. A push to `main` publishes, as "Publishing" explains.
 
 ## SvelteKit, built to plain files
 
@@ -12,9 +12,8 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 
 ## What is here
 
-- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the header over every page, once launched, and the footer under it. The history pages are in `history/`, `trams-came-first/`, `services/`, `towns/`, `companies/`, `traces/` and `near/`.
+- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the header over every page and the footer under it. The history pages are in `history/`, `trams-came-first/`, `services/`, `towns/`, `companies/`, `traces/` and `near/`.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
-- `launch.ts` — the launch switch. `src/lib/launch.ts` is what a page or a block reads of it. "The launch switch" below.
 - `src/app.html` — the frame every page is set in, with the icons. It names no stylesheet and no font: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
 - **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `src/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
 - `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares, the head of a plain page (`PageTitle.svelte`), the ruled list of facts under it (`Facts.svelte`), the figure a map sits in on a page of text (`MapFigure.svelte`), and a note under a table cell's own words (`CellNote.svelte`), which the service and town pages use, though a service's page has no list of facts, a date in words marked up as a `<time>` (`DateInWords.svelte`), the tablet that says a page is provisional (`Notice.svelte`), the old photographs of a page (`Photographs.svelte`) with what is said under one (`PhotoCaption.svelte`), the map of the whole network with its line of help (`WholeMap.svelte`), the form that leads into street lookup (`StreetForm.svelte`), the header (`SiteHeader.svelte`) with the logo (`Logo.svelte`), and the footer.
@@ -40,7 +39,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `static/` — files published as they are, at the same path: `static/robots.txt` is served at `/robots.txt`.
 - `static/_headers` — the headers Cloudflare adds to the files it serves: the ban on framing and the referrer policy. **Never set long caching there:** Cloudflare puts it on "not found" answers too, so a visitor during a deploy could keep a broken page for as long as it lasts. The year's caching of the files under `/app/immutable/` is a rule in `infra/eastbaytrams.tf`, so renaming that folder means changing the rule. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt` — what search engines read first: everyone may index the site, and where its sitemap is.
-- `src/routes/sitemap.xml/+server.ts` — writes `sitemap.xml`, the list of the site's pages, from the pages under `src/routes/`: the front page alone before the launch.
+- `src/routes/sitemap.xml/+server.ts` — writes `sitemap.xml`, the list of the site's pages, from the pages under `src/routes/`.
 - `src/routes/share/` — draws each page's share picture to `/share/<the page's path>.jpg`.
 - `src/routes/+layout.server.ts` — hands every page's head its share picture and the day its record last changed.
 - `src/lib/site.ts` — the site's address and names, for the places that must give a whole address.
@@ -54,7 +53,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `svelte-options.ts` — the Svelte compiler's options, in a file of their own so that the build and the lint read the same ones.
 - `eslint.config.ts`, `prettier.config.ts`, `stylelint.config.ts`, `knip.jsonc` — the lint's config. "The lint" below.
 - `.npmrc` — npm refuses a Node older than `package.json` allows, and never picks a package version less than 7 days old.
-- `vite.config.ts` — the build's config: SvelteKit, its static adapter, the content security policy, and the step that keeps out of `build/` the development pages and, before the launch, every page but the front page and the 404.
+- `vite.config.ts` — the build's config: SvelteKit, its static adapter, the content security policy, and the step that keeps the development pages out of `build/`.
 - `package.json`, `package-lock.json` — the Node packages, at exact versions. Dependabot raises them, as "Dependency updates" below says. To raise one by hand, commit the lockfile with it. `allowScripts` in `package.json` says which packages may run a script when installed: none do.
 - **TypeScript stays at 6,** not 7. The owner chose 6 on 27 December 2026, because `svelte-check` calls its TypeScript 7 support experimental and needs a helper package for it. The lint's typed rules also need it: they come from typescript-eslint, which does not take TypeScript 7 yet (8.76 allows below 6.1). TypeScript has no part in building the site.
 - `wrangler.jsonc` — the config of the Cloudflare Worker that serves `build/`.
@@ -67,17 +66,16 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 It needs Node 24 or later. `.node-version` names the version CI and the deploy use, and is the one place to change it. Run these in `site/`:
 
 - `npm ci` — installs the packages, once, and again after `package-lock.json` changes.
-- `npm run dev` — the dev server, with every page as it will be once launched, and the development pages. The `site` entry of `.claude/launch.json` starts it on port 5183, or on a free port when another session's server holds that one.
-- `npm run build` — writes the site to `build/`, as the launch switch allows. This is what gets published.
-- `npm run build:launched` — writes the launched site whatever the switch says, to look at before the launch with `npm run preview`. Never publish this build.
-- `npm run build:dev-pages` — the launched site with the development pages kept too. Never publish this build.
+- `npm run dev` — the dev server, with every page and the development pages. The `site` entry of `.claude/launch.json` starts it on port 5183, or on a free port when another session's server holds that one.
+- `npm run build` — writes the site to `build/`. This is what gets published.
+- `npm run build:dev-pages` — the site with the development pages kept too. Never publish this build.
 - `npm run preview` — serves what the last build wrote, as the live site would. The `site-built` entry of `.claude/launch.json` starts it.
 - `npm run check` — the type check of the pages, components and build scripts, by `svelte-check`. A warning fails it.
 - `npm run lint` — the lint, below. `npm run format` rewrites files the way its formatter wants them, and `npm run lint:fix` applies the fixes ESLint and Stylelint can make themselves.
 - `npm run quality` — format, lint, type check and tests in one, to run before a commit. It does not build: `scripts/check.sh` does.
 - `npm test` — the tests of the code in `src/`, run by Node's own test runner.
 
-`scripts/check.sh` runs the repo's lint, then this lint, the type check, the tests and the build, which itself stops at a page whose head `check-heads.ts` faults, and fails if `build/` holds a development page or, before the launch, anything but the front page and the 404. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
+`scripts/check.sh` runs the repo's lint, then this lint, the type check, the tests and the build, which itself stops at a page whose head `check-heads.ts` faults, and fails if `build/` holds a development page or lacks a page of each kind. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
 
 `assets.ts` runs at the start of every build and when the dev server starts. Git ignores what it writes. It writes `colors.css` and the font into `src/built/`, for the build to bundle under addresses named after their contents, and the tram drawings into `static/built/`, to be published as they are:
 
@@ -112,17 +110,11 @@ Dependabot proposes updates every Monday, as pull requests: the packages of `sit
 - **Not covered:** the Wrangler version in the deploy workflow.
 - **`overrides` in `package.json` hold `domutils` and `katex`** above what `postcss-html` and `markdownlint-cli2` ask for, since the versions those ask for have known vulnerabilities. Dependabot does not raise an override. Drop each once `npm ls` shows its package asked for at a fixed version.
 
-## The launch switch
+## What is published
 
 From here to "Rules", a line stays only if an agent without it would likely do something wrong: no account of what a page shows, which the code gives.
 
-The site launched on 29 December 2026. `LAUNCHED` in `launch.ts` is the one switch, and it is `true`. **Never turn it back without the owner's word:** that takes every page but the front page off the live site. The owner has approved the map for the launch.
-
-- **While it is false,** every build still renders every page and its share picture, which proves they build, and checks every page's head. `vite.config.ts` then leaves in `build/` only `index.html`, `__data.json`, `404.html`, `sitemap.xml`, `app/` and the files of `static/`; the sitemap lists the front page alone; the header is not drawn; the front page has no map and no street lookup; and the footer gives one address to write to and the terms of reuse in words, since the pages it would link to are not published. `__data.json` is the front page's data. No page fetches it now that every link is a whole page load, but a browser still holding the site's scripts from before that does: without it the 404 page's link to the front page draws "404 Not Found" there. `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
-- **To launch,** set it to `true` in a commit that changes nothing else, and push. Everything outside `src/routes/dev/` is then published and listed, and `scripts/check.sh` asks for a page of each kind instead.
-- **To see the launched site first,** `npm run build:launched` and then `npm run preview`. The dev server always shows it.
-- **A page or a block asks `launched` of `src/lib/launch.ts`,** never the file `launch.ts`: `vite.config.ts` writes the answer in, true on the dev server and in a preview build. Use it only for what the live front page and 404 page would otherwise show early.
-- **A new page outside `dev/` is published by its own push.**
+**A push publishes every page outside `src/routes/dev/`,** a new one too, and the sitemap lists it. A bad publish is undone by reverting its commit.
 
 The addresses:
 
@@ -155,7 +147,7 @@ A page under `src/routes/dev/` is a tool for the owner: the data's weak spots, t
 
 ## The network map
 
-`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". The network data is a first reading with known gaps, which `/dev/quality` shows. The front page shows it only once launched, through `src/routes/+page.server.ts`.
+`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". The network data is a first reading with known gaps, which `/dev/quality` shows. The front page shows it through `src/routes/+page.server.ts`.
 
 - **The site only reads `maps/network/`,** through the `#maps` alias. Never edit it from here.
 - **The whole network's map** is `whole()` from `src/lib/map/whole.ts`, drawn by `src/lib/blocks/WholeMap.svelte`, on the front page and `/history`.
@@ -172,7 +164,7 @@ A page under `src/routes/dev/` is a tool for the owner: the data's weak spots, t
 - **Filters take service ids, and a reader sees numbers and names.** `{ routed: true }` chooses the numbered tram routes of the 1932 list: the services with a day on the stretch.
 - **Two lines of one kind side by side on a street are a fault in the data,** not something to work around here. `maps/network/CLAUDE.md` says where to look, under "A divided street is traced along one roadway".
 - **Never write the map file's type by hand.** `schema-types.ts` makes it from the schema. `src/lib/map/types.ts` holds what `networkOf()` returns and the shapes of the other files of `maps/network/`, written by hand: nothing checks those against the files but the build and the test, and a file of a new shape needs its type there and a line in `src/maps.d.ts`.
-- **The base map and the links cost page weight.** "The launch switch" above gives the numbers.
+- **The base map and the links cost page weight.** "What is published" above gives the numbers.
 - **Nothing tests the SVG the component writes.** Look at `/dev/maps` after a change. A town name's place was set by eye: look at the town pages and the indexes after moving one.
 
 ## Service pages
@@ -255,7 +247,7 @@ A service's page shows the old photographs taken where it ran, a town's those ta
 `src/lib/blocks/PageHead.svelte` writes everything a search engine or a link preview reads of a page, with the icons in `src/app.html`. It is all static. `docs/history-pages.md` gives the aim: to win searches such as "were there trams in Berkeley?", to be what an AI summary cites, and for a shared link to look good.
 
 - **A new page** puts `<PageHead>` at its top with its own `title`, without the site's name, its `description`, its `kind` and, in the history half, its `trail`. The component works out the page's address, and writes the canonical link, the `og:` tags and the structured data. The sitemap lists the page by itself. **A new page also needs a line in `shares` in `src/lib/share/built.ts`,** or the build stops: two pages may not share a picture.
-- **`check-heads.ts` holds every built page to all of this,** and its header lists what it asks. `vite.config.ts` runs it on every build, before the pages that are not published are taken out, so a fault stops any build. Run it alone with `node check-heads.ts build --launched` after `npm run build:launched`.
+- **`check-heads.ts` holds every built page to all of this,** and its header lists what it asks. `vite.config.ts` runs it on every build, before the development pages are taken out, so a fault stops any build. Run it alone with `node check-heads.ts build` after `npm run build`.
 - **A title is never cut.** A browser tab shows the page's title and then the site's name, whatever the length: a search engine cuts from the end, which is the name, and shows the site's name above the title anyway. `og:title` is the title alone. The check refuses a page's own title over 70 characters, so shorten the record's title, not the code.
 - **A description is whole sentences,** by `described()` of `src/lib/head.ts`, under about 160 characters. The check refuses one under 70, and two pages with the same one.
 - **Whole addresses.** The canonical link, the `og:` tags and the structured data need addresses with the domain, `https://eastbaytrams.org/...`. Everything else in the page stays relative.
