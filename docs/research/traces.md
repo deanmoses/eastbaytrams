@@ -268,6 +268,7 @@ Nothing left to see was found.
 
 ### Rose Walk
 
+- **Judged:** `rose-walk` in `data/rail/traces/`.
 - **Spot:** between Euclid Avenue and Le Roy Avenue, a block north of Rose Street. No point was read from a source.
 - **Today:** a walk and a curved double stair in pink concrete among houses and cottages, a city landmark, finished in 1913 to Bernard Maybeck's design.
 - **What the trams had to do with it:** it joined the houses up the hill to the trams on Euclid Avenue, by the paths' own association.
@@ -473,6 +474,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The Oakmore stairs from Leimert Boulevard
 
+- **Judged:** `oakmore-stairs` in `data/rail/traces/`.
 - **Spot:** from Leimert Boulevard up to Arden Place by way of Bridgeview Drive, in Oakmore, east of the Leimert Bridge. No point was read from a source.
 - **Today:** public stairs in two flights, which the homes association calls stairs 1 and 2 of its four. The city rebuilt the worst of them after 2001.
 - **What the trams had to do with it:** by one magazine, built in the 1920s for the way down to the trams that crossed the bridge.
@@ -618,6 +620,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The Hall Fenway
 
+- **Judged:** `hall-fenway` in `data/rail/traces/`.
 - **Spot:** a path between Wildwood Avenue and Crocker Avenue, by the gate of Crocker Park. No point was read from a source.
 - **Today:** a planted public path, the city's since 1963.
 - **What the trams had to do with it:** it is the tram line's own strip. When the line closed most of the strip was sold for houses, and a neighbor had the city take this piece for a path.

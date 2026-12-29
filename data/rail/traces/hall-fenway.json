@@ -1,0 +1,21 @@
+{
+    "id": "hall-fenway",
+    "status": "published",
+    "name": "The Hall Fenway",
+    "kind": "path",
+    "town": "Piedmont",
+    "where": "Between Wildwood Avenue and Crocker Avenue, by the gate of Crocker Park",
+    "services": ["key-10"],
+    "basis": {
+        "claims": ["piedmont-exedra-2025/hall-fenway-was-the-streetcar-right-of-way"],
+        "reasoning": "A path on the tram's own ground, and no path to a stop, so it is part of no town's stairs. That most of the strip was sold for houses is the research's telling, which the Highland Avenue trace's claims agree with. No point: none was read from a source."
+    },
+    "page": {
+        "slug": "hall-fenway",
+        "title": "What was the Hall Fenway before it was a path?",
+        "summary": "The tram’s own strip of land. Route 10 ran along it through Piedmont until 1948.",
+        "text": [
+            "When the trams stopped, most of their strip was sold for houses. This piece, between Wildwood Avenue and Crocker Avenue by the gate of Crocker Park, became the city’s in 1963, and it is a planted public path."
+        ]
+    }
+}
