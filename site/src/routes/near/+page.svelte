@@ -17,10 +17,9 @@ the place's streets are fetched as a file, and what is typed goes nowhere. docs/
     import type { Addresses } from '#lib/lookup/address.ts';
     import { WALK, servicesNear, told, within } from '#lib/lookup/near.ts';
     import type { Near } from '#lib/lookup/near.ts';
-    import PickMap from '#lib/map/PickMap.svelte';
-    import { baseIn, isStretch } from '#lib/map/drawing.ts';
-    import type { Base, Frame, MapData, Point } from '#lib/map/types.ts';
-    import { labelsOf } from '#lib/map/measure.ts';
+    import ZoomMap from '#lib/map/ZoomMap.svelte';
+    import { BOUNDS, streetsOfToday } from '#lib/map/today.ts';
+    import type { Base, Frame, Point, Street } from '#lib/map/types.ts';
     import { spelledOut } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
@@ -227,21 +226,18 @@ the place's streets are fetched as a file, and what is typed goes nowhere. docs/
         const up = (UP * reach) / M_PER_DEG;
         return [lon - across, lat - up, lon + across, lat + up];
     });
-    const stretches = $derived(data.network.features.filter((feature) => isStretch(feature)));
-    const labels = $derived(frame === undefined ? [] : labelsOf([], stretches, frame));
-    /** The map of the spot: the whole network over today's streets, each line a link with a card. */
-    const map: MapData | undefined = $derived(
-        frame === undefined || fetched === undefined
-            ? undefined
-            : {
-                  network: data.network,
-                  water: data.water,
-                  frame,
-                  base: baseIn(fetched.base, frame),
-                  labels,
-                  cards: data.cards,
-              },
-    );
+    // Every street of today, fetched once an answer has a map: until it comes, the map has the place's own streets,
+    // which came with its addresses and have no names.
+    let everywhere = $state.raw<Street[]>();
+    let sought = false;
+    $effect(() => {
+        if (frame === undefined || sought) return;
+        sought = true;
+        void streetsOfToday().then((all) => {
+            everywhere = all;
+        });
+    });
+    const ground = $derived(everywhere ?? (fetched?.base.streets ?? []).map((line): Street => ({ ...line, name: '' })));
 
     // The answer's own address. It holds the place, the street, and the house number or the cross street, so that
     // a reload or a link comes back to the same answer.
@@ -476,11 +472,25 @@ the place's streets are fetched as a file, and what is typed goes nowhere. docs/
         {/if}
     </section>
 
-    {#if spot !== undefined && map !== undefined}
+    {#if spot !== undefined && frame !== undefined && fetched !== undefined}
         <MapFigure
-            caption="A click on a line shows its facts. Distances are in a straight line, not along the streets."
+            caption="Drag the map to move it, and zoom with the buttons. A click on a line shows its facts. Distances are in a straight line, not along the streets."
         >
-            <PickMap {map} marks={[spot.at]} alt="The historic tram and train lines round {spot.words}." />
+            <!-- A map made anew for each answer, so that it opens round that spot. -->
+            {#key frame}
+                <ZoomMap
+                    network={data.network}
+                    water={data.water}
+                    streets={ground}
+                    landmarks={data.landmarks}
+                    cards={data.cards}
+                    called={data.called}
+                    bounds={BOUNDS}
+                    open={frame}
+                    marks={[{ at: spot.at }]}
+                    alt="The historic tram and train lines round {spot.words}."
+                />
+            {/key}
         </MapFigure>
     {/if}
 </main>

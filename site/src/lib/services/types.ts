@@ -2,7 +2,7 @@
 // of a service is worked out from the records, in src/lib/rail/told.ts, which has its shape. maps/buses/CLAUDE.md
 // describes the buses' file: nothing checks its type against it but the build and services.test.ts. The records under
 // data/rail/ and the built map file have schemas, and their types are made from those.
-import type { Frame, Label } from '../map/types.ts';
+import type { Frame } from '../map/types.ts';
 import type { Cited, OtherName } from '../rail/told.ts';
 import type { Source } from '../sources/sources.ts';
 
@@ -167,8 +167,6 @@ export interface ServicePage {
     covered: number | undefined;
     /** The part of the world a map of it shows, and nothing where no part of it is drawn. */
     frame: Frame | undefined;
-    /** The street names of that map: its own streets, and the longer of the others that carried rails. */
-    labels: Label[];
     /** The sources its rails and dates rest on. */
     sources: Source[];
     /** What its story rests on, apart from those. */

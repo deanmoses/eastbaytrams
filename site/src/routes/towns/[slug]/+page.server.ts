@@ -14,7 +14,7 @@ export const load: PageServerLoad = ({ params }) => {
     if (page === undefined) error(404, 'There is no town page at this address.');
     return {
         page,
-        map: stillMap(`towns/${page.slug}`, pageMap(page.frame, { labels: page.labels }), {
+        map: stillMap(`towns/${page.slug}`, pageMap(page.frame), {
             lit: page.lit,
             outside: page.name,
             alt: `The historic tram and train lines of ${page.name}, lit up on a map of the lines around them.`,

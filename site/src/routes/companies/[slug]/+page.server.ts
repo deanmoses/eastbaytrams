@@ -13,7 +13,7 @@ export const load: PageServerLoad = ({ params }) => {
     if (page === undefined) error(404, 'There is no company page at this address.');
     return {
         page,
-        map: stillMap(`companies/${page.slug}`, pageMap(page.frame, { labels: page.labels }), {
+        map: stillMap(`companies/${page.slug}`, pageMap(page.frame), {
             lit: page.lit,
             // Lines of one kind are drawn heavier.
             strong: new Set(page.services.map((service) => service.kind)).size === 1,

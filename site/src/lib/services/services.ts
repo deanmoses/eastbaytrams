@@ -3,7 +3,7 @@
 // from disk. site/CLAUDE.md says more, under "Service pages".
 import { isStretch } from '../map/drawing.ts';
 import type { OldNames } from '../map/network.ts';
-import { between, frameOf, labelsOf, lengthOf, flat, segments, span } from '../map/measure.ts';
+import { between, frameOf, lengthOf, flat, segments, span } from '../map/measure.ts';
 import type { Flat } from '../map/measure.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, companyOf, kindOf, operatorOf, sourcesOf } from '../rail/records.ts';
@@ -377,7 +377,6 @@ export function servicePages(
                 met: met(id),
                 ...busesOf(id, overlaps),
                 frame,
-                labels: frame === undefined ? [] : labelsOf(rode, stretches, frame),
                 sources: Object.entries(sources.sources)
                     .filter(([source]) => cited.has(source))
                     .map(([, source]): Source => source)

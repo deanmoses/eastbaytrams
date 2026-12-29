@@ -64,7 +64,6 @@ test('every service with a page is drawn and has a map, but for the ones known n
     for (const candidate of pages.filter((each) => each.frame !== undefined)) {
         assert.ok(candidate.metres > 0, candidate.id);
         assert.ok(candidate.streets.length > 0, candidate.id);
-        assert.ok(candidate.labels.length > 0, candidate.id);
         assert.ok(candidate.buses.length <= 4, candidate.id);
         assert.ok(candidate.sources.length > 0, candidate.id);
     }
@@ -82,18 +81,6 @@ test('every street a run of a service with a page rides is a street it is drawn 
 test('every drawn service has its buses worked out', () => {
     for (const candidate of pages.filter((each) => each.frame !== undefined)) {
         assert.notEqual(candidate.covered, undefined, candidate.id);
-    }
-});
-
-test('a map holds the whole service, with room round it', () => {
-    for (const candidate of pages) {
-        if (candidate.frame === undefined) continue;
-        const [west, south, east, north] = candidate.frame;
-        for (const label of candidate.labels) {
-            assert.ok(label.at !== undefined, candidate.id);
-            const [longitude, latitude] = label.at;
-            assert.ok(west < longitude && longitude < east && south < latitude && latitude < north, candidate.id);
-        }
     }
 });
 

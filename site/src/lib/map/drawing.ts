@@ -301,12 +301,14 @@ const NAME_CLEAR = 5;
  * Today's streets and landmarks as shapes: one path for each class of street, the areas, the landmarks that are
  * lines, a dot for each that is a point, and each one's name. `taken` is spots on the drawing that a name must keep
  * off, such as the lit lines and the page's own lettering: a point's name goes to another side of its dot to keep
- * clear of them and of the names before it, and a name with no clear place is left out, with its dot.
+ * clear of them and of the names before it, and a name with no clear place is left out, with its dot. A name lies
+ * whole inside `within`, the part of the drawing a reader sees, where that is not all of it.
  */
 export function baseDrawing(
     base: Base,
     view: View,
     taken: Pixel[] = [],
+    [west, north, east, south]: Box = [0, 0, view.width, view.height],
 ): {
     streets: { class: Street['class']; d: string }[];
     areas: string;
@@ -316,20 +318,20 @@ export function baseDrawing(
 } {
     // Freeways lie under the main streets.
     const classes: Street['class'][] = ['minor', 'freeway', 'major'];
-    const onDrawing = ([x, y]: Pixel): boolean => x > 0 && x < view.width && y > 20 && y < view.height - 20;
+    const onDrawing = ([x, y]: Pixel): boolean => x > west && x < east && y > north + 20 && y < south - 20;
     const boxes: Box[] = [];
     const clear = (name: PlaceName): boolean => {
         const [left, top, right, bottom] = boxOf(name).map(
             (value, index) => value + (index < 2 ? -NAME_CLEAR : NAME_CLEAR),
         );
         if (left === undefined || top === undefined || right === undefined || bottom === undefined) return false;
-        if (left < 0 || right > view.width || top < 20 || bottom > view.height - 20) return false;
+        if (left < west || right > east || top < north + 20 || bottom > south - 20) return false;
         if (taken.some(([x, y]) => x > left && x < right && y > top && y < bottom)) return false;
         return boxes.every((box) => box[0] >= right || box[2] <= left || box[1] >= bottom || box[3] <= top);
     };
     const names: PlaceName[] = [];
     const spots: Pixel[] = [];
-    for (const landmark of base.landmarks) {
+    for (const landmark of base.unnamed === true ? [] : base.landmarks) {
         // A name whose place is off the drawing, as a park's that the frame shows a corner of, is left out.
         const name = placeNames(landmark, view)
             .filter((place) => onDrawing(place.at))
@@ -375,45 +377,6 @@ export interface Part {
 
 /** The whole of a map. */
 export const WHOLE: Part = { top: 0, right: 0, bottom: 0, left: 0 };
-
-// The card's margin from the edge of the part it lies in, as a part of the map. ServiceCard.svelte's styles hold it too.
-const MARGIN = 0.035;
-
-/**
- * The part of a map that is on screen. `box` is where the map lies in a window `across` by `down` px, as
- * `getBoundingClientRect()` gives it. A map that is all off screen gives a part with no size, at the edge nearest.
- */
-export function partOnScreen(
-    box: { left: number; top: number; width: number; height: number },
-    [across, down]: [number, number],
-): Part {
-    if (box.width <= 0 || box.height <= 0) return WHOLE;
-    const part = (px: number, of: number): number => Math.min(1, Math.max(0, px / of));
-    return {
-        top: part(-box.top, box.height),
-        right: part(box.left + box.width - across, box.width),
-        bottom: part(box.top + box.height - down, box.height),
-        left: part(-box.left, box.width),
-    };
-}
-
-/**
- * A part of a map grown, where it has to be, to hold a service's card and its margins: a card laid in a corner of it
- * is then wholly on the map. The map is `wide` by `tall` px on the page and the card `high` px tall, as for
- * `cardShare()`.
- */
-export function roomFor(part: Part, wide: number, tall: number, high: number): Part {
-    if (wide <= 0 || tall <= 0) return part;
-    const [width, height] = cardSize(wide, tall, high);
-    const across = Math.min(1, width + 2 * MARGIN);
-    const down = Math.min(1, height + 2 * MARGIN);
-    // Both edges give way, each by its share of what is off the part.
-    const give = (from: number, to: number, need: number): number =>
-        from + to > 1 - need ? (1 - need) / (from + to) : 1;
-    const x = give(part.left, part.right, across);
-    const y = give(part.top, part.bottom, down);
-    return { top: part.top * y, right: part.right * x, bottom: part.bottom * y, left: part.left * x };
-}
 
 /**
  * The corner of a frame for a card laid over the map about a service. `box` is the card's width and
@@ -470,7 +433,7 @@ export function cardShare(wide: number, tall: number, high: number): [number, nu
  * height, and `share` is the card's width and height as parts of them. The corners are those of `part`, the part of
  * the drawing the reader can see, and spots outside it do not count.
  */
-export function cornerClearOf(
+function cornerClearOf(
     ownSpots: Pixel[],
     keptSpots: Pixel[],
     [width, height]: [number, number],
@@ -658,9 +621,10 @@ function orders(shared: Map<Stretch, Kind[]>, drawn: (kind: Kind) => Stretch[]):
 
 /**
  * The strands to draw: each kind of line on each stretch of street that `show` chooses. A strand is lit if `lit`
- * chooses it too. Where several kinds are drawn on one stretch, each gets a place beside the others.
+ * chooses it too. Where several kinds are drawn on one stretch, each gets a place beside the others, `weight` times as
+ * far apart as lines of the usual width lie.
  */
-export function strands(network: Network, show?: Selection, lit?: Selection): Strand[] {
+export function strands(network: Network, show?: Selection, lit?: Selection, weight = 1): Strand[] {
     const out: Strand[] = [];
     const lines = network.features.filter((feature) => isStretch(feature));
     const shown = new Map(
@@ -675,7 +639,7 @@ export function strands(network: Network, show?: Selection, lit?: Selection): St
     for (const stretch of lines) {
         const kinds = across.get(stretch) ?? shown.get(stretch) ?? [];
         for (const [place, kind] of kinds.entries()) {
-            const offset = ((kinds.length - 1) / 2 - place) * APART;
+            const offset = ((kinds.length - 1) / 2 - place) * APART * weight;
             out.push({ stretch, kind, lit: chosen(stretch, kind, lit), offset });
         }
     }
@@ -881,15 +845,17 @@ function pulled(pixels: Pixel[], start: Pixel, end: Pixel): Pixel[] {
  *
  * Where a stretch of street carries more than one kind, each is drawn beside the others. Each eases back to the
  * middle of the street where it carries on alone, and a line that meets a shared stretch bends to meet its own
- * kind's line there, not the middle of the street.
+ * kind's line there, not the middle of the street. `weight` is how many times the usual width the lines are drawn,
+ * which sets how far apart the lines of a shared street lie.
  */
 export function drawing(
     network: Network,
     view: View,
     show?: Selection,
     lit?: Selection,
+    weight = 1,
 ): { lines: Drawn[]; ways: Way[]; dots: Dot[]; lit: Pixel[][] } {
-    const all = strands(network, show, lit);
+    const all = strands(network, show, lit, weight);
     const bright: Pixel[][] = [];
     const parts = new Map<string, { kind: Kind; pieces: Pixel[][] }>();
 

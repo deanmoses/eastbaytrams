@@ -99,7 +99,8 @@ interface Lettering {
     style?: 'Bold';
     /** The space between letters, as a share of the size. */
     spacing?: number;
-    ink?: 'ink' | 'line' | 'water';
+    /** `line` is the trams' color and `train` the trains'. */
+    ink?: 'ink' | 'line' | 'train' | 'water';
     anchor?: 'start' | 'middle' | 'end';
     /** Degrees clockwise. */
     angle?: number;
@@ -243,6 +244,8 @@ export interface Base {
     /** A street's name is left behind: the drawing has no use for it, and it is nearly half of the file. */
     streets: Pick<Street, 'class' | 'points'>[];
     landmarks: Landmark[];
+    /** The landmarks are drawn without their names and dots: the map is too far out for them. */
+    unnamed?: boolean;
 }
 
 /** All that a page's map is drawn from. `pageMap()` in `src/lib/map/page-map.ts` makes it. */
@@ -250,8 +253,7 @@ export interface MapData {
     network: Network;
     water: Water[];
     frame: Frame;
-    /** Today's streets and landmarks, under the lines. */
-    base: Base;
+    /** The page's own lettering, set level. */
     labels: Label[];
     /** A card for every service the map makes a link of. */
     cards: Card[];

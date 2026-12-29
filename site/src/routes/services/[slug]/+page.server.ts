@@ -18,7 +18,7 @@ export const load: PageServerLoad = ({ params }) => {
     return {
         page,
         /** The map, with every other service that has a page a link. */
-        map: stillMap(`services/${page.slug}`, pageMap(page.frame, { labels: page.labels, without: page.id }), {
+        map: stillMap(`services/${page.slug}`, pageMap(page.frame, { without: page.id }), {
             lit: page.lit,
             strong: true,
             // What the key under the map calls the page's own service.

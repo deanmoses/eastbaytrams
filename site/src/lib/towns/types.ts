@@ -2,7 +2,7 @@
 // maps/network/CLAUDE.md describe the files. Nothing checks these types against them but the build and
 // towns.test.ts, which read every one. A town's record is not among them: its type is made from
 // data/schemas/town.schema.json.
-import type { Frame, Kind, Label, Point, Selection } from '../map/types.ts';
+import type { Frame, Kind, Point, Selection } from '../map/types.ts';
 
 export type { Town } from '../../built/schemas/town.d.ts';
 
@@ -92,8 +92,6 @@ export interface TownPage {
     lit: Selection;
     /** The part of the world a map of it shows, and nothing where no line is drawn in the town. */
     frame: Frame | undefined;
-    /** The street names of that map. */
-    labels: Label[];
     /** What the history rests on, then the maps and lists the lines were read from. */
     sources: Cited[];
 }

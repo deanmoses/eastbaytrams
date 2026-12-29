@@ -3,7 +3,7 @@
 // does the same from disk. site/CLAUDE.md says more, under "Company pages".
 import type { Cited } from '../towns/types.ts';
 import { isStretch } from '../map/drawing.ts';
-import { frameOf, labelsOf, lengthOf } from '../map/measure.ts';
+import { frameOf, lengthOf } from '../map/measure.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, kindOf, operatorOf, sourcesOf } from '../rail/records.ts';
 import type { Company, Records } from '../rail/records.ts';
@@ -11,9 +11,6 @@ import type { Dated, Told } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
 import { inWords } from '../words.ts';
 import type { CompanyTown, CompanyPage, CompanyService } from './types.ts';
-
-// A map wider than this, in degrees of longitude, is too far out for street names: it gets the towns' names alone.
-const NAMED_WITHIN = 0.12;
 
 /** A company whose record has a page. */
 type Paged = Company & { page: NonNullable<Company['page']> };
@@ -212,7 +209,6 @@ export function companyPages(
             // of these ids. So a street two companies used, as route 1's in Richmond, is lit for each.
             lit: { ids: [...ids] },
             frame,
-            labels: frame === undefined || frame[2] - frame[0] > NAMED_WITHIN ? [] : labelsOf(laid, stretches, frame),
             // A source cited twice is listed once.
             sources: cited.filter((source, index) => cited.findIndex((other) => other.url === source.url) === index),
         };

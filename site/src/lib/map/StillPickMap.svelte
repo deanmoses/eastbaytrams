@@ -1,22 +1,25 @@
 <!--
 @component
-The network map as PickMap.svelte shows it, drawn once at build time: the page holds the drawing as finished markup
-and none of the data it was drawn from. The pointer highlights a service by the drawing's own styles, and a click
-lays a card of its facts on the map. With scripts off a click on a service leads straight to its page.
+A page's map. The build draws it once, as finished markup, so that the page holds the drawing and none of the data it
+was drawn from, and it shows without scripts: a click on a line then leads to the line's page. In the browser, once the
+drawing comes on show, the page fetches the network and today's streets, and the map a reader can move and zoom,
+ZoomMap.svelte, takes the drawing's place, opened as the drawing is. The drawing stays in the page, out of sight, and
+is what prints: the other map is sized for the screen.
 
 `stillMap()` of still-map.ts makes what this takes, in a page's +page.server.ts.
 -->
 <script lang="ts">
-    import { on } from 'svelte/events';
+    import { tick } from 'svelte';
     import { browser } from '$app/env';
-    import { cardShare, cornerClearOf, partOnScreen, roomFor, WHOLE } from './drawing.ts';
     import MapKey from './MapKey.svelte';
     // The drawing's styles: the component itself draws only at build time.
     import './NetworkMap.svelte';
-    import ServiceCard from './ServiceCard.svelte';
     import { kept } from './still.ts';
     import type { StillMap } from './still-map.ts';
-    import type { Card, Pixel } from './types.ts';
+    import { BOUNDS, groundOfOld, streetsOfToday } from './today.ts';
+    import type { Ground } from './today.ts';
+    import type { Street } from './types.ts';
+    import ZoomMap from './ZoomMap.svelte';
 
     interface Props {
         map: StillMap;
@@ -29,118 +32,77 @@ lays a card of its facts on the map. With scripts off a click on a service leads
     const markup = $derived(browser ? '<!-- drawn at build time -->' : (kept(map.key) ?? ''));
 
     let box = $state<HTMLElement>();
-    // The service the reader clicked, whose card is on the map.
-    let picked = $state<Card | undefined>();
-    let wide = $state(0);
-    let tall = $state(0);
-    // The card's own height, which is 220 px until the browser has laid it out.
-    let high = $state(0);
-    const share = $derived(cardShare(wide, tall, high));
-    // The part of the map that was on screen at the click: the card lies in a corner of that.
-    let seen = $state(WHOLE);
-    const part = $derived(roomFor(seen, wide, tall, high));
-
-    /** Spots every 10 px along some of the drawing's paths, in the px of a drawing 1000 wide. */
-    function spotsOn(paths: Iterable<SVGPathElement>, scale: number): Pixel[] {
-        const spots: Pixel[] = [];
-        for (const path of paths) {
-            const length = path.getTotalLength();
-            for (let along = 0; along <= length; along += 10 / scale) {
-                const { x, y } = path.getPointAtLength(along);
-                spots.push([x * scale, y * scale]);
-            }
-        }
-        return spots;
-    }
-
-    // Where the picked service runs on the drawing, and the page's own lines, read from the drawing itself.
-    const lines = $derived.by(() => {
-        const svg = box?.querySelector('svg');
-        if (!svg || !picked) return undefined;
-        const { width, height } = svg.viewBox.baseVal;
-        const scale = 1000 / width;
-        const way = svg.querySelector<SVGPathElement>(`a[data-id="${CSS.escape(picked.id)}"] path`);
-        return {
-            own: way ? spotsOn([way], scale) : [],
-            others: map.strong ? spotsOn(svg.querySelectorAll<SVGPathElement>('path.line.strong'), scale) : [],
-            size: [1000, height * scale] as [number, number],
+    let moving = $state<HTMLElement>();
+    // What the map a reader can move is drawn from. Where the files cannot be had, the drawing stays.
+    // Held raw: Svelte would otherwise wrap every street and stretch to watch it for changes, which makes each
+    // redraw of the map many times slower.
+    let live = $state.raw<{ ground: Ground; streets: Street[] }>();
+    $effect(() => {
+        if (!box || live) return undefined;
+        const watch = new IntersectionObserver(
+            (seen) => {
+                if (seen.every((entry) => !entry.isIntersecting)) return;
+                watch.disconnect();
+                void Promise.all([groundOfOld(), streetsOfToday()]).then(([ground, streets]) => {
+                    if (!ground || !streets) return;
+                    // The keyboard may be on one of the drawing's lines: it goes to the same line of the new map.
+                    const at = document.activeElement;
+                    const href = at !== null && box?.contains(at) === true ? at.getAttribute('href') : null;
+                    live = { ground, streets };
+                    if (href === null) return;
+                    void tick().then(() => {
+                        const same = [...(moving?.querySelectorAll<SVGElement>('a[href]') ?? [])];
+                        same.find((link) => link.getAttribute('href') === href)?.focus();
+                    });
+                });
+            },
+            { rootMargin: '300px' },
+        );
+        watch.observe(box);
+        return () => {
+            watch.disconnect();
         };
     });
-    const corner = $derived(lines ? cornerClearOf(lines.own, lines.others, lines.size, share, part) : undefined);
-
-    // The picked service's band and line, which the drawing holds empty.
-    $effect(() => {
-        const svg = box?.querySelector('svg');
-        if (!svg) return;
-        const link = picked ? svg.querySelector<SVGAElement>(`a[data-id="${CSS.escape(picked.id)}"]`) : null;
-        const d = link?.querySelector('path')?.getAttribute('d') ?? '';
-        svg.querySelector('[data-pick="glow"]')?.setAttribute('d', d);
-        const line = svg.querySelector('[data-pick="line"]');
-        // A fresh element, so that the line is drawn in again from its first end.
-        const fresh = line?.cloneNode(false);
-        if (!line || !(fresh instanceof SVGPathElement)) return;
-        fresh.classList.remove('tram', 'key', 'sp');
-        const kind = link?.dataset['kind'];
-        if (kind !== undefined) fresh.classList.add(kind);
-        fresh.setAttribute('d', d);
-        line.replaceWith(fresh);
-    });
-
-    // The drawing's links are not Svelte's to listen on, so the map listens for them all. Enter on a link is a click.
-    $effect(() => {
-        if (box) return on(box, 'click', pick);
-        return undefined;
-    });
-
-    function pick(event: MouseEvent): void {
-        // A click that asks for a new tab or window is left to the browser.
-        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-        const link = event.target instanceof Element ? event.target.closest<SVGAElement>('a[data-id]') : null;
-        if (!link) return;
-        const id = link.dataset['id'];
-        const card = map.cards.find((candidate) => candidate.id === id);
-        if (!card) return;
-        event.preventDefault();
-        // A second click on a service puts its card away.
-        picked = picked?.id === card.id ? undefined : card;
-        high = 0;
-        const { clientWidth, clientHeight } = document.documentElement;
-        if (box) seen = partOnScreen(box.getBoundingClientRect(), [clientWidth, clientHeight]);
-    }
 </script>
 
-<div class="room">
-    <div class="over">
-        <div class="map" bind:this={box} bind:clientWidth={wide} bind:clientHeight={tall}>
-            <!-- eslint-disable-next-line svelte/no-at-html-tags -- the site's own drawing, made by NetworkMap.svelte at build time -->
-            <div>{@html markup}</div>
-            {#if picked && corner}
-                <ServiceCard
-                    bind:tall={high}
-                    card={picked}
-                    {corner}
-                    {part}
-                    onclose={() => {
-                        picked = undefined;
-                    }}
-                />
-            {/if}
-        </div>
-        <MapKey entries={map.entries} />
+{#if live}
+    <div class="moving" bind:this={moving}>
+        <ZoomMap
+            network={live.ground.network}
+            water={live.ground.water}
+            landmarks={live.ground.landmarks}
+            called={live.ground.called}
+            streets={live.streets}
+            cards={map.cards}
+            bounds={BOUNDS}
+            strong={map.strong}
+            {...map.live}
+        />
     </div>
+{/if}
+<div class={['over', { gone: live !== undefined }]}>
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -- the site's own drawing, made by NetworkMap.svelte at build time -->
+    <div bind:this={box}>{@html markup}</div>
+    <MapKey entries={map.entries} />
 </div>
 
 <style>
-    .room {
-        container-type: inline-size;
-    }
-
     .over {
         width: fit-content;
         margin-inline: auto;
     }
 
-    .map {
-        position: relative;
+    .gone {
+        display: none;
+    }
+
+    @media print {
+        .gone {
+            display: block;
+        }
+
+        .moving {
+            display: none;
+        }
     }
 </style>

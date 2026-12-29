@@ -1,15 +1,13 @@
-// The map every page of the historic network draws: the whole network over today's shore, streets and landmarks, the
-// towns named, and each service that has a page a link with a card. A page gives its frame, and stillMap() of
+// The map every page of the historic network draws: the whole network over today's shore, and each service that has a
+// page a link with a card. The streets, the landmarks and the lettering come with the scale, from zoom.ts. A page gives its frame, and stillMap() of
 // still-map.ts draws it.
 import water from '#maps/data/water.json';
-import { baseFor } from '#lib/map/base.ts';
 import type { Frame, Label, MapData } from '#lib/map/types.ts';
 import { network } from '#lib/map/built.ts';
 import { cards } from '#lib/services/built.ts';
-import { townNames } from './towns.ts';
 
 interface Own {
-    /** The page's own lettering, such as its street names. */
+    /** The page's own lettering, set level, such as a place's name: the streets and the lines are named for it. */
     labels?: Label[];
     /** The id of a service to make no link of: the one the page is about. */
     without?: string;
@@ -24,9 +22,7 @@ export function pageMap(frame: Frame | undefined, { labels = [], without }: Own 
         network,
         water,
         frame,
-        base: baseFor(frame),
-        // The towns first, so that they are set before the streets that give way to them.
-        labels: [...townNames(frame), ...labels],
+        labels,
         cards: without === undefined ? cards : cards.filter((card) => card.id !== without),
     };
 }

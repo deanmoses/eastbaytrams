@@ -94,19 +94,29 @@ const TOWNS: Town[] = [
 const WIDE = 0.25;
 // The size of a town's name in px of the drawing, and the space between its letters as a share of that.
 const SIZE = 22;
+// On a map narrower than this, in px, a name is this size.
+const NARROW = 600;
+const SIZE_NARROW = 15;
 const SPACING = 0.12;
 
 /**
  * The town names of a map, for the map component's `labels`. A name gives way to a street's name where the two
- * would meet.
+ * would meet. The map is drawn `width` px wide, and on a narrow one the names are set smaller: a name that would
+ * not lie whole on the map is left out.
  */
-export function townNames([west, south, east, north]: Frame): Label[] {
+/** Whether a map this many px wide is a narrow one, where level lettering is set smaller. */
+export const narrow = (width: number): boolean => width < NARROW;
+/** How much smaller level lettering is on a narrow map. */
+export const NARROWER = SIZE_NARROW / SIZE;
+
+export function townNames([west, south, east, north]: Frame, width = 1200): Label[] {
     const wide = east - west > WIDE;
+    const size = narrow(width) ? SIZE_NARROW : SIZE;
     // A name is set no nearer the map's edge than this share of its width and height, by a guess at how wide its
-    // lettering is on a map drawn 1200 px wide.
+    // lettering is.
     const lon = (east - west) * 0.03;
     const lat = (north - south) * 0.04;
-    const half = (name: string): number => ((name.length * SIZE * (0.62 + SPACING)) / 2400) * (east - west);
+    const half = (name: string): number => ((name.length * size * (0.62 + SPACING)) / (2 * width)) * (east - west);
     return TOWNS.flatMap((town) =>
         (wide ? [town.far] : town.near).map((at) => ({ ...town, at, ends: wide && town.ends === true })),
     )
@@ -122,10 +132,12 @@ export function townNames([west, south, east, north]: Frame): Label[] {
         .map(({ name, at, onWater, ends }) => ({
             text: name.toUpperCase(),
             style: 'Bold',
-            size: SIZE,
+            size,
             spacing: SPACING,
             at,
-            yields: true,
+            // On a narrow map of many towns the lines leave no room, and a name lies over them on its paper edge.
+            // Closer in a town has several places, and yielding is what picks the first that is clear.
+            yields: !(wide && narrow(width)),
             ...(wide && onWater === true ? { ink: 'water' } : { halo: true }),
             ...(ends ? { anchor: 'end' } : {}),
         }));

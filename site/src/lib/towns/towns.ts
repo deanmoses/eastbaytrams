@@ -6,7 +6,7 @@ import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, kindOf, sourcesOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
 import { formerNames, inWords, spelledOut } from '../words.ts';
-import { frameOf, labelsOf, lengthOf } from '../map/measure.ts';
+import { frameOf, lengthOf } from '../map/measure.ts';
 import type { Told } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
 import type { Cited, Limits, TownEvent, TownPage, TramHere, StreetHere, Town, TrainHere } from './types.ts';
@@ -199,7 +199,6 @@ export function townPages(
                 .map((other) => ({ name: other.name, slug: other.page.slug })),
             lit: { towns: [name] },
             frame,
-            labels: frame === undefined ? [] : labelsOf(inside, stretches, frame),
             // A source cited twice is listed once.
             sources: cited.filter((source, index) => cited.findIndex((other) => other.url === source.url) === index),
         };

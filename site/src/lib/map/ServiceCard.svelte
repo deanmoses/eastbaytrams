@@ -20,9 +20,11 @@ on one too narrow to hold it, the card goes under the map.
         tall?: number;
         /** Given, the card has a button that puts it away. */
         onclose?: (() => void) | undefined;
+        /** The card lies on the map however narrow that is: for a map that fills the window. */
+        over?: boolean;
     }
 
-    let { card, corner, part = WHOLE, onclose, tall = $bindable(0) }: Props = $props();
+    let { card, corner, part = WHOLE, onclose, over = false, tall = $bindable(0) }: Props = $props();
 
     let box = $state<HTMLElement>();
     let shown: string | undefined;
@@ -41,7 +43,7 @@ on one too narrow to hold it, the card goes under the map.
 </script>
 
 <div
-    class={['card', { closes: onclose !== undefined }]}
+    class={['card', { closes: onclose !== undefined, over }]}
     data-corner={corner}
     aria-live="polite"
     bind:this={box}
@@ -171,7 +173,7 @@ on one too narrow to hold it, the card goes under the map.
 
     /* On a map too narrow to hold it, the card goes under the map. */
     @container (width <= 30rem) {
-        .card[data-corner] {
+        .card[data-corner]:not(.over) {
             position: relative;
             inset: auto;
             width: auto;

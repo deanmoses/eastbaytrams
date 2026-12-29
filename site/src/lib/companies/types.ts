@@ -1,7 +1,7 @@
 // The shape of a company page's facts once they are joined. What the page says that no build can work out is the
 // `page` of the company's record, whose type is made from data/schemas/company.schema.json.
 import type { Cited } from '../towns/types.ts';
-import type { Frame, Kind, Label, Selection } from '../map/types.ts';
+import type { Frame, Kind, Selection } from '../map/types.ts';
 
 /** A date of a company, in words for a page. */
 interface CompanyEvent {
@@ -80,8 +80,6 @@ export interface CompanyPage {
     lit: Selection;
     /** The part of the world a map of it shows, and nothing where none of its services is drawn. */
     frame: Frame | undefined;
-    /** The street names of that map. */
-    labels: Label[];
     /** What its dates and history rest on, then the maps and lists its services were read from. */
     sources: Cited[];
 }

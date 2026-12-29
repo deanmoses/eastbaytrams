@@ -76,10 +76,15 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         /** The lit lines are the page's subject, as one service on its own page: they are drawn heavier. */
         strong?: boolean;
         /**
-         * The id of a linked service the reader has picked: it keeps its highlight and is drawn at full strength, drawn
-         * in from one end where the reader allows motion.
+         * The id of a linked service the reader has picked: a band lies under its line. The page lights that line
+         * up itself, with `lit`.
          */
         picked?: string | undefined;
+        /**
+         * The part of the drawing a reader sees, in px, where the drawing reaches past it: left, top, right, bottom.
+         * A landmark's name lies whole inside it.
+         */
+        seen?: [number, number, number, number] | undefined;
         /** Places to ring, for a page that points something out. */
 
         marks?: Point[];
@@ -93,11 +98,10 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
          */
         border?: boolean;
         /**
-         * The drawing is made once, at build time, and nothing redraws it in the browser: StillPickMap.svelte lays
-         * it in the page as finished markup. It then holds an empty band and line for a picked service, which that
-         * component fills, and each link says its service and its kind of line.
+         * How many times their usual width the lines and today's streets are drawn, for a map that shows a small
+         * area at the size of the screen. A map with none is drawn by the plain rules of the styles below.
          */
-        still?: boolean;
+        weight?: number;
     }
 
     let {
@@ -110,6 +114,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         alt,
         labels = [],
         marks = [],
+        seen,
         base,
         links = [],
         onpick,
@@ -118,7 +123,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         plate,
         plateKey = [],
         border = true,
-        still = false,
+        weight = 1,
     }: Props = $props();
 
     // Names the clipping shape, which keeps lines that run off the frame from showing when a page's CSS gives the
@@ -127,12 +132,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
     const view = $derived(projection(frame, width));
     const round = (value: number): number => Math.round(value * 10) / 10;
-    const drawn = $derived(drawing(network, view, show, lit));
+    const drawn = $derived(drawing(network, view, show, lit, weight));
     const casing = $derived(drawn.lines.map((line) => line.d).join(''));
     const faint = $derived(drawn.lines.filter((line) => !line.lit));
     const bright = $derived(drawn.lines.filter((line) => line.lit));
-    // A picked service is drawn in on a band, under the lines at full strength: the page's own lines stay whole where
-    // the two share a street.
+    // A picked service lies on a band, under the lines at full strength.
     const chosen = $derived(drawn.ways.find((way) => way.id === picked));
     const linked = $derived(
         links.flatMap((link) => {
@@ -212,7 +216,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     // A landmark's name keeps off the lettering and off the lines at full strength.
     const ground = $derived.by(() => {
         if (!base) return undefined;
-        return baseDrawing(base, view, [...litSpots, ...lettered.flatMap((label) => label.spots)]);
+        return baseDrawing(base, view, [...litSpots, ...lettered.flatMap((label) => label.spots)], seen);
     });
 </script>
 
@@ -242,14 +246,17 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     </text>
 {/snippet}
 
+<!-- eslint-disable svelte/no-inline-styles -- a drawing made at build time must hold its own weight, before any script runs -->
 <svg
-    class="network-map"
+    class={['network-map', { weighted: weight !== 1 }]}
+    style:--weight={weight === 1 ? undefined : weight}
     viewBox="0 0 {view.width} {view.height}"
     width={view.width}
     height={view.height}
     role="img"
     aria-label={alt}
 >
+    <!-- eslint-enable svelte/no-inline-styles -- the weight is set -->
     <clipPath id="{id}-frame"><rect width={view.width} height={view.height} /></clipPath>
     <g clip-path="url(#{id}-frame)">
         <rect class="paper" width={view.width} height={view.height} />
@@ -276,13 +283,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
             </g>
         {/if}
         {#if chosen}
-            {#key chosen.id}
-                <path class="glow" d={chosen.d} />
-                <path class={['line', 'chosen', chosen.kind]} d={chosen.d} pathLength="1" />
-            {/key}
-        {:else if still}
-            <path class="glow" data-pick="glow" d="" />
-            <path class={['line', 'chosen']} data-pick="line" d="" pathLength="1" />
+            <path class="glow" d={chosen.d} />
         {/if}
         {#if strong}
             <!-- A wider edge under the lines that are the page's subject. -->
@@ -291,7 +292,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         {#each bright as path (path.kind)}<path class={['line', path.kind, { strong }]} d={path.d} />{/each}
 
         <!-- eslint-disable-next-line svelte/require-each-key -- two ends may fall on the same spot -->
-        {#each dots as dot}<circle class={['end', { faint: !dot.lit }]} cx={dot.at[0]} cy={dot.at[1]} r="5" />{/each}
+        {#each dots as dot}<circle
+                class={['end', { faint: !dot.lit }]}
+                cx={dot.at[0]}
+                cy={dot.at[1]}
+                r={round(weight < 1 ? 5 * weight : 3 + 2 * weight)}
+            />{/each}
 
         <!-- The names of today's places lie over the lines, on a paper edge. -->
         {#if ground}
@@ -311,8 +317,6 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
             <a
                 href={link.href}
                 aria-label={link.label}
-                data-id={still ? link.id : undefined}
-                data-kind={still ? link.kind : undefined}
                 onclick={(event) => {
                     // A click that asks for a new tab or window is left to the browser.
                     if (!onpick || event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -426,32 +430,6 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         opacity: 0.28;
     }
 
-    /* A picked service is drawn in from its first end. A dashed line is left as it is: its dashes are its look. */
-    .chosen {
-        stroke-width: 6;
-    }
-
-    .chosen:not(.key) {
-        stroke-dasharray: 1;
-        animation: draw-in 1.8s ease-out both;
-    }
-
-    @keyframes draw-in {
-        from {
-            stroke-dashoffset: 1;
-        }
-
-        to {
-            stroke-dashoffset: 0;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .chosen:not(.key) {
-            animation: none;
-        }
-    }
-
     .end {
         fill: var(--map-paper);
         stroke: var(--map-tram);
@@ -501,6 +479,10 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
     .label.on-line {
         fill: var(--map-tram);
+    }
+
+    .label.on-train {
+        fill: var(--map-train);
     }
 
     .label.halo {
@@ -570,6 +552,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         stroke-opacity: 0;
     }
 
+    /* On a map with a weight, as the rules at the foot of these styles say. */
+    .weighted .way {
+        stroke-width: calc(4px * var(--weight, 1) + 10px);
+    }
+
     a:focus-visible .way {
         stroke-opacity: 0.6;
     }
@@ -596,5 +583,51 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
     a:focus-visible .label {
         text-decoration: underline;
+    }
+
+    /*
+     * A map with a weight draws its lines and today's streets that many times their usual width: ZoomMap.svelte
+     * sets one for each scale. These rules repeat the widths above as sums, and apply to no other map.
+     */
+    .weighted .casing,
+    .weighted .line {
+        stroke-width: calc(4px * var(--weight, 1));
+    }
+
+    .weighted .casing {
+        stroke-width: calc(4px * var(--weight, 1) + 4px);
+    }
+
+    .weighted .line.key {
+        stroke-dasharray: calc(9px * var(--weight, 1)) calc(5px * var(--weight, 1));
+    }
+
+    /* A page's subject is half as heavy again as the other lines, which are heavy themselves close in. */
+    .weighted .line.strong {
+        stroke-width: calc(6px * var(--weight, 1));
+    }
+
+    .weighted .casing.strong {
+        stroke-width: calc(6px * var(--weight, 1) + 5px);
+    }
+
+    .weighted .glow {
+        stroke-width: calc(6px * var(--weight, 1) + 12px);
+    }
+
+    .weighted .end {
+        stroke-width: calc(3px * min(var(--weight, 1), 1));
+    }
+
+    .weighted .street.minor {
+        stroke-width: calc(0.8px * var(--weight, 1));
+    }
+
+    .weighted .street.freeway {
+        stroke-width: calc(5px * var(--weight, 1));
+    }
+
+    .weighted .street.major {
+        stroke-width: calc(1.8px * var(--weight, 1));
     }
 </style>

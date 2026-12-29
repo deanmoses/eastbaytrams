@@ -10,7 +10,7 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = () => ({
     map: stillMap('traces', pageMap(labels.frame), {
         /** A ring at each trace that has a known place. */
-        marks: pages.flatMap((page) => (page.point === undefined ? [] : [page.point])),
+        marks: pages.flatMap((page) => (page.point === undefined ? [] : [{ at: page.point }])),
         alt: "Map of the East Bay's historic tram and train lines, with a ring at each trace that has a known place.",
     }),
     /** Each town's page address, by the town's name. */
