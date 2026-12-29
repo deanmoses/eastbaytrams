@@ -15,7 +15,9 @@ The domain is registered with Cloudflare Registrar, which made the zone and hold
 
 ## Email
 
-The domain sends no mail, and its SPF, DKIM and DMARC records say so, which has receiving servers reject mail that claims to come from it. It takes no mail either, which its MX record says by naming a single dot as the mail server. When the campaign takes a service to send or receive mail, that service's own SPF and DKIM records replace the first two, and its MX records replace the dot. Until then, mail sent as `@eastbaytrams.org` is rejected, the campaign's own included.
+Mailcast (mailcast.io) takes the domain's mail and forwards each address to a private inbox, and sends the replies through its SMTP server. The MX, SPF and DKIM records in `eastbaytrams.tf` are the ones its DNS guide gives, and its dashboard has a check of them. The addresses, where each forwards and the SMTP users are set in Mailcast's dashboard, not here: never write where an address forwards to in this repo.
+
+The DMARC record has receivers reject mail that claims to come from the domain and is not signed as exactly `eastbaytrams.org`. So a second service that sends as the domain needs its own DKIM record here first, or its mail is rejected.
 
 ## Running it
 

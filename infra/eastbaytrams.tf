@@ -7,16 +7,21 @@ locals {
 
 locals {
   eastbaytrams_records = [
-    # The domain sends no mail, and these three say so, so that a message claiming to come from it is refused: no
-    # server may send for it, no signing key is valid, and a receiver should reject whatever fails those checks, with
-    # an exact match of the domain required. A mail service, when the campaign takes one, replaces the first two with
-    # its own.
-    { name = "eastbaytrams.org", type = "TXT", content = "v=spf1 -all" },
+    # Mail to the domain goes to Mailcast, which forwards each address to a private inbox. Mailcast's dashboard holds
+    # the addresses and where each forwards, and nothing here names them.
+    { name = "eastbaytrams.org", type = "MX", content = "mx1.mailcast.io", priority = 10 },
+    { name = "eastbaytrams.org", type = "MX", content = "mx2.mailcast.io", priority = 20 },
+    # Mail from the domain is sent through Mailcast's SMTP server and no other: its servers are the only ones that may
+    # send for the domain, and the two names below point at the keys it signs with. The record's form, the ~all
+    # included, is the one Mailcast's DNS check asks for.
+    { name = "eastbaytrams.org", type = "TXT", content = "v=spf1 include:spf.mailcast.io ~all" },
+    { name = "mailcast._domainkey.eastbaytrams.org", type = "CNAME", content = "dkim.mailcast.io" },
+    { name = "mailcast2._domainkey.eastbaytrams.org", type = "CNAME", content = "dkim2.mailcast.io" },
+    # No other signing key is valid: a name that has its own record, as the two above do, is not answered by this one.
     { name = "*._domainkey.eastbaytrams.org", type = "TXT", content = "v=DKIM1; p=" },
+    # A receiver should reject a message that claims to come from the domain and fails those checks, with an exact
+    # match of the domain required. Mailcast signs as the domain itself, so its mail passes.
     { name = "_dmarc.eastbaytrams.org", type = "TXT", content = "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s" },
-    # The domain takes no mail either. A mail server with the single dot as its name is the standard way to say so,
-    # and has a sender's server give up at once in place of retrying for days.
-    { name = "eastbaytrams.org", type = "MX", content = ".", priority = 0 },
     # www has nothing behind it: the redirect below answers at Cloudflare's edge before any server is asked. 100:: is
     # the address that discards whatever is sent to it, there because a proxied name must have a record.
     { name = "www.eastbaytrams.org", type = "AAAA", content = "100::", proxied = true },
