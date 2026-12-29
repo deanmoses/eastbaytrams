@@ -2,8 +2,7 @@
 @component
 The page of one old company: what it was and when, its services lit up on the map of the
 whole network, the services themselves, the towns it ran in, its story, what is not certain and its sources. Everything
-on it comes from data, and a section with no data is left off. A development page for now: the build leaves it out.
-docs/history-pages.md plans it, under "Company pages".
+on it comes from data, and a section with no data is left off. docs/history-pages.md plans it, under "Company pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -11,9 +10,11 @@ docs/history-pages.md plans it, under "Company pages".
     import DateInWords from '#lib/blocks/DateInWords.svelte';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
+    import { described, titled } from '#lib/head.ts';
     import { inMiles } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
@@ -47,7 +48,7 @@ docs/history-pages.md plans it, under "Company pages".
                       label: 'Ran in',
                       links: company.towns.map((town) => ({
                           text: town.name,
-                          href: resolve('/dev/towns/[slug]', { slug: town.slug }),
+                          href: resolve('/[town]', { town: town.slug }),
                       })),
                   },
               ]
@@ -60,7 +61,7 @@ docs/history-pages.md plans it, under "Company pages".
                       links: [
                           {
                               text: company.into.title,
-                              href: resolve('/dev/companies/[slug]', { slug: company.into.slug }),
+                              href: resolve('/companies/[slug]', { slug: company.into.slug }),
                           },
                       ],
                   },
@@ -71,7 +72,7 @@ docs/history-pages.md plans it, under "Company pages".
                       label: 'Took in',
                       links: company.tookIn.map((other) => ({
                           text: other.title,
-                          href: resolve('/dev/companies/[slug]', { slug: other.slug }),
+                          href: resolve('/companies/[slug]', { slug: other.slug }),
                       })),
                   },
               ]
@@ -79,13 +80,13 @@ docs/history-pages.md plans it, under "Company pages".
     ]);
 </script>
 
-<svelte:head>
-    <title>{company.title} · East Bay Trams</title>
-    <meta name="description" content="{company.summary} The map, the lines, the towns and the dates." />
-</svelte:head>
+<PageHead
+    title={titled(company.title)}
+    description={described([...company.summary.split(/(?<=\.) /v), 'The map, the lines, the towns and the dates.'])}
+/>
 
 <main>
-    <PageTitle title={company.title} above={{ href: resolve('/dev/companies'), text: 'The companies' }}>
+    <PageTitle title={company.title} above={{ href: resolve('/companies'), text: 'The companies' }}>
         <p>{company.summary}</p>
         <Facts {facts} />
     </PageTitle>
@@ -123,7 +124,7 @@ docs/history-pages.md plans it, under "Company pages".
                                     {#if service.slug === undefined}
                                         {service.heading}
                                     {:else}
-                                        <a href={resolve('/dev/services/[slug]', { slug: service.slug })}>
+                                        <a href={resolve('/services/[slug]', { slug: service.slug })}>
                                             {service.heading}
                                         </a>
                                     {/if}
@@ -137,7 +138,7 @@ docs/history-pages.md plans it, under "Company pages".
                                             Its rails later carried
                                             {#each service.told as other, index (other.slug)}
                                                 {#if index > 0}{index === service.told.length - 1 ? ' and ' : ', '}{/if}
-                                                <a href={resolve('/dev/services/[slug]', { slug: other.slug })}>
+                                                <a href={resolve('/services/[slug]', { slug: other.slug })}>
                                                     {other.heading}
                                                 </a>{/each}.
                                         </CellNote>
@@ -169,7 +170,7 @@ docs/history-pages.md plans it, under "Company pages".
                     {#each company.towns as town (town.slug)}
                         <tr>
                             <th scope="row">
-                                <a href={resolve('/dev/towns/[slug]', { slug: town.slug })}>{town.name}</a>
+                                <a href={resolve('/[town]', { town: town.slug })}>{town.name}</a>
                             </th>
                             <td>{miles(town.metres)}</td>
                         </tr>

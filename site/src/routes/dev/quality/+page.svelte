@@ -32,7 +32,7 @@ page is built, so none of it is written here. A development page: the build leav
 
     /** Where a name leads: a route's page, or the page of another site where a claim can be checked. */
     const hrefOf = (named: Named): string | undefined =>
-        named.slug === undefined ? named.url : resolve('/dev/services/[slug]', { slug: named.slug });
+        named.slug === undefined ? named.url : resolve('/services/[slug]', { slug: named.slug });
 </script>
 
 <svelte:head>

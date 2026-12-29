@@ -1,12 +1,12 @@
 <!--
 @component
 The index of the trace pages: the map of the whole old network with each placed trace ringed, and the traces town by
-town, each by the question its page answers. A development page for now: the build leaves it out.
-docs/history-pages.md plans it, under "Traces pages".
+town, each by the question its page answers. docs/history-pages.md plans it, under "Traces pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
     import type { PageProps } from './$types';
@@ -17,13 +17,11 @@ docs/history-pages.md plans it, under "Traces pages".
     const towns = $derived([...new Set(data.traces.map((trace) => trace.town))]);
 </script>
 
-<svelte:head>
-    <title>Traces of the trams · East Bay Trams</title>
-    <meta
-        name="description"
-        content="What the East Bay's trams and trains left behind that you can still walk to: a wide street, a tunnel, a plaque, a name."
-    />
-</svelte:head>
+<PageHead
+    title="What the East Bay’s trams left behind · East Bay Trams"
+    description="What the East Bay’s trams and trains left that you can still walk to: a wide street, a tunnel, a flight of stairs, a name. {data
+        .traces.length} of them, town by town."
+/>
 
 <main>
     <PageTitle title="Traces of the trams" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
@@ -40,11 +38,17 @@ docs/history-pages.md plans it, under "Traces pages".
 
     {#each towns as town (town)}
         <section>
-            <h2>{town}</h2>
+            <h2>
+                {#if data.towns[town] === undefined}{town}{:else}<a
+                        href={resolve('/[town]', { town: data.towns[town] })}
+                    >
+                        {town}
+                    </a>{/if}
+            </h2>
             <ul>
                 {#each data.traces.filter((trace) => trace.town === town) as trace (trace.slug)}
                     <li>
-                        <a href={resolve('/dev/traces/[slug]', { slug: trace.slug })}>{trace.title}</a>
+                        <a href={resolve('/traces/[slug]', { slug: trace.slug })}>{trace.title}</a>
                         {#if trace.hearsay}<small>Not confirmed</small>{/if}
                     </li>
                 {/each}

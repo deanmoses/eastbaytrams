@@ -1,14 +1,16 @@
 <!--
 @component
 The index of the company pages: the map of the whole old network, and a row for each company with a
-link to its page. A development page for now: the build leaves it out. docs/history-pages.md plans it, under "Company
+link to its page. docs/history-pages.md plans it, under "Company
 pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
+    import { described } from '#lib/head.ts';
     import { inMiles } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
@@ -19,15 +21,13 @@ pages".
     const miles = (metres: number): string => (metres === 0 ? '\u{2013}' : inMiles(metres));
 </script>
 
-<svelte:head>
-    <title>The companies · East Bay Trams</title>
-    <meta
-        name="description"
-        content="The companies that ran the East Bay's trams and trains: {list.format(
-            data.companies.map((company) => company.name),
-        )}. A page for each, with its map."
-    />
-</svelte:head>
+<PageHead
+    title="Who ran the East Bay’s trams and trains? · East Bay Trams"
+    description={described([
+        `The companies that ran the East Bay\u{2019}s trams and trains: ${list.format(data.companies.map((company) => company.name))}.`,
+        'A page for each.',
+    ])}
+/>
 
 <main>
     <PageTitle title="The companies" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
@@ -47,7 +47,7 @@ pages".
                 {#each data.companies as company (company.slug)}
                     <tr>
                         <th scope="row">
-                            <a href={resolve('/dev/companies/[slug]', { slug: company.slug })}>{company.title}</a>
+                            <a href={resolve('/companies/[slug]', { slug: company.slug })}>{company.title}</a>
                         </th>
                         <td>
                             {[company.ran.opened, company.ran.closed].filter((year) => year !== undefined).join(' to ')}

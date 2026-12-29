@@ -32,7 +32,7 @@ export const cards: Card[] = pages.map((page) => {
     const [from, to] = years;
     return {
         id: page.id,
-        href: resolve('/dev/services/[slug]', { slug: page.slug }),
+        href: resolve('/services/[slug]', { slug: page.slug }),
         heading: page.heading,
         ...(from !== undefined && to !== undefined ? { years: `${from}–${to}` } : {}),
         ran: `Ran ${inMiles(page.metres)} miles through ${LIST.format(page.towns)}`,

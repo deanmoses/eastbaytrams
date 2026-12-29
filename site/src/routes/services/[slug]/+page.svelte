@@ -2,7 +2,7 @@
 @component
 The page of one old service, a tram or a train: where it ran, lit up on the map of the whole network, the
 streets it used, its story, the buses on those streets now, the services it met and its sources. Everything on it comes from data, and a
-section with no data is left off. A development page for now: the build leaves it out. docs/history-pages.md plans
+section with no data is left off. docs/history-pages.md plans
 it, under "Service pages".
 -->
 <script lang="ts">
@@ -12,8 +12,10 @@ it, under "Service pages".
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import Notice from '#lib/blocks/Notice.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
+    import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
+    import { described, listed, titled } from '#lib/head.ts';
     import { inMiles, inWords, wasCalled } from '#lib/words.ts';
     import { kindOf } from '#lib/sources/sources.ts';
     import type { BusNow, ServiceMet } from '#lib/services/types.ts';
@@ -40,10 +42,22 @@ it, under "Service pages".
         if (numbered) return `${named} of the Key System`;
         return train ? `The trains of ${service.heading.replace(/^The/v, 'the')}` : named;
     });
-    const description = $derived(
-        `${subject} ran along ${list.format(service.streets.map((street) => street.name))}` +
-            `${service.towns.length > 0 ? ` in ${list.format(service.towns)}` : ''}. Its map, its streets and the bus there now.`,
+    /** The towns in a few words: "Richmond to Hayward" for a service through many. */
+    const where = $derived(
+        service.towns.length > 3
+            ? `from ${service.towns[0] ?? ''} to ${service.towns.at(-1) ?? ''}`
+            : `in ${list.format(service.towns)}`,
     );
+    /** What a search result says: who ran where, with as many of the streets as fit, and what the page holds. */
+    const description = $derived.by(() => {
+        const start = `${subject} ran${service.towns.length > 0 ? ` ${where}` : ''}`;
+        const streets = service.streets.map((street) => street.name);
+        const last = 'Its map, streets, dates and the buses there now.';
+        // What is left for the streets of the 160 characters a search result shows, with ", along " and the stops.
+        const room = 160 - start.length - last.length - 10;
+        const ran = streets.length > 0 ? `${start}, along ${listed(streets, room, 'streets')}.` : `${start}.`;
+        return described([ran, last]);
+    });
     /** What the key under the map calls the page's own service. */
     const inKey = $derived(train ? 'This line' : named);
 
@@ -100,34 +114,31 @@ it, under "Service pages".
     }
 </script>
 
-<svelte:head>
-    <title>{service.heading} · East Bay Trams</title>
-    <meta name="description" content={description} />
-</svelte:head>
+<PageHead title={titled(service.heading)} {description} />
 
 {#snippet other(met: ServiceMet)}
-    <a href={resolve('/dev/services/[slug]', { slug: met.slug })}>{met.heading}</a>
+    <a href={resolve('/services/[slug]', { slug: met.slug })}>{met.heading}</a>
 {/snippet}
 
 <main>
     <PageTitle
         title={service.heading}
         under={years}
-        above={{ href: resolve('/dev/services'), text: 'The tram and train lines' }}
+        above={{ href: resolve('/services'), text: 'The tram and train lines' }}
     >
         <p class="lead">
             {#if service.stub}Rails lay here{:else}{opening} was a {train ? 'train' : 'tram'}
                 {thing} that ran{/if}{length}{between}{service.towns.length > 0 ? ' through' : '.'}
             {#each service.towns as town, at (town)}
                 {#if data.towns[town] === undefined}{town}{:else}<a
-                        href={resolve('/dev/towns/[slug]', { slug: data.towns[town] })}
+                        href={resolve('/[town]', { town: data.towns[town] })}
                     >
                         {town}
                     </a>{/if}{after(at)}
             {/each}
             {service.stub ? 'The rails were owned by' : 'It was run by'}
             {#if data.companyPage === undefined}{company}{:else}<a
-                    href={resolve('/dev/companies/[slug]', { slug: data.companyPage })}
+                    href={resolve('/companies/[slug]', { slug: data.companyPage })}
                 >
                     {company}
                 </a>{/if}{companyYear === undefined ? '' : ` ${companyYear}`}.

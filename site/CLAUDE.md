@@ -1,6 +1,6 @@
 # The website
 
-The source of eastbaytrams.org. For now it has one page a visitor sees, the campaign's front door. A push to `main` publishes it, as "Publishing" below explains.
+The source of eastbaytrams.org. Until the launch it has one page a visitor sees, the campaign's front door: the history pages are built and held back by one switch, as "The launch switch" below explains. A push to `main` publishes, as "Publishing" explains.
 
 ## SvelteKit, built to plain files
 
@@ -12,15 +12,18 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 
 ## What is here
 
-- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the footer under every page.
+- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the header over every page, once launched, and the footer under it. The history pages are in `services/`, `towns/`, `[town]/`, `companies/`, `traces/` and `near/`.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
+- `launch.ts` — the launch switch. `src/lib/launch.ts` is what a page or a block reads of it. "The launch switch" below.
 - `src/app.html` — the frame every page is set in, with the icons. It names no stylesheet and no font: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
 - **Components and CSS have rules of their own** in `.claude/rules/svelte.md`: where a style goes, the scales of sizes and spaces, and how a component is written. It loads by itself when a component or `src/style.css` is opened with the Read tool, but not by a search. Read it before planning a change to either.
-- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares, the head of a plain page (`PageTitle.svelte`), the ruled list of facts under it (`Facts.svelte`), the figure a map sits in on a page of text (`MapFigure.svelte`), and a note under a table cell's own words (`CellNote.svelte`), which the service and town pages use, though a service's page has no list of facts, a date in words marked up as a `<time>` (`DateInWords.svelte`), the tablet that says a page is provisional (`Notice.svelte`), the old photographs of a page (`Photographs.svelte`) with what is said under one (`PhotoCaption.svelte`), and the footer.
+- `src/lib/blocks/` — the blocks pages are made of, each a component with its own styles: the double-bordered frame, the hero poster and the masthead plate that sit in it, the title lettering, the row of squares, the head of a plain page (`PageTitle.svelte`), the ruled list of facts under it (`Facts.svelte`), the figure a map sits in on a page of text (`MapFigure.svelte`), and a note under a table cell's own words (`CellNote.svelte`), which the service and town pages use, though a service's page has no list of facts, a date in words marked up as a `<time>` (`DateInWords.svelte`), the tablet that says a page is provisional (`Notice.svelte`), the old photographs of a page (`Photographs.svelte`) with what is said under one (`PhotoCaption.svelte`), the header (`SiteHeader.svelte`) and the footer.
 - `src/lib/map/` — the network map component. "The network map" below.
 - `src/lib/services/` — joins the files a service's page is made from. "Service pages" below.
 - `src/lib/sources/` — the sources in `data/evidence/sources/`, by id, for every page that cites one.
 - `src/lib/words.ts` — how a page puts the data in words: a street's name spelled out, a date, a length.
+- `src/lib/head.ts` — holds a page's title and description to the lengths a search result shows.
+- `src/lib/sections.ts` — the sections the header and the footer link to.
 - `src/lib/towns/` — the same for a town page. "Town pages" below.
 - `src/lib/companies/` — the same for a company page. "Company pages" below.
 - `src/lib/traces/` — the same for a trace's page. "Trace pages" below.
@@ -35,7 +38,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `static/` — files published as they are, at the same path: `static/robots.txt` is served at `/robots.txt`.
 - `static/_headers` — the headers Cloudflare adds to the files it serves: the ban on framing and the referrer policy on every file, and a year's caching on the files under `/_app/immutable/`, which the build names after their contents. It is read by Cloudflare and never served. No local server sends them.
 - `static/robots.txt` — what search engines read first: everyone may index the site, and where its sitemap is.
-- `src/routes/sitemap.xml/+server.ts` — writes `sitemap.xml`, the list of the site's pages, from the pages under `src/routes/`.
+- `src/routes/sitemap.xml/+server.ts` — writes `sitemap.xml`, the list of the site's pages, from the pages under `src/routes/`: the front page alone before the launch.
 - `src/lib/site.ts` — the site's address and names, for the places that must give a whole address.
 - `static/built/` — files made by `assets.ts` and `render.py`, below. Never edit them by hand.
 - `assets.ts` — the part of the build that copies shared assets from the rest of the repo into `static/built/` and `src/built/`.
@@ -47,7 +50,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `svelte-options.ts` — the Svelte compiler's options, in a file of their own so that the build and the lint read the same ones.
 - `eslint.config.ts`, `prettier.config.ts`, `stylelint.config.ts`, `knip.jsonc` — the lint's config. "The lint" below.
 - `.npmrc` — npm refuses a Node older than `package.json` allows, and never picks a package version less than 7 days old.
-- `vite.config.ts` — the build's config: SvelteKit, its static adapter, the content security policy, and the step that keeps development pages out of `build/`.
+- `vite.config.ts` — the build's config: SvelteKit, its static adapter, the content security policy, and the step that keeps out of `build/` the development pages and, before the launch, every page but the front page and the 404.
 - `package.json`, `package-lock.json` — the Node packages, at exact versions. Dependabot raises them, as "Dependency updates" below says. To raise one by hand, commit the lockfile with it. `allowScripts` in `package.json` says which packages may run a script when installed: none do.
 - **TypeScript stays at 6,** not 7. The owner chose 6 on 27 December 2026, because `svelte-check` calls its TypeScript 7 support experimental and needs a helper package for it. The lint's typed rules also need it: they come from typescript-eslint, which does not take TypeScript 7 yet (8.76 allows below 6.1). TypeScript has no part in building the site.
 - `wrangler.jsonc` — the config of the Cloudflare Worker that serves `build/`.
@@ -60,16 +63,17 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 It needs Node 24 or later. `.node-version` names the version CI and the deploy use, and is the one place to change it. Run these in `site/`:
 
 - `npm ci` — installs the packages, once, and again after `package-lock.json` changes.
-- `npm run dev` — the dev server, with every page including the development pages. The `site` entry of `.claude/launch.json` starts it on port 5183, or on a free port when another session's server holds that one.
-- `npm run build` — writes the site to `build/`, without the development pages. This is what gets published.
-- `npm run build:dev-pages` — the same, with the development pages kept, to look at them as built files. Never publish this build.
+- `npm run dev` — the dev server, with every page as it will be once launched, and the development pages. The `site` entry of `.claude/launch.json` starts it on port 5183, or on a free port when another session's server holds that one.
+- `npm run build` — writes the site to `build/`, as the launch switch allows. This is what gets published.
+- `npm run build:launched` — writes the launched site whatever the switch says, to look at before the launch with `npm run preview`. Never publish this build.
+- `npm run build:dev-pages` — the launched site with the development pages kept too. Never publish this build.
 - `npm run preview` — serves what the last build wrote, as the live site would. The `site-built` entry of `.claude/launch.json` starts it.
 - `npm run check` — the type check of the pages, components and build scripts, by `svelte-check`. A warning fails it.
 - `npm run lint` — the lint, below. `npm run format` rewrites files the way its formatter wants them, and `npm run lint:fix` applies the fixes ESLint and Stylelint can make themselves.
 - `npm run quality` — format, lint, type check and tests in one, to run before a commit. It does not build: `scripts/check.sh` does.
 - `npm test` — the tests of the code in `src/`, run by Node's own test runner.
 
-`scripts/check.sh` runs the repo's lint, then this lint, the type check, the tests and the build, and fails if a development page or a map is in `build/`. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
+`scripts/check.sh` runs the repo's lint, then this lint, the type check, the tests and the build, and fails if `build/` holds a development page or, before the launch, anything but the front page and the 404. Nothing built is committed, so there is nothing to refresh by hand after a change to the colors, the font or the tram: the next build picks it up. The deploy runs when one of those changes, as "Publishing" says.
 
 `assets.ts` runs at the start of every build and when the dev server starts. Git ignores what it writes. It writes `colors.css` and the font into `src/built/`, for the build to bundle under addresses named after their contents, and the tram drawings into `static/built/`, to be published as they are:
 
@@ -109,20 +113,43 @@ Dependabot proposes updates every Monday, as pull requests: the packages of `sit
 - **Not covered:** the Wrangler version in the deploy workflow.
 - **`overrides` in `package.json` hold `domutils` and `katex`** above what `postcss-html` and `markdownlint-cli2` ask for, since the versions those ask for have known vulnerabilities. Dependabot does not raise an override. Drop each once `npm ls` shows its package asked for at a fixed version.
 
-## Development pages
+## The launch switch
 
 From here to "Rules", a line stays only if an agent without it would likely do something wrong: no account of what a page shows, which the code gives.
 
-A page under `src/routes/dev/` shows work the owner has not approved for the live site. The dev server serves it. Every build renders it, which proves it still builds, and then `vite.config.ts` deletes it from `build/`, and `scripts/check.sh` fails if one is still there.
+The history pages are at their final addresses and are not published. `LAUNCHED` in `launch.ts` is the one switch, and it is `false`. **Only the owner says when it turns:** the front page's words are the owner's to rewrite first. The owner has approved the map for the launch.
+
+- **While it is false,** every build still renders every page, which proves they build. `vite.config.ts` then leaves in `build/` only `index.html`, `404.html`, `sitemap.xml`, `_app/` and the files of `static/`; the sitemap lists the front page alone; and the header and the footer's links are not drawn. `scripts/check.sh` fails if anything else is there, or if a built page holds a map.
+- **To launch,** set it to `true` in a commit that changes nothing else, and push. Everything outside `src/routes/dev/` is then published and listed, and `scripts/check.sh` asks for a page of each kind instead.
+- **To see the launched site first,** `npm run build:launched` and then `npm run preview`. The dev server always shows it.
+- **A page or a block asks `launched` of `src/lib/launch.ts`,** never the file `launch.ts`: `vite.config.ts` writes the answer in, true on the dev server and in a preview build. Use it only for what the live front page and 404 page would otherwise show early.
+- **A new page outside `dev/` is held back with the rest** before the launch, and published by its own push after it.
+
+The addresses:
+
+- `/services` and `/services/<slug>`, a service's page.
+- `/towns`, the index of the towns, and `/<town>` at the top level, as `/berkeley`: `src/routes/[town]/`. A folder of `src/routes/` wins over a town of the same name, and the sitemap stops the build at one.
+- `/companies` and `/companies/<slug>`.
+- `/traces` and `/traces/<slug>`.
+- `/near`, street lookup, with the files it fetches under `/near/base/` and `/near/places/`.
+
+Every page has the header, `src/lib/blocks/SiteHeader.svelte`: the site's name and four sections, as plain links that wrap on a phone, with no script. `src/lib/sections.ts` lists the sections, and the footer links all five. The small link above a page's title goes up to its index, and an index's to the front page.
+
+- **A history page's head is `PageHead`,** with a title from `titled()` and a description from `described()` of `src/lib/head.ts`, which hold them to what a search result shows. Structured data and a share picture of its own are not done.
+- **A page weighs about 1 MB of HTML, 110 to 230 kB compressed.** Some 60% is the map's data, written into the page a second time for the browser to take over the drawing that is already there. Cutting it is a design choice not yet made: a map with no script on it, or the data in one file every page shares.
+
+## Development pages
+
+A page under `src/routes/dev/` is a tool for the owner: the data's weak spots, the map component, the type. The dev server serves it. Every build renders it, which proves it still builds, and then `vite.config.ts` deletes it from `build/`, and `scripts/check.sh` fails if one is still there.
 
 - **Never link to a development page** from a page a visitor sees. The sitemap leaves out everything under `/dev`.
-- **`/dev`** is the index of the development pages, where the owner starts. Its list is written by hand in `src/routes/dev/+page.svelte`, with a line on what each page shows, so a new development page needs a line there.
+- **`/dev`** is the index of the development pages, where the owner starts. Its list is written by hand in `src/routes/dev/+page.svelte`, with a line on what each page shows, so a new development page needs a line there. It lists the history pages too.
 - **`/dev/type`** is a specimen of `src/style.css`. Look at it after changing that file.
 - **`/dev/quality`** shows where the old network's data is weak. `src/lib/rail/quality.ts` works every line of it out from the records, the claims and the built map file as the page is built, so never write a weak spot into the page: a new kind goes in that file, with a case in its test. It also shows the two lists of faults let stand, `maps/network/suspects-accepted.json` and `data/legs-accepted.json`, with their reasons. A shape suspect is fixed in `maps/network/`, never here, and not every suspect is a fault: a hill street winds. `src/lib/map/suspects.test.ts` holds the real file to `maps/network/suspects-accepted.json`, so a push of map data with a new shape fault is refused: mend the fault there, or list it with a reason.
 
 ## The network map
 
-`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". **No map is approved for the live site:** the owner has not approved one, and the network data is a first reading with known gaps, which `/dev/quality` shows. Ask the owner before putting the component on a page a visitor sees. When a map is approved, take the test for one out of `scripts/check.sh`, which fails today on any built page that holds a map.
+`src/lib/map/NetworkMap.svelte` draws the old network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". **No map is live before the launch:** the history pages hold it, and "The launch switch" above holds them. The network data is a first reading with known gaps, which `/dev/quality` shows. Ask the owner before putting the component on the front page.
 
 - **The site only reads `maps/network/`,** through the `#maps` alias. Never edit it from here.
 - **A new page's map is two calls:** `pageMap(frame)` from `src/lib/map/page-map.ts` in its `+page.server.ts`, and `PickMap.svelte` to draw what that returns. The look comes with them, so a page sets none of its own. `/dev/maps` shows the component's other uses.
@@ -135,12 +162,12 @@ A page under `src/routes/dev/` shows work the owner has not approved for the liv
 - **Filters take service ids, and a reader sees numbers and names.** `{ routed: true }` chooses the numbered tram routes of the 1932 list: the services with a day on the stretch.
 - **Two lines of one kind side by side on a street are a fault in the data,** not something to work around here. `maps/network/CLAUDE.md` says where to look, under "A divided street is traced along one roadway".
 - **Never write the map file's type by hand.** `schema-types.ts` makes it from the schema. `src/lib/map/types.ts` holds what `networkOf()` returns and the shapes of the other files of `maps/network/`, written by hand: nothing checks those against the files but the build and the test, and a file of a new shape needs its type there and a line in `src/maps.d.ts`.
-- **The base map and the links cost page weight,** some hundreds of kilobytes a page, which a live page would need brought down.
+- **The base map and the links cost page weight.** "The launch switch" above gives the numbers.
 - **Nothing tests the SVG the component writes.** Look at `/dev/maps` after a change. A town name's place was set by eye: look at the town pages and the indexes after moving one.
 
 ## Service pages
 
-A page for each old service that has one, a tram or a train, which `docs/history-pages.md` plans under "Service pages". All are development pages. `/dev/services` is their index: every service of the records under the company that operated it, trams and trains together, and one with no page named without a link. **No service page is live:** the owner has not yet approved the layout, and a service page holds a map.
+A page for each old service that has one, a tram or a train, which `docs/history-pages.md` plans under "Service pages". `/services` is their index: every service of the records under the company that operated it, trams and trains together, and one with no page named without a link. **No service page is live before the launch.**
 
 - **A page holds no fact of its own.** `src/lib/services/services.ts` joins it from the records in `data/rail/`, the built map file and `maps/buses/overlaps.json`, on a service's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A service whose record has a `page` gets a page with no change here: look at it after, since a page's map and wording are only as good as its data.
 - **Everything a page says of a service is worked out from the records,** by `toldOf()` in `src/lib/rail/told.ts`: its number, its page's words, its streets in order, its ends and its dates. No file under `site/` reads a list of services written by hand, and none may again.
@@ -152,30 +179,27 @@ A page for each old service that has one, a tram or a train, which `docs/history
 - **No page's copy gives the date of the 1932 list.** A reader has no interest in it. A page's sources name the list.
 - **Never write that a company of the 1911 map ran a line after 1912,** when Oakland Traction, the Key Route and the East Shore and Suburban merged into another company. So "Run by" says "in 1911" of them.
 - **The bus operators' credit** is kept wherever the buses show. Their terms ask for it.
-- **To go live,** a page needs these, none done yet: the owner's approval of a map; a move out of `dev/`; `PageHead` for its head, in place of the title and description it writes itself; its addresses taught to `src/routes/sitemap.xml/+server.ts`; and `data/**`, `maps/network/**` and `maps/buses/**` added to the paths that start the deploy in `.github/workflows/deploy.yml`.
 
 ## Town pages
 
-A page for each town that is a city, 11 of them, which `docs/history-pages.md` plans under "Town pages". All are development pages, with an index at `/dev/towns`. **No town page is live,** for the reasons no service page is. `src/lib/towns/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
+A page for each town that is a city, 11 of them, which `docs/history-pages.md` plans under "Town pages". Each is at the top level, as `/berkeley`, with an index at `/towns`. **No town page is live before the launch.** `src/lib/towns/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
 
 - **Only a city has a page, and it is today's limits.** A town that is no city, as Kensington or Ashland, has a record and no page: a service's page names it without a link.
 - **No count of the numbered routes alone is given.** Those are the routes of the 1932 list, which was not the network's peak.
-- **To go live,** a town page needs what a service page does, and a move to its address at the top level, as `/berkeley`, which `docs/history-pages.md` gives.
 
 ## Company pages
 
-A page for each company that operated a service, which `docs/history-pages.md` plans under "Company pages". All are development pages, with an index at `/dev/companies`. **No company page is live,** for the reasons no service page is. `src/lib/companies/` makes them, and what "Service pages" above rules holds here too.
+A page for each company that operated a service, which `docs/history-pages.md` plans under "Company pages". Their index is `/companies`. **No company page is live before the launch.** `src/lib/companies/` makes them, and what "Service pages" above rules holds here too.
 
 - **A service is on the page of the company that operated it,** the first `operators` entry of its record: `operatorOf()` in `src/lib/rail/records.ts`. A company gets a page when its record in `data/rail/companies/` has a `page`, and the build stops at a service whose company has none.
 - **A company's page lists its own services only.** One it took over has a page of its own, and each links to the other by the record's `successor`.
 - **Rails one company laid and only another's service is known on are that other's here.** The East Shore and Suburban's Macdonald Avenue is the Key System's route 1 alone, until a service of its own rides those tracks in `data/rail/`.
 - **No page says a company ran a service after it was merged away in 1912.** The years beside a service are its own, whoever ran it.
 - **Read the companies from `src/lib/companies/built.ts` in a page's `+page.server.ts`,** not in `src/lib/services/built.ts` or `src/lib/towns/built.ts`, which it imports.
-- **To go live,** a company page needs what a service page does, and an address, which is not decided: `docs/history-pages.md` says so.
 
 ## Trace pages
 
-A page for each trace of `data/rail/traces/`: something the trams or trains left that is still out in the world. All are development pages, with an index at `/dev/traces`. **No trace page is live,** for the reasons no service page is. `src/lib/traces/` makes them, and what "Service pages" above rules holds here too. `data/CLAUDE.md` says what a trace is, under "Traces".
+A page for each trace of `data/rail/traces/`: something the trams or trains left that is still out in the world. Their index is `/traces`. **No trace page is live before the launch.** `src/lib/traces/` makes them, and what "Service pages" above rules holds here too. `data/CLAUDE.md` says what a trace is, under "Traces".
 
 - **A trace's page links to its town and its services, and their pages do not link back.** The owner settled this on 28 December 2026. Never list traces on a town's page.
 - **A rejected trace has no page.** A record whose `status` is `rejected` is kept for what was read and why it failed, and `tracePages()` leaves it out.
@@ -183,7 +207,6 @@ A page for each trace of `data/rail/traces/`: something the trams or trains left
 - **Hearsay is labeled, never left out.** A trace with `hearsay` shows it in the tablet under the page's opening words.
 - **The page shows the words of every claim the trace rests on,** under "Who says so".
 - **A trace with no point has no map,** and one with no photograph has no picture. Never draw a stand-in for either.
-- **To go live,** a trace page needs what a service page does, and an address, which is not decided.
 
 ## Photographs
 
@@ -197,20 +220,19 @@ A service's page shows the old photographs taken where it ran, a town's those ta
 
 ## Street lookup
 
-"Were there trams near you?", which `docs/history-pages.md` plans under "Street lookup". It is a development page, `/dev/near`, made by `src/lib/lookup/`. **It is not live,** for the reason no service page is: it holds a map.
+"Were there trams near you?", which `docs/history-pages.md` plans under "Street lookup". It is `/near`, made by `src/lib/lookup/`. **It is not live before the launch.**
 
 - **The answer is worked out in the browser.** Never send an address to a geocoding service or to code on a server. The answer's own link does hold what was asked, so opening one sends it to the site's host as a page address.
 - **The page makes no promise of privacy,** such as "What you type stays on your device": none could check it.
 - **Do not swap the street list for the browser's `<datalist>`,** which is patchy on phones. Free text is never parsed.
 - **A "no" never says no tram ran there.** It says no line on the map so far, since the map data has known gaps.
-- **The bus operators' credit is owed on this page** before it goes live, since a service's card names today's buses.
+- **The bus operators' credit stays under the map,** since a service's card names today's buses.
 - **Not done:** a street alone gives no answer, two streets that meet twice give the first corner found, a narrow phone squeezes the table, and nothing tests the page itself.
-- **To go live,** the page needs what a service page does, `maps/addresses/**` and `maps/base/**` added to the paths that start the deploy in `.github/workflows/deploy.yml`, and an address, which `docs/history-pages.md` leaves open.
 
 ## Rules
 
 - **Colors.** Never write a color value in a page, a component or CSS. Use a variable from `src/built/colors.css`, or one of the short names `src/style.css` gives them. A new color goes in `style/colors.tokens.json` first.
-- **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026 as the site's only analytics. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under a local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. Add no other analytics. The old photographs are not a third party's: they load from `photos.eastbaytrams.org`, the campaign's own store, on the service pages, which are not live.
+- **No third-party requests, with one exception.** The page loads nothing from another host: no web fonts, and no scripts of its own. Body text uses serif fonts already on the reader's device. The exception is Cloudflare Web Analytics, which the owner chose on 26 December 2026 as the site's only analytics. Cloudflare adds its script to each page as it serves it, so the script is not in the HTML and never shows under a local server. It sets no cookie and stores nothing in the browser. Cloudflare turned it on for the zone by itself, so nothing in `infra/` declares it, and its settings API reports it as off even though it collects. The numbers are in the Cloudflare dashboard, under Web Analytics; they count browsers that ran the script, so readers with an ad blocker are missing, and they are sampled. Add no other analytics. The old photographs are not a third party's: they load from `photos.eastbaytrams.org`, the campaign's own store, on the history pages.
 - **The content security policy** is set in `vite.config.ts`, under `csp`, and SvelteKit writes it into each built page. It allows the site's own scripts, styles, pictures and fonts, pictures from the campaign's photograph store, and nothing from another host but the analytics. `static/_headers` adds the ban on framing. Before a page loads something from elsewhere, widen the policy in the same commit. `npm run preview` serves the built site with the policy in force: a blocked thing shows in the browser's console there.
 - **No contact details.** The domain has no mail service, and the repo is public.
 
@@ -230,14 +252,14 @@ A service's page shows the old photographs taken where it ran, a town's those ta
 - **The 404 page also answers at `/404`,** with status 200, because it is built as a page. It is marked `noindex` and nothing links to it.
 - **A new page** puts `<PageHead>` from `src/lib/blocks/PageHead.svelte` at its top, with its own title and description. The component writes the canonical link and the `og:` tags, working the page's address out from where it is, and the sitemap lists the page by itself.
 - **A page that should not be listed** does not use `PageHead`: it writes its `<title>` and `<meta name="robots" content="noindex" />` itself, as the 404 page does, and its path goes in `UNLISTED` in `src/routes/sitemap.xml/+server.ts`.
-- **A page whose address is filled in from data,** in a folder named like `[slug]`, stops the build at the sitemap until that file is taught the page's real addresses.
+- **A page whose address is filled in from data,** in a folder named like `[slug]`, stops the build at the sitemap until its real addresses are given in `FILLED` there.
 - **Not done:** the site is not registered with Google Search Console or Bing Webmaster Tools. That is the owner's to do, and proving ownership takes a DNS record in `infra/`.
 
 ## Publishing
 
 The site is served by a Cloudflare Worker named `eastbaytrams-site`, in the campaign's own account. It has no code: Cloudflare serves the files in `build/` as they are. `wrangler.jsonc` is its whole config.
 
-- **A push to `main` publishes.** `.github/workflows/deploy.yml` runs when anything under `site/` changes, or anything the build borrows: the colors, the font files or the tram drawings. It runs `scripts/check.sh`, which builds the site into `build/`, then `wrangler deploy`, which uploads that folder. Never deploy by hand, and never change the Worker in the Cloudflare dashboard.
+- **A push to `main` publishes.** `.github/workflows/deploy.yml` runs when anything under `site/` changes, or anything the build borrows or reads: the colors, the font files, the tram drawings, the records under `data/`, the maps the pages read and `photos/images.json`. It runs `scripts/check.sh`, which builds the site into `build/`, then `wrangler deploy`, which uploads that folder. Never deploy by hand, and never change the Worker in the Cloudflare dashboard.
 - **The free plan is enough,** and the site must stay within it. Requests for static files are free and unlimited. The limits are 20,000 files and 25 MiB a file. Adding code to the Worker would bring a daily request limit, so ask the owner first.
 - **One address.** The Worker answers only at `eastbaytrams.org`. Its `workers.dev` address and per-version preview addresses are off. `www.eastbaytrams.org` redirects to it, by a rule in `infra/`, not by the Worker.
 - **The domain** is attached as a custom domain in `wrangler.jsonc`, which has Cloudflare make the DNS record and certificate. So `infra/` holds no record for the bare domain, and must not gain one.

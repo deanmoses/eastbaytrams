@@ -1,7 +1,8 @@
 <!--
 @component
 The index of the development pages: where the owner starts. It links every page under dev/, with a line on what each
-shows. A development page itself: the build leaves it out.
+shows, and the history pages, which are at their own addresses and stay off the live site until its launch. A
+development page itself: no build publishes it.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -21,30 +22,30 @@ shows. A development page itself: the build leaves it out.
             ],
         },
         {
-            title: 'History pages',
+            title: 'History pages, held for the launch',
             pages: [
                 {
-                    href: resolve('/dev/services'),
+                    href: resolve('/services'),
                     name: 'Services',
                     shows: 'Every old service, tram or train, listed by its company, and a page for each that has one. Each has its map, streets, dates, buses of today and sources.',
                 },
                 {
-                    href: resolve('/dev/towns'),
+                    href: resolve('/towns'),
                     name: 'Towns',
                     shows: 'A page for each of the 11 towns: whether trams ran there and when, its lines and its streets.',
                 },
                 {
-                    href: resolve('/dev/companies'),
+                    href: resolve('/companies'),
                     name: 'Companies',
                     shows: 'A page for each company: the Key System, Oakland Traction, the Southern Pacific and the East Shore and Suburban, each with its services, towns and dates.',
                 },
                 {
-                    href: resolve('/dev/traces'),
+                    href: resolve('/traces'),
                     name: 'Traces',
                     shows: 'What the trams and trains left that is still out there: a page for each, headed by the question a neighbor might ask, with its place on the map.',
                 },
                 {
-                    href: resolve('/dev/near'),
+                    href: resolve('/near'),
                     name: 'Street lookup',
                     shows: 'Were there trams near you? Give a place, a street and a house number or cross street, and see which old lines ran within a walk, with a map of the spot.',
                 },
@@ -89,7 +90,10 @@ shows. A development page itself: the build leaves it out.
 
 <main>
     <PageTitle title="Development pages" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
-        <p>Work that is not on the live site yet. No build publishes these pages.</p>
+        <p>
+            The owner’s tools, which no build publishes, and the history pages, which stay off the live site until its
+            launch.
+        </p>
     </PageTitle>
 
     {#each groups as group (group.title)}

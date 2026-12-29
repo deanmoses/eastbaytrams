@@ -3,16 +3,18 @@
 The page of one trace: the question a neighbor might ask of it and the answer, a label where it is hearsay, its old
 photographs, its place ringed on the map with the lines it belonged to lit, its story, the lines and the town it
 belongs to, the wider trace it is one of or the traces that are part of it, and who says so, in their words. Everything on it comes from data, and a section with no data is left
-off. A development page for now: the build leaves it out. docs/history-pages.md plans it, under "Traces pages".
+off. docs/history-pages.md plans it, under "Traces pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import Notice from '#lib/blocks/Notice.svelte';
+    import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
+    import { described, titled } from '#lib/head.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -26,7 +28,7 @@ off. A development page for now: the build leaves it out. docs/history-pages.md 
             links: [
                 {
                     text: trace.town,
-                    href: data.town === undefined ? undefined : resolve('/dev/towns/[slug]', { slug: data.town }),
+                    href: data.town === undefined ? undefined : resolve('/[town]', { town: data.town }),
                 },
             ],
         },
@@ -38,7 +40,7 @@ off. A development page for now: the build leaves it out. docs/history-pages.md 
                       links: [
                           {
                               text: trace.partOf.name,
-                              href: resolve('/dev/traces/[slug]', { slug: trace.partOf.slug }),
+                              href: resolve('/traces/[slug]', { slug: trace.partOf.slug }),
                           },
                       ],
                   },
@@ -52,7 +54,7 @@ off. A development page for now: the build leaves it out. docs/history-pages.md 
                           href:
                               service.slug === undefined
                                   ? undefined
-                                  : resolve('/dev/services/[slug]', { slug: service.slug }),
+                                  : resolve('/services/[slug]', { slug: service.slug }),
                       })),
                   },
               ]
@@ -60,13 +62,10 @@ off. A development page for now: the build leaves it out. docs/history-pages.md 
     ]);
 </script>
 
-<svelte:head>
-    <title>{trace.title} · East Bay Trams</title>
-    <meta name="description" content={trace.summary} />
-</svelte:head>
+<PageHead title={titled(trace.title)} description={described(trace.summary.split(/(?<=\.) /v))} />
 
 <main>
-    <PageTitle title={trace.title} above={{ href: resolve('/dev/traces'), text: 'Traces of the trams' }}>
+    <PageTitle title={trace.title} above={{ href: resolve('/traces'), text: 'Traces of the trams' }}>
         <p>{trace.summary}</p>
         <Facts {facts} />
     </PageTitle>
@@ -100,7 +99,7 @@ off. A development page for now: the build leaves it out. docs/history-pages.md 
             <h2>Ones with a page of their own</h2>
             <ul>
                 {#each trace.parts as part (part.slug)}
-                    <li><a href={resolve('/dev/traces/[slug]', { slug: part.slug })}>{part.name}</a></li>
+                    <li><a href={resolve('/traces/[slug]', { slug: part.slug })}>{part.name}</a></li>
                 {/each}
             </ul>
         </section>

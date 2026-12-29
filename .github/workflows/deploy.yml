@@ -2,7 +2,7 @@ name: Deploy
 
 # Every push to main that changes the site publishes it to eastbaytrams.org, the only environment. Admins push to main
 # directly; anyone else's change arrives by a pull request whose merge is that push. A push that touches nothing under
-# site/, and nothing the site's build borrows from the rest of the repo, deploys nothing. A run can also be started by hand on main, to publish it again.
+# site/, and nothing the site's build borrows or reads from the rest of the repo, deploys nothing. A run can also be started by hand on main, to publish it again.
 on:
     push:
         branches: [main]
@@ -12,6 +12,13 @@ on:
             - 'style/colors.tokens.json'
             - 'fonts/northbrae/fonts/*.woff2'
             - 'models/tram_car/drawings/tram-*.svg'
+            # What the history pages are made from: the records, the maps and what is stored of each photograph.
+            - 'data/**'
+            - 'maps/network/**'
+            - 'maps/buses/**'
+            - 'maps/addresses/**'
+            - 'maps/base/**'
+            - 'photos/images.json'
             - 'scripts/check.sh'
             - 'scripts/lint.sh'
             - 'scripts/install-lint-tools.sh'
@@ -49,7 +56,8 @@ jobs:
             - run: scripts/install-lint-tools.sh
             # uv runs ruff, the Python's lint, at the version uv.lock holds.
             - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-            # The check builds the site into site/build, and fails if a development page is in it.
+            # The check builds the site into site/build, and fails if a page is in it that the launch switch,
+            # site/launch.ts, does not allow.
             - name: Check
               run: scripts/check.sh
             # Uploads site/build, which the check just wrote, as the Worker's files. The account and the domain are named in site/wrangler.jsonc,

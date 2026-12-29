@@ -2,8 +2,7 @@
 @component
 The page of one town: whether trams ran there and when, its lines lit up on the map of the whole network, the services
 and trains that ran there, its streets that carried rails, its story, the towns next to it and
-its sources. Everything on it comes from data, and a section with no data is left off. A development page for now: the
-build leaves it out. docs/history-pages.md plans it, under "Town pages".
+its sources. Everything on it comes from data, and a section with no data is left off. docs/history-pages.md plans it, under "Town pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -11,10 +10,12 @@ build leaves it out. docs/history-pages.md plans it, under "Town pages".
     import DateInWords from '#lib/blocks/DateInWords.svelte';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import type { TramHere } from '#lib/towns/types.ts';
     import PickMap from '#lib/map/PickMap.svelte';
+    import { described, titled } from '#lib/head.ts';
     import { inMiles, wasCalled } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
@@ -50,30 +51,39 @@ build leaves it out. docs/history-pages.md plans it, under "Town pages".
                       label: 'Run by',
                       links: data.companies.map((company) => ({
                           text: company.name,
-                          href: resolve('/dev/companies/[slug]', { slug: company.slug }),
+                          href: resolve('/companies/[slug]', { slug: company.slug }),
                       })),
                   },
               ]
             : []),
     ]);
-    const description = $derived(`Were there trams in ${town.name}? ${answer} The map, the routes and the streets.`);
+    /** The years of the first and the last tram, where a source gives both. */
+    const years = $derived(
+        town.first === undefined || town.last === undefined
+            ? []
+            : [`The first ran in ${town.first.date.slice(0, 4)} and the last in ${town.last.date.slice(0, 4)}.`],
+    );
+    const description = $derived(
+        described([
+            `${town.metres.tram > 0 ? 'Yes. ' : ''}${answer}`,
+            ...years,
+            'The map, every line and street, and what became of them.',
+        ]),
+    );
 </script>
 
-<svelte:head>
-    <title>{town.heading} · East Bay Trams</title>
-    <meta name="description" content={description} />
-</svelte:head>
+<PageHead title={titled(`Were there trams in ${town.name}?`)} {description} />
 
 {#snippet named(tram: TramHere)}
     {#if tram.slug === undefined}
         {tram.heading}
     {:else}
-        <a href={resolve('/dev/services/[slug]', { slug: tram.slug })}>{tram.heading}</a>
+        <a href={resolve('/services/[slug]', { slug: tram.slug })}>{tram.heading}</a>
     {/if}
 {/snippet}
 
 <main>
-    <PageTitle title={town.heading} above={{ href: resolve('/dev/towns'), text: 'The tram towns' }}>
+    <PageTitle title={town.heading} above={{ href: resolve('/towns'), text: 'The tram towns' }}>
         <p>{answer}</p>
         <Facts {facts} />
     </PageTitle>
@@ -165,7 +175,7 @@ build leaves it out. docs/history-pages.md plans it, under "Town pages".
                                     {#if train.slug === undefined}
                                         {train.name}
                                     {:else}
-                                        <a href={resolve('/dev/services/[slug]', { slug: train.slug })}>{train.name}</a>
+                                        <a href={resolve('/services/[slug]', { slug: train.slug })}>{train.name}</a>
                                     {/if}
                                 </th>
                                 <td>{miles(train.metres)}</td>
@@ -220,7 +230,7 @@ build leaves it out. docs/history-pages.md plans it, under "Town pages".
             <h2>Where the lines went on to</h2>
             <ul>
                 {#each town.neighbors as other (other.slug)}
-                    <li><a href={resolve('/dev/towns/[slug]', { slug: other.slug })}>{other.name}</a></li>
+                    <li><a href={resolve('/[town]', { town: other.slug })}>{other.name}</a></li>
                 {/each}
             </ul>
         </section>

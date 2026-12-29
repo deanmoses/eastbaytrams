@@ -1,12 +1,13 @@
 <!--
 @component
 The index of the services: the map of the old network, and under each company every service it ran, trams and trains
-together, with a link to the page of each that has one. A development page for now: the build leaves it out.
+together, with a link to the page of each that has one. 
 docs/history-pages.md plans it, under "Service pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles } from '#lib/words.ts';
@@ -38,13 +39,10 @@ docs/history-pages.md plans it, under "Service pages".
     }
 </script>
 
-<svelte:head>
-    <title>The tram and train lines · East Bay Trams</title>
-    <meta
-        name="description"
-        content="Every tram and train line of the historic East Bay rail network, listed by the company that ran it, on a map and with a page for each. The oldest opened in {years[0]} and the last closed in {years[1]}."
-    />
-</svelte:head>
+<PageHead
+    title="The East Bay’s tram and train lines · East Bay Trams"
+    description="Every tram and train line of the East Bay’s historic network, {years[0]} to {years[1]}, on one map and listed by the company that ran it, with a page for each."
+/>
 
 <main>
     <PageTitle title="The tram and train lines" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
@@ -64,7 +62,7 @@ docs/history-pages.md plans it, under "Service pages".
 
     {#each data.companies as company (company.slug)}
         <section>
-            <h2><a href={resolve('/dev/companies/[slug]', { slug: company.slug })}>{company.name}</a></h2>
+            <h2><a href={resolve('/companies/[slug]', { slug: company.slug })}>{company.name}</a></h2>
             <table>
                 <thead>
                     <tr>
@@ -80,7 +78,7 @@ docs/history-pages.md plans it, under "Service pages".
                                 {#if service.slug === undefined}
                                     {service.name}
                                 {:else}
-                                    <a href={resolve('/dev/services/[slug]', { slug: service.slug })}>{service.name}</a>
+                                    <a href={resolve('/services/[slug]', { slug: service.slug })}>{service.name}</a>
                                 {/if}
                             </th>
                             <td>{service.type === 'tram' ? 'Tram' : 'Train'}</td>

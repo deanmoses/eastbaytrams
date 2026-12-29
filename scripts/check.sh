@@ -27,8 +27,9 @@ fail() {
 # The repo's Markdown, Python, shell scripts and workflows pass their lint. Its own output names each failure.
 scripts/lint.sh || fail "the repo's lint failed. 'scripts/lint.sh --fix' fixes formatting."
 
-# The website passes its lint, its types check, its tests pass, it builds, and no development page is in what would
-# be published. The build writes site/build/, which the deploy uploads as it is.
+# The website passes its lint, its types check, its tests pass, it builds, and what would be published is what the
+# launch switch, site/launch.ts, allows: before the launch the front page and the 404 page alone, and never a
+# development page. The build writes site/build/, which the deploy uploads as it is.
 (
     cd site
     # The lint's own output names the file and the rule, so it is shown.
@@ -36,12 +37,35 @@ scripts/lint.sh || fail "the repo's lint failed. 'scripts/lint.sh --fix' fixes f
         fail "the site's lint failed. 'npm run format' in site/ fixes formatting; 'npm run lint' shows the rest."
     npm run check --silent >/dev/null || fail "the site's type check failed. Run 'npm run check' in site/."
     npm test --silent >/dev/null || fail "the site's tests failed. Run 'npm test' in site/."
-    DEV_PAGES='' npm run build --silent >/dev/null || fail "the site did not build. Run 'npm run build' in site/."
+    LAUNCH='' DEV_PAGES='' npm run build --silent >/dev/null ||
+        fail "the site did not build. Run 'npm run build' in site/."
     [ -f build/index.html ] || fail "the build wrote no site/build/index.html."
-    # The last test here, for a map in a built page, goes when the owner approves a map for the live site: the
-    # component's root element has the class network-map. The tests for build/dev stay.
-    if [ -e build/dev ] || [ -e build/dev.html ] || grep -rqs 'network-map' --include='*.html' build; then
-        fail "a development page or a map is in site/build/. No map is approved for the live site."
+    if [ -e build/dev ] || [ -e build/dev.html ]; then
+        fail "a development page is in site/build/."
+    fi
+    LAUNCHED="$(node --input-type=module -e "import { LAUNCHED } from './launch.ts'; console.log(LAUNCHED);")"
+    if [ "$LAUNCHED" = true ]; then
+        # Launched: a page of each kind is there, and the sitemap lists them.
+        for PAGE in towns berkeley services services/6-college companies/key-system traces near; do
+            [ -f "build/$PAGE.html" ] || fail "the site is launched, and the build wrote no site/build/$PAGE.html."
+        done
+        grep -qs '/services/6-college<' build/sitemap.xml || fail "the sitemap does not list the launched pages."
+    else
+        # Not launched: the two pages of the live site and no other, no map in either, which has the class
+        # network-map, a sitemap of one page, and nothing at the top of build/ but those and the files of static/.
+        PAGES="$(find build -name '*.html' | sort | tr '\n' ' ')"
+        [ "$PAGES" = "build/404.html build/index.html " ] ||
+            fail "the site is not launched, and site/build/ holds a page beyond the front page and the 404: $PAGES"
+        if grep -rqs 'network-map' --include='*.html' build; then
+            fail "the site is not launched, and a built page holds a map."
+        fi
+        [ "$(grep -c '<loc>' build/sitemap.xml)" = 1 ] ||
+            fail "the site is not launched, and the sitemap lists more than the front page."
+        for ENTRY in build/*; do
+            NAME="${ENTRY#build/}"
+            case "$NAME" in index.html | 404.html | sitemap.xml | _app) continue ;; esac
+            [ -e "static/$NAME" ] || fail "the site is not launched, and site/build/ holds $NAME."
+        done
     fi
 )
 

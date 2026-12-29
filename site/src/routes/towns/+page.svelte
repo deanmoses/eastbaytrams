@@ -1,11 +1,11 @@
 <!--
 @component
-The index of the town pages: the map of the whole old network, and a row for each town with a link to its page. A
-development page for now: the build leaves it out. docs/history-pages.md plans it, under "Town pages".
+The index of the town pages: the map of the whole old network, and a row for each town with a link to its page. docs/history-pages.md plans it, under "Town pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import PickMap from '#lib/map/PickMap.svelte';
     import { inMiles } from '#lib/words.ts';
@@ -13,7 +13,6 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
 
     let { data }: PageProps = $props();
 
-    const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
     /** The years the trams ran, where a source gives them: "1892 to 1935". */
     const ran = (town: (typeof data.towns)[number]): string =>
         [town.first, town.last]
@@ -21,13 +20,12 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
             .join(town.first && town.last ? ' to ' : '');
 </script>
 
-<svelte:head>
-    <title>The tram towns · East Bay Trams</title>
-    <meta
-        name="description"
-        content="Trams ran in {list.format(data.towns.map((town) => town.name))}. A page for each town, with its map."
-    />
-</svelte:head>
+<PageHead
+    title="The East Bay’s tram towns · East Bay Trams"
+    description="Trams ran in {data.towns.length} towns of the East Bay, from {data.towns[0]?.name} to {data.towns.at(
+        -1,
+    )?.name}. Was yours one? A page for each town, with its map, its lines and its streets."
+/>
 
 <main>
     <PageTitle title="The tram towns" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
@@ -57,7 +55,7 @@ development page for now: the build leaves it out. docs/history-pages.md plans i
                 {#each data.towns as town (town.slug)}
                     <tr>
                         <th scope="row">
-                            <a href={resolve('/dev/towns/[slug]', { slug: town.slug })}>{town.name}</a>
+                            <a href={resolve('/[town]', { town: town.slug })}>{town.name}</a>
                         </th>
                         <td>{town.trams}</td>
                         <td>{inMiles(town.metres.tram)}</td>

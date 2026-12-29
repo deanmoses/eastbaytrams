@@ -1,4 +1,4 @@
-import { rmSync } from 'node:fs';
+import { readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import adapterStatic from '@sveltejs/adapter-static';
 import { enhancedImages } from '@sveltejs/enhanced-img';
@@ -6,35 +6,54 @@ import type { Adapter } from '@sveltejs/kit';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import { sharedAssets } from './assets.ts';
+import { LAUNCHED } from './launch.ts';
 import { compilerOptions } from './svelte-options.ts';
 
-// Pages under src/routes/dev/ are for development: they show work the owner has not approved for the live site.
-// Every build renders them, which proves they still build, and then leaves them out of build/. scripts/check.sh
-// fails if one gets through. `npm run build:dev-pages` keeps them, to look at the built pages in build/.
+// The launch switch, launch.ts, decides what a build publishes. Every build renders every page, which proves they
+// all still build. Before the launch the adapter below then leaves in build/ only the front page, the 404 page, the
+// sitemap and the files they load, and the sitemap lists the front page alone. After it, only the pages under
+// src/routes/dev/ are left out: those are the owner's tools. scripts/check.sh fails if a page gets through.
+// `npm run build:launched` builds the launched site whatever the switch says, to look at before the launch, and
+// `npm run build:dev-pages` keeps the development pages too. Never publish either.
+const launched = process.env['LAUNCH'] === '1' ? true : LAUNCHED;
 const keepDevPages = process.env['DEV_PAGES'] === '1';
 
 // The Claude app's launcher hands the dev server a free port in PORT, so sessions in different worktrees can each
 // run one. Started by hand, it takes 5183 or the next free port.
 const givenPort = Number(process.env['PORT']) || undefined;
 
-/** adapter-static, which writes every page to a plain file in build/, minus the development pages. */
+/** What the build writes at the top of build/ for the front page and the 404 page, beside the files of static/. */
+const BEFORE_LAUNCH = ['index.html', '404.html', 'sitemap.xml', '_app'];
+
+/** adapter-static, which writes every page to a plain file in build/, minus the pages that are not published. */
 function adapter(): Adapter {
     const inner = adapterStatic({ pages: 'build', assets: 'build', strict: true });
     return {
         ...inner,
         async adapt(builder) {
             await inner.adapt(builder);
-            if (keepDevPages) {
+            if (!keepDevPages) {
+                rmSync(path.resolve('build', 'dev'), { recursive: true, force: true });
+                rmSync(path.resolve('build', 'dev.html'), { force: true });
+            }
+
+            if (launched) {
                 return;
             }
 
-            rmSync(path.resolve('build', 'dev'), { recursive: true, force: true });
-            rmSync(path.resolve('build', 'dev.html'), { force: true });
+            const kept = new Set([...BEFORE_LAUNCH, ...readdirSync('static')]);
+            for (const entry of readdirSync('build')) {
+                if (!kept.has(entry)) {
+                    rmSync(path.resolve('build', entry), { recursive: true, force: true });
+                }
+            }
         },
     };
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+    // What src/lib/launch.ts reads. The dev server shows the whole site.
+    define: { 'import.meta.env.launched': JSON.stringify(launched || command === 'serve') },
     plugins: [
         sharedAssets(),
         // Writes a picture imported with `?enhanced` at several widths and in newer formats. It must come before
@@ -84,4 +103,4 @@ export default defineConfig({
             allow: ['../maps/network', '../maps/buses', '../maps/base', '../maps/addresses', '../data', '../photos'],
         },
     },
-});
+}));

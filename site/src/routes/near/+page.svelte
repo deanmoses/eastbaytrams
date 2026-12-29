@@ -2,8 +2,7 @@
 @component
 Street lookup: a visitor chooses a place and a street, gives a house number or a cross street, and is told which old
 lines ran within a walk of it, with a map of the spot. Everything after the place is chosen happens in the browser:
-the place's streets are fetched as a file, and what is typed goes nowhere. A development page for now: the build
-leaves it out. docs/history-pages.md plans it, under "Street lookup".
+the place's streets are fetched as a file, and what is typed goes nowhere. docs/history-pages.md plans it, under "Street lookup".
 -->
 <script lang="ts">
     import { goto } from '$app/navigation';
@@ -12,6 +11,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     import { onMount } from 'svelte';
     import CellNote from '#lib/blocks/CellNote.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import { corners, crossings, house, isAddresses } from '#lib/lookup/address.ts';
     import type { Addresses } from '#lib/lookup/address.ts';
@@ -70,8 +70,8 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         failed = false;
         try {
             const [addresses, base] = await Promise.all([
-                read(resolve('/dev/near/places/[file]', { file: wanted })),
-                read(resolve('/dev/near/base/[file]', { file: wanted })),
+                read(resolve('/near/places/[file]', { file: wanted })),
+                read(resolve('/near/base/[file]', { file: wanted })),
             ]);
             if (!isAddresses(addresses) || !isBase(base)) throw new Error('The files are not of the shape expected.');
             // A visitor may have chosen another place while this one was on its way.
@@ -257,7 +257,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
             ...(chosen === undefined || last[1] === '' ? [] : [last]),
         ];
         const text = query.map(([name = '', value = '']) => `${name}=${encodeURIComponent(value)}`).join('&');
-        return text === '' ? resolve('/dev/near') : `${resolve('/dev/near')}?${text}`;
+        return text === '' ? resolve('/near') : `${resolve('/near')}?${text}`;
     });
     /** True once the address has been read, so that the empty form does not wipe it first. */
     let restored = $state(false);
@@ -288,12 +288,13 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
     });
 </script>
 
-<svelte:head>
-    <title>Were there trams near you? · East Bay Trams</title>
-</svelte:head>
+<PageHead
+    title="Were there trams on your street? · East Bay Trams"
+    description="Give an East Bay street and a house number or a cross street, and see which historic tram and train lines ran within a ten-minute walk, on a map."
+/>
 
 <main>
-    <PageTitle title="Were there trams near you?" above={{ href: resolve('/dev'), text: 'Development pages' }}>
+    <PageTitle title="Were there trams near you?" above={{ href: resolve('/'), text: 'East Bay Trams' }}>
         <p>See which of the East Bay’s historic tram and train lines ran within a ten-minute walk of you.</p>
     </PageTitle>
 
@@ -436,7 +437,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
                             <tr>
                                 <th scope="row">
                                     {#if page}
-                                        <a href={resolve('/dev/services/[slug]', { slug: page.slug })}>
+                                        <a href={resolve('/services/[slug]', { slug: page.slug })}>
                                             {page.heading}
                                         </a>
                                     {:else}
@@ -476,6 +477,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         >
             <PickMap {map} marks={[spot.at]} alt="The historic tram and train lines round {spot.words}." />
         </MapFigure>
+        <p><small>{data.credit}</small></p>
     {/if}
 </main>
 
