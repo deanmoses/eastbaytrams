@@ -37,9 +37,14 @@ The front page, the campaign's front door: the hero poster and three short secti
             They ran in Richmond, San&nbsp;Pablo, El&nbsp;Cerrito, Albany, Berkeley, Emeryville, Oakland, Piedmont,
             Alameda, San&nbsp;Leandro and Hayward.
         </p>
-        <p>Buses eventually replaced them. The last tram dropped its passengers off in 1948.</p>
+        <p>Buses eventually replaced them. The last tram dropped its final passenger off in 1948.</p>
+    </section>
+
+    <section>
+        <h2>It&rsquo;s time to bring trams&nbsp;back</h2>
         <p>
-            <strong>It&rsquo;s time to bring trams back.</strong>
+            As the East Bay adds more transit, let&rsquo;s build the kind people want to ride. A tram glides up every
+            few minutes. You step on, sit by the window and watch your town go by.
         </p>
     </section>
 
