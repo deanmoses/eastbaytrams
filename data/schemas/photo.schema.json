@@ -194,7 +194,7 @@
             }
         },
         "tracks": {
-            "description": "The tracks that lay in the streets in view, by their ids in data/rail/tracks/, each in the photograph's town. Like `services` they say what lay there at any time, not which rails the picture shows: where two companies had rails in a street, both are named. A street with no track record is told in `place.where` only.",
+            "description": "The tracks that lay in the streets in view, by their ids in data/rail/tracks/, each in the photograph's town. Like `services` they say what lay there at any time, not which rails the picture shows: where two companies had rails in a street, both are named, and data/check_photos.py refuses one without the other. Where the place is a corner, only the tracks that pass within 60 m of its point are named. A street with no track record is told in `place.where` only.",
             "type": "array",
             "items": {
                 "$ref": "common.schema.json#/$defs/id"

@@ -106,7 +106,7 @@ A trace is something the trams or trains left that is still there today, out in 
 - **Never write what `photos/publish.py` stores.** Where a photograph's copies for the web are, and its file's size, are in `photos/images.json`, which that script alone writes. A record with no copy there is on no page. `photos/CLAUDE.md` says more.
 - **A photograph from a book or journal names it in `printed in`,** by a source's id. Add the source's record first where it has none: a journal's is one volume, as `electric-railway-journal-1909`.
 - **`tracks` and `services` say what was at the place at any time,** not what the picture shows. What it shows goes in `cars`.
-- **`python3 data/check_photos.py`,** which `scripts/lint.sh` runs, holds what the schema and `site/check-data.ts` cannot: a license that lets anyone publish, a point only at a corner and in the East Bay, services only where the place is known to the street, `cars` on every photograph a service's page can show, each track in the photograph's town, and a crop on every whole page that has copies.
+- **`python3 data/check_photos.py`,** which `scripts/lint.sh` runs, holds what the schema and `site/check-data.ts` cannot: a license that lets anyone publish, a point only at a corner and in the East Bay, services only where the place is known to the street, `cars` on every photograph a service's page can show, each track in the photograph's town, every track of a street where one is named, and a crop on every whole page that has copies.
 
 **To find photographs,** use the `photos` and `photo_cars` views of `data/views.sql`.
 
