@@ -57,8 +57,8 @@ and its founder is a short part of it. It is the one page that names the founder
             from tech, and an urban design fan with no formal training.
         </p>
         <p>
-            Dean pays the costs, which are small, and has no ties to any transit agency, tram maker or developer. The
-            site is built with a lot of help from AI, and all of the work is
+            Dean pays the costs, which are small, and has no ties to any transit agency, tram maker or developer. All of
+            the work is
             <a href="https://github.com/deanmoses/eastbaytrams">public on GitHub</a>.
         </p>
     </section>
