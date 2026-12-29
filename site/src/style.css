@@ -52,6 +52,7 @@
     --text: 'Iowan Old Style', 'Palatino Linotype', palatino, georgia, serif;
 
     /* Type sizes for text. The fluid ones grow with the window between a phone's size and a desk's. */
+    --size-credit: 0.8125rem;
     --size-small: 1rem;
     --size-body: 1.1875rem;
     --size-lead: clamp(1.25rem, 4vw, 1.6rem);

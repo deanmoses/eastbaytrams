@@ -3,8 +3,10 @@
 The front page, the campaign's front door: the hero poster and three short sections.
 -->
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import Hero from '#lib/blocks/Hero.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
+    import { launched } from '#lib/launch.ts';
     // The widths the build writes the picture at, in px. The file itself is 1536 wide.
     import tramOnStreet from '#lib/pictures/tram-on-street.webp?w=1536;1152;768;540&enhanced';
 </script>
@@ -57,6 +59,8 @@ The front page, the campaign's front door: the hero poster and three short secti
             <li><b>On time.</b> In their own lane, so traffic can&rsquo;t hold them up.</li>
             <li><b>Frequent.</b> Driverless, so they can come often.</li>
         </ul>
+        <!-- Its page is held back with the rest until the launch. -->
+        {#if launched}<p class="more"><a href={resolve('/tram')}>Meet the tram</a></p>{/if}
     </section>
 
     <section>
@@ -76,6 +80,10 @@ The front page, the campaign's front door: the hero poster and three short secti
     .points li {
         padding: var(--space-s) 0;
         border-bottom: 1px solid var(--khaki);
+    }
+
+    .more {
+        margin-top: var(--space-m);
     }
 
     .points b {
