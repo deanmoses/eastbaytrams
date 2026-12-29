@@ -10,7 +10,7 @@ closes on Escape or a click elsewhere, with no script.
     import { page } from '$app/state';
     import { SECTIONS } from '#lib/sections.ts';
     import { SITE_NAME } from '#lib/site.ts';
-    import TramFront from './TramFront.svelte';
+    import Logo from './Logo.svelte';
 
     interface Props {
         /** Leaves out the badge and lays the button over the poster under it. */
@@ -44,7 +44,7 @@ closes on Escape or a click elsewhere, with no script.
 <header class={{ 'on-poster': onPoster }}>
     {#if !onPoster}
         <a class="badge" href={resolve('/')}>
-            <TramFront />
+            <Logo />
             {SITE_NAME}
         </a>
     {/if}

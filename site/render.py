@@ -4,7 +4,7 @@ Each picture is a small page in art/, drawn with the campaign's colors, font and
 page in Chrome, with no window, and saves what it shows into static/built/:
 
   favicon.ico           the tab icon: 16 px                      from art/icon-tiny.html
-                                      32 and 48 px               from art/icon-small.html
+                                      32 and 48 px               from art/icon.html
   icon-192.png          the same, larger, for search results     from art/icon.html
   apple-touch-icon.png  the icon on a phone's home screen        from art/touch-icon.html
   og.png                the picture in a shared link's preview   from art/og.html
@@ -82,16 +82,14 @@ def main():
     with tempfile.TemporaryDirectory() as scratch:
         scratch = Path(scratch)
         # Chrome will not open a window as small as an icon, so each is drawn large and shrunk.
-        # The full drawing turns to mush in a tab. So 32 and 48 px get a simplified drawing of the tram, and 16 px,
-        # where even that is too much, gets the bow-tie of its nose alone.
+        # At 16 px the whole scene is too much, so that size gets a drawing of its own.
         photograph(base, "icon-tiny.html", 512, 512, scratch / "tiny.png", clear=True)
-        photograph(base, "icon-small.html", 512, 512, scratch / "small.png", clear=True)
+        photograph(base, "icon.html", 512, 512, scratch / "icon.png", clear=True)
         small = []
-        for size, source in ((16, "tiny.png"), (32, "small.png"), (48, "small.png")):
+        for size, source in ((16, "tiny.png"), (32, "icon.png"), (48, "icon.png")):
             shrink(scratch / source, size, scratch / f"{size}.png")
             small.append((size, (scratch / f"{size}.png").read_bytes()))
         (OUT / "favicon.ico").write_bytes(ico(small))
-        photograph(base, "icon.html", 512, 512, scratch / "icon.png", clear=True)
         shrink(scratch / "icon.png", 192, OUT / "icon-192.png")
 
         photograph(base, "touch-icon.html", 512, 512, scratch / "touch.png")

@@ -1,17 +1,13 @@
 <!doctype html>
-<!-- The icon a phone puts on its home screen: the tram's front view on paper. Phones round the corners themselves
-     and show clear areas as black, so the page is filled edge to edge. render.py photographs this page. -->
+<!-- The icon a phone puts on its home screen: the logo's scene, filled edge to edge, because phones round the corners
+     themselves and show clear areas as black. render.py photographs this page. -->
 <meta charset="utf-8" />
 <link rel="stylesheet" href="art.css" />
 <style>
-    body {
-        background: var(--color-lettering-paper);
-    }
-
-    img {
-        width: 76vmin;
-        height: 76vmin;
+    svg {
+        width: 100vmin;
+        height: 100vmin;
         display: block;
     }
 </style>
-<img src="../static/built/tram-bowtie.svg#svgView(viewBox(46.5,283,328,328))" alt="" />
+<svg viewBox="0 0 100 100"><use href="tile.svg#scene" /></svg>
