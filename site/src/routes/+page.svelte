@@ -1,6 +1,7 @@
 <!--
 @component
-The front page, the campaign's front door: the hero poster and three short sections.
+The front page, the campaign's front door: the hero poster and a few short sections, the last of which asks the
+reader to write in.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -78,10 +79,21 @@ The front page, the campaign's front door: the hero poster and three short secti
         </section>
     {/if}
 
-    <section>
-        <h2>More is coming</h2>
-        <p>Stay tuned. This campaign is just beginning.</p>
-    </section>
+    <!-- The contact page is held back with the rest until the launch, so until then the page ends as it did. -->
+    {#if launched}
+        <section>
+            <h2>Count me in</h2>
+            <p>
+                Want trams back in your town? Want to get involved in the campaign?
+                <a href={resolve('/contact')}>Tell us so</a>.
+            </p>
+        </section>
+    {:else}
+        <section>
+            <h2>More is coming</h2>
+            <p>Stay tuned. This campaign is just beginning.</p>
+        </section>
+    {/if}
 </main>
 
 <style>
