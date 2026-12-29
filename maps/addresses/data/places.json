@@ -1,5 +1,11 @@
 [
   {
+    "name": "San Pablo",
+    "file": "san-pablo.json",
+    "streets": 226,
+    "blocks": 966
+  },
+  {
     "name": "Richmond",
     "file": "richmond.json",
     "streets": 962,
@@ -10,24 +16,6 @@
     "file": "east-richmond-heights.json",
     "streets": 53,
     "blocks": 173
-  },
-  {
-    "name": "El Sobrante",
-    "file": "el-sobrante.json",
-    "streets": 249,
-    "blocks": 705
-  },
-  {
-    "name": "San Pablo",
-    "file": "san-pablo.json",
-    "streets": 226,
-    "blocks": 966
-  },
-  {
-    "name": "Rollingwood",
-    "file": "rollingwood.json",
-    "streets": 18,
-    "blocks": 54
   },
   {
     "name": "El Cerrito",
@@ -60,16 +48,16 @@
     "blocks": 499
   },
   {
-    "name": "Oakland",
-    "file": "oakland.json",
-    "streets": 2547,
-    "blocks": 17006
-  },
-  {
     "name": "Piedmont",
     "file": "piedmont.json",
     "streets": 159,
     "blocks": 644
+  },
+  {
+    "name": "Oakland",
+    "file": "oakland.json",
+    "streets": 2547,
+    "blocks": 17006
   },
   {
     "name": "Alameda",
@@ -94,12 +82,6 @@
     "file": "cherryland.json",
     "streets": 92,
     "blocks": 469
-  },
-  {
-    "name": "Castro Valley",
-    "file": "castro-valley.json",
-    "streets": 818,
-    "blocks": 2891
   },
   {
     "name": "Hayward",

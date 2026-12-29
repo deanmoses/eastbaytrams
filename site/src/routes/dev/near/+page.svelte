@@ -303,7 +303,7 @@ leaves it out. docs/history-pages.md plans it, under "Street lookup".
         }}
     >
         <label>
-            <span class="name">City or place</span>
+            <span class="name">Town</span>
             <span class="pick">
                 <select bind:value={file} onchange={choosePlace}>
                     <option value="">Choose one</option>

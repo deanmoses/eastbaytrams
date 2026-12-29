@@ -3,7 +3,7 @@
     python3 build.py
 
 Downloads the US Census Bureau's TIGER/Line files for Alameda and Contra Costa
-counties and writes, for each place in PLACES, data/<place>.json: every named
+counties and writes, for each town with a record in data/rail/towns/, data/<town>.json: every named
 street there, block by block, with the two ends of the block and the house
 numbers on each side. data/places.json lists the files. The website's street
 lookup turns an address or a corner into a point with them, in the visitor's
@@ -27,28 +27,12 @@ YEAR = 2024
 STATE = "06"  # California
 COUNTIES = ["06001", "06013"]  # Alameda, Contra Costa
 URL = "https://www2.census.gov/geo/tiger/TIGER{year}/{kind}/tl_{year}_{area}_{name}.zip"
-# The places that get a file, north to south: the 11 cities the old network ran in, as maps/network/fetch.py lists
-# them, and after each the places beside it that are no city, which the Census also draws.
-PLACES = [
-    "Richmond",
-    "East Richmond Heights",
-    "El Sobrante",
-    "San Pablo",
-    "Rollingwood",
-    "El Cerrito",
-    "Kensington",
-    "Albany",
-    "Berkeley",
-    "Emeryville",
-    "Oakland",
-    "Piedmont",
-    "Alameda",
-    "San Leandro",
-    "Ashland",
-    "Cherryland",
-    "Castro Valley",
-    "Hayward",
-]
+# The towns that get a file are those with a record, in the order of the network map's limits file: north to south.
+TOWNS = HERE.parents[1] / "data" / "rail" / "towns"
+ORDER = HERE.parent / "network" / "data" / "towns.json"
+# The Census Bureau's classes of place, by a town's `type` in its record: an incorporated place, and the places it
+# draws for its counts, which belong to no city.
+CLASSES = {"city": ("C1",), "unincorporated": ("U1", "U2")}
 # The Census's classes of road that are kept: main roads, streets, alleys and private roads. Freeways, ramps, paths and
 # the roads of parking lots are left out.
 ROADS = {"S1200", "S1400", "S1730", "S1740"}
@@ -121,18 +105,24 @@ def file_name(place):
 
 def main():
     DATA.mkdir(exist_ok=True)
-    # The Census's code for each place. Two places of one name would be a city and a place that is none: take the city.
+    # The Census's code for each town. A city and a place of no city can share a name, so the record's type picks
+    # the class.
+    wanted = {
+        town["name"]: CLASSES[town["type"]] for town in map(json.loads, (p.read_text() for p in TOWNS.glob("*.json")))
+    }
+    places = [town["name"] for town in json.loads(ORDER.read_text())]
+    if sorted(places) != sorted(wanted):
+        raise SystemExit("maps/network/data/towns.json does not hold the towns of data/rail/towns/: run fetch.py there")
     codes = {}
     stem = layer("PLACE", STATE, "place")
     for row in read_dbf(f"{stem}.dbf"):
-        if row["NAME"] in PLACES and (row["NAME"] not in codes.values() or row["CLASSFP"] == "C1"):
-            codes = {code: name for code, name in codes.items() if name != row["NAME"]}
+        if row["CLASSFP"] in wanted.get(row["NAME"], ()):
             codes[row["PLACEFP"]] = row["NAME"]
-    for name in PLACES:
+    for name in places:
         if name not in codes.values():
             raise SystemExit(f"no place named {name!r}")
 
-    streets = {name: {} for name in PLACES}
+    streets = {name: {} for name in places}
     for county in COUNTIES:
         # A face is a piece of ground with a street or a limit on every side. Each lies in one place or in none.
         face_place = {}
@@ -155,7 +145,7 @@ def main():
                 streets[place].setdefault(row["FULLNAME"], []).append(block if any(mine) else where)
 
     listed = []
-    for place in PLACES:
+    for place in places:
         lines = [
             f"{json.dumps(name)}:{json.dumps(sorted(blocks), separators=(',', ':'))}"
             for name, blocks in sorted(streets[place].items())

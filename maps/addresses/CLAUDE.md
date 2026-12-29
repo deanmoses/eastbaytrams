@@ -7,10 +7,10 @@ The files hold nothing about the old lines. How far a point is from a line is me
 ## Files
 
 - `build.py` — downloads the Census files and writes everything in `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
-- `data/places.json` — built. The places that have a file, north to south, each with its `name`, its `file` and how many `streets` and `blocks` the file holds.
-- `data/berkeley.json` and the rest — built, one for each place. Never edit one by hand.
+- `data/places.json` — built. The towns that have a file, north to south, each with its `name`, its `file` and how many `streets` and `blocks` the file holds.
+- `data/berkeley.json` and the rest — built, one for each town. Never edit one by hand.
 
-To rebuild: `python3 build.py`. It takes under a minute once the downloads are cached, and prints each file's size. With the same Census files it writes the same bytes. No check rebuilds them. Rebuild when `PLACES` changes or to take a newer year of the Census files, by `YEAR`; then run `npm --prefix site test`, which reads every file, and `python3 data/check_legs.py`, which holds the old network's records to these streets and may find a corner moved, and commit them all.
+To rebuild: `python3 build.py`. It takes under a minute once the downloads are cached, and prints each file's size. With the same Census files it writes the same bytes. No check rebuilds them. Rebuild when a town's record is added or taken away, or to take a newer year of the Census files, by `YEAR`; then run `npm --prefix site test`, which reads every file, and `python3 data/check_legs.py`, which holds the old network's records to these streets and may find a corner moved, and commit them all.
 
 ## A place's file
 
@@ -22,9 +22,9 @@ To rebuild: `python3 build.py`. It takes under a minute once the downloads are c
 - **Two streets meet where their blocks share an end.** The Census gives every junction one point, and both streets' blocks carry it to the same five places.
 - **Numbers can run against the block,** from high to low, and a side can mix odd and even.
 
-## Which places, and which side of a limit
+## Which towns, and which side of a limit
 
-`PLACES` in `build.py` lists them: the 11 cities the old network ran in, and 7 places beside them that are no city, such as Kensington, Ashland and Castro Valley. The Census draws those too, as its "census designated places". They are the places whose edge comes within a mile of a line, less three the owner dropped on 27 December 2026 because no block of theirs was within a ten-minute walk of a line on the map, so each could only answer no: North Richmond, Fairview and San Lorenzo. San Lorenzo had a branch of its own until 1927, which is not drawn: `docs/research/open-questions.md` has it. Put San Lorenzo back when that branch is drawn. The build does not delete the file of a place taken off the list: delete it by hand. Ground that is in no place the Census draws, such as the regional parks, is in no file.
+A file for each town that has a record in `data/rail/towns/`, a city or a place of no city, in the order of `maps/network/data/towns.json`. The build reads the records, and holds no list of its own. So a new town gets its file by its record: run `maps/network/fetch.py` first, then this build. A place the old network did not run in has no file, though a line may pass within a walk of its edge: the owner dropped El Sobrante, Rollingwood and Castro Valley on 28 December 2026 to keep one list of towns. San Lorenzo had a branch of its own until 1927, which is not drawn: `docs/research/open-questions.md` has it, and it gets a record when that branch is drawn. The build does not delete the file of a town whose record is taken away: delete it by hand. Ground that is in no place the Census draws, such as the regional parks, is in no file.
 
 - **A block belongs to the place its houses are in.** The Census says which place lies on each side of every block. A street along a city limit is in both cities' files, each with its own side's numbers and zeros for the other.
 - **A street that runs through several places** is in each one's file, with its blocks there. San Pablo Avenue is in seven.
