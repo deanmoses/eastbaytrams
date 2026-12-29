@@ -2,6 +2,8 @@
 
 Town by town, north to south: what the old trams left behind that a resident can still see or would recognise. Use it to give every town its own example, so that copy is not all about Berkeley. Berkeley's own examples are in `bay-area-history.md`, with the facts about the network as a whole.
 
+`traces.md` is the fuller research on what can still be seen, one entry for each thing with its sources' own words. Where the two differ, `traces.md` is the later.
+
 ## Richmond
 
 - **Macdonald Avenue.** The East Shore and Suburban Railway began running streetcars on 28 July 1904, and its last line went over to buses in November 1933. Source: [Wikipedia, East Shore and Suburban Railway](https://en.wikipedia.org/wiki/East_Shore_and_Suburban_Railway), whose lead photo is a streetcar on Macdonald Avenue.
