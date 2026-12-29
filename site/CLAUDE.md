@@ -34,7 +34,6 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/style.css` — what every page shares: the typeface, the reset, short names for the palette, the scales of type sizes and spaces, how plain text is set, and how a page prints. `.claude/rules/svelte.md` says what goes in it.
 - `src/built/` — `colors.css` and the font files, made by `assets.ts`, below, and the types `schema-types.ts` makes. Git ignores it. Never edit it by hand.
 - `src/lib/pictures/` — the pictures pages show. The build writes each at several widths and in newer formats, as `.claude/rules/svelte.md` says.
-- `src/hooks.client.ts` — runs in the browser when a page fails there. It keeps a page on screen when one of its scripts did not arrive, which can happen while a deploy spreads: SvelteKit would otherwise wipe the page and draw "500 Internal Error". Its comment says how to test it after raising SvelteKit.
 - `src/hooks.server.ts` — runs as each page is built, and has the page's head preload the bold face of the typeface, which the title is set in. The regular face, used by map lettering alone, is left to load when needed.
 - `src/pictures.d.ts` — the type of a picture imported with its widths.
 - `src/app.d.ts`, `src/opentype.d.ts` — the type of what every page's data holds for its head, and of the part of `opentype.js` the share pictures use, which comes without types.
