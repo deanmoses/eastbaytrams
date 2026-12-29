@@ -31,6 +31,6 @@
         }
     ],
     "tracks": ["ess-macdonald-ave"],
-    "services": ["ess-sixth", "key-1"],
+    "services": ["ess-sixth", "key-1", "ess-macdonald", "ess-ohio"],
     "companies": ["east-shore-and-suburban", "key-system"]
 }

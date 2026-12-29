@@ -3,7 +3,8 @@
 The campaign publishes only photographs in the public domain or under a free license. `schemas/photo.schema.json` holds
 a record's shape, and `site/check-data.ts` that every record it names is there. This holds the rest: that a license is
 one that lets anyone publish, that a place is as sure as what is said of it, that each track lies in the photograph's
-town and is named with every other track of its street there, and that a picture cut from a whole page says where
+town and is named with every other track of its street there, that a corner's point is a corner of today's streets
+and its services are those the built map has there, and that a picture cut from a whole page says where
 on the page it is.
 
 Run it from anywhere after changing a photograph:
@@ -37,6 +38,8 @@ WEST, SOUTH, EAST, NORTH = -122.45, 37.55, -121.95, 38.05
 # How near a corner's point a track has to pass to be one of the corner's, in meters. A judgment: wide enough for both
 # sides of a broad street, and too narrow to reach the next block.
 NEAR = 60
+# How near a corner's point a service has to run to be one of the corner's, in meters.
+RAN_BY = 40
 
 
 def meters(point: list[float], start: list[float], end: list[float]) -> float:
@@ -54,6 +57,20 @@ def lines(geometry: dict) -> list[list[list[float]]]:
     if geometry["type"] == "LineString":
         return [geometry["coordinates"]]
     return geometry["coordinates"] if geometry["type"] == "MultiLineString" else []
+
+
+def corners() -> set[tuple[float, float]]:
+    """Every point where two of today's streets meet, by maps/addresses/data/: an end of a block of each."""
+    meet = {}
+    for path in (HERE / "../maps/addresses/data").glob("*.json"):
+        # places.json, beside the towns' files, lists them and holds no street.
+        if path.name == "places.json":
+            continue
+        for street, blocks in json.loads(path.read_text())["streets"].items():
+            for block in blocks:
+                meet.setdefault((block[0], block[1]), set()).add(street)
+                meet.setdefault((block[2], block[3]), set()).add(street)
+    return {point for point, streets in meet.items() if len(streets) > 1}
 
 
 def street_mates(photo: dict, streets: dict, laid: dict) -> set[str]:
@@ -82,8 +99,14 @@ def faults() -> list[str]:
     # By the built map: the towns each track lies in, each street's tracks in a town with their lines, and the streets
     # a track is in there.
     towns, streets, laid = {}, {}, {}
+    # Each stretch of the built map that services ran on, as its lines and their ids.
+    ran = []
+    crossings = corners()
     for stretch in json.loads((HERE / "../maps/network/data/network.geojson").read_text())["features"]:
         about = stretch["properties"]
+        riders = {s["id"] for t in about.get("tracks", []) if isinstance(t, dict) for s in t.get("services", [])}
+        if riders:
+            ran.append((lines(stretch["geometry"]), riders))
         for track in about.get("tracks", []):
             if isinstance(track, dict) and about.get("town"):
                 towns.setdefault(track["id"], set()).add(about["town"])
@@ -123,6 +146,18 @@ def faults() -> list[str]:
                 fault("has a point, and its place is not known to the corner")
             if not (WEST < east < EAST and SOUTH < north < NORTH):
                 fault(f"its point {place['point']} is not in the East Bay")
+            elif (east, north) not in crossings:
+                fault(f"its point {place['point']} is no corner of two streets in maps/addresses/data/")
+            # A corner's services are worked out, so that one drawn later is not left off.
+            here = set()
+            for drawn, riders in ran:
+                if any(meters(place["point"], a, b) < RAN_BY for line in drawn for a, b in pairwise(line)):
+                    here |= riders
+            if here != set(photo.get("services", [])):
+                fault(
+                    f"its `services` are not those the built map has within {RAN_BY} m of its point: "
+                    + ", ".join(sorted(here) or ["none"])
+                )
         if photo.get("services") and place.get("sure") not in ("corner", "street"):
             fault("names services, and its place is not known to the street")
         if photo.get("services") and "path" in image and "cars" not in photo:

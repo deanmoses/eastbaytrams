@@ -1,7 +1,7 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
 // when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
 // a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a trace's town and services exist and that it has a page or a rejection as its status says, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a track's id is made of its street and town, that nothing free as published before 1931 is dated later, that a printed photograph is no younger than its print, that a trace's town and services exist and that it has a page or a rejection as its status says, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -48,6 +48,9 @@ function filesUnder(folder: string): string[] {
 
 const strings = (value: unknown): string[] =>
     Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+
+/** A value that is text, or no text where it is anything else. */
+const textOf = (value: unknown): string => (typeof value === 'string' ? value : '');
 
 const records = (value: unknown): Json[] => (Array.isArray(value) ? value.filter((item) => isRecord(item)) : []);
 
@@ -168,6 +171,16 @@ for (const [kind, all] of [
                 }
             }
         }
+        // What is free for being published before 1931 is dated before it: a photograph by its `date`, a work by `issued`.
+        const dated = /\d{4}/v.exec(textOf(record['date'] ?? record['issued']))?.[0];
+        if (
+            isRecord(rights) &&
+            rights['reason'] === 'published before 1931' &&
+            dated !== undefined &&
+            dated >= '1931'
+        ) {
+            problems.push(`${kind} ${id}: its rights are "published before 1931", and it is dated ${dated}`);
+        }
         for (const name of records(record['names'])) {
             if (name['number'] === undefined && name['name'] === undefined) {
                 problems.push(`${kind} ${id}: a name has neither a number nor a name`);
@@ -176,6 +189,21 @@ for (const [kind, all] of [
     }
 }
 
+// A track's id is its first owner's code, its street, its town where it has one, and a side where one owner has two
+// tracks in the street. Nothing holds that the code is the owner's.
+const worded = (text: string): string =>
+    text
+        .toLowerCase()
+        .replaceAll(/[^a-z0-9]+/gv, '-')
+        .replaceAll(/^-|-$/gv, '');
+for (const [id, track] of tracks) {
+    const street = worded(String(track['street']));
+    const base = typeof track['town'] === 'string' ? `${street}-${worded(track['town'])}` : street;
+    const rest = id.replace(/^(?:ot|ess|key|sp)-/v, '');
+    if (rest === id || ![base, ...['north', 'south', 'east', 'west'].map((side) => `${base}-${side}`)].includes(rest)) {
+        problems.push(`track ${id}: its id has to be ot, ess, key or sp, then ${base}, then a side where it needs one`);
+    }
+}
 // Tracks side by side name each other, and lie in one street.
 for (const [id, track] of tracks) {
     for (const other of strings(track['beside'])) {
@@ -266,9 +294,24 @@ for (const [id, photo] of photos) {
             problems.push(`photo ${id}: a car of it is of ${service}, which is not in data/rail/services/`);
         }
     }
-    const source = isRecord(photo['printed in']) ? photo['printed in']['source'] : undefined;
+    const printed = isRecord(photo['printed in']) ? photo['printed in'] : {};
+    const { source } = printed;
     if (typeof source === 'string' && !sources.has(source)) {
         problems.push(`photo ${id}: it was printed in ${source}, which is not in data/evidence/sources/`);
+    }
+    // A printed photograph gives its issue's day only where the work is a run of issues, and is no younger than it.
+    const work = typeof source === 'string' ? sources.get(source) : undefined;
+    if (work !== undefined) {
+        const run = work['type'] === 'magazine' || work['type'] === 'newspaper';
+        if (run !== (printed['issued'] !== undefined)) {
+            problems.push(`photo ${id}: \`printed in\` gives \`issued\` for a run of issues, and for no other work`);
+        }
+        const out = textOf(printed['issued'] ?? work['issued']);
+        const taken = String(photo['date']);
+        const length = Math.min(out.length, taken.length);
+        if (taken.slice(0, length) > out.slice(0, length)) {
+            problems.push(`photo ${id}: it is dated ${taken}, after ${out}, when it was printed`);
+        }
     }
     const better = photo['repeat of'];
     if (typeof better === 'string' && (!photos.has(better) || better === id)) {

@@ -203,7 +203,7 @@
             "uniqueItems": true
         },
         "services": {
-            "description": "The services that ran at the place, by their ids in data/rail/services/. For a `corner` they are those the built map has within 40 m of the point. For a `street` they were picked by hand. They say what ran there, at any time, not what the picture shows: a view of 1870 on Broadway lists the electric lines that came later.",
+            "description": "The services that ran at the place, by their ids in data/rail/services/. For a `corner` they are those the built map has within 40 m of the point, which data/check_photos.py holds. For a `street` they were picked by hand. They say what ran there, at any time, not what the picture shows: a view of 1870 on Broadway lists the electric lines that came later.",
             "type": "array",
             "items": {
                 "$ref": "common.schema.json#/$defs/id"
