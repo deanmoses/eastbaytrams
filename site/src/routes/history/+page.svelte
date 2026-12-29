@@ -30,7 +30,6 @@ reader might come with.
     <MapFigure>
         <WholeMap map={data.map} />
     </MapFigure>
-    <p><small>{data.credit}</small></p>
 
     <section>
         <h2>Were there trams near&nbsp;you?</h2>

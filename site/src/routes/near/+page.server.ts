@@ -4,7 +4,7 @@ import { places } from '#lib/lookup/built.ts';
 import { network } from '#lib/map/built.ts';
 import { records } from '#lib/rail/built.ts';
 import { allCalled } from '#lib/rail/records.ts';
-import { cards, credit, pages } from '#lib/services/built.ts';
+import { cards, pages } from '#lib/services/built.ts';
 import water from '#maps/data/water.json';
 import type { PageServerLoad } from './$types';
 
@@ -16,8 +16,6 @@ export const load: PageServerLoad = () => ({
     water,
     /** The card the map lays on itself when a line is clicked. */
     cards,
-    /** The bus operators' credit, owed where a card names today's buses. */
-    credit,
     /** What a row of the answer needs of each line's page. */
     pages: pages.map(({ id, slug, heading, span }) => ({ id, slug, heading, span })),
 });

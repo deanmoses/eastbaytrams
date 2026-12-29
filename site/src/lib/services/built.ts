@@ -7,8 +7,8 @@ import { file, network, names } from '#lib/map/built.ts';
 import type { Card } from '#lib/map/types.ts';
 import { claims, records } from '#lib/rail/built.ts';
 import { toldOf } from '#lib/rail/told.ts';
-import { inMiles } from '#lib/words.ts';
-import { listOf, servicePages } from '#lib/services/services.ts';
+import { listOf, mainStreets, servicePages } from '#lib/services/services.ts';
+import type { ServicePage } from '#lib/services/types.ts';
 import { sources } from '#lib/sources/built.ts';
 
 /** What the records tell of every service: its dates, its streets in order and its page's own words. */
@@ -25,22 +25,29 @@ export const { credit } = overlaps;
 
 const LIST = new Intl.ListFormat('en-US');
 
+/** Where a service ran, for its card. One that kept to a street often has its name, so its towns are told too. */
+function ranAlong({ streets, towns }: ServicePage): string {
+    const main = mainStreets(streets);
+    const where = main.length === 1 && towns.length > 0 ? ` in ${LIST.format(towns)}` : '';
+    return `Ran along ${LIST.format(main)}${where}`;
+}
+
+/** The years a service ran, or the one that is known with what happened in it. The page has the days. */
+function yearsOf({ span }: ServicePage): string | undefined {
+    const [first, last] = span;
+    if (first === undefined) return undefined;
+    const from = first.date.slice(0, 4);
+    return last === undefined ? `${first.label} ${from}` : `${from}–${last.date.slice(0, 4)}`;
+}
+
 /** A card of facts for every service that has a page, for a map that shows one when its service is clicked. */
 export const cards: Card[] = pages.map((page) => {
-    // Years only, to keep the card small: the page has the days.
-    const years = page.span.map((event) => event.date.slice(0, 4));
-    const [from, to] = years;
+    const years = yearsOf(page);
     return {
         id: page.id,
         href: resolve('/services/[slug]', { slug: page.slug }),
         heading: page.heading,
-        ...(from !== undefined && to !== undefined ? { years: `${from}–${to}` } : {}),
-        ran: `Ran ${inMiles(page.metres)} miles through ${LIST.format(page.towns)}`,
-        facts: [
-            ...(to === undefined ? page.span.map((event, at) => ({ label: event.label, text: years[at] ?? '' })) : []),
-            ...(page.buses.length > 0
-                ? [{ label: 'Today', text: `Bus ${page.buses.map((bus) => bus.route).join(', ')}` }]
-                : []),
-        ],
+        ...(years === undefined ? {} : { years }),
+        ran: ranAlong(page),
     };
 });

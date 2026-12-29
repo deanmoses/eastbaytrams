@@ -30,6 +30,9 @@ const MEETS = 25;
 const FOLLOWS = 0.1;
 // At most this many buses are named, longest first.
 const BUSES_AT_MOST = 4;
+// A street is one of a service's main ones when it held this share of the service or more, and at most this many are.
+const MAIN = 0.1;
+const MAIN_AT_MOST = 3;
 // The companies that kept their name for as long as their services ran. Any other is a company of the 1911 map that
 // merged into another in 1912.
 const LASTING = new Set(['Key System', 'Southern Pacific']);
@@ -136,6 +139,21 @@ function townsOf(listed: Told, rode: Stretch[]): string[] {
     // A service with no run has no order to tell its towns in: they are told as the map file has them.
     if (listed.runs.length === 0) return [...metres].filter(([, held]) => held >= IN_TOWN).map(([town]) => town);
     return towns;
+}
+
+/**
+ * The streets a service ran farthest along, three at most, in the order it ran them. One that held less than a tenth
+ * of the service is left out: a car turned through many streets for a block or two.
+ */
+export function mainStreets(streets: Pick<StreetRidden, 'name' | 'metres'>[]): string[] {
+    const whole = streets.reduce((sum, street) => sum + street.metres, 0);
+    const longest = new Set(
+        streets
+            .filter((street) => street.metres >= whole * MAIN)
+            .toSorted((a, b) => b.metres - a.metres)
+            .slice(0, MAIN_AT_MOST),
+    );
+    return streets.filter((street) => longest.has(street)).map((street) => street.name);
 }
 
 /** The all-day buses that follow the service, longest first. */

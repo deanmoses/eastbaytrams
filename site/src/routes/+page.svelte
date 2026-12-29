@@ -73,7 +73,6 @@ The front page, the campaign's front door: the hero poster and three short secti
         <section class="old">
             <h2>The East&nbsp;Bay Historic&nbsp;Rail&nbsp;Network</h2>
             <WholeMap map={data.old.map} />
-            <p><small>{data.old.credit}</small></p>
             <h3>Were there trams near&nbsp;you?</h3>
             <StreetForm places={data.old.places} />
         </section>

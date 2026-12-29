@@ -15,9 +15,9 @@ on one too narrow to hold it, the card goes under the map.
         corner: Corner;
         /** Whether a screen reader reads a new card out. */
         live?: 'off' | 'polite';
-        /** Given, the card has a button that puts it away. */
         /** The card's height on the page, in px, for the map to find it a corner by. */
         tall?: number;
+        /** Given, the card has a button that puts it away. */
         onclose?: (() => void) | undefined;
     }
 
@@ -30,14 +30,6 @@ on one too narrow to hold it, the card goes under the map.
         <p class="years">{card.years}</p>
     {/if}
     <p class="ran">{card.ran}</p>
-    <dl>
-        {#each card.facts as fact (fact.label)}
-            <div>
-                <dt>{fact.label}</dt>
-                <dd>{fact.text}</dd>
-            </div>
-        {/each}
-    </dl>
     <!-- The heading's link covers the whole card, so a click anywhere on it leads to the page. -->
     <p class="more">The story of this line</p>
     {#if onclose}
@@ -161,26 +153,5 @@ on one too narrow to hold it, the card goes under the map.
             width: auto;
             margin-top: var(--space-s);
         }
-    }
-
-    /* Each fact runs on as a line of text, its label first, so a long one wraps as a sentence does. */
-    dl {
-        margin: 0 0 var(--space-xs);
-    }
-
-    dl div {
-        margin-bottom: var(--space-2xs);
-    }
-
-    dt {
-        display: inline;
-        margin-right: var(--space-2xs);
-        font-family: var(--display);
-        color: var(--green);
-    }
-
-    dd {
-        display: inline;
-        margin: 0;
     }
 </style>

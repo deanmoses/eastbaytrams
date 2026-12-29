@@ -215,12 +215,10 @@ export interface Card {
     href: string;
     /** What it is called: "Route 6, the College line". */
     heading: string;
-    /** The years it ran, such as "1905–1948", where both are known. */
+    /** The years it ran, "1905–1948", or the one that is known, "Opened 1909". */
     years?: string;
-    /** How far it ran and where, as a sentence: "Ran 7.8 miles through Oakland and Berkeley". */
+    /** The main streets it ran on, in words: "Ran along Broadway, College Avenue, and Arlington Avenue". */
     ran: string;
-    /** A few short facts about it, each a label and what it holds. */
-    facts: { label: string; text: string }[];
 }
 
 /** A street of today, from maps/base/data/streets.json. */

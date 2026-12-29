@@ -236,7 +236,6 @@ A service's page shows the old photographs taken where it ran, a town's those ta
 - **The page makes no promise of privacy,** such as "What you type stays on your device": none could check it.
 - **Do not swap the street list for the browser's `<datalist>`,** which is patchy on phones. Free text is never parsed.
 - **A "no" never says no tram ran there.** It says no line on the map so far, since the map data has known gaps.
-- **The bus operators' credit stays under the map,** since a service's card names today's buses.
 - **Not done:** a street alone gives no answer, two streets that meet twice give the first corner found, a narrow phone squeezes the table, and nothing tests the page itself.
 
 ## Rules

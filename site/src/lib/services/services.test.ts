@@ -9,7 +9,7 @@ import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
 import { calledOf, companyOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { inMiles, inWords, spelledOut, wasCalled } from '../words.ts';
-import { listOf, servicePages } from './services.ts';
+import { listOf, mainStreets, servicePages } from './services.ts';
 import { readSources } from '../sources/read-sources.ts';
 import type { Overlaps } from './types.ts';
 
@@ -367,4 +367,14 @@ test('the index lists every service of the records once, with a page or without'
     const sixteenth = list.find((listed) => listed.id === 'ot-16th');
     assert.deepEqual([sixteenth?.name, sixteenth?.slug, sixteenth?.type], ['16th Street', undefined, 'tram']);
     assert.equal(list.find((listed) => listed.id === 'key-24')?.name, '24 · Dwight Way');
+});
+
+test('the main streets are the longest, in the order the cars ran them, and no short one', () => {
+    const street = (name: string, metres: number) => ({ name, metres });
+    assert.deepEqual(
+        mainStreets([street('A', 300), street('B', 20), street('C', 200), street('D', 900), street('E', 400)]),
+        ['A', 'D', 'E'],
+    );
+    assert.deepEqual(mainStreets([street('A', 50), street('B', 950)]), ['B']);
+    for (const candidate of pages) assert.ok(mainStreets(candidate.streets).length > 0, candidate.id);
 });

@@ -482,7 +482,6 @@ the place's streets are fetched as a file, and what is typed goes nowhere. docs/
         >
             <PickMap {map} marks={[spot.at]} alt="The historic tram and train lines round {spot.words}." />
         </MapFigure>
-        <p><small>{data.credit}</small></p>
     {/if}
 </main>
 
