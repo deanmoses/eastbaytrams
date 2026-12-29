@@ -48,7 +48,7 @@ on it comes from data, and a section with no data is left off. docs/history-page
                       label: 'Ran in',
                       links: company.towns.map((town) => ({
                           text: town.name,
-                          href: resolve('/[town]', { town: town.slug }),
+                          href: resolve('/towns/[slug]', { slug: town.slug }),
                       })),
                   },
               ]
@@ -170,7 +170,7 @@ on it comes from data, and a section with no data is left off. docs/history-page
                     {#each company.towns as town (town.slug)}
                         <tr>
                             <th scope="row">
-                                <a href={resolve('/[town]', { town: town.slug })}>{town.name}</a>
+                                <a href={resolve('/towns/[slug]', { slug: town.slug })}>{town.name}</a>
                             </th>
                             <td>{miles(town.metres)}</td>
                         </tr>

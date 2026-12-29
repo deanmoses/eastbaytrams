@@ -40,7 +40,7 @@ town, each by the question its page answers. docs/history-pages.md plans it, und
         <section>
             <h2>
                 {#if data.towns[town] === undefined}{town}{:else}<a
-                        href={resolve('/[town]', { town: data.towns[town] })}
+                        href={resolve('/towns/[slug]', { slug: data.towns[town] })}
                     >
                         {town}
                     </a>{/if}

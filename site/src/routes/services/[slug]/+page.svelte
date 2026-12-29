@@ -131,7 +131,7 @@ it, under "Service pages".
                 {thing} that ran{/if}{length}{between}{service.towns.length > 0 ? ' through' : '.'}
             {#each service.towns as town, at (town)}
                 {#if data.towns[town] === undefined}{town}{:else}<a
-                        href={resolve('/[town]', { town: data.towns[town] })}
+                        href={resolve('/towns/[slug]', { slug: data.towns[town] })}
                     >
                         {town}
                     </a>{/if}{after(at)}

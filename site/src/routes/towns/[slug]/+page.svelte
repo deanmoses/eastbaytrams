@@ -230,7 +230,7 @@ its sources. Everything on it comes from data, and a section with no data is lef
             <h2>Where the lines went on to</h2>
             <ul>
                 {#each town.neighbors as other (other.slug)}
-                    <li><a href={resolve('/[town]', { town: other.slug })}>{other.name}</a></li>
+                    <li><a href={resolve('/towns/[slug]', { slug: other.slug })}>{other.name}</a></li>
                 {/each}
             </ul>
         </section>

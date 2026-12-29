@@ -55,7 +55,7 @@ The index of the town pages: the map of the whole old network, and a row for eac
                 {#each data.towns as town (town.slug)}
                     <tr>
                         <th scope="row">
-                            <a href={resolve('/[town]', { town: town.slug })}>{town.name}</a>
+                            <a href={resolve('/towns/[slug]', { slug: town.slug })}>{town.name}</a>
                         </th>
                         <td>{town.trams}</td>
                         <td>{inMiles(town.metres.tram)}</td>

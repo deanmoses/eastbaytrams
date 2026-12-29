@@ -12,7 +12,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 
 ## What is here
 
-- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the header over every page, once launched, and the footer under it. The history pages are in `services/`, `towns/`, `[town]/`, `companies/`, `traces/` and `near/`.
+- `src/routes/` — the pages. `+page.svelte` is the front page. `404/+page.svelte` is what any address with no page answers: the build writes it to `404.html`. `+layout.ts` holds the options every page shares, and `+layout.svelte` loads the two stylesheets every page shares and puts the header over every page, once launched, and the footer under it. The history pages are in `services/`, `towns/`, `companies/`, `traces/` and `near/`.
 - `src/routes/dev/` — pages for development only, which no build publishes. "Development pages" below.
 - `launch.ts` — the launch switch. `src/lib/launch.ts` is what a page or a block reads of it. "The launch switch" below.
 - `src/app.html` — the frame every page is set in, with the icons. It names no stylesheet and no font: the build adds those. It wraps the page in `<div data-page>`, which SvelteKit asks for so that what a browser extension adds to the body cannot break a page that runs in the browser. `src/style.css` makes the wrapper take no space.
@@ -128,7 +128,7 @@ The history pages are at their final addresses and are not published. `LAUNCHED`
 The addresses:
 
 - `/services` and `/services/<slug>`, a service's page.
-- `/towns`, the index of the towns, and `/<town>` at the top level, as `/berkeley`: `src/routes/[town]/`. A folder of `src/routes/` wins over a town of the same name, and the sitemap stops the build at one.
+- `/towns` and `/towns/<slug>`, as `/towns/berkeley`. The owner settled this on 28 December 2026: no town page at the top level, as `/berkeley`, and no redirect from there.
 - `/companies` and `/companies/<slug>`.
 - `/traces` and `/traces/<slug>`.
 - `/near`, street lookup, with the files it fetches under `/near/base/` and `/near/places/`.
@@ -182,7 +182,7 @@ A page for each old service that has one, a tram or a train, which `docs/history
 
 ## Town pages
 
-A page for each town that is a city, 11 of them, which `docs/history-pages.md` plans under "Town pages". Each is at the top level, as `/berkeley`, with an index at `/towns`. **No town page is live before the launch.** `src/lib/towns/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
+A page for each town that is a city, 11 of them, which `docs/history-pages.md` plans under "Town pages". Each is under `/towns`, as `/towns/berkeley`, with the index at `/towns`. **No town page is live before the launch.** `src/lib/towns/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
 
 - **Only a city has a page, and it is today's limits.** A town that is no city, as Kensington or Ashland, has a record and no page: a service's page names it without a link.
 - **No count of the numbered routes alone is given.** Those are the routes of the 1932 list, which was not the network's peak.

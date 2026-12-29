@@ -11,9 +11,8 @@ export const SECTIONS = [
 
 type Section = (typeof SECTIONS)[number]['route'];
 
-/** The section a page is in, from its route: a town's page is at the top level, and is one of the towns. */
+/** The section a page is in, from its route. */
 export function sectionOf(route: string | null): Section | undefined {
-    if (route === '/[town]') return '/towns';
     return SECTIONS.find((section) => route === section.route || route?.startsWith(`${section.route}/`) === true)
         ?.route;
 }

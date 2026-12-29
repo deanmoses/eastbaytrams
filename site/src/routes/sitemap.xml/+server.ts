@@ -19,7 +19,7 @@ const UNLISTED = [/^\/404$/v, /^\/dev(?:\/|$)/v];
  * kind stops the build until it is given here.
  */
 const FILLED: Record<string, string[]> = {
-    '/[town]': towns.map((page) => `/${page.slug}`),
+    '/towns/[slug]': towns.map((page) => `/towns/${page.slug}`),
     '/services/[slug]': services.map((page) => `/services/${page.slug}`),
     '/companies/[slug]': companies.map((page) => `/companies/${page.slug}`),
     '/traces/[slug]': traces.map((page) => `/traces/${page.slug}`),
@@ -46,9 +46,6 @@ export const GET: RequestHandler = () => {
             return filled;
         })
         .toSorted();
-    // A town's page is at the top level, where a page with a folder of its own would be served in its place.
-    const twice = listed.find((path, at) => listed.indexOf(path) !== at);
-    if (twice !== undefined) throw new Error(`Two pages have the address ${twice}: a town's and another's.`);
     const body = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

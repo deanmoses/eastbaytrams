@@ -6,10 +6,10 @@ import { pageMap } from '#lib/map/page-map.ts';
 import { pages as companies } from '#lib/companies/built.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
-export const entries: EntryGenerator = () => pages.map((page) => ({ town: page.slug }));
+export const entries: EntryGenerator = () => pages.map((page) => ({ slug: page.slug }));
 
 export const load: PageServerLoad = ({ params }) => {
-    const page = pages.find((candidate) => candidate.slug === params.town);
+    const page = pages.find((candidate) => candidate.slug === params.slug);
     if (page === undefined) error(404, 'There is no town page at this address.');
     return {
         page,

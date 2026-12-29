@@ -46,7 +46,7 @@ scripts/lint.sh || fail "the repo's lint failed. 'scripts/lint.sh --fix' fixes f
     LAUNCHED="$(node --input-type=module -e "import { LAUNCHED } from './launch.ts'; console.log(LAUNCHED);")"
     if [ "$LAUNCHED" = true ]; then
         # Launched: a page of each kind is there, and the sitemap lists them.
-        for PAGE in towns berkeley services services/6-college companies/key-system traces near; do
+        for PAGE in towns towns/berkeley services services/6-college companies/key-system traces near; do
             [ -f "build/$PAGE.html" ] || fail "the site is launched, and the build wrote no site/build/$PAGE.html."
         done
         grep -qs '/services/6-college<' build/sitemap.xml || fail "the sitemap does not list the launched pages."

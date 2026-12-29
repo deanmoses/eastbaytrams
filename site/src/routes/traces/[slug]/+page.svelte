@@ -28,7 +28,7 @@ off. docs/history-pages.md plans it, under "Traces pages".
             links: [
                 {
                     text: trace.town,
-                    href: data.town === undefined ? undefined : resolve('/[town]', { town: data.town }),
+                    href: data.town === undefined ? undefined : resolve('/towns/[slug]', { slug: data.town }),
                 },
             ],
         },

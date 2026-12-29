@@ -25,7 +25,7 @@ page: the build leaves it out.
     const linkedTowns: Label[] = $derived(
         data.towns.map((town) => {
             const slug = Object.entries(data.pages).find(([name]) => name.toUpperCase() === town.text)?.[1];
-            return slug === undefined ? town : { ...town, href: resolve('/[town]', { town: slug }) };
+            return slug === undefined ? town : { ...town, href: resolve('/towns/[slug]', { slug }) };
         }),
     );
 </script>
