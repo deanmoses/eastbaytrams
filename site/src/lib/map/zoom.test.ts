@@ -6,7 +6,7 @@ import { readMap, readRecords } from '../rail/read-records.ts';
 import { allCalled } from '../rail/records.ts';
 import { networkOf } from './network.ts';
 import type { Frame, Landmark, Selection, Street } from './types.ts';
-import { CLOSEST, fitting, frameOf, groundIn, lettered, lettering, moved, weightAt } from './zoom.ts';
+import { CLOSEST, fitting, frameOf, groundIn, lettered, lettering, moved, pinsOf, weightAt } from './zoom.ts';
 
 const base = new URL('../../../../maps/base/data/', import.meta.url);
 const streets = JSON.parse(readFileSync(new URL('streets.json', base), 'utf8')) as Street[];
@@ -162,4 +162,16 @@ test("a page's own lines are named from farther out than the rest, and their str
     );
     const street = own.find((label) => label.text === 'College Ave');
     assert.ok(street && street.size > (plain.find((label) => label.text === 'College Ave')?.size ?? 0));
+});
+
+test('a mark with a name is the page’s own dot, one with a card a link, and one with neither a plain dot', () => {
+    const card = { id: 'trace-a-stair', href: '/traces/a-stair', heading: 'A stair', text: 'It is still there.' };
+    assert.deepEqual(
+        pinsOf([{ at: [-122.27, 37.87], name: 'A tunnel' }, { at: [-122.28, 37.88], card }, { at: [-122.29, 37.89] }]),
+        [
+            { at: [-122.27, 37.87], main: true },
+            { at: [-122.28, 37.88], link: { id: 'trace-a-stair', href: '/traces/a-stair', label: 'A stair' } },
+            { at: [-122.29, 37.89] },
+        ],
+    );
 });

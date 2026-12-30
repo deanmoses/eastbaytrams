@@ -64,3 +64,16 @@ test('only lines that cross the frame are in view', () => {
     assert.deepEqual(kindsInView(network, frame, { ids: ['mine'] }), { bright: ['tram'], faint: ['key'] });
     assert.deepEqual(kindsInView(network, frame), { bright: ['key', 'tram'], faint: [] });
 });
+
+test('a map with dots says last what they are, with a dot for its sample', () => {
+    const key = entries({ bright: ['tram'], faint: [] }, { dotted: 'What the trams left behind' });
+    assert.deepEqual(
+        key.map(({ name, dot }) => [name, dot === true]),
+        [
+            ['Trams', false],
+            ['What the trams left behind', true],
+        ],
+    );
+    assert.deepEqual(key.at(-1)?.kinds, []);
+    assert.deepEqual(names(['tram'], []), ['Trams']);
+});

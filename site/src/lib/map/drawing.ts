@@ -379,26 +379,27 @@ export interface Part {
 export const WHOLE: Part = { top: 0, right: 0, bottom: 0, left: 0 };
 
 /**
- * The corner of a frame for a card laid over the map about a service. `box` is the card's width and
- * height as parts of the frame's. A corner is as clear as the line's nearest point is far from the card's box in
- * it. `keep` chooses more lines for the card to keep off where it can, such as a page's own service: the card's own
- * line comes first, and the card covers the others before it covers that. `part` is the part of the map the card is to
- * lie in, where that is not the whole of it.
+ * The corner of a frame for a card laid over the map. `about` is what the card is about and must not cover: a
+ * service, by its id, or a place the map dots, by its point. `box` is the card's width and height as parts of the
+ * frame's. A corner is as clear as the nearest point of that line, or that place, is far from the card's box in it.
+ * `keep` chooses more lines for the card to keep off where it can, such as a page's own service: what the card is
+ * about comes first, and the card covers the others before it covers that. `part` is the part of the map the card is
+ * to lie in, where that is not the whole of it.
  */
 export function clearCorner(
     network: Network,
-    id: string,
+    about: string | Point,
     frame: Frame,
     share: [number, number],
     keep?: Selection,
     part: Part = WHOLE,
 ): Corner {
     const view = projection(frame, 1000);
-    const own: Pixel[] = [];
+    const own: Pixel[] = typeof about === 'string' ? [] : [view.xy(about)];
     const kept: Pixel[] = [];
     for (const stretch of network.features) {
         if (!isStretch(stretch)) continue;
-        const isOwn = stretch.properties.services.some((service) => service.id === id);
+        const isOwn = stretch.properties.services.some((service) => service.id === about);
         const isKept = keep !== undefined && stretch.properties.kinds.some((kind) => chosen(stretch, kind, keep));
         if (!isOwn && !isKept) continue;
         // A spot every 10 px along the way, so that a long straight street is not only its two ends.
@@ -411,7 +412,7 @@ export function clearCorner(
 /**
  * A service's card's width and height as parts of a map `wide` by `tall` px on the page, for a card `high` px tall.
  * The card is 30% of the map wide and no less than 240 px, so on a small map it takes more of it; it is taken as
- * 220 px tall until the browser has measured it, when `high` is 0. ServiceCard.svelte's styles set the width.
+ * 220 px tall until the browser has measured it, when `high` is 0. MapCard.svelte's styles set the width.
  */
 function cardSize(wide: number, tall: number, high: number): [number, number] {
     return [Math.max(0.3, 240 / wide), (high > 0 ? high : 220) / tall];

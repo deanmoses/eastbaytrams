@@ -28,6 +28,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         Label,
         MapLink,
         Network,
+        Pin,
         Pixel,
         Plate,
         Point,
@@ -85,9 +86,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
          * A landmark's name lies whole inside it.
          */
         seen?: [number, number, number, number] | undefined;
-        /** Places to ring, for a page that points something out. */
+        /** Places to ring, for a development page that points a fault out: a page of the site dots its places. */
 
         marks?: Point[];
+        /** Places to dot, for a map that points many out: one with a link is picked as a line is. */
+        pins?: Pin[];
         /** The title plate's box, in px, or nothing for no plate. */
         plate?: Plate | undefined;
         /** The key inside the plate: a sample of each kind of line. */
@@ -114,6 +117,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         alt,
         labels = [],
         marks = [],
+        pins = [],
         seen,
         base,
         links = [],
@@ -147,6 +151,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     // A dot is faint with the line it ends.
     const dots = $derived(drawn.dots.map((dot) => ({ lit: dot.lit, at: dot.at.map((value) => round(value)) })));
     const rings = $derived(marks.map((mark) => view.xy(mark).map((value) => round(value))));
+    const spotOf = (at: Point): number[] => view.xy(at).map((value) => round(value));
+    const pinned = $derived(pins.flatMap((pin) => (pin.link ? [] : [{ at: spotOf(pin.at), main: pin.main }])));
+    const pinLinks = $derived(pins.flatMap((pin) => (pin.link ? [{ link: pin.link, at: spotOf(pin.at) }] : [])));
+    // A dot grows as the reader comes closer, with the lines.
+    const pinSize = $derived(round(4 + 3.5 * weight));
     const sea = $derived(waterPath(water, view));
 
     /** Where a label is set on the drawing, before any lift off its street. */
@@ -330,6 +339,27 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
         <!-- eslint-disable-next-line svelte/require-each-key -- two marks may fall on the same spot -->
         {#each rings as ring}<circle class="mark" cx={ring[0]} cy={ring[1]} r="13" />{/each}
+        <!-- eslint-disable-next-line svelte/require-each-key -- two dots may fall on the same spot -->
+        {#each pinned as { at, main }}
+            <circle class={['pin', { strong: main }]} cx={at[0]} cy={at[1]} r={pinSize} />
+        {/each}
+        {#each pinLinks as { link, at } (link.id)}
+            <a
+                href={link.href}
+                aria-label={link.label}
+                onclick={(event) => {
+                    // As for a line: a click that asks for a new tab or window is left to the browser.
+                    if (!onpick || event.metaKey || event.ctrlKey || event.shiftKey) return;
+                    event.preventDefault();
+                    onpick(link);
+                }}
+            >
+                <title>{link.label}</title>
+                <!-- An unseen disc round the dot, so that a finger finds it. -->
+                <circle class="reach" cx={at[0]} cy={at[1]} r={pinSize + 8} />
+                <circle class={['pin', { strong: picked === link.id }]} cx={at[0]} cy={at[1]} r={pinSize} />
+            </a>
+        {/each}
 
         {#if plate}
             <rect class="title-plate" x={plate.x} y={plate.y} width={plate.w} height={plate.h} rx="4" />
@@ -440,6 +470,40 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         fill: none;
         stroke: var(--map-ink);
         stroke-width: 2.5;
+    }
+
+    .pin {
+        fill: var(--map-ink);
+        stroke: var(--map-paper);
+        stroke-width: 1.5;
+        transition: transform 120ms ease-out;
+        transform-origin: center;
+        transform-box: fill-box;
+    }
+
+    .reach {
+        fill: none;
+        pointer-events: all;
+    }
+
+    /* The dot of the page's own place, the one whose card is open, and the one the keyboard is on. */
+    .pin.strong,
+    a:focus-visible .pin {
+        fill: var(--map-tram);
+        transform: scale(1.5);
+    }
+
+    @media (hover: hover) {
+        a:hover .pin {
+            fill: var(--map-tram);
+            transform: scale(1.5);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pin {
+            transition: none;
+        }
     }
 
     .title-plate {

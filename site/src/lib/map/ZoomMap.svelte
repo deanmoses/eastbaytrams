@@ -13,11 +13,11 @@ today's streets: site/CLAUDE.md says which pages may use it, under "The network 
     import { entries, kindsInView } from './key.ts';
     import MapKey from './MapKey.svelte';
     import NetworkMap from './NetworkMap.svelte';
-    import ServiceCard from './ServiceCard.svelte';
+    import MapCard from './MapCard.svelte';
     import { NARROWER, narrow, townNames } from './towns.ts';
     import type { Card, Frame, Label, Landmark, MapLink, Network, Pixel, Selection, Street, Water } from './types.ts';
-    import { CLOSEST, fitting, frameOf, levelWithin, moved, sheetOf } from './zoom.ts';
-    import type { Called, Looking, Ring } from './zoom.ts';
+    import { CLOSEST, fitting, frameOf, levelWithin, moved, pinsOf, sheetOf } from './zoom.ts';
+    import type { Called, Looking, Mark } from './zoom.ts';
 
     interface Props {
         network: Network;
@@ -38,10 +38,12 @@ today's streets: site/CLAUDE.md says which pages may use it, under "The network 
         lit?: Selection | undefined;
         /** The lit lines are the page's subject, drawn heavier, and their streets named larger. */
         strong?: boolean;
-        /** Places to ring, for a page that points something out, each with its name where it is to be lettered. */
-        marks?: Ring[];
+        /** Places to dot: one with a name is the page's own, lettered under its dot. */
+        marks?: Mark[];
         /** What the lit lines are in the key, where they are of one kind, such as "Route 6". */
         subject?: string | undefined;
+        /** What the map's dots are called in the key, on a map that has them. */
+        dotted?: string | undefined;
         /** The place the lit lines are in, where the page is about one: the key calls the faint lines those outside it. */
         outside?: string | undefined;
         /**
@@ -71,6 +73,7 @@ today's streets: site/CLAUDE.md says which pages may use it, under "The network 
         marks = [],
         subject,
         outside,
+        dotted,
         labels: own = [],
         shape,
     }: Props = $props();
@@ -106,10 +109,13 @@ today's streets: site/CLAUDE.md says which pages may use it, under "The network 
     const frame = $derived(frameOf(looking, drawnWide, drawnTall));
     const seen = $derived(frameOf(looking, across, down));
     let picked = $state<Card | undefined>();
+    /** The dot whose card that is, where it is a place's and not a line's. */
+    const pin = $derived(marks.find((mark) => mark.card !== undefined && mark.card.id === picked?.id));
+    const line = $derived(picked !== undefined && pin === undefined ? picked : undefined);
     // A line the reader has picked is shown as a page shows its subject, for as long as its card is open: lit and
     // heavier, over the rest drawn faint, in place of what the page itself lights up.
-    const shown = $derived(picked === undefined ? lit : { ids: [picked.id] });
-    const heavy = $derived(picked !== undefined || strong);
+    const shown = $derived(line === undefined ? lit : { ids: [line.id] });
+    const heavy = $derived(line !== undefined || strong);
 
     // The towns' names of the part the reader sees, so that none is cut off at the map's edge.
     const towns = $derived(townNames(seen, across));
@@ -425,7 +431,9 @@ today's streets: site/CLAUDE.md says which pages may use it, under "The network 
         (event.shiftKey ? last : first)?.focus();
     }
 
-    const key = $derived(entries(kindsInView(network, seen, shown), picked === undefined ? { subject, outside } : {}));
+    const key = $derived(
+        entries(kindsInView(network, seen, shown), line === undefined ? { subject, outside, dotted } : { dotted }),
+    );
     const links = $derived(cards.map(({ id, href, heading }) => ({ id, href, label: heading })));
     // The service the reader clicked, whose card is on the map, in the corner its line keeps farthest from.
     let high = $state(0);
@@ -433,7 +441,14 @@ today's streets: site/CLAUDE.md says which pages may use it, under "The network 
     const part = $derived({ ...WHOLE, bottom: across <= 640 ? 64 / down : 0 });
     const corner = $derived(
         picked
-            ? clearCorner(network, picked.id, seen, cardShare(across, down, high), strong ? lit : undefined, part)
+            ? clearCorner(
+                  network,
+                  pin?.at ?? picked.id,
+                  seen,
+                  cardShare(across, down, high),
+                  strong ? lit : undefined,
+                  part,
+              )
             : undefined,
     );
 </script>
@@ -474,12 +489,13 @@ today's streets: site/CLAUDE.md says which pages may use it, under "The network 
                         weight={drawn.weight}
                         lit={shown}
                         strong={heavy}
-                        marks={marks.map((mark) => mark.at)}
+                        pins={pinsOf(marks)}
                         border={false}
                         picked={picked?.id}
                         onpick={(link: MapLink) => {
                             // A second click on a service puts its card away.
-                            picked = picked?.id === link.id ? undefined : cards.find((card) => card.id === link.id);
+                            const all = [...cards, ...marks.flatMap((mark) => (mark.card ? [mark.card] : []))];
+                            picked = picked?.id === link.id ? undefined : all.find((card) => card.id === link.id);
                             high = 0;
                         }}
                     />{/if}
@@ -523,7 +539,7 @@ today's streets: site/CLAUDE.md says which pages may use it, under "The network 
             </div>
         </div>
         {#if picked && corner}
-            <ServiceCard
+            <MapCard
                 bind:tall={high}
                 card={picked}
                 {corner}
@@ -578,7 +594,7 @@ today's streets: site/CLAUDE.md says which pages may use it, under "The network 
     }
 
     /* In place of a page's still drawing: that drawing's shape, set from the script, and its border, the gold band
-       and the green line inside it, at the sizes NetworkMap.svelte draws them on a drawing 1200 px wide. */
+       and the green line inside it, at the sizes NetworkMap.svelte draws them on a drawing 1152 px wide. */
     .stage.framed {
         height: auto;
         border: 0;
@@ -595,12 +611,12 @@ today's streets: site/CLAUDE.md says which pages may use it, under "The network 
 
     .stage.framed::before {
         inset: 0;
-        border: 1cqw solid var(--gold);
+        border: 1.04cqw solid var(--gold);
     }
 
     .stage.framed::after {
-        inset: 1.25cqw;
-        border: max(1px, 0.17cqw) solid var(--green);
+        inset: 1.3cqw;
+        border: max(1px, 0.18cqw) solid var(--green);
     }
 
     /* Over the whole window the map has no border. */

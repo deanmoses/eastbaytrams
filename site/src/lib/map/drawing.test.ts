@@ -4,7 +4,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { readMap, readRecords } from '../rail/read-records.ts';
-import { baseDrawing, baseIn, chains, drawing, isStretch, projection, strands, waterPath } from './drawing.ts';
+import {
+    baseDrawing,
+    baseIn,
+    chains,
+    clearCorner,
+    drawing,
+    isStretch,
+    projection,
+    strands,
+    waterPath,
+} from './drawing.ts';
 import { networkOf } from './network.ts';
 import type { Base, End, Frame, Picture, Water } from './types.ts';
 
@@ -215,4 +225,13 @@ test('a list of ids lights the lines that any of those services rode, and no oth
     assert.ok(lit.some((strand) => rode(strand.stretch, 'tram', ['ot-spruce'])));
     assert.equal(lit.length, wanted.length);
     for (const strand of lit) assert.ok(rode(strand.stretch, strand.kind, ids), strand.stretch.properties.street);
+});
+
+test('a card about a place keeps off the place, by the chooser a line’s card uses', () => {
+    const frame: Frame = [-122.3, 37.8, -122.2, 37.9];
+    const share: [number, number] = [0.3, 0.3];
+    // A place in a corner's box takes that corner out, and the card goes to the first of the rest that is clear.
+    assert.notEqual(clearCorner(network, [-122.29, 37.89], frame, share), 'top-left');
+    assert.notEqual(clearCorner(network, [-122.29, 37.81], frame, share), 'bottom-left');
+    assert.equal(clearCorner(network, [-122.21, 37.81], frame, share), 'top-left');
 });

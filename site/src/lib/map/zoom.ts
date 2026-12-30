@@ -4,7 +4,21 @@
 // depends on the scale, and a page's still drawing, made at build time by still-map.ts, is set by it too.
 import { LETTER_WIDE, PLACE_LEAD, PLACE_SIZE, chosen, crosses, isStretch, projection } from './drawing.ts';
 import type { View } from './drawing.ts';
-import type { Base, Frame, Kind, Label, Landmark, Network, Pixel, Point, Selection, Street, Stretch } from './types.ts';
+import type {
+    Base,
+    Card,
+    Frame,
+    Kind,
+    Label,
+    Landmark,
+    Network,
+    Pin,
+    Pixel,
+    Point,
+    Selection,
+    Street,
+    Stretch,
+} from './types.ts';
 
 const M_PER_DEG = 111_320;
 
@@ -39,10 +53,10 @@ const MINOR_NAMES_WITHIN = 4.5;
 const LANDMARK_NAMES_WITHIN = 32;
 // The sizes of that lettering, in px.
 // A ring is 13 px in radius, and lettering keeps this far from its middle.
-const RING_CLEAR = 17;
+const MARK_CLEAR = 17;
 // The size of a ring's name, and how far under the ring's middle its line is, in px.
-const RING_NAME_SIZE = 14;
-const RING_NAME_DOWN = 30;
+const MARK_NAME_SIZE = 14;
+const MARK_NAME_DOWN = 30;
 const RAIL_STREET_SIZE = 14;
 const OWN_STREET_SIZE = 20;
 const LINE_SIZE = 14;
@@ -337,29 +351,14 @@ export function lettering(
     // A name comes this often along a street: a distance fixed on the ground for each doubling of the scale.
     const every = (EVERY * 2 ** Math.round(Math.log2(scale))) / scale;
 
-    // The lettering given and the landmarks' names come first: the map component sets those, about here.
-    for (const mark of marks) taken.add([[...view.xy(mark), RING_CLEAR]]);
+    // The rings and the lettering given come first: the map component sets those, about here.
+    for (const mark of marks) taken.add([[...view.xy(mark), MARK_CLEAR]]);
     for (const town of given) {
         const wide = town.text.length * town.size * (LETTER_WIDE + (town.spacing ?? 0));
         const [x, y] = town.at === undefined ? town.px : view.xy(town.at);
         const middle: Pixel = [town.anchor === 'end' ? x - wide / 2 : x, y - town.size * 0.35];
         taken.add(discsOf(middle, 0, wide, town.size));
     }
-    for (const place of scale < LANDMARK_NAMES_WITHIN ? landmarks : []) {
-        const lines = place.lines ?? [place.name];
-        const wide = Math.max(...lines.map((line) => line.length)) * PLACE_SIZE * LETTER_WIDE;
-        if (place.kind === 'point') {
-            const [x, y] = view.xy(place.at);
-            taken.add(discsOf([x + 9 + wide / 2, y], 0, wide, PLACE_SIZE));
-            taken.add(discsOf([x, y + 22], 0, wide, PLACE_SIZE));
-            continue;
-        }
-        const [x, y] = nameSpot(place, view);
-        for (const index of lines.keys()) {
-            taken.add(discsOf([x, y + (index - (lines.length - 1) / 2) * PLACE_LEAD], 0, wide, PLACE_SIZE));
-        }
-    }
-
     /** A name set at a distance along a line, if it fits there and is clear. */
     const setAt = (run: Run, name: Name, distance: number, keepOff: boolean, past = false): boolean => {
         const made = setAlong(run, distance, name, past);
@@ -423,6 +422,22 @@ export function lettering(
             if (placed) done.add(street);
         }
     }
+    // The landmarks' names take their ground only now: one gives way to a page's own street, and the map component
+    // moves it or leaves it out.
+    for (const place of scale < LANDMARK_NAMES_WITHIN ? landmarks : []) {
+        const lines = place.lines ?? [place.name];
+        const wide = Math.max(...lines.map((line) => line.length)) * PLACE_SIZE * LETTER_WIDE;
+        if (place.kind === 'point') {
+            const [x, y] = view.xy(place.at);
+            taken.add(discsOf([x + 9 + wide / 2, y], 0, wide, PLACE_SIZE));
+            taken.add(discsOf([x, y + 22], 0, wide, PLACE_SIZE));
+            continue;
+        }
+        const [x, y] = nameSpot(place, view);
+        for (const index of lines.keys()) {
+            taken.add(discsOf([x, y + (index - (lines.length - 1) / 2) * PLACE_LEAD], 0, wide, PLACE_SIZE));
+        }
+    }
     for (const { run, stretch, own } of stretches) {
         const off = offOf(stretch);
         for (let along = 0; along <= run.length; along += 8) rails.add([[...spotAt(run, along), off - 2]]);
@@ -456,10 +471,14 @@ export function lettering(
     return labels;
 }
 
-/** A place a map rings, with its name where the map letters it. */
-export interface Ring {
+/**
+ * A place a map marks with a dot. One with a name is the page's subject: its dot is the larger, brick one, with
+ * the name under it. One with none is one of many, and with a card its dot is a link that opens the card.
+ */
+export interface Mark {
     at: Point;
     name?: string;
+    card?: Card;
 }
 
 /** What a map is drawn from, whatever part of the world it shows. */
@@ -472,7 +491,7 @@ interface Asked {
     called: Record<string, Called>;
     /** Lettering set level whatever the scale: the towns' names and a page's own. */
     given: Label[];
-    marks?: Ring[];
+    marks?: Mark[];
     lit?: Selection | undefined;
     strong?: boolean;
 }
@@ -490,11 +509,11 @@ export function sheetOf(
 ): { base: Base; labels: Label[]; weight: number } {
     const base = groundIn(streets, landmarks, frame, scale);
     const view = projection(frame, width);
-    // A ring's name is set under it, on a paper edge.
+    // The name of the page's own place is set under its dot, on a paper edge.
     const names = marks.flatMap((mark): Label[] => {
         if (mark.name === undefined) return [];
         const [x, y] = view.xy(mark.at);
-        return [{ text: mark.name, size: RING_NAME_SIZE, style: 'Bold', halo: true, px: [x, y + RING_NAME_DOWN] }];
+        return [{ text: mark.name, size: MARK_NAME_SIZE, style: 'Bold', halo: true, px: [x, y + MARK_NAME_DOWN] }];
     });
     const level = [...given, ...names];
     const set = { network, streets: base.streets, landmarks: base.landmarks, given: level, called, lit, strong };
@@ -504,6 +523,13 @@ export function sheetOf(
         labels: [...level, ...lettering({ ...set, marks: marks.map((mark) => mark.at) }, frame, width, scale)],
     };
 }
+
+/** A page's marks as the map component takes them. */
+export const pinsOf = (marks: Mark[]): Pin[] =>
+    marks.map(({ at, name, card }): Pin => {
+        if (name !== undefined) return { at, main: true };
+        return card ? { at, link: { id: card.id, href: card.href, label: card.heading } } : { at };
+    });
 
 /** How many metres of ground a px shows on a drawing of a frame `width` px wide. */
 export const scaleOf = (frame: Frame, width: number): number => fitting(frame, width, Infinity).scale;

@@ -1,6 +1,6 @@
 // Every page's share picture, listed once at build time from the pages themselves: a service's, a town's and a
 // company's show the photograph picked to lead the page, or else its map with its lines lit; a trace's shows its
-// first photograph, or its place ringed on the map; an index of lines shows the whole network, and a page with none
+// first photograph, or its place marked on the map; an index of lines shows the whole network, and a page with none
 // of these the tram. The route src/routes/share/ draws each to a file, and src/routes/+layout.server.ts tells each
 // page's head of its own. Server only: it reads files. site/CLAUDE.md says more, under "Search engines and shared
 // links".
@@ -114,7 +114,7 @@ export const shares: Share[] = [
                       lit: page.services.length > 0 ? { ids: page.services.map((service) => service.id) } : undefined,
                       marks: [page.point],
                   },
-            ', with the place ringed',
+            ', with the place marked',
         ),
     ),
 ];

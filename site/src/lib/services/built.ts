@@ -47,7 +47,7 @@ export const cards: Card[] = pages.map((page) => {
         id: page.id,
         href: resolve('/services/[slug]', { slug: page.slug }),
         heading: page.heading,
-        ...(years === undefined ? {} : { years }),
-        ran: ranAlong(page),
+        ...(years === undefined ? {} : { under: years }),
+        text: ranAlong(page),
     };
 });

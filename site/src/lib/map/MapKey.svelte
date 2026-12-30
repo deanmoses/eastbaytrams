@@ -1,7 +1,7 @@
 <!--
 @component
-The key under a map: a sample of each kind of line the map draws, with its name. The samples are drawn as
-NetworkMap.svelte draws the lines.
+The key under a map: a sample of each kind of line the map draws, with its name, and of its dots where it has them.
+The samples are drawn as NetworkMap.svelte draws them.
 -->
 <script lang="ts">
     import type { Entry } from './key.ts';
@@ -16,8 +16,9 @@ NetworkMap.svelte draws the lines.
 
 {#if entries.length > 0}
     <ul aria-label="Key to the map">
-        {#each entries as { name, kinds, faint } (name)}
+        {#each entries as { name, kinds, faint, dot } (name)}
             <li>
+                {#if dot}<svg class="dot" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" /></svg>{/if}
                 {#each kinds as kind (kind)}
                     <svg class={{ faint }} viewBox="0 0 36 8" aria-hidden="true"><path class={kind} d="M2 4h32" /></svg>
                 {/each}
@@ -49,6 +50,15 @@ NetworkMap.svelte draws the lines.
         width: 2.25em;
         height: 0.5em;
         print-color-adjust: exact;
+    }
+
+    svg.dot {
+        width: 0.6em;
+        height: 0.6em;
+    }
+
+    circle {
+        fill: var(--green);
     }
 
     path {

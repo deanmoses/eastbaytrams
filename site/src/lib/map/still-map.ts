@@ -12,11 +12,12 @@ import { keep } from './still.ts';
 import { projection } from './drawing.ts';
 import { townNames } from './towns.ts';
 import type { Card, Frame, Label, MapData, Selection } from './types.ts';
-import { scaleOf, sheetOf } from './zoom.ts';
-import type { Ring } from './zoom.ts';
+import { pinsOf, scaleOf, sheetOf } from './zoom.ts';
+import type { Mark } from './zoom.ts';
 
-// The drawing's width in px, about what a wide page shows it at: the map a reader moves draws the same there.
-const WIDTH = 1200;
+// The drawing's width in px, the widest a page shows a map (`--measure-wide` of style.css): the map a reader moves
+// draws the same there.
+const WIDTH = 1152;
 const called = allCalled(records);
 
 /** What the browser is given of a map drawn at build time: where its markup is kept, its key and its cards. */
@@ -34,9 +35,10 @@ export interface StillMap {
         shape: number;
         alt: string;
         lit?: Selection | undefined;
-        marks: Ring[];
+        marks: Mark[];
         subject?: string | undefined;
         outside?: string | undefined;
+        dotted?: string | undefined;
         /** The page's own level lettering, without the towns' names, which that map sets itself. */
         labels: Label[];
     };
@@ -46,10 +48,12 @@ interface Own {
     lit?: Selection | undefined;
     strong?: boolean;
     alt: string;
-    /** Places to ring, each with its name where the map is to letter it. */
-    marks?: Ring[];
+    /** Places to dot: one with a name is the page's own, lettered under its dot. */
+    marks?: Mark[];
     subject?: string;
     outside?: string;
+    /** What the marks with no name, the map's dots, are called in the key. */
+    dotted?: string;
 }
 
 /** Draws a map and keeps its markup for StillPickMap.svelte. With no map there is none. */
@@ -58,7 +62,7 @@ export function stillMap(key: string, map: MapData | undefined, own: Own): Still
 export function stillMap(key: string, map: MapData | undefined, own: Own): StillMap | undefined {
     if (map === undefined) return undefined;
     const { network, water, frame, cards } = map;
-    const { lit, strong = false, alt, marks = [], subject, outside } = own;
+    const { lit, strong = false, alt, marks = [], subject, outside, dotted } = own;
     const links = cards.map(({ id, href, heading }) => ({ id, href, label: heading }));
     // The towns first, so that they are set before the streets that give way to them.
     const given = [...townNames(frame), ...map.labels];
@@ -81,7 +85,7 @@ export function stillMap(key: string, map: MapData | undefined, own: Own): Still
             weight: sheet.weight,
             alt,
             links,
-            marks: marks.map((mark) => mark.at),
+            pins: pinsOf(marks),
         },
         // The drawing's ids must not be those of the page it goes into.
         idPrefix: `map-${key.replaceAll(/[^a-z0-9]+/gv, '-')}`,
@@ -92,7 +96,7 @@ export function stillMap(key: string, map: MapData | undefined, own: Own): Still
         key,
         cards,
         strong,
-        entries: entries(kindsInView(network, frame, lit), { subject, outside }),
+        entries: entries(kindsInView(network, frame, lit), { subject, outside, dotted }),
         live: {
             open: frame,
             shape: view.width / view.height,
@@ -101,6 +105,7 @@ export function stillMap(key: string, map: MapData | undefined, own: Own): Still
             marks,
             subject,
             outside,
+            dotted,
             labels: map.labels,
         },
     };

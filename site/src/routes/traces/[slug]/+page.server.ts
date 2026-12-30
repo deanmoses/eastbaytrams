@@ -22,7 +22,7 @@ export const load: PageServerLoad = ({ params }) => {
                 : stillMap(`traces/${page.slug}`, pageMap(page.frame), {
                       lit: ids.size > 0 ? { ids: [...ids] } : undefined,
                       marks: [{ at: page.point, name: page.name }],
-                      alt: `${page.name}, ringed on a map of the historic tram and train lines around it.`,
+                      alt: `${page.name}, marked on a map of the historic tram and train lines around it.`,
                   }),
         /** The address of the page of the town it is in. */
         town: slugs[page.town],

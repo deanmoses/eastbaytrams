@@ -208,18 +208,28 @@ export interface MapLink {
     label: string;
 }
 
-/** What a card laid on the map says of one service. */
+/** What a card laid on the map says of one service, or of a place the map dots. */
 export interface Card {
-    /** The service's id, such as `key-6`. */
+    /** The service's id, such as `key-6`, or a name no service has for a place's. */
     id: string;
     /** Its page's address. */
     href: string;
     /** What it is called: "Route 6, the College line". */
     heading: string;
-    /** The years it ran, "1905–1948", or the one that is known, "Opened 1909". */
-    years?: string;
-    /** The main streets it ran on, in words: "Ran along Broadway, College Avenue, and Arlington Avenue". */
-    ran: string;
+    /** The line under the heading: a line's years, "1905–1948" or "Opened 1909", or a place's town. */
+    under?: string;
+    /** A sentence or two: for a line the main streets it ran on, "Ran along Broadway, College Avenue, and Arlington Avenue". */
+    text: string;
+    /** What the card says of its link, where it is not a line's: "The story of this line". */
+    more?: string;
+}
+
+/** A place a map dots, with the link the dot is where it has one. */
+export interface Pin {
+    at: Point;
+    link?: MapLink;
+    /** The place is the page's subject: its dot is drawn as a picked one is. */
+    main?: true;
 }
 
 /** A street of today, from maps/base/data/streets.json. */

@@ -1,7 +1,7 @@
 <!--
 @component
-The card of facts about one service, laid over the map in a corner of the part of it that is on screen. The whole card
-is a link to the service's page. Where the card is not all on screen, the page scrolls just far enough to show it.
+The card of facts about one service, or one place the map dots, laid over the map in a corner of the part of it
+that is on screen. The whole card is a link to its page. Where the card is not all on screen, the page scrolls just far enough to show it.
 
 It goes inside a box that holds the map and is `position: relative`, within a container whose width the card asks:
 on one too narrow to hold it, the card goes under the map.
@@ -50,12 +50,12 @@ on one too narrow to hold it, the card goes under the map.
     bind:offsetHeight={tall}
 >
     <h3><a href={card.href}>{card.heading}</a></h3>
-    {#if card.years !== undefined}
-        <p class="years">{card.years}</p>
+    {#if card.under !== undefined}
+        <p class="under">{card.under}</p>
     {/if}
-    <p class="ran">{card.ran}</p>
+    <p class="text">{card.text}</p>
     <!-- The heading's link covers the whole card, so a click anywhere on it leads to the page. -->
-    <p class="more">The story of this line</p>
+    <p class="more">{card.more ?? 'The story of this line'}</p>
     {#if onclose}
         <button type="button" aria-label="Close" onclick={onclose}>
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg>
@@ -100,14 +100,14 @@ on one too narrow to hold it, the card goes under the map.
         content: '';
     }
 
-    /* The years read as part of the heading, in the labels' lettering. */
-    .years {
+    /* The line under the heading reads as part of it, in the labels' lettering. */
+    .under {
         margin: 0 0 var(--space-xs);
         font-family: var(--display);
         color: var(--green);
     }
 
-    .ran {
+    .text {
         margin: 0 0 var(--space-xs);
     }
 
@@ -123,7 +123,7 @@ on one too narrow to hold it, the card goes under the map.
         line-height: var(--leading-heading);
     }
 
-    h3:has(+ .years) {
+    h3:has(+ .under) {
         margin-bottom: 0;
     }
 

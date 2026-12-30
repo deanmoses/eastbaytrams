@@ -5,7 +5,7 @@
     "kind": "street",
     "town": "Berkeley",
     "where": "California Street at Rose Street, and the blocks north to Hopkins Street",
-    "point": [-122.2776, 37.8817],
+    "point": [-122.2809, 37.8797],
     "services": ["sp-california", "key-sacramento"],
     "basis": {
         "claims": [

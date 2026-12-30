@@ -119,7 +119,7 @@ function mapOf(kit: Kit, { frame, lit, marks }: CardMap, width: number, height: 
     const drawn = drawing(kit.network, view, undefined, lit);
     const ground = baseDrawing(kit.base(shown), view);
     const ink = (kind: string): string => (kind === 'tram' ? colors.brick : colors.blue);
-    const dash = (kind: string): string => (kind === 'sp' ? ' stroke-dasharray="11 6" stroke-linecap="butt"' : '');
+    const dash = (kind: string): string => (kind === 'key' ? ' stroke-dasharray="11 6" stroke-linecap="butt"' : '');
     const faint = drawn.lines.filter((line) => !line.lit);
     const bright = drawn.lines.filter((line) => line.lit);
     const streets = ground.streets
@@ -149,8 +149,8 @@ function mapOf(kit: Kit, { frame, lit, marks }: CardMap, width: number, height: 
         `</g>`,
         ...marks.map((mark) => {
             const [x, y] = view.xy(mark);
-            const ring = `cx="${String(Math.round(x))}" cy="${String(Math.round(y))}" r="30" fill="none"`;
-            return `<circle ${ring} stroke="${colors.gold}" stroke-width="14" stroke-opacity="0.85"/><circle ${ring} stroke="${colors.green}" stroke-width="3"/>`;
+            // The brick dot a trace's own page marks its place with, on a paper edge.
+            return `<circle cx="${String(Math.round(x))}" cy="${String(Math.round(y))}" r="20" fill="${colors.brick}" stroke="${colors.paper}" stroke-width="6"/>`;
         }),
     ].join('');
 }
