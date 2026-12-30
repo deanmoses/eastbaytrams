@@ -11,7 +11,10 @@
         "claims": [
             "city-of-richmond/past-perfect-ghost-trolley",
             "richmond-confidential-2023/past-perfect-ghost-trolley",
-            "richmondside-2024/past-perfect-under-interstate-80"
+            "richmondside-2024/past-perfect-under-interstate-80",
+            "richmond-confidential-2023/murals-to-be-reconditioned-by-john-wehrle",
+            "richmond-confidential-2023/arts-commission-had-the-murals-painted",
+            "richmond-confidential-2023/murals-targets-of-graffiti"
         ],
         "reasoning": "A picture of the trams and no thing they left: the owner took it as a trace on 28 December 2026, as a memorial like a plaque. Its year is 1989 by one paper and the 1990s by the other, so the page gives none. No point: no source places it nearer than the underpass."
     },
@@ -20,8 +23,43 @@
         "title": "Why is there a tram painted under the freeway on Macdonald Avenue?",
         "summary": "It is a mural of the Macdonald Avenue tram of 1908, painted as a ghost arriving in today’s street.",
         "text": [
-            "The mural is called “Past Perfect”, and the painter is John Wehrle. The city’s arts commission paid for it. It shows the street as in a mirror, with a tram of 1908 and its riders in it.",
-            "By 2023 it had been tagged with graffiti, and the city said the painter would restore it. What state it is in now was not found."
+            [
+                {
+                    "text": "The mural is called “Past Perfect”, and the painter is John Wehrle.",
+                    "basis": {
+                        "claims": ["richmond-confidential-2023/murals-to-be-reconditioned-by-john-wehrle"]
+                    }
+                },
+                {
+                    "text": "The city’s arts commission had it painted.",
+                    "basis": {
+                        "claims": ["richmond-confidential-2023/arts-commission-had-the-murals-painted"]
+                    }
+                },
+                {
+                    "text": "It shows the street as in a mirror, with a tram of 1908 and its riders in it.",
+                    "basis": {
+                        "claims": ["city-of-richmond/past-perfect-ghost-trolley"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "By 2023 it had been tagged with graffiti,",
+                    "basis": {
+                        "claims": ["richmond-confidential-2023/murals-targets-of-graffiti"]
+                    }
+                },
+                {
+                    "text": "and the painter was to restore it.",
+                    "basis": {
+                        "claims": ["richmond-confidential-2023/murals-to-be-reconditioned-by-john-wehrle"]
+                    }
+                },
+                {
+                    "text": "What state it is in now was not found."
+                }
+            ]
         ]
     }
 }

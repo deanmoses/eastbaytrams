@@ -20,8 +20,30 @@
         "title": "What is the old brick barn on Martin Luther King Jr. Way?",
         "summary": "The car barn of Oakland’s first electric tram line, which began running up this street to Berkeley on May 12, 1891.",
         "text": [
-            "The street was Grove Street then, and the company was the Oakland Consolidated Street Railway. Its powerhouse stood across 47th Street.",
-            "The City of Oakland lists the building as a heritage property, under the railway’s name. A writer who went to see it found an old gray streetcar barn, tucked away off the street."
+            [
+                {
+                    "text": "The street was Grove Street then, and the company was the Oakland Consolidated Street Railway. Its powerhouse stood across 47th Street.",
+                    "basis": {
+                        "claims": ["localwiki/1891-05-12-grove-street-line-and-its-car-barn"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The City of Oakland lists the building as a heritage property, under the railway’s name.",
+                    "basis": {
+                        "claims": ["oakland-heritage-properties/car-barn-at-4629-martin-luther-king-jr-way"]
+                    }
+                },
+                {
+                    "text": "A writer who went to see it found an old gray streetcar barn, tucked away off the street.",
+                    "basis": {
+                        "claims": ["from-horses-to-hybrid/car-barn-off-martin-luther-king-jr-way"],
+                        "reasoning": "That the barn the article describes is the building the city lists is our reading, from the street and the description: the article gives no address.",
+                        "inferred": true
+                    }
+                }
+            ]
         ]
     }
 }

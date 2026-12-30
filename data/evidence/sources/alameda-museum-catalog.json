@@ -1,0 +1,12 @@
+{
+    "id": "alameda-museum-catalog",
+    "type": "website",
+    "primary": false,
+    "title": "Alameda Museum & Meyers House and Gardens: online catalog",
+    "creator": "Alameda Museum",
+    "url": "https://hub.catalogit.app/alameda-museum-meyers-house-and-gardens",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "The museum's catalog of what it holds. An entry describes an object and does not tell the history itself."
+}

@@ -11,7 +11,11 @@
     "basis": {
         "claims": [
             "wikipedia/elevated-platforms-at-16th-street-station",
-            "wikipedia/16th-street-station-largely-intact"
+            "wikipedia/16th-street-station-largely-intact",
+            "kqed-2022/16th-street-station-opened-in-1912",
+            "kqed-2022/station-still-stands-vacant",
+            "kqed-2022/skeleton-of-an-elevated-train-line",
+            "architect-and-engineer-1917/sixteenth-street-station-elevated-electric-trains"
         ],
         "reasoning": "The four services are the Southern Pacific's lines from Berkeley, which the research has calling here. The point is as the research gives it."
     },
@@ -19,6 +23,28 @@
         "slug": "16th-street-station-platforms",
         "title": "Why does Oakland’s old 16th Street station have platforms upstairs?",
         "summary": "They are said to have been built for the Southern Pacific’s electric trains, which crossed over the main line here.",
-        "text": ["The station of 1912 stands empty. Its ironwork platforms, raised above the ground, are still there."]
+        "text": [
+            [
+                {
+                    "text": "The station of 1912 stands empty.",
+                    "basis": {
+                        "claims": [
+                            "kqed-2022/16th-street-station-opened-in-1912",
+                            "kqed-2022/station-still-stands-vacant"
+                        ]
+                    }
+                },
+                {
+                    "text": "Its ironwork platforms, raised above the ground, are still there.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/16th-street-station-largely-intact",
+                            "wikipedia/elevated-platforms-at-16th-street-station",
+                            "kqed-2022/skeleton-of-an-elevated-train-line"
+                        ]
+                    }
+                }
+            ]
+        ]
     }
 }

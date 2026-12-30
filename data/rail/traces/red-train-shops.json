@@ -18,8 +18,30 @@
         "title": "What was the big building with the sawtooth roof on Main Street?",
         "summary": "The shops of the Southern Pacific’s red electric trains. From 1911 every one of them was inspected, mended and painted here.",
         "text": [
-            "The yard was laid out in 1911. The building had three bays: one for inspecting the cars, one for repairs and machine work, and one for painting.",
-            "The trains of Berkeley and Oakland came here too, as well as Alameda’s. The building was still in use in 2022, the Alameda Museum says."
+            [
+                {
+                    "text": "The yard was laid out in 1911. The building had three bays: one for inspecting the cars, one for repairs and machine work, and one for painting.",
+                    "basis": {
+                        "claims": ["haer-ca-295/shops-built-in-1911-for-the-electric-cars"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The trains of Berkeley and Oakland came here too, as well as Alameda’s.",
+                    "basis": {
+                        "claims": ["haer-ca-295/shops-built-in-1911-for-the-electric-cars"],
+                        "reasoning": "The record says the yard was for the electric cars of the Southern Pacific's East Bay lines, which ran in Berkeley and Oakland as well as Alameda.",
+                        "inferred": true
+                    }
+                },
+                {
+                    "text": "The building was still in use in 2022, the Alameda Museum says.",
+                    "basis": {
+                        "claims": ["alameda-museum-quarterly-2022/shops-building-still-in-use"]
+                    }
+                }
+            ]
         ]
     }
 }

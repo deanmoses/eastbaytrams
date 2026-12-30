@@ -8,42 +8,79 @@
         "first": {
             "date": "1869",
             "what": "A horse car began carrying passengers along Telegraph Avenue and Broadway.",
-            "source": {
-                "title": "Wikipedia, Oakland Railroad Company",
-                "url": "https://en.wikipedia.org/wiki/Oakland_Railroad_Company"
+            "basis": {
+                "claims": [
+                    "from-horses-to-hybrid/1869-horse-drawn-rail-car",
+                    "rigney-1956/1869-horsecar-line-on-broadway-and-telegraph-road"
+                ]
             }
         },
         "last": {
             "date": "1948-11",
             "what": "The last trams of the East Bay ran on the evening of Saturday, November 27, and buses took over the next day.",
-            "source": {
-                "title": "The Western Railroader, November 1948",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-11_12_1"
+            "basis": {
+                "claims": [
+                    "western-railroader-news/1948-11-buses-on-all-remaining-streetcar-lines",
+                    "hanson-1958/1948-11-27-last-car-on-route-1",
+                    "western-railroader-news/1948-11-buses-november-28"
+                ],
+                "reasoning": "The magazine has buses allowed on all the streetcar lines still running, to start on Sunday, November 28. Hanson has the last car of line 1 come in on the evening before."
             }
         },
         "history": [
-            "Public transit in the East Bay began here in 1869, when a horse-drawn rail car began carrying passengers along Telegraph Avenue and Broadway.",
-            "The electric line up Grove Street, now Martin Luther King Jr. Way, to Berkeley began running on May 12, 1891.",
-            "By 1912 subdividers had laid out more than 50,000 new house lots close to the tram routes in Oakland. The shopping streets of Grand Lake, Rockridge and Piedmont Avenue grew up along the lines.",
-            "Idora Park, between Telegraph and Shattuck avenues from 56th to 58th streets, was an amusement park built to give people a reason to ride. It was open from 1903 to 1929, and houses stand there now."
-        ],
-        "sources": [
-            {
-                "title": "UC Berkeley Graduate School of Journalism",
-                "url": "https://projects.journalism.berkeley.edu/actransit/conis_feature.html"
-            },
-            {
-                "title": "Oakland LocalWiki, Oakland Consolidated Street Railway",
-                "url": "https://localwiki.org/oakland/Oakland_Consolidated_Street_Railway"
-            },
-            {
-                "title": "KQED, The Rise and Fall of the Bay Area's Streetcar Transit System",
-                "url": "https://www.kqed.org/news/12073762/the-rise-and-fall-of-bay-area-streetcar-transit-system"
-            },
-            {
-                "title": "Oakland LocalWiki, Idora Park",
-                "url": "https://localwiki.org/oakland/Idora_Park"
-            }
+            [
+                {
+                    "text": "Public transit in the East Bay began here in 1869, when a horse-drawn rail car began carrying passengers along Telegraph Avenue and Broadway.",
+                    "basis": {
+                        "claims": [
+                            "from-horses-to-hybrid/1869-horse-drawn-rail-car",
+                            "rigney-1956/1869-horsecar-line-on-broadway-and-telegraph-road"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The electric line up Grove Street, now Martin Luther King Jr. Way, to Berkeley began running on May 12, 1891.",
+                    "basis": {
+                        "claims": ["localwiki/1891-05-12-grove-street-line-and-its-car-barn"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "By 1912 subdividers had laid out more than 50,000 new house lots close to the tram routes in Oakland.",
+                    "basis": {
+                        "claims": ["kqed-2026/50000-lots-by-1912"]
+                    }
+                },
+                {
+                    "text": "The shopping streets of Grand Lake, Rockridge and Piedmont Avenue grew up along the lines.",
+                    "basis": {
+                        "claims": ["kqed-2026/commercial-districts-along-the-streetcar-lines"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Idora Park, between Telegraph and Shattuck avenues from 56th to 58th streets, was an amusement park built to give people a reason to ride.",
+                    "basis": {
+                        "claims": [
+                            "localwiki/idora-park-between-telegraph-and-shattuck",
+                            "localwiki/idora-park-built-to-encourage-streetcar-use"
+                        ]
+                    }
+                },
+                {
+                    "text": "It opened in 1903 and was torn down in 1929, and houses stand there now.",
+                    "basis": {
+                        "claims": [
+                            "localwiki/idora-park-between-telegraph-and-shattuck",
+                            "localwiki/idora-park-closed-1928-torn-down-1929"
+                        ]
+                    }
+                }
+            ]
         ]
     }
 }

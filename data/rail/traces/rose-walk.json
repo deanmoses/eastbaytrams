@@ -11,17 +11,36 @@
     "basis": {
         "claims": [
             "berkeley-path-wanderers/rose-walk-linked-the-euclid-avenue-streetcar",
-            "wikipedia/rose-walk-designed-to-reach-the-euclid-avenue-streetcar"
+            "wikipedia/rose-walk-designed-to-reach-the-euclid-avenue-streetcar",
+            "berkeley-path-wanderers/rose-walk-completed-1913-to-maybeck-design",
+            "berkeley-path-wanderers/rose-walk-double-stairway-and-landmark"
         ],
-        "reasoning": "Wikipedia says the same as the association, and the page it cites has no word of trams, so it is no second witness. The year, the designer and the landmark are the research's, with no quote behind them. Route 4 is the service the research names for the Euclid Avenue trams. No point: none was read from a source."
+        "reasoning": "Wikipedia says the same as the association, and the page it cites has no word of trams, so it is no second witness. Route 4 is the service the research names for the Euclid Avenue trams. No point: none was read from a source."
     },
     "page": {
         "slug": "rose-walk",
         "title": "Where does Rose Walk go?",
         "summary": "Down to the tram. It was built to join the houses up the hill to the cars on Euclid Avenue.",
         "text": [
-            "The paths’ own association puts it plainly: “The walkway linked the Euclid Avenue streetcar line with residences higher up the hill.”",
-            "It was finished in 1913, to Bernard Maybeck’s design: a walk and a curved double stair in pink concrete, among houses and cottages. It is a city landmark."
+            [
+                {
+                    "text": "The paths’ own association puts it plainly: “The walkway linked the Euclid Avenue streetcar line with residences higher up the hill.”",
+                    "basis": {
+                        "claims": ["berkeley-path-wanderers/rose-walk-linked-the-euclid-avenue-streetcar"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "It was finished in 1913, to Bernard Maybeck’s design: a walk and a curved double stair in pink stucco, among houses and cottages. It is a city landmark.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-path-wanderers/rose-walk-completed-1913-to-maybeck-design",
+                            "berkeley-path-wanderers/rose-walk-double-stairway-and-landmark"
+                        ]
+                    }
+                }
+            ]
         ]
     }
 }

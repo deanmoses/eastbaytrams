@@ -40,18 +40,50 @@
         "slug": "southern-pacific-dutton-avenue",
         "title": "Dutton Avenue",
         "history": [
-            "This was the far end of the Southern Pacific’s Seventh Street line, whose trains ran through East Oakland to Dutton Avenue in San Leandro. Until February 1924 a connecting train ran beyond Havenscourt, and from then every train ran through. When the track first reached Dutton Avenue was not found.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco. The first train over the bridge came from Dutton Avenue, and reached the San Francisco terminal at 5:50 that morning."
-        ],
-        "sources": [
-            {
-                "title": "Wikipedia, “East Bay Electric Lines”",
-                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
-            },
-            {
-                "title": "Southern Pacific Bulletin, February 1939",
-                "url": "https://archive.org/details/cscrm_002127"
-            }
+            [
+                {
+                    "text": "This was the far end of the Southern Pacific’s Seventh Street line, whose trains ran through East Oakland to Dutton Avenue in San Leandro.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/seventh-street-line-from-dutton-avenue",
+                            "wikipedia/seventh-street-line-from-seminary-avenue-to-the-pier",
+                            "railroad-commission-volumes/station-stop-on-the-dutton-avenue-line"
+                        ]
+                    }
+                },
+                {
+                    "text": "Until February 1924 a connecting train ran beyond Havenscourt, and from then every train ran through.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/suburban-connection-train-to-dutton-avenue",
+                            "wikipedia/1924-02-all-trains-to-dutton-avenue"
+                        ]
+                    }
+                },
+                {
+                    "text": "When the track first reached Dutton Avenue was not found."
+                }
+            ],
+            [
+                {
+                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
+                    "basis": {
+                        "claims": [
+                            "sp-bulletin/1939-01-15-trains-leave-the-pier",
+                            "western-railroader-news/1939-01-15-bridge-service-opened"
+                        ]
+                    }
+                },
+                {
+                    "text": "The first train over the bridge came from Dutton Avenue, and reached the San Francisco terminal at 5:50 that morning.",
+                    "basis": {
+                        "claims": [
+                            "sp-bulletin/1939-01-15-interurban-electric-train",
+                            "sp-bulletin/1939-01-15-first-trip-across-the-bridge"
+                        ]
+                    }
+                }
+            ]
         ]
     },
     "routings": [

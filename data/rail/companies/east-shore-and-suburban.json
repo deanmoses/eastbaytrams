@@ -201,9 +201,13 @@
             ],
             [
                 {
-                    "text": "The line along San Pablo Avenue to the county line opened on April 29, 1905 by one source and in October 1905 by another.",
+                    "text": "Sources give April 27, April 29 and October 1905 for the opening of the line along San Pablo Avenue to the county line.",
                     "basis": {
-                        "claims": ["wikipedia/1905-04-29-to-the-county-line", "el-cerrito-chronology/1905-opened"]
+                        "claims": [
+                            "oakland-tribune/1905-04-27-service-to-the-alameda-county-line",
+                            "wikipedia/1905-04-29-to-the-county-line",
+                            "el-cerrito-chronology/1905-opened"
+                        ]
                     }
                 }
             ]

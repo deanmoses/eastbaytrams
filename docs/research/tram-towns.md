@@ -67,8 +67,8 @@ For the website's city pages, which take them from the towns' records in `data/r
 | ----------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Richmond    | 28 July 1904, Macdonald Avenue                                                                 | November 1933, with San Pablo Avenue north of Ashby Avenue                                    |
 | San Pablo   | February 1906, the line by 23rd Street and Market Avenue to Church Lane                        | 1 August 1932, the same line                                                                  |
-| El Cerrito  | 1905, the line from Richmond to the county line: 29 April or October                           | November 1933                                                                                 |
-| Albany      | By about 1906, when cars from Oakland ended at the county line. First day not found            | November 1933                                                                                 |
+| El Cerrito  | 1905, the line from Richmond to the county line: 27 April, 29 April or October                 | November 1933                                                                                 |
+| Albany      | By 29 April 1905, when a car from Oakland ran to the county line. First day not found          | November 1933                                                                                 |
 | Berkeley    | 1873, the Telegraph Avenue horse cars reach the university                                     | November 1948                                                                                 |
 | Emeryville  | By 19 November 1886, the San Pablo Avenue cable line. Horse cars came before it; day not found | November 1948                                                                                 |
 | Oakland     | 1869, horse cars on Telegraph Avenue and Broadway                                              | November 1948                                                                                 |

@@ -18,7 +18,35 @@
     "page": {
         "slug": "ohio-street",
         "title": "Ohio Street",
-        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. The line went on from the east end of Ohio Avenue south to Potrero Avenue, and at the west end met the main line, and neither is drawn. A newspaper of October 1910 has its cars leave Macdonald Avenue at 6th Street and run on to Point Richmond; how they got there from Ohio Avenue is not known."
+        "caveat": [
+            {
+                "text": "The streets are from a local history society's chronology of 2012, not from a map of the time.",
+                "basis": {
+                    "claims": [
+                        "el-cerrito-chronology/1905-01-opened-2",
+                        "el-cerrito-chronology/1905-12-ohio-street-line-to-potrero-avenue",
+                        "el-cerrito-chronology/1905-12-sixth-street-line-south-to-the-ohio-street-line"
+                    ]
+                }
+            },
+            {
+                "text": "The line went on from the east end of Ohio Avenue south to Potrero Avenue, and at the west end met the main line, and neither is drawn.",
+                "basis": {
+                    "claims": [
+                        "el-cerrito-chronology/1905-12-ohio-street-line-to-potrero-avenue",
+                        "el-cerrito-chronology/1905-01-opened-2"
+                    ],
+                    "reasoning": "The chronology has the line go east to 14th Street and south on it to Potrero Avenue, and in the west meet the main line on Ashland Avenue, now Garrard Boulevard."
+                }
+            },
+            {
+                "text": "A newspaper of October 1910 has its cars leave Macdonald Avenue at 6th Street and run on to Point Richmond; how they got there from Ohio Avenue is not known.",
+                "basis": {
+                    "claims": ["contra-costa-independent/1910-10-02-ohio-street-cars-from-macdonald-avenue"],
+                    "reasoning": "The Point is Point Richmond."
+                }
+            }
+        ]
     },
     "stub": {
         "tracks": [

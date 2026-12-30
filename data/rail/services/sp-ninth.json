@@ -47,39 +47,80 @@
         "slug": "southern-pacific-ninth-street",
         "title": "Ninth Street",
         "history": [
-            "This was a new line, not a steam line made electric. It ran from Thousand Oaks by Solano Avenue, Jackson Street and Ninth Street, and on through Emeryville. Between Albany and Berkeley, and for much of the way through Emeryville, the tracks were on ground of their own. The Emeryville Greenway follows them today.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
-            "The Western Railroader announced the last runs for the evening of July 25, 1941, and its history of 1956 has the last train on that day. The company’s magazine gives July 26. During the Second World War most of the track on Ninth Street was used by the Shipyard Railway."
-        ],
-        "sources": [
-            {
-                "title": "Wikipedia, “East Bay Electric Lines”",
-                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
-            },
-            {
-                "title": "East Bay Hills Project, “The Early Oakland, Alameda and Berkeley Days, 1912-1934”",
-                "url": "https://eastbayhillsproject.org/gallery/the-early-oakland-alameda-and-berkeley-days-1912-1934/"
-            },
-            {
-                "title": "East Bay Hills Project, “Unsustainability, 1920-1933”",
-                "url": "https://eastbayhillsproject.org/gallery/unsustainability-1920-1933-george-russells-flight-and-tracks-through-the-weeds/"
-            },
-            {
-                "title": "Southern Pacific Bulletin, February 1939",
-                "url": "https://archive.org/details/cscrm_002127"
-            },
-            {
-                "title": "The Western Railroader, May 1956, “The Big Red Cars”",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1956-05_19_7"
-            },
-            {
-                "title": "The Western Railroader, July 1941",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8"
-            },
-            {
-                "title": "Southern Pacific Bulletin, March 1942",
-                "url": "https://archive.org/details/cscrm_002164"
-            }
+            [
+                {
+                    "text": "This was a new line, not a steam line made electric.",
+                    "basis": {
+                        "claims": ["wikipedia/1912-02-07-opened"]
+                    }
+                },
+                {
+                    "text": "It ran from Thousand Oaks by Solano Avenue, Jackson Street and Ninth Street, and on through Emeryville.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/ninth-street-line-streets",
+                            "albany-scanner-2026/red-trains-turned-south-at-jackson-street"
+                        ]
+                    }
+                },
+                {
+                    "text": "Between Albany and Berkeley, and for much of the way through Emeryville, the tracks were on ground of their own.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/ninth-street-line-streets",
+                            "east-bay-hills-project/ninth-street-line-in-the-gill-tract",
+                            "east-bay-hills-project/ninth-street-right-of-way-ended-at-heinz",
+                            "east-bay-hills-project/ninth-street-line-on-doyle-street"
+                        ],
+                        "reasoning": "Wikipedia has a private right of way between Jackson Street and Ninth Street, and another from Ninth Street to Stanford Avenue. The East Bay Hills Project has the first in the Gill Tract, and the second run south from Heinz Avenue, with the tracks in the paving of Doyle Street from 61st Street to Ocean Avenue. That this is much of the way through Emeryville is our measure.",
+                        "inferred": true
+                    }
+                },
+                {
+                    "text": "The Emeryville Greenway follows them today.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/greenway-is-the-ninth-street-line"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
+                    "basis": {
+                        "claims": [
+                            "sp-bulletin/1939-01-15-trains-leave-the-pier",
+                            "western-railroader-news/1939-01-15-bridge-service-opened"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The Western Railroader announced the last runs for the evening of July 25, 1941, and its history of 1956 has the last train on that day.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-07-25-closed-2",
+                            "western-railroader-1956/1941-07-25-last-train"
+                        ]
+                    }
+                },
+                {
+                    "text": "The company’s magazine gives July 26.",
+                    "basis": {
+                        "claims": ["sp-bulletin/1941-07-26-service-discontinued"],
+                        "reasoning": "The magazine names the towns the last service ran to, Albany, Emeryville and Berkeley, and not the line."
+                    }
+                },
+                {
+                    "text": "During the Second World War most of the track on Ninth Street was used by the Shipyard Railway.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/seventh-and-ninth-street-tracks-used-in-the-war",
+                            "western-railroader-1956/ninth-and-seventh-street-tracks-used-in-the-war"
+                        ]
+                    }
+                }
+            ]
         ]
     },
     "routings": [

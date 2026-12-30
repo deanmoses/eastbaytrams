@@ -6,33 +6,53 @@
         "slug": "el-cerrito",
         "first": {
             "date": "1905",
-            "what": "The East Shore and Suburban Railway's line from Richmond reached the county line at Cerrito Creek. One source gives April 29 and another October.",
-            "source": {
-                "title": "El Cerrito Historical Society, East Shore and Suburban Railway chronology",
-                "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
+            "what": "The East Shore and Suburban Railway's line from Richmond reached the county line at Cerrito Creek. Sources give April 27, April 29 and October.",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1905-04-27-service-to-the-alameda-county-line",
+                    "wikipedia/1905-04-29-to-the-county-line",
+                    "el-cerrito-chronology/1905-opened",
+                    "el-cerrito-chronology/1906-02-county-line-station-bridges-cerrito-creek"
+                ],
+                "reasoning": "The Oakland Tribune of April 29, 1905 has cars running between Richmond and the county line from April 27. Wikipedia has the line open on April 29, from a newspaper that was not read. The chronology of 2012 puts the opening under October 1905."
             }
         },
         "last": {
             "date": "1933-11",
             "what": "Buses replaced the trams on San Pablo Avenue north of Ashby Avenue, all the way to Richmond.",
-            "source": {
-                "title": "Richmond Record-Herald, November 7, 1933",
-                "url": "https://archive.org/details/cric_006542"
+            "basis": {
+                "claims": [
+                    "richmond-record-herald/1933-11-07-closed",
+                    "el-cerrito-chronology/1933-11-07-last-streetcar-north-of-ashby"
+                ]
             }
         },
         "history": [
-            "About 1906 the trams from Oakland stopped at a small building at County Line, on San Pablo Avenue at Cerrito Creek, where the track ended. Riders walked to the far side of it, where another car waited to take them on to Richmond. The creek is still the county line.",
-            "Stege Junction, at San Pablo and Potrero avenues, is where the line to Stege left the main line."
-        ],
-        "sources": [
-            {
-                "title": "El Cerrito Historical Society, County Line",
-                "url": "https://www.elcerritohistoricalsociety.org/countyline"
-            },
-            {
-                "title": "El Cerrito Historical Society, northern San Pablo Avenue",
-                "url": "https://www.elcerritohistoricalsociety.org/northern-sp-ave"
-            }
+            [
+                {
+                    "text": "About 1906 the trams from Oakland stopped at a small building at County Line, on San Pablo Avenue at Cerrito Creek, where the track ended. Riders walked to the far side of it, where another car waited to take them on to Richmond.",
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-historical-society/streetcars-from-oakland-ended-at-the-county-line",
+                            "el-cerrito-historical-society/county-line-is-cerrito-creek"
+                        ]
+                    }
+                },
+                {
+                    "text": "The creek is still the county line.",
+                    "basis": {
+                        "claims": ["el-cerrito-historical-society/county-line-is-cerrito-creek"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Stege Junction, at San Pablo and Potrero avenues, is where the line to Stege left the main line.",
+                    "basis": {
+                        "claims": ["el-cerrito-historical-society/stege-junction-named-for-the-streetcar-line"]
+                    }
+                }
+            ]
         ]
     }
 }

@@ -2,7 +2,9 @@
     "id": "el-cerrito-chronology/1863-09-02-seventh-street",
     "source": "el-cerrito-chronology",
     "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf",
-    "statement": "The chronology has local service on Seventh Street in Oakland begin on 2 September 1863.",
-    "medium": "not opened",
-    "context": "Reported by a note of the old network data, on the Seventh Street line's opening as a steam line. docs/research/line-dates-evidence.md has it in the row \"Oakland 7th Street, opened (steam), 2 Sept 1863\", with none of the source's words. The session that wrote this claim did not open the source. That row gives the chronology's words in part: \"starts local service on Seventh Street\"."
+    "locator": "page 1",
+    "quote": "[The San Francisco & Oakland Railroad starts local service on Seventh Street in Oakland with steam trains.]",
+    "medium": "PDF text",
+    "accessed": "2026-12-30",
+    "context": "The entry under \"9/2/1863\". The square brackets are the chronology's."
 }

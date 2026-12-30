@@ -2,7 +2,8 @@
     "id": "history-of-piedmont/1948-06-01-piedmont-line-abandoned",
     "source": "history-of-piedmont",
     "url": "https://www.historyofpiedmont.com/keysystem",
-    "statement": "The page has the Piedmont line, route 10, abandoned on 1 June 1948.",
-    "medium": "not opened",
-    "context": "Reported by a note of the old network data, on the closing of Piedmont Avenue to Piedmont. docs/research/line-dates-evidence.md has it in the row \"10 Piedmont, closed, 1 June 1948\", with none of the source's words. The session that wrote this claim did not open the source. That row says the same page also has routes 10, 11 and 12 converted on 27 June 1948."
+    "quote": "June 1, 1948 .......... Piedmont line abandoned, replaced by buses.",
+    "medium": "web page",
+    "accessed": "2026-12-30",
+    "context": "The last entry of the page's list for the No. 10 line, which it heads \"1895 - 1948\". The same page quotes the book by Sappers for the conversion of lines 10, 11 and 12 on June 27, 1948."
 }

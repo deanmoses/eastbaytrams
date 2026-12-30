@@ -46,48 +46,100 @@
         "title": "Seventh Street",
         "photo": "broadway-from-the-railroad-station-looking-north-oakland",
         "history": [
-            "The line began as the San Francisco and Oakland Railroad, whose steam trains ran from the wharf at Oakland Point along 7th Street to Broadway. Sources give its first trains as September 1862 or September 2, 1863.",
-            "Oakland held a celebration in the street on the night of December 30, 1911, for what the Oakland Tribune called the epoch of electricity on 7th Street. The paper of December 19 already had electric trains running over the line. In July 1912 it had them running as far as 55th Avenue, with work begun to carry the line on to San Leandro. From February 1924 every train ran through to Dutton Avenue in San Leandro.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco. The first train over the bridge came from Dutton Avenue, and reached the San Francisco terminal at 5:50 that morning.",
-            "When the line closed, the Key System’s A trains were sent out East 14th Street in its place, and from April 4, 1941 they ran over its old track from Melrose to Havenscourt. From September 26, 1943 the Key System’s trams of routes 1 and 3 used 7th Street from Broadway to Pine Street, to reach the Moore shipyard."
-        ],
-        "sources": [
-            {
-                "title": "Wikipedia, “San Francisco and Oakland Railroad”",
-                "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Oakland_Railroad"
-            },
-            {
-                "title": "El Cerrito Historical Society, “East Shore & Suburban Railway & other El Cerrito Railroad Chronology”, 2012",
-                "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
-            },
-            {
-                "title": "Oakland Tribune, December 19, 1911",
-                "url": "https://archive.org/details/oakland-tribune-1911-12-19"
-            },
-            {
-                "title": "Oakland Tribune, December 31, 1911",
-                "url": "https://archive.org/details/oakland-tribune-1911-12-31"
-            },
-            {
-                "title": "Oakland Tribune, July 27, 1912",
-                "url": "https://archive.org/details/oakland-tribune-1912-07-27"
-            },
-            {
-                "title": "Wikipedia, “East Bay Electric Lines”",
-                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
-            },
-            {
-                "title": "Southern Pacific Bulletin, February 1939",
-                "url": "https://archive.org/details/cscrm_002127"
-            },
-            {
-                "title": "The Western Railroader, April 1941",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-04_4_5"
-            },
-            {
-                "title": "The Western Railroader, October 1943",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1943-10_6_7"
-            }
+            [
+                {
+                    "text": "The line began as the San Francisco and Oakland Railroad, whose steam trains ran from the wharf at Oakland Point along 7th Street to Broadway.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/seventh-street-line-from-dutton-avenue",
+                            "wikipedia/san-francisco-and-oakland-railroad-wharf-at-oakland-point",
+                            "wikipedia/1862-opened",
+                            "el-cerrito-chronology/1863-09-02-seventh-street"
+                        ]
+                    }
+                },
+                {
+                    "text": "Sources give its first trains as September 1862 or September 2, 1863.",
+                    "basis": {
+                        "claims": ["wikipedia/1862-opened", "el-cerrito-chronology/1863-09-02-seventh-street"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Oakland held a celebration in the street on the night of December 30, 1911, for what the Oakland Tribune called the epoch of electricity on 7th Street.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-12-30-epoch-of-electricity",
+                            "oakland-tribune/1911-12-30-seventh-street-converted"
+                        ]
+                    }
+                },
+                {
+                    "text": "The paper of December 19 already had electric trains running over the line.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-12-19-opened"]
+                    }
+                },
+                {
+                    "text": "In July 1912 it had them running as far as 55th Avenue, with work begun to carry the line on to San Leandro.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-07-27-trains-to-fifty-fifth-avenue"]
+                    }
+                },
+                {
+                    "text": "From February 1924 every train ran through to Dutton Avenue in San Leandro.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/suburban-connection-train-to-dutton-avenue",
+                            "wikipedia/1924-02-all-trains-to-dutton-avenue"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
+                    "basis": {
+                        "claims": [
+                            "sp-bulletin/1939-01-15-trains-leave-the-pier",
+                            "western-railroader-news/1939-01-15-bridge-service-opened"
+                        ]
+                    }
+                },
+                {
+                    "text": "The first train over the bridge came from Dutton Avenue, and reached the San Francisco terminal at 5:50 that morning.",
+                    "basis": {
+                        "claims": [
+                            "sp-bulletin/1939-01-15-interurban-electric-train",
+                            "sp-bulletin/1939-01-15-first-trip-across-the-bridge"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When the line closed, the Key System’s A trains were sent out East 14th Street in its place, and from April 4, 1941 they ran over its former track from Melrose to Havenscourt.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-04-04-to-havenscourt",
+                            "sp-bulletin/1941-03-22-closed",
+                            "east-bay-hills-project/a-line-by-46th-avenue-to-bond-street-1941"
+                        ],
+                        "reasoning": "The Western Railroader calls them the Key System's 12th Street trains, and the East Bay Hills Project the A."
+                    }
+                },
+                {
+                    "text": "From September 26, 1943 the Key System’s trams of routes 1 and 3 used 7th Street from Broadway to Pine Street, to reach the Moore shipyard.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1943-09-26-lines-1-and-3-to-the-shipyard",
+                            "wikipedia/seventh-and-ninth-street-tracks-used-in-the-war",
+                            "western-railroader-1956/ninth-and-seventh-street-tracks-used-in-the-war"
+                        ]
+                    }
+                }
+            ]
         ]
     },
     "routings": [

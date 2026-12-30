@@ -48,20 +48,71 @@
         "slug": "southern-pacific-18th-street",
         "title": "18th Street",
         "history": [
-            "The San Francisco Call of March 12, 1912 describes the line as new and almost complete. Two single tracks ran side by side from Franklin Street to Market Street, one by 20th Street and one by 21st Street and 22nd Street. They joined at 18th Street and Market Street, and the line went on by 18th Street to the Southern Pacific’s station at 16th Street and Wood Street.",
-            "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other."
+            [
+                {
+                    "text": "The San Francisco Call of March 12, 1912 describes the line as new and almost complete.",
+                    "basis": {
+                        "claims": [
+                            "san-francisco-call/1912-03-12-two-tracks-from-franklin-to-market",
+                            "san-francisco-call/1912-03-12-trial-run"
+                        ],
+                        "reasoning": "The item calls it the new line, is headed \"Crosstown line almost completed\", and has it in operation within two weeks."
+                    }
+                },
+                {
+                    "text": "Two single tracks ran side by side from Franklin Street to Market Street, one by 20th Street and one by 21st Street and 22nd Street.",
+                    "basis": {
+                        "claims": [
+                            "san-francisco-call/1912-03-12-two-tracks-from-franklin-to-market",
+                            "san-francisco-call/1912-03-12-twenty-first-street-line"
+                        ]
+                    }
+                },
+                {
+                    "text": "They joined at 18th Street and Market Street, and the line went on by 18th Street to the Southern Pacific’s station at 16th Street and Wood Street.",
+                    "basis": {
+                        "claims": [
+                            "san-francisco-call/1912-03-12-two-tracks-from-franklin-to-market",
+                            "san-francisco-call/1912-03-12-twentieth-street-division"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1933-03-agreement-to-abandon-duplicating-lines",
+                            "wikipedia/1933-03-closed"
+                        ],
+                        "reasoning": "Wikipedia tells of the agreement in one place and has this line terminated after March 31, 1933 in another. It does not say outright that the line closed under the agreement.",
+                        "inferred": true
+                    }
+                }
+            ]
         ],
-        "sources": [
+        "caveat": [
             {
-                "title": "San Francisco Call, March 12, 1912",
-                "url": "https://cdnc.ucr.edu/?a=d&d=SFC19120312.2.108.25"
+                "text": "Between Market Street and Curtis Street the two tracks crossed private land where no street runs today, so the line is drawn with a gap there.",
+                "basis": {
+                    "claims": [
+                        "san-francisco-call/1912-03-12-twenty-first-street-line",
+                        "san-francisco-call/1912-03-12-twentieth-street-division"
+                    ],
+                    "reasoning": "The Call has the 21st Street track cross private property from Curtis Street to 18th and Market streets. Of the 20th Street track it says only that it went from Curtis Street to 18th and Market streets. That it left the streets too is taken from where the two corners lie.",
+                    "inferred": true
+                }
             },
             {
-                "title": "Wikipedia, “East Bay Electric Lines”",
-                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
+                "text": "That the Jones Street of 1912 is today's 21st Street between San Pablo Avenue and Telegraph Avenue is our reading, not the source's.",
+                "basis": {
+                    "claims": ["san-francisco-call/1912-03-12-twenty-first-street-line"],
+                    "reasoning": "The Call has the track go down Jones from Telegraph Avenue to San Pablo Avenue, and on down 21st Street. 21st Street runs between the two avenues today, and no Jones Street does.",
+                    "inferred": true
+                }
             }
-        ],
-        "caveat": "Between Market Street and Curtis Street the two tracks crossed private land where no street runs today, so the line is drawn with a gap there. That the Jones Street of 1912 is today's 21st Street between San Pablo Avenue and Telegraph Avenue is our reading, not the source's."
+        ]
     },
     "routings": [
         {

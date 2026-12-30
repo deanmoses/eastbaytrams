@@ -18,7 +18,20 @@
     "page": {
         "slug": "east-shore-park",
         "title": "East Shore Park",
-        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. A spur of 1916 south to East Shore Park is not drawn."
+        "caveat": [
+            {
+                "text": "The streets are from a local history society's chronology of 2012, not from a map of the time.",
+                "basis": {
+                    "claims": ["el-cerrito-chronology/1906-02-17-line-west-on-potrero-avenue-to-about-49th-street"]
+                }
+            },
+            {
+                "text": "A spur of 1916 south to East Shore Park is not drawn.",
+                "basis": {
+                    "claims": ["el-cerrito-chronology/1916-spur-south-from-potrero-avenue-to-eastshore-park"]
+                }
+            }
+        ]
     },
     "stub": {
         "tracks": [

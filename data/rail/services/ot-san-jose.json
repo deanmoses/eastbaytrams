@@ -18,7 +18,21 @@
     "page": {
         "slug": "san-jose-avenue",
         "title": "San Jose Avenue",
-        "caveat": "A map of 1911 shows the west end of this line turning toward Santa Clara Avenue by a street that could not be made out, so that end is not drawn. A state decision of 1924 has the route go on by San Antonio Avenue, which is not drawn either, since the street that joined the two is not known."
+        "caveat": [
+            {
+                "text": "A map of 1911 shows the west end of this line turning toward Santa Clara Avenue by a street that could not be made out, so that end is not drawn.",
+                "basis": {
+                    "claims": ["gibbs-hill-1911/san-jose-avenue-line-by-king-avenue"],
+                    "reasoning": "The map letters the street King Ave. Which of today's streets that is was not made out."
+                }
+            },
+            {
+                "text": "A state decision of 1924 has the route go on by San Antonio Avenue, which is not drawn either, since the street that joined the two is not known.",
+                "basis": {
+                    "claims": ["railroad-commission-volumes/1924-05-28-routes-in-alameda"]
+                }
+            }
+        ]
     },
     "stub": {
         "tracks": [

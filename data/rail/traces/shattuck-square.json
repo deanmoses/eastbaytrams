@@ -13,7 +13,8 @@
             "berkeley-architectural-heritage/island-was-the-railroad-terminus-since-1876",
             "berkeley-architectural-heritage/station-of-1908-and-buildings-of-1926",
             "wikipedia/berkeley-station-tract-now-the-squares",
-            "shadows-of-our-forgotten-railways-1983/terminal-replaced-by-shattuck-square-stores"
+            "shadows-of-our-forgotten-railways-1983/terminal-replaced-by-shattuck-square-stores",
+            "oakland-tribune/1911-12-23-opened"
         ],
         "reasoning": "The point is Shattuck Square's, as the research gives it. The Southern Pacific's Shattuck Avenue service is the one whose station this was. A web search reports a city plaque that calls the ground a freight yard: it was not read."
     },
@@ -22,9 +23,65 @@
         "title": "Why does Shattuck Avenue split in two downtown?",
         "summary": "The island in the middle was the railroad’s station and yard. The trains are gone, and the avenue still goes round it.",
         "text": [
-            "From 1876 the whole island between Center Street and University Avenue was the end of the railroad’s line to Berkeley. The landowners had given the railroad a free strip along Shattuck Avenue, and 20 acres for a station and a yard.",
-            "The Southern Pacific opened a new station here in April 1908, and its electric trains called at it. The station was pulled down thirty years later.",
-            "Three commercial buildings went up on Shattuck Square in 1926. The island is shops and offices now, with traffic on both sides, as it had trains."
+            [
+                {
+                    "text": "From 1876 the whole island between Center Street and University Avenue was the end of the railroad’s line to Berkeley. The landowners had given the railroad a free strip along Shattuck Avenue, and 20 acres for a station and a yard.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/island-was-the-railroad-terminus-since-1876",
+                            "berkeley-architectural-heritage/shattuck-avenue-forks-round-an-island"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The Southern Pacific opened a new station here in April 1908,",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/station-of-1908-and-buildings-of-1926"]
+                    }
+                },
+                {
+                    "text": "and its electric trains called at it.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-12-23-opened",
+                            "berkeley-architectural-heritage/station-of-1908-and-buildings-of-1926"
+                        ],
+                        "reasoning": "Electric service on the Southern Pacific's Shattuck Avenue line began on December 23, 1911, while the station of 1908 stood.",
+                        "inferred": true
+                    }
+                },
+                {
+                    "text": "The station was pulled down thirty years later.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/station-of-1908-and-buildings-of-1926",
+                            "shadows-of-our-forgotten-railways-1983/terminal-replaced-by-shattuck-square-stores"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Three commercial buildings went up on Shattuck Square in 1926.",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/station-of-1908-and-buildings-of-1926"]
+                    }
+                },
+                {
+                    "text": "The island is shops and offices now, with traffic on both sides, as it had trains.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/shattuck-avenue-forks-round-an-island",
+                            "wikipedia/berkeley-station-tract-now-the-squares",
+                            "shadows-of-our-forgotten-railways-1983/terminal-replaced-by-shattuck-square-stores"
+                        ],
+                        "reasoning": "The sources have the avenue fork round the island and stores where the station was. That trains ran on both sides of it is from the records of the lines: the Southern Pacific's and the Key Route's Berkeley trains both ran on Shattuck Avenue here.",
+                        "inferred": true
+                    }
+                }
+            ]
         ]
     }
 }

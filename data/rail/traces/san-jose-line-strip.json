@@ -7,7 +7,10 @@
     "where": "Near Broadway",
     "hearsay": "One photograph’s caption on Wikimedia Commons says so. It names no cross street and no source, so nobody has yet said which lot it is.",
     "basis": {
-        "claims": ["wikimedia-commons/never-used-key-system-right-of-way"],
+        "claims": [
+            "wikimedia-commons/never-used-key-system-right-of-way",
+            "east-bay-hills-project/1904-06-01-piedmont-line-opening-day"
+        ],
         "reasoning": "The company's first name is from the opening-day claim the Key Route Plaza trace rests on and is common ground. No point: the caption gives no cross street."
     },
     "page": {
@@ -15,7 +18,22 @@
         "title": "Why is there a long, thin parking lot near Broadway?",
         "summary": "It is said to lie on a strip of land the Key System bought for a line to San Jose, which was never built.",
         "text": [
-            "The company that became the Key System began as the San Francisco, Oakland and San Jose Railway. Its trains never got near San Jose."
+            [
+                {
+                    "text": "The company that became the Key System began as the San Francisco, Oakland and San Jose Railway.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/1904-06-01-piedmont-line-opening-day"],
+                        "reasoning": "The railway whose second line opened on June 1, 1904 is the one whose trains were the Key Route's, later the Key System's."
+                    }
+                },
+                {
+                    "text": "Its trains never got near San Jose.",
+                    "basis": {
+                        "claims": ["wikimedia-commons/never-used-key-system-right-of-way"],
+                        "reasoning": "The caption calls the line to San Jose never built."
+                    }
+                }
+            ]
         ]
     }
 }

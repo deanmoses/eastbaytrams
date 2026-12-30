@@ -27,10 +27,62 @@
         "title": "Why is there a Key Route Plaza on Piedmont Avenue?",
         "summary": "It was a train station. The first Key Route train arrived here on June 1, 1904, and the last left at 6:45 pm on Saturday, April 19, 1958.",
         "text": [
-            "The building at 4063 Piedmont Avenue was the station, and the trains stopped in what is now the plaza behind it. The Key Route’s second line opened to here, and in later years it was the C train.",
-            "In 1912 the Key Route put up a station with a fireplace whose andirons were shaped like keys. A new train shed was in use by January 3, 1937, when the first of the trains built to cross the Bay Bridge was put on show here.",
-            "A plaque of 1991 marks the spot. It says the trip from here to First and Mission streets in San Francisco took 27 minutes.",
-            "A mural of 2005 showed the Key Route’s founder holding a great key over a train and a crowd. Windows were cut through much of it in 2014, and in 2023 part of it could still be made out."
+            [
+                {
+                    "text": "The building at 4063 Piedmont Avenue was the station, and the trains stopped in what is now the plaza behind it.",
+                    "basis": {
+                        "claims": ["sfgate-2023/key-route-plaza-station-building"]
+                    }
+                },
+                {
+                    "text": "The Key Route’s second line opened to here, and in later years it was the C train.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/1904-06-01-piedmont-line-opening-day",
+                            "localwiki/key-route-plaza-plaque",
+                            "east-bay-express-2010/key-route-plaza-c-line-stop",
+                            "east-bay-hills-project/1958-04-19-c-line-last-evening"
+                        ],
+                        "reasoning": "The plaque has the first train arrive on this spot on June 1, 1904, the day the East Bay Hills Project gives for the opening of the railway's second route."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "In 1912 the Key Route put up a station with a fireplace whose andirons were shaped like keys.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/1912-piedmont-station-with-key-andirons"]
+                    }
+                },
+                {
+                    "text": "A new train shed was in use by January 3, 1937, when the first of the trains built to cross the Bay Bridge was put on show here.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/1937-01-03-train-shed-at-41st-and-piedmont",
+                            "localwiki/key-route-plaza-plaque"
+                        ],
+                        "reasoning": "The trains the East Bay Hills Project calls Bridge Units are the streamlined trains that the plaque says ran over the Bay Bridge from 1939."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "A plaque of 1991 marks the spot. It says the trip from here to First and Mission streets in San Francisco took 27 minutes.",
+                    "basis": {
+                        "claims": ["localwiki/key-route-plaza-plaque"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "A mural of 2005 showed the Key Route’s founder holding a great key over a train and a crowd. Windows were cut through much of it in 2014, and in 2023 part of it could still be made out.",
+                    "basis": {
+                        "claims": ["sfgate-2023/key-route-plaza-mural"],
+                        "against": ["localwiki/key-route-plaza-mural-destroyed"],
+                        "reasoning": "LocalWiki calls the mural destroyed. SFGate saw part of it in 2023, and is followed."
+                    }
+                }
+            ]
         ],
         "photo": "key-route-depot-piedmont-avenue"
     }

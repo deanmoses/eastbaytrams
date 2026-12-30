@@ -45,19 +45,56 @@
         "slug": "southern-pacific-california-street",
         "title": "California Street",
         "history": [
-            "This was a new line, not a steam line made electric. It ran from Thousand Oaks by Colusa Avenue, Monterey Avenue, California Street and Stanford Avenue.",
-            "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other. Sources give its last day as March 26 or March 31, 1933.",
-            "The Key System’s Sacramento Street trains then used its north end, from about Ada Street by Monterey Avenue to Colusa Avenue, until July 1941."
-        ],
-        "sources": [
-            {
-                "title": "Wikipedia, “East Bay Electric Lines”",
-                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
-            },
-            {
-                "title": "East Bay Hills Project, “Lowell St., Golden Gate Tower, and the Market St. Solution, Part 1, 1911-1941”",
-                "url": "https://eastbayhillsproject.org/gallery/lowell-st-golden-gate-tower-and-the-market-street-solution-1911-1941"
-            }
+            [
+                {
+                    "text": "This was a new line, not a steam line made electric.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-01-04-opened", "wikipedia/1912-01-03-california-street"]
+                    }
+                },
+                {
+                    "text": "It ran from Thousand Oaks by Colusa Avenue, Monterey Avenue, California Street and Stanford Avenue.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/california-street-line-from-thousand-oaks",
+                            "wikipedia/california-street-line-streets"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1933-03-agreement-to-abandon-duplicating-lines",
+                            "east-bay-hills-project/1933-03-26-california-street",
+                            "east-bay-hills-project/1933-ellsworth-line-eliminated-for-the-key-system"
+                        ]
+                    }
+                },
+                {
+                    "text": "Sources give its last day as March 26 or March 31, 1933.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/1933-03-26-california-street", "wikipedia/1933-03-closed"],
+                        "reasoning": "Wikipedia's \"Terminated after March 31, 1933\" is read as a last day of March 31."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The Key System’s Sacramento Street trains then used its north end, from about Ada Street by Monterey Avenue to Colusa Avenue, until July 1941.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/h-line-on-the-california-street-line-1933",
+                            "east-bay-hills-project/h-line-end-moved-to-colusa-and-monterey-by-1934",
+                            "east-bay-hills-project/california-street-line-in-a-cut-below-rose-street",
+                            "western-railroader-news/1941-07-25-closed"
+                        ],
+                        "reasoning": "The Key System's H line was its Sacramento Street line, which the Southern Pacific's track crossed just south of Ada Street."
+                    }
+                }
+            ]
         ]
     },
     "routings": [

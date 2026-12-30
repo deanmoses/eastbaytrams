@@ -40,7 +40,23 @@
     "page": {
         "slug": "40th-street",
         "title": "40th Street",
-        "caveat": "When trams began running on 40th Street is not known. They shared the track of the Key Route's Piedmont trains."
+        "caveat": [
+            {
+                "text": "When trams began running on 40th Street is not known."
+            },
+            {
+                "text": "They shared the track of the Key Route's Piedmont trains.",
+                "basis": {
+                    "claims": [
+                        "electric-railway-journal-1931/east-bay-street-railways-may-stop-the-40th-street-cars",
+                        "east-bay-hills-project/1904-06-01-piedmont-line-opening-day",
+                        "railroad-commission-volumes/1924-12-31-sacramento-trains-over-the-key-route"
+                    ],
+                    "reasoning": "A journal of 1931 has street cars on 40th Street and on the right of way to 41st Street and Piedmont Avenue, where the Key Route's Piedmont line ran on its double track. That the trams used the trains' rails is taken from that: no source read says so outright.",
+                    "inferred": true
+                }
+            }
+        ]
     },
     "routings": [
         {

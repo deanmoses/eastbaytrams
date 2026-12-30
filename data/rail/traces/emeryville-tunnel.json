@@ -11,7 +11,9 @@
         "claims": [
             "city-of-emeryville/subway-used-by-the-water-district",
             "sfgate-2023/subway-under-beach-street",
-            "wikipedia/subway-under-the-southern-pacific"
+            "wikipedia/subway-under-the-southern-pacific",
+            "oakland-tribune/1903-01-12-subway-under-the-southern-pacific",
+            "oakland-tribune/1903-01-14-subway-the-approach-to-the-new-ferry"
         ],
         "reasoning": "The point is the middle of a way that an OpenStreetMap mapper has named for the Key System and marked as a closed tunnel: it is no survey. Every Key Route train to the pier or the bridge is taken to have used the one subway, so all five train services are named."
     },
@@ -20,8 +22,37 @@
         "title": "Where did the Key Route’s trains go under the railroad?",
         "summary": "Through a short subway under the main line in Emeryville. It is still there, paved and gated, and the water district uses it to reach its treatment plant.",
         "text": [
-            "On their way to the ferry pier, and later to the Bay Bridge, the Key Route’s trains dropped into a cutting and passed under the Southern Pacific’s main line. The underpass was known as the subway, and it was being built in 1909.",
-            "You cannot walk through it. A writer who went looking in 2023 found it “now paved and gated”."
+            [
+                {
+                    "text": "On their way to the ferry pier, and later to the Bay Bridge, the Key Route’s trains passed under the Southern Pacific’s main line.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1903-01-14-subway-the-approach-to-the-new-ferry",
+                            "city-of-emeryville/subway-used-by-the-water-district"
+                        ]
+                    }
+                },
+                {
+                    "text": "The underpass was known as the subway, and it was being built in January 1903.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1903-01-12-subway-under-the-southern-pacific",
+                            "wikipedia/subway-under-the-southern-pacific"
+                        ],
+                        "reasoning": "Wikipedia’s caption, of a photograph of 1909, has the underpass or the main line over it “under construction” then. The newspaper of the time has the railway building the subway in January 1903, months before its first trains ran, and is followed."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "You cannot walk through it. A writer who went looking in 2023 found it “now paved and gated”.",
+                    "basis": {
+                        "claims": ["sfgate-2023/subway-under-beach-street"],
+                        "reasoning": "That nobody can walk through is read from the gate.",
+                        "inferred": true
+                    }
+                }
+            ]
         ]
     }
 }

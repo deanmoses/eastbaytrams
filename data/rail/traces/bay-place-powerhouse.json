@@ -21,8 +21,37 @@
         "title": "What was the Whole Foods at Bay Place before it was a market?",
         "summary": "It was built in 1890 as the powerhouse and car barn of the cable cars to Piedmont.",
         "text": [
-            "The cable ran from downtown past this spot, the middle of the line, and straight up today’s Oakland Avenue into Piedmont. It opened on the morning of August 1, 1890.",
-            "The building has been made over twice. An architect turned the “skeleton” of the car barn and powerhouse into a car showroom, and the showroom became the market. It has been an Oakland landmark since April 9, 2002."
+            [
+                {
+                    "text": "The cable ran from downtown past this spot, the middle of the line, and straight up today’s Oakland Avenue into Piedmont.",
+                    "basis": {
+                        "claims": ["localwiki/cox-cadillac-showroom-was-the-cable-powerhouse"]
+                    }
+                },
+                {
+                    "text": "It opened on the morning of August 1, 1890.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1890-08-01-piedmont-cable"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The building has been made over twice. An architect turned the “skeleton” of the car barn and powerhouse into a car showroom, and the showroom became the market.",
+                    "basis": {
+                        "claims": [
+                            "localwiki/cox-cadillac-showroom-was-the-cable-powerhouse",
+                            "localwiki/cable-powerhouse-now-whole-foods"
+                        ]
+                    }
+                },
+                {
+                    "text": "It has been an Oakland landmark since April 9, 2002.",
+                    "basis": {
+                        "claims": ["localwiki/cox-cadillac-showroom-was-the-cable-powerhouse"]
+                    }
+                }
+            ]
         ]
     }
 }

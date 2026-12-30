@@ -72,43 +72,122 @@
         "slug": "key-route-westbrae",
         "title": "Westbrae",
         "history": [
-            "This was a branch of the Sacramento Street line, and opened with it on the morning of November 15, 1911. At first its cars ran through to 54th and Adeline streets.",
-            "It became a shuttle: a single car that met the Sacramento Street trains at University Avenue. It left Sacramento Street at Delaware Street, crossed the ground where the North Berkeley BART station is now, and ran north beside the Santa Fe Railway's track to Santa Fe Avenue, about a block short of Albany. The Ohlone Greenway follows its way today.",
-            "In the 1920s a car ran every 20 minutes by day and every 40 minutes in the evening. The line was called the Albany branch as well as the Westbrae line. Key Route Boulevard in Albany was laid out for the line to go on north, but it never did.",
-            "When the lines were given letters, this one became the G. Sources give 1934 or 1939 for that.",
-            "The Western Railroader of July 1941 announced that the G and the H, the Sacramento Street line, would be given up together on July 25, and that buses would take their place."
+            [
+                {
+                    "text": "This was a branch of the Sacramento Street line, and opened with it on the morning of November 15, 1911.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-11-15-branch-to-albany",
+                            "oakland-tribune/1911-11-15-sacramento-street"
+                        ]
+                    }
+                },
+                {
+                    "text": "At first its cars ran through to 54th and Adeline streets.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-11-15-single-cars-to-54th-and-adeline"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "It became a shuttle: a single car that met the Sacramento Street trains at University Avenue.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/westbrae-train-at-university-avenue"],
+                        "reasoning": "The caption is of views of the middle 1920s. When the cars stopped running through to 54th and Adeline streets has not been found."
+                    }
+                },
+                {
+                    "text": "It left Sacramento Street at Delaware Street,",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/westbrae-line-from-delaware-to-santa-fe-avenue"]
+                    }
+                },
+                {
+                    "text": "crossed the ground where the North Berkeley BART station is now,",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/westbrae-ground-became-north-berkeley-bart"]
+                    }
+                },
+                {
+                    "text": "and ran north beside the Santa Fe Railway's track to Santa Fe Avenue, about a block short of Albany.",
+                    "basis": {
+                        "claims": [
+                            "railroad-commission-volumes/1928-westbrae-line-beside-the-santa-fe",
+                            "railroad-commission-volumes/1928-westbrae-line-ends-at-santa-fe-avenue",
+                            "east-bay-hills-project/westbrae-line-names"
+                        ]
+                    }
+                },
+                {
+                    "text": "The Ohlone Greenway follows its way today.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/westbrae-line-is-the-ohlone-greenway"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "In the 1920s a car ran every 20 minutes by day and every 40 minutes in the evening.",
+                    "basis": {
+                        "claims": ["railroad-commission-volumes/1928-westbrae-line-ends-at-santa-fe-avenue"],
+                        "reasoning": "The decision is of April 1928."
+                    }
+                },
+                {
+                    "text": "The line was called the Albany branch as well as the Westbrae line.",
+                    "basis": {
+                        "claims": [
+                            "railroad-commission-volumes/1928-albany-branch-line-at-santa-fe-avenue",
+                            "railroad-commission-volumes/1928-westbrae-line-beside-the-santa-fe"
+                        ]
+                    }
+                },
+                {
+                    "text": "Key Route Boulevard in Albany was laid out for the line to go on north, but it never did.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-times-2008/key-route-boulevard-laid-out-and-not-built",
+                            "east-bay-times-2008/no-train-on-key-route-boulevard",
+                            "east-bay-hills-project/key-route-boulevard-the-unfulfilled-plan"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When the lines were given letters, this one became the G. Sources give 1934 or 1939 for that.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/westbrae-letter-g-from-1934",
+                            "tundria-1932/route-g",
+                            "wikipedia/no-letters-until-the-bridge-railway"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The Western Railroader of July 1941 announced that the G and the H, the Sacramento Street line, would be given up together on July 25, and that buses would take their place.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-07-25-closed",
+                            "western-railroader-news/1941-07-25-closed-2",
+                            "western-railroader-news/1941-07-buses-to-supplant-h-and-g"
+                        ]
+                    }
+                }
+            ]
         ],
-        "sources": [
+        "caveat": [
             {
-                "title": "Oakland Tribune, November 15, 1911",
-                "url": "https://archive.org/details/oakland-tribune-1911-11-15"
-            },
-            {
-                "title": "East Bay Hills Project, \"Unsustainability 1920-1933, George Russell's Flight and Tracks Through the Weeds\"",
-                "url": "https://eastbayhillsproject.org/gallery/unsustainability-1920-1933-george-russells-flight-and-tracks-through-the-weeds/"
-            },
-            {
-                "title": "Decisions of the Railroad Commission of California, volume 31",
-                "url": "https://archive.org/details/california-railroad-commission-decisions_31"
-            },
-            {
-                "title": "City of San Francisco, Board of Engineers, map of suburban lines, May 1927",
-                "url": "https://commons.wikimedia.org/wiki/File:1927_East_Bay_Electric_Lines_and_Key_System_map.jpg"
-            },
-            {
-                "title": "tundria.com, \"San Francisco 1932\"",
-                "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml"
-            },
-            {
-                "title": "Wikipedia, \"Key System\"",
-                "url": "https://en.wikipedia.org/wiki/Key_System"
-            },
-            {
-                "title": "The Western Railroader, July 1941",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8"
+                "text": "Off Sacramento Street the line is placed from a map of 1927 and today's BART track, which took the place of the Santa Fe's, so it may be some 20 meters out.",
+                "basis": {
+                    "claims": ["bridge-report-1927/ohlone-greenway-unnamed"],
+                    "reasoning": "The map draws the line beside the Santa Fe's track and letters no street for it."
+                }
             }
-        ],
-        "caveat": "Off Sacramento Street the line is placed from a map of 1927 and today's BART track, which took the place of the Santa Fe's, so it may be some 20 meters out."
+        ]
     },
     "routings": [
         {

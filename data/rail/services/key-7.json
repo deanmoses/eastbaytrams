@@ -47,7 +47,21 @@
     "page": {
         "slug": "7-east-16th",
         "title": "East 16th",
-        "caveat": "The downtown end is drawn as a route list of December 1932 gives it. By May 1935 the route looped through West Oakland."
+        "caveat": [
+            {
+                "text": "The downtown end is drawn as a route list of December 1932 gives it.",
+                "basis": {
+                    "claims": ["tundria-1932/route-7"]
+                }
+            },
+            {
+                "text": "By May 1935 the route looped through West Oakland.",
+                "basis": {
+                    "claims": ["railroad-commission/1935-05-13-route-7-loop-on-12th-and-13th-streets"],
+                    "reasoning": "Kirkham and Center streets are in West Oakland."
+                }
+            }
+        ]
     },
     "routings": [
         {

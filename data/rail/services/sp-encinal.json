@@ -44,37 +44,77 @@
         "slug": "southern-pacific-encinal-avenue",
         "title": "Encinal Avenue",
         "history": [
-            "The line began as the South Pacific Coast, a narrow-gauge steam railroad to the Alameda mole.",
-            "It was the first of the Southern Pacific’s East Bay lines to go electric, from High Street by Encinal Avenue and Central Avenue to the Alameda pier. The new cars took the place of the steam trains at 8 on the morning of June 1, 1911, the Oakland Tribune reported, and were to come off at 5, with steam trains kept for the rush hours.",
-            "On August 1, 1911 its trains began to run round Alameda in a loop with those of Lincoln Avenue, by new track along what is now Fernside Boulevard.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
-            "The last trains were to leave Alameda at 12:27 and San Francisco at 1:20 on the morning of Saturday, January 18, 1941, with Key System buses taking over that morning."
-        ],
-        "sources": [
-            {
-                "title": "Wikipedia, “Alameda Mole”",
-                "url": "https://en.wikipedia.org/wiki/Alameda_Mole"
-            },
-            {
-                "title": "Wikipedia, “East Bay Electric Lines”",
-                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
-            },
-            {
-                "title": "Oakland Tribune, June 1, 1911",
-                "url": "https://archive.org/details/oakland-tribune-1911-06-01"
-            },
-            {
-                "title": "Alameda Museum Quarterly, December 2022",
-                "url": "https://alamedamuseum.org/wp-content/uploads/2024/09/AMQ_Dec2022_WEB.pdf"
-            },
-            {
-                "title": "Southern Pacific Bulletin, February 1939",
-                "url": "https://archive.org/details/cscrm_002127"
-            },
-            {
-                "title": "The Western Railroader, January 1941",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-01_4_2"
-            }
+            [
+                {
+                    "text": "The line began as the South Pacific Coast, a narrow-gauge steam railroad to the Alameda mole.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/alameda-mole-built-by-the-south-pacific-coast",
+                            "alameda-post/south-pacific-coast-narrow-gauge-on-encinal-and-central",
+                            "alameda-museum-quarterly-2022/encinal-median-was-the-rail-yard",
+                            "oakland-tribune/1911-06-01-opened"
+                        ],
+                        "reasoning": "The Alameda Post has the Southern Pacific electrify this narrow-gauge line in 1911. That its trains were steam trains is from the Oakland Tribune of June 1, 1911, which has steam cars on it until that morning."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "It was the first of the Southern Pacific’s East Bay lines to go electric, from High Street by Encinal Avenue and Central Avenue to the Alameda pier.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/encinal-avenue-line-first-electric",
+                            "western-railroader-1956/1911-06-01-alameda-electrified",
+                            "wikipedia/encinal-avenue-line-streets",
+                            "alameda-post/encinal-avenue-line-to-the-pier"
+                        ]
+                    }
+                },
+                {
+                    "text": "The new cars took the place of the steam trains at 8 on the morning of June 1, 1911, the Oakland Tribune reported, and were to come off at 5, with steam trains kept for the rush hours.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-06-01-opened",
+                            "oakland-tribune/1911-06-01-electric-cars-off-at-five"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "On August 1, 1911 its trains began to run round Alameda in a loop with those of Lincoln Avenue, by new track along what is now Fernside Boulevard.",
+                    "basis": {
+                        "claims": [
+                            "alameda-museum-quarterly-2022/1911-08-01-loop-service",
+                            "alameda-museum-quarterly-2022/the-loop-is-fernside-boulevard",
+                            "alameda-post/fernside-boulevard-laid-out-for-the-electric-trains",
+                            "wikipedia/encinal-trains-became-lincoln-trains"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
+                    "basis": {
+                        "claims": [
+                            "sp-bulletin/1939-01-15-last-boat-to-the-alameda-pier",
+                            "western-railroader-news/1939-01-15-bridge-service-opened"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The last trains were to leave Alameda at 12:27 and San Francisco at 1:20 on the morning of Saturday, January 18, 1941, with Key System buses taking over that morning.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-01-18-closed",
+                            "western-railroader-news/1941-01-18-key-system-express-buses"
+                        ]
+                    }
+                }
+            ]
         ]
     },
     "routings": [

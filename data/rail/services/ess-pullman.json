@@ -18,7 +18,14 @@
     "page": {
         "slug": "pullman",
         "title": "Pullman",
-        "caveat": "The streets are from a local history society's chronology of 2012, not from a map of the time. Carlson Boulevard was Railroad Avenue and then Pullman Avenue."
+        "caveat": [
+            {
+                "text": "The streets are from a local history society's chronology of 2012, not from a map of the time. Carlson Boulevard was Railroad Avenue and then Pullman Avenue.",
+                "basis": {
+                    "claims": ["el-cerrito-chronology/1909-04-10-pullman-line-by-23rd-street-and-railroad-avenue"]
+                }
+            }
+        ]
     },
     "stub": {
         "tracks": [

@@ -22,8 +22,22 @@
         "title": "Why are there stairs from Leimert Boulevard up to Arden Place?",
         "summary": "They are said to have been built in the 1920s as the way down to the trams that crossed the Leimert Bridge.",
         "text": [
-            "The bridge was built to carry the Park Boulevard trams as well as cars and people on foot, the neighborhood’s own history says.",
-            "The neighborhood association gives other reasons for its stairs: they were meant as a convenience, and as a way out in an emergency."
+            [
+                {
+                    "text": "The bridge was built to carry the Park Boulevard trams as well as cars and people on foot, the neighborhood’s own history says.",
+                    "basis": {
+                        "claims": ["oakmore-homes-association/leimert-bridge-built-to-carry-streetcars"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The neighborhood association gives other reasons for its stairs: they were meant as a convenience, and as a way out in an emergency.",
+                    "basis": {
+                        "claims": ["oakmore-homes-association/stairs-for-convenience-and-safety"]
+                    }
+                }
+            ]
         ]
     }
 }

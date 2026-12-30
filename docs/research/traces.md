@@ -342,7 +342,7 @@ Nothing left to see was found.
 - **Judged:** published, as `emeryville-tunnel` in `data/rail/traces/`.
 - **Spot:** under Beach Street and the Union Pacific main line, in line with Yerba Buena Avenue, behind the Target store, about 37.8275, -122.2912. That point is the middle of a way an OpenStreetMap mapper has named "Key System ROW" and marked as a tunnel closed to the public; it is not a survey.
 - **Today:** a short underpass, "paved and gated", that the water district uses to reach its sewage works west of the tracks. A visitor sees a portal behind a gate and cannot go through.
-- **What the trains had to do with it:** every Key Route train to the pier, and from 1939 to the Bay Bridge, left Emeryville through it. It was being built in 1909. Trains used it until 20 April 1958.
+- **What the trains had to do with it:** every Key Route train to the pier, and from 1939 to the Bay Bridge, left Emeryville through it. The Oakland Tribune has it being built in January 1903. Trains used it until 20 April 1958.
 - **Line:** all the Key Route's trains: `key-berkeley`, `key-piedmont`, `key-claremont`, `key-22nd` and `key-sacramento`.
 - **How sure:** confirmed that it stands and what it is used for, by the city and a newspaper. Hearsay for where to stand to see it.
 - **Sources:**

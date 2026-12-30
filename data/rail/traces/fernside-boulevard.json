@@ -10,7 +10,10 @@
     "basis": {
         "claims": [
             "alameda-post/fernside-boulevard-laid-out-for-the-electric-trains",
-            "alameda-museum-quarterly-2022/the-loop-is-fernside-boulevard"
+            "alameda-museum-quarterly-2022/the-loop-is-fernside-boulevard",
+            "alameda-post/encinal-line-became-a-lincoln-line",
+            "alameda-museum-quarterly-2022/1911-08-01-loop-service",
+            "alameda-post/red-trains-on-fernside-until-1941"
         ],
         "reasoning": "Both sources follow one book, Robert Ford's Red Trains in the East Bay, so they are not two witnesses. No source gives a width or a median, so the page claims neither. The point is at High Street, as the research gives it."
     },
@@ -19,8 +22,38 @@
         "title": "Why does Fernside Boulevard curve round the east end?",
         "summary": "The Southern Pacific laid it out from 1909 as the loop that joined its two lines of electric trains. The city made it build a road beside the tracks.",
         "text": [
-            "The loop let a train run out along one side of the island and back along the other. The city gave its leave on one condition: that the railroad add a paved road along the tracks, for wagons and automobiles.",
-            "The tracks are gone, and the road is the boulevard."
+            [
+                {
+                    "text": "The loop let a train run out along one side of the island and back along the other.",
+                    "basis": {
+                        "claims": [
+                            "alameda-post/encinal-line-became-a-lincoln-line",
+                            "alameda-museum-quarterly-2022/1911-08-01-loop-service"
+                        ],
+                        "reasoning": "Lincoln Avenue runs along the north side of the island and Encinal Avenue along the south."
+                    }
+                },
+                {
+                    "text": "The city gave its leave on one condition: that the railroad add a paved road along the tracks, for wagons and automobiles.",
+                    "basis": {
+                        "claims": [
+                            "alameda-post/fernside-boulevard-laid-out-for-the-electric-trains",
+                            "alameda-museum-quarterly-2022/the-loop-is-fernside-boulevard"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The trains are gone, and the road is the boulevard.",
+                    "basis": {
+                        "claims": [
+                            "alameda-post/red-trains-on-fernside-until-1941",
+                            "alameda-museum-quarterly-2022/the-loop-is-fernside-boulevard"
+                        ]
+                    }
+                }
+            ]
         ]
     }
 }

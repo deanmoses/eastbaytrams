@@ -68,97 +68,300 @@
                 "when": "about",
                 "label": "First steam train",
                 "what": "Steam trains began running along Seventh Street in Oakland. Sources give 1862 and 1863.",
-                "source": {
-                    "title": "Wikipedia, San Francisco and Oakland Railroad",
-                    "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Oakland_Railroad"
+                "basis": {
+                    "claims": ["wikipedia/1862-opened"],
+                    "against": ["el-cerrito-chronology/1863-09-02-seventh-street"],
+                    "reasoning": "Wikipedia has September 1862, and the El Cerrito Historical Society's chronology September 2, 1863. Neither was followed to a source of the time, so the page says about 1862."
                 }
             },
             {
                 "date": "1911-06-01",
                 "label": "First electric train",
                 "what": "The first electric trains ran, on the Encinal Avenue line in Alameda.",
-                "source": {
-                    "title": "Oakland Tribune, June 1, 1911",
-                    "url": "https://archive.org/details/oakland-tribune-1911-06-01"
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1911-06-01-opened",
+                        "western-railroader-1956/1911-06-01-alameda-electrified",
+                        "wikipedia/encinal-avenue-line-first-electric"
+                    ],
+                    "reasoning": "The Tribune's \"south shore route\" is the Encinal Avenue line, which Wikipedia names."
                 }
             },
             {
                 "date": "1911-12-23",
                 "what": "Electric trains began on Shattuck Avenue in Berkeley, with new track through the Northbrae tunnel.",
-                "source": {
-                    "title": "Oakland Tribune, December 23, 1911",
-                    "url": "https://archive.org/details/oakland-tribune-1911-12-23"
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1911-12-23-opened",
+                        "california-highways-1963/northbrae-tunnel-completed-1911",
+                        "wikipedia/shattuck-avenue-line-streets"
+                    ],
+                    "against": ["wikipedia/northbrae-tunnel-opened-1912"],
+                    "reasoning": "Wikipedia's article on the tunnel has service begin on January 1, 1912. The Oakland Tribune of December 23, 1911 has the service begun that morning on the Shattuck Avenue and Northbrae line, and the page follows it. That the line went through the tunnel is from Wikipedia's streets for it."
                 }
             },
             {
                 "date": "1933-03",
                 "what": "The lines on California Street and Ellsworth Street in Berkeley and on 18th Street in Oakland closed.",
-                "source": {
-                    "title": "Wikipedia, East Bay Electric Lines",
-                    "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
+                "basis": {
+                    "claims": ["wikipedia/1933-03-closed", "east-bay-hills-project/1933-03-26-california-street"],
+                    "reasoning": "Wikipedia has each of the three lines ended after March 31, 1933, and the East Bay Hills Project has the California Street and Ellsworth Street lines given up on March 26. The page gives the month. The 18th Street line's end rests on Wikipedia alone."
                 }
             },
             {
                 "date": "1938-12-01",
                 "what": "The Interurban Electric Railway took over the running of the Southern Pacific's East Bay trains.",
-                "source": {
-                    "title": "The Western Railroader, May 1956, \"The Big Red Cars\"",
-                    "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1956-05_19_7"
+                "basis": {
+                    "claims": ["western-railroader-1956/1938-12-01-interurban-electric-started"]
                 }
             },
             {
                 "date": "1939-01-15",
                 "what": "The trains began running over the Bay Bridge to San Francisco.",
-                "source": {
-                    "title": "Southern Pacific Bulletin, February 1939",
-                    "url": "https://archive.org/details/cscrm_002127"
+                "basis": {
+                    "claims": [
+                        "sp-bulletin/1939-01-15-interurban-electric-train",
+                        "sp-bulletin/1939-01-15-first-trip-across-the-bridge",
+                        "western-railroader-news/1939-01-15-bridge-service-opened",
+                        "western-railroader-1956/1938-12-01-interurban-electric-started"
+                    ]
                 }
             },
             {
                 "date": "1941-01-18",
                 "what": "The two Alameda lines closed, on Encinal Avenue and on Lincoln Avenue.",
-                "source": {
-                    "title": "The Western Railroader, January 1941",
-                    "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-01_4_2"
+                "basis": {
+                    "claims": [
+                        "western-railroader-news/1941-01-18-closed",
+                        "western-railroader-1956/1941-01-18-alameda-lines-ceased",
+                        "alameda-museum-quarterly-2022/1911-08-01-loop-service"
+                    ],
+                    "reasoning": "The Alameda lines were the two of the loop, on Encinal Avenue and Lincoln Avenue. The last trains left just after midnight that Saturday."
                 }
             },
             {
                 "date": "1941-07-25",
                 "label": "Last train",
                 "what": "The last trains ran, on the Shattuck Avenue and Ninth Street lines in Berkeley.",
-                "source": {
-                    "title": "The Western Railroader, July 1941",
-                    "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8"
+                "basis": {
+                    "claims": [
+                        "western-railroader-news/1941-07-25-closed-2",
+                        "western-railroader-1956/1941-07-25-last-train"
+                    ],
+                    "against": ["sp-bulletin/1941-07-26-service-discontinued"],
+                    "reasoning": "The Southern Pacific's annual report for 1941 has service discontinued on July 26, 1941. The Western Railroader has the last runs on the evening of July 25, and the page keeps that day."
                 }
             }
         ],
         "history": [
-            "Several of the lines were steam railroads first: Seventh Street in Oakland from the 1860s, Lincoln Avenue in Alameda from 1864, Shattuck Avenue in Berkeley from August 16, 1876, and Encinal Avenue in Alameda from June 1, 1878.",
-            "Electric trains took them over between June 1911 and March 1912. The lines on California Street, Ninth Street and Ellsworth Street in Berkeley were built new for the electric trains.",
-            "From December 1, 1938 the trains were run by the Interurban Electric Railway, and from January 15, 1939 they crossed the Bay Bridge to San Francisco.",
-            "The Key System's trains took over some of the track. They ran on the California Street line from 1933 or 1934, on the Shattuck Avenue line to Hopkins Street from August 1941, and through the Northbrae tunnel from December 1942 until April 1958. Berkeley opened the tunnel to cars on December 15, 1962, as part of Solano Avenue."
+            [
+                {
+                    "text": "Several of the lines were steam railroads first: Seventh Street in Oakland from the 1860s,",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1862-opened",
+                            "el-cerrito-chronology/1863-09-02-seventh-street",
+                            "wikipedia/seventh-street-line-from-dutton-avenue"
+                        ]
+                    }
+                },
+                {
+                    "text": "Lincoln Avenue in Alameda from 1864,",
+                    "basis": {
+                        "claims": ["wikipedia/1864-opened", "wikipedia/lincoln-avenue-line-originally-a-steam-line"]
+                    }
+                },
+                {
+                    "text": "Shattuck Avenue in Berkeley from August 16, 1876,",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1876-08-16-opened",
+                            "wikipedia/shattuck-avenue-line-originally-the-berkeley-branch",
+                            "berkeley-architectural-heritage/1876-stanford-and-shattuck-bought-the-right-of-way"
+                        ],
+                        "reasoning": "The day is the opening of the Berkeley Branch Railroad, which Wikipedia has as the Shattuck Avenue line's steam railroad."
+                    }
+                },
+                {
+                    "text": "and Encinal Avenue in Alameda from June 1, 1878.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1878-06-01-opened",
+                            "wikipedia/alameda-mole-built-by-the-south-pacific-coast",
+                            "alameda-museum-quarterly-2022/encinal-median-was-the-rail-yard"
+                        ],
+                        "against": ["wikipedia/south-pacific-coast-alameda-terminal-1878-03-20"],
+                        "reasoning": "June 1, 1878 is the day Wikipedia's information box gives for the opening of the Alameda Mole, the pier of the South Pacific Coast Railroad, whose steam trains ran on Encinal Avenue. No source read gives a first day for the trains on the avenue itself. Wikipedia's article on that railroad has its Alameda terminal open on March 20, 1878. Neither day was followed to a source of the time.",
+                        "inferred": true
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Electric trains took them over between June and December 1911.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-06-01-opened",
+                            "western-railroader-1956/1911-06-01-alameda-electrified",
+                            "alameda-museum-quarterly-2022/1911-08-01-loop-service",
+                            "oakland-tribune/1911-12-19-opened",
+                            "oakland-tribune/1911-12-23-opened"
+                        ],
+                        "reasoning": "The first, on Encinal Avenue, was on June 1, 1911 and the last, on Shattuck Avenue, on December 23. Wikipedia has December 30, 1911 for the Seventh Street line, which the Tribune has running by December 19."
+                    }
+                },
+                {
+                    "text": "The lines on California Street, Ninth Street and Ellsworth Street in Berkeley were built new for the electric trains.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1912-01-04-opened",
+                            "oakland-tribune/1912-01-04-two-new-lines",
+                            "wikipedia/1912-01-03-california-street",
+                            "wikipedia/1912-02-07-opened",
+                            "wikipedia/ninth-street-line-streets"
+                        ],
+                        "reasoning": "Wikipedia's \"Opened as a new line\" of February 7, 1912 is said of the Ninth Street line."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From December 1, 1938 the trains were run by the Interurban Electric Railway,",
+                    "basis": {
+                        "claims": ["western-railroader-1956/1938-12-01-interurban-electric-started"]
+                    }
+                },
+                {
+                    "text": "and from January 15, 1939 they crossed the Bay Bridge to San Francisco.",
+                    "basis": {
+                        "claims": [
+                            "sp-bulletin/1939-01-15-interurban-electric-train",
+                            "sp-bulletin/1939-01-15-first-trip-across-the-bridge",
+                            "western-railroader-news/1939-01-15-bridge-service-opened",
+                            "western-railroader-1956/1938-12-01-interurban-electric-started"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The Key System's trains took over some of the track. They ran on the California Street line from 1933 or 1934,",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/h-line-on-the-california-street-line-1933",
+                            "wikipedia/originally-the-sacramento-street-line",
+                            "east-bay-hills-project/h-line-end-moved-to-colusa-and-monterey-by-1934"
+                        ]
+                    }
+                },
+                {
+                    "text": "on the Shattuck Avenue line to Hopkins Street from August 1941,",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-1956/1941-08-06-key-f-line-to-hopkins-street",
+                            "western-railroader-news/1941-08-f-line-to-hopkins-station",
+                            "wikipedia/f-line-to-hopkins-street-1941"
+                        ]
+                    }
+                },
+                {
+                    "text": "and through the Northbrae tunnel from December 1942 until April 1958.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/northbrae-tunnel-key-system-1942",
+                            "western-railroader-news/1943-01-f-trains-through-the-northbrae-tunnel",
+                            "western-railroader-1956/f-line-through-the-northbrae-tunnel",
+                            "gribblenation/northbrae-tunnel-key-system-to-1958"
+                        ],
+                        "reasoning": "December 1942 is Wikipedia's alone. The Western Railroader of January and February 1943 has the F trains running through the tunnel by then."
+                    }
+                },
+                {
+                    "text": "Berkeley opened the tunnel to cars on December 15, 1962, as part of Solano Avenue.",
+                    "basis": {
+                        "claims": ["california-highways-1963/northbrae-tunnel-opened-to-traffic-1962"]
+                    }
+                }
+            ]
         ],
         "uncertain": [
-            "The last day is given as July 25 or July 26, 1941. The last runs were on the evening of the 25th.",
-            "When electric trains began on the Lincoln Avenue line was not found. They were running by December 1911.",
-            "No opening date was found for the Dutton Avenue line.",
-            "The line drawn on 18th Street in Oakland is from a map of 1927. A reading of a map of 1916 has it on 20th Street.",
-            "The company ran trams of its own from 1912. Sources give 1926 and 1930 for their end, and they are not drawn.",
-            "When the Key System's trains began to use the California Street track is given as March 1933, as after 1933 and as by 1934."
-        ],
-        "sources": [
-            {
-                "title": "Wikipedia, East Bay Electric Lines",
-                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
-            },
-            {
-                "title": "Wikipedia, Northbrae Tunnel",
-                "url": "https://en.wikipedia.org/wiki/Northbrae_Tunnel"
-            },
-            {
-                "title": "Gribblenation, Northbrae Tunnel",
-                "url": "https://www.gribblenation.org/2023/12/northbrae-tunnel.html"
-            }
+            [
+                {
+                    "text": "The last day is given as July 25 or July 26, 1941.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-07-25-closed-2",
+                            "western-railroader-1956/1941-07-25-last-train",
+                            "sp-bulletin/1941-07-26-service-discontinued"
+                        ]
+                    }
+                },
+                {
+                    "text": "The last runs were on the evening of the 25th.",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed-2"],
+                        "reasoning": "The Western Railroader's item was printed before the day."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "No report of the time was found for the day electric trains began on the Lincoln Avenue line."
+                },
+                {
+                    "text": "A museum's history of 2022 has August 1, 1911,",
+                    "basis": {
+                        "claims": ["alameda-museum-quarterly-2022/1911-08-01-loop-service"]
+                    }
+                },
+                {
+                    "text": "and they were running by December 1911.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-12-19-opened"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "No opening date was found for the Dutton Avenue line."
+                }
+            ],
+            [
+                {
+                    "text": "The company ran trams of its own from 1912.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1912-southern-pacific-trams",
+                            "western-railroader-1956/streetcars-sold-to-the-key-system-1930"
+                        ],
+                        "reasoning": "Wikipedia names no source for 1912. The Western Railroader's roster has the twelve streetcars built in 1912 and 1913. The first tram service the newspapers read report is the crosstown one of August 1, 1913."
+                    }
+                },
+                {
+                    "text": "Sources give 1926 and 1930 for their end.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/crosstown-streetcar-line-terminated-1926",
+                            "wikipedia/southern-pacific-streetcars-ceased-1930",
+                            "wikipedia/1912-southern-pacific-trams",
+                            "western-railroader-1956/streetcars-sold-to-the-key-system-1930"
+                        ],
+                        "reasoning": "Both years are Wikipedia's, in sentences it marks as needing a citation. The Western Railroader has the cars sold to the Key System in August 1930."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When the Key System's trains began to use the California Street track is given as March 1933, as after 1933 and as by 1934.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/h-line-on-the-california-street-line-1933",
+                            "wikipedia/originally-the-sacramento-street-line",
+                            "east-bay-hills-project/h-line-end-moved-to-colusa-and-monterey-by-1934"
+                        ]
+                    }
+                }
+            ]
         ]
     }
 }

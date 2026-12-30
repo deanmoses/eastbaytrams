@@ -2,7 +2,8 @@
     "id": "wikipedia/1912-01-03-california-street",
     "source": "wikipedia",
     "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines",
-    "statement": "The article has the California Street line opened on 3 January 1912.",
-    "medium": "not opened",
-    "context": "Reported by a note of the old network data, on the California Street line's opening. docs/research/line-dates-evidence.md has it in the row \"Berkeley, California St., opened, 3 Jan 1912\", with none of the source's words. The session that wrote this claim did not open the source. That row has the article citing the Berkeley Gazette of 4 January 1912."
+    "quote": "Opened as a newly-built line with partial service beginning on January 3, 1912.",
+    "medium": "web page",
+    "accessed": "2026-12-30",
+    "context": "Of the California Street Line. The article cites the Berkeley Gazette of January 4, 1912, which was not read."
 }

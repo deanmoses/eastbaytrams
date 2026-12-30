@@ -13,7 +13,8 @@
             "history-of-piedmont/highland-avenue-widened",
             "history-of-piedmont/community-hall-parking-lot",
             "history-of-piedmont/turnaround-at-indian-road",
-            "history-of-piedmont/right-of-way-went-to-other-uses"
+            "history-of-piedmont/right-of-way-went-to-other-uses",
+            "history-of-piedmont/highland-four-lanes-to-vista"
         ],
         "reasoning": "The point is the corner of Highland Avenue and Vista Avenue, the end of the four lanes. Route 10 is the service the map has on Highland Avenue."
     },
@@ -22,9 +23,42 @@
         "title": "Why is Highland Avenue four lanes wide?",
         "summary": "It is said to have been widened over the trams’ own land when they stopped running.",
         "text": [
-            "Highland Avenue is four lanes as far as Vista Avenue. The trams had a strip of land of their own beside it, and when they stopped, the story goes, the street took the land.",
-            "The same account has the strip in front of Piedmont Community Hall become its parking lot, and the planted triangle where Hampton Road meets Indian Road mark where the cars turned round.",
-            "The city’s own plan, as the same site quotes it, says only that the right of way went to other uses, parks and private homes among them."
+            [
+                {
+                    "text": "Highland Avenue is four lanes as far as Vista Avenue.",
+                    "basis": {
+                        "claims": ["history-of-piedmont/highland-four-lanes-to-vista"]
+                    }
+                },
+                {
+                    "text": "The trams had a strip of land of their own beside it, and when they stopped, the story goes, the street took the land.",
+                    "basis": {
+                        "claims": ["history-of-piedmont/highland-avenue-widened"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The same account has the strip in front of Piedmont Community Hall become its parking lot,",
+                    "basis": {
+                        "claims": ["history-of-piedmont/community-hall-parking-lot"]
+                    }
+                },
+                {
+                    "text": "and the planted triangle where Hampton Road meets Indian Road mark where the cars turned round.",
+                    "basis": {
+                        "claims": ["history-of-piedmont/turnaround-at-indian-road"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The city’s own plan, as the same site quotes it, says only that the right of way went to other uses, parks and private homes among them.",
+                    "basis": {
+                        "claims": ["history-of-piedmont/right-of-way-went-to-other-uses"]
+                    }
+                }
+            ]
         ]
     }
 }

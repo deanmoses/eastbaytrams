@@ -8,32 +8,52 @@
         "first": {
             "date": "1904-07-28",
             "what": "The East Shore and Suburban Railway opened along Macdonald Avenue, joining the old town of Richmond and the new.",
-            "source": {
-                "title": "Oakland Tribune, July 29, 1904",
-                "url": "https://archive.org/details/oakland-tribune-1904-07-29"
+            "basis": {
+                "claims": ["oakland-tribune/1904-07-28-opened"],
+                "against": ["el-cerrito-chronology/1904-07-07-from-the-refinery-to-the-depot"],
+                "reasoning": "The chronology of 2012 has the railway begin on July 7, 1904. The newspaper of the time is followed."
             }
         },
         "last": {
             "date": "1933-11",
             "what": "Buses replaced the trams on San Pablo Avenue north of Ashby Avenue, all the way to Richmond.",
-            "source": {
-                "title": "Richmond Record-Herald, November 7, 1933",
-                "url": "https://archive.org/details/cric_006542"
+            "basis": {
+                "claims": [
+                    "richmond-record-herald/1933-11-07-closed",
+                    "el-cerrito-chronology/1933-11-07-last-streetcar-north-of-ashby"
+                ]
             }
         },
         "history": [
-            "The East Shore and Suburban Railway began running trams on July 28, 1904. Its last line went over to buses in November 1933.",
-            "From January 1943 to September 1945 the Key System's Shipyard Railway carried workers between Oakland and the Kaiser shipyards in Richmond."
-        ],
-        "sources": [
-            {
-                "title": "Wikipedia, East Shore and Suburban Railway",
-                "url": "https://en.wikipedia.org/wiki/East_Shore_and_Suburban_Railway"
-            },
-            {
-                "title": "Western Railway Museum, Key System 561",
-                "url": "https://www.wrm.org/visit/car-roster/passenger-cars/interurban/item/66-key-system-561"
-            }
+            [
+                {
+                    "text": "The East Shore and Suburban Railway began running trams on July 28, 1904.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1904-07-28-opened"]
+                    }
+                },
+                {
+                    "text": "Its last line went over to buses in November 1933.",
+                    "basis": {
+                        "claims": [
+                            "richmond-record-herald/1933-11-07-closed",
+                            "el-cerrito-chronology/1933-11-07-last-streetcar-north-of-ashby"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From January 1943 to September 1945 the Key System's Shipyard Railway carried workers between Oakland and the Kaiser shipyards in Richmond.",
+                    "basis": {
+                        "claims": [
+                            "western-railway-museum/shipyard-railway-1943-to-1945",
+                            "western-railway-museum/shipyard-railway-between-oakland-and-the-kaiser-shipyards",
+                            "wikipedia/shipyard-railway-served-workers"
+                        ]
+                    }
+                }
+            ]
         ]
     }
 }

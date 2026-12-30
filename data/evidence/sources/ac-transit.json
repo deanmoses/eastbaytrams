@@ -1,0 +1,12 @@
+{
+    "id": "ac-transit",
+    "type": "website",
+    "primary": true,
+    "title": "AC Transit: bus lines and schedules",
+    "creator": "Alameda-Contra Costa Transit District",
+    "url": "https://www.actransit.org/bus-lines-schedules",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "The bus operator's own website, which has a page for each line it runs. Good for what runs on the day it is read, and for nothing of the past."
+}

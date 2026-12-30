@@ -1,0 +1,11 @@
+{
+    "id": "transit-times/1960-09-price-7500000",
+    "source": "transit-times",
+    "url": "https://www.actransit.org/sites/default/files/2020-08/03-05.pdf",
+    "issued": "1960-09",
+    "locator": "volume 3, number 5, page 1",
+    "quote": "An agreement already has been reached with Key System Transit Lines to acquire the privately-owned company for a purchase price of $7,500,000.",
+    "medium": "OCR text",
+    "accessed": "2026-12-30",
+    "context": "Read as the text under the page scans."
+}

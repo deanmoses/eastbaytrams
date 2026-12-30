@@ -11,7 +11,8 @@
             "berkeley-council-2019-paths/shortcuts-to-rail-and-streetcar-lines",
             "berkeley-path-wanderers/pathways-built-for-access-to-the-rail-lines",
             "east-bay-express-secret-staircases/developers-built-staircases-for-commuters",
-            "kalw-2019/euclid-streetcar-gone-paths-remain"
+            "kalw-2019/euclid-streetcar-gone-paths-remain",
+            "berkeley-path-wanderers/signs-at-both-ends"
         ],
         "reasoning": "The sources speak of the paths as a whole. No source read ties any one path but Fountain Walk to a stop, so the page says what the network was built for and nothing of where any other path led. No service is named: the city names streets, not lines."
     },
@@ -20,9 +21,42 @@
         "title": "Why does Berkeley have so many paths and stairs?",
         "summary": "They were built in the early 1900s as shortcuts to the trams and trains.",
         "text": [
-            "The hill streets wind, and a walk down to the car line by the street could be a long one. The people selling lots in the new hill tracts knew their buyers would need a quick way down on foot. So they built paths and stairs that cut straight through the long blocks.",
-            "The City of Berkeley says the paths were made “to help people get to and from streetcar routes on Arlington, the Alameda, Solano, and other thoroughfares.”",
-            "The trams are gone. The paths are still there, most with a sign at each end."
+            [
+                {
+                    "text": "The hill streets wind, and a walk down to the car line by the street could be a long one. The people selling lots in the new hill tracts knew their buyers would need a quick way down on foot. So they built paths and stairs that cut straight through the long blocks.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-path-wanderers/pathways-built-for-access-to-the-rail-lines",
+                            "east-bay-express-secret-staircases/developers-built-staircases-for-commuters",
+                            "berkeley-council-2019-paths/shortcuts-to-rail-and-streetcar-lines"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The City of Berkeley says the paths were made “to help people get to and from streetcar routes on Arlington, the Alameda, Solano, and other thoroughfares.”",
+                    "basis": {
+                        "claims": ["berkeley-council-2019-paths/paths-built-to-reach-streetcar-routes"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The trams are gone. The paths are still there,",
+                    "basis": {
+                        "claims": ["kalw-2019/euclid-streetcar-gone-paths-remain"],
+                        "reasoning": "The radio report speaks of the trams on Euclid Avenue. That the others have gone too is ours.",
+                        "inferred": true
+                    }
+                },
+                {
+                    "text": "most with a sign at each end.",
+                    "basis": {
+                        "claims": ["berkeley-path-wanderers/signs-at-both-ends"]
+                    }
+                }
+            ]
         ]
     }
 }

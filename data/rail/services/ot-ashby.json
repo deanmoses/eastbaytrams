@@ -18,7 +18,26 @@
     "page": {
         "slug": "ashby-avenue",
         "title": "Ashby Avenue",
-        "caveat": "A map of 1911 shows this line running on to the Claremont Hotel, with a jog of about a block near College Avenue. Neither is drawn. The middle of the line, between Ellsworth Street and College Avenue, rests on that map alone."
+        "caveat": [
+            {
+                "text": "A map of 1911 shows this line running on to the Claremont Hotel, with a jog of about a block near College Avenue.",
+                "basis": {
+                    "claims": ["gibbs-hill-1911/ashby-avenue-line-to-the-claremont-hotel"],
+                    "reasoning": "The map does not name the line the jog is beside. It is taken for the one on College Avenue, from where it lies.",
+                    "inferred": true
+                }
+            },
+            {
+                "text": "Neither is drawn."
+            },
+            {
+                "text": "The middle of the line, between Ellsworth Street and College Avenue, rests on that map alone.",
+                "basis": {
+                    "claims": ["gibbs-hill-1911/ashby-ave", "gibbs-hill-1911/ashby-avenue-line-to-the-claremont-hotel"],
+                    "reasoning": "No other map or text that was read shows track on that part of Ashby Avenue."
+                }
+            }
+        ]
     },
     "stub": {
         "tracks": [

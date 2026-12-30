@@ -19,20 +19,41 @@
         "slug": "san-lorenzo",
         "title": "San Lorenzo",
         "history": [
-            "The branch left the line to Hayward at East 14th Street and ran along what was then called Telegraph Road to San Lorenzo. In 1927, when the Key System Transit Company asked the Railroad Commission for leave to close it, one car worked by one man ran over it every twenty minutes.",
-            "On the last day of 1927 the Oakland Tribune reported from San Lorenzo that the line was gone, and that residents wanted a bus along Telegraph Road in its place."
+            [
+                {
+                    "text": "The branch left the line to Hayward at East 14th Street and ran along what was then called Telegraph Road to San Lorenzo.",
+                    "basis": {
+                        "claims": ["railroad-commission-volumes/1927-10-14-san-lorenzo-branch-on-telegraph-road"]
+                    }
+                },
+                {
+                    "text": "In 1927, when the Key System Transit Company asked the Railroad Commission for leave to close it, one car worked by one man ran over it every twenty minutes.",
+                    "basis": {
+                        "claims": [
+                            "railroad-commission-volumes/1927-10-14-san-lorenzo-branch-one-man-car-every-twenty-minutes",
+                            "railroad-commission-volumes/1927-10-14-closed"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "On the last day of 1927 the Oakland Tribune reported from San Lorenzo that the line was gone, and that residents wanted a bus along Telegraph Road in its place.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1928-01-01-san-lorenzo-wants-a-bus-on-telegraph-road"],
+                        "reasoning": "The item is dated San Lorenzo, December 31, and was printed on January 1, 1928."
+                    }
+                }
+            ]
         ],
-        "sources": [
+        "caveat": [
             {
-                "title": "Decisions of the Railroad Commission of the State of California, volume 30",
-                "url": "https://archive.org/details/california-railroad-commission-decisions_30"
-            },
-            {
-                "title": "Oakland Tribune, January 1, 1928",
-                "url": "https://cdnc.ucr.edu/?a=d&d=OT19280101.1.65"
+                "text": "The source calls the street Telegraph Road. That this is today's Hesperian Boulevard is our reading, not the source's. The end of the line is placed by the length the source gives, 1.49 miles.",
+                "basis": {
+                    "claims": ["railroad-commission-volumes/1927-10-14-san-lorenzo-branch-on-telegraph-road"]
+                }
             }
-        ],
-        "caveat": "The source calls the street Telegraph Road. That this is today's Hesperian Boulevard is our reading, not the source's. The end of the line is placed by the length the source gives, 1.49 miles."
+        ]
     },
     "stub": {
         "tracks": [

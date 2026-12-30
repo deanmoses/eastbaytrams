@@ -11,7 +11,9 @@
         "claims": [
             "berkeley-architectural-heritage/1876-right-of-way-up-adeline-street",
             "berkeley-architectural-heritage/four-stations-on-the-steam-route",
-            "shadows-of-our-forgotten-railways-1983/six-tracks-in-adeline-street"
+            "shadows-of-our-forgotten-railways-1983/six-tracks-in-adeline-street",
+            "berkeley-architectural-heritage/1876-stanford-and-shattuck-bought-the-right-of-way",
+            "shadows-of-our-forgotten-railways-1983/four-interurban-tracks-in-adeline-street"
         ],
         "reasoning": "No source read says the street is wide because of the tracks, so the page speaks only of its line. One source alone has six tracks. The point is the corner of Alcatraz Avenue, where Lorin station was."
     },
@@ -20,9 +22,39 @@
         "title": "Why does Adeline Street cut across the grid?",
         "summary": "It is the line of the railway of 1876 to Berkeley. The street was laid along the trains’ strip, and it still runs on their diagonal.",
         "text": [
-            "In 1876 the railroad’s backers bought a strip for a branch from the main line, up what are now Stanford Avenue and Adeline Street. Steam trains ran on it first, and then the Southern Pacific’s electric trains, with the Key Route’s beside them.",
-            "Two of the first four stations in Berkeley were on Adeline Street: Lorin, at Alcatraz Avenue, and Newbury, just south of Ashby Avenue.",
-            "A newspaper essay of 1983 says that at one time “no less than six railroad tracks occupied the center of Adeline Street”."
+            [
+                {
+                    "text": "In 1876 the railroad’s backers bought a strip for a branch from the main line, up what are now Stanford Avenue and Adeline Street.",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/1876-stanford-and-shattuck-bought-the-right-of-way"]
+                    }
+                },
+                {
+                    "text": "Steam trains ran on it first, and then the Southern Pacific’s electric trains, with the Key Route’s beside them.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/1876-stanford-and-shattuck-bought-the-right-of-way",
+                            "shadows-of-our-forgotten-railways-1983/four-interurban-tracks-in-adeline-street"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Two of the first four stations in Berkeley were on Adeline Street: Lorin, at Alcatraz Avenue, and Newbury, just south of Ashby Avenue.",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/four-stations-on-the-steam-route"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "A newspaper essay of 1983 says that at one time “no less than six railroad tracks occupied the center of Adeline Street”.",
+                    "basis": {
+                        "claims": ["shadows-of-our-forgotten-railways-1983/six-tracks-in-adeline-street"]
+                    }
+                }
+            ]
         ]
     }
 }

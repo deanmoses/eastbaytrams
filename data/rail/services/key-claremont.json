@@ -50,36 +50,79 @@
         "slug": "key-route-claremont",
         "title": "Claremont",
         "history": [
-            "The line began as a shuttle on 55th Street, from the Berkeley line to Telegraph Avenue. In September 1907 it was carried on down Claremont Avenue to College Avenue, and that December to the grounds of the Claremont Hotel. Through trains to the ferry began on May 10, 1910.",
-            "When the transbay lines were given letters, this one became the E. Sources give 1934 or 1939 for that.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended. Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
-            "Sources give the last day of the Key System’s trains as April 20, 1958. Wikipedia’s article on this line has April 19. No report of the time has been read."
-        ],
-        "sources": [
-            {
-                "title": "Wikipedia, “E (AC Transit)”",
-                "url": "https://en.wikipedia.org/wiki/E_(AC_Transit)"
-            },
-            {
-                "title": "tundria.com, “San Francisco 1932”",
-                "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml"
-            },
-            {
-                "title": "The Western Railroader, March 1939",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1939-03_2_5"
-            },
-            {
-                "title": "Southern Pacific Bulletin, February 1939",
-                "url": "https://archive.org/details/cscrm_002127"
-            },
-            {
-                "title": "Wikipedia, “Key System”",
-                "url": "https://en.wikipedia.org/wiki/Key_System"
-            },
-            {
-                "title": "Wikipedia, “Key System Mole”",
-                "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
-            }
+            [
+                {
+                    "text": "The line began as a shuttle on 55th Street, from the Berkeley line to Telegraph Avenue.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1906-08-01-opened",
+                            "wikipedia/e-line-a-shuttle-at-first",
+                            "oakland-tribune/1906-08-11-55th-street"
+                        ]
+                    }
+                },
+                {
+                    "text": "In September 1907 it was carried on down Claremont Avenue to College Avenue, and that December to the grounds of the Claremont Hotel.",
+                    "basis": {
+                        "claims": ["wikipedia/e-line-down-claremont-avenue-1907"]
+                    }
+                },
+                {
+                    "text": "Through trains to the ferry began on May 10, 1910.",
+                    "basis": {
+                        "claims": ["wikipedia/e-line-full-service-1910-05-10"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When the transbay lines were given letters, this one became the E. Sources give 1934 or 1939 for that.",
+                    "basis": {
+                        "claims": [
+                            "tundria-1932/route-e",
+                            "tundria-1932/letters-adopted-in-november-1934",
+                            "wikipedia/no-letters-until-the-bridge-railway"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1939-01-15-bridge-service-opened",
+                            "sp-bulletin/1939-01-15-ferries-out-of-commuter-service"
+                        ]
+                    }
+                },
+                {
+                    "text": "Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/key-route-pier-last-trains",
+                            "western-railroader-news/1939-03-x-line-to-the-fair-boats"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Sources give the last day of the Key System’s trains as April 20, 1958.",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed", "gadsdon-flickr/last-bridge-unit-1958-04-20"]
+                    }
+                },
+                {
+                    "text": "Wikipedia’s article on this line has April 19.",
+                    "basis": {
+                        "claims": ["wikipedia/e-line-rail-service-ended-1958-04-19"]
+                    }
+                },
+                {
+                    "text": "No report of the time has been read."
+                }
+            ]
         ]
     },
     "routings": [

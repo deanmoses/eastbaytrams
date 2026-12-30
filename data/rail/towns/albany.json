@@ -5,20 +5,26 @@
     "page": {
         "slug": "albany",
         "first": {
-            "date": "1906",
+            "date": "1905-04-29",
             "when": "by",
             "what": "Trams from Oakland were running up San Pablo Avenue to the end of their track at the county line, Albany's northern edge. The day they first ran was not found.",
-            "source": {
-                "title": "El Cerrito Historical Society, County Line",
-                "url": "https://www.elcerritohistoricalsociety.org/countyline"
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1905-04-29-car-from-university-avenue-to-the-county-line",
+                    "el-cerrito-historical-society/streetcars-from-oakland-ended-at-the-county-line",
+                    "el-cerrito-historical-society/county-line-is-cerrito-creek"
+                ],
+                "reasoning": "The Oakland Tribune of April 29, 1905 has a car running from University Avenue to the county line, where riders changed for Richmond. The cars they came on ran out San Pablo Avenue. The historical society has the track from Oakland end at the county line on San Pablo Avenue in 1906, and the county line as the line between El Cerrito and Albany."
             }
         },
         "last": {
             "date": "1933-11",
             "what": "Buses replaced the trams on San Pablo Avenue north of Ashby Avenue, all the way to Richmond.",
-            "source": {
-                "title": "Richmond Record-Herald, November 7, 1933",
-                "url": "https://archive.org/details/cric_006542"
+            "basis": {
+                "claims": [
+                    "richmond-record-herald/1933-11-07-closed",
+                    "el-cerrito-chronology/1933-11-07-last-streetcar-north-of-ashby"
+                ]
             }
         }
     }

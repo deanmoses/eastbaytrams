@@ -20,9 +20,54 @@
         "title": "What was Richmond’s bus yard before the buses?",
         "summary": "It was the car barn of Richmond’s trams. AC Transit’s buses are kept on the same ground today.",
         "text": [
-            "The East Shore and Suburban Railway bought four acres beside the railroad tracks on Macdonald Avenue and built what AC Transit calls the region’s first fully equipped car barn. A local history has the land bought in November 1905.",
-            "By the 1930s the barn had become a bus garage.",
-            "No building of the tram years is known to stand. The architects who reopened the yard in 2017 say it was built in the late 1980s. What is left is the use: this is where Richmond has kept its trams and buses for more than a century."
+            [
+                {
+                    "text": "The East Shore and Suburban Railway bought four acres beside the railroad tracks on Macdonald Avenue and built what AC Transit calls the region’s first fully equipped car barn.",
+                    "basis": {
+                        "claims": ["ac-transit-2017/car-barn-on-macdonald-avenue"]
+                    }
+                },
+                {
+                    "text": "A local history has the land bought in November 1905.",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1905-11-car-barn-land-bought"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "By the 1930s the barn had become a bus garage.",
+                    "basis": {
+                        "claims": ["ac-transit-2017/car-barn-on-macdonald-avenue"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "No building of the tram years is known to stand."
+                },
+                {
+                    "text": "The architects who reopened the yard in 2017 say it was built in the late 1980s.",
+                    "basis": {
+                        "claims": [
+                            "dreyfuss-blackford/yard-built-in-the-late-1980s",
+                            "ac-transit-2017/car-barn-on-macdonald-avenue"
+                        ],
+                        "reasoning": "D3 is AC Transit's name for the yard. That it reopened in 2017 is from AC Transit's release, which was put out for the reopening on January 27, 2017."
+                    }
+                },
+                {
+                    "text": "What is left is the use: this is where Richmond has kept its trams and buses for more than a century.",
+                    "basis": {
+                        "claims": [
+                            "ac-transit-2017/car-barn-on-macdonald-avenue",
+                            "el-cerrito-chronology/1905-11-car-barn-land-bought"
+                        ],
+                        "reasoning": "From the land bought for the car barn in 1905 to the bus yard's reopening in 2017 is more than a century.",
+                        "inferred": true
+                    }
+                }
+            ]
         ]
     }
 }

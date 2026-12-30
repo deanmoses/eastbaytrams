@@ -18,7 +18,31 @@
         "title": "Where does Key Route Lofts get its name?",
         "summary": "From the Key Route, the name the Key System’s trains ran under. The building went up in 2005 on the ground of the railway’s signal tower and of the cut its trains ran in.",
         "text": [
-            "The building was never the railway’s. But the Emeryville Historical Society calls this corner “one of the most important junctions” of the Key System, and the lofts stand on all the land that the tower and the cut once took."
+            [
+                {
+                    "text": "The building was never the railway’s.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/key-route-lofts-on-the-tower-and-the-cut",
+                            "sfgate-2023/key-route-lofts-at-3960-adeline"
+                        ],
+                        "reasoning": "Both have it built in 2005, long after the railway's last train.",
+                        "inferred": true
+                    }
+                },
+                {
+                    "text": "But the Emeryville Historical Society calls this corner “one of the most important junctions” of the Key System,",
+                    "basis": {
+                        "claims": ["emeryville-historical-society/junction-at-adeline-and-yerba-buena"]
+                    }
+                },
+                {
+                    "text": "and the lofts stand on all the land that the tower and the cut once took.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/key-route-lofts-on-the-tower-and-the-cut"]
+                    }
+                }
+            ]
         ]
     }
 }

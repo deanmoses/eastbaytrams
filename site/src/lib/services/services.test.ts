@@ -333,7 +333,7 @@ test('a train service comes out as the files have it', () => {
     const claremont = pages.find((candidate) => candidate.id === 'key-claremont');
     assert.equal(claremont?.events.find((event) => event.date === '1906-08-01')?.part, '55th Street');
     assert.deepEqual(berkeley.otherNames, [{ name: 'F' }]);
-    assert.ok(berkeley.history.length > 0 && berkeley.storySources.length > 0);
+    assert.ok(berkeley.history.length > 0);
     assert.notEqual(berkeley.covered, undefined);
 
     const shattuck = pages.find((candidate) => candidate.id === 'sp-shattuck');

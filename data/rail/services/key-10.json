@@ -66,7 +66,18 @@
         "slug": "10-piedmont-and-hopkins",
         "title": "Piedmont and Hopkins",
         "photo": "key-route-inn-broadway-at-22nd-street-oakland",
-        "caveat": "The sources do not name the streets between Piedmont Avenue and Highland Avenue. It is drawn on Pleasant Valley and Moraga avenues, on a best reading."
+        "caveat": [
+            {
+                "text": "The sources do not name the streets between Piedmont Avenue and Highland Avenue.",
+                "basis": {
+                    "claims": ["tundria-1932/route-10"],
+                    "reasoning": "The list of 1932 goes from Piedmont Avenue to Highland Avenue and names no street between them."
+                }
+            },
+            {
+                "text": "It is drawn on Pleasant Valley and Moraga avenues, on a best reading."
+            }
+        ]
     },
     "routings": [
         {

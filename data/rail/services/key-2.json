@@ -59,7 +59,15 @@
     "page": {
         "slug": "2-san-pablo-ashby",
         "title": "San Pablo and Ashby",
-        "caveat": "Whether this route ran along Ashby Avenue is not settled, so it is drawn on San Pablo Avenue only. Its part on Broadway in downtown Oakland is not drawn."
+        "caveat": [
+            {
+                "text": "Whether this route ran along Ashby Avenue is not settled, so it is drawn on San Pablo Avenue only. Its part on Broadway in downtown Oakland is not drawn.",
+                "basis": {
+                    "claims": ["tundria-1932/route-2"],
+                    "reasoning": "The list of 1932 ends the route with San Pablo Avenue and Ashby Avenue, which may name a street the cars ran along or the cross street where they stopped. It has the route on Broadway from 2nd Street, and back by Washington Street."
+                }
+            }
+        ]
     },
     "routings": [
         {

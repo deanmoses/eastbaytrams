@@ -64,7 +64,15 @@
         "slug": "12-grand-and-hollis",
         "title": "Grand and Hollis",
         "photo": "broadway-at-14th-street-oakland",
-        "caveat": "The end on Oakland Avenue is not drawn."
+        "caveat": [
+            {
+                "text": "The end on Oakland Avenue is not drawn.",
+                "basis": {
+                    "claims": ["tundria-1932/route-12"],
+                    "reasoning": "The list of 1932 ends the route with Grand Avenue and Oakland Avenue, and does not say how far up Oakland Avenue the cars went."
+                }
+            }
+        ]
     },
     "routings": [
         {

@@ -18,7 +18,47 @@
     "page": {
         "slug": "east-12th-street",
         "title": "East 12th Street",
-        "caveat": "This line is drawn from a map of 1911, a Railroad Commission decision of 1916 and a newspaper of 1931. The track on 5th Avenue north of East 14th Street, today's International Boulevard, was given up in June 1916. Where East 8th Street's track ended in the west is not known, and the stretch on Foothill Boulevard from 5th Avenue to 14th Avenue rests on the map alone and is in doubt."
+        "caveat": [
+            {
+                "text": "This line is drawn from a map of 1911, a Railroad Commission decision of 1916 and a newspaper of 1931.",
+                "basis": {
+                    "claims": [
+                        "gibbs-hill-1911/e-12th-st",
+                        "gibbs-hill-1911/5th-ave",
+                        "gibbs-hill-1911/e-8th-st-unnamed",
+                        "railroad-commission-volumes/1916-06-16-fifth-avenue-track-from-east-fourteenth-street-to-the-east-eighteenth-street-line",
+                        "oakland-tribune/1931-02-20-fifth-avenue-and-east-eighth-street-line"
+                    ]
+                }
+            },
+            {
+                "text": "The track on 5th Avenue north of East 14th Street, today's International Boulevard, was given up in June 1916.",
+                "basis": {
+                    "claims": [
+                        "railroad-commission-volumes/1916-06-16-closed",
+                        "railroad-commission-volumes/1916-06-16-fifth-avenue-track-from-east-fourteenth-street-to-the-east-eighteenth-street-line"
+                    ],
+                    "reasoning": "The decision is the Commission's leave to give the track up. The last day of cars was not found."
+                }
+            },
+            {
+                "text": "Where East 8th Street's track ended in the west is not known,",
+                "basis": {
+                    "claims": ["oakland-tribune/1931-02-20-fifth-avenue-and-east-eighth-street-line"],
+                    "reasoning": "The newspaper has the line run from a street the OCR reads as Franklin, which may be Fallon."
+                }
+            },
+            {
+                "text": "and the stretch on Foothill Boulevard from 5th Avenue to 14th Avenue rests on the map alone and is in doubt.",
+                "basis": {
+                    "claims": [
+                        "gibbs-hill-1911/foothill-blvd",
+                        "railroad-commission-volumes/1916-06-16-fifth-avenue-track-from-east-fourteenth-street-to-the-east-eighteenth-street-line"
+                    ],
+                    "reasoning": "The decision of 1916 has the Fifth Avenue track end at the East 18th Street line and says nothing of track on East 16th Street, today's Foothill Boulevard, so the map's line may have been misread."
+                }
+            }
+        ]
     },
     "stub": {
         "tracks": [

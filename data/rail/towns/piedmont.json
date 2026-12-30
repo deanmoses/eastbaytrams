@@ -8,27 +8,49 @@
         "first": {
             "date": "1890-08",
             "what": "The Piedmont Cable Company's cable cars began running up Oakland Avenue to Piedmont. Sources give August 1, 17 and 20.",
-            "source": {
-                "title": "Oakland LocalWiki, Piedmont Consolidated Cable Company",
-                "url": "https://localwiki.org/oakland/Piedmont_Consolidated_Cable_Company"
+            "basis": {
+                "claims": [
+                    "localwiki/1890-08-01-opened",
+                    "history-of-piedmont/1890-08-01-cable-line-opened-to-piedmont",
+                    "history-of-piedmont/1890-08-17-oakland-avenue-cable-line",
+                    "hanson-1959-02/piedmont-cable-co-organized-1890"
+                ],
+                "reasoning": "Oakland LocalWiki has the line open on August 1. History of Piedmont quotes the book by Sappers for August 1 to Piedmont and August 20 to downtown Oakland, and a magazine of 1912 for August 17. Hanson gives the company its name."
             }
         },
         "last": {
             "date": "1948-06",
-            "what": "Buses replaced the tram lines to Piedmont. They were announced for June 20, and other sources give later days that month.",
-            "source": {
-                "title": "The Western Railroader, June 1948",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1948-06-20_11_8"
+            "what": "Buses replaced the tram lines to Piedmont. They were announced for June 20, and other sources give other days that month.",
+            "basis": {
+                "claims": [
+                    "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                    "history-of-piedmont/1948-06-27-lines-10-11-and-12-converted",
+                    "history-of-piedmont/1948-06-01-piedmont-line-abandoned",
+                    "history-of-piedmont/1948-06-26-route-11-buses"
+                ],
+                "reasoning": "The magazine printed June 20 before the day. History of Piedmont quotes the book by Sappers for June 27, and in its own lists has June 1 for line 10 and June 26 for line 11."
             }
         },
         "history": [
-            "A city document says that Piedmont began as a streetcar suburb. Buses replaced its tram lines in June 1948."
-        ],
-        "sources": [
-            {
-                "title": "History of Piedmont, the Key System",
-                "url": "https://www.historyofpiedmont.com/keysystem"
-            }
+            [
+                {
+                    "text": "A city document says that Piedmont began as a streetcar suburb.",
+                    "basis": {
+                        "claims": ["history-of-piedmont/piedmont-originated-as-a-streetcar-suburb"]
+                    }
+                },
+                {
+                    "text": "Buses replaced its tram lines in June 1948.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                            "history-of-piedmont/1948-06-27-lines-10-11-and-12-converted",
+                            "history-of-piedmont/1948-06-01-piedmont-line-abandoned",
+                            "history-of-piedmont/1948-06-26-route-11-buses"
+                        ]
+                    }
+                }
+            ]
         ]
     }
 }

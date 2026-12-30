@@ -51,57 +51,105 @@
         "title": "Berkeley",
         "photo": "key-route-train-at-berkeley",
         "history": [
-            "This was the Key Route’s first line. Its first train left Shattuck Avenue and University Avenue in Berkeley for the company’s pier in the bay, where the ferry Yerba Buena took its riders on to San Francisco.",
-            "When the transbay lines were given letters, this one became the F. Sources give 1934 or 1939 for that.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended. Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
-            "When the Southern Pacific gave up its own trains on Shattuck Avenue in July 1941, the F took their place. From August 6, 1941 it ran on the old Southern Pacific track as far as Hopkins Street, and from December 6, 1942 on through the Northbrae tunnel to Solano Avenue and The Alameda.",
-            "Sources give the last day of the trains as April 20, 1958. No report of the time has been read."
-        ],
-        "sources": [
-            {
-                "title": "Wikipedia, “Key System”",
-                "url": "https://en.wikipedia.org/wiki/Key_System"
-            },
-            {
-                "title": "El Cerrito Historical Society, “East Shore & Suburban Railway & other El Cerrito Railroad Chronology”, 2012",
-                "url": "https://web.archive.org/web/20220223070811/http://www.elcerritohistoricalsociety.org/ecprintfiles/railchron.pdf"
-            },
-            {
-                "title": "The Western Railroader, supplement of October 1960",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1960-10_23_supplement"
-            },
-            {
-                "title": "tundria.com, “San Francisco 1932”",
-                "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml"
-            },
-            {
-                "title": "Wikipedia, “F (AC Transit)”",
-                "url": "https://en.wikipedia.org/wiki/F_(AC_Transit)"
-            },
-            {
-                "title": "The Western Railroader, March 1939",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1939-03_2_5"
-            },
-            {
-                "title": "Southern Pacific Bulletin, February 1939",
-                "url": "https://archive.org/details/cscrm_002127"
-            },
-            {
-                "title": "The Western Railroader, August and September 1941",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_august-september-1941_4_9"
-            },
-            {
-                "title": "The Western Railroader, May 1956, “The Big Red Cars”",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1956-05_19_7"
-            },
-            {
-                "title": "Wikipedia, “Northbrae Tunnel”",
-                "url": "https://en.wikipedia.org/wiki/Northbrae_Tunnel"
-            },
-            {
-                "title": "Wikipedia, “Key System Mole”",
-                "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
-            }
+            [
+                {
+                    "text": "This was the Key Route’s first line.",
+                    "basis": {
+                        "claims": [
+                            "shadows-of-our-forgotten-railways-1983/first-train-from-shattuck-and-university-1903",
+                            "east-bay-hills-project/1904-06-01-piedmont-line-opening-day"
+                        ],
+                        "reasoning": "The company's first train ran on this line, and the Piedmont line, opened the next year, is called its second."
+                    }
+                },
+                {
+                    "text": "Its first train left Shattuck Avenue and University Avenue in Berkeley for the company’s pier in the bay, where the ferry Yerba Buena took its riders on to San Francisco.",
+                    "basis": {
+                        "claims": [
+                            "shadows-of-our-forgotten-railways-1983/first-train-from-shattuck-and-university-1903",
+                            "el-cerrito-chronology/1903-10-26-first-transbay-train"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When the transbay lines were given letters, this one became the F. Sources give 1934 or 1939 for that.",
+                    "basis": {
+                        "claims": [
+                            "tundria-1932/route-f",
+                            "tundria-1932/letters-adopted-in-november-1934",
+                            "wikipedia/no-letters-until-the-bridge-railway"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1939-01-15-bridge-service-opened",
+                            "sp-bulletin/1939-01-15-ferries-out-of-commuter-service"
+                        ]
+                    }
+                },
+                {
+                    "text": "Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/key-route-pier-last-trains",
+                            "western-railroader-news/1939-03-x-line-to-the-fair-boats"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When the Southern Pacific gave up its own trains on Shattuck Avenue in July 1941, the F took their place.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-07-25-closed-2",
+                            "western-railroader-news/1941-07-buses-to-supplant-h-and-g"
+                        ],
+                        "reasoning": "The Interurban Electric Railway ran the Southern Pacific's electric trains. The magazine was printed before the day."
+                    }
+                },
+                {
+                    "text": "From August 6, 1941 it ran on the Southern Pacific's former track as far as Hopkins Street,",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-08-f-line-to-hopkins-station",
+                            "western-railroader-1956/1941-08-06-key-f-line-to-hopkins-street",
+                            "wikipedia/f-line-to-hopkins-street-1941",
+                            "tundria-1932/1941-08-06-f-to-northbrae"
+                        ],
+                        "reasoning": "The magazine of the time has the month, and its day is lost in the OCR. The 6th is from the three later sources."
+                    }
+                },
+                {
+                    "text": "and from December 6, 1942 on through the Northbrae tunnel to Solano Avenue and The Alameda.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/northbrae-tunnel-key-system-1942",
+                            "western-railroader-news/1943-01-f-trains-through-the-northbrae-tunnel",
+                            "gadsdon-flickr/f-line-end-at-the-alameda-1958"
+                        ],
+                        "reasoning": "The day is from Wikipedia alone. The magazine of January and February 1943 has the trains through the tunnel by then, and gives no day."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Sources give the last day of the trains as April 20, 1958.",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed", "gadsdon-flickr/last-bridge-unit-1958-04-20"]
+                    }
+                },
+                {
+                    "text": "No report of the time has been read."
+                }
+            ]
         ]
     },
     "routings": [

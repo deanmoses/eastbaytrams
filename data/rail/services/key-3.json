@@ -60,7 +60,23 @@
         "slug": "3-grove-and-west-8th",
         "title": "Grove and West 8th",
         "photo": "streetcars-at-the-flatiron-corner-of-broadway-oakland",
-        "caveat": "The north end, beyond Hearst Avenue, is not drawn. A route list of December 1932 puts it on Arch Street, and a map of 1916 shows the track on Spruce Street, the next street over. That end may already have closed by then."
+        "caveat": [
+            {
+                "text": "The north end, beyond Hearst Avenue, is not drawn. A route list of December 1932 puts it on Arch Street,",
+                "basis": {
+                    "claims": ["tundria-1932/route-3"]
+                }
+            },
+            {
+                "text": "and a map of 1916 shows the track on Spruce Street, the next street over.",
+                "basis": {
+                    "claims": ["terminal-railways-1916/spruce-st"]
+                }
+            },
+            {
+                "text": "That end may already have closed by then."
+            }
+        ]
     },
     "routings": [
         {

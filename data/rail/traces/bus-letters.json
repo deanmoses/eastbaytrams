@@ -10,18 +10,59 @@
         "claims": [
             "wikipedia/key-system-letters-for-its-transbay-routes",
             "wikipedia/bus-letters-inherited-from-the-key-system",
-            "california-highways-1963/f-bus-through-the-tunnel"
+            "california-highways-1963/f-bus-through-the-tunnel",
+            "wikipedia/no-letters-until-the-bridge-railway",
+            "wikipedia/1958-04-20-closed",
+            "california-highways-1963/northbrae-tunnel-donated-1958",
+            "ac-transit/lines-e-f-and-g-transbay"
         ],
-        "reasoning": "A name in every town, filed under Berkeley, where the F runs. That an E, an F and a G run today is from AC Transit's timetable feed, valid from 9 August 2026, as maps/buses/overlaps.json holds it: it has no C, B or H among the routes it matched, and Wikipedia's H \"to this day\" was not found there, so the page names only the three. The F is the Key Route's Berkeley line and the E its Claremont line, as the services' records name them. The numbers some local buses keep rest on one undated source and are left out."
+        "reasoning": "A name in every town, filed under Berkeley, where the F runs. That an E, an F and a G run today is from AC Transit's timetable feed, valid from 9 August 2026, as maps/buses/overlaps.json holds it: it has no C, B or H among the routes it matched, and Wikipedia's H \"to this day\" was not found there, so the page names only the three. The F is the Key Route's Berkeley line and the E its Claremont line, as the services' records name them. The numbers some local buses keep rest on one undated source and are left out.",
+        "against": ["tundria-1932/letters-adopted-in-november-1934"]
     },
     "page": {
         "slug": "bus-letters",
         "title": "Why is the bus to San Francisco called the F?",
         "summary": "The letter was the train’s. The Key System gave its trains across the bay their letters, and the buses that took their place kept them.",
         "text": [
-            "The Key System lettered its lines when its trains began to cross the Bay Bridge. The trains stopped in 1958, and buses took over the same routes under the same letters.",
-            "By 1963 the F bus was running through the Northbrae Tunnel, where the F train had run.",
-            "AC Transit still runs an E, an F and a G across the bay."
+            [
+                {
+                    "text": "The Key System lettered its lines when its trains began to cross the Bay Bridge.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/key-system-letters-for-its-transbay-routes",
+                            "wikipedia/no-letters-until-the-bridge-railway"
+                        ],
+                        "against": ["tundria-1932/letters-adopted-in-november-1934"],
+                        "reasoning": "Wikipedia gives Harre Demoro’s book The Key Route, pages 189 to 190, for it, and the book was not read. A list of the routes on the web has the letters adopted in November 1934 and names no source. No source of the time was found for either, and the book is followed."
+                    }
+                },
+                {
+                    "text": "The trains stopped in 1958, and buses took over the same routes under the same letters.",
+                    "basis": {
+                        "claims": [
+                            "california-highways-1963/northbrae-tunnel-donated-1958",
+                            "wikipedia/1958-04-20-closed",
+                            "wikipedia/bus-letters-inherited-from-the-key-system"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "By 1963 the F bus was running through the Northbrae Tunnel, where the F train had run.",
+                    "basis": {
+                        "claims": ["california-highways-1963/f-bus-through-the-tunnel"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "AC Transit still runs an E, an F and a G across the bay.",
+                    "basis": {
+                        "claims": ["ac-transit/lines-e-f-and-g-transbay"]
+                    }
+                }
+            ]
         ]
     }
 }

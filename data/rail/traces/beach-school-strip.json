@@ -16,7 +16,17 @@
         "title": "What is the strip of land beside Beach School?",
         "summary": "The tram’s own way up the hill. Route 11 left the street past Lake Avenue and climbed on a strip of its own to reach Oakland Avenue.",
         "text": [
-            "A photograph of 1944 shows a tram on it, with the school behind. A railway historians’ site found the strip “still intact” in 2017. What is on it now was not found."
+            [
+                {
+                    "text": "A photograph of 1944 shows a tram on it, with the school behind. A railway historians’ site found the strip “still intact” in 2017.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/right-of-way-past-lake-avenue-still-intact"]
+                    }
+                },
+                {
+                    "text": "What is on it now was not found."
+                }
+            ]
         ]
     }
 }

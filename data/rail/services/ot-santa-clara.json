@@ -18,7 +18,36 @@
     "page": {
         "slug": "santa-clara-avenue",
         "title": "Santa Clara Avenue",
-        "caveat": "The bridge over the estuary between Oakland and Alameda is not drawn. Where the line began in downtown Oakland is not clear, and it is drawn from 8th Street. A map of 1911 shows it running further down Webster Street in Alameda and back to Santa Clara Avenue by another street. Webster Street is drawn as far as Central Avenue, from a state decision of 1915 that counts houses that far down as served by the line; the way back to Santa Clara Avenue is not drawn."
+        "caveat": [
+            {
+                "text": "The bridge over the estuary between Oakland and Alameda is not drawn.",
+                "basis": {
+                    "claims": [
+                        "gibbs-hill-1911/webster-street-across-the-harbor",
+                        "railroad-commission-volumes/1928-santa-clara-avenue-cars-on-the-webster-street-bridge"
+                    ]
+                }
+            },
+            {
+                "text": "Where the line began in downtown Oakland is not clear, and it is drawn from 8th Street.",
+                "basis": {
+                    "claims": ["gibbs-hill-1911/webster-st", "terminal-railways-1916/webster-st"],
+                    "reasoning": "The maps of 1911 and 1916 both show the line on Webster Street, and neither shows clearly where it began downtown."
+                }
+            },
+            {
+                "text": "A map of 1911 shows it running further down Webster Street in Alameda and back to Santa Clara Avenue by another street.",
+                "basis": {
+                    "claims": ["gibbs-hill-1911/webster-street-line-back-to-santa-clara-avenue"]
+                }
+            },
+            {
+                "text": "Webster Street is drawn as far as Central Avenue, from a state decision of 1915 that counts houses that far down as served by the line; the way back to Santa Clara Avenue is not drawn.",
+                "basis": {
+                    "claims": ["railroad-commission-volumes/1915-12-15-webster-street-line-in-alameda"]
+                }
+            }
+        ]
     },
     "stub": {
         "tracks": [

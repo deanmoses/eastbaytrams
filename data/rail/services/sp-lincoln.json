@@ -44,37 +44,73 @@
         "slug": "southern-pacific-lincoln-avenue",
         "title": "Lincoln Avenue",
         "history": [
-            "The line began as the San Francisco and Alameda Railroad, whose steam trains ran from its wharf to Park Street, and met its ferry to San Francisco.",
-            "That wharf was given up in 1873. From 1906 the trains of this line had a new way to the Southern Pacific’s Alameda Pier and its ferry.",
-            "The electric trains began on August 1, 1911, running round Alameda in a loop with those of Encinal Avenue.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
-            "The last trains were to leave Alameda at 12:27 and San Francisco at 1:20 on the morning of Saturday, January 18, 1941, with Key System buses taking over that morning."
-        ],
-        "sources": [
-            {
-                "title": "Wikipedia, “San Francisco and Alameda Railroad”",
-                "url": "https://en.wikipedia.org/wiki/San_Francisco_and_Alameda_Railroad"
-            },
-            {
-                "title": "Wikipedia, “Alameda Terminal”",
-                "url": "https://en.wikipedia.org/wiki/Alameda_Terminal"
-            },
-            {
-                "title": "Oakland Tribune, May 12, 1906",
-                "url": "https://archive.org/details/oakland-tribune-1906-05-12"
-            },
-            {
-                "title": "Alameda Museum Quarterly, December 2022",
-                "url": "https://alamedamuseum.org/wp-content/uploads/2024/09/AMQ_Dec2022_WEB.pdf"
-            },
-            {
-                "title": "Southern Pacific Bulletin, February 1939",
-                "url": "https://archive.org/details/cscrm_002127"
-            },
-            {
-                "title": "The Western Railroader, January 1941",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-01_4_2"
-            }
+            [
+                {
+                    "text": "The line began as the San Francisco and Alameda Railroad, whose steam trains ran from its wharf to Park Street, and met its ferry to San Francisco.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/lincoln-avenue-line-originally-a-steam-line",
+                            "wikipedia/san-francisco-and-alameda-wharf-to-park-street",
+                            "wikipedia/1864-opened"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "That wharf was given up in 1873.",
+                    "basis": {
+                        "claims": ["wikipedia/1873-san-francisco-and-alameda-pier-abandoned"]
+                    }
+                },
+                {
+                    "text": "From 1906 the trains of this line had a new way to the Southern Pacific’s Alameda Pier and its ferry.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1906-alameda-trains-to-the-newer-alameda-pier",
+                            "oakland-tribune/1906-05-12-broad-gauge-line-by-the-cutoff-to-the-alameda-mole",
+                            "alameda-post/south-pacific-coast-narrow-gauge-on-encinal-and-central"
+                        ],
+                        "reasoning": "Wikipedia has some Alameda trains start to use the newer Alameda Pier in 1906. The Oakland Tribune of May 12, 1906 has a broad gauge line to the Alameda mole by a cutoff just opened, and does not name the avenue. The narrow gauge line was the one on Encinal Avenue, by the Alameda Post, which leaves this one for the broad gauge.",
+                        "inferred": true
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The electric trains began on August 1, 1911, running round Alameda in a loop with those of Encinal Avenue.",
+                    "basis": {
+                        "claims": [
+                            "alameda-museum-quarterly-2022/1911-08-01-loop-service",
+                            "wikipedia/encinal-trains-became-lincoln-trains"
+                        ],
+                        "reasoning": "The quarterly has the loop service begin that day with trains on Lincoln and Encinal avenues, and tells of the electric trains alone. It does not say outright that no electric train ran on Lincoln Avenue before. No other day for it was found.",
+                        "inferred": true
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
+                    "basis": {
+                        "claims": [
+                            "sp-bulletin/1939-01-15-last-boat-to-the-alameda-pier",
+                            "western-railroader-news/1939-01-15-bridge-service-opened"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The last trains were to leave Alameda at 12:27 and San Francisco at 1:20 on the morning of Saturday, January 18, 1941, with Key System buses taking over that morning.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-01-18-closed",
+                            "western-railroader-news/1941-01-18-key-system-express-buses"
+                        ]
+                    }
+                }
+            ]
         ]
     },
     "routings": [

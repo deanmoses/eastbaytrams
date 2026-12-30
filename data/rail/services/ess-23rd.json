@@ -18,7 +18,29 @@
     "page": {
         "slug": "richmond-23rd-street",
         "title": "Richmond 23rd Street",
-        "caveat": "A map of 1911 shows this line running north to the town of San Pablo along a road it calls Road No. 14, taken here to be 23rd Street. Where it ended is not known, so the north end is not drawn."
+        "caveat": [
+            {
+                "text": "A map of 1911 shows this line running north to the town of San Pablo along a road it calls Road No. 14, taken here to be 23rd Street.",
+                "basis": {
+                    "claims": [
+                        "gibbs-hill-1911/line-north-to-san-pablo",
+                        "gibbs-hill-1911/line-to-san-pablo-lettered-road-14",
+                        "el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue"
+                    ],
+                    "reasoning": "The map letters ROAD and 14 along the line, with a large letter of the name RICHMOND between them, and that is read as Road No. 14. A chronology of 2012 has the line to San Pablo run north from Macdonald Avenue on 23rd Street, so the road is taken for that street.",
+                    "inferred": true
+                }
+            },
+            {
+                "text": "A local history society's chronology of 2012 has it turn east on Market Avenue and end at Church Lane.",
+                "basis": {
+                    "claims": ["el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue"]
+                }
+            },
+            {
+                "text": "The north end is not drawn."
+            }
+        ]
     },
     "stub": {
         "tracks": [

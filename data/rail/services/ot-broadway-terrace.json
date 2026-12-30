@@ -18,7 +18,33 @@
     "page": {
         "slug": "broadway-terrace",
         "title": "Broadway Terrace",
-        "caveat": "A map of 1916 marks the end of the track well up Broadway Terrace, but not clearly where. It is drawn to Clarewood Drive, on a best reading. A state decision of 1915 describes a shuttle here, the Rockridge line, on streets it calls Grand Street and McAdam Street, and which of today's streets those are is not known."
+        "caveat": [
+            {
+                "text": "A map of 1916 marks the end of the track well up Broadway Terrace, just past a street it letters McAdam Street.",
+                "basis": {
+                    "claims": ["terminal-railways-1916/broadway-terrace-end-of-track-past-mcadam-street"]
+                }
+            },
+            {
+                "text": "It is drawn to Clarewood Drive, on a best reading."
+            },
+            {
+                "text": "A state decision of 1915 describes a shuttle here, the Rockridge line, on streets it calls Grand Street and McAdam Street.",
+                "basis": {
+                    "claims": ["railroad-commission-volumes/1915-12-08-rockridge-shuttle-on-grand-street"]
+                }
+            },
+            {
+                "text": "A map of 1911 letters this line Grand Avenue,",
+                "basis": {
+                    "claims": ["gibbs-hill-1911/broadway-ter-unnamed"],
+                    "reasoning": "The map has no Broadway Terrace. The line it letters Grand Ave leaves Broadway near College Avenue and climbs to the north-east, where Broadway Terrace lies."
+                }
+            },
+            {
+                "text": "and today's name for McAdam Street is not known."
+            }
+        ]
     },
     "stub": {
         "tracks": [

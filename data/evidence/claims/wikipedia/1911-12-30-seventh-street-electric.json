@@ -2,7 +2,8 @@
     "id": "wikipedia/1911-12-30-seventh-street-electric",
     "source": "wikipedia",
     "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines",
-    "statement": "The article gives 30 December 1911 as the first day of electric trains on the Seventh Street line.",
-    "medium": "not opened",
-    "context": "Reported by a note of the old network data, on the Seventh Street line's electric trains. The session that wrote this claim did not open the source."
+    "quote": "Electric service began on December 30, 1911.",
+    "medium": "web page",
+    "accessed": "2026-12-30",
+    "context": "Of the Oakland, 7th Street, Dutton Avenue Line. The article cites the Oakland Tribune of December 31, 1911, \"Seventh St. is Center of Fete\", which reports the celebration of the night before and not a first day."
 }

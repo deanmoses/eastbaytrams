@@ -8,27 +8,30 @@
         "first": {
             "date": "1892-05-07",
             "what": "The Oakland, San Leandro and Haywards Electric Railway opened.",
-            "source": {
-                "title": "Hayward Area Historical Society, History of the Electric Railway",
-                "url": "https://www.haywardareahistory.org/history-of-the-electric-railway"
+            "basis": {
+                "claims": ["hayward-area-historical-society/1892-05-07-opened", "hanson-1958/1892-05-07-opened"]
             }
         },
         "last": {
             "date": "1935-03-10",
             "what": "The last car left Hayward.",
-            "source": {
-                "title": "Hayward Area Historical Society, History of the Electric Railway",
-                "url": "https://www.haywardareahistory.org/history-of-the-electric-railway"
+            "basis": {
+                "claims": [
+                    "hayward-area-historical-society/1935-03-10-last-car-left-hayward",
+                    "hanson-1958/1935-03-10-last-car-to-leave-hayward",
+                    "hanson-1958/1935-01-10-closed"
+                ]
             }
         },
         "history": [
-            "With its branch to San Lorenzo the line of 1892 was 20 miles long. The Hayward Area Historical Society says that made it the longest electric railroad in the country at the time."
-        ],
-        "sources": [
-            {
-                "title": "Hayward Area Historical Society, History of the Electric Railway",
-                "url": "https://www.haywardareahistory.org/history-of-the-electric-railway"
-            }
+            [
+                {
+                    "text": "With its branch to San Lorenzo the line of 1892 was 20 miles long. The Hayward Area Historical Society says that made it the longest electric railroad in the country at the time.",
+                    "basis": {
+                        "claims": ["hayward-area-historical-society/20-miles-with-the-san-lorenzo-line"]
+                    }
+                }
+            ]
         ]
     }
 }

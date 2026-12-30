@@ -41,6 +41,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** the 1932 list calls it Arlington and runs it to Hayward. A history of 1958 has it cut back to 96th Avenue on 11 October 1932 as the Elmhurst line. The history is followed.
 - **Looked:** the 1932 list; Hanson's history of 1958. The Railroad Commission's decisions were searched and nothing on the route's name was found.
 - **Would settle it:** Sappers; a Tribune notice of October 1932.
+- **On 30 December 2026:** the claim `data/evidence/claims/tundria-1932/route-8.json` says in its statement that the list names the route Elmhurst. The list's own word is Arlington, which `data/evidence/claims/tundria-1932/route-8-named-arlington.json` holds from the saved page. The older claim's statement was left as it was written and should be put right.
 
 ### Was the Key Route's Piedmont line on 40th Street or 41st Street east of Broadway?
 
@@ -79,6 +80,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** the 1916 map letters track on both streets, side by side for about three blocks between Rose and Cedar streets. Rose Street is drawn, as a guess. A franchise of April 1900 gives the route as "Oxford to Rose, Rose, Arch, Cedar, back to Oxford", and Hanson has a loop "Cedar–Spruce–Rose–Oxford".
 - **Looked:** the 1916 scan, twice.
 - **Would settle it:** a sharper copy of the 1916 map; a Sanborn fire insurance map of north Berkeley.
+- **A new doubt, 30 December 2026:** `ot-shattuck-north` may be the same line read twice. North of University Avenue the 1911 map draws, beside the Euclid Avenue line, only one red line, which runs north from the west side of the university grounds and ends in a narrow loop. `ot-shattuck-north` takes it for Shattuck Avenue from University Avenue to Rose Street, and `ot-spruce` takes the same loop for Oxford, Rose and Spruce streets. The Southern Pacific's line, lettered S.P.R.R., is the one the map draws on Shattuck Avenue there, and the 1932 list has no tram on Shattuck Avenue north of University Avenue. Looked: the 1911 scan enlarged five and fourteen times. Would settle it: the 1916 map read along Shattuck Avenue north of University Avenue.
 
 ### Where did the track on Ashby Avenue jog near College Avenue, and how did it reach the Claremont Hotel?
 
@@ -130,6 +132,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **A new doubt:** the data and the 1932 list run route 1 along San Pablo Avenue between Potrero Avenue and Macdonald Avenue. The Commission suspended that stretch from 1916 to at least 1931 and the company asked to lift its rails. Either the track was relaid or route 1 went by Potrero Avenue, Carlson Boulevard and 23rd Street.
 - **Would settle it:** Hanson's book of 1961; a Richmond street map of the 1910s that shows car lines; Richmond's ordinances 286 and 287 of 21 January 1913, which name the streets of a franchise; a source for 14th Street's renaming.
 - **Drawn on 27 December 2026:** the Ohio Street line's link to Macdonald Avenue by 6th Street, on `ess-ohio`, and the Commission's words as evidence on the Pullman, Grand Canyon, Sixth Street, Macdonald Avenue and San Pablo Avenue lines. The doubt on San Pablo Avenue is in the notes and caveats of `key-1` and `ess-san-pablo`, and no run was changed for it. Standard Avenue is not drawn. No closing was entered for the Grand Canyon line: the words of the leave of 23 December 1927 are not in `missing-lines.md`.
+- **On 30 December 2026:** the 1911 map, enlarged ten times, letters ROAD and 14 along the green line north to San Pablo, with a letter of RICHMOND over what stands between; the line ends in a small grid of streets by San Pablo Station. The chronology ends the line at Church Lane, by Market Avenue. Neither end is placed on today's streets. The Commission's volumes 11 and 21 were read as the Internet Archive's OCR text: the stretch of San Pablo Avenue suspended in 1916 and for ten years more in 1921 ran from Richmond's south boundary, about 440 feet south of Macdonald Avenue, to Potrero Avenue, outside Richmond, in what became El Cerrito. The claims now hold the decisions' words.
 
 ### The west end of the Alameda lines
 
@@ -151,6 +154,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Bears on:** those routes.
 - **Known:** `line-dates.md` could not check them against a source of the time. Each route's `note` lists streets that were assumed.
 - **Would settle it:** Railroad Commission decisions that recite a route, as one of 1948 does for route 12; Sappers.
+- **Caveats that rest on the 1932 list alone,** 30 December 2026: the pages of `key-2`, `key-6`, `key-10`, `key-11`, `key-12`, `key-16` and `key-18` cite the list for an end or a stretch that is not drawn, and nothing else. The list names no sources, so there was nothing to follow it to. Searched for a second source: the claims in `data/evidence/claims/` for each route's end, which gave Hanson's history of 1958 for routes 1 and 8, a decision of 1933 for route 9, one of 1935 for route 7 and one of 1925 for the Chestnut Street route, and nothing for these seven.
 
 ### Which streets were Grand Street and McAdam Street, where the Rockridge line ran?
 
@@ -159,6 +163,8 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the Railroad Commission's decision 2962 of 8 December 1915, on 27 December 2026. `street-names.md` has neither old name. The same day, the San Francisco Call of 10 June 1920: McAdam Street was the main street of Highland Manor, a tract beside the Rockridge Properties. Today's name was not found.
 - **Would settle it:** an Oakland directory or street map of about 1915.
 - **In the data, 27 December 2026:** the doubt is in the note and caveat of `ot-broadway-terrace`, and its runs were not changed.
+- **Found on 30 December 2026,** on the 1916 map at full size: it letters Broadway Terrace along the line, with Prospect Drive, Edith St, Bellevue Ave and McAdam St as cross streets, and marks END OF TRACK just past McAdam St and Bellevue Ave: `data/evidence/claims/terminal-railways-1916/broadway-terrace-end-of-track-past-mcadam-street.json`. The 1911 map letters the same line Grand Ave. Decision 2962, read as the Internet Archive's OCR text of volume 8, uses both "Grand street" and "Broadway terrace". So Grand Street is taken for Broadway Terrace, inferred, and the shuttle's end at McAdam Street is where the 1916 map ends the track. The caveat of `ot-broadway-terrace` says so.
+- **Still open:** today's names for McAdam Street, Edith Street and Bellevue Avenue, which would say whether Clarewood Drive is the right place to stop the track. `street-names.md` was not searched again for them.
 
 ### Where did the Southern Pacific's trams run in Alameda, and between its two Oakland stations?
 
@@ -229,6 +235,7 @@ Many questions below end at the same few sources, none of which a session can re
     - **The name Westbrae.** From 1934, by the East Bay Hills Project after Sappers; but the Railroad Commission used it by 1928.
     - **25 or 26 July 1941.** The Western Railroader has the last day on the 25th; Wikipedia has buses from the 26th, which agrees.
 - **Open, on the letters:** November 1934 by tundria, 1934 by the East Bay Hills Project, 1939 by Wikipedia after Demoro. No source of the time was found.
+    - **Looked on 30 December 2026,** for the page of the trace `bus-letters`, which follows Wikipedia: the saved texts, with `scripts/search_sources.py` for "letter", "lettered" and "designation" beside "Key System". Nothing of the time. The same page says the buses of 1958 kept the trains' letters, on Wikipedia's articles alone, which give no source for it: the claim from California Highways of 1963 has the buses and the F, and not that the letters were kept.
 - **Would settle it:** Sappers and Demoro, or the Tribune of July 1911 to 1927 for 12th Street.
 
 ### The electric trains' way to the piers and over the Bay Bridge
@@ -295,6 +302,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Bears on:** `sp-shattuck`, and the tracks `sp-adeline-st`, `sp-stanford-ave`, `sp-henry-st`, `sp-rose-st`, `sp-sutter-st` and `sp-solano-ave`.
 - **Known:** `sp-shattuck-ave` holds steam trains from 16 August 1876, between Adeline Street and University Avenue, and electric ones from 23 December 1911. The other six tracks hold the electric trains alone, so the line's page says the electric trains replaced steam on Shattuck Avenue and opened new everywhere else. The first writing of the data said steam for the whole line, on no source. The track through the Northbrae tunnel was new in 1911, so north of it steam is unlikely; Adeline Street and Stanford Avenue, on the way from the main line, are the doubt.
 - **Looked:** the claims the records hold, on 28 December 2026. None says steam ran on any of the six.
+- **Looked on 30 December 2026:** the Berkeley Architectural Heritage Association's essay on Ashby Station has the right of way of 1876 as "for a steam train spur line" from the main line "up what is now Stanford Avenue and Adeline Street", in `data/evidence/claims/berkeley-architectural-heritage/1876-stanford-and-shattuck-bought-the-right-of-way.json`. The trace `adeline-street` cites it; the tracks were not changed.
 - **Would settle it:** an account of the Berkeley Branch Railroad of 1876 that names its way from the main line to Shattuck Avenue.
 
 ### When did route 27, the cemetery line, close?
@@ -344,10 +352,26 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** notes of the old network data gave a second day or year and did not say whose it is, so no claim holds these:
     - Horse cars on Piedmont Avenue: the data has 1876, from History of Piedmont, and the note "1879 by other sources". chicagorailfan's table is one of them.
     - Cable cars on Oakland Avenue: the data has 1 August 1890, and the note "17 or 20 August 1890 by other sources".
+        - **Found on 30 December 2026:** the other sources are on History of Piedmont's page on the cable company, <https://www.historyofpiedmont.com/piedmontcable>. It quotes the book by Sappers for 1 August to Piedmont and 20 August to downtown Oakland, and Pacific Service Magazine of 1912 for 17 August: `history-of-piedmont/1890-08-01-cable-line-opened-to-piedmont`, `history-of-piedmont/1890-08-17-oakland-avenue-cable-line`. The page of Piedmont cites them.
     - The last trams of routes 7, 10, 11 and 12: the data has 20 June 1948, announced as the first day of buses, and the note "Other sources give 1, 26 and 27 June". History of Piedmont and chicagorailfan give some of these, and claims hold what the old notes report of them. A photograph's caption gives 26 June for Euclid Avenue; the note does not say whose photograph.
+        - **Found on 30 December 2026:** History of Piedmont's page on the Key System was read, and the two claims of it that held only the old notes' report now hold its words: 1 June for line 10 and 26 June for line 11, each the last entry of the page's list for the line. The page also quotes the book by Sappers: "the conversion occurred on June 27, 1948", of lines 10, 11 and 12 together, `history-of-piedmont/1948-06-27-lines-10-11-and-12-converted`. The 1 June for line 10 stands alone against that and against the announcement of 20 June.
     - The last trains of the Key System: the data has 20 April 1958, from Wikipedia, and the note "19 April 1958 by some sources". No source of the time was seen. A collector's caption, `gadsdon-flickr/last-bridge-unit-1958-04-20`, has the last train on the A line on the 20th.
 - **Looked:** nowhere new. `line-dates-evidence.md` has a row for each source's day, and "Where these sources disagree" there sets them side by side.
 - **Would settle it:** the newspapers of the days themselves.
+
+### Days of the Key Route's trains that rest on Wikipedia alone, or on pages written from the same books
+
+- **Bears on:** the pages of `key-claremont`, `key-berkeley`, `key-22nd`, `key-piedmont`, `key-sacramento`, and the pier's last trains on every Key train's page.
+- **Known:** each of these is cited to a page of today that credits Demoro, _The Key Route_ (1985), which was not read:
+    - **The Claremont line:** a shuttle on 55th Street from 1 August 1906, down Claremont Avenue to College Avenue in September 1907, to the hotel's land that December, through trains from 10 May 1910, and the last train on 19 April 1958. All from Wikipedia's "E (AC Transit)" alone: `wikipedia/e-line-a-shuttle-at-first` and the three claims beside it.
+    - **The last trains to the Key Route Pier, 29 October 1939:** Wikipedia's "Key System Mole" alone. The Western Railroader of March 1939 has the X trains running to the fair's boats, `western-railroader-news/1939-03-x-line-to-the-fair-boats`, and no later issue read tells of their end.
+    - **The F through the Northbrae tunnel, 6 December 1942:** the day is Wikipedia's alone. The Western Railroader of January and February 1943 has the trains through the tunnel by then, with no day: `western-railroader-news/1943-01-f-trains-through-the-northbrae-tunnel`.
+    - **The F on the Southern Pacific's track to Hopkins Street, 6 August 1941:** The Western Railroader of August and September 1941 has it, and the OCR lost the day. The 6th is from The Western Railroader of May 1956, Wikipedia and tundria.
+    - **The 22nd Street line to Wesley Avenue on 19 July 1919 and to Underhills Road on 8 November 1920:** the East Bay Hills Project and Wikipedia, both after Demoro.
+    - **The H on the Southern Pacific's California Street track:** March 1933 and "after 1933" by two Wikipedia articles, "by 1934" by the East Bay Hills Project.
+- **Settled on the way:** the Key Route Inn opened on the afternoon of 7 May 1907, by the Oakland Tribune of 8 May 1907: `oakland-tribune/1907-05-08-key-route-inn-opened`. The East Bay Hills Project has 6 May and LocalWiki March 1907. The Tribune's report says nothing of the trains, so that the Inn was the 22nd Street line's end rests on the two pages of today.
+- **Looked:** on 30 December 2026, the kept texts with `scripts/search_sources.py`: The Western Railroader of 1939 to 1943 for the pier, the fair, the tunnel and Hopkins; the Oakland Tribune of 6 to 8 May 1907, fetched that day and kept. `line-dates-evidence.md` has the Tribune of 1 and 2 August 1906, 10 and 11 May 1910 and 19 and 20 July 1919 searched with nothing found.
+- **Would settle it:** Demoro; the scan of The Western Railroader of August and September 1941 read by eye for the day; the Berkeley Gazette of December 1942.
 
 ### Closings and openings not found
 
@@ -387,6 +411,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Bears on:** `ess-san-pablo-ave`, `ess-macdonald-ave`, `ess-6th-st-richmond`, `ess-barrett-ave`, `ess-8th-st-richmond`.
 - **Known:** for the line by Macdonald and San Pablo avenues the El Cerrito chronology has October 1905 and Wikipedia 29 April 1905. An advertisement for Bay View Park, near Stege, in the Oakland Tribune has "cars will soon be in operation" up to 8 May 1905 and "cars are running" from 9 May. That fits a start in the spring, though it does not say how far south the cars went. The data has the year alone. For Sixth Street the data has January 1905, from the chronology, but the Tribune of 14 April 1905 speaks of the "electric car line which will extend out Sixth street".
 - **Looked:** the Tribune of 28 April to 16 May 1905 and the other issues of 1905 in the cache, as OCR text, on 28 December 2026. The issue of 7 May could not be fetched.
+- **Found on 30 December 2026,** in the Oakland Tribune of 29 April 1905, as the OCR text kept in `reference/research-sources/`: an item headed "Better Service" has the East Shore and Suburban run a car every 40 minutes between the Southern Pacific station in Richmond and the Alameda County line "Commencing April 27", and an article has riders from Oakland change at University Avenue to "car which runs from University avenue to the county line and connects with the car for Richmond". `data/evidence/claims/oakland-tribune/1905-04-27-service-to-the-alameda-county-line.json`, `data/evidence/claims/oakland-tribune/1905-04-29-car-from-university-avenue-to-the-county-line.json`. The pages of El Cerrito and Albany cite them. The tracks named above and the company's page still hold the year alone, and were not changed. The Berkeley Gazette of 2 May 1905 that Wikipedia cites for 29 April is a clipping at newspapers.com, which refused to be read that day. The October of the chronology is still not explained.
 - **Would settle it:** the newspaper of 1905 that Wikipedia cites; a Richmond paper of 1905.
 
 ### Dates the Oakland Tribune on the Internet Archive does not answer
@@ -412,6 +437,46 @@ Many questions below end at the same few sources, none of which a session can re
     - The Tribune of 27 July 1912 has the Seventh Street line's extension from Melrose begun and trains to 55th Avenue. When track reached Dutton Avenue is still not found.
 - **Would settle it:** Sappers and Demoro; the Tribune of the days themselves.
 
+### What some traces' pages say on thin ground
+
+- **Bears on:** the traces `macdonald-avenue-subway`, `rose-walk`, `lincoln-avenue`, `past-perfect-mural`, `stege-junction` and `streetcars-in-el-cerrito-paver`.
+- **Known,** from the day the pages' copy was given its claims, 30 December 2026:
+    - **The railroad over Macdonald Avenue.** The page says it has been rebuilt since the 1920s. That rests on Wikipedia's article on Richmond station alone: the station building was pulled down for BART, whose line came in on the Southern Pacific's alignment and opened on 29 January 1973. No source says outright that the bridge over the avenue was rebuilt. The article cites a newspaper and a book, neither seen. The Railroad Commission's decision 7106 of 1920, on the subway's "reconstruction", is kept as rough OCR and has no claim.
+    - **Rose Walk's stair.** The Berkeley Path Wanderers' piece of 2025 has a "double stairway in pink stucco", and the page follows it. The research had "pink concrete" with no source. The same piece has the city list the walk as a landmark in 1975; the Berkeley Historical Plaque Project's page, read through a tool that returns extracts, has "designated in 1991".
+    - **Lincoln Avenue's width.** The only source found is the Oakland Tribune of 31 December 1911, which calls it the widest avenue in Alameda. Nothing of today was found, and nothing that says the railroad made it wide: the student's paper at Davis only lists "the width of Lincoln Avenue" among places where rails lay.
+    - **Who paid for "Past Perfect".** Richmond Confidential has the arts commission as having "had the murals painted", and the city's page, read through a tool that returns extracts, as having commissioned it. Neither says who paid. Whether the painter restored it after 2023 was not found.
+    - **Nothing left of Stege Junction** is what the research found by not finding anything. No source says it.
+    - **The paver after the street works of 2026** has not been seen by anyone. Streetsblog's piece does not say which blocks the works reached.
+- **Looked for:** the saved texts, with `scripts/search_sources.py`, for "Lincoln Avenue" with wide, widest or width; "Rose Walk" with pink; trestle with wooden; Stege with town. One web search for Rose Walk's pink concrete, which found only the stucco.
+- **Would settle it:** a newspaper of 1968 to 1973 on BART's bridge over Macdonald Avenue, or the book Wikipedia cites; the plaque at Rose Walk and the city's landmark list; a visit to each spot.
+
+### What the towns' pages say on one source
+
+- **Bears on:** the pages of the towns in `data/rail/towns/`.
+- **Known:** each of these is cited, and rests on a single page of today or on Wikipedia:
+    - **Alameda's horse cars of 1875:** one row of chicagorailfan's table, `chicagorailfan/1928-10-30-closed`. The Alameda Post says the electric line of 1893 was bought as a horse car line and gives it no year.
+    - **Oakland's 50,000 house lots by 1912:** KQED after Mitchell Schwarzer's _Hella Town_ (2021), which was not seen.
+    - **The Hayward line as the longest electric railroad in the country:** the Hayward Area Historical Society alone, and the page says so.
+    - **San Leandro's last tram in 1936:** Hanson alone, with no day. `line-dates-evidence.md` has a Commission decision of 18 January 1937 on the track from 105th Avenue to Dutton Avenue, seen only as a search engine's summary, which may mean cars still ran into San Leandro until 1937.
+    - **That the Shipyard Railway carried workers:** the first sentence of Wikipedia's "Shipyard Railway", which cites nothing there, and further down Rice and Echeverria, _The Key System_ (2007), page 85, not seen. The Western Railway Museum's page for car 561 has the railway, its ends and its months, and does not say whom it carried.
+    - **That the East Shore and Suburban ran in El Cerrito, in so many words:** the first sentence of Wikipedia's article. The chronology has its line on San Pablo Avenue to the county line, which is in El Cerrito today.
+    - **Idora Park's years:** Oakland LocalWiki, whose page has "1903 – 1929" at its head and "closed in 1928 and was torn down in 1929" further down. The page of Oakland says it opened in 1903 and was torn down in 1929.
+- **Looked:** on 30 December 2026, each page named, read that day; the kept texts with `scripts/search_sources.py` for the Hayward line's end, the county line in 1905 and the Piedmont cable company.
+- **Would settle it:** Schwarzer; Rice and Echeverria; the Commission's decision 29473 of 18 January 1937; a newspaper of 1936 or 1937 on East 14th Street.
+
+### What the Key System's and the Southern Pacific's pages say on Wikipedia alone
+
+- **Bears on:** the pages of `key-system` and `southern-pacific` in `data/rail/companies/`.
+- **Known:** each of these is cited, and rests on Wikipedia, in a copy saved on 27 December 2026:
+    - **That the horse car line of 1869 came to Oakland Traction:** the article "Key System" lists the Oakland Railroad Company among six street railroads merged in 1898, after Walker, _Key System Album_ (1978), page 7. The journalism school's page has the horse car of 1869 on Telegraph Avenue and Broadway and names no company.
+    - **The Key System's names:** incorporated in 1902, the Terminal Railway from 1912 and the Key System from 1938 are Wikipedia's, the first two after Demoro, pages 40 to 41, the last with no source. Transit Times of September 1960 has the first name and the Key System Transit Company of 1923, with no month.
+    - **The colors:** dark green and cream, then orange, for the trams, after Sappers with no page; orange and silver for the trains, and National City Lines' yellow and green, with no source. KQED's report of 2026 also calls the trains orange and silver. No source read says the silver was the top of the car.
+    - **The steam railroads' first years:** Seventh Street in September 1862, Lincoln Avenue in 1864, the Berkeley Branch on August 16, 1876. The El Cerrito chronology has September 2, 1863 for Seventh Street. For Encinal Avenue the page's June 1, 1878 is the day in the information box of "Alameda Mole", and "South Pacific Coast Railroad" has that railroad's Alameda terminal open on March 20, 1878. No source read gives a first day for trains on Encinal Avenue itself.
+    - **The 18th Street line's end in March 1933:** "Terminated after March 31, 1933", after the Oakland Post Enquirer of March 25, 1933, not seen. The East Bay Hills Project has March 26 for the California Street and Ellsworth Street lines and says nothing of 18th Street.
+    - **The Southern Pacific's trams from 1912, to 1926 or 1930:** three sentences of "East Bay Electric Lines", two of them marked as needing a citation. The Western Railroader of May 1956 has the twelve streetcars built in 1912 and 1913 and sold to the Key System in August 1930. The newspapers read have the crosstown trams begin on August 1, 1913 and the services over the Harrison Street bridge end on December 26, 1923, which `sp-webster` holds.
+- **Looked:** on 30 December 2026. The first Key Route train of October 26, 1903: the Oakland Tribune of October 23 to 27, 1903 as OCR text, which has the announcement of the 23rd and no report of the day found; Wikipedia cites the Berkeley Gazette of October 28, 1903 on newspapers.com, which refused the request. The steam years: Wikipedia cites the Southern Pacific's "Historical Outline" of 1933, page 30, at `digital.library.umsl.edu`, which answered with a check for robots, and a search of the Internet Archive by its title found no copy. The California Digital Newspaper Collection answered with a check for robots that day. The kept texts were searched with `scripts/search_sources.py` for the names, the colors, "silver" and the trams.
+- **Would settle it:** Demoro, Walker and Sappers; the "Historical Outline"; the Oakland Tribune or the Oakland Post Enquirer of late March 1933; a newspaper of 1926 and of August 1930 on the Southern Pacific's streetcars.
+
 ### Claims no record cites yet
 
 - **Bears on:** eleven claims in `data/evidence/claims/` that support or dispute no fact a record holds. Each is something to read when the thing it tells of is taken up. `site/check-data.ts` refuses a claim that no record cites and no file here names, so a claim leaves this list when a record cites it.
@@ -428,6 +493,18 @@ Many questions below end at the same few sources, none of which a session can re
     - `data/evidence/claims/tundria-1932/shattuck-ave.json`: the track on Shattuck Avenue cites the list's route 4 for it.
     - `data/evidence/claims/railroad-commission-volumes/kala-bagai-way-unnamed.json`: the two tracks on Kala Bagai Way cite the claims that hold decision 15634's words.
 - **Would settle it:** for each, the work on the line or day it names. The two street claims can go once nothing is to be learned from them: their sources have claims with words.
+
+### What the traces' pages said that no source read says
+
+- **Bears on:** the traces `alameda-stations`, `emeryville-tunnel`, `california-and-rose-crossing`, `16th-street-station-platforms` and `encinal-avenue-median`.
+- **Known, from 30 December 2026, when each page's words were tied to claims:**
+    - **Alameda's stations.** The page said each of the seven was a stop of the steam trains before the red trains. No source read says it of each: the Alameda Post has Grand Station on the steam railroad of 1864, and the museum's quarterly the yard at High Street. The words were cut. The seven names are from the museum's catalog entry for a series of articles of 1993, which was not read.
+    - **The Emeryville subway.** The page had it being built in 1909, from Wikipedia's caption of a photograph. The Oakland Tribune of 12 and 14 January 1903 has the railway building it then, and the page now says so. What was being built in 1909, the underpass again or the main line over it, was not found. The page also had the trains drop into a cutting, which no source read says, and the words were cut.
+    - **California and Rose streets.** The page had one line pass under the other. The East Bay Hills Project has the Southern Pacific's line in a cut under Rose Street and the two lines crossing "on level ground just south of Ada St.", and the page now says the cut. The trace's own reasoning still says which passed under which was not checked.
+    - **16th Street station.** The Architect and Engineer of February 1917 says the station served "elevated electric train service for Oakland, Alameda and Berkeley", which is a source of the time for what the raised platforms were for. The trace is still marked hearsay.
+    - **Encinal Avenue.** That the median is two blocks long and that the avenue has none elsewhere is this research's reading of a map, with no source.
+- **Looked:** the saved texts under `web/traces/`, and for the subway and the crossing `scripts/search_sources.py` for "subway" and "Rose street" beside "Southern Pacific" and "Key Route".
+- **Would settle it:** Woody Minor's articles of 1993 at the Alameda Museum for the stations; the Electric Railway Journal, volume 34, of 1909, for the photograph of the subway; a walk along Encinal Avenue.
 
 ## Settled
 
@@ -471,3 +548,15 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Bore on:** `key-14`, the tracks `ot-25th-ave` and `ot-26th-ave`.
 - **Settled on 29 December 2026:** by the block of East 24th Street between them, now the track `ot-e-24th-st`. Hanson's history of March 1959 has the line of 1896 go "E. 21st, 25th Avenue, E. 24th, 26th Avenue, E. 27th". The 1932 list does not name the street, so that the route still crossed there in 1932 is inferred. The 1911 map draws a step in the line about there.
+
+### Facts on the Southern Pacific train lines' pages that rest on Wikipedia alone
+
+- **Bears on:** the pages of `sp-18th`, `sp-california`, `sp-ellsworth`, `sp-dutton`, `sp-seventh`, `sp-lincoln`, `sp-encinal`, `sp-shattuck` and `sp-ninth`.
+- **Known:** each of these is cited to a Wikipedia article whose own source was not read, or which names none:
+    - **The agreement of March 1933 to end lines that doubled each other:** `wikipedia/1933-03-agreement-to-abandon-duplicating-lines`, in a sentence with no source. For the three lines' end the article cites the Oakland Post Enquirer of 25 March 1933. The East Bay Hills Project has a proposal of the Railroad Commission of 1918 carried out by early 1933 for the Ellsworth Street and California Street lines, `east-bay-hills-project/1933-ellsworth-line-eliminated-for-the-key-system`, and says nothing of the 18th Street line, so that the 18th Street line closed under the agreement is inferred.
+    - **The connecting train beyond Havenscourt, and every train through to Dutton Avenue from February 1924:** `wikipedia/suburban-connection-train-to-dutton-avenue` and `wikipedia/1924-02-all-trains-to-dutton-avenue`, the second citing Ford, _Red Trains in the East Bay_ (1977), page 329.
+    - **The steam lines before the electric trains:** the San Francisco and Alameda Railroad's wharf and its line to Park Street, the wharf given up in 1873, and trains to the Alameda Pier from 1906; the San Francisco and Oakland Railroad's wharf at Oakland Point and its first trains of September 1862; the Berkeley Branch from Shellmound, carried on to Vine Street in 1878; the Alameda mole built by the South Pacific Coast. For 1906 the Oakland Tribune of 12 May 1906 has a broad gauge line to the Alameda mole by a new cutoff, and does not name the avenue: `oakland-tribune/1906-05-12-broad-gauge-line-by-the-cutoff-to-the-alameda-mole`.
+    - **The Key System's trams on 7th Street "from Broadway to Pine Street":** `wikipedia/seventh-and-ninth-street-tracks-used-in-the-war`, citing Sappers, _Key System Streetcars_ (2007). The Western Railroader of October 1943 and of May 1956 have the trams on 7th Street, the second "west of Broadway", and neither names Pine Street.
+    - **First days Wikipedia gives and the pages do not follow:** 3 January 1912 for the Ellsworth Street and California Street lines, citing the Berkeley Gazette of 4 January 1912, and 29 June 1911 for Webster Street, citing the Oakland Tribune of that day. Neither paper was read.
+- **Looked:** the saved texts, with `scripts/search_sources.py`. The East Bay Hills Project's pages on the Ellsworth Street line, on Lowell Street, and on the Ninth Street line. The Oakland Tribune on the Internet Archive for 12 May 1906, 1 June, 19, 23 and 31 December 1911, 4 January and 27 July 1912. The clippings Wikipedia links to are at newspapers.com, which refuses a script, as the California Digital Newspaper Collection does.
+- **Would settle it:** Ford's book, the Berkeley Gazette of 4 January 1912 and the Oakland Post Enquirer of 25 March 1933.

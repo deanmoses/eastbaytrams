@@ -18,7 +18,16 @@
     "page": {
         "slug": "north-shattuck",
         "title": "North Shattuck",
-        "caveat": "A map of 1911 shows a loop at the north end of this line, which is not drawn."
+        "caveat": [
+            {
+                "text": "A map of 1911 shows a loop at the north end of this line, which is not drawn.",
+                "basis": {
+                    "claims": ["gibbs-hill-1911/shattuck-ave-unnamed", "gibbs-hill-1911/rose-st-unnamed"],
+                    "reasoning": "The map draws one red line north from the west side of the university grounds, ending in a narrow loop, and names none of its streets. This line is that one read as Shattuck Avenue. The Spruce Street line is drawn from the same loop, read as Oxford, Rose and Spruce streets, and which reading is right is not settled.",
+                    "inferred": true
+                }
+            }
+        ]
     },
     "stub": {
         "tracks": [

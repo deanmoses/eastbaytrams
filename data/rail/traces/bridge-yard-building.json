@@ -9,7 +9,10 @@
     "basis": {
         "claims": [
             "haer-ca-164/bridge-yard-shop-of-1938",
-            "east-bay-regional-park-district/bridge-yard-building-was-the-trains-shop"
+            "east-bay-regional-park-district/bridge-yard-building-was-the-trains-shop",
+            "sp-bulletin/1939-01-15-interurban-electric-train",
+            "sp-bulletin/1941-interurban-electric-railway-company",
+            "western-railroader-news/1939-01-15-bridge-service-opened"
         ],
         "reasoning": "No service is named: it served every train that crossed the bridge, and the records have no one service for that. The point is as the research gives it."
     },
@@ -18,8 +21,34 @@
         "title": "What was the Bridge Yard building at the foot of the Bay Bridge?",
         "summary": "The shop, built in 1938, where the electric trains that crossed the bridge were kept and mended.",
         "text": [
-            "It was built for the Southern Pacific’s electric trains, which began crossing the Bay Bridge in 1939. The federal record of the building calls it “a rare surviving element” of that railway.",
-            "The state restored it, and since 2017 it has been the hall of the shoreline park. The park stands where the Key System’s trains ran out over the water on a trestle from 1903 to 1958."
+            [
+                {
+                    "text": "It was built for the Southern Pacific’s electric trains, which began crossing the Bay Bridge in 1939.",
+                    "basis": {
+                        "claims": [
+                            "haer-ca-164/bridge-yard-shop-of-1938",
+                            "sp-bulletin/1941-interurban-electric-railway-company",
+                            "sp-bulletin/1939-01-15-interurban-electric-train",
+                            "western-railroader-news/1939-01-15-bridge-service-opened"
+                        ],
+                        "reasoning": "The federal record names the building for the Interurban Electric Railway, which the Southern Pacific’s own magazine lists among the companies it controlled. The first train over the bridge, on January 15, 1939, was one of that railway’s."
+                    }
+                },
+                {
+                    "text": "The federal record of the building calls it “a rare surviving element” of that railway.",
+                    "basis": {
+                        "claims": ["haer-ca-164/bridge-yard-shop-of-1938"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The state restored it, and since 2017 it has been the hall of the shoreline park. The park stands where the Key System’s trains ran out over the water on a trestle from 1903 to 1958.",
+                    "basis": {
+                        "claims": ["east-bay-regional-park-district/bridge-yard-building-was-the-trains-shop"]
+                    }
+                }
+            ]
         ]
     }
 }

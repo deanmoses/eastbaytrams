@@ -2,7 +2,8 @@
     "id": "wikipedia/1911-06-29-webster-street-electric",
     "source": "wikipedia",
     "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines",
-    "statement": "The article has the train by Webster Street to the Alameda pier electric from 29 June 1911.",
-    "medium": "not opened",
-    "context": "Reported by a note of the old network data, on the Webster Street line's train. docs/research/line-dates-evidence.md has it in the row \"Oakland via Alameda pier (Webster St.), electrified, 29 June 1911\", with none of the source's words. The session that wrote this claim did not open the source. That row has the article citing the Oakland Tribune of 29 June 1911."
+    "quote": "Electric service along Webster began on June 29, 1911.",
+    "medium": "web page",
+    "accessed": "2026-12-30",
+    "context": "Of the Oakland via Alameda Pier Line, from the station at 14th and Franklin streets by Webster Street to the Alameda pier. The article cites the Oakland Tribune of June 29, 1911, page 13, which was not read."
 }

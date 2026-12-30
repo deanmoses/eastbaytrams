@@ -18,7 +18,21 @@
     "page": {
         "slug": "spruce-street",
         "title": "Spruce Street",
-        "caveat": "A map of 1916 shows the track on Oxford Street and on Spruce Street, but not clearly which cross street joined them. It is drawn on Rose Street, on a best reading."
+        "caveat": [
+            {
+                "text": "A map of 1916 shows the track on Oxford Street and on Spruce Street, but not clearly which cross street joined them.",
+                "basis": {
+                    "claims": ["terminal-railways-1916/oxford-st", "terminal-railways-1916/spruce-st"]
+                }
+            },
+            {
+                "text": "It is drawn on Rose Street, on a best reading.",
+                "basis": {
+                    "claims": ["hanson-1959-03/oxford-and-spruce-loop"],
+                    "reasoning": "A history of 1959 has the loop of 1900 go by Cedar, Spruce, Rose and Oxford streets."
+                }
+            }
+        ]
     },
     "stub": {
         "tracks": [

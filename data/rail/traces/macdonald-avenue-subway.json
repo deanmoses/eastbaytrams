@@ -14,7 +14,11 @@
             "el-cerrito-chronology/1908-05-10-macdonald-avenue-subway-in-service",
             "el-cerrito-chronology/1923-05-subway-double-tracked-and-a-lane-for-cars",
             "sfmemory/streetcar-48-entering-the-subway",
-            "wikipedia/richmond-station-lowered-macdonald-avenue"
+            "wikipedia/richmond-station-lowered-macdonald-avenue",
+            "el-cerrito-chronology/1905-opened",
+            "el-cerrito-chronology/1904-07-07-from-the-refinery-to-the-depot",
+            "el-cerrito-chronology/1906-01-subway-planned-so-trams-avoid-the-crossing",
+            "wikipedia/richmond-station-rebuilt-for-bart"
         ],
         "reasoning": "The point was read from a map by the research, not from a source. The Railroad Commission's decision of 1920 on the rebuilding was not quoted: its scan's text is rough. Wikipedia's article on the railway has April 1909 for the underpass, and the chronology's day is followed, which the photograph of about 1908 supports."
     },
@@ -23,9 +27,73 @@
         "title": "Why does Macdonald Avenue dip under the railroad?",
         "summary": "The underpass was dug for the trams. It opened on May 10, 1908, so that riders no longer had to get off and walk across the main line.",
         "text": [
-            "From 1905 the trams ran on Macdonald Avenue on both sides of the Southern Pacific’s tracks. A city law forbade a loaded tram to cross them. So, a local history says, “passengers must walk across the SP tracks from one streetcar to another.”",
-            "The contract for an underpass, which was called the subway, was signed on September 1, 1907. Trams ran through it from May 10, 1908. A lane for cars was finished in it only in May 1923.",
-            "How much of the work of 1908 is left is not known. The underpass was rebuilt in the 1920s, and the railroad above it has been rebuilt since. The dip is the trams’."
+            [
+                {
+                    "text": "From 1905 the trams ran on Macdonald Avenue on both sides of the Southern Pacific’s tracks. A city law forbade a loaded tram to cross them. So, a local history says, “passengers must walk across the SP tracks from one streetcar to another.”",
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1905-riders-walk-across-the-southern-pacific",
+                            "el-cerrito-chronology/1905-opened",
+                            "el-cerrito-chronology/1904-07-07-from-the-refinery-to-the-depot"
+                        ],
+                        "reasoning": "The line of 1904 ended at the Southern Pacific's depot at 18th Street and Macdonald Avenue, and the extension of October 1905 ran east on the avenue from the depot. That the trams were on the avenue on both sides of the tracks is read from the two.",
+                        "inferred": true
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The contract for an underpass, which was called the subway, was signed on September 1, 1907.",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1907-09-01-subway-contract-signed"]
+                    }
+                },
+                {
+                    "text": "Trams ran through it from May 10, 1908.",
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1908-05-10-macdonald-avenue-subway-in-service",
+                            "sfmemory/streetcar-48-entering-the-subway"
+                        ]
+                    }
+                },
+                {
+                    "text": "A lane for cars was finished in it only in May 1923.",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1923-05-subway-double-tracked-and-a-lane-for-cars"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "How much of the work of 1908 is left is not known."
+                },
+                {
+                    "text": "The underpass was rebuilt in the 1920s,",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1923-05-subway-double-tracked-and-a-lane-for-cars"],
+                        "reasoning": "The chronology has the subway double-tracked on May 1, 1923 and a lane for cars finished in it two weeks later. The page calls that a rebuilding.",
+                        "inferred": true
+                    }
+                },
+                {
+                    "text": "and the railroad above it has been rebuilt since.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/richmond-station-rebuilt-for-bart",
+                            "wikipedia/richmond-station-lowered-macdonald-avenue"
+                        ],
+                        "reasoning": "BART's tracks were laid along the Southern Pacific's line into the station, which opened in 1973, and the line crosses the avenue on a bridge at the station's end. No source says outright that the bridge over the avenue was rebuilt.",
+                        "inferred": true
+                    }
+                },
+                {
+                    "text": "The dip is the trams’.",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1906-01-subway-planned-so-trams-avoid-the-crossing"]
+                    }
+                }
+            ]
         ]
     }
 }

@@ -2,7 +2,9 @@
     "id": "sp-bulletin/1941-07-26-service-discontinued",
     "source": "sp-bulletin",
     "url": "https://archive.org/details/cscrm_002164",
-    "statement": "The company's magazine of March 1942 gives 26 July 1941 for the end of service on the Shattuck Avenue and Ninth Street lines.",
-    "medium": "not opened",
-    "context": "Reported by a note of the old network data, on the closing of the Shattuck Avenue and Ninth Street lines. docs/research/line-dates-evidence.md has it in the row \"Berkeley, Shattuck Ave. and Ninth St., closed, 26 July 1941\", with none of the source's words. The session that wrote this claim did not open the source. That row gives the magazine's words in part: \"discontinuance of service ... on July 26, 1941\"."
+    "issued": "1942-03",
+    "quote": "With discontinuance of service between San Francisco and Albany, Emeryville, and Berkeley on July 26, 1941, Interurban Electric completed abandonment of all of its operations under authority of Federal and State regulatory bodies.",
+    "medium": "OCR text",
+    "accessed": "2026-12-30",
+    "context": "From the Southern Pacific's annual report for 1941, printed in the Bulletin. The sentence follows the one on the Interurban Electric Railway Company's deficit for 1941. It does not name the Shattuck Avenue and Ninth Street lines, which were the lines to Berkeley, Emeryville and Albany still running."
 }

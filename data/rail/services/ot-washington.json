@@ -19,7 +19,18 @@
         "slug": "washington-street",
         "title": "Washington Street",
         "photo": "washington-street-oakland-with-two-streetcars",
-        "caveat": "A map of 1911 shows this line beside Broadway, but not clearly where it began and ended. It is drawn from 14th Street to 2nd Street, on a best reading."
+        "caveat": [
+            {
+                "text": "A map of 1911 shows this line beside Broadway, but not clearly where it began and ended.",
+                "basis": {
+                    "claims": ["gibbs-hill-1911/washington-st"],
+                    "reasoning": "The map letters Washington Street on a red line beside Broadway in downtown Oakland. Its ends cannot be told apart from the other lines there at the map's scale."
+                }
+            },
+            {
+                "text": "It is drawn from 14th Street to 2nd Street, on a best reading."
+            }
+        ]
     },
     "stub": {
         "tracks": [

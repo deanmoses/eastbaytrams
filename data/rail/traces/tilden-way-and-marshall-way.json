@@ -10,7 +10,8 @@
     "basis": {
         "claims": [
             "alameda-museum-quarterly-2022/right-of-way-that-became-tilden-way",
-            "alameda-post/1864-train-veered-on-marshall-way"
+            "alameda-post/1864-train-veered-on-marshall-way",
+            "alameda-museum-quarterly-2022/lincoln-avenue-line-by-marshall-way"
         ],
         "reasoning": "The point is where Tilden Way meets Park Street and Lincoln Avenue, as the research gives it. The quarterly has the turn at Fifth Street to the northeast: on the ground it is to the northwest, so the page gives no direction."
     },
@@ -19,8 +20,35 @@
         "title": "Why do Tilden Way and Marshall Way cut across the grid?",
         "summary": "Both are the railroad’s own strips of land: the trains’ way onto Lincoln Avenue at one end and off it at the other.",
         "text": [
-            "Marshall Way is one block long. The first railroad of 1864 swung along it from Pacific Avenue onto what is now Lincoln Avenue, and the red electric trains took the same turn.",
-            "At the avenue’s other end, the trains left by the strip that became Tilden Way."
+            [
+                {
+                    "text": "Marshall Way is one block long.",
+                    "basis": {
+                        "claims": ["alameda-museum-quarterly-2022/lincoln-avenue-line-by-marshall-way"],
+                        "reasoning": "The quarterly has the trains on it from Fifth Street to Fourth Street, which is one block."
+                    }
+                },
+                {
+                    "text": "The first railroad of 1864 swung along it from Pacific Avenue onto what is now Lincoln Avenue,",
+                    "basis": {
+                        "claims": ["alameda-post/1864-train-veered-on-marshall-way"]
+                    }
+                },
+                {
+                    "text": "and the red electric trains took the same turn.",
+                    "basis": {
+                        "claims": ["alameda-museum-quarterly-2022/lincoln-avenue-line-by-marshall-way"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "At the avenue’s other end, the trains left by the strip that became Tilden Way.",
+                    "basis": {
+                        "claims": ["alameda-museum-quarterly-2022/right-of-way-that-became-tilden-way"]
+                    }
+                }
+            ]
         ]
     }
 }

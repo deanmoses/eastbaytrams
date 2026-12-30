@@ -50,59 +50,109 @@
         "slug": "key-route-sacramento-street",
         "title": "Sacramento Street",
         "history": [
-            "The line ran by Lowell Street, Sacramento Street and Hopkins Street to Sutter Street, in Northbrae. A branch left Sacramento Street for Albany: the Westbrae shuttle, later the G.",
-            "The Southern Pacific’s California Street line closed in March 1933, and the trains moved onto its north end: from about Ada Street up Monterey Avenue to Colusa Avenue. Wikipedia has the move in March 1933 in one article and after 1933 in another. The East Bay Hills Project has it made by 1934.",
-            "When the transbay lines were given letters, this one became the H. Sources give 1934 or 1939 for that.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended. Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
-            "The Western Railroader of July 1941 announced that the H and the G would be given up together, to free cars for the F line’s extension to University Avenue, and that buses would take their place."
+            [
+                {
+                    "text": "The line ran by Lowell Street, Sacramento Street and Hopkins Street to Sutter Street, in Northbrae.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/lowell-street-from-adeline",
+                            "oakland-tribune/1911-11-15-branch-to-albany",
+                            "east-bay-hills-project/northbrae-line-the-alameda-to-sutter"
+                        ]
+                    }
+                },
+                {
+                    "text": "A branch left Sacramento Street for Albany: the Westbrae shuttle, later the G.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-11-15-branch-to-albany",
+                            "east-bay-hills-project/westbrae-train-at-university-avenue",
+                            "western-railroader-news/1941-07-25-closed"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The Southern Pacific’s California Street line closed in March 1933, and the trains moved onto its north end: from about Ada Street up Monterey Avenue to Colusa Avenue.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/1933-03-26-california-street",
+                            "wikipedia/1933-03-closed",
+                            "wikipedia/h-line-on-the-california-street-line-1933",
+                            "east-bay-hills-project/h-line-end-moved-to-colusa-and-monterey-by-1934"
+                        ]
+                    }
+                },
+                {
+                    "text": "Wikipedia has the move in March 1933 in one article and after 1933 in another.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/h-line-on-the-california-street-line-1933",
+                            "wikipedia/originally-the-sacramento-street-line"
+                        ]
+                    }
+                },
+                {
+                    "text": "The East Bay Hills Project has it made by 1934.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/h-line-end-moved-to-colusa-and-monterey-by-1934"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When the transbay lines were given letters, this one became the H. Sources give 1934 or 1939 for that.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-07-25-closed",
+                            "tundria-1932/letters-adopted-in-november-1934",
+                            "wikipedia/no-letters-until-the-bridge-railway"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1939-01-15-bridge-service-opened",
+                            "sp-bulletin/1939-01-15-ferries-out-of-commuter-service"
+                        ]
+                    }
+                },
+                {
+                    "text": "Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/key-route-pier-last-trains",
+                            "western-railroader-news/1939-03-x-line-to-the-fair-boats"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The Western Railroader of July 1941 announced that the H and the G would be given up together, to free cars for the F line’s extension to University Avenue, and that buses would take their place.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-07-25-closed",
+                            "western-railroader-news/1941-07-buses-to-supplant-h-and-g"
+                        ]
+                    }
+                }
+            ]
         ],
-        "sources": [
+        "caveat": [
             {
-                "title": "East Bay Hills Project, “Constructing the Key Route to Northbrae and Westbrae”",
-                "url": "https://eastbayhillsproject.org/gallery/constructing-the-key-route-to-northbrae-and-westbrae/"
-            },
-            {
-                "title": "East Bay Hills Project, “Unsustainability 1920-1933, George Russell’s Flight and Tracks Through the Weeds”",
-                "url": "https://eastbayhillsproject.org/gallery/unsustainability-1920-1933-george-russells-flight-and-tracks-through-the-weeds/"
-            },
-            {
-                "title": "Oakland Tribune, January 4, 1912",
-                "url": "https://archive.org/details/oakland-tribune-1912-01-04"
-            },
-            {
-                "title": "Wikipedia, “East Bay Electric Lines”",
-                "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
-            },
-            {
-                "title": "tundria.com, “San Francisco 1932”",
-                "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml"
-            },
-            {
-                "title": "East Bay Hills Project, “Lowell St., Golden Gate Tower, and the Market St. Solution, Part 1, 1911-1941”",
-                "url": "https://eastbayhillsproject.org/gallery/lowell-st-golden-gate-tower-and-the-market-street-solution-1911-1941"
-            },
-            {
-                "title": "Wikipedia, “Key System”",
-                "url": "https://en.wikipedia.org/wiki/Key_System"
-            },
-            {
-                "title": "The Western Railroader, March 1939",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1939-03_2_5"
-            },
-            {
-                "title": "Southern Pacific Bulletin, February 1939",
-                "url": "https://archive.org/details/cscrm_002127"
-            },
-            {
-                "title": "The Western Railroader, July 1941",
-                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8"
-            },
-            {
-                "title": "Wikipedia, “Key System Mole”",
-                "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
+                "text": "Between Sacramento Street and Hopkins Street the line is placed from a map of 1927, so it may be some 25 meters out.",
+                "basis": {
+                    "claims": ["bridge-report-1927/hopkins-st-from-sacramento-street"],
+                    "reasoning": "The line was on its own ground there, and the map is the one source read that draws its way through the blocks."
+                }
             }
-        ],
-        "caveat": "Between Sacramento Street and Hopkins Street the line is placed from a map of 1927, so it may be some 25 meters out."
+        ]
     },
     "routings": [
         {

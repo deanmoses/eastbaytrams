@@ -8,32 +8,56 @@
         "first": {
             "date": "1875",
             "what": "Horse cars began running on Santa Clara Avenue, by the one source found. Electric trams followed on May 7, 1893.",
-            "source": {
-                "title": "chicagorailfan.com, Oakland Transit Routes",
-                "url": "https://chicagorailfan.com/bcoakrte.html"
+            "basis": {
+                "claims": [
+                    "chicagorailfan/1928-10-30-closed",
+                    "hanson-1959-03/1893-05-07-opened",
+                    "alameda-post/1893-05-06-electric-streetcar-line-began"
+                ],
+                "reasoning": "The table's row for Santa Clara Avenue has 1875 in its column for horse cars. Hanson, writing of the Alameda, Oakland and Piedmont Electric Railway, has a trial trip on May 6, 1893 and the opening on the day after. The Alameda Post has the line begin running on May 6."
             }
         },
         "last": {
             "date": "1933-05-02",
             "what": "The Park Street bridge was closed to heavy vehicles, and the trams across it to Alameda stopped.",
-            "source": {
-                "title": "California Railroad Commission, decision 26059 of June 12, 1933",
-                "url": "https://web.archive.org/web/2id_/https://files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/Decisions_D25901_to_D40599/D26059_19330612_A18915.pdf"
+            "basis": {
+                "claims": [
+                    "railroad-commission/1933-05-02-closed",
+                    "railroad-commission/1933-06-12-no-9-line-discontinued"
+                ]
             }
         },
         "history": [
-            "On May 6, 1893 the Alameda, Oakland and Piedmont Electric Railway began running an electric tram line between Oakland and Alameda. It ran on Park Street, Santa Clara Avenue and Webster Street.",
-            "From 1911 the Southern Pacific's red electric trains ran on Encinal, Central and Lincoln avenues and Fernside Boulevard."
-        ],
-        "sources": [
-            {
-                "title": "Alameda Post, Electric Streetcars Once Served Alameda",
-                "url": "https://alamedapost.com/history/electric-streetcars-once-served-alameda/"
-            },
-            {
-                "title": "Alameda Post, Follow the Big Reds Through Alameda",
-                "url": "https://alamedapost.com/history/follow-the-big-reds-through-alameda/"
-            }
+            [
+                {
+                    "text": "On May 6, 1893 the Alameda, Oakland and Piedmont Electric Railway began running an electric tram line between Oakland and Alameda.",
+                    "basis": {
+                        "claims": [
+                            "alameda-post/1893-05-06-electric-streetcar-line-began",
+                            "hanson-1959-03/1893-05-07-opened"
+                        ]
+                    }
+                },
+                {
+                    "text": "It ran on Park Street, Santa Clara Avenue and Webster Street.",
+                    "basis": {
+                        "claims": ["alameda-post/electric-line-by-park-street-santa-clara-avenue-and-webster-street"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From 1911 the Southern Pacific's red electric trains ran on Encinal, Central and Lincoln avenues and Fernside Boulevard.",
+                    "basis": {
+                        "claims": [
+                            "alameda-post/big-reds-began-running-in-alameda-in-1911",
+                            "alameda-post/encinal-avenue-line-to-the-pier",
+                            "alameda-post/lincoln-avenue-line-north-along-fernside-boulevard",
+                            "alameda-post/lincoln-avenue-line-to-the-pier"
+                        ]
+                    }
+                }
+            ]
         ]
     }
 }
