@@ -209,7 +209,7 @@
         },
         "dated": {
             "title": "Dated",
-            "description": "Something a page tells with its date: a town's first or last tram, or what happened to a company. It has a `basis` as any fact has. One still to be converted has a `source` in its place.",
+            "description": "Something a page tells with its date: a town's first or last tram, or what happened to a company. It has a `basis` as any fact has.",
             "type": "object",
             "properties": {
                 "date": {
@@ -233,25 +233,9 @@
                 },
                 "basis": {
                     "$ref": "#/$defs/basis"
-                },
-                "source": {
-                    "description": "A work named by its title and address, from before a page's copy named claims. Never add one: give a `basis`.",
-                    "type": "object",
-                    "properties": {
-                        "title": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "url": {
-                            "type": "string",
-                            "pattern": "^https?://"
-                        }
-                    },
-                    "required": ["title", "url"],
-                    "additionalProperties": false
                 }
             },
-            "required": ["date", "what"],
+            "required": ["date", "what", "basis"],
             "additionalProperties": false
         }
     }

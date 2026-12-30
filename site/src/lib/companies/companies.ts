@@ -232,10 +232,7 @@ export function companyPages(
             lit: { ids: [...ids], tracks: [...lit].toSorted() },
             frame,
             notes: book.notes,
-            works: worksOf(book, sources, read, [
-                ...events.flatMap((dated) => dated.source ?? []),
-                ...(content.sources ?? []),
-            ]),
+            works: worksOf(book, sources, read),
         };
     });
 }

@@ -105,18 +105,10 @@
                     "minLength": 1
                 },
                 "text": {
-                    "description": "The rest of the story, a paragraph to an entry. A passage's claims are among the trace's own. One still to be converted is a plain string.",
+                    "description": "The rest of the story, a paragraph to an entry. A passage's claims are among the trace's own.",
                     "type": "array",
                     "items": {
-                        "oneOf": [
-                            {
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            {
-                                "$ref": "common.schema.json#/$defs/paragraph"
-                            }
-                        ]
+                        "$ref": "common.schema.json#/$defs/paragraph"
                     },
                     "minItems": 1
                 },

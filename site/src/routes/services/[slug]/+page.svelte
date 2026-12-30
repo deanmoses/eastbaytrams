@@ -271,18 +271,10 @@ section with no data is left off.
         </section>
     {/if}
 
-    {#if service.notes.length > 0 || service.storySources.length > 0}
+    {#if service.notes.length > 0}
         <section>
             <h2>Sources</h2>
-            {#if service.notes.length > 0}<Notes notes={service.notes} />{/if}
-            {#if service.storySources.length > 0}
-                <p>Its story also rests on:</p>
-                <ul>
-                    {#each service.storySources as source (source.url)}
-                        <li><a href={source.url}>{source.title}</a></li>
-                    {/each}
-                </ul>
-            {/if}
+            <Notes notes={service.notes} />
         </section>
     {/if}
 </main>

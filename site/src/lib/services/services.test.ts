@@ -374,13 +374,6 @@ test('a tram and a train on one street name each other', () => {
     );
 });
 
-test('a source the story cites is not listed twice on a page', () => {
-    for (const candidate of pages) {
-        const noted = new Set(candidate.notes.map((note) => note.citation.url));
-        for (const source of candidate.storySources) assert.ok(!noted.has(source.url ?? ''), candidate.id);
-    }
-});
-
 test('the index lists every service of the records once, with a page or without', () => {
     const list = listOf(told, network, records, pages);
     assert.deepEqual(

@@ -235,10 +235,7 @@ on it comes from data, and a section with no data is left off.
         <section>
             <h2>Sources</h2>
             {#if company.notes.length > 0}<Notes notes={company.notes} />{/if}
-            <Works
-                works={company.works}
-                lead={company.notes.length > 0 ? 'Its lines were read from' : 'This page rests on'}
-            />
+            <Works works={company.works} lead="Its lines were read from" />
         </section>
     {/if}
 </main>

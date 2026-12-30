@@ -29,8 +29,6 @@
 --   select id, date, place, sure from photos where list_contains(tracks, 'ot-telegraph-ave') order by date
 -- Copy that names no claim, a page at a time:
 --   select kind, record, field, paragraph, passage, text from passages where len(claims) = 0 order by all
--- Pages whose story is still to be converted:
---   select distinct kind, record from passages where not is_cut
 -- Photographs no page can show, for want of a copy:
 --   select id, file from photos where not has_copy
 -- Photographs by the work they were printed in:
@@ -126,11 +124,11 @@ select
 from raw.companies;
 
 -- A `dated` of the schemas: something a page tells with its date. `when` is `by`, `after` or `about` where the date
--- is not outright. `source` and `url` are of one still to be converted, which has no basis.
+-- is not outright.
 create macro staging.dated(j) as {
     'date': j->>'$.date', 'when': j->>'$.when', 'label': j->>'$.label', 'what': j->>'$.what',
     'claims': coalesce(j->>'$.basis.claims[*]', []), 'against': coalesce(j->>'$.basis.against[*]', []),
-    'reasoning': j->>'$.basis.reasoning', 'source': j->>'$.source.title', 'url': j->>'$.source.url'
+    'reasoning': j->>'$.basis.reasoning'
 };
 
 -- A town with no page has only the first three. Its story is in staging.passages.
@@ -146,17 +144,8 @@ create view staging.company_dates as
 select company, unnest(staging.dated(d))
 from (select record->>'$.id' as company, unnest(record->'$.page.dates[*]') as d from raw.companies);
 
--- What the story of a page still to be converted rests on, as the page lists it.
-create view staging.page_sources as
-select kind, record, s->>'$.title' as title, s->>'$.url' as url
-from (
-    select 'town' as kind, record->>'$.id' as record, unnest(record->'$.page.sources[*]') as s from raw.towns
-    union all select 'company', record->>'$.id', unnest(record->'$.page.sources[*]') from raw.companies
-    union all select 'service', record->>'$.id', unnest(record->'$.page.sources[*]') from raw.services
-);
-
 -- The copy of the pages, a row to a passage: `field` is where in the record's `page` it is, and `paragraph` and
--- `passage` count from 1. A paragraph still to be converted is one passage with no claims, and is not `is_cut`.
+-- `passage` count from 1.
 create view staging.passages as
 with fields as (
     select 'service' as kind, record, 'history' as field, record->'$.page.history[*]' as paragraphs from raw.services
@@ -170,11 +159,9 @@ with fields as (
         generate_subscripts(paragraphs, 1) as paragraph
     from fields
 ), cut as (
-    select *, json_type(p) = 'ARRAY' as is_cut,
-        case when json_type(p) = 'ARRAY' then p->'$[*]' else [json_object('text', p)] end as passages
-    from paragraphs where p is not null
+    select *, p->'$[*]' as passages from paragraphs where p is not null
 )
-select kind, record, field, paragraph, generate_subscripts(passages, 1) as passage, is_cut,
+select kind, record, field, paragraph, generate_subscripts(passages, 1) as passage,
     unnest(passages)->>'$.text' as text,
     coalesce(unnest(passages)->>'$.basis.claims[*]', []) as claims,
     coalesce(unnest(passages)->>'$.basis.against[*]', []) as against,
@@ -339,7 +326,6 @@ create view photo_cars as from staging.photo_cars;
 create view street_names as from staging.street_names;
 create view towns as from staging.towns;
 create view company_dates as from staging.company_dates;
-create view page_sources as from staging.page_sources;
 create view passages as from staging.passages;
 create view tracks as from staging.tracks;
 -- `sources` counts the works a trace's claims come from: one is a single source's word. A trace whose `status` is

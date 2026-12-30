@@ -264,10 +264,7 @@ its sources. Everything on it comes from data, and a section with no data is lef
         <section>
             <h2>Sources</h2>
             {#if town.notes.length > 0}<Notes notes={town.notes} />{/if}
-            <Works
-                works={town.works}
-                lead={town.notes.length > 0 ? 'Its lines were read from' : 'This page rests on'}
-            />
+            <Works works={town.works} lead="Its lines were read from" />
         </section>
     {/if}
 </main>

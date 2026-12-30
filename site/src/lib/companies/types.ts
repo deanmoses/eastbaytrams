@@ -77,6 +77,6 @@ export interface CompanyPage {
     frame: Frame | undefined;
     /** Every note the page cites, in the order it first cites them: its story, its dates, then what is not certain. */
     notes: Note[];
-    /** The maps and lists its services were read from, and what a story still to be converted rests on. */
+    /** The maps and lists its services were read from. */
     works: Citation[];
 }

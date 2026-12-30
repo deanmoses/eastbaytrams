@@ -10,7 +10,7 @@ import type { FormerNames, Records } from '../rail/records.ts';
 import type { Claim, Dated, Told } from '../rail/told.ts';
 import { noteBook } from '../sources/notes.ts';
 import type { NoteBook } from '../sources/notes.ts';
-import { notedBy, paragraphOf, proseOf } from '../sources/prose.ts';
+import { paragraphOf, proseOf } from '../sources/prose.ts';
 import { formerNames, inWords, spelledOut } from '../words.ts';
 import type {
     BusNow,
@@ -395,7 +395,6 @@ export function servicePages(
             facts.ran.flatMap((one) => one.claims),
             record?.stub === undefined ? 'Who ran it' : 'Whose rails they were',
         );
-        const noted = notedBy(book, sources);
         return [
             {
                 id,
@@ -422,8 +421,6 @@ export function servicePages(
                 ...busesOf(id, overlaps),
                 frame,
                 notes: book.notes,
-                // A work the notes already cite is not listed again for the story.
-                storySources: content.sources.filter((source) => source.url === undefined || !noted.has(source.url)),
             },
         ];
     });

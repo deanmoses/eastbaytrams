@@ -34,17 +34,16 @@ test('a passage has the numbers of its notes, and words of our own have none', (
                 basis: { claims: ['a-paper/closed'], against: ['a-paper/later'], reasoning: 'One against one.' },
             },
         ],
-        'A paragraph still to be cut.',
     ]);
     assert.deepEqual(
         prose.map((paragraph) => paragraph.map((passage) => passage.marks.map((mark) => mark.n))),
-        [[[1], [], [2, 3]], [[]]],
+        [[[1], [], [2, 3]]],
     );
     assert.equal(wordsOf(prose[0] ?? []), 'It opened. The day it shut was not found. It closed.');
     assert.equal(notes.notes[2]?.otherwise, true);
 });
 
-test('a dated fact has its date in words and its notes, and an old one its source', () => {
+test('a dated fact has its date in words and its notes', () => {
     const notes = book();
     const cut = datedOf(notes, {
         date: '1904-07',
@@ -52,21 +51,14 @@ test('a dated fact has its date in words and its notes, and an old one its sourc
         what: 'It opened.',
         basis: { claims: ['a-paper/opened'] },
     });
-    assert.deepEqual([cut.when, cut.marks, cut.source], ['by July 1904', [{ n: 1, first: true }], undefined]);
-    const old = datedOf(notes, {
-        date: '1905',
-        what: 'It grew.',
-        source: { title: 'A book', url: 'https://example.org/b' },
-    });
-    assert.deepEqual([old.marks, old.source?.title], [[], 'A book']);
+    assert.deepEqual([cut.when, cut.marks], ['by July 1904', [{ n: 1, first: true }]]);
 });
 
 test('the works under the notes are each named once, and never one a note cites', () => {
     const notes = book();
     notes.cite(['a-paper/opened']);
-    const loose = { title: 'A book', url: 'https://example.org/b' };
     assert.deepEqual(
-        worksOf(notes, sources, ['a-paper', 'a-map'], [loose, loose]).map((work) => work.url),
-        ['https://example.org/b', 'https://example.org/a-map'],
+        worksOf(notes, sources, ['a-paper', 'a-map', 'a-map']).map((work) => work.url),
+        ['https://example.org/a-map'],
     );
 });

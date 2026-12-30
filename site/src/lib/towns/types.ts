@@ -85,6 +85,6 @@ export interface TownPage {
     frame: Frame | undefined;
     /** Every note the page cites, in the order it first cites them: its first and last tram, then its story. */
     notes: Note[];
-    /** The maps and lists its lines were read from, and what a story still to be converted rests on. */
+    /** The maps and lists its lines were read from. */
     works: Citation[];
 }

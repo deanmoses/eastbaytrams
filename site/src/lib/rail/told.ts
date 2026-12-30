@@ -38,12 +38,6 @@ export interface Dated {
     against: string[];
 }
 
-/** Something a page cites that is not among the map's sources. */
-export interface Cited {
-    title: string;
-    url?: string;
-}
-
 /** A name the service had at another time. */
 export interface OtherName {
     name: string;
@@ -60,12 +54,10 @@ interface PageWords {
     /** The photograph that leads the page, by its id in data/rail/photos/, picked by hand. */
     photo?: string;
     otherNames: OtherName[];
-    /** The service's story, a paragraph to an entry: its passages, or a plain string where it is still to be cut. */
-    history: (string | Paragraph)[];
-    /** What the story rests on. */
-    sources: Cited[];
+    /** The service's story, a paragraph to an entry. */
+    history: Paragraph[];
     /** What of the service is not held or not certain, in one to three plain sentences for a visitor. */
-    caveat?: string | Paragraph;
+    caveat?: Paragraph;
 }
 
 /** What a page takes of a service. */
@@ -451,7 +443,6 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                                   : [{ name, ...(from === undefined ? {} : { from: plain(from) }) }];
                           }),
                           history: page.history ?? [],
-                          sources: page.sources ?? [],
                           ...(page.caveat === undefined ? {} : { caveat: page.caveat }),
                       },
                   }),

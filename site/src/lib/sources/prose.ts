@@ -24,25 +24,21 @@ export interface DatedFact {
     label: string | undefined;
     what: string;
     marks: Mark[];
-    /** On one still to be converted: the work it names by title, which no note cites. */
-    source: { title: string; url: string } | undefined;
 }
 
 /** The marks of what rests on a basis: none where it has no claim. */
 const marksOf = (book: NoteBook, basis: Basis | undefined): Mark[] =>
     book.cite(basis?.claims ?? [], basis?.against ?? []);
 
-/** A paragraph of a record as a page shows it. One still to be converted is a single passage with no marks. */
-export const paragraphOf = (book: NoteBook, written: string | Paragraph): CitedPassage[] =>
-    typeof written === 'string'
-        ? [{ text: written, marks: [] }]
-        : written.map((passage) => ({ text: passage.text, marks: marksOf(book, passage.basis) }));
+/** A paragraph of a record as a page shows it. */
+export const paragraphOf = (book: NoteBook, written: Paragraph): CitedPassage[] =>
+    written.map((passage) => ({ text: passage.text, marks: marksOf(book, passage.basis) }));
 
 /** A paragraph's words alone, for a page's description. */
 export const wordsOf = (paragraph: CitedPassage[]): string => paragraph.map((passage) => passage.text).join(' ');
 
 /** The paragraphs of a record, in order: its notes are numbered as it is read. */
-export const proseOf = (book: NoteBook, written: (string | Paragraph)[] = []): CitedPassage[][] =>
+export const proseOf = (book: NoteBook, written: Paragraph[] = []): CitedPassage[][] =>
     written.map((paragraph) => paragraphOf(book, paragraph));
 
 /** A dated fact of a record as a page shows it. */
@@ -52,40 +48,23 @@ export const datedOf = (book: NoteBook, dated: Dated): DatedFact => ({
     label: dated.label,
     what: dated.what,
     marks: marksOf(book, dated.basis),
-    source: dated.source,
 });
 
 /** The addresses a page's notes send a reader to: the page each claim was read on, and its work's own. */
-export const notedBy = (book: NoteBook, sources: Sources): Set<string> =>
+const notedBy = (book: NoteBook, sources: Sources): Set<string> =>
     new Set([
         ...book.notes.map((note) => note.citation.url),
         ...[...book.cited].flatMap((claim) => sources.sources[claim.slice(0, claim.indexOf('/'))]?.url ?? []),
     ]);
 
 /**
- * The works a page names under its notes, each once: those a page still to be converted lists by title, then the
- * sources of `read`, by id, which are the maps and lists its lines were read from. One a note already cites is left
- * out.
+ * The works a page names under its notes, each once: the sources of `read`, by id, which are the maps and lists its
+ * lines were read from. One a note already cites is left out.
  */
-export function worksOf(
-    book: NoteBook,
-    sources: Sources,
-    read: Iterable<string>,
-    loose: { title: string; url: string }[] = [],
-): Citation[] {
+export function worksOf(book: NoteBook, sources: Sources, read: Iterable<string>): Citation[] {
     const noted = notedBy(book, sources);
     const ids = new Set(read);
-    const works: Citation[] = [
-        ...loose.map((work) => ({
-            author: undefined,
-            title: work.title,
-            piece: false,
-            publication: undefined,
-            issued: undefined,
-            url: work.url,
-        })),
-        ...Object.entries(sources.sources).flatMap(([id, source]) => (ids.has(id) ? [citationOf(source)] : [])),
-    ];
+    const works = Object.entries(sources.sources).flatMap(([id, source]) => (ids.has(id) ? [citationOf(source)] : []));
     return works.filter(
         (work, at) => !noted.has(work.url) && works.findIndex((other) => other.url === work.url) === at,
     );

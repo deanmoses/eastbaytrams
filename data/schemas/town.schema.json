@@ -37,27 +37,11 @@
                     "$ref": "common.schema.json#/$defs/dated"
                 },
                 "history": {
-                    "description": "The town's story, a paragraph to an entry. Left out where there is nothing sourced to say. One still to be converted is a plain string.",
+                    "description": "The town's story, a paragraph to an entry. Left out where there is nothing sourced to say.",
                     "type": "array",
                     "minItems": 1,
                     "items": {
-                        "oneOf": [
-                            {
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            {
-                                "$ref": "common.schema.json#/$defs/paragraph"
-                            }
-                        ]
-                    }
-                },
-                "sources": {
-                    "description": "What the story of a page still to be converted rests on, by title and address. Never add one: a passage names its claims.",
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                        "$ref": "#/$defs/cited"
+                        "$ref": "common.schema.json#/$defs/paragraph"
                     }
                 }
             },
@@ -66,24 +50,5 @@
         }
     },
     "required": ["id", "name", "type"],
-    "additionalProperties": false,
-    "$defs": {
-        "cited": {
-            "title": "Cited",
-            "description": "A work the page cites, as the page lists it.",
-            "type": "object",
-            "properties": {
-                "title": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "url": {
-                    "type": "string",
-                    "pattern": "^https?://"
-                }
-            },
-            "required": ["title", "url"],
-            "additionalProperties": false
-        }
-    }
+    "additionalProperties": false
 }

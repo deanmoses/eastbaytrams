@@ -206,10 +206,7 @@ export function townPages(
             lit: { towns: [name] },
             frame,
             notes: book.notes,
-            works: worksOf(book, sources, read, [
-                ...[first, last].flatMap((dated) => dated?.source ?? []),
-                ...(town.sources ?? []),
-            ]),
+            works: worksOf(book, sources, read),
         };
     });
 }

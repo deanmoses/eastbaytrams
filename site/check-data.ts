@@ -1,7 +1,7 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
 // when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
 // a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a track's id is made of its street and town, that nothing free as published before 1931 is dated later, that a printed photograph is no younger than its print, that a street's id is its name and town and a track lies in it, that a trace's town and services exist and that it has a page or a rejection as its status says, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that a date a page tells has a basis or its old source, that a trace's page cites only the trace's own claims, that no page's copy cites a claim whose source was not opened, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a track's id is made of its street and town, that nothing free as published before 1931 is dated later, that a printed photograph is no younger than its print, that a street's id is its name and town and a track lies in it, that a trace's town and services exist and that it has a page or a rejection as its status says, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that a trace's page cites only the trace's own claims, that no page's copy cites a claim whose source was not opened, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -466,21 +466,6 @@ for (const [id, trace] of traces) {
     const taken = traceSlugs.get(slug);
     if (taken !== undefined) problems.push(`trace ${id}: its page's slug is trace ${taken}'s too`);
     traceSlugs.set(slug, id);
-}
-// Something a page tells with its date has a basis, or the source of one still to be converted, and never both.
-for (const [kind, all, dated] of [
-    ['town', places, (page: Json): unknown[] => [page['first'], page['last']]],
-    ['company', companies, (page: Json): unknown[] => (Array.isArray(page['dates']) ? page['dates'] : [])],
-] as const) {
-    for (const [id, record] of all) {
-        for (const one of isRecord(record['page']) ? dated(record['page']) : []) {
-            if (isRecord(one) && (one['basis'] === undefined) === (one['source'] === undefined)) {
-                problems.push(
-                    `${kind} ${id}: its page's ${String(one['date'])} needs a basis, and no source beside it`,
-                );
-            }
-        }
-    }
 }
 // A trace's story says no more than the trace rests on: a passage's claims are among the trace's own.
 for (const [id, trace] of traces) {

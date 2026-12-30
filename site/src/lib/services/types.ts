@@ -3,7 +3,7 @@
 // writes the buses' file: nothing checks its type against it but the build and services.test.ts. The records under
 // data/rail/ and the built map file have schemas, and their types are made from those.
 import type { Frame } from '../map/types.ts';
-import type { Cited, OtherName } from '../rail/told.ts';
+import type { OtherName } from '../rail/told.ts';
 import type { Unsure } from '../rail/sure.ts';
 import type { Mark, Note } from '../sources/notes.ts';
 import type { CitedPassage } from '../sources/prose.ts';
@@ -185,6 +185,4 @@ export interface ServicePage {
      * certain, and last what its opening sentence says, which carries no numbers.
      */
     notes: Note[];
-    /** What its story rests on, apart from those. */
-    storySources: Cited[];
 }

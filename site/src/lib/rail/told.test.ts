@@ -55,7 +55,7 @@ const services: Service[] = [
             { name: 'K', when: { from: { date: 'about 1934-11' } }, basis },
         ],
         operators: [{ company: 'key-system', when: on, basis }],
-        page: { slug: '1-hill', title: 'Hill', caveat: 'The quarry end is not drawn.' },
+        page: { slug: '1-hill', title: 'Hill', caveat: [{ text: 'The quarry end is not drawn.' }] },
         routings: [
             {
                 when: on,
