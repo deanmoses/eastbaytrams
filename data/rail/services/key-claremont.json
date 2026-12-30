@@ -51,7 +51,7 @@
         "history": [
             "The line began as a shuttle on 55th Street, from the Berkeley line to Telegraph Avenue. In September 1907 it was carried on down Claremont Avenue to College Avenue, and that December to the grounds of the Claremont Hotel. Through trains to the ferry began on May 10, 1910.",
             "When the transbay lines were given letters, this one became the E. Sources give 1934 or 1939 for that.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended. Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
             "Sources give the last day of the Key System’s trains as April 20, 1958. Wikipedia’s article on this line has April 19. No report of the time has been read."
         ],
         "sources": [
@@ -74,6 +74,10 @@
             {
                 "title": "Wikipedia, “Key System”",
                 "url": "https://en.wikipedia.org/wiki/Key_System"
+            },
+            {
+                "title": "Wikipedia, “Key System Mole”",
+                "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
             }
         ]
     },
@@ -82,6 +86,33 @@
             "runs": [
                 {
                     "legs": [
+                        {
+                            "track": "key-key-route-pier",
+                            "between": ["the Key Route ferry slips", "Yerba Buena Ave"],
+                            "basis": {
+                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
+                            }
+                        },
+                        {
+                            "track": "key-yerba-buena-ave",
+                            "between": ["Key Route Pier", "Adeline St"],
+                            "basis": {
+                                "claims": [
+                                    "railroad-commission-volumes/yerba-buena-ave",
+                                    "gibbs-hill-1911/yerba-buena-ave-unnamed",
+                                    "usgs-oakland-west-1949/key-system-yards"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-adeline-st",
+                            "between": ["Yerba Buena Ave", "55th St"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
                         {
                             "track": "key-55th-st",
                             "between": ["Adeline St", "Telegraph Ave"],
@@ -106,7 +137,13 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["wikipedia/key-route-pier-last-trains"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
         }
     ]
 }

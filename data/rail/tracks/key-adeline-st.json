@@ -25,7 +25,6 @@
     "use": [
         {
             "power": "electric",
-            "between": ["40th St", "Shattuck Ave"],
             "when": {
                 "from": {
                     "date": "1903-10-26",
@@ -40,31 +39,6 @@
             }
         },
         {
-            "between": ["40th St", "Shattuck Ave"],
-            "when": {
-                "to": {
-                    "date": "1958-04-20",
-                    "basis": {
-                        "claims": ["wikipedia/1958-04-20-closed"],
-                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
-                    }
-                }
-            }
-        },
-        {
-            "power": "electric",
-            "between": ["Yerba Buena Ave", "40th St"],
-            "when": {
-                "from": {
-                    "date": "1904-06-01",
-                    "basis": {
-                        "claims": ["oakland-tribune/1904-06-01-opened"]
-                    }
-                }
-            }
-        },
-        {
-            "between": ["Yerba Buena Ave", "40th St"],
             "when": {
                 "to": {
                     "date": "1958-04-20",

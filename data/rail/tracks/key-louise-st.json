@@ -1,0 +1,46 @@
+{
+    "id": "key-louise-st",
+    "name": "Louise Street",
+    "street": "Louise St",
+    "from": "Yerba Buena Ave",
+    "to": "Peralta St",
+    "basis": {
+        "claims": [
+            "east-bay-hills-project/a-and-b-lines-to-louise-street",
+            "east-bay-hills-project/louise-street-to-poplar-street",
+            "usgs-oakland-west-1949/key-system-yards"
+        ]
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "claims": ["east-bay-hills-project/a-and-b-lines-to-louise-street"]
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1906-05-16",
+                    "basis": {
+                        "claims": ["oakland-tribune/1906-05-16-key-route-company"]
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ]
+}

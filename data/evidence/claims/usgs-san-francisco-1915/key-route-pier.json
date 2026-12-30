@@ -1,0 +1,9 @@
+{
+    "id": "usgs-san-francisco-1915/key-route-pier",
+    "source": "usgs-san-francisco-1915",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco_298898_1915_62500_geo.tif",
+    "quote": "KEY ROUTE PIER",
+    "statement": "The map draws a railway from the Emeryville shore to the end of the pier, and a ferry's way on from its slips to San Francisco.",
+    "medium": "scan",
+    "accessed": "2026-12-29"
+}

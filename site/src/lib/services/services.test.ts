@@ -290,11 +290,18 @@ test('a train service comes out as the files have it', () => {
     assert.equal(berkeley.slug, 'key-route-berkeley');
     // The Key Route is the Key System under an earlier name, and the Southern Pacific kept its name.
     assert.equal(berkeley.company, 'The Key System');
-    assert.deepEqual(berkeley.towns, ['Emeryville', 'Oakland', 'Berkeley']);
+    assert.deepEqual(berkeley.towns, ['Oakland', 'Emeryville', 'Berkeley']);
     assert.deepEqual(
         berkeley.streets.map((street) => street.name),
-        ['Adeline Street', 'Shattuck Avenue', 'Kala Bagai Way'],
+        ['Key Route Pier', 'Yerba Buena Avenue', 'Adeline Street', 'Shattuck Avenue', 'Kala Bagai Way'],
     );
+    assert.deepEqual(
+        berkeley.events.map((event) => event.part),
+        ['the whole line', 'Key Route Pier', 'the rest of the line'],
+    );
+    // The way to the pier was open before this line, which began on one street of its own.
+    const claremont = pages.find((candidate) => candidate.id === 'key-claremont');
+    assert.equal(claremont?.events.find((event) => event.date === '1906-08-01')?.part, '55th Street');
     assert.deepEqual(berkeley.otherNames, [{ name: 'F' }]);
     assert.ok(berkeley.history.length > 0 && berkeley.storySources.length > 0);
     assert.notEqual(berkeley.covered, undefined);

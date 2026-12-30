@@ -1,0 +1,46 @@
+{
+    "id": "key-poplar-st",
+    "name": "Poplar Street",
+    "street": "Poplar St",
+    "from": "Peralta St",
+    "to": "Grand Ave",
+    "basis": {
+        "claims": [
+            "east-bay-hills-project/louise-street-to-poplar-street",
+            "east-bay-hills-project/b-line-left-poplar-street-at-22nd"
+        ],
+        "reasoning": "The A line's track went on down the street to 12th Street. That line is not held yet."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "claims": ["east-bay-hills-project/louise-street-to-poplar-street"]
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1906-05-16",
+                    "basis": {
+                        "claims": ["oakland-tribune/1906-05-16-key-route-company"]
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ]
+}

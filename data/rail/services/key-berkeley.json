@@ -52,7 +52,7 @@
         "history": [
             "This was the Key Route’s first line. Its first train left Shattuck Avenue and University Avenue in Berkeley for the company’s pier in the bay, where the ferry Yerba Buena took its riders on to San Francisco.",
             "When the transbay lines were given letters, this one became the F. Sources give 1934 or 1939 for that.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended. Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
             "When the Southern Pacific gave up its own trains on Shattuck Avenue in July 1941, the F took their place. From August 6, 1941 it ran on the old Southern Pacific track as far as Hopkins Street, and from December 6, 1942 on through the Northbrae tunnel to Solano Avenue and The Alameda.",
             "Sources give the last day of the trains as April 20, 1958. No report of the time has been read."
         ],
@@ -96,6 +96,10 @@
             {
                 "title": "Wikipedia, “Northbrae Tunnel”",
                 "url": "https://en.wikipedia.org/wiki/Northbrae_Tunnel"
+            },
+            {
+                "title": "Wikipedia, “Key System Mole”",
+                "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
             }
         ]
     },
@@ -105,8 +109,27 @@
                 {
                     "legs": [
                         {
+                            "track": "key-key-route-pier",
+                            "between": ["the Key Route ferry slips", "Yerba Buena Ave"],
+                            "basis": {
+                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
+                            }
+                        },
+                        {
+                            "track": "key-yerba-buena-ave",
+                            "between": ["Key Route Pier", "Adeline St"],
+                            "basis": {
+                                "claims": [
+                                    "railroad-commission-volumes/yerba-buena-ave",
+                                    "gibbs-hill-1911/yerba-buena-ave-unnamed",
+                                    "usgs-oakland-west-1949/key-system-yards"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
                             "track": "key-adeline-st",
-                            "between": ["40th St", "Shattuck Ave"],
+                            "between": ["Yerba Buena Ave", "Shattuck Ave"],
                             "basis": {
                                 "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
@@ -130,17 +153,15 @@
                                 ]
                             }
                         }
-                    ],
-                    "goes on": [
-                        {
-                            "at": "40th St",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-                            }
-                        }
                     ]
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["wikipedia/key-route-pier-last-trains"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
         }
     ]
 }

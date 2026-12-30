@@ -346,9 +346,10 @@ def with_own_ground(streets, ways):
     }
     streets, new = dict(streets), itertools.count(-1, -1)
     for name, pieces in ways.items():
-        if name in streets:
-            raise SystemExit(f"settings.json: `own ground` has {name!r}, which is a street in data/streets.json")
-        streets[name] = []
+        # A piece that carries on a street of today lengthens it. Any other way has a name no street has.
+        if (name in streets) != all(piece.get("carries on") for piece in pieces):
+            raise SystemExit(f"settings.json: `own ground` has {name!r}: only a street of today can be carried on")
+        streets[name] = list(streets.get(name, []))
         for piece in pieces:
             points = piece["points"]
             for end in (tuple(points[0]), tuple(points[-1])):

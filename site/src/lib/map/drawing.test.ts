@@ -219,12 +219,20 @@ test("today's streets and landmarks are cut to a frame and drawn by class", () =
 test('a ferry is named whole on the part of the drawing a reader sees, or not at all', () => {
     const frame: Frame = [-122.4, 37.78, -122.3, 37.83];
     const bay = projection(frame, 800);
-    const { ferries = [] } = network;
-    assert.ok(ferries.length > 0);
+    const ferries = (network.ferries ?? []).filter(
+        (ferry) => ferry.lines.length === 2 && ferry.name.includes('San Francisco'),
+    );
+    assert.equal(ferries.length, 1);
     const named = (seen: [number, number, number, number]) =>
         baseDrawing({ streets: [], landmarks: [] }, bay, [], seen, ferries).names;
     const [whole] = named([0, 0, bay.width, bay.height]);
     assert.deepEqual(whole?.lines, ['Ferry to', 'San Francisco']);
+    // The Key Route's ferry went there too, and the two share one name.
+    const both = baseDrawing({ streets: [], landmarks: [] }, bay, [], undefined, network.ferries).names;
+    assert.deepEqual(
+        both.map((name) => name.lines),
+        [['Ferry to', 'San Francisco']],
+    );
     // With the west cut off the name slides toward the pier, and with only the pier in sight it is left out.
     const [slid] = named([300, 0, bay.width, bay.height]);
     assert.ok(slid && slid.at[0] > whole.at[0]);

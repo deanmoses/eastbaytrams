@@ -52,7 +52,7 @@
             "The line ran by Lowell Street, Sacramento Street and Hopkins Street to Sutter Street, in Northbrae. A branch left Sacramento Street for Albany: the Westbrae shuttle, later the G.",
             "The Southern Pacific’s California Street line closed in March 1933, and the trains moved onto its north end: from about Ada Street up Monterey Avenue to Colusa Avenue. Wikipedia has the move in March 1933 in one article and after 1933 in another. The East Bay Hills Project has it made by 1934.",
             "When the transbay lines were given letters, this one became the H. Sources give 1934 or 1939 for that.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended. Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
             "The Western Railroader of July 1941 announced that the H and the G would be given up together, to free cars for the F line’s extension to University Avenue, and that buses would take their place."
         ],
         "sources": [
@@ -95,6 +95,10 @@
             {
                 "title": "The Western Railroader, July 1941",
                 "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-07_4_8"
+            },
+            {
+                "title": "Wikipedia, “Key System Mole”",
+                "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
             }
         ]
     },
@@ -105,26 +109,62 @@
                     "legs": [
                         {
                             "track": "key-sacramento-st",
-                            "between": ["Hopkins St", "Alcatraz Ave"],
+                            "between": ["Hopkins St", "Lowell St"],
                             "basis": {
                                 "claims": [
                                     "terminal-railways-1916/sacramento-st",
-                                    "gibbs-hill-1911/sacramento-st-unnamed"
+                                    "gibbs-hill-1911/sacramento-st-unnamed",
+                                    "east-bay-hills-project/h-line-tracks-filled-lowell-street"
                                 ],
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
-                        }
-                    ],
-                    "goes on": [
+                        },
                         {
-                            "at": "Alcatraz Ave",
+                            "track": "key-lowell-st",
+                            "between": ["Sacramento St", "Adeline St"],
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": [
+                                    "east-bay-hills-project/h-line-tracks-filled-lowell-street",
+                                    "east-bay-hills-project/lowell-street-from-adeline"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-adeline-st",
+                            "between": ["Lowell St", "Yerba Buena Ave"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-yerba-buena-ave",
+                            "between": ["Adeline St", "Key Route Pier"],
+                            "basis": {
+                                "claims": [
+                                    "railroad-commission-volumes/yerba-buena-ave",
+                                    "gibbs-hill-1911/yerba-buena-ave-unnamed",
+                                    "usgs-oakland-west-1949/key-system-yards"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-key-route-pier",
+                            "between": ["Yerba Buena Ave", "the Key Route ferry slips"],
+                            "basis": {
+                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
                             }
                         }
                     ]
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["wikipedia/key-route-pier-last-trains"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
         }
     ]
 }

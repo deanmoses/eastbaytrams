@@ -270,12 +270,19 @@ const FERRY_SHARES = Array.from({ length: 28 }, (_, index) => 0.33 + index * 0.0
     (a, b) => Math.abs(a - 0.5) - Math.abs(b - 0.5),
 );
 
-/** Where a ferry's name may go, the best place first: under its way over the bay. */
+/** Where a ferry's name may go, the best place first: under its way over the bay, or beside one that runs steeply. */
 function ferryNames({ name, lines, points }: Ferry, view: View): PlaceName[] {
     const pixels = points.map((point) => view.xy(point));
     return FERRY_SHARES.flatMap((share): PlaceName[] => {
         const at = alongLine(pixels, share);
-        return at ? [{ name, lines, at, anchor: 'middle', down: 32, water: true }] : [];
+        if (!at) return [];
+        const under: PlaceName = { name, lines, at, anchor: 'middle', down: 38, water: true };
+        const beside: PlaceName = { ...under, down: PLACE_SIZE / 3 - (PLACE_LEAD * (lines.length - 1)) / 2 };
+        return [
+            under,
+            { ...beside, at: [at[0] + 14, at[1]], anchor: 'start' },
+            { ...beside, at: [at[0] - 14, at[1]], anchor: 'end' },
+        ];
     });
 }
 
@@ -389,13 +396,15 @@ export function baseDrawing(
     const classes: Street['class'][] = ['minor', 'freeway', 'major'];
     const onDrawing = ([x, y]: Pixel): boolean => x > west && x < east && y > north + 20 && y < south - 20;
     const boxes: Box[] = [];
+    // No name lies on a ferry's dots.
+    const off = [...taken, ...ferries.flatMap((ferry) => spotsAlong(ferry.points.map((point) => view.xy(point))))];
     const clear = (name: PlaceName): boolean => {
         const [left, top, right, bottom] = boxOf(name).map(
             (value, index) => value + (index < 2 ? -NAME_CLEAR : NAME_CLEAR),
         );
         if (left === undefined || top === undefined || right === undefined || bottom === undefined) return false;
         if (left < west || right > east || top < north + 20 || bottom > south - 20) return false;
-        if (taken.some(([x, y]) => x > left && x < right && y > top && y < bottom)) return false;
+        if (off.some(([x, y]) => x > left && x < right && y > top && y < bottom)) return false;
         return boxes.every((box) => box[0] >= right || box[2] <= left || box[1] >= bottom || box[3] <= top);
     };
     const names: PlaceName[] = [];
@@ -412,7 +421,9 @@ export function baseDrawing(
         boxes.push(boxOf(name));
         return true;
     };
-    for (const ferry of ferries) set(ferryNames(ferry, view));
+    // Ferries that share a name went to one place, and it is set once, by whichever has room for it.
+    const crossings = Map.groupBy(ferries, (ferry) => ferry.lines.join(' '));
+    for (const pair of crossings.values()) set(pair.flatMap((ferry) => ferryNames(ferry, view)));
     for (const landmark of base.landmarks) {
         if (set(placeNames(landmark, view)) && landmark.kind === 'point') spots.push(view.xy(landmark.at));
     }

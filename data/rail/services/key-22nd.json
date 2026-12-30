@@ -52,7 +52,7 @@
             "The Oakland Tribune of May 16, 1906 reported the line open as far as what it called New Broadway, with cars running to schedule and a depot being built at 22nd Street and Broadway. The Key Route Inn opened there in May 1907, as the line’s end.",
             "On July 19, 1919 the line was carried on from Broadway along Grand Avenue and Lakeshore Avenue to Wesley Avenue, and on November 8, 1920 along its own right of way to Underhills Road.",
             "When the transbay lines were given letters, this one became the B. Sources give 1934 or 1939 for that.",
-            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended. Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
             "Sources give the last day of the trains as April 20, 1958. No report of the time has been read."
         ],
         "sources": [
@@ -87,6 +87,10 @@
             {
                 "title": "Wikipedia, “Key System”",
                 "url": "https://en.wikipedia.org/wiki/Key_System"
+            },
+            {
+                "title": "Wikipedia, “Key System Mole”",
+                "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
             }
         ]
     },
@@ -96,23 +100,61 @@
                 {
                     "legs": [
                         {
-                            "track": "key-grand-ave",
-                            "between": ["Adeline St", "Broadway"],
+                            "track": "key-key-route-pier",
+                            "between": ["the Key Route ferry slips", "Yerba Buena Ave"],
                             "basis": {
-                                "claims": ["gibbs-hill-1911/grand-ave"]
+                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
                             }
-                        }
-                    ],
-                    "goes on": [
+                        },
                         {
-                            "at": "Adeline St",
+                            "track": "key-yerba-buena-ave",
+                            "between": ["Key Route Pier", "Louise St"],
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": [
+                                    "usgs-oakland-west-1949/key-system-yards",
+                                    "east-bay-hills-project/a-and-b-lines-to-louise-street"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-louise-st",
+                            "between": ["Yerba Buena Ave", "Peralta St"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/a-and-b-lines-to-louise-street",
+                                    "east-bay-hills-project/louise-street-to-poplar-street"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-poplar-st",
+                            "between": ["Peralta St", "Grand Ave"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/louise-street-to-poplar-street",
+                                    "east-bay-hills-project/b-line-left-poplar-street-at-22nd"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-grand-ave",
+                            "between": ["Poplar St", "Broadway"],
+                            "basis": {
+                                "claims": [
+                                    "gibbs-hill-1911/grand-ave",
+                                    "east-bay-hills-project/b-line-left-poplar-street-at-22nd"
+                                ]
                             }
                         }
                     ]
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["wikipedia/key-route-pier-last-trains"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
         }
     ]
 }

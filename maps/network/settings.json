@@ -1,5 +1,5 @@
 {
-    "about": "What the map build needs that is no record of the network, written by hand. `places` are spots a track or a leg may name where no cross street marks its end, each as longitude and latitude. `own ground` is where rails left the streets for ground of their own, by a name of today: each piece is its points in order and the `source` they were read from. `piers` is the outline of a ferry pier the trains ran out on, by the name the map letters it with, and the `source` it was taken from. `ferries` is the way a ferry took from a pier across the bay, by its name, which the map letters over the bay broken into `lines`: its points in order and the `source`. `also called` gives the other names the Census files a street under, by the name the records use. `names` is what streets were called while cars ran on them. build.py, fetch.py and data/check_legs.py read it.",
+    "about": "What the map build needs that is no record of the network, written by hand. `places` are spots a track or a leg may name where no cross street marks its end, each as longitude and latitude. `own ground` is where rails left the streets for ground of their own, by a name of today: each piece is its points in order and the `source` they were read from. A piece that `carries on` lengthens a street of today, by the street's own name. `piers` is the outline of a ferry pier the trains ran out on, by the name the map letters it with, and the `source` it was taken from. `ferries` is the way a ferry took from a pier across the bay, by its name, which the map letters over the bay broken into `lines`: its points in order and the `source`. `also called` gives the other names the Census files a street under, by the name the records use. `names` is what streets were called while cars ran on them. build.py, fetch.py and data/check_legs.py read it.",
     "places": {
         "downtown Oakland": [
             -122.2713,
@@ -18,8 +18,8 @@
             37.8213
         ],
         "Yerba Buena Avenue at Hollis Street": [
-            -122.285,
-            37.8288
+            -122.2849,
+            37.828904
         ],
         "Piedmont Avenue's north end": [
             -122.2463,
@@ -52,6 +52,10 @@
         "the Oakland ferry slips": [
             -122.32962,
             37.807712
+        ],
+        "the Key Route ferry slips": [
+            -122.3469,
+            37.8174
         ]
     },
     "own ground": {
@@ -483,6 +487,223 @@
                 ],
                 "source": "The East Bay Hills Project's account of the line: a curved cut from Woolsey Street to Prince Street, today's Halcyon Court, and a cut from Webster Street to Ashby Avenue. The street is the Census's. The curve is drawn by eye between its two ends, good to about 30 m."
             }
+        ],
+        "Yerba Buena Ave": [
+            {
+                "carries on": true,
+                "points": [
+                    [
+                        -122.280658,
+                        37.829695
+                    ],
+                    [
+                        -122.2822,
+                        37.829473
+                    ],
+                    [
+                        -122.2835,
+                        37.829244
+                    ],
+                    [
+                        -122.2849,
+                        37.828904
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the main tracks along the south side of the Key System's station and yards, read off the map by eye. Good to about 20 m."
+            },
+            {
+                "carries on": true,
+                "points": [
+                    [
+                        -122.2849,
+                        37.828904
+                    ],
+                    [
+                        -122.286,
+                        37.828612
+                    ],
+                    [
+                        -122.287,
+                        37.828375
+                    ],
+                    [
+                        -122.288,
+                        37.828185
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the same tracks, west of Hollis Street."
+            },
+            {
+                "carries on": true,
+                "points": [
+                    [
+                        -122.288,
+                        37.828185
+                    ],
+                    [
+                        -122.2892,
+                        37.827996
+                    ],
+                    [
+                        -122.2902,
+                        37.827853
+                    ],
+                    [
+                        -122.290832,
+                        37.8278
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the same tracks, to the subway under the Southern Pacific, where today's street begins again at Beach Street."
+            }
+        ],
+        "Louise St": [
+            {
+                "carries on": true,
+                "points": [
+                    [
+                        -122.288,
+                        37.828185
+                    ],
+                    [
+                        -122.2872,
+                        37.828209
+                    ],
+                    [
+                        -122.2865,
+                        37.828035
+                    ],
+                    [
+                        -122.286,
+                        37.827719
+                    ],
+                    [
+                        -122.28565,
+                        37.827245
+                    ],
+                    [
+                        -122.28554,
+                        37.82666
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the track that curves south from the main tracks to Louise Street. Good to about 20 m."
+            },
+            {
+                "carries on": true,
+                "points": [
+                    [
+                        -122.284651,
+                        37.823159
+                    ],
+                    [
+                        -122.284923,
+                        37.822642
+                    ]
+                ],
+                "source": "East Bay Hills Project, “Interurban Routes”: the two tracks crossed Peralta Street onto Poplar Street. Drawn straight between today's ends of the two streets."
+            }
+        ],
+        "Key Route Pier": [
+            {
+                "points": [
+                    [
+                        -122.290942,
+                        37.827805
+                    ],
+                    [
+                        -122.2934,
+                        37.8269
+                    ],
+                    [
+                        -122.2966,
+                        37.82635
+                    ],
+                    [
+                        -122.2992,
+                        37.8259
+                    ],
+                    [
+                        -122.3034,
+                        37.82495
+                    ],
+                    [
+                        -122.3054,
+                        37.82465
+                    ],
+                    [
+                        -122.3091,
+                        37.82395
+                    ],
+                    [
+                        -122.3117,
+                        37.82342
+                    ],
+                    [
+                        -122.316,
+                        37.82275
+                    ],
+                    [
+                        -122.3195,
+                        37.82235
+                    ],
+                    [
+                        -122.3255,
+                        37.8214
+                    ],
+                    [
+                        -122.3303,
+                        37.82066
+                    ],
+                    [
+                        -122.331952,
+                        37.82037
+                    ],
+                    [
+                        -122.336541,
+                        37.81967
+                    ],
+                    [
+                        -122.337597,
+                        37.81947
+                    ],
+                    [
+                        -122.33829,
+                        37.81922
+                    ],
+                    [
+                        -122.339066,
+                        37.81884
+                    ],
+                    [
+                        -122.340118,
+                        37.81804
+                    ],
+                    [
+                        -122.34074,
+                        37.81765
+                    ],
+                    [
+                        -122.3422,
+                        37.8173
+                    ],
+                    [
+                        -122.3436,
+                        37.81702
+                    ],
+                    [
+                        -122.3446,
+                        37.81691
+                    ],
+                    [
+                        -122.3456,
+                        37.81705
+                    ],
+                    [
+                        -122.3469,
+                        37.8174
+                    ]
+                ],
+                "source": "US Coast and Geodetic Survey, 1931, as maps/shoreline/data/ has it: the middle of the pier it draws, which was solid fill and then a trestle. The survey draws no rails. That trains ran its length is from the Geological Survey's sheet of San Francisco of 1915. Good to about 30 m."
+            }
         ]
     },
     "also called": {
@@ -525,6 +746,15 @@
         ],
         "Broadway Ter": [
             "Broadway Terrace"
+        ],
+        "Lowell St": [
+            "Lowell"
+        ],
+        "Poplar St": [
+            "Poplar"
+        ],
+        "Peralta St": [
+            "Peralta"
         ]
     },
     "names": {
@@ -1146,6 +1376,279 @@
                 ]
             ],
             "source": "US Coast and Geodetic Survey, 1931, as maps/shoreline/data/water-1931.json has the shore. Cut off at the east by a straight line where the filled land of 1931 begins."
+        },
+        "Key Route Pier": {
+            "ring": [
+                [
+                    -122.305434,
+                    37.824975
+                ],
+                [
+                    -122.309132,
+                    37.824165
+                ],
+                [
+                    -122.310327,
+                    37.824075
+                ],
+                [
+                    -122.311693,
+                    37.823761
+                ],
+                [
+                    -122.316018,
+                    37.823131
+                ],
+                [
+                    -122.317953,
+                    37.822951
+                ],
+                [
+                    -122.318522,
+                    37.822726
+                ],
+                [
+                    -122.319489,
+                    37.822681
+                ],
+                [
+                    -122.325521,
+                    37.821692
+                ],
+                [
+                    -122.328537,
+                    37.821377
+                ],
+                [
+                    -122.330301,
+                    37.820973
+                ],
+                [
+                    -122.330349,
+                    37.820713
+                ],
+                [
+                    -122.331952,
+                    37.820441
+                ],
+                [
+                    -122.336541,
+                    37.819747
+                ],
+                [
+                    -122.337597,
+                    37.819548
+                ],
+                [
+                    -122.33829,
+                    37.8193
+                ],
+                [
+                    -122.339066,
+                    37.818916
+                ],
+                [
+                    -122.340118,
+                    37.818118
+                ],
+                [
+                    -122.340809,
+                    37.817718
+                ],
+                [
+                    -122.341368,
+                    37.817506
+                ],
+                [
+                    -122.342485,
+                    37.817252
+                ],
+                [
+                    -122.343628,
+                    37.817111
+                ],
+                [
+                    -122.34383,
+                    37.81704
+                ],
+                [
+                    -122.34405,
+                    37.817012
+                ],
+                [
+                    -122.344747,
+                    37.817034
+                ],
+                [
+                    -122.345938,
+                    37.817372
+                ],
+                [
+                    -122.347707,
+                    37.818131
+                ],
+                [
+                    -122.348112,
+                    37.817617
+                ],
+                [
+                    -122.348668,
+                    37.816746
+                ],
+                [
+                    -122.348577,
+                    37.816677
+                ],
+                [
+                    -122.347908,
+                    37.817408
+                ],
+                [
+                    -122.347834,
+                    37.81733
+                ],
+                [
+                    -122.348157,
+                    37.816676
+                ],
+                [
+                    -122.348106,
+                    37.816624
+                ],
+                [
+                    -122.347571,
+                    37.817198
+                ],
+                [
+                    -122.347512,
+                    37.817157
+                ],
+                [
+                    -122.347603,
+                    37.817019
+                ],
+                [
+                    -122.347472,
+                    37.817007
+                ],
+                [
+                    -122.347807,
+                    37.81617
+                ],
+                [
+                    -122.347756,
+                    37.816115
+                ],
+                [
+                    -122.347593,
+                    37.816216
+                ],
+                [
+                    -122.346932,
+                    37.816974
+                ],
+                [
+                    -122.346869,
+                    37.816942
+                ],
+                [
+                    -122.346888,
+                    37.816797
+                ],
+                [
+                    -122.347019,
+                    37.816456
+                ],
+                [
+                    -122.346937,
+                    37.816426
+                ],
+                [
+                    -122.34644,
+                    37.817057
+                ],
+                [
+                    -122.345617,
+                    37.816832
+                ],
+                [
+                    -122.345009,
+                    37.816783
+                ],
+                [
+                    -122.344535,
+                    37.816791
+                ],
+                [
+                    -122.342183,
+                    37.817224
+                ],
+                [
+                    -122.340674,
+                    37.817589
+                ],
+                [
+                    -122.340068,
+                    37.817938
+                ],
+                [
+                    -122.339016,
+                    37.818736
+                ],
+                [
+                    -122.33824,
+                    37.81912
+                ],
+                [
+                    -122.337547,
+                    37.819368
+                ],
+                [
+                    -122.336491,
+                    37.819567
+                ],
+                [
+                    -122.331902,
+                    37.820261
+                ],
+                [
+                    -122.330299,
+                    37.820533
+                ],
+                [
+                    -122.330244,
+                    37.820388
+                ],
+                [
+                    -122.329959,
+                    37.820388
+                ],
+                [
+                    -122.31892,
+                    37.822187
+                ],
+                [
+                    -122.317099,
+                    37.822142
+                ],
+                [
+                    -122.312604,
+                    37.823041
+                ],
+                [
+                    -122.31084,
+                    37.823311
+                ],
+                [
+                    -122.309303,
+                    37.823761
+                ],
+                [
+                    -122.306117,
+                    37.824255
+                ]
+            ],
+            "source": "US Coast and Geodetic Survey, 1931, as maps/shoreline/data/ has it. The trestle, which it draws as a line, is given a width of 20 m. Cut off at the east by a straight line where the marsh and filled land of 1931 begin."
         }
     },
     "ferries": {
@@ -1160,15 +1663,68 @@
                     37.807712
                 ],
                 [
-                    -122.3644,
-                    37.80005
+                    -122.34863,
+                    37.80525
                 ],
                 [
-                    -122.3916,
-                    37.79402
+                    -122.36411,
+                    37.80203
+                ],
+                [
+                    -122.39055,
+                    37.79602
                 ]
             ],
-            "source": "US Geological Survey, San Francisco, 1:62,500, edition of 1915: the dashed line from the slips of the Oakland Pier, south of Goat Island, to the Ferry Building, read off the map by eye. Good to about 100 m."
+            "source": "US Geological Survey, San Francisco, 1:62,500, edition of 1915, read off the map by eye and moved 0.0020 degrees north and 0.0010 east: the sheet lies that far off, by today's streets in Oakland and by the slips of the Key Route Pier in the survey of 1931. Good to about 100 m. The dashed line from the slips of the Oakland Pier, south of Goat Island, to the Ferry Building."
+        },
+        "Key Route ferry": {
+            "lines": [
+                "Ferry to",
+                "San Francisco"
+            ],
+            "points": [
+                [
+                    -122.3469,
+                    37.8174
+                ],
+                [
+                    -122.34803,
+                    37.81607
+                ],
+                [
+                    -122.34875,
+                    37.81408
+                ],
+                [
+                    -122.34983,
+                    37.81208
+                ],
+                [
+                    -122.35139,
+                    37.80981
+                ],
+                [
+                    -122.35319,
+                    37.80781
+                ],
+                [
+                    -122.35559,
+                    37.80611
+                ],
+                [
+                    -122.35823,
+                    37.80459
+                ],
+                [
+                    -122.36111,
+                    37.80326
+                ],
+                [
+                    -122.36411,
+                    37.80203
+                ]
+            ],
+            "source": "US Geological Survey, San Francisco, 1:62,500, edition of 1915, read off the map by eye and moved 0.0020 degrees north and 0.0010 east: the sheet lies that far off, by today's streets in Oakland and by the slips of the Key Route Pier in the survey of 1931. Good to about 100 m. The dashed line from the slips of the Key Route Pier round Goat Island, to where it joins the Oakland Pier's."
         }
     }
 }

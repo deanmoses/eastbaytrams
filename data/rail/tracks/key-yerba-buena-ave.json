@@ -2,11 +2,11 @@
     "id": "key-yerba-buena-ave",
     "name": "Yerba Buena Avenue",
     "street": "Yerba Buena Ave",
-    "from": "Yerba Buena Avenue at Hollis Street",
+    "from": "Key Route Pier",
     "to": "Adeline St",
     "basis": {
         "claims": ["railroad-commission-volumes/yerba-buena-ave", "gibbs-hill-1911/yerba-buena-ave-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. The Oakland, Antioch and Eastern's trains, later the San Francisco-Sacramento Railroad's, ran over this track to the pier under an agreement of 30 January 1911: a Railroad Commission decision of December 1924 gives their way as 40th Street to Spring Street, across Adeline Street, a right of way across San Pablo Avenue, and Yerba Buena Avenue. West of Hollis Street the trains ran out to the ferry pier."
+        "reasoning": "The street is the one that fits where the line lies. The Oakland, Antioch and Eastern's trains, later the San Francisco-Sacramento Railroad's, ran over this track to the pier under an agreement of 30 January 1911: a Railroad Commission decision of December 1924 gives their way as 40th Street to Spring Street, across Adeline Street, a right of way across San Pablo Avenue, and Yerba Buena Avenue."
     },
     "owners": [
         {
@@ -27,9 +27,13 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "1904-06-01",
+                    "date": "1903-10-26",
                     "basis": {
-                        "claims": ["oakland-tribune/1904-06-01-opened"]
+                        "claims": [
+                            "wikipedia/key-system-transbay-service-began",
+                            "oakland-tribune/1903-10-24-running-monday"
+                        ],
+                        "reasoning": "The first line's trains came this way from the pier. The newspaper announced them for this day. No report of the day itself was found."
                     }
                 }
             }
@@ -47,11 +51,15 @@
         }
     ],
     "beside": ["ot-yerba-buena-ave"],
-    "goes on": [
+    "stretches": [
         {
-            "at": "Yerba Buena Avenue at Hollis Street",
+            "between": ["Key Route Pier", "Yerba Buena Avenue at Hollis Street"],
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "usgs-oakland-west-1949/key-system-yards",
+                    "city-of-emeryville/subway-used-by-the-water-district"
+                ],
+                "reasoning": "Through the company's yards, where there is no street today."
             }
         }
     ]

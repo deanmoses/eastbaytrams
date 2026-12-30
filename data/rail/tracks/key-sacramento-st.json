@@ -3,7 +3,7 @@
     "name": "Sacramento Street line",
     "street": "Sacramento St",
     "from": "Hopkins St",
-    "to": "Alcatraz Ave",
+    "to": "Lowell St",
     "basis": {
         "claims": [
             "terminal-railways-1916/sacramento-st",
@@ -54,12 +54,12 @@
             }
         }
     ],
-    "goes on": [
+    "stretches": [
         {
-            "at": "Alcatraz Ave",
-            "where": "Across to Adeline Street.",
+            "between": ["Alcatraz Ave", "Lowell St"],
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["east-bay-hills-project/h-line-tracks-filled-lowell-street"],
+                "reasoning": "The street from Alcatraz Avenue was Lowell Street then. Its north end is Sacramento Street today."
             }
         }
     ]

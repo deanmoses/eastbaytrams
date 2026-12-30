@@ -290,10 +290,13 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
             first !== undefined && order(one.date, plain(first)) < 0 ? { ...one, earlier: true } : one,
         );
         // A line to a ferry pier shared the way there with others, on tracks whose days are not the line's own. The
-        // day the line itself began or ended is then the day of all of it, but for what had closed before.
+        // day the line itself began or ended is then the day of all of it, but for what had closed before. Where the
+        // pier's own first day is held, each part's opening is told as it is.
         const days = marked.filter((one) => one.earlier !== true);
         const day = own === undefined ? undefined : days.find((one) => one.date === plain(own.date));
-        if (day !== undefined && ridden.some((track) => piers.has(trackOf.get(track)?.street ?? ''))) {
+        const toPier = ridden.filter((track) => piers.has(trackOf.get(track)?.street ?? ''));
+        const pierOpened = what === 'opened' && happened.some((one) => toPier.includes(one.track));
+        if (day !== undefined && toPier.length > 0 && !pierOpened) {
             if (days.length === 1) day.part = whole;
             else if (what === 'closed' && days.every((one) => order(one.date, day.date) <= 0)) {
                 day.part = whole.replace('whole', 'rest of the');

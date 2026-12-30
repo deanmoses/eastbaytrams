@@ -212,11 +212,18 @@ Many questions below end at the same few sources, none of which a session can re
 ### The electric trains' way to the piers and over the Bay Bridge
 
 - **Bears on:** every train line, `sp-` and `key-`.
-- **Known:** the Southern Pacific's Berkeley, 18th Street and Seventh Street lines ran out on the Oakland Pier, drawn from the Geological Survey's sheet of 1949. By Wikipedia the line from 18th Street climbed to the upper platforms of the 16th Street station; the curve is drawn as a straight line.
-- **Not drawn:** the Southern Pacific's Alameda pier, the Key System's pier, and the way over the Bay Bridge from 15 January 1939, with the approach the Southern Pacific's trains took to it.
+- **Known:** the Southern Pacific's Berkeley, 18th Street and Seventh Street lines ran out on the Oakland Pier, drawn from the Geological Survey's sheet of 1949. The Key System's five train lines ran out on the Key Route Pier, drawn from the Coast and Geodetic Survey of 1931, through the company's yards by the sheet of 1949. By Wikipedia the line from 18th Street climbed to the upper platforms of the 16th Street station; the curve is drawn as a straight line.
+- **Not drawn:** the Southern Pacific's Alameda pier, and the way over the Bay Bridge from 15 January 1939, with the approach the Southern Pacific's trains took to it.
 - **Not known:** the first day trains ran on the shore line and on the Oakland Pier, so their tracks hold none.
 - **Looked:** the East Bay Hills Project's pages, Wikipedia and the two sheets, on 29 December 2026.
-- **Would settle it:** the sheets of 1915 and 1949 read for the Alameda pier and the Key System's; a dated history of the Oakland Pier.
+- **Would settle it:** the sheets of 1915 and 1949 read for the Alameda pier; a dated history of the Oakland Pier.
+
+### The Key System's way between Yerba Buena Avenue and 55th Street, and its A line
+
+- **Bears on:** `key-berkeley`, `key-claremont`, `key-sacramento`, `key-adeline-st`, and a line with no record.
+- **Known:** the data has these trains on Adeline Street. The Emeryville Historical Society and the East Bay Hills Project say they ran one block east of it, by Linden Street, from about 40th Street to between 47th and 53rd streets. The A line, called the Poplar Street or 12th Street line before it had a letter, left the 22nd Street line at 22nd Street and went on down Poplar Street to 12th Street. No record holds it.
+- **Looked:** the East Bay Hills Project's pages, on 29 December 2026.
+- **Would settle it:** the Geological Survey's sheet of 1949 read along both.
 
 ### Corners where today's streets stand apart
 
