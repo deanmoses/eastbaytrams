@@ -2,32 +2,7 @@
 
 This repo holds the website eastbaytrams.org and the digital assets for a public campaign to bring trams back to San Francisco's East Bay. The campaign's short name is East Bay Trams, in full San Francisco East Bay Trams. Town pride is strong, so using local names like "Berkeley Trams", "Oakland Trams" in assets is also supported.
 
-The repo is worked on by AI agents, not read by people. Write docs for an agent that arrives with no context. The repo is public: never put private details about the people involved in it, such as contact information. The founder's name is on the About and Press pages. Ask before adding it, or anyone else's name, anywhere else.
-
-## Where things are
-
-- `docs/` — `domain-model.md`, the terms for the parts of the historic network, which its data follows, `history-pages.md`, the aims of the website's history pages and what is not built yet, and `docs/research/`, what has been found out about the historic lines, their streets and dates, the towns, what can still be seen, historic photographs, other cities' trams and East Bay politics today. Look there before stating a fact or searching the web. Read `docs/research/CLAUDE.md` first: it says what each file covers
-- `style/` — the campaign colors as design tokens
-- `fonts/northbrae/` — the campaign typeface, Northbrae
-- `models/tram_car/` — the tram: paint definitions, front and side drawings and a 3D viewer. Draw the tram from these everywhere, so the car is the same in every piece
-- `maps/network/` — the historic tram network as a map, traced along today's streets by a script from the records in `data/rail/`. The website's map component draws it. First readings, on development pages only
-- `maps/buses/` — which of today's bus routes, AC Transit's and the Emery Go-Round's, run along the streets of each historic line, worked out by a script from the operators' timetable feeds and written to `overlaps.json`. The website's service pages read it
-- `maps/shoreline/` — the bay shore of the tram era as data, built by a script from government surveys: the water, the ferry piers and the track on them, for 1931 and 1920. Not yet used by the maps in `maps/network/`, which still draw today's shore
-- `maps/base/` — today's East Bay as data, for a faint base under the historic lines: the streets, classed as freeway, major or minor, and the landmarks a resident knows, each with the scale from which a map shows it, built by a script from the Census Bureau's files and a few parks of the US Geological Survey's. The website's map draws it on a development page
-- `maps/addresses/` — where each block of each street is and which house numbers it holds, for each town that has a record, built by a script from the Census Bureau's files. The website's street lookup turns an address into a point with it
-- `data/` — what the website says that no build can work out, written by hand, as records with a schema. `data/CLAUDE.md` gives their rules:
-    - the historic photographs the campaign may publish, in `data/rail/photos/`, each with why it may and where it was taken. What `photos/publish.py` stored of each is in `photos/images.json`, which that script alone writes
-    - the start of the historic network as records that follow `docs/domain-model.md`, in `data/rail/`, with the claims they rest on and the sources those are read from in `data/evidence/`, and a schema for each kind of record in `data/schemas/`. It holds everything the old network data does. The map in `maps/network/` is built from it, and the website's service, town and company pages read it. With them in `data/rail/streets/` is what each street was called while cars ran on it, where that was not today's name, and in `data/rail/traces/` are the traces, what the trams and trains left that is still out in the world, which the website's trace pages read. A service's, a company's, a town's or a trace's `page` there is its page's address, title and words
-- `photos/` — where the historic photographs' files are kept, in two Cloudflare R2 buckets and never in git, and the script that fetches each one, stores it and makes the copies the site shows
-- `site/` — the website: a SvelteKit project whose build writes every page to a plain file, the network map component, and the config and code of the Cloudflare Worker that serves the built files and counts the pages read
-- `analytics/` — who reads the site: a script that fetches the site's own count of its readers and Cloudflare's counts to this machine, outside the repo, and sorts people from bots. Read `analytics/CLAUDE.md` before quoting a number of readers
-- `infra/` — OpenTofu config for the campaign's Cloudflare account: the DNS records of eastbaytrams.org and the buckets of the photographs
-- `scripts/` — the checks every change must pass, the lint of the whole repo, the search of the research's texts, the GitHub repository's settings, and the cleanup of finished worktrees
-- `.github/` — CI, the deploy that publishes the site on a push to `main`, and Dependabot's weekly dependency updates, which `site/CLAUDE.md` explains
-- `.claude/rules/visual-style.md` — the look of anything the campaign shows. Read it before visual work in a folder not listed in its `paths`
-- `.claude/rules/svelte.md` — how the site's components and CSS are written. Read it before changing either
-- `.claude/rules/network-map.md`, `.claude/rules/site-history-pages.md`, `.claude/rules/page-heads.md` — rules for those parts of the site. `site/CLAUDE.md` says what each covers
-- `reference/` — reference photos, and in `reference/research-sources/` the texts the research was read from: old newspapers, directories and decisions. Git ignores this folder, so it is in the main checkout only, or missing. Never publish anything from it. `scripts/search_sources.py` searches the texts, and `docs/research/CLAUDE.md` says how
+**The repo is public.** Never put private details about the people involved in it, such as contact information. The founder's name is on the About and Press pages. Ask before adding it, or anyone else's name, anywhere else.
 
 ## The argument
 
@@ -53,40 +28,64 @@ The campaign is about identity, not practicality. The thesis is that Berkeley wa
 
 In copy, lead with what the reader gets: cheaper, on time, frequent. Don't lead with what divides people, such as driverless.
 
-## Licenses
+## Where things are
 
-`README.md` says which license covers what. The copyright holder in every notice is "The San Francisco East Bay Trams Authors". Only add material the project can release under these terms.
+Most folders have a `CLAUDE.md` with their own rules, which loads when you open a file there. Read it before planning work in one.
 
-## Builds
+The campaign's look:
 
-The font and the tram are each built by a `build.py` in their own folder. The built files are committed, so other work uses them directly and never needs to run a build. The website is the exception: its build is in Node, runs in CI and on every push, and commits nothing it writes. `site/CLAUDE.md` explains it. Never edit a built file by hand: change the source and rebuild. Each folder's `CLAUDE.md` says which files are built.
+- `.claude/rules/visual-style.md` — how anything the campaign shows should look. Read it before visual work in a folder not listed in its `paths`
+- `style/` — the colors, the only place a color value is written
+- `fonts/northbrae/` — the campaign typeface, Northbrae
+- `models/tram_car/` — the tram, as drawings and a 3D model. Draw the tram from these everywhere, so the car is the same in every piece
 
-## The lint
+The history:
 
-`scripts/lint.sh` lints everything outside the website's code, and `scripts/check.sh` runs it before the site's own lint, so a push that fails it is refused.
+- `docs/research/` — what has been found out about the historic lines, the towns, other cities' trams and East Bay politics today. **Look there before stating a fact or searching the web,** starting with its `CLAUDE.md`, which says what each file covers
+- `docs/domain-model.md` — what the words track, service and company mean here
+- `data/` — the historic network, its photographs and what is left of it, as records written by hand, with the sources each rests on. **To change a fact about the network, change it here:** the maps and the website's history pages are made from these
+- `photos/` — the script that stores the photographs' files, which are never in git
+- `maps/network/` — traces the historic lines along today's streets, from the records
+- `maps/buses/`, `maps/base/`, `maps/addresses/` — which of today's buses run along the historic lines, today's streets and landmarks for under them, and where each address is
+- `maps/shoreline/` — the bay's shore in the trams' time. The website's maps still draw today's
+- `reference/` — photos to draw from, and the old newspapers and directories the research was read from. Git ignores it, so it is in the main checkout only, or missing. **Never publish anything from it.** Search the texts with `scripts/search_sources.py`
 
-- **Prettier** formats the Markdown, the YAML and the records under `data/` that have a schema, with the site's config. `scripts/lint.sh --fix` applies it, and formats the Python and the shell scripts. Never format by hand.
-- **markdownlint** checks every Markdown file. `.markdownlint.jsonc` holds the two rules that are off.
-- **Doc references.** A path in backticks, a link or an `npm run` script that a doc names has to be there, and so does a doc that code names. Each `paths` line of a rule in `.claude/rules/` has to match a file. So move a doc's mentions with the file. `site/check-docs.ts` is the check, and its header says what it reads as a name.
-- **The map against the records.** `maps/network/data/network.geojson` has to be what `maps/network/build.py` makes from the records in `data/rail/`. `build.py --check` is the check, so run the build after changing a track or a service.
-- **Legs on their tracks.** Every track's ends and every leg's cross streets in `data/rail/` have to meet the track's street, in order, by today's streets in `maps/addresses/data/`. `data/check_legs.py` is the check, and `data/CLAUDE.md` says what it reads and how a fault is let stand.
-- **Photographs' rights.** Every photograph in `data/rail/photos/` names the rule that puts it in the public domain, or its license and credit, and the evidence for it, and what it names exists. `data/check_photos.py` and `site/check-data.ts` are the checks, and `data/CLAUDE.md` says what a record must hold, under "Photographs".
-- **Ruff** lints and formats the Python, with its default rules and lines to 120. Its config is in `pyproject.toml`, and `uv.lock` holds its version, which Dependabot raises. `scripts/lint.sh --fix` formats, and applies the fixes ruff holds safe. Never format by hand, and never with another ruff: run this one with `uv run ruff`.
-- **The search and the views.** `scripts/test_search_sources.py` tests the search of the research's texts on a small folder of its own, and `data/check_views.py` checks that `data/views.sql` still reads the records, with the DuckDB that `uv.lock` holds.
-- **shellcheck and shfmt** check the shell scripts, **actionlint** the workflows, and every action is pinned to a commit id.
-- **gitleaks** scans every commit for a secret.
-- **The five system tools** come from `brew install actionlint gitleaks shellcheck shfmt uv`. A missing one is skipped on a Mac and fails in CI, which installs uv with an action and the rest with `scripts/install-lint-tools.sh`. Dependabot does not see the versions pinned there.
-- **Not linted:** the OpenTofu config, and the HTML and the rest of the JSON outside `site/`, most of which is built. The Python's types are not checked.
+The website:
+
+- `site/` — the website and the code of the Cloudflare Worker that serves it
+- `docs/history-pages.md` — what the history pages are for, and what is not built yet
+- `analytics/` — who reads the site. Read its `CLAUDE.md` before quoting a number of readers
+- `infra/` — the Cloudflare account's DNS and storage, as OpenTofu config
+- `scripts/github-setup.sh` — the GitHub repository's settings. Change them there, never in the browser
+
+## Making a change
+
+- **Never edit a built file by hand.** Change its source and rebuild. Each folder's `CLAUDE.md` says which files are built. Built files are committed, apart from the website's, so using one never needs a build.
+- **After changing a track or a service in `data/rail/`,** run `python3 maps/network/build.py` and commit the map with it.
+- **Only add material the project can release** under the licenses in `README.md`. The copyright holder in every notice is "The San Francisco East Bay Trams Authors".
+- **Never format by hand.** `scripts/lint.sh --fix` formats everything outside `site/`, and `npm run format` in `site/` the rest.
+- **`scripts/check.sh` runs every check,** and the pre-push hook runs it. The lint's tools come from `brew install actionlint gitleaks shellcheck shfmt uv`: a missing one is skipped on a Mac and fails in CI.
+
+### Docs
+
+The repo is worked on by AI agents, not read by people. Write docs for an agent that arrives with no context.
+
+- **Write down only what the code cannot say:** a rule, the reason for it, a trap. A description of what the code does goes stale. A line stays only if an agent without it would likely do something wrong.
+- **State what is so,** not who decided it or when.
+- **Put a rule where it loads.** About one file: a comment in that file. About a folder: its `CLAUDE.md`. About files in several folders: a file in `.claude/rules/`, with `paths`. About all work here: this file.
+- **When a file moves or goes, change the docs that name it.** The lint refuses a doc that names a file that is not there.
 
 ## Landing a change
 
-**Commit and push to `main` without asking,** once the work is done. No pull request: that is explicit permission, for a cloud session too. A push that changes anything under `site/`, or the colors, font files or tram drawings the site borrows, publishes it to eastbaytrams.org within a minute or so.
+**Commit and push to `main` without asking,** once the work is done. No pull request: that is explicit permission, for a cloud session too.
+
+**A push can publish.** One that changes `site/`, `data/`, or a map, color, font file or tram drawing the site uses goes live on eastbaytrams.org within a few minutes, once its checks pass.
 
 Several Claude sessions work at once, each in its own worktree under `.claude/worktrees/`. The main checkout stays on `main` with no changes of its own. Never switch branches, stash or commit in another checkout.
 
 1. **Work in a worktree.** The desktop app makes one for its sessions. A session that starts in the main checkout makes one first: `git fetch origin && git worktree add .claude/worktrees/<name> -b <branch> origin/main`.
-2. **Push each change as soon as it works,** as one commit on the latest `main`: `git fetch origin main && git rebase origin/main`, then `git push origin HEAD:main`. The pre-push hook runs `scripts/check.sh`, which builds the website and so needs Node; never skip it with `--no-verify`. Refused because another session pushed: rebase and push again.
-3. **Look at the runs** for the commit on `main`: CI, and Deploy when the site changed. If one fails, fix it forward at once: the change is already live.
+2. **Push each change as soon as it works,** as one commit on the latest `main`: `git fetch origin main && git rebase origin/main`, then `git push origin HEAD:main`. Never skip the pre-push hook with `--no-verify`. Refused because another session pushed: rebase and push again.
+3. **Look at the runs** for the commit on `main`: CI, and Deploy when the push publishes. If one fails, fix it forward at once: the change is already on `main`.
 4. **Run `git pull --ff-only` in the main checkout.** A desktop-app session leaves its worktree alone; any other removes its own from there, with `git worktree remove` and `git branch -D`.
 
 On a fresh clone, turn the pre-push hook on once: `git config core.hooksPath .githooks`. Worktrees share the setting.
