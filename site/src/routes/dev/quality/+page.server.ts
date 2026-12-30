@@ -66,7 +66,7 @@ const shape: Section = {
 
 const streetOf = (id: string | undefined): string => {
     const track = records.tracks.find((one) => one.id === id);
-    return track === undefined ? (id ?? '') : (track.name ?? spelledOut(track.street));
+    return track === undefined ? (id ?? '') : track.name;
 };
 
 const unfit: Section = {

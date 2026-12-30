@@ -64,6 +64,7 @@
         "owners": {
             "description": "Who owned the rails, and when, each by the company's id.",
             "type": "array",
+            "minItems": 1,
             "items": {
                 "type": "object",
                 "properties": {
@@ -84,6 +85,7 @@
         "use": {
             "description": "When cars ran on the rails. A first day is the day cars first ran, not the day the rails were finished or a franchise was granted, and a last day the day they last ran, not the day the rails were lifted. One entry where the whole track has one first day and one last day, and one for each part or each power that has days of its own. An entry may hold only a first day or only a last day.",
             "type": "array",
+            "minItems": 1,
             "items": {
                 "type": "object",
                 "properties": {
@@ -143,6 +145,6 @@
             "$ref": "common.schema.json#/$defs/goesOn"
         }
     },
-    "required": ["id", "street", "from", "to", "basis"],
+    "required": ["id", "name", "street", "from", "to", "basis"],
     "additionalProperties": false
 }

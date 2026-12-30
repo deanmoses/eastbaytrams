@@ -51,8 +51,7 @@
         },
         "url": {
             "description": "Where it can be read. For a run of issues, a page that leads to them; a claim gives the page it was read on.",
-            "type": "string",
-            "pattern": "^https?://"
+            "$ref": "common.schema.json#/$defs/url"
         },
         "rights": {
             "$ref": "common.schema.json#/$defs/rights"

@@ -9,7 +9,7 @@
             "$ref": "common.schema.json#/$defs/id"
         },
         "status": {
-            "description": "`published` where the website has a page for it: it has a `page` and no `rejection`. `rejected` where it was judged and is no trace: it has a `rejection` and no `page`. site/check-data.ts holds a record to this.",
+            "description": "`published` where the website has a page for it: it has a `page` and no `rejection`. `rejected` where it was judged and is no trace: it has a `rejection` and no `page`.",
             "enum": ["published", "rejected"]
         },
         "name": {
@@ -33,14 +33,7 @@
         },
         "point": {
             "description": "Where it is, as longitude and latitude. For a corner it is the corner's point in maps/addresses/data/. Left out where no source places it.",
-            "type": "array",
-            "items": {
-                "type": "number",
-                "minimum": -180,
-                "maximum": 180
-            },
-            "minItems": 2,
-            "maxItems": 2
+            "$ref": "common.schema.json#/$defs/point"
         },
         "partOf": {
             "description": "The wider trace it is one of, by its id: a stair is part of its town's stairs and paths. The wider trace's page lists its parts, and holds what sources say of them all. A part's own `basis` holds what is said of it alone.",
@@ -90,9 +83,7 @@
             "type": "object",
             "properties": {
                 "slug": {
-                    "description": "The page's address, in lower case with hyphens. Once the page is live it does not change without a redirect.",
-                    "type": "string",
-                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                    "$ref": "common.schema.json#/$defs/slug"
                 },
                 "title": {
                     "description": "The page's heading: the question a neighbor might ask, as `Why is Key Route Boulevard so wide?`.",
@@ -122,5 +113,26 @@
         }
     },
     "required": ["id", "status", "name", "kind", "town", "basis"],
-    "additionalProperties": false
+    "additionalProperties": false,
+    "if": {
+        "properties": {
+            "status": {
+                "const": "rejected"
+            }
+        }
+    },
+    "then": {
+        "properties": {
+            "page": false,
+            "rejection": true
+        },
+        "required": ["rejection"]
+    },
+    "else": {
+        "properties": {
+            "rejection": false,
+            "page": true
+        },
+        "required": ["page"]
+    }
 }

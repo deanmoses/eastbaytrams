@@ -16,7 +16,7 @@
                 "description": "The width and height of the file as its holder serves it, in pixels.",
                 "type": "array",
                 "items": {
-                    "type": "number",
+                    "type": "integer",
                     "minimum": 1
                 },
                 "minItems": 2,
@@ -40,7 +40,7 @@
                 "description": "The width and height of the picture the copies are cut from, after the crop and the turn.",
                 "type": "array",
                 "items": {
-                    "type": "number",
+                    "type": "integer",
                     "minimum": 1
                 },
                 "minItems": 2,

@@ -130,10 +130,10 @@ test('a service with no photograph shows none', () => {
 
 test('a town shows the photographs taken in it, of every year and car, oldest first behind its lead', () => {
     const made: PhotoEntry[] = [
-        entry('later', { date: '1940', place: { where: 'a yard', town: 'Albany', sure: 'area' } }),
-        entry('a-train', { date: '1920', place: { where: 'a station', town: 'Albany', sure: 'area' } }),
-        entry('early', { date: '1880', place: { where: 'a street', town: 'Albany', sure: 'area' } }),
-        entry('elsewhere', { place: { where: 'a street', town: 'Berkeley', sure: 'area' } }),
+        entry('later', { date: '1940', place: { where: 'a yard', town: 'Albany', sure: 'area', from: 'source' } }),
+        entry('a-train', { date: '1920', place: { where: 'a station', town: 'Albany', sure: 'area', from: 'source' } }),
+        entry('early', { date: '1880', place: { where: 'a street', town: 'Albany', sure: 'area', from: 'source' } }),
+        entry('elsewhere', { place: { where: 'a street', town: 'Berkeley', sure: 'area', from: 'source' } }),
         entry('nowhere', {}),
     ];
     const shown = (lead?: string): string[] => photosIn(made, 'Albany', lead).map((photo) => photo.id);

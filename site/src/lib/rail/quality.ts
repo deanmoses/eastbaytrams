@@ -132,7 +132,7 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
     const titleOf = (source: string): string => titles[source] ?? source;
 
     /** A track's street in words. */
-    const streetOf = (one: Track): string => one.name ?? spelledOut(one.street);
+    const streetOf = (one: Track): string => one.name;
 
     /** A service in words: its number and name, or its name and what it was. */
     function service(one: Service): Named {

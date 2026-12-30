@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "network-map.schema.json",
     "title": "NetworkMap",
-    "description": "The historic network as lines on today's streets: `maps/network/data/network.geojson`, which a build traces from the records in `data/rail/`. GeoJSON. It holds where things are and the ids of what is there, and nothing a record says in words: a reader takes names, sources and reasons from the records, by id. It is the only built file of the network: the files of one layer each are gone.",
+    "description": "The historic network as lines on today's streets: `maps/network/data/network.geojson`, which a build traces from the records in `data/rail/`. GeoJSON. It holds where things are and the ids of what is there, and nothing a record says in words: a reader takes names, sources and reasons from the records, by id. It is the only built file of the network.",
     "type": "object",
     "properties": {
         "type": {
@@ -26,7 +26,7 @@
                     "ring": {
                         "type": "array",
                         "items": {
-                            "$ref": "#/$defs/point"
+                            "$ref": "common.schema.json#/$defs/point"
                         },
                         "minItems": 3
                     }
@@ -56,7 +56,7 @@
                     "points": {
                         "type": "array",
                         "items": {
-                            "$ref": "#/$defs/point"
+                            "$ref": "common.schema.json#/$defs/point"
                         },
                         "minItems": 2
                     }
@@ -82,15 +82,6 @@
     "required": ["type", "about", "features"],
     "additionalProperties": false,
     "$defs": {
-        "point": {
-            "description": "Longitude, then latitude.",
-            "type": "array",
-            "items": {
-                "type": "number"
-            },
-            "minItems": 2,
-            "maxItems": 2
-        },
         "when": {
             "description": "A day, or a span with either end left out where it is not known. Dates are written as in the records.",
             "type": "object",
@@ -134,7 +125,7 @@
                         "coordinates": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/$defs/point"
+                                "$ref": "common.schema.json#/$defs/point"
                             },
                             "minItems": 2
                         }
@@ -194,7 +185,7 @@
                         "type": "object",
                         "properties": {
                             "power": {
-                                "enum": ["horse", "cable", "steam", "electric"]
+                                "$ref": "common.schema.json#/$defs/power"
                             },
                             "when": {
                                 "$ref": "#/$defs/when"
@@ -272,6 +263,10 @@
                 }
             },
             "else": {
+                "properties": {
+                    "source": true,
+                    "claims": true
+                },
                 "required": ["source", "claims"]
             }
         },
@@ -283,7 +278,7 @@
                     "$ref": "common.schema.json#/$defs/id"
                 },
                 "type": {
-                    "enum": ["tram", "train"]
+                    "$ref": "common.schema.json#/$defs/tramOrTrain"
                 },
                 "company": {
                     "$ref": "common.schema.json#/$defs/id"
@@ -310,7 +305,7 @@
                             "const": "Point"
                         },
                         "coordinates": {
-                            "$ref": "#/$defs/point"
+                            "$ref": "common.schema.json#/$defs/point"
                         }
                     },
                     "required": ["type", "coordinates"],

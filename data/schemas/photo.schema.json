@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "photo.schema.json",
     "title": "Photograph",
-    "description": "A historic photograph of the trams or trains that the campaign may publish: one in the public domain, or under a free license with the credit it asks for. A record says which and why, where the picture is held and where it was taken. Its file is not in the repo, and what photos/publish.py stores of it is in photos/images.json, never here. docs/research/photographs.md gives the rules of rights, and holds the photographs whose rights are not settled, which get no record.",
+    "description": "A photograph that the campaign may publish, either a historic one of the trams or trains or one of today that shows a trace: one in the public domain, or under a free license with the credit it asks for. A record says which and why, where the picture is held and where it was taken. Its file is not in the repo, and what photos/publish.py stores of it is in photos/images.json, never here. docs/research/photographs.md gives the rules of rights, and holds the photographs whose rights are not settled, which get no record.",
     "type": "object",
     "properties": {
         "id": {
@@ -46,8 +46,7 @@
                 },
                 "issued": {
                     "description": "The day of the issue, as 1904-02-13, where the work is a run of issues.",
-                    "type": "string",
-                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    "$ref": "common.schema.json#/$defs/day"
                 },
                 "locator": {
                     "description": "Where in the work it is: the issue's number, the page or the plate, and the article where it is named, as `no. 7, p. 247`.",
@@ -104,9 +103,8 @@
             "minLength": 1
         },
         "date": {
-            "description": "When it was taken: a year, a month or a day, as `1908`, `1908-05` or `1908-05-24`.",
-            "type": "string",
-            "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+            "description": "When it was taken.",
+            "$ref": "common.schema.json#/$defs/exactDate"
         },
         "when": {
             "description": "How to read the date where it is not outright. A photograph in a book of 1915 is `by` 1915, whatever year its caption claims.",
@@ -140,14 +138,7 @@
                 },
                 "point": {
                     "description": "The longitude and latitude, only where `sure` is `corner`. It is the corner's point in maps/addresses/data/, so it is today's corner, and the camera stood somewhere near it.",
-                    "type": "array",
-                    "items": {
-                        "type": "number",
-                        "minimum": -180,
-                        "maximum": 180
-                    },
-                    "minItems": 2,
-                    "maxItems": 2
+                    "$ref": "common.schema.json#/$defs/point"
                 },
                 "facing": {
                     "description": "The way the camera looked, where it can be told.",
@@ -158,8 +149,20 @@
                     "enum": ["source", "reading"]
                 }
             },
-            "required": ["where", "sure"],
-            "additionalProperties": false
+            "required": ["where", "sure", "from"],
+            "additionalProperties": false,
+            "if": {
+                "properties": {
+                    "sure": {
+                        "const": "corner"
+                    }
+                }
+            },
+            "else": {
+                "properties": {
+                    "point": false
+                }
+            }
         },
         "cars": {
             "description": "The cars in view, one entry for each kind of car, and an empty list where the street is empty. Every photograph with `services` and a copy for the web has it, since a service's page leaves out a photograph whose every car is surely another service's.",
@@ -170,7 +173,7 @@
                 "type": "object",
                 "properties": {
                     "type": {
-                        "enum": ["tram", "train"]
+                        "$ref": "common.schema.json#/$defs/tramOrTrain"
                     },
                     "power": {
                         "$ref": "common.schema.json#/$defs/power"
@@ -231,5 +234,35 @@
         }
     },
     "required": ["id", "title", "shows", "page", "holder", "date", "rights"],
-    "additionalProperties": false
+    "additionalProperties": false,
+    "dependentRequired": {
+        "caption": ["printed in"],
+        "whole page": ["crop"],
+        "turn": ["crop"]
+    },
+    "dependentSchemas": {
+        "repeat of": {
+            "description": "Only a `repeat` names a better copy.",
+            "properties": {
+                "weak": {
+                    "const": "repeat"
+                }
+            },
+            "required": ["weak"]
+        }
+    },
+    "if": {
+        "properties": {
+            "weak": {
+                "const": "repeat"
+            }
+        },
+        "required": ["weak"]
+    },
+    "then": {
+        "properties": {
+            "repeat of": true
+        },
+        "required": ["repeat of"]
+    }
 }

@@ -1,7 +1,7 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
 // when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
 // a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a track's id is made of its street and town, that nothing free as published before 1931 is dated later, that a printed photograph is no younger than its print, that a street's id is its name and town and a track lies in it, that a trace's town and services exist and that it has a page or a rejection as its status says, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that a trace's page cites only the trace's own claims, that no page's copy cites a claim whose source was not opened, that every street of a run has a basis,
+// file's name, that a track's id is made of its street and town, that nothing free as published before 1931 is dated later, that a printed photograph is no younger than its print, that a street's id is its name and town and a track lies in it, that a trace's town and services exist, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names another photograph, that photos/images.json fits its schema and holds only photographs, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that a trace's page cites only the trace's own claims, that no page's copy cites a claim whose source was not opened, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -10,12 +10,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { DATA, validator } from './data-schemas.ts';
-
-/** What a work's rights have to give beside the reason, where that is not the evidence alone. */
-const NEEDED_BY_REASON = new Map([
-    ['free license', ['evidence', 'license', 'license url', 'credit']],
-    ['in copyright', []],
-]);
 
 /** Each folder of records under data/, and the schema its files fit. */
 const FOLDERS = {
@@ -108,9 +102,6 @@ const streets = loaded.get('rail/streets') ?? new Map<string, Json>();
 const places = loaded.get('rail/towns') ?? new Map<string, Json>();
 
 for (const [id, claim] of claims) {
-    if (claim['quote'] === undefined && claim['statement'] === undefined) {
-        problems.push(`claim ${id}: it has neither a quote nor a statement`);
-    }
     const { source } = claim;
     if (typeof source !== 'string') continue;
     if (!sources.has(source)) problems.push(`claim ${id}: no source ${source} in data/evidence/sources/`);
@@ -164,18 +155,7 @@ for (const [kind, all] of [
                 problems.push(`${kind} ${id}: no company ${company} in data/rail/companies/`);
             }
         }
-        // A work's rights: a license has to be named in full, and any reason but copyright needs its evidence.
         const rights = record['rights'];
-        if (isRecord(rights)) {
-            const needed = NEEDED_BY_REASON.get(String(rights['reason'])) ?? ['evidence'];
-            for (const field of needed) {
-                // A work given to the public domain by its license asks for no credit.
-                if (field === 'credit' && rights['license'] === 'CC0 1.0') continue;
-                if (rights[field] === undefined) {
-                    problems.push(`${kind} ${id}: rights of "${String(rights['reason'])}" need \`${field}\``);
-                }
-            }
-        }
         // What is free for being published before 1931 is dated before it: a photograph by its `date`, a work by `issued`.
         const dated = /\d{4}/v.exec(textOf(record['date'] ?? record['issued']))?.[0];
         if (
@@ -185,11 +165,6 @@ for (const [kind, all] of [
             dated >= '1931'
         ) {
             problems.push(`${kind} ${id}: its rights are "published before 1931", and it is dated ${dated}`);
-        }
-        for (const name of records(record['names'])) {
-            if (name['number'] === undefined && name['name'] === undefined) {
-                problems.push(`${kind} ${id}: a name has neither a number nor a name`);
-            }
         }
     }
 }
@@ -401,11 +376,6 @@ for (const [id, photo] of photos) {
     if (typeof better === 'string' && (!photos.has(better) || better === id)) {
         problems.push(`photo ${id}: it is a repeat of ${better}, which is no other photograph`);
     }
-    if ((photo['weak'] === 'repeat') !== (better !== undefined)) {
-        problems.push(
-            `photo ${id}: a \`repeat\` names the photograph it repeats in \`repeat of\`, and no other has one`,
-        );
-    }
     // The campaign publishes it, so its rights are never copyright, and say when they were looked at.
     const rights = isRecord(photo['rights']) ? photo['rights'] : {};
     if (rights['reason'] === 'in copyright') problems.push(`photo ${id}: a photograph in copyright gets no record`);
@@ -437,7 +407,6 @@ for (const id of Object.keys(isRecord(images) ? images : {})) {
     if (!photos.has(id)) problems.push(`${IMAGES}: no photograph ${id} in data/rail/photos/`);
 }
 // A trace is in a town that has a record, names services that are there, and shares its page's address with no other.
-// A rejected one has its rejection and no page, and a published one its page and no rejection.
 const traceSlugs = new Map<string, string>();
 for (const [id, trace] of traces) {
     if (!townNames.has(String(trace['town']))) {
@@ -453,13 +422,6 @@ for (const [id, trace] of traces) {
     }
     if (whole !== undefined && (whole['status'] !== trace['status'] || whole['kind'] !== trace['kind'])) {
         problems.push(`trace ${id}: it has not the status and the kind of the trace it is part of`);
-    }
-    const rejected = trace['status'] === 'rejected';
-    if (rejected !== isRecord(trace['rejection'])) {
-        problems.push(`trace ${id}: a rejected trace has a rejection, and a published one has none`);
-    }
-    if (rejected === isRecord(trace['page'])) {
-        problems.push(`trace ${id}: a published trace has a page, and a rejected one has none`);
     }
     if (!isRecord(trace['page'])) continue;
     const slug = String(trace['page']['slug']);
@@ -535,18 +497,11 @@ for (const [id, service] of services) {
     }
 }
 
-// A stub is a service known only from its rails. It holds nothing a source would give, so the mark cannot outlive
-// what it says, and it names tracks that are there, none that another stub names.
+// A stub is a service known only from its rails. It names tracks that are there, none that another stub names.
 const stubbed = new Map<string, string>();
 for (const [id, service] of services) {
     const { stub } = service;
-    if (!isRecord(stub)) {
-        if (service['routings'] === undefined) problems.push(`service ${id}: it has neither \`routings\` nor \`stub\``);
-        continue;
-    }
-    for (const field of ['when', 'names', 'routings']) {
-        if (service[field] !== undefined) problems.push(`service ${id}: a stub holds no \`${field}\``);
-    }
+    if (!isRecord(stub)) continue;
     const named = records(stub['tracks']);
     for (const part of named) {
         const name = String(part['track']);

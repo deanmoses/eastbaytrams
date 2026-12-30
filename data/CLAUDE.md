@@ -19,7 +19,7 @@ Some records have rules of their own, in `.claude/rules/`. They load when you op
 - **A track or a service:** run `python3 maps/network/build.py` and commit the map file with it.
 - **A new town:** run `python3 maps/network/fetch.py` for its limits, then the map's build.
 - **A photograph's file or crop:** `photos/CLAUDE.md` says how its copies are made. `photos/publish.py` alone writes `photos/images.json`, and a photograph with no copy there is on no page.
-- **A schema:** change the `staging` views in `views.sql` with it. A new kind of record also needs a view in `raw`, and its folder in `FOLDERS` in both `check_views.py` and `site/check-data.ts`.
+- **A schema:** a rule about one record's own fields goes in its schema, and one that needs another record in `site/check-data.ts`. A `required` inside `if`, `then`, `else` or `not` names its fields in a `properties` beside it, each as `true`, or the check stops. Change the `staging` views in `views.sql` with it. A new kind of record also needs a view in `raw`, and its folder in `FOLDERS` in both `check_views.py` and `site/check-data.ts`.
 - **Anything:** `scripts/lint.sh` runs every check of the records. The head of each check's file says what it refuses.
 
 ## Facts and claims

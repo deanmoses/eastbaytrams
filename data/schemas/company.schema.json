@@ -33,7 +33,7 @@
             "minItems": 1
         },
         "successor": {
-            "description": "The company its track and services passed to when it ended, by that company's id.",
+            "description": "The company its track and services passed to when it ended, by that company's id. Its `when` is the day they passed.",
             "type": "object",
             "properties": {
                 "company": {
@@ -54,9 +54,8 @@
             "type": "object",
             "properties": {
                 "slug": {
-                    "description": "The page's address, in lower case with hyphens: `key-system`. Once the page is live it does not change without a redirect.",
-                    "type": "string",
-                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                    "description": "The page's address: `key-system`.",
+                    "$ref": "common.schema.json#/$defs/slug"
                 },
                 "title": {
                     "description": "The page's heading, as `The Key System`.",

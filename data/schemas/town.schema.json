@@ -22,9 +22,8 @@
             "type": "object",
             "properties": {
                 "slug": {
-                    "description": "The page's address: the name in lower case with hyphens, as `san-pablo`. Once the page is live it does not change without a redirect.",
-                    "type": "string",
-                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                    "description": "The page's address: the name in lower case with hyphens, as `san-pablo`.",
+                    "$ref": "common.schema.json#/$defs/slug"
                 },
                 "photo": {
                     "description": "The photograph that leads the page, by its id in data/rail/photos/, picked by hand. It has to be one whose `place.town` is this town and that has copies for the web, or the site's build stops. Left out where the town has no photograph.",

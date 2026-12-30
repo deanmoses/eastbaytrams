@@ -2,15 +2,14 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "service.schema.json",
     "title": "Service",
-    "description": "What a passenger rode: cars running regularly between two ends. docs/domain-model.md says when a service is the same service. Its `when` is its life: the day it first ran and the day it last ran.",
+    "description": "What a passenger rode: cars running regularly between two ends. docs/domain-model.md says when a service is the same service. Its `when` is its life: the day it first ran and the day it last ran. It has `routings`, or a `stub` where it is known only from its rails.",
     "type": "object",
     "properties": {
         "id": {
             "$ref": "common.schema.json#/$defs/id"
         },
         "type": {
-            "description": "Whether it was a tram or a train.",
-            "enum": ["tram", "train"]
+            "$ref": "common.schema.json#/$defs/tramOrTrain"
         },
         "when": {
             "$ref": "common.schema.json#/$defs/when"
@@ -18,6 +17,7 @@
         "names": {
             "description": "The numbers and names it carried. Each has a number, a name or both.",
             "type": "array",
+            "minItems": 1,
             "items": {
                 "type": "object",
                 "properties": {
@@ -39,12 +39,27 @@
                     }
                 },
                 "required": ["basis"],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "if": {
+                    "not": {
+                        "properties": {
+                            "number": true
+                        },
+                        "required": ["number"]
+                    }
+                },
+                "then": {
+                    "properties": {
+                        "name": true
+                    },
+                    "required": ["name"]
+                }
             }
         },
         "operators": {
             "description": "Who ran it, each by the company's id, in the order they ran it. An entry's `when` is a day a source shows the company running it, not a span. The day the service passed from one company to the next is that company's `successor`, in its own record, and is never repeated here.",
             "type": "array",
+            "minItems": 1,
             "items": {
                 "type": "object",
                 "properties": {
@@ -65,6 +80,7 @@
         "routings": {
             "description": "The paths it took over track, each for the time it held.",
             "type": "array",
+            "minItems": 1,
             "items": {
                 "type": "object",
                 "properties": {
@@ -79,6 +95,7 @@
                             "type": "object",
                             "properties": {
                                 "legs": {
+                                    "description": "The tracks it rode, in the order the car ran. Each leg ends where the next begins.",
                                     "type": "array",
                                     "items": {
                                         "type": "object",
@@ -174,9 +191,8 @@
             "type": "object",
             "properties": {
                 "slug": {
-                    "description": "The page's address, in lower case with hyphens: `24-dwight-way`. Once the page is live it does not change without a redirect.",
-                    "type": "string",
-                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                    "description": "The page's address: `24-dwight-way`.",
+                    "$ref": "common.schema.json#/$defs/slug"
                 },
                 "title": {
                     "description": "The page's heading: the service's name with every word spelled out, or its street or place where it has no name.",
@@ -204,5 +220,24 @@
         }
     },
     "required": ["id", "type"],
-    "additionalProperties": false
+    "additionalProperties": false,
+    "if": {
+        "properties": {
+            "stub": true
+        },
+        "required": ["stub"]
+    },
+    "then": {
+        "properties": {
+            "when": false,
+            "names": false,
+            "routings": false
+        }
+    },
+    "else": {
+        "properties": {
+            "routings": true
+        },
+        "required": ["routings"]
+    }
 }

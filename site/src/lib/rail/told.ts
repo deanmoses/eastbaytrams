@@ -211,7 +211,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
     /** The part of a track a dated fact holds for, in words. */
     function partOf(track: Track, use: Use): string {
         if (use.part !== undefined) return use.part;
-        const name = track.name ?? spelledOut(track.street);
+        const { name } = track;
         const [from, to] = use.between ?? [];
         return from === undefined || to === undefined ? name : `${name}, from ${spelledOut(from)} to ${spelledOut(to)}`;
     }
