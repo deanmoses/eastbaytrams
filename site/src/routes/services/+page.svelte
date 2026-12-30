@@ -31,9 +31,9 @@ docs/history-pages.md plans it, under "Service pages".
     /** What a row's miles say: a service not drawn to its end, and every train, has more than is drawn. */
     const miles = (service: Row): string =>
         `${inMiles(service.metres)}${service.drawn === 'part' || service.type === 'train' ? ' or more' : ''}`;
-    /** The years a service ran: "1909 to 1938", or "from 1909" or "until 1938" where one of them was not found. */
+    /** The years a service ran: "1909–1938", or "from 1909" or "until 1938" where one of them was not found. */
     function ran({ opened, closed }: Row): string {
-        if (opened !== undefined && closed !== undefined) return `${opened} to ${closed}`;
+        if (opened !== undefined && closed !== undefined) return `${opened}–${closed}`;
         if (opened !== undefined) return `from ${opened}`;
         return closed === undefined ? '' : `until ${closed}`;
     }
@@ -75,7 +75,10 @@ docs/history-pages.md plans it, under "Service pages".
             <table>
                 <thead>
                     <tr>
-                        <th scope="col">Line</th><th scope="col">Kind</th><th scope="col">Through</th><th scope="col">
+                        <th scope="col">Line</th><th scope="col" class="wide">Kind</th><th scope="col">Through</th><th
+                            scope="col"
+                            class="wide"
+                        >
                             Miles
                         </th><th scope="col">Ran</th>
                     </tr>
@@ -90,10 +93,10 @@ docs/history-pages.md plans it, under "Service pages".
                                     <a href={resolve('/services/[slug]', { slug: service.slug })}>{service.name}</a>
                                 {/if}
                             </th>
-                            <td>{service.type === 'tram' ? 'Tram' : 'Train'}</td>
+                            <td class="wide">{service.type === 'tram' ? 'Tram' : 'Train'}</td>
                             <td>{through(service.towns)}</td>
-                            <td>{miles(service)}</td>
-                            <td>{ran(service)}</td>
+                            <td class="wide">{miles(service)}</td>
+                            <td class="ran">{ran(service)}</td>
                         </tr>
                     {/each}
                 </tbody>
@@ -102,8 +105,26 @@ docs/history-pages.md plans it, under "Service pages".
     {/each}
     <p>
         <small>
-            A length marked &ldquo;or more&rdquo; is of a line not drawn to its end. A line with no link is known only
-            from its rails, and has no page yet.
+            <span class="wide">A length marked &ldquo;or more&rdquo; is of a line not drawn to its end.</span> A line with
+            no link is known only from its rails, and has no page yet.
         </small>
     </p>
 </main>
+
+<style>
+    /* The tables ask the page's own width, not the window's. */
+    main {
+        container-type: inline-size;
+    }
+
+    .ran {
+        white-space: nowrap;
+    }
+
+    /* On a phone five columns leave each a word wide, so the kind and the length go, with the note on lengths. */
+    @container (width < 34rem) {
+        .wide {
+            display: none;
+        }
+    }
+</style>
