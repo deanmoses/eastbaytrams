@@ -65,5 +65,10 @@
         "track": "ot-29th-ave",
         "name": "Park St",
         "reason": "Open: 23rd Avenue and Park Street both reach 29th Avenue at the foot of the bridge, so the track has no length. How the rails came from 23rd Avenue to the Park Street bridge was not read from a map. docs/research/open-questions.md has it."
+    },
+    {
+        "fault": "apart",
+        "streets": ["Harrison Street Bridge", "Webster St"],
+        "reason": "The bridge's way begins in Webster Street at 2nd Street, at a junction of today's street. The address files have no house numbers on Webster Street south of 4th Street, so the check's nearest point of the street is 171 m off. Seen in the address files on 29 December 2026."
     }
 ]

@@ -1,0 +1,8 @@
+{
+    "id": "usgs-oakland-west-1949/west-alameda-yard",
+    "source": "usgs-oakland-west-1949",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Oakland%20West_293623_1949_24000_geo.tif",
+    "statement": "The map draws a railway west from Webster Street in Alameda along the north of the island, and a curve from it south beside Main Street.",
+    "medium": "scan",
+    "accessed": "2026-12-29"
+}

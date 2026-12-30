@@ -83,7 +83,7 @@ The named piers in the 1931 file:
 - **Oakland's shore between the Key Route pier and the Oakland Mole** runs along a straight wall in both files, on the line of today's Outer Harbor. Both surveys draw it. Not checked against another map.
 - **The west shore near Candlestick Point** has a straight edge in the 1931 file at about 122.402 west, where the survey's own sheet ends. It lies outside the frames the maps draw.
 - **The Berkeley pier's outer end is from 1941,** not 1931. The pier was built by 1929 and not lengthened, so the line should hold.
-- **The track lines are read by eye,** not surveyed. Only the Key Route pier and the Oakland Mole were seen with rails on a map of the time, the 1915 sheet. The Alameda Mole's was not.
+- **The track lines are read by eye,** not surveyed. The 1915 sheet draws rails on all three piers. The network map reads the Alameda Mole's from that sheet, up to about 45 m south of the line here.
 - **In the 1920 file no pier is named and no track is given.** The 1920 sheet's lines do not mark piers as piers.
 - **The names of the bodies of water are the build's,** not the Census's: `San Francisco Bay`, `Oakland Estuary`, `San Leandro Bay`, `Lake Merritt`. San Pablo Bay is not split off.
 

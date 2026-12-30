@@ -1,0 +1,63 @@
+{
+    "id": "sp-main-st",
+    "name": "Main Street",
+    "street": "Main St",
+    "from": "Central Ave",
+    "to": "Alameda Pier",
+    "basis": {
+        "claims": [
+            "alameda-post/encinal-avenue-line-to-the-pier",
+            "wikipedia/encinal-avenue-line-streets",
+            "usgs-san-francisco-1915/alameda-pier",
+            "usgs-oakland-west-1949/west-alameda-yard"
+        ]
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "claims": ["usgs-san-francisco-1915/alameda-pier"]
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "steam",
+            "when": {
+                "from": {
+                    "date": "1878-06-01",
+                    "basis": {
+                        "claims": [
+                            "alameda-museum-quarterly-2022/trestles-along-main-street",
+                            "wikipedia/1878-06-01-opened"
+                        ],
+                        "reasoning": "The South Pacific Coast's way to the pier, so its day is the pier's."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1911-06-01",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-06-01-opened"],
+                        "reasoning": "Before that it was a steam line."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1941-01-18",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-01-18-closed"],
+                        "reasoning": "The last trains ran just after midnight that Saturday."
+                    }
+                }
+            }
+        }
+    ]
+}

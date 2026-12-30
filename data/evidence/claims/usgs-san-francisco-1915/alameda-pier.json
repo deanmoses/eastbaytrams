@@ -1,0 +1,9 @@
+{
+    "id": "usgs-san-francisco-1915/alameda-pier",
+    "source": "usgs-san-francisco-1915",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco_298898_1915_62500_geo.tif",
+    "quote": "SOUTHERN PACIFIC",
+    "statement": "The map draws the Southern Pacific's railway from the west of Alameda along the pier on the south side of the estuary to ferry slips at its end, with a ferry's way on from them to San Francisco. A branch comes to it from the south, where Main Street is today, and another from the east.",
+    "medium": "scan",
+    "accessed": "2026-12-29"
+}

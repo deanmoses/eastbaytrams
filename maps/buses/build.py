@@ -82,6 +82,9 @@ M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, anywhere in the East Bay.
 M_SQUASH = math.cos(math.radians(37.8))
 
+# Ways of the historic lines that no bus can run along: a bridge that is gone, with a road tunnel beside it.
+GONE = ("Harrison Street Bridge",)
+
 # The lines to draw for --check, by id.
 CHECK = [
     "key-25",
@@ -453,7 +456,7 @@ def follow(lines, routes, shapes):
         for street in line["streets"]:
             # The lambda is only called within this pass of the loop, so it reads this street.
             followed = defaultdict(lambda: [0] * len(street["pieces"]))  # noqa: B023
-            for i, piece in enumerate(street["pieces"]):
+            for i, piece in enumerate(street["pieces"] if street["street"] not in GONE else []):
                 for number, ax, ay, bx, by, way in grid.near(piece.x, piece.y):
                     side = 1 if same_way(way, piece.bearing) else 2
                     if followed[number][i] & side or apart(way, piece.bearing) > TURN:

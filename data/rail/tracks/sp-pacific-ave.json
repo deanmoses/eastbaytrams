@@ -1,0 +1,62 @@
+{
+    "id": "sp-pacific-ave",
+    "name": "Pacific Avenue",
+    "street": "Pacific Ave",
+    "from": "Main St",
+    "to": "Marshall Way",
+    "basis": {
+        "claims": [
+            "alameda-post/lincoln-avenue-line-to-the-pier",
+            "wikipedia/lincoln-avenue-line-streets",
+            "bridge-report-1927/way-to-the-alameda-pier"
+        ]
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "claims": ["alameda-post/lincoln-avenue-line-to-the-pier"]
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "steam",
+            "when": {
+                "from": {
+                    "date": "1864",
+                    "basis": {
+                        "claims": ["wikipedia/1864-opened", "alameda-post/1864-train-veered-on-marshall-way"],
+                        "reasoning": "The railroad's wharf was at the foot of Pacific Avenue and was given up in 1873. Whether trains ran here between then and the electric trains was not found."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1911-08-01",
+                    "basis": {
+                        "claims": [
+                            "alameda-museum-quarterly-2022/1911-08-01-loop-service",
+                            "oakland-tribune/1911-12-19-opened"
+                        ],
+                        "reasoning": "No report of the day itself was found. The newspaper has the trains running by 19 December 1911. Before that it was a steam line."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1941-01-18",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-01-18-closed"],
+                        "reasoning": "The last trains ran just after midnight that Saturday."
+                    }
+                }
+            }
+        }
+    ]
+}

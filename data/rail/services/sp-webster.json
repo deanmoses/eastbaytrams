@@ -67,7 +67,7 @@
                 "url": "https://archive.org/details/california-railroad-commission-decisions_29"
             }
         ],
-        "caveat": "The Harrison Street bridge to Alameda is gone, and neither it nor the way to it from Webster Street is drawn. In Alameda only the link on 8th Street is drawn as this line's own: the trams went round the town on the track of the Lincoln Avenue and Encinal Avenue lines. A newspaper of 1911 names 8th Street; that the link ran from Lincoln Avenue to Central Avenue is our reading. The Southern Pacific ran both a train and a tram over this line."
+        "caveat": "The trams’ way from the Harrison Street bridge to Lincoln Avenue is not drawn. In Alameda only the link on 8th Street is drawn as the trams’ own: they went round the town on the track of the Lincoln Avenue and Encinal Avenue lines. A newspaper of 1911 names 8th Street; that the link ran from Lincoln Avenue to Central Avenue is our reading. The Southern Pacific ran both a train and a tram over this line."
     },
     "routings": [
         {
@@ -80,17 +80,51 @@
                             "basis": {
                                 "claims": ["railroad-commission-volumes/webster-st", "san-francisco-call/webster-st"]
                             }
+                        },
+                        {
+                            "track": "sp-webster-st-oakland",
+                            "between": ["6th St", "Harrison Street Bridge"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/webster-street-line-to-the-pier",
+                                    "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-harrison-street-bridge",
+                            "between": ["Webster St", "West Alameda Yard"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/webster-street-line-to-the-pier",
+                                    "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-west-alameda-yard",
+                            "between": ["Harrison Street Bridge", "Alameda Pier"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/webster-street-line-to-the-pier",
+                                    "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-alameda-pier",
+                            "between": ["West Alameda Yard", "the Alameda ferry slips"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/webster-street-line-to-the-pier",
+                                    "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"
+                                ]
+                            }
                         }
                     ],
                     "goes on": [
                         {
                             "at": "20th St",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-                            }
-                        },
-                        {
-                            "at": "6th St",
                             "basis": {
                                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
@@ -129,7 +163,13 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["san-francisco-call/1913-07-25-crosstown-route"],
+                    "reasoning": "The trams left the train's way at the foot of the Harrison Street bridge and ran to Lincoln Avenue at 8th Street. That way is not held yet."
+                }
+            }
         }
     ]
 }

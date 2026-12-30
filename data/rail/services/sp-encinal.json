@@ -81,8 +81,40 @@
                             "track": "sp-encinal-ave",
                             "between": ["Fernside Blvd", "Sherman St"],
                             "basis": {
-                                "claims": ["bridge-report-1927/encinal-ave-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
+                                "claims": [
+                                    "alameda-post/encinal-avenue-line-to-the-pier",
+                                    "wikipedia/encinal-avenue-line-streets"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-central-ave",
+                            "between": ["Sherman St", "Main St"],
+                            "basis": {
+                                "claims": [
+                                    "alameda-post/encinal-avenue-line-to-the-pier",
+                                    "wikipedia/encinal-avenue-line-streets"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-main-st",
+                            "between": ["Central Ave", "Alameda Pier"],
+                            "basis": {
+                                "claims": [
+                                    "alameda-post/encinal-avenue-line-to-the-pier",
+                                    "wikipedia/encinal-avenue-line-streets"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-alameda-pier",
+                            "between": ["Main St", "the Alameda ferry slips"],
+                            "basis": {
+                                "claims": [
+                                    "alameda-post/encinal-avenue-line-to-the-pier",
+                                    "wikipedia/encinal-avenue-line-streets"
+                                ]
                             }
                         }
                     ],
@@ -92,42 +124,16 @@
                             "basis": {
                                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
-                        },
-                        {
-                            "at": "Sherman St",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-                            }
-                        }
-                    ]
-                },
-                {
-                    "legs": [
-                        {
-                            "track": "sp-central-ave",
-                            "between": ["Sherman St", "Webster St"],
-                            "basis": {
-                                "claims": ["bridge-report-1927/central-ave-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        }
-                    ],
-                    "goes on": [
-                        {
-                            "at": "Sherman St",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-                            }
-                        },
-                        {
-                            "at": "Webster St",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-                            }
                         }
                     ]
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["sp-bulletin/1939-01-15-last-boat-to-the-alameda-pier"],
+                    "reasoning": "From 15 January 1939 the trains ran by the Fruitvale bridge and the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
         }
     ]
 }

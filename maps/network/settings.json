@@ -56,6 +56,10 @@
         "the Key Route ferry slips": [
             -122.3469,
             37.8174
+        ],
+        "the Alameda ferry slips": [
+            -122.33175,
+            37.79657
         ]
     },
     "straightened": {
@@ -833,6 +837,152 @@
                     ]
                 ],
                 "source": "City of San Francisco, Board of Engineers, map of May 1927: a straight line drawn by eye from East 15th Street to East 18th Street. Good to about 50 m."
+            }
+        ],
+        "Alameda Pier": [
+            {
+                "points": [
+                    [
+                        -122.294888,
+                        37.789623
+                    ],
+                    [
+                        -122.2963,
+                        37.78984
+                    ],
+                    [
+                        -122.29745,
+                        37.78992
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the yard's main tracks, which freight still used, read off the map by eye from the end of the curve in Main Street. Good to about 20 m."
+            },
+            {
+                "points": [
+                    [
+                        -122.29745,
+                        37.78992
+                    ],
+                    [
+                        -122.29965,
+                        37.78996
+                    ],
+                    [
+                        -122.3025,
+                        37.79019
+                    ],
+                    [
+                        -122.3063,
+                        37.79112
+                    ],
+                    [
+                        -122.3101,
+                        37.79187
+                    ],
+                    [
+                        -122.3139,
+                        37.79272
+                    ],
+                    [
+                        -122.3177,
+                        37.79362
+                    ],
+                    [
+                        -122.3215,
+                        37.79454
+                    ],
+                    [
+                        -122.32416,
+                        37.7952
+                    ],
+                    [
+                        -122.32682,
+                        37.79585
+                    ],
+                    [
+                        -122.32939,
+                        37.7963
+                    ],
+                    [
+                        -122.33175,
+                        37.79657
+                    ]
+                ],
+                "source": "US Geological Survey, San Francisco, 1:62,500, edition of 1915, read off the map by eye and moved 0.0012 degrees east, and north by 0.0016 at the shore to 0.0020 at the slips: the sheet lies that far off, by today's streets in the west of Alameda and by the slips in the survey of 1931. The middle of the tracks it draws along the pier. Good to about 40 m."
+            }
+        ],
+        "West Alameda Yard": [
+            {
+                "points": [
+                    [
+                        -122.27671,
+                        37.79005
+                    ],
+                    [
+                        -122.28628,
+                        37.79002
+                    ],
+                    [
+                        -122.29442,
+                        37.78996
+                    ],
+                    [
+                        -122.29745,
+                        37.78992
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the main track through the yard, read off the map by eye. The sheet of 1915 has the train's track in the same place. Good to about 20 m."
+            }
+        ],
+        "Harrison Street Bridge": [
+            {
+                "points": [
+                    [
+                        -122.273973,
+                        37.795117
+                    ],
+                    [
+                        -122.27407,
+                        37.7945
+                    ],
+                    [
+                        -122.27385,
+                        37.79389
+                    ],
+                    [
+                        -122.27382,
+                        37.79327
+                    ],
+                    [
+                        -122.274,
+                        37.79291
+                    ],
+                    [
+                        -122.27445,
+                        37.79224
+                    ],
+                    [
+                        -122.27484,
+                        37.79168
+                    ],
+                    [
+                        -122.2754,
+                        37.7906
+                    ],
+                    [
+                        -122.27546,
+                        37.79042
+                    ],
+                    [
+                        -122.27612,
+                        37.79012
+                    ],
+                    [
+                        -122.27671,
+                        37.79005
+                    ]
+                ],
+                "source": "US Geological Survey, San Francisco, 1:62,500, edition of 1915, read off the map by eye and moved 0.0011 degrees east and 0.0018 north, by today's streets on both sides of the estuary: the track that leaves Webster Street at 2nd Street, the bridge, and the curve west to the yard. Good to about 40 m."
             }
         ]
     },
@@ -1779,6 +1929,103 @@
                 ]
             ],
             "source": "US Coast and Geodetic Survey, 1931, as maps/shoreline/data/ has it. The trestle, which it draws as a line, is given a width of 20 m. Cut off at the east by a straight line where the marsh and filled land of 1931 begin."
+        },
+        "Alameda Pier": {
+            "ring": [
+                [
+                    -122.324383,
+                    37.795702
+                ],
+                [
+                    -122.328195,
+                    37.796466
+                ],
+                [
+                    -122.329959,
+                    37.797006
+                ],
+                [
+                    -122.330301,
+                    37.797051
+                ],
+                [
+                    -122.330692,
+                    37.796767
+                ],
+                [
+                    -122.332374,
+                    37.797133
+                ],
+                [
+                    -122.332431,
+                    37.797062
+                ],
+                [
+                    -122.332434,
+                    37.796985
+                ],
+                [
+                    -122.331547,
+                    37.796658
+                ],
+                [
+                    -122.331669,
+                    37.796481
+                ],
+                [
+                    -122.332826,
+                    37.796674
+                ],
+                [
+                    -122.33293,
+                    37.796652
+                ],
+                [
+                    -122.332938,
+                    37.796588
+                ],
+                [
+                    -122.332177,
+                    37.796318
+                ],
+                [
+                    -122.332234,
+                    37.796212
+                ],
+                [
+                    -122.333014,
+                    37.796321
+                ],
+                [
+                    -122.333056,
+                    37.796281
+                ],
+                [
+                    -122.332224,
+                    37.79615
+                ],
+                [
+                    -122.331362,
+                    37.796036
+                ],
+                [
+                    -122.33144,
+                    37.79587
+                ],
+                [
+                    -122.330528,
+                    37.795837
+                ],
+                [
+                    -122.326773,
+                    37.795522
+                ],
+                [
+                    -122.324553,
+                    37.795027
+                ]
+            ],
+            "source": "US Coast and Geodetic Survey, 1931, as maps/shoreline/data/ has it. Cut off at the east by a straight line where the filled land of 1931 begins."
         }
     },
     "ferries": {
@@ -1855,6 +2102,39 @@
                 ]
             ],
             "source": "US Geological Survey, San Francisco, 1:62,500, edition of 1915, read off the map by eye and moved 0.0020 degrees north and 0.0010 east: the sheet lies that far off, by today's streets in Oakland and by the slips of the Key Route Pier in the survey of 1931. Good to about 100 m. The dashed line from the slips of the Key Route Pier round Goat Island, to where it joins the Oakland Pier's."
+        },
+        "Alameda ferry": {
+            "lines": [
+                "Ferry to",
+                "San Francisco"
+            ],
+            "points": [
+                [
+                    -122.33175,
+                    37.79657
+                ],
+                [
+                    -122.3453,
+                    37.79932
+                ],
+                [
+                    -122.35276,
+                    37.80087
+                ],
+                [
+                    -122.35737,
+                    37.80171
+                ],
+                [
+                    -122.36092,
+                    37.8019
+                ],
+                [
+                    -122.36411,
+                    37.80203
+                ]
+            ],
+            "source": "US Geological Survey, San Francisco, 1:62,500, edition of 1915, read off the map by eye and moved 0.0020 degrees north and 0.0010 east, as the other two ferries are. Good to about 100 m. The dashed line from the slips of the Alameda Pier, to where it joins the Oakland Pier's."
         }
     }
 }

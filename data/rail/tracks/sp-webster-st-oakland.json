@@ -4,7 +4,7 @@
     "street": "Webster St",
     "town": "Oakland",
     "from": "20th St",
-    "to": "6th St",
+    "to": "Harrison Street Bridge",
     "basis": {
         "claims": [
             "railroad-commission-volumes/webster-st",
@@ -77,11 +77,19 @@
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }
-        },
+        }
+    ],
+    "stretches": [
         {
-            "at": "6th St",
+            "between": ["6th St", "Harrison Street Bridge"],
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "wikipedia/webster-street-line-to-the-pier",
+                    "wikipedia/webster-street-track-from-2nd-street",
+                    "usgs-san-francisco-1915/harrison-street-bridge",
+                    "bridge-report-1927/webster-st-to-the-foot-of-the-bridge"
+                ],
+                "reasoning": "The decision of 1926 gives the track from 6th Street. The trains came on down the street to the bridge, and the map of 1915 has them leave it at 2nd Street."
             }
         }
     ]
