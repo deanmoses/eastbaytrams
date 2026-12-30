@@ -33,6 +33,9 @@ OUT = HERE / "data" / "network.geojson"
 NEAR = 170
 # Two pieces of one street are joined across a gap up to this long, in metres.
 GAP = 420
+# A street's dead end is a side stub, and no way on, where the straight link over the gap beside it would turn back
+# by more than this many degrees. The gap is then joined at the junction the stub leaves.
+BACK = 90
 # A divided street: two stretches of one street that run side by side between these distances apart, in metres,
 # for at least this share of the shorter one's length, are the two roadways of it.
 TWIN_FROM, TWIN_TO, TWIN_SHARE = 5, 45, 0.6
@@ -335,6 +338,31 @@ def unkinked(points):
     return kept + [points[-1]]
 
 
+def with_straightened(streets, changes):
+    """The streets, with a stretch that has been bent since the trams put back the way it ran: settings.json's
+    `straightened`.
+
+    Each entry names today's stretch by its two ends, `today`, and gives the `points` it ran by. As with a way in
+    `own ground`, an end written as the very point of a street's junction is that junction.
+    """
+    at = {
+        tuple(points[end]): node for its in streets.values() for a, b, points in its for node, end in ((a, 0), (b, -1))
+    }
+    streets = dict(streets)
+    for name, entries in changes.items():
+        for entry in entries:
+            today = {tuple(point) for point in entry["today"]}
+            kept = [its for its in streets.get(name, []) if {tuple(its[2][0]), tuple(its[2][-1])} != today]
+            if len(kept) != len(streets.get(name, [])) - 1:
+                raise SystemExit(f"settings.json: `straightened` names no one stretch of {name!r} in data/streets.json")
+            points = entry["points"]
+            ends = [at.get(tuple(point)) for point in (points[0], points[-1])]
+            if None in ends:
+                raise SystemExit(f"settings.json: `straightened` ends {name!r} at a point that is no street's junction")
+            streets[name] = [*kept, [*ends, points]]
+    return streets
+
+
 def with_own_ground(streets, ways):
     """The streets, with the ways in settings.json's `own ground` that rails took off the streets.
 
@@ -421,11 +449,33 @@ class Streets:
                     key = tuple(sorted((piece[a], piece[b])))
                     if d <= GAP and d < closest.get(key, (math.inf,))[0]:
                         closest[key] = (d, a, b)
-        for d, a, b in closest.values():
+        ends = [self.past_stub(links, a, b) for _, a, b in closest.values()]
+        for a, b in ends:
+            d = metres(self.where[a], self.where[b])
             # A gap counts as a little longer than it is, so that a run which could as well go by a street
             # that is drawn there takes the street.
             links[a].append((b, d * 1.1, [list(self.where[a]), list(self.where[b])]))
             links[b].append((a, d * 1.1, [list(self.where[b]), list(self.where[a])]))
+
+    def past_stub(self, links, a, b):
+        """The two junctions to join over a gap, given the two that lie closest: past any side stub.
+
+        Where a street breaks off, a stub of it to one side can reach nearer to the far piece than its true end
+        does. Joined at the stub's tip, the line would go out along the stub and come back.
+        """
+        for _ in range(2):
+            a, b = b, a
+            onward = links[a]
+            if len(onward) == 1:
+                (ax, ay), (bx, by) = xy_m(self.where[a]), xy_m(self.where[b])
+                nx, ny = xy_m(self.where[onward[0][0]])
+                # The way on from the link's end: more than BACK degrees from the way the link comes in.
+                turn = math.atan2(
+                    (ax - bx) * (ny - ay) - (ay - by) * (nx - ax), (ax - bx) * (nx - ax) + (ay - by) * (ny - ay)
+                )
+                if abs(math.degrees(turn)) > BACK:
+                    a = onward[0][0]
+        return a, b
 
     def along(self, street, start):
         """Shortest way from one junction to every other, staying on one street."""
@@ -1059,6 +1109,7 @@ def build():
     """The file's text, how many lines and ends it holds, and what could not be traced or placed."""
     settings = json.loads((HERE / "settings.json").read_text())
     streets = json.loads((HERE / "data" / "streets.json").read_text())
+    streets = with_straightened(streets, settings["straightened"])
     network = Network(Streets(with_own_ground(streets, settings["own ground"])), settings)
     return (*network.text(), network.failed)
 

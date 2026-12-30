@@ -202,6 +202,13 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the repo's research, on 28 December 2026.
 - **Would settle it:** Sappers; the 1927 map read at the head of Lakeshore Avenue.
 
+### Did the Chestnut Street route end at First Street or at Second Street?
+
+- **Bears on:** `key-chestnut`, the track `key-chestnut-st`.
+- **Known:** the Railroad Commission's decision of 17 April 1925 has the track run 2,176 feet from 8th Street to a terminal at First Street, and the 1932 list ends the route there. The Commission's decision of 13 May 1935 has it "now operated" between Second and Eighth streets. Whether the end was cut back a block between the two, or one of them is loose, is not known. The map stops short of both, where today's street ends.
+- **Looked:** the kept texts, with `scripts/search_sources.py` for Chestnut Street with 8th Street and with track, cars and railway, on 29 December 2026: the Oakland Tribune of April and June 1918 has First Street, and nothing was found between 1925 and 1935.
+- **Would settle it:** a company track map of the 1930s; Sappers.
+
 ### The Ninth Street line's exact place on its own ground
 
 - **Bears on:** `sp-ninth`, and the ways in `own ground` of `maps/network/settings.json`.
@@ -398,3 +405,8 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Bore on:** rows of `line-dates-evidence.md` and `line-dates.md`.
 - **Settled on 28 December 2026** by the session that had read the sources: the rows now say that trains ran "to 55th Avenue" in July 1912 and not on the first day, that the Ellsworth Street line's cut-back of 1931 has a source at the East Bay Hills Project, that November 1934 for the trains' letters rests on the 1932 list alone, and that no source gives years for the Shipyard Railway on Ninth Street. What stayed in doubt has the two questions above "Settled".
+
+### Where was the north end of the Chestnut Street route?
+
+- **Bore on:** `key-chestnut`, the track `key-chestnut-st`.
+- **Settled on 29 December 2026:** on 8th Street at Chestnut Street. The Railroad Commission's decisions of 1918, of 17 April 1925 and of 13 May 1935 all have it there, the second as "a connection with the double track street railway" on 8th Street, and so does the Oakland Tribune of 29 April 1918. The map used to follow today's street, which turns west into Adeline Street 22 m short of 8th Street. The 1927 map of the suburban lines draws every street there straight across 8th Street, though it does not letter Chestnut Street, and today's street is in one line on both sides of the gap, so the map now draws the last block straight.

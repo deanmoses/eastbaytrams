@@ -31,9 +31,21 @@ const network = (stretches: Stretch[], ends: Point[]): Network => ({
 const found = (stretches: Stretch[], ends: Point[]): string[] =>
     suspects(network(stretches, ends)).map((suspect) => `${suspect.fault} ${suspect.street}`);
 
-test('a straight street with a corner and both ends marked is no suspect', () => {
-    const street = stretch('Corner St', place(0, 0), place(30, 0), place(30, 30));
-    assert.deepEqual(found([street], [place(0, 0), place(30, 30)]), []);
+test('a street with a bend and both ends marked is no suspect', () => {
+    const street = stretch('Bend St', place(0, 0), place(30, 0), place(50, 30));
+    assert.deepEqual(found([street], [place(0, 0), place(50, 30)]), []);
+});
+
+test('a corner inside one street is a turn, and one from street to street is not', () => {
+    const corner = stretch('Corner St', place(0, 0), place(30, 0), place(30, 30));
+    assert.deepEqual(found([corner], [place(0, 0), place(30, 30)]), ['turn Corner St']);
+    const pair = [stretch('First St', place(0, 0), place(30, 0)), stretch('Second St', place(30, 0), place(30, 30))];
+    assert.deepEqual(found(pair, [place(0, 0), place(30, 30)]), []);
+});
+
+test('a line that goes out along a side stub and back is a turn', () => {
+    const street = stretch('Stub St', place(0, 0), place(20, 0), place(26, 5), place(30, 0), place(50, 0));
+    assert.deepEqual(found([street], [place(0, 0), place(50, 0)]), ['turn Stub St']);
 });
 
 test('a hook at the end of a line is a turn', () => {

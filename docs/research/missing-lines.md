@@ -221,7 +221,7 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
 
 ### Chestnut Street
 
-- **Bears on:** `key-chestnut`, which the data ends at 3rd Street.
+- **Bears on:** `key-chestnut`, which the data ends a block south of 3rd Street, where today's street ends.
 - **What the sources say:** a single track on Chestnut Street from the double track on 8th Street to a terminal at 1st Street, 2,176 feet, with a turnout between 7th and 3rd streets. `read`. Built in 1918 by the Emergency Transportation Company for the workers of the Moore Shipbuilding Company, run by the tram company on a lease, and sold to the Key System in April 1925.
 - **Sources say:**
     - Volume 26, decision 14811 of 17 April 1925, application 10968: "A line of single track street railway located on Chestnut street, from a connection with the double track street railway of the Key System Transit Company on Eighth street, to terminal at First street, 2176 feet, with a turnout between Seventh and Third streets".

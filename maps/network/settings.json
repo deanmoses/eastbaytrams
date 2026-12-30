@@ -58,6 +58,41 @@
             37.8174
         ]
     },
+    "straightened": {
+        "Chestnut St": [
+            {
+                "today": [
+                    [
+                        -122.287266,
+                        37.803729
+                    ],
+                    [
+                        -122.287903,
+                        37.804668
+                    ]
+                ],
+                "points": [
+                    [
+                        -122.287266,
+                        37.803729
+                    ],
+                    [
+                        -122.287151,
+                        37.804046
+                    ],
+                    [
+                        -122.287007,
+                        37.804444
+                    ],
+                    [
+                        -122.286927,
+                        37.804628
+                    ]
+                ],
+                "source": "City of San Francisco, Board of Engineers, Suburban Lines of the Southern Pacific Co. and Key System Transit Co., May 1927: it draws every street here straight across 7th Street and 8th Street. Today's street turns west into Adeline Street about 22 m short of 8th Street. The last point is the junction in 8th Street that is in line with today's Chestnut Street on both sides, from 7th Street and from 10th Street."
+            }
+        ]
+    },
     "own ground": {
         "Gill Tract": [
             {

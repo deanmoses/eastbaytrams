@@ -8,8 +8,10 @@ import type { Kind, Stretch, Network, Point } from './types.ts';
 
 const M_PER_DEG = 111_320;
 const M_SQUASH = Math.cos((37.8 * Math.PI) / 180);
-// A single turn sharper than this, in degrees, is a hook or a spike. A street corner is 90.
-const SHARP = 110;
+// A single turn sharper than this, in degrees, is a hook, a spike, or a corner. A line that turns a corner goes on as
+// another street, so a corner inside one street is a bit of some other street, or a straight link over a gap.
+// At 110 this missed a stub at 95 degrees and a hook at 85. At 70 it finds winding hill streets.
+const SHARP = 80;
 // Within this many metres along a stretch, turning that undoes itself by this many degrees is a step sideways.
 const WINDOW = 60;
 const WIGGLE = 65;
@@ -158,7 +160,7 @@ function stubs(stretches: Stretch[]): Suspect[] {
 /**
  * Every place in the file where the shape of a line looks wrong:
  *
- * - `turn`: a single turn sharper than a street corner, which is a hook or a spike.
+ * - `turn`: a single turn about as sharp as a street corner or sharper, inside one street.
  * - `step`: a step sideways and back within a short way.
  * - `short`: a street's whole run of one kind of line is so short it draws as a stub. A run is counted across
  *   the stretches it is split into, since the file splits a stretch at each town limit.
