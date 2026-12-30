@@ -15,6 +15,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         PLACE_SIZE,
         baseDrawing,
         drawing,
+        pathData,
         projection,
         slopeBeside,
         spotsAlong,
@@ -157,6 +158,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     // A dot grows as the reader comes closer, with the lines.
     const pinSize = $derived(round(4 + 3.5 * weight));
     const sea = $derived(waterPath(water, view));
+    const piers = $derived((network.piers ?? []).map((pier) => `${pathData(pier.ring, view.xy)}Z`).join(''));
+    const ferries = $derived((network.ferries ?? []).map((ferry) => pathData(ferry.points, view.xy)).join(''));
 
     /** Where a label is set on the drawing, before any lift off its street. */
     function spot(label: Label) {
@@ -225,7 +228,13 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     // A landmark's name keeps off the lettering and off the lines at full strength.
     const ground = $derived.by(() => {
         if (!base) return undefined;
-        return baseDrawing(base, view, [...litSpots, ...lettered.flatMap((label) => label.spots)], seen);
+        return baseDrawing(
+            base,
+            view,
+            [...litSpots, ...lettered.flatMap((label) => label.spots)],
+            seen,
+            network.ferries,
+        );
     });
 </script>
 
@@ -273,6 +282,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         {#if ground}<path class="area" d={ground.areas} />{/if}
         <!-- The thin edge in the same color closes the hairline seams between neighboring bodies of water. -->
         <path class="water" fill-rule="evenodd" d={sea} />
+        <!-- A pier lies over the water it stood in, and over the land that has since been filled round it. -->
+        {#if piers}<path class="pier" d={piers} />{/if}
 
         {#if ground}
             {#each ground.streets as street (street.class)}<path class={['street', street.class]} d={street.d} />{/each}
@@ -280,6 +291,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
             <path class="span" d={ground.spans} />
             <!-- eslint-disable-next-line svelte/require-each-key -- a dot has nothing that names it -->
             {#each ground.dots as dot}<circle class="spot" cx={round(dot[0])} cy={round(dot[1])} r="4" />{/each}
+        {/if}
+
+        <!-- Dots across the bay. Each has a rim of the water's color, so that it shows on land filled since too. -->
+        {#if ferries}
+            <path class="ferry rim" d={ferries} />
+            <path class="ferry" d={ferries} />
         {/if}
 
         <!-- Lettering marked "under" lies beneath the lines, inked lightly: the town names of a close picture. -->
@@ -408,6 +425,27 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         fill: var(--map-water);
         stroke: var(--map-water);
         stroke-width: 1.5;
+    }
+
+    /* A dash of no length with a round end is a dot. */
+    .ferry {
+        fill: none;
+        stroke: var(--map-on-water);
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-dasharray: 0 11;
+    }
+
+    .ferry.rim {
+        stroke: var(--map-water);
+        stroke-width: 7;
+    }
+
+    .pier {
+        fill: color-mix(in srgb, var(--map-freeway) 45%, var(--map-paper));
+        stroke: var(--map-freeway);
+        stroke-width: 1.5;
+        stroke-linejoin: round;
     }
 
     .casing,

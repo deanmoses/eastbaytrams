@@ -85,8 +85,22 @@
                 {
                     "legs": [
                         {
+                            "track": "sp-oakland-pier",
+                            "between": ["the Oakland ferry slips", "7th St"],
+                            "basis": {
+                                "claims": ["wikipedia/shattuck-avenue-line-streets"]
+                            }
+                        },
+                        {
+                            "track": "sp-shore-line",
+                            "between": ["7th St", "Stanford Ave"],
+                            "basis": {
+                                "claims": ["wikipedia/shattuck-avenue-line-streets"]
+                            }
+                        },
+                        {
                             "track": "sp-stanford-ave",
-                            "between": ["Peladeau St", "Adeline St"],
+                            "between": ["Shore Line", "Adeline St"],
                             "basis": {
                                 "claims": [
                                     "east-bay-hills-project/ninth-street-junction",
@@ -149,19 +163,15 @@
                                 ]
                             }
                         }
-                    ],
-                    "goes on": [
-                        {
-                            "at": "Peladeau St",
-                            "where": "On to the main line along the shore, and by it to the 16th Street station and the Oakland pier.",
-                            "basis": {
-                                "claims": ["wikipedia/ninth-street-line-streets"],
-                                "reasoning": "The article gives the same way on from Stanford Avenue for both lines."
-                            }
-                        }
                     ]
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
         }
     ]
 }

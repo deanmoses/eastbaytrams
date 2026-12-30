@@ -1,5 +1,5 @@
 {
-    "about": "What the map build needs that is no record of the network, written by hand. `places` are spots a track or a leg may name where no cross street marks its end, each as longitude and latitude. `own ground` is where rails left the streets for ground of their own, by a name of today: each piece is its points in order and the `source` they were read from. `also called` gives the other names the Census files a street under, by the name the records use. `names` is what streets were called while cars ran on them. build.py, fetch.py and data/check_legs.py read it.",
+    "about": "What the map build needs that is no record of the network, written by hand. `places` are spots a track or a leg may name where no cross street marks its end, each as longitude and latitude. `own ground` is where rails left the streets for ground of their own, by a name of today: each piece is its points in order and the `source` they were read from. `piers` is the outline of a ferry pier the trains ran out on, by the name the map letters it with, and the `source` it was taken from. `ferries` is the way a ferry took from a pier across the bay, by its name, which the map letters over the bay broken into `lines`: its points in order and the `source`. `also called` gives the other names the Census files a street under, by the name the records use. `names` is what streets were called while cars ran on them. build.py, fetch.py and data/check_legs.py read it.",
     "places": {
         "downtown Oakland": [
             -122.2713,
@@ -48,6 +48,10 @@
         "Chestnut Street's south end": [
             -122.2885,
             37.7997
+        ],
+        "the Oakland ferry slips": [
+            -122.32962,
+            37.807712
         ]
     },
     "own ground": {
@@ -227,6 +231,257 @@
                     ]
                 ],
                 "source": "US Census Bureau, TIGER/Line 2008, Alameda County: the path from Doyle Street to Powell Street and the railroad from there to Stanford Avenue. The last block, to 61st Street, is taken along Doyle Street, beside which the track lay."
+            }
+        ],
+        "Shore Line": [
+            {
+                "points": [
+                    [
+                        -122.289575,
+                        37.83804
+                    ],
+                    [
+                        -122.290088,
+                        37.837681
+                    ],
+                    [
+                        -122.290531,
+                        37.837338
+                    ],
+                    [
+                        -122.290826,
+                        37.836974
+                    ],
+                    [
+                        -122.291011,
+                        37.8365
+                    ],
+                    [
+                        -122.291038,
+                        37.835916
+                    ],
+                    [
+                        -122.291011,
+                        37.835187
+                    ],
+                    [
+                        -122.290992,
+                        37.833437
+                    ],
+                    [
+                        -122.291029,
+                        37.832416
+                    ],
+                    [
+                        -122.291038,
+                        37.831395
+                    ],
+                    [
+                        -122.291112,
+                        37.829426
+                    ],
+                    [
+                        -122.291223,
+                        37.827457
+                    ],
+                    [
+                        -122.291288,
+                        37.826582
+                    ],
+                    [
+                        -122.291415,
+                        37.825022
+                    ],
+                    [
+                        -122.291577,
+                        37.824172
+                    ],
+                    [
+                        -122.291954,
+                        37.823236
+                    ],
+                    [
+                        -122.292438,
+                        37.822215
+                    ],
+                    [
+                        -122.293031,
+                        37.821194
+                    ],
+                    [
+                        -122.293677,
+                        37.820173
+                    ],
+                    [
+                        -122.294485,
+                        37.818897
+                    ],
+                    [
+                        -122.295346,
+                        37.817961
+                    ],
+                    [
+                        -122.2961,
+                        37.817025
+                    ],
+                    [
+                        -122.296638,
+                        37.816345
+                    ],
+                    [
+                        -122.297392,
+                        37.815749
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the track nearest the land is read off the map by eye, down to 18th Street. Good to about 15 m."
+            },
+            {
+                "points": [
+                    [
+                        -122.297392,
+                        37.815749
+                    ],
+                    [
+                        -122.298469,
+                        37.814984
+                    ],
+                    [
+                        -122.299331,
+                        37.814473
+                    ],
+                    [
+                        -122.300054,
+                        37.813986
+                    ],
+                    [
+                        -122.301285,
+                        37.813111
+                    ],
+                    [
+                        -122.302269,
+                        37.812382
+                    ],
+                    [
+                        -122.303254,
+                        37.811555
+                    ],
+                    [
+                        -122.304238,
+                        37.810826
+                    ],
+                    [
+                        -122.305469,
+                        37.809902
+                    ],
+                    [
+                        -122.3067,
+                        37.809173
+                    ],
+                    [
+                        -122.307808,
+                        37.808736
+                    ],
+                    [
+                        -122.308546,
+                        37.808287
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the track nearest the land is read off the map by eye, past the 16th Street station to 7th Street. Good to about 15 m."
+            },
+            {
+                "points": [
+                    [
+                        -122.295649,
+                        37.815997
+                    ],
+                    [
+                        -122.297392,
+                        37.815749
+                    ]
+                ],
+                "source": "A straight line from the corner of 18th Street and Wood Street to the track. The trains climbed here to the upper platforms of the 16th Street station, by a curve no map read shows."
+            }
+        ],
+        "Oakland Pier": [
+            {
+                "points": [
+                    [
+                        -122.308546,
+                        37.808287
+                    ],
+                    [
+                        -122.310762,
+                        37.808221
+                    ],
+                    [
+                        -122.312631,
+                        37.808336
+                    ],
+                    [
+                        -122.315123,
+                        37.8085
+                    ],
+                    [
+                        -122.317408,
+                        37.808779
+                    ],
+                    [
+                        -122.320523,
+                        37.80891
+                    ],
+                    [
+                        -122.322808,
+                        37.808582
+                    ],
+                    [
+                        -122.325715,
+                        37.808221
+                    ],
+                    [
+                        -122.327792,
+                        37.807958
+                    ],
+                    [
+                        -122.32962,
+                        37.807712
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the track nearest the land is read off the map by eye, along the south side of the pier, which the electric trains had. Good to about 30 m."
+            }
+        ],
+        "Halcyon Court": [
+            {
+                "points": [
+                    [
+                        -122.261859,
+                        37.852745
+                    ],
+                    [
+                        -122.2613,
+                        37.8529
+                    ],
+                    [
+                        -122.26098,
+                        37.85328
+                    ],
+                    [
+                        -122.260816,
+                        37.853813
+                    ],
+                    [
+                        -122.260953,
+                        37.854472
+                    ],
+                    [
+                        -122.261074,
+                        37.855043
+                    ],
+                    [
+                        -122.261266,
+                        37.85602
+                    ]
+                ],
+                "source": "The East Bay Hills Project's account of the line: a curved cut from Woolsey Street to Prince Street, today's Halcyon Court, and a cut from Webster Street to Ashby Avenue. The street is the Census's. The curve is drawn by eye between its two ends, good to about 30 m."
             }
         ]
     },
@@ -740,6 +995,180 @@
                     "note": "The year was not found. Oakland's Webster Street is another street, and kept its name."
                 }
             ]
+        }
+    },
+    "piers": {
+        "Oakland Pier": {
+            "ring": [
+                [
+                    -122.325521,
+                    37.806808
+                ],
+                [
+                    -122.327455,
+                    37.80528
+                ],
+                [
+                    -122.327683,
+                    37.80528
+                ],
+                [
+                    -122.327626,
+                    37.805504
+                ],
+                [
+                    -122.328025,
+                    37.805819
+                ],
+                [
+                    -122.32865,
+                    37.805549
+                ],
+                [
+                    -122.328594,
+                    37.805774
+                ],
+                [
+                    -122.328992,
+                    37.806089
+                ],
+                [
+                    -122.329732,
+                    37.805774
+                ],
+                [
+                    -122.329732,
+                    37.805909
+                ],
+                [
+                    -122.328423,
+                    37.806898
+                ],
+                [
+                    -122.328423,
+                    37.807033
+                ],
+                [
+                    -122.328764,
+                    37.807303
+                ],
+                [
+                    -122.329675,
+                    37.807168
+                ],
+                [
+                    -122.330301,
+                    37.807258
+                ],
+                [
+                    -122.331154,
+                    37.806988
+                ],
+                [
+                    -122.331439,
+                    37.807033
+                ],
+                [
+                    -122.331666,
+                    37.807438
+                ],
+                [
+                    -122.330415,
+                    37.807438
+                ],
+                [
+                    -122.33013,
+                    37.807618
+                ],
+                [
+                    -122.33013,
+                    37.808247
+                ],
+                [
+                    -122.330358,
+                    37.808427
+                ],
+                [
+                    -122.331553,
+                    37.808427
+                ],
+                [
+                    -122.332235,
+                    37.808562
+                ],
+                [
+                    -122.332008,
+                    37.808697
+                ],
+                [
+                    -122.331894,
+                    37.808967
+                ],
+                [
+                    -122.332235,
+                    37.809192
+                ],
+                [
+                    -122.332122,
+                    37.809372
+                ],
+                [
+                    -122.332292,
+                    37.809461
+                ],
+                [
+                    -122.332292,
+                    37.809821
+                ],
+                [
+                    -122.332122,
+                    37.810001
+                ],
+                [
+                    -122.332406,
+                    37.810406
+                ],
+                [
+                    -122.327057,
+                    37.809866
+                ],
+                [
+                    -122.326659,
+                    37.810091
+                ],
+                [
+                    -122.326545,
+                    37.810586
+                ],
+                [
+                    -122.3237,
+                    37.810316
+                ]
+            ],
+            "source": "US Coast and Geodetic Survey, 1931, as maps/shoreline/data/water-1931.json has the shore. Cut off at the east by a straight line where the filled land of 1931 begins."
+        }
+    },
+    "ferries": {
+        "Ferry to San Francisco": {
+            "lines": [
+                "Ferry to",
+                "San Francisco"
+            ],
+            "points": [
+                [
+                    -122.32962,
+                    37.807712
+                ],
+                [
+                    -122.3644,
+                    37.80005
+                ],
+                [
+                    -122.3916,
+                    37.79402
+                ]
+            ],
+            "source": "US Geological Survey, San Francisco, 1:62,500, edition of 1915: the dashed line from the slips of the Oakland Pier, south of Goat Island, to the Ferry Building, read off the map by eye. Good to about 100 m."
         }
     }
 }

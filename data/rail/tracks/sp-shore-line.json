@@ -1,0 +1,50 @@
+{
+    "id": "sp-shore-line",
+    "name": "Shore line",
+    "street": "Shore Line",
+    "from": "Stanford Ave",
+    "to": "7th St",
+    "basis": {
+        "claims": [
+            "wikipedia/ninth-street-line-streets",
+            "wikipedia/shattuck-avenue-line-streets",
+            "usgs-oakland-west-1949/shore-track-and-oakland-mole"
+        ],
+        "reasoning": "The Southern Pacific's main line, which its steam trains shared. The name is ours: it is the way from Stanford Avenue by the 16th Street station to 7th Street."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "claims": ["usgs-oakland-west-1949/shore-track-and-oakland-mole"]
+            }
+        }
+    ],
+    "use": [
+        {
+            "part": "South of the approach to the Bay Bridge",
+            "when": {
+                "to": {
+                    "date": "1939-01-14",
+                    "basis": {
+                        "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
+                        "reasoning": "The day before the trains went over the Bay Bridge."
+                    }
+                }
+            }
+        },
+        {
+            "part": "North of the approach to the Bay Bridge",
+            "when": {
+                "to": {
+                    "date": "1941-07-25",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed-2"],
+                        "against": ["sp-bulletin/1941-07-26-service-discontinued"],
+                        "reasoning": "The last runs were that evening. The company's magazine gives 26 July."
+                    }
+                }
+            }
+        }
+    ]
+}

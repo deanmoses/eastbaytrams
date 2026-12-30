@@ -2,7 +2,7 @@
     "id": "sp-stanford-ave",
     "name": "Stanford Avenue",
     "street": "Stanford Ave",
-    "from": "Peladeau St",
+    "from": "Shore Line",
     "to": "Adeline St",
     "basis": {
         "claims": [
@@ -44,15 +44,6 @@
                     }
                 }
             }
-        }
-    ],
-    "goes on": [
-        {
-            "at": "Peladeau St",
-            "basis": {
-                "claims": ["wikipedia/ninth-street-line-streets"]
-            },
-            "where": "On to the main line along the shore, and by it to the 16th Street station and the Oakland pier."
         }
     ],
     "stretches": [

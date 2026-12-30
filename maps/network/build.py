@@ -1043,6 +1043,11 @@ class Network:
             "type": "FeatureCollection",
             "about": ABOUT,
             "names": {street: names for street, names in self.settings["names"]["streets"].items() if street in drawn},
+            "piers": [{"name": name, "ring": pier["ring"]} for name, pier in self.settings["piers"].items()],
+            "ferries": [
+                {"name": name, "lines": ferry["lines"], "points": ferry["points"]}
+                for name, ferry in self.settings["ferries"].items()
+            ],
         }
         text = json.dumps(head, ensure_ascii=False)[:-1] + ', "features": [\n'
         text += ",\n".join(json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in features) + "\n]}\n"

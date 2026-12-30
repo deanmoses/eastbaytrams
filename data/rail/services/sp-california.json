@@ -60,6 +60,27 @@
                 {
                     "legs": [
                         {
+                            "track": "sp-oakland-pier",
+                            "between": ["the Oakland ferry slips", "7th St"],
+                            "basis": {
+                                "claims": ["wikipedia/california-street-line-streets"]
+                            }
+                        },
+                        {
+                            "track": "sp-shore-line",
+                            "between": ["7th St", "Stanford Ave"],
+                            "basis": {
+                                "claims": ["wikipedia/california-street-line-streets"]
+                            }
+                        },
+                        {
+                            "track": "sp-stanford-ave",
+                            "between": ["Shore Line", "California St"],
+                            "basis": {
+                                "claims": ["wikipedia/california-street-line-streets"]
+                            }
+                        },
+                        {
                             "track": "sp-california-st",
                             "between": ["Stanford Ave", "Monterey Ave"],
                             "basis": {
@@ -81,14 +102,6 @@
                             "basis": {
                                 "claims": ["bridge-report-1927/colusa-ave-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        }
-                    ],
-                    "goes on": [
-                        {
-                            "at": "Stanford Ave",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
                         }
                     ]

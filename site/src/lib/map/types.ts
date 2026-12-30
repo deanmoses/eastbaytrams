@@ -84,6 +84,16 @@ export interface End {
  */
 export interface Network {
     features: (Stretch | End)[];
+    /** The ferry piers the trains ran out on, which are gone: each one's outline in the trams' time. */
+    piers?: { name: string; ring: Point[] }[];
+    ferries?: Ferry[];
+}
+
+/** A ferry the trains met: its name, broken into lines of lettering, and its way over the bay from the pier. */
+export interface Ferry {
+    name: string;
+    lines: string[];
+    points: Point[];
 }
 
 /** A body of water in `data/water.json`. */

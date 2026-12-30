@@ -1,0 +1,50 @@
+{
+    "id": "sp-woolsey-st",
+    "name": "Woolsey Street",
+    "street": "Woolsey St",
+    "from": "Adeline St",
+    "to": "Halcyon Court",
+    "basis": {
+        "claims": [
+            "wikipedia/ellsworth-street-line-streets",
+            "east-bay-hills-project/ellsworth-line-by-woolsey-and-halcyon-court"
+        ]
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "claims": ["wikipedia/ellsworth-street-line-streets"]
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1911-12-31",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/1911-12-31-opened",
+                            "oakland-tribune/1912-01-01-ellsworth-street"
+                        ],
+                        "against": ["wikipedia/1912-01-03-ellsworth-street"],
+                        "reasoning": "3 January 1912 by Wikipedia, against the newspaper of 1 January."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/1933-03-closed"],
+                        "reasoning": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                    }
+                }
+            }
+        }
+    ]
+}

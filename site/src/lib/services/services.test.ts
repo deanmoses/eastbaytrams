@@ -304,10 +304,16 @@ test('a train service comes out as the files have it', () => {
     assert.equal(shattuck.company, 'The Southern Pacific');
     assert.deepEqual(
         shattuck.events.map((event) => event.did),
-        ['Opened as a steam line', 'Became an electric line', 'Closed'],
+        ['Opened as a steam line', 'Became an electric line', 'Closed', 'Closed'],
     );
+    // The trains left the pier for the Bay Bridge before the line closed.
+    assert.deepEqual(
+        shattuck.events.slice(-2).map((event) => event.part),
+        ['Oakland Pier', 'the rest of the line'],
+    );
+    assert.equal(pages.find((candidate) => candidate.id === 'sp-ninth')?.events[0]?.whole, true);
     // An end the service only carries on from is no end of it.
-    assert.deepEqual(pages.find((candidate) => candidate.id === 'sp-seventh')?.ends, []);
+    assert.deepEqual(pages.find((candidate) => candidate.id === 'sp-seventh')?.ends, ['the Oakland ferry slips']);
 });
 
 test('a tram and a train on one street name each other', () => {

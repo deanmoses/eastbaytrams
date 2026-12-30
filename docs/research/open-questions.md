@@ -206,9 +206,17 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Bears on:** `sp-ninth`, and the ways in `own ground` of `maps/network/settings.json`.
 - **Known:** which way the line ran, all the way from Solano Avenue to Stanford Avenue. Across the Gill Tract it was placed from the Geological Survey's sheet of 1915, good to about 20 m, and from Heinz Avenue to Ocean Avenue from the sheet of 1949, good to about 15 m. Two things are drawn simpler than they were: the curve that cut the corner of Solano Avenue and Jackson Street, which is drawn as the corner, and the track beside Doyle Street south of 61st Street, which is drawn on the street.
-- **Not drawn:** the way on from Stanford Avenue at Peladeau Street to the 16th Street station and the Oakland pier. Wikipedia names it, and it was the main line along the shore, which the records hold for no service.
 - **Looked:** the East Bay Hills Project's pages, the two sheets and the Census's files of 2008, on 29 December 2026.
 - **Would settle it:** an aerial photograph of the 1930s that may be used, laid on today's streets. The East Bay Hills Project shows some of 1931, and does not say whose they are.
+
+### The electric trains' way to the piers and over the Bay Bridge
+
+- **Bears on:** every train line, `sp-` and `key-`.
+- **Known:** the Southern Pacific's Berkeley, 18th Street and Seventh Street lines ran out on the Oakland Pier, drawn from the Geological Survey's sheet of 1949. By Wikipedia the line from 18th Street climbed to the upper platforms of the 16th Street station; the curve is drawn as a straight line.
+- **Not drawn:** the Southern Pacific's Alameda pier, the Key System's pier, and the way over the Bay Bridge from 15 January 1939, with the approach the Southern Pacific's trains took to it.
+- **Not known:** the first day trains ran on the shore line and on the Oakland Pier, so their tracks hold none.
+- **Looked:** the East Bay Hills Project's pages, Wikipedia and the two sheets, on 29 December 2026.
+- **Would settle it:** the sheets of 1915 and 1949 read for the Alameda pier and the Key System's; a dated history of the Oakland Pier.
 
 ### Corners where today's streets stand apart
 

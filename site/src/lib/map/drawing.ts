@@ -6,6 +6,7 @@ import type {
     Base,
     Basis,
     End,
+    Ferry,
     Frame,
     Kind,
     Landmark,
@@ -126,7 +127,7 @@ function pixelPath(pixels: Pixel[]): string {
 }
 
 /** SVG path data for a line. */
-function pathData(points: Point[], xy: View['xy']): string {
+export function pathData(points: Point[], xy: View['xy']): string {
     return pixelPath(points.map((point) => xy(point)));
 }
 
@@ -263,6 +264,21 @@ function placeNames(landmark: Landmark, view: View): PlaceName[] {
 // Where along a line its name is tried: the middle first, then every sixteenth of the way, nearest the middle first.
 const LINE_SHARES = [8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15].map((part) => part / 16);
 
+// Where along its way a ferry's name is tried: the middle first. The first third is left out, since today's port has
+// filled the bay there.
+const FERRY_SHARES = Array.from({ length: 28 }, (_, index) => 0.33 + index * 0.02).toSorted(
+    (a, b) => Math.abs(a - 0.5) - Math.abs(b - 0.5),
+);
+
+/** Where a ferry's name may go, the best place first: under its way over the bay. */
+function ferryNames({ name, lines, points }: Ferry, view: View): PlaceName[] {
+    const pixels = points.map((point) => view.xy(point));
+    return FERRY_SHARES.flatMap((share): PlaceName[] => {
+        const at = alongLine(pixels, share);
+        return at ? [{ name, lines, at, anchor: 'middle', down: 32, water: true }] : [];
+    });
+}
+
 /** The spot a share of the way along a line on the drawing. */
 function alongLine(pixels: Pixel[], share: number): Pixel | undefined {
     const pieces = [...stretches(pixels)].map(([from, to]) => ({
@@ -352,13 +368,15 @@ const NAME_CLEAR = 5;
  * lines, a dot for each that is a point, and each one's name. `taken` is spots on the drawing that a name must keep
  * off, such as the lit lines and the page's own lettering: a point's name goes to another side of its dot to keep
  * clear of them and of the names before it, and a name with no clear place is left out, with its dot. A name lies
- * whole inside `within`, the part of the drawing a reader sees, where that is not all of it.
+ * whole inside `within`, the part of the drawing a reader sees, where that is not all of it. The names of `ferries` are
+ * set first.
  */
 export function baseDrawing(
     base: Base,
     view: View,
     taken: Pixel[] = [],
     [west, north, east, south]: Box = [0, 0, view.width, view.height],
+    ferries: Ferry[] = [],
 ): {
     streets: { class: Street['class']; d: string }[];
     areas: string;
@@ -382,16 +400,21 @@ export function baseDrawing(
     };
     const names: PlaceName[] = [];
     const spots: Pixel[] = [];
-    for (const landmark of base.landmarks) {
+    /** Sets a name at the first of its places that is clear, and says whether there was one. */
+    const set = (places: PlaceName[]): boolean => {
         // A name whose place is off the drawing, as a park's that the frame shows a corner of, is left out.
-        const name = placeNames(landmark, view)
+        const name = places
             .filter((place) => onDrawing(place.at))
             .map((place) => fitted(place, view.width))
             .find((place) => clear(place));
-        if (name === undefined) continue;
+        if (name === undefined) return false;
         names.push(name);
         boxes.push(boxOf(name));
-        if (landmark.kind === 'point') spots.push(view.xy(landmark.at));
+        return true;
+    };
+    for (const ferry of ferries) set(ferryNames(ferry, view));
+    for (const landmark of base.landmarks) {
+        if (set(placeNames(landmark, view)) && landmark.kind === 'point') spots.push(view.xy(landmark.at));
     }
     return {
         streets: classes.map((name) => ({

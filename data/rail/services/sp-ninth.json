@@ -109,6 +109,14 @@
                         {
                             "track": "sp-emeryville-greenway-south",
                             "between": ["61st St", "Stanford Ave"]
+                        },
+                        {
+                            "track": "sp-shore-line",
+                            "between": ["Stanford Ave", "7th St"]
+                        },
+                        {
+                            "track": "sp-oakland-pier",
+                            "between": ["7th St", "the Oakland ferry slips"]
                         }
                     ],
                     "basis": {
@@ -121,18 +129,15 @@
                             "oakland-tribune/1912-01-04-northern-terminal"
                         ],
                         "reasoning": "The line began at Thousand Oaks station, at Colusa Avenue, and not at The Alameda, where only the Shattuck Avenue trains ran."
-                    },
-                    "goes on": [
-                        {
-                            "at": "Stanford Ave",
-                            "where": "On to the main line along the shore, and by it to the 16th Street station and the Oakland pier.",
-                            "basis": {
-                                "claims": ["wikipedia/ninth-street-line-streets"]
-                            }
-                        }
-                    ]
+                    }
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
         }
     ]
 }

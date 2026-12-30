@@ -69,13 +69,50 @@
                                 "claims": ["bridge-report-1927/ellsworth-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
-                        }
-                    ],
-                    "goes on": [
+                        },
                         {
-                            "at": "Ashby Ave",
+                            "track": "sp-halcyon-court",
+                            "between": ["Ashby Ave", "Woolsey St"],
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["east-bay-hills-project/ellsworth-line-by-woolsey-and-halcyon-court"]
+                            }
+                        },
+                        {
+                            "track": "sp-woolsey-st",
+                            "between": ["Halcyon Court", "Adeline St"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/ellsworth-street-line-streets",
+                                    "east-bay-hills-project/ellsworth-line-by-woolsey-and-halcyon-court"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-adeline-st",
+                            "between": ["Woolsey St", "Stanford Ave"],
+                            "basis": {
+                                "claims": ["wikipedia/ellsworth-street-line-streets"]
+                            }
+                        },
+                        {
+                            "track": "sp-stanford-ave",
+                            "between": ["Adeline St", "Shore Line"],
+                            "basis": {
+                                "claims": ["wikipedia/ellsworth-street-line-streets"]
+                            }
+                        },
+                        {
+                            "track": "sp-shore-line",
+                            "between": ["Stanford Ave", "7th St"],
+                            "basis": {
+                                "claims": ["wikipedia/ellsworth-street-line-streets"]
+                            }
+                        },
+                        {
+                            "track": "sp-oakland-pier",
+                            "between": ["7th St", "the Oakland ferry slips"],
+                            "basis": {
+                                "claims": ["wikipedia/ellsworth-street-line-streets"]
                             }
                         }
                     ]

@@ -62,8 +62,22 @@
                 {
                     "legs": [
                         {
+                            "track": "sp-oakland-pier",
+                            "between": ["the Oakland ferry slips", "7th St"],
+                            "basis": {
+                                "claims": ["wikipedia/18th-street-line-to-the-pier"]
+                            }
+                        },
+                        {
+                            "track": "sp-shore-line",
+                            "between": ["7th St", "18th St"],
+                            "basis": {
+                                "claims": ["wikipedia/18th-street-line-to-the-pier"]
+                            }
+                        },
+                        {
                             "track": "sp-18th-st",
-                            "between": ["Wood St", "Market St"],
+                            "between": ["Shore Line", "Market St"],
                             "basis": {
                                 "claims": ["san-francisco-call/18th-st", "bridge-report-1927/18th-st-unnamed"],
                                 "reasoning": "The street is the one that fits where the line lies."
@@ -71,12 +85,6 @@
                         }
                     ],
                     "goes on": [
-                        {
-                            "at": "Wood St",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-                            }
-                        },
                         {
                             "at": "Market St",
                             "basis": {

@@ -6,7 +6,7 @@
     "to": "Ashby Ave",
     "basis": {
         "claims": ["bridge-report-1927/ellsworth-st-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. The 1927 map draws this as a Key System line; Wikimedia Commons notes that as an error. South of Ashby Avenue, where Ellsworth Street ends today, the map carries the line on a few blocks and across to Adeline Street."
+        "reasoning": "The street is the one that fits where the line lies. The 1927 map draws this as a Key System line; Wikimedia Commons notes that as an error."
     },
     "owners": [
         {
@@ -42,14 +42,6 @@
                         "reasoning": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
                     }
                 }
-            }
-        }
-    ],
-    "goes on": [
-        {
-            "at": "Ashby Ave",
-            "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }
         }
     ]

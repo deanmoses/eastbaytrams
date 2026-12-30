@@ -1,0 +1,36 @@
+{
+    "id": "sp-oakland-pier",
+    "name": "Oakland Pier",
+    "street": "Oakland Pier",
+    "from": "7th St",
+    "to": "the Oakland ferry slips",
+    "basis": {
+        "claims": [
+            "wikipedia/ninth-street-line-streets",
+            "wikipedia/seventh-street-line-to-the-pier",
+            "east-bay-hills-project/electric-trains-on-the-south-of-the-pier",
+            "usgs-oakland-west-1949/shore-track-and-oakland-mole"
+        ]
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "claims": ["usgs-oakland-west-1949/shore-track-and-oakland-mole"]
+            }
+        }
+    ],
+    "use": [
+        {
+            "when": {
+                "to": {
+                    "date": "1939-01-14",
+                    "basis": {
+                        "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
+                        "reasoning": "The day before the trains went over the Bay Bridge."
+                    }
+                }
+            }
+        }
+    ]
+}

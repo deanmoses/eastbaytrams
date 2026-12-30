@@ -2,11 +2,11 @@
     "id": "sp-7th-st",
     "name": "Seventh Street line",
     "street": "7th St",
-    "from": "Pine St",
+    "from": "Oakland Pier",
     "to": "Fallon St",
     "basis": {
         "claims": ["bridge-report-1927/7th-st-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. West of Pine Street the trains ran out to the Oakland pier, and east of Fallon Street along the main line to East Oakland."
+        "reasoning": "The street is the one that fits where the line lies. East of Fallon Street the trains ran along the main line to East Oakland."
     },
     "owners": [
         {
@@ -59,15 +59,17 @@
     ],
     "goes on": [
         {
-            "at": "Pine St",
-            "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-            }
-        },
-        {
             "at": "Fallon St",
             "basis": {
                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+            }
+        }
+    ],
+    "stretches": [
+        {
+            "between": ["Oakland Pier", "Pine St"],
+            "basis": {
+                "claims": ["wikipedia/seventh-street-line-to-the-pier"]
             }
         }
     ]

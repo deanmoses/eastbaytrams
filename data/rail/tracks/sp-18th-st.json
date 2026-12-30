@@ -2,7 +2,7 @@
     "id": "sp-18th-st",
     "name": "18th Street",
     "street": "18th St",
-    "from": "Wood St",
+    "from": "Shore Line",
     "to": "Market St",
     "basis": {
         "claims": ["san-francisco-call/18th-st", "bridge-report-1927/18th-st-unnamed"],
@@ -47,12 +47,6 @@
         }
     ],
     "goes on": [
-        {
-            "at": "Wood St",
-            "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-            }
-        },
         {
             "at": "Market St",
             "basis": {

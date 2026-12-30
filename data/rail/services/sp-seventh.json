@@ -89,6 +89,20 @@
                 {
                     "legs": [
                         {
+                            "track": "sp-oakland-pier",
+                            "between": ["the Oakland ferry slips", "7th St"],
+                            "basis": {
+                                "claims": ["wikipedia/seventh-street-line-to-the-pier"]
+                            }
+                        },
+                        {
+                            "track": "sp-7th-st",
+                            "between": ["Oakland Pier", "Pine St"],
+                            "basis": {
+                                "claims": ["wikipedia/seventh-street-line-to-the-pier"]
+                            }
+                        },
+                        {
                             "track": "sp-7th-st",
                             "between": ["Pine St", "Fallon St"],
                             "basis": {
@@ -99,12 +113,6 @@
                     ],
                     "goes on": [
                         {
-                            "at": "Pine St",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-                            }
-                        },
-                        {
                             "at": "Fallon St",
                             "basis": {
                                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
@@ -112,7 +120,13 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
         }
     ]
 }

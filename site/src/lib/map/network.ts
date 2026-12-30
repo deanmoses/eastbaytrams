@@ -123,7 +123,15 @@ export function networkOf(file: NetworkMap, services: Service[]): Network {
         },
     });
 
-    return { features: file.features.map((feature) => (isStretchInFile(feature) ? stretch(feature) : end(feature))) };
+    return {
+        features: file.features.map((feature) => (isStretchInFile(feature) ? stretch(feature) : end(feature))),
+        piers: (file.piers ?? []).map(({ name, ring }) => ({ name, ring: ring.map((point) => pointOf(point, name)) })),
+        ferries: (file.ferries ?? []).map(({ name, lines, points }) => ({
+            name,
+            lines,
+            points: points.map((point) => pointOf(point, name)),
+        })),
+    };
 }
 
 /** What a street was called while cars ran on it, as the map file's head gives it, by today's name. */

@@ -1,0 +1,8 @@
+{
+    "id": "usgs-oakland-west-1949/shore-track-and-oakland-mole",
+    "source": "usgs-oakland-west-1949",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Oakland%20West_293623_1949_24000_geo.tif",
+    "statement": "The map draws the Southern Pacific's tracks from Stanford Avenue down the shore, past the station at 16th Street, and out along the Oakland Mole to the ferry slips.",
+    "medium": "scan",
+    "accessed": "2026-12-29"
+}

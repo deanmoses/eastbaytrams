@@ -23,6 +23,58 @@
                 }
             }
         },
+        "piers": {
+            "description": "The ferry piers the trains ran out on, which are gone. `ring` is the pier's outline in the trams' time, each corner once.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "ring": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/point"
+                        },
+                        "minItems": 3
+                    }
+                },
+                "required": ["name", "ring"],
+                "additionalProperties": false
+            }
+        },
+        "ferries": {
+            "description": "The ferries the trains met. `lines` is the name broken into lines of lettering, and `points` the way over the bay, in order from the pier.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "lines": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "minItems": 1
+                    },
+                    "points": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/point"
+                        },
+                        "minItems": 2
+                    }
+                },
+                "required": ["name", "lines", "points"],
+                "additionalProperties": false
+            }
+        },
         "features": {
             "type": "array",
             "items": {

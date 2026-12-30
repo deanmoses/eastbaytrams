@@ -242,6 +242,8 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         });
     }
 
+    const piers = new Set((map.piers ?? []).map((pier) => pier.name));
+
     /** A date with its source, as a page takes it. */
     const dated = (part: string, written: string, claim: string | undefined, as?: Power, from?: Power): Dated => {
         const read = readOf(written);
@@ -287,6 +289,16 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         const marked = together.map((one): Dated =>
             first !== undefined && order(one.date, plain(first)) < 0 ? { ...one, earlier: true } : one,
         );
+        // A line to a ferry pier shared the way there with others, on tracks whose days are not the line's own. The
+        // day the line itself began or ended is then the day of all of it, but for what had closed before.
+        const days = marked.filter((one) => one.earlier !== true);
+        const day = own === undefined ? undefined : days.find((one) => one.date === plain(own.date));
+        if (day !== undefined && ridden.some((track) => piers.has(trackOf.get(track)?.street ?? ''))) {
+            if (days.length === 1) day.part = whole;
+            else if (what === 'closed' && days.every((one) => order(one.date, day.date) <= 0)) {
+                day.part = whole.replace('whole', 'rest of the');
+            }
+        }
         return [...marked, ...(own === undefined || told ? [] : [dated(whole, own.date, own.basis?.claims?.[0])])];
     }
 
