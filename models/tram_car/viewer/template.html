@@ -160,7 +160,8 @@ function profileAt(y) {
 // A point on the body. Round the car it lies on the straight line between two
 // ring points, so that paint and parts keep their true distances. `curved`
 // puts it on the nose curve itself: only directions are taken from that,
-// because distance along the curve is uneven near each tip.
+// because distance along the curve is uneven near each tip, which smears the
+// lettering there.
 function surfPoint(s, y, curved) {
   s = ((s % PERIM) + PERIM) % PERIM; y = Math.min(PY[TOP], Math.max(PY[0], y));
   let j = 0;
@@ -181,7 +182,7 @@ const DOORS = [[-3.861, -2.438], [2.438, 3.861]];       // along the side, eithe
 const DOOR_Y0 = 0.224, DOOR_H = 2.519, DOOR_R = 0.12, DOOR_DEPTH = 0.045, DOOR_RAMP = 0.03;
 const DOOR_S = [SIDE_A, SIDE_B].flatMap(base => DOORS.map(([x0, x1]) => [base + x0 + XS, base + x1 + XS]));
 // ROLL SIGNS, one on each nose and each side: where it starts round the car, its foot, width, height and letter height.
-// Each is a box let into the body, in the rendered look.
+// Each is a box let into the body, in the rendered look. A sign standing proud of the body looks stuck on.
 const SIGNS = [...[NOSE_FRONT, 0].map(c => [c - 0.66, 2.655, 1.32, 0.17, 0.11]), ...[SIDE_A, SIDE_B].map(base => [base + XS - 0.75, 2.69, 1.5, 0.15, 0.1])];
 const SIGN_RAMP = 0.018;
 // Every recess: centre and half size round the car and up it, corner radius, depth, the width of its sloping wall, and how fine a grid it needs.
@@ -372,6 +373,7 @@ function noseGlass(c) {   // the windscreen, and the cab side glass wrapping eac
 }
 // A window: a raised dark seal round the glass, with a fine joint outside it.
 // The seal's lip is what makes the edge of the glass read, most of all along the foot.
+// Flush glass with no seal, as on a modern tram, loses its edge and looks less like glass.
 const GASKET = 0.028;
 function pane(x, y, w, h, r) {
   rr(x - GASKET - 0.008, y - GASKET - 0.008, w + 2 * GASKET + 0.016, h + 2 * GASKET + 0.016, r + GASKET + 0.008, 'joint');
@@ -484,7 +486,8 @@ controls.minDistance = 5; controls.maxDistance = 80;
 const hemi = new THREE.HemisphereLight(0xffffff, 0xcfc6ac, 2.2);
 scene.add(hemi);
 // An open sky for the glass and paint to reflect: pale at the horizon, bluer overhead,
-// over the ground color. Only the rendered look uses it.
+// over the ground color. Only the rendered look uses it. A studio room in its place
+// makes the glass nearly black, with hard white rectangles in it.
 const skyGeo = new THREE.SphereGeometry(50, 96, 48), skyTint = [], sunDir = new THREE.Vector3(9, 14, 8).normalize();
 const horizon = new THREE.Color(COLORS.paper), zenith = new THREE.Color(COLORS.paper).lerp(new THREE.Color(COLORS.sky), 0.45), below = new THREE.Color(COLORS.ground);
 for (let i = 0; i < skyGeo.attributes.position.count; i++) {
@@ -531,6 +534,7 @@ const body = new THREE.Mesh(recessedShape, richBody);
 body.castShadow = true; tram.add(body);
 
 // Roof fairing: a low slab with rounded ends and edges. Its top is the top of the car.
+// Nothing but the charging contact goes on it: equipment makes the car look bigger.
 function slab(len, wid, r, depth, bevel) {
   const x = len / 2 - bevel, z = wid / 2 - bevel, s = new THREE.Shape();
   s.moveTo(-x + r, -z); s.lineTo(x - r, -z); s.quadraticCurveTo(x, -z, x, -z + r);
@@ -544,7 +548,8 @@ fairing.position.y = 3.1625 - 0.08; fairing.castShadow = true; tram.add(fairing)
 const contact = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.03, 0.5), flat(COLORS.contact));
 contact.position.set(-2.4, 3.168, 0); tram.add(contact);
 
-// Wheels: a steel tread on the rail and a flange inside it, in the groove.
+// Wheels: a steel tread on the rail and a flange inside it, in the groove. Only their feet show
+// below the skirt, which has no wheel arches: arches would change the settled shape.
 const treadGeo = new THREE.CylinderGeometry(0.225, 0.225, 0.12, 36).rotateX(Math.PI / 2);
 const flangeGeo = new THREE.CylinderGeometry(0.25, 0.25, 0.025, 36).rotateX(Math.PI / 2);
 for (const x of [-4.3, -3.3, 3.3, 4.3]) for (const z of [-0.7175, 0.7175]) {
@@ -553,7 +558,7 @@ for (const x of [-4.3, -3.3, 3.3, 4.3]) for (const z of [-0.7175, 0.7175]) {
 }
 
 // RAISED PARTS, shown in the rendered look only. Each sits over the same
-// feature in the paint, so the flat look still shows it.
+// feature in the paint, so the flat look still shows it. Keep that so for a new one.
 const details = new THREE.Group();
 const redLens = lens(COLORS.brick, 0.7), amberLens = lens(COLORS.amber, 0.45), hatch = part(COLORS.fairing, { roughness: 0.5 });
 for (const c of [NOSE_FRONT, 0]) {
@@ -615,7 +620,7 @@ const floorShape = new THREE.Shape(ringPoints(...profileAt(FLOOR)).map(([x, z]) 
 const floor = new THREE.Mesh(new THREE.ShapeGeometry(floorShape).rotateX(Math.PI / 2), within(COLORS.fairing, { roughness: 0.9 }));
 floor.position.y = FLOOR; floor.receiveShadow = true; interior.add(floor);
 // Seat cloth: the livery's lower body color, with a faint weave a shade darker.
-// The picture is one repeat, 6 cm across.
+// The picture is one repeat, 6 cm across. A pattern of squares in the belt line's color was distracting.
 const clothCanvas = document.createElement('canvas'); clothCanvas.width = clothCanvas.height = 128;
 const clothTex = new THREE.CanvasTexture(clothCanvas);
 clothTex.colorSpace = THREE.SRGBColorSpace; clothTex.wrapS = clothTex.wrapT = THREE.RepeatWrapping; clothTex.repeat.set(1 / 0.06, 1 / 0.06);
@@ -633,6 +638,7 @@ const railMat = within(COLORS.contact, { roughness: 0.3, metalness: 0.9 });
 const AISLE = 0.23;            // the middle of the aisle, across the car
 // A seat: a deep rounded cushion and a reclined, rounded back on one slim post,
 // with a grab handle on the corner by the aisle. dir is +1 or -1: which way along the car it faces.
+// Seats made of plain boxes look hard and cheap.
 const cushionGeo = slab(0.46, 0.45, 0.11, 0.05, 0.035), backGeo = slab(0.58, 0.45, 0.13, 0.03, 0.035);
 const postGeo = new THREE.CylinderGeometry(0.035, 0.045, 0.37, 16), footGeo = new THREE.CylinderGeometry(0.14, 0.15, 0.02, 24);
 const handleGeo = new THREE.TorusGeometry(0.075, 0.014, 10, 24, Math.PI).rotateY(Math.PI / 2);
@@ -654,7 +660,8 @@ for (const x of [0.36, 1.12, 1.88]) for (const dir of [-1, 1])            // two
   for (const z of [-0.86, -0.4, 0.86]) seat(dir * x, z, dir, z !== -0.86);
 for (const dir of [-1, 1]) for (const z of [-0.5, 0, 0.5]) seat(dir * 4.2, z, dir, false);   // a bench behind each windscreen: there is no cab
 
-// Poles and rails: brushed steel tube, bent round each corner, never jointed.
+// Poles and grab bars: brushed steel tube, bent round each corner, never jointed. Keep them few. Rails
+// along the aisle read as a cage, ochre tube with ball joints looks old-fashioned, and new trams have no hanging straps.
 // `points` are the corners of its run, and `bend` the radius it turns them with.
 function tube(points, bend = 0.12) {
   const v = points.map(p => new THREE.Vector3(...p)), path = new THREE.CurvePath();

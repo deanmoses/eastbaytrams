@@ -1,6 +1,6 @@
 """Build the tram drawings and the 3D viewer page.
 
-    python build.py
+    python3 build.py
 
 Reads the paint from liveries.json, which refers to colors in
 style/colors.tokens.json. Writes drawings/tram-<livery>.svg (front and side
