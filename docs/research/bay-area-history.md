@@ -79,7 +79,21 @@ Read on 29 December 2026 to check the About page's words that in many neighborho
 - **Key System.** Key System F trains used it from December 1942 until April 1958. Source: [Gribblenation](https://www.gribblenation.org/2023/12/northbrae-tunnel.html), [Wikipedia, Northbrae Tunnel](https://en.wikipedia.org/wiki/Northbrae_Tunnel).
 - **Today.** Berkeley reopened it to cars on 15 December 1962 as an extension of Solano Avenue. Source: [Gribblenation](https://www.gribblenation.org/2023/12/northbrae-tunnel.html).
 
-## The Berkeley Pier and the auto ferry
+## Ferries from Berkeley, and whether trams met them
+
+**No tram or train is known to have run to a ferry at Berkeley's shore.** There were two ferries, half a century apart. Read on 29 December 2026.
+
+- **The passenger ferry of 1874.** It began on 1 October 1874 from San Francisco's Green Street, 45 minutes over the bay to a landing with "thirteen hundred feet of planking", and "a stage ran from the ferry landing to the university". Source: Writers' Program, "Berkeley: The First Seventy-Five Years" (1941), page 44, which quotes the Alta California. So a horse-drawn stage met it, not a tram: the horse cars came 17 years later.
+- **Its pier** was at the foot of University Avenue. Source: [Berkeley Daily Planet, 2 October 2008](https://www.berkeleydailyplanet.com/issue/2008-10-02/article/31250).
+- **Its end is not settled,** and with it whether the horse cars of 1891 ever met a passenger boat. See "Did the University & Ferries horse cars meet a ferry?" in `open-questions.md`.
+- **The municipal wharf of 1909,** also at the foot of University Avenue, was "intended for a commuter ferry which never materialized". Source: [Wikipedia, Berkeley Pier](https://en.wikipedia.org/wiki/Berkeley_Pier).
+- **The auto ferry was barred from taking foot passengers.** The Golden Gate Ferry Company asked to carry them. The Key System and the Southern Pacific, whose own trains and ferries took people over the bay, opposed it, and the Railroad Commission refused on 25 January 1926 and again in March. The company asked again for vehicles only, and got its certificate on 7 July 1926 on the condition that "Said vessels shall not at any time or under any circumstance carry or transport foot passengers." People in a car or truck could ride. Source: Decision No. 17097, Application No. 12661, Railroad Commission Decisions, volume 28, pages 390 to 397; the refusal of a rehearing is in volume 27, from page 140.
+- **The bar seems to have held to the end.** The ferry's notice of November 1936 gives fares for an "Auto with driver, and not to exceed four additional passengers" and for trucks, and none for a person on foot. Source: East Bay Labor Journal, 27 November 1936. No order lifting the bar was found in the Commission's volumes 28 to 31, to June 1928. Later volumes were not found online.
+- **"3,621 passengers" on the first day,** in the Berkeley Daily Gazette of 17 June 1927, must be the people in the 1,851 vehicles, since the certificate let no others aboard. Do not read it as people on foot. Source: [Berkeley Historical Society newsletter, Fall 2023](https://berkhistory.org/wp-content/uploads/2023_fall_newsletter-.pdf).
+- **The trams stopped short of the pier.** The University Avenue cars ended at Third Street, by the 1932 route list, and closed on 1 February 1937. The boats left from the pier's far end, more than three miles out in the bay. No local bus or jitney to them was found. One page says the ferry was for people in cars "and later those on buses", with no source: [Pier Fishing in California](https://www.pierfishing.com/berkeley-pier/).
+- **How Berkeley's tram and train riders crossed the bay:** by the trains to the Southern Pacific's pier at Oakland and the Key System's pier, and the ferries from those.
+
+The auto ferry's own dates:
 
 - **The pier** was built in 1926 by the Golden Gate Ferry Company. Source: [Bay Conservation and Development Commission staff report](https://www.bcdc.ca.gov/wp-content/uploads/sites/354/2025/12/PierFerry_StaffReport_FinalADA.pdf).
 - **The auto ferry** ran from 16 June 1927 to 16 October 1937, by then under Southern Pacific-Golden Gate Ferries. Source: [Wikipedia, Berkeley Pier](https://en.wikipedia.org/wiki/Berkeley_Pier) and [Wikipedia, Golden Gate Ferry Company](https://en.wikipedia.org/wiki/Golden_Gate_Ferry_Company), which cite Ford, "Red Trains in the East Bay" (1977). The book has not been read. [KQED](https://www.kqed.org/news/10677697/history-of-the-berkeley-pier-a-ferry-tale) gives a different start year, 1929.

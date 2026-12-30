@@ -260,6 +260,13 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the address files in `maps/addresses/data/`, on 28 December 2026. No map of the time was read for any of them.
 - **Would settle it:** the 1916 map at each corner, which names every cross street.
 
+### Did the University & Ferries horse cars meet a ferry?
+
+- **Bears on:** what the campaign may say of the University Avenue line and the Berkeley Marina; the line's name.
+- **Known:** a passenger ferry from the foot of University Avenue began on 1 October 1874, met by a stage. The horse cars of the Claremont, University and Ferries Railroad ran from May 1891 to 1901, to the station at Fourth and Delaware streets. Whether passenger boats still ran then is not known. One web page has the service over by 1876, <https://www.pierfishing.com/berkeley-pier/>. But the Oakland directory of 1887 has a "supt West Berkeley Ferry" and an "engineer steamer Mare Island" living on University Avenue, that of 1889 a "Berkeley ferry boat" with its engineer and wharfinger, and that of 1891 two engineers of the Mare Island. The directory of 1897 lists "Berkeley Ferry, ft University av" beside a freight line, and those of 1908 and 1909 still have "West Berkeley Ferry, ft University av". None says whether it took passengers.
+- **Looked:** on 29 December 2026, the texts in `reference/research-sources/`, for the ferry, the wharf, the steamer and the horse cars; several web searches. The California Digital Newspaper Collection would not open: its check that the reader is a person did not pass by itself.
+- **Would settle it:** the San Francisco Call or the Daily Alta California of 1885 to 1901 at that collection, for "West Berkeley" with "ferry" or "Mare Island"; Phil Gale, "Ferries from Berkeley to SF: 1874-1937", Berkeley Historical Society Newsletter, Winter 2000, not found online; Ferrier, "Berkeley, California" (1933), on the Internet Archive for lending only.
+
 ## When
 
 ### The last day of each route closed in the 1930s
