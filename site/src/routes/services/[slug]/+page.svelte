@@ -6,9 +6,10 @@ section with no data is left off.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
-    import CellNote from '#lib/blocks/CellNote.svelte';
     import DateInWords from '#lib/blocks/DateInWords.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import NoteMarks from '#lib/blocks/NoteMarks.svelte';
+    import Notes from '#lib/blocks/Notes.svelte';
     import Notice from '#lib/blocks/Notice.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
@@ -18,7 +19,7 @@ section with no data is left off.
     import { described, listed } from '#lib/head.ts';
     import { inMiles, inWords, routeNamed, wasCalled } from '#lib/words.ts';
     import { busesInWords } from '#lib/services/buses.ts';
-    import { kindOf } from '#lib/sources/sources.ts';
+    import type { StreetRidden } from '#lib/services/types.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -101,6 +102,15 @@ section with no data is left off.
             const inside = left > 1 ? ', ' : and;
             return { number, slug: pageOf.get(number), joiner: left === 0 ? '' : inside };
         });
+    }
+    /**
+     * What is not read outright from a source that names the street: the rails in it, or that the service rode
+     * them. Nothing where both are.
+     */
+    function unsure(street: StreetRidden): string {
+        const how = { guessed: 'a guess', inferred: 'inferred' };
+        if (street.rails !== undefined) return `Rails ${how[street.rails]}`;
+        return street.rode === undefined ? '' : `${thing.charAt(0).toUpperCase()}${thing.slice(1)} ${how[street.rode]}`;
     }
     /** Whether any street was shared: the column is left off where none was. */
     const anyShared = $derived(service.streets.some((street) => street.shared.length > 0));
@@ -186,10 +196,9 @@ section with no data is left off.
                                 {event.did}{event.earlier ? `, before this ${thing}` : ''}
                             </td>
                             <td>
-                                {event.part.charAt(0).toUpperCase() + event.part.slice(1)}
-                                {#if event.cited !== undefined && event.link !== undefined}
-                                    <CellNote><a href={event.link}>{event.cited}</a></CellNote>
-                                {/if}
+                                {event.part.charAt(0).toUpperCase() + event.part.slice(1)}<NoteMarks
+                                    marks={event.marks}
+                                />
                             </td>
                         </tr>
                     {/each}
@@ -218,6 +227,7 @@ section with no data is left off.
                         {#if anyShared}
                             <th scope="col">{train ? 'Tram routes on the street' : 'Shared with'}</th>
                         {/if}
+                        <th scope="col">Known from</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -238,10 +248,13 @@ section with no data is left off.
                                     {/if}
                                 </td>
                             {/if}
+                            <td>
+                                {unsure(street)}<NoteMarks marks={street.marks} />
+                            </td>
                         </tr>
                         {#each street.formerly as old (old.name + old.town + old.where)}
                             <tr class="formerly">
-                                <td colspan={anyShared ? 2 : 1}>{wasCalled(old)}</td>
+                                <td colspan={anyShared ? 3 : 2}>{wasCalled(old)}</td>
                             </tr>
                         {/each}
                     {/each}
@@ -257,23 +270,18 @@ section with no data is left off.
         </section>
     {/if}
 
-    {#if service.sources.length > 0 || service.storySources.length > 0}
+    {#if service.notes.length > 0 || service.storySources.length > 0}
         <section>
             <h2>Sources</h2>
-            <ul>
-                {#each service.storySources as source (source.url)}
-                    <li><a href={source.url}>{source.title}</a></li>
-                {/each}
-                {#each service.sources as source (source.url)}
-                    <li>
-                        <a href={source.url}>{source.title}</a>, {source.creator}{#if source.isPartOf !== undefined}, in {source.isPartOf}{/if}.
-                        {kindOf(source)}
-                        {#if source.temporal !== undefined}Shows the lines of <DateInWords
-                                date={source.temporal}
-                            />.{/if}
-                    </li>
-                {/each}
-            </ul>
+            {#if service.notes.length > 0}<Notes notes={service.notes} />{/if}
+            {#if service.storySources.length > 0}
+                <p>Its story also rests on:</p>
+                <ul>
+                    {#each service.storySources as source (source.url)}
+                        <li><a href={source.url}>{source.title}</a></li>
+                    {/each}
+                </ul>
+            {/if}
         </section>
     {/if}
 </main>

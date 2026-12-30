@@ -5,9 +5,11 @@ import { isStretch } from '../map/drawing.ts';
 import { between, frameOf, lengthOf, flat, segments, span } from '../map/measure.ts';
 import type { Flat } from '../map/measure.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
-import { calledOf, companyOf, kindOf, operatorOf, ranOf, sourcesOf } from '../rail/records.ts';
+import { calledOf, companyOf, kindOf, operatorOf, ranOf } from '../rail/records.ts';
 import type { FormerNames, Records } from '../rail/records.ts';
-import type { Dated, Told } from '../rail/told.ts';
+import type { Claim, Dated, Told } from '../rail/told.ts';
+import { noteBook } from '../sources/notes.ts';
+import type { NoteBook } from '../sources/notes.ts';
 import { formerNames, inWords, spelledOut } from '../words.ts';
 import type {
     BusNow,
@@ -18,7 +20,6 @@ import type {
     ServiceMet,
     ServicePage,
     SharedStretch,
-    Source,
     Sources,
     StreetRidden,
 } from './types.ts';
@@ -43,16 +44,16 @@ const LASTING = new Set(['Key System', 'Southern Pacific']);
  * have run the service, and the company it passed to has the year of the merger. A company that only changed its
  * name, as the Key Route became the Key System, is given by the name that lasted, and alone it has no year.
  */
-function ranBy(records: Records, service: Records['services'][number]): RanBy[] {
+function ranBy(records: Records, service: Records['services'][number]): Ran[] {
     const ran = ranOf(records, service);
-    return ran.map((one, at): RanBy => {
+    return ran.map((one, at): Ran => {
         const own = records.companies.find((company) => company.id === one.company)?.name;
         const lasting = [one.name, own].find((name) => name !== undefined && LASTING.has(name));
         const name = lasting === undefined ? one.name : `the ${lasting}`;
-        if (at > 0)
-            return { company: one.company, name, when: one.since === undefined ? undefined : `from ${one.since}` };
+        const { company, claims } = one;
+        if (at > 0) return { company, name, when: one.since === undefined ? undefined : `from ${one.since}`, claims };
         const dated = (lasting === undefined || ran.length > 1) && one.seen !== undefined;
-        return { company: one.company, name, when: dated ? `in ${one.seen ?? ''}` : undefined };
+        return { company, name, when: dated ? `in ${one.seen ?? ''}` : undefined, claims };
     });
 }
 
@@ -63,13 +64,16 @@ const servicesOn = (stretch: Stretch): string[] => [
     ...new Set(stretch.properties.services.map((service) => service.id)),
 ];
 
+/** A company that ran a service, before a page numbers its notes: with the claims that show it, by id. */
+type Ran = Omit<RanBy, 'marks'> & { claims: string[] };
+
 /** What a page needs of a service that only its record says. */
 interface Facts {
     kind: Kind;
     /** Who ran it, as a page names the company: `Key Route` for a train of 1911. */
     company: string;
     /** Every company that ran it, in words. */
-    ran: RanBy[];
+    ran: Ran[];
     /** Its number, where it had one. */
     no: string | undefined;
 }
@@ -93,6 +97,7 @@ function streetsOf(
     numberOf: Map<string, string>,
     names: FormerNames,
     towns: string[],
+    book: NoteBook,
 ): StreetRidden[] {
     const first = listed.opened.map((opening) => opening.date.slice(0, 4)).toSorted()[0];
     const drawn = new Set(rode.map((stretch) => stretch.properties.street));
@@ -115,6 +120,9 @@ function streetsOf(
                 (named) => towns.length === 0 || named.some((town) => towns.includes(town)),
                 first,
             ),
+            marks: book.cite(listed.known[street]?.claims ?? []),
+            rails: listed.known[street]?.rails,
+            rode: listed.known[street]?.rode,
         };
     });
 }
@@ -269,6 +277,7 @@ export function servicePages(
     records: Records,
     overlaps: Overlaps,
     sources: Sources,
+    claims: Claim[],
 ): ServicePage[] {
     checked(told);
     const stretches = network.features.filter((feature) => isStretch(feature));
@@ -341,6 +350,7 @@ export function servicePages(
     }
 
     const paged = [...contentOf.keys()].toSorted(inOrder);
+    const claimOf = new Map(claims.map((claim) => [claim.id, claim]));
     return paged.flatMap((id): ServicePage[] => {
         const content = contentOf.get(id);
         const facts = factsOf.get(id);
@@ -348,22 +358,17 @@ export function servicePages(
         if (content === undefined || facts === undefined || held === undefined) return [];
         const rode = stretchesOf.get(id) ?? [];
         const towns = townsOf(held, rode);
-        const streets = streetsOf(held, rode, numberOf, names, towns);
+        const record = records.services.find((service) => service.id === id);
+        const runs = (record?.routings ?? []).flatMap((routing) => routing.runs);
+        // The notes are numbered in the order the page cites them: its days, then its streets.
+        const book = noteBook(claimOf, sources, `data/rail/services/${id}.json`);
         const mixed = held.opened.some((entry) => entry.as !== undefined && entry.as !== 'electric');
         const dated = [
             ...held.opened.map((entry) => ({ what: 'opened' as const, entry })),
             ...held.closed.map((entry) => ({ what: 'closed' as const, entry })),
         ];
         const frame = frameOf(rode);
-        const cited = new Set([
-            // A street's evidence is for every kind of service on it: a train's page cites what shows the trains.
-            ...rode.flatMap((stretch) =>
-                stretch.properties.evidence.flatMap((claim) => (claim.kind === facts.kind ? (claim.source ?? []) : [])),
-            ),
-            // What shows that the service rode them is its record's to say.
-            ...records.services.filter((service) => service.id === id).flatMap((service) => sourcesOf(service)),
-            ...dated.flatMap(({ entry }) => entry.source ?? []),
-        ]);
+        const sourceOf = (claim: string): string => claim.slice(0, claim.indexOf('/'));
         const events = dated
             .toSorted((a, b) => a.entry.date.localeCompare(b.entry.date))
             .map(({ what, entry }) => ({
@@ -375,15 +380,28 @@ export function servicePages(
                 whole: WHOLE.has(entry.part),
                 date: entry.date,
                 when: inWords(entry.date, entry.when),
-                cited: entry.source === undefined ? undefined : sources.sources[entry.source]?.title,
-                link: entry.url ?? (entry.source === undefined ? undefined : sources.sources[entry.source]?.url),
+                marks: book.cite(entry.claims),
             }));
+        const streets = streetsOf(held, rode, numberOf, names, towns, book);
+        // The opening sentence carries no numbers, so what it says is listed after the rest, by name.
+        book.list(
+            [...runs.flatMap((run) => run.basis?.claims ?? []), ...(record?.stub?.basis.claims ?? [])],
+            'Where it ran',
+        );
+        book.list(
+            facts.ran.flatMap((one) => one.claims),
+            record?.stub === undefined ? 'Who ran it' : 'Whose rails they were',
+        );
+        // The addresses the notes send a reader to: the page each was read on, and its work's own.
+        const noted = new Set(
+            [...book.cited].flatMap((claim) => [claimOf.get(claim)?.url, sources.sources[sourceOf(claim)]?.url]),
+        );
         return [
             {
                 id,
                 number: facts.no,
                 type: facts.kind === 'tram' ? 'tram' : 'train',
-                ranBy: facts.ran,
+                ranBy: facts.ran.map(({ claims: _, ...one }): RanBy => one),
                 operator: facts.company,
                 lit: { ids: [id] },
                 slug: content.slug,
@@ -403,14 +421,9 @@ export function servicePages(
                 met: met(id),
                 ...busesOf(id, overlaps),
                 frame,
-                sources: Object.entries(sources.sources)
-                    .filter(([source]) => cited.has(source))
-                    .map(([, source]): Source => source)
-                    .toSorted((a, b) => (a.temporal ?? '').localeCompare(b.temporal ?? '')),
-                // A source the dates or the streets already cite is listed once.
-                storySources: content.sources.filter((source) =>
-                    Object.entries(sources.sources).every(([key, kept]) => !cited.has(key) || kept.url !== source.url),
-                ),
+                notes: book.notes,
+                // A work the notes already cite is not listed again for the story.
+                storySources: content.sources.filter((source) => !noted.has(source.url)),
             },
         ];
     });

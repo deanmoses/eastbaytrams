@@ -27,6 +27,7 @@ const services = servicePages(
     records,
     read('maps/buses/overlaps.json') as Overlaps,
     sources,
+    claims,
 );
 const towns = (read('maps/network/data/towns.json') as Limits[]).map((town) => town.name);
 const traces = readTraces();
@@ -48,10 +49,10 @@ test('every published trace has one page, and the pages run north to south', () 
 
 test('every page says who says so, in words', () => {
     for (const one of pages) {
-        assert.ok(one.sources.length > 0, one.id);
-        for (const source of one.sources) {
-            assert.ok(source.says.length > 0, one.id);
-            for (const said of source.says) assert.notEqual(said.words, '', one.id);
+        assert.ok(one.notes.length > 0, one.id);
+        for (const note of one.notes) {
+            assert.equal(note.marked, false, one.id);
+            assert.ok(note.says.length > 0, one.id);
         }
     }
 });

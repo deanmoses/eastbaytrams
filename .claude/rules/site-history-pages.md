@@ -35,6 +35,8 @@ The pages of the historic services, towns, companies and traces, their photograp
 - **No page's copy gives the date of the 1932 list.** A reader has no interest in it. A page's sources name the list.
 - **Never write that a company of the 1911 map ran a line after 1912,** when Oakland Traction and the East Shore and Suburban merged into another company. `ranBy()` in `site/src/lib/services/services.ts` words it from the records. The Key Route is the Key System under an earlier name, so its trains were run by "the Key System".
 - **Keep the bus operators' credit** wherever the buses show. Their terms ask for it.
+- **The opening sentence carries no note numbers.** What it says is cited by name at the end of the page's sources, as "Where it ran".
+- **A street is marked only where it is inferred or a guess.** One with no mark is read from a source that names it.
 
 ## Towns
 

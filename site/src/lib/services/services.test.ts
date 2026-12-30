@@ -20,12 +20,13 @@ const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, re
 
 const file = readMap();
 const records = readRecords();
-const told = toldOf(records, file, readClaims());
+const claims = readClaims();
+const told = toldOf(records, file, claims);
 const network = networkOf(file, records.services);
 const overlaps = read('maps/buses/overlaps.json') as Overlaps;
 const sources = readSources();
 
-const pages = servicePages(told, network, readNames(), records, overlaps, sources);
+const pages = servicePages(told, network, readNames(), records, overlaps, sources, claims);
 /** The page of the tram with a number. */
 const page = (number: string) => {
     const found = pages.find((candidate) => candidate.number === number);
@@ -56,7 +57,7 @@ test('every service with a number has one page, at an address of its own', () =>
     const [first, second] = told.flatMap((service) => (service.page === undefined ? [] : [service.page]));
     assert.ok(first !== undefined && second !== undefined);
     const twice = told.map((service) => (service.page === second ? { ...service, page: first } : service));
-    assert.throws(() => servicePages(twice, network, {}, records, overlaps, sources), /the address/v);
+    assert.throws(() => servicePages(twice, network, {}, records, overlaps, sources, claims), /the address/v);
 });
 
 test('every service with a page is drawn and has a map, but for the ones known not to be', () => {
@@ -66,7 +67,7 @@ test('every service with a page is drawn and has a map, but for the ones known n
         assert.ok(candidate.metres > 0, candidate.id);
         assert.ok(candidate.streets.length > 0, candidate.id);
         assert.ok(candidate.buses.length <= 4, candidate.id);
-        assert.ok(candidate.sources.length > 0, candidate.id);
+        assert.ok(candidate.notes.length > 0, candidate.id);
     }
 });
 
@@ -166,7 +167,7 @@ test('a street tells its old name, in the towns of the service where those are k
 
 test('every date names a source the page can cite', () => {
     for (const candidate of pages) {
-        for (const event of candidate.events) assert.notEqual(event.cited, undefined, candidate.id);
+        for (const event of candidate.events) assert.ok(event.marks.length > 0, candidate.id);
     }
 });
 
@@ -285,7 +286,7 @@ test('every train service has a page of its own, named with its company', () => 
 
 test('a page cites what shows its service on its streets, though the rails rest on another source', () => {
     // No track of route 18 rests on the list of 1932, and the service itself is read from it.
-    assert.ok(page('18').sources.some((source) => source.id === 'tundria-1932'));
+    assert.ok(page('18').notes.some((note) => note.citation.url === sources.sources['tundria-1932']?.url));
 });
 
 test('a train service comes out as the files have it', () => {
@@ -350,8 +351,8 @@ test('a tram and a train on one street name each other', () => {
 
 test('a source the story cites is not listed twice on a page', () => {
     for (const candidate of pages) {
-        const urls = [...candidate.sources, ...candidate.storySources].map((source) => source.url);
-        assert.equal(new Set(urls).size, urls.length, candidate.id);
+        const noted = new Set(candidate.notes.map((note) => note.citation.url));
+        for (const source of candidate.storySources) assert.ok(!noted.has(source.url ?? ''), candidate.id);
     }
 });
 
@@ -405,4 +406,39 @@ test('the buses on a service\u{2019}s streets are told in a sentence, each on th
         busesInWords([bus('Hollis', 'Emery Go-Round', '40th Street')], streets),
         'Today Emery Go-Round\u{2019}s Hollis runs along 40th Street.',
     );
+});
+
+test('a page numbers its notes in the order it cites them, and what its opening sentence says is listed last', () => {
+    for (const candidate of pages) {
+        const marks = [
+            ...candidate.events.flatMap((event) => event.marks),
+            ...candidate.streets.flatMap((street) => street.marks),
+        ];
+        const first = marks.filter((mark) => mark.first).map((mark) => mark.n);
+        assert.deepEqual(
+            first,
+            candidate.notes.filter((note) => note.marked).map((note) => note.n),
+            candidate.id,
+        );
+        assert.deepEqual(
+            first,
+            first.map((_, at) => at + 1),
+            candidate.id,
+        );
+    }
+});
+
+test('a street no source names for the route is marked a guess, and words a machine read say so', () => {
+    const broadway = page('1').streets.find((street) => street.name === 'Broadway');
+    assert.deepEqual([broadway?.rails, broadway?.rode], [undefined, 'guessed']);
+    const avenue = page('1').streets.find((street) => street.name === 'San Pablo Avenue');
+    assert.deepEqual([avenue?.rails, avenue?.rode], [undefined, undefined]);
+    const machineRead = new Set(
+        claims.filter((claim) => claim.medium === 'OCR text').flatMap((claim) => claim.quote ?? []),
+    );
+    for (const candidate of pages) {
+        for (const said of candidate.notes.flatMap((note) => note.says)) {
+            if (said.quoted && machineRead.has(said.words)) assert.ok(said.machineRead, candidate.id);
+        }
+    }
 });

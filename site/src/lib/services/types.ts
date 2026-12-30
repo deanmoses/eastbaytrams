@@ -4,9 +4,10 @@
 // data/rail/ and the built map file have schemas, and their types are made from those.
 import type { Frame } from '../map/types.ts';
 import type { Cited, OtherName } from '../rail/told.ts';
-import type { Source } from '../sources/sources.ts';
+import type { Unsure } from '../rail/sure.ts';
+import type { Mark, Note } from '../sources/notes.ts';
 
-export type { Source, Sources } from '../sources/sources.ts';
+export type { Sources } from '../sources/sources.ts';
 
 /** How often a bus route runs, as `maps/buses/build.py` works it out. */
 type Runs = 'all-day' | 'rush-hour' | 'school' | 'weekend' | 'overnight';
@@ -43,6 +44,12 @@ export interface StreetRidden {
     shared: string[];
     /** What it was called in the trams' time, in the service's towns where those are known. */
     formerly: FormerName[];
+    /** The notes that show rails in the street and the service on them. */
+    marks: Mark[];
+    /** Where no source names the street outright for the rails in it. */
+    rails: Unsure | undefined;
+    /** Where no source names the street outright for the service on those rails. */
+    rode: Unsure | undefined;
 }
 
 /** A historic name of a street, in words for a page. */
@@ -74,9 +81,8 @@ export interface Event {
      * `Opened as a horse line` and then `Became an electric line` for the same part.
      */
     did: string;
-    /** The title of the source, and the page of it the date was read in where that is known. */
-    cited: string | undefined;
-    link: string | undefined;
+    /** The notes the date rests on. A date with none is a guess. */
+    marks: Mark[];
 }
 
 /** Another service that this one met. */
@@ -172,8 +178,11 @@ export interface ServicePage {
     covered: number | undefined;
     /** The part of the world a map of it shows, and nothing where no part of it is drawn. */
     frame: Frame | undefined;
-    /** The sources its rails and dates rest on. */
-    sources: Source[];
+    /**
+     * Every note the page's facts cite, in the order it first cites them: its days, its streets, and last what its
+     * opening sentence says, which carries no numbers.
+     */
+    notes: Note[];
     /** What its story rests on, apart from those. */
     storySources: Cited[];
 }

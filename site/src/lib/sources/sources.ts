@@ -14,12 +14,6 @@ export function sourcesOf(records: Source[]): Sources {
     return { sources: Object.fromEntries(records.map((source) => [source.id, source])) };
 }
 
-/** What a page says a source is. A website is said to be one, whoever wrote it. */
-export function kindOf(source: Source): string {
-    if (source.primary) return 'A record of the time.';
-    return source.type === 'website' ? 'A website.' : 'A later history.';
-}
-
 /** A citation's parts, in the order they are written: who, what, in what, when. */
 export interface Citation {
     /** Who wrote it or issued it. Left out where the title or the publication already names them. */

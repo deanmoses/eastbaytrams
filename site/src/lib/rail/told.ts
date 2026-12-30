@@ -6,6 +6,8 @@ import type { Claim } from '../../built/schemas/claim.d.ts';
 import type { NetworkMap, TrackHere } from '../../built/schemas/network-map.d.ts';
 import { spelledOut } from '../words.ts';
 import { calledOf, order, plain, spanOf, tracksOf } from './records.ts';
+import { leastSure, unsureOf } from './sure.ts';
+import type { Unsure } from './sure.ts';
 import type { Records, Service, Track } from './records.ts';
 
 export type { Claim } from '../../built/schemas/claim.d.ts';
@@ -29,10 +31,8 @@ export interface Dated {
     from?: Power;
     /** On an opening of the rails before the service's own first day: the street's day, and not the service's. */
     earlier?: true;
-    /** The source the date was read in, by its id in `data/evidence/sources/`. Nothing where the date is a guess. */
-    source?: string;
-    /** The issue or page of that source the date was read in. */
-    url?: string;
+    /** Every claim the date rests on, by id, on every track it is the date of. None where the date is a guess. */
+    claims: string[];
 }
 
 /** Something a page cites that is not among the map's sources. */
@@ -82,6 +82,18 @@ export interface Told {
     ends: string[];
     /** The streets it rode, in order, one list to a run. */
     runs: string[][];
+    /** What each street it rode is known from, by the street's name of today. */
+    known: Record<string, Known>;
+}
+
+/** What shows rails in a street where a service rode them, and the service on them. */
+interface Known {
+    /** The claims, by id: those that show the service there, then those the rails rest on where it rode them. */
+    claims: string[];
+    /** Where no source names the street outright for the rails, on some stretch the service rode. */
+    rails?: Unsure;
+    /** Where a leg of the service has a basis of its own that names no source for the street outright. */
+    rode?: Unsure;
 }
 
 type Use = NonNullable<Track['use']>[number];
@@ -97,7 +109,8 @@ interface Happened {
     part: string;
     /** Whether it holds wherever the service rode the track. */
     throughout: boolean;
-    claim: string | undefined;
+    /** The claims the date rests on, by id. */
+    claims: string[];
 }
 
 const LIST = new Intl.ListFormat('en-US');
@@ -220,7 +233,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                                       from: before(track, use),
                                       part,
                                       throughout: all,
-                                      claim: from.basis?.claims?.[0],
+                                      claims: from.basis?.claims ?? [],
                                   },
                               ]),
                         ...(to === undefined
@@ -234,7 +247,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                                       from: undefined,
                                       part,
                                       throughout: all,
-                                      claim: to.basis?.claims?.[0],
+                                      claims: to.basis?.claims ?? [],
                                   },
                               ]),
                     ];
@@ -245,16 +258,15 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
     const piers = new Set((map.piers ?? []).map((pier) => pier.name));
 
     /** A date with its source, as a page takes it. */
-    const dated = (part: string, written: string, claim: string | undefined, as?: Power, from?: Power): Dated => {
+    const dated = (part: string, written: string, rests: string[], as?: Power, from?: Power): Dated => {
         const read = readOf(written);
-        const found = claim === undefined ? undefined : claimOf.get(claim);
         return {
             part,
             date: plain(written),
             ...(read === undefined ? {} : { when: read }),
             ...(as === undefined ? {} : { as }),
             ...(from === undefined ? {} : { from }),
-            ...(found === undefined ? {} : { source: found.source, url: found.url }),
+            claims: [...new Set(rests)],
         };
     };
 
@@ -277,7 +289,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
             return dated(
                 onEvery ? whole : LIST.format(parts),
                 first?.written ?? '',
-                same.find((one) => one.claim !== undefined)?.claim,
+                same.flatMap((one) => one.claims),
                 first?.as,
                 same.find((one) => one.from !== undefined)?.from,
             );
@@ -302,7 +314,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                 day.part = whole.replace('whole', 'rest of the');
             }
         }
-        return [...marked, ...(own === undefined || told ? [] : [dated(whole, own.date, own.basis?.claims?.[0])])];
+        return [...marked, ...(own === undefined || told ? [] : [dated(whole, own.date, own.basis?.claims ?? [])])];
     }
 
     /**
@@ -346,6 +358,41 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         };
     }
 
+    // How sure the map file is of a stretch of rails: by the best of what it rests on there.
+    const WORSE = { read: undefined, inferred: 'inferred', guessed: 'guessed' } as const;
+    const best = (here: TrackHere): Unsure | undefined => {
+        const bases = new Set(here.evidence.map((evidence) => evidence.basis));
+        if (bases.has('read')) return WORSE.read;
+        return bases.has('inferred') ? WORSE.inferred : WORSE.guessed;
+    };
+
+    /** What each street a service rode is known from: its legs' own bases, and the rails' where it rode them. */
+    function knownOf(service: Service): Record<string, Known> {
+        const known: Record<string, Known> = {};
+        const legs = (service.routings ?? []).flatMap((routing) => routing.runs.flatMap((run) => run.legs));
+        for (const id of tracksOf(service)) {
+            const track = trackOf.get(id);
+            if (track === undefined) continue;
+            const own = legs.flatMap((leg) => (leg.track === id && leg.basis !== undefined ? [leg.basis] : []));
+            const under = (laid.get(id) ?? []).filter((here) => here.services.some((one) => one.id === service.id));
+            const already = known[track.street];
+            const rails = leastSure([already?.rails, ...under.map((here) => best(here))]);
+            const ridden = leastSure([already?.rode, ...own.map((basis) => unsureOf(basis, claimOf))]);
+            known[track.street] = {
+                claims: [
+                    ...new Set([
+                        ...(already?.claims ?? []),
+                        ...own.flatMap((basis) => basis.claims ?? []),
+                        ...under.flatMap((here) => here.evidence.flatMap((evidence) => evidence.claims ?? [])),
+                    ]),
+                ],
+                ...(rails === undefined ? {} : { rails }),
+                ...(ridden === undefined ? {} : { rode: ridden }),
+            };
+        }
+        return known;
+    }
+
     return records.services.map((service): Told => {
         const called = calledOf(records, service);
         const whole = called.number === undefined ? 'the whole line' : 'the whole route';
@@ -380,6 +427,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
             opened: datesOf(service, 'opened', whole),
             closed: datesOf(service, 'closed', whole),
             ...(service.stub === undefined ? pathOf(service) : stubOf(service)),
+            known: knownOf(service),
         };
     });
 }

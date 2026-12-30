@@ -23,8 +23,17 @@ const names = readNames();
 const records = readRecords();
 const network = networkOf(file, records.services);
 const sources = readSources();
-const told = toldOf(records, file, readClaims());
-const services = servicePages(told, network, names, records, read('maps/buses/overlaps.json') as Overlaps, sources);
+const claims = readClaims();
+const told = toldOf(records, file, claims);
+const services = servicePages(
+    told,
+    network,
+    names,
+    records,
+    read('maps/buses/overlaps.json') as Overlaps,
+    sources,
+    claims,
+);
 
 const pages = townPages(contents, towns, told, network, names, records, services, sources);
 const page = (name: string) => {

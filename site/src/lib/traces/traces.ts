@@ -6,21 +6,14 @@ import { calledOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
 import type { Claim } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
-import { citationOf } from '../sources/sources.ts';
-import type { Citation } from '../sources/sources.ts';
+import { noteBook } from '../sources/notes.ts';
+import type { Note } from '../sources/notes.ts';
 
 export type { Trace } from '../../built/schemas/trace.d.ts';
 
 /** How far a trace's map reaches to each side of it and above and below, in metres. */
 const REACH = { across: 900, up: 600 };
 const METRES_PER_DEGREE = 111_320;
-
-/** A page of a source a trace rests on, with what it says of the trace there. */
-interface TraceSource {
-    citation: Citation;
-    /** What it says, each in its own words where they were copied, and in ours where not. */
-    says: { words: string; quoted: boolean }[];
-}
 
 /** A service a trace belonged to. */
 interface TraceService {
@@ -61,7 +54,7 @@ export interface TracePage {
     frame: Frame | undefined;
     /** The photograph that leads the page, by its id. */
     photo: string | undefined;
-    sources: TraceSource[];
+    notes: Note[];
     /** The wider trace it is one of, as a town's stairs and paths. */
     partOf: TraceLink | undefined;
     /** The traces that are part of it, by name. */
@@ -107,6 +100,9 @@ export function tracePages(
             return claim;
         });
         const works = [...new Set(rests.map((claim) => claim.source))];
+        // A trace's text carries no numbers: everything it rests on backs the one thing the page is about.
+        const book = noteBook(claimed, sources, from);
+        book.list(trace.basis.claims ?? []);
         const point = pointOf(trace);
         const linkOf = (other: Trace): TraceLink[] =>
             other.page === undefined || other.status === 'rejected'
@@ -138,20 +134,7 @@ export function tracePages(
                 .filter((other) => other.partOf === trace.id)
                 .flatMap(linkOf)
                 .toSorted((a, b) => a.name.localeCompare(b.name)),
-            sources: [...new Set(rests.map((claim) => claim.url))].map((url) => {
-                const said = rests.filter((claim) => claim.url === url);
-                const [first] = said;
-                const source = first === undefined ? undefined : sources.sources[first.source];
-                if (first === undefined || source === undefined)
-                    throw new Error(`${from} rests on a claim of ${url} whose source is not there.`);
-                return {
-                    citation: citationOf(source, first),
-                    says: said.map((claim) => ({
-                        words: claim.quote ?? claim.statement ?? '',
-                        quoted: claim.quote !== undefined,
-                    })),
-                };
-            }),
+            notes: book.notes,
         };
         return [made];
     });

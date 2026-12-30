@@ -24,7 +24,7 @@ The rest of this file is about what holds the research together: the claims, the
 
 A claim holds what one source says about one thing, in the source's own words. Each is a file under `data/evidence/claims/`, in a folder named after its source, and `data/schemas/claim.schema.json` says what one holds. A fact in `data/rail/` names the claims it rests on in its `basis`, and the claims that say otherwise in `against`.
 
-- **A quote is the source's own words,** copied exactly and kept to a sentence or two. Never a summary. Words read as OCR keep the OCR's misread letters, so read the scan before any go in front of a visitor.
+- **A quote is the source's own words,** copied exactly and kept to a sentence or two. Never a summary. Words read as OCR keep the OCR's misread letters: a page shows them as they are, says a machine read them, and links to the scan.
 - **A claim is never changed to fit a fact.** If the fact and the claim differ, read the source again.
 - **To add or change a date in the data:** read the source, write or change the claim, then the record. If the source cannot be opened, say so in `medium` and put the question in `open-questions.md`.
 - **A claim nothing cites is refused** by `site/check-data.ts`, unless a question in `open-questions.md` names its file as something to read.

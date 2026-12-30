@@ -124,6 +124,8 @@ export interface Ran {
     seen: string | undefined;
     /** The year the service passed to it from the company before, by that company's `successor`. */
     since: string | undefined;
+    /** The claims that show it running the service, by id. */
+    claims: string[];
 }
 
 /**
@@ -143,7 +145,10 @@ export function ranOf(records: Records, service: Service): Ran[] {
                     'data/rail/companies/ does not hold.',
             );
         }
-        if (company.id === before?.id) continue;
+        if (company.id === before?.id) {
+            ran.at(-1)?.claims.push(...(operator.basis.claims ?? []));
+            continue;
+        }
         const day = dayOf(operator.when);
         const called =
             day === undefined ? undefined : (company.names ?? []).find((name) => holds(name.when, plain(day)));
@@ -153,6 +158,7 @@ export function ranOf(records: Records, service: Service): Ran[] {
             name: called?.name ?? company.name,
             seen: day === undefined ? undefined : plain(day).slice(0, 4),
             since: passed !== undefined && 'on' in passed ? plain(passed.on.date).slice(0, 4) : undefined,
+            claims: [...(operator.basis.claims ?? [])],
         });
         before = company;
     }

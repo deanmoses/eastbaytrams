@@ -173,21 +173,28 @@ test('a service has the openings and closings of its rails, where it rode them',
             as: 'electric',
             from: 'horse',
             earlier: true,
-            source: 'a-paper',
-            url: 'https://example.org/1893',
+            claims: ['a-paper/1893'],
         },
         {
             part: 'Hill Road',
             date: '1905',
             as: 'electric',
             earlier: true,
-            source: 'a-paper',
-            url: 'https://example.org/1905',
+            claims: ['a-paper/1905'],
         },
-        { part: 'the whole route', date: '1906', when: 'by', source: 'a-paper', url: 'https://example.org/1905' },
+        {
+            part: 'the whole route',
+            date: '1906',
+            when: 'by',
+            claims: ['a-paper/1905'],
+        },
     ]);
     assert.deepEqual(hill.closed, [
-        { part: 'the whole route', date: '1940-01-01', source: 'a-paper', url: 'https://example.org/1940' },
+        {
+            part: 'the whole route',
+            date: '1940-01-01',
+            claims: ['a-paper/1940'],
+        },
     ]);
 });
 
@@ -219,7 +226,7 @@ test('the real records tell every service, and every date of a service with a pa
     for (const service of told.filter((each) => each.page !== undefined)) {
         assert.ok(service.runs.length > 0, service.id);
         for (const dated of [...service.opened, ...service.closed]) {
-            assert.notEqual(dated.source, undefined, `${service.id}, ${dated.date}`);
+            assert.ok(dated.claims.length > 0, `${service.id}, ${dated.date}`);
         }
     }
     // Route 2's cable cars ran on part of San Pablo Avenue only, so that opening is not of the whole hill.

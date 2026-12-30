@@ -15,7 +15,7 @@ import { sources } from '#lib/sources/built.ts';
 export const told = toldOf(records, file, claims);
 
 /** Every service's page: the numbered trams, then the trams with no number, then the trains. */
-export const pages = servicePages(told, network, names, records, overlaps, sources);
+export const pages = servicePages(told, network, names, records, overlaps, sources, claims);
 
 /** Every service of the records, with a page or without: what the index lists. */
 export const list = listOf(told, network, records, pages);
