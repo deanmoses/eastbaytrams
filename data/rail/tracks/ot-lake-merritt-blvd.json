@@ -5,7 +5,11 @@
     "from": "12th St",
     "to": "1st Ave",
     "basis": {
-        "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+        "claims": [
+            "east-bay-hills-project/a-train-on-the-12th-street-dam",
+            "bridge-report-1927/lake-merritt-blvd-unnamed"
+        ],
+        "reasoning": "The 12th Street dam lay at the foot of the lake, and today's street is taken to lie where it did. The sources are of the Key System's trains, which are taken to have shared the trams' rails."
     },
     "owners": [
         {
@@ -18,6 +22,22 @@
             "basis": {
                 "claims": ["gibbs-hill-1911/lake-merritt-blvd-unnamed"],
                 "reasoning": "The map of 1911 draws Oakland Traction's lines in red. Red lines cross the foot of Lake Merritt, where the 12th Street dam was. Today's street is taken to lie where the dam did."
+            }
+        }
+    ],
+    "use": [
+        {
+            "when": {
+                "to": {
+                    "date": "1950-10",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/a-line-cut-back-to-oak-street-1950",
+                            "western-railroader-news/1950-10-28-a-line-to-the-courthouse"
+                        ],
+                        "reasoning": "The Key System's A trains were the last to run here, after the trams had gone. The plan was for 28 October."
+                    }
+                }
             }
         }
     ]

@@ -216,6 +216,27 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the East Bay Hills Project's pages, the two sheets and the Census's files of 2008, on 29 December 2026.
 - **Would settle it:** an aerial photograph of the 1930s that may be used, laid on today's streets. The East Bay Hills Project shows some of 1931, and does not say whose they are.
 
+### The Key System's A and G: what is still open
+
+- **Bears on:** `key-12th`, `key-westbrae`, `key-31`.
+- **Known, 29 December 2026:** the A was the Key Route's 12th Street line, a transbay train by Louise, Poplar and 12th streets. The G was the Westbrae line, a one-car shuttle that met the H at University Avenue and ran on its own ground to Santa Fe Avenue. Each has a record and a page, and its claims hold the sources' words. For a time in 1934 the G was the tram on Alcatraz Avenue, which then took the K: `key-31` holds that.
+- **Looked in on 29 December 2026:** the kept texts, for both lines' names, streets and terminals; the East Bay Hills Project's pages "Interurban Routes" and "Unsustainability 1920-1933, Tracks Through the Weeds"; Wikipedia's "Key System"; tundria's list; the Bridge report's map of May 1927; the Tribune of 1905 to 1912; the Railroad Commission's volumes 27 to 31 and decision 28673; The Western Railroader of 1939 to 1956.
+- **Open, on the A:**
+    - **When through trains came back to 12th Street.** They began on 11 June 1911, and the large cars were off by 26 June. In late September 1911 Oakland Traction's trains from 13th Avenue met the Key Route's at Poplar Street.
+    - **When it reached 3rd Avenue and East 18th Street.** By May 1927, by the map. The Railroad Commission of 1914 has the line "as far as Mel- rose".
+    - **11th or 12th Street downtown.** tundria has 11th. All else read has 12th, which is drawn.
+    - **The way from East 15th Street to East 18th Street.** 1st Avenue Place was its own ground; beyond that the map of 1927 alone shows it, and it is placed by eye.
+    - **East Oakland, 1941 to 1950.** Drawn on International Boulevard to 46th Avenue. The track by Bond Street, now Bancroft Avenue, to Havenscourt Boulevard is not held. tundria has the change at Melrose on 3 April 1941, The Western Railroader on 4 April.
+    - **The cut to 12th and Oak streets in October 1950.** Planned for the 28th; Wikipedia has the 29th.
+    - **The A-1's last day.** 1946, after March.
+- **Open, on the G:**
+    - **Its exact place off Sacramento Street,** which is taken from the map of 1927 and today's BART track, good to about 20 m.
+    - **When it became a shuttle.** Its cars ran to 54th and Adeline streets at first.
+    - **The name Westbrae.** From 1934, by the East Bay Hills Project after Sappers; but the Railroad Commission used it by 1928.
+    - **25 or 26 July 1941.** The Western Railroader has the last day on the 25th; Wikipedia has buses from the 26th, which agrees.
+- **Open, on the letters:** November 1934 by tundria, 1934 by the East Bay Hills Project, 1939 by Wikipedia after Demoro. No source of the time was found.
+- **Would settle it:** Sappers and Demoro, or the Tribune of July 1911 to 1927 for 12th Street.
+
 ### The electric trains' way to the piers and over the Bay Bridge
 
 - **Bears on:** every train line, `sp-` and `key-`.
@@ -225,12 +246,12 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the East Bay Hills Project's pages, Wikipedia and the two sheets, on 29 December 2026.
 - **Would settle it:** the sheets of 1915 and 1949 read for the Alameda pier; a dated history of the Oakland Pier.
 
-### The Key System's way between Yerba Buena Avenue and 55th Street, and its A line
+### The Key System's way between Yerba Buena Avenue and 55th Street
 
-- **Bears on:** `key-berkeley`, `key-claremont`, `key-sacramento`, `key-adeline-st`, and a line with no record.
-- **Known:** the data has these trains on Adeline Street. The Emeryville Historical Society and the East Bay Hills Project say they ran one block east of it, by Linden Street, from about 40th Street to between 47th and 53rd streets. The A line, called the Poplar Street or 12th Street line before it had a letter, left the 22nd Street line at 22nd Street and went on down Poplar Street to 12th Street. No record holds it.
+- **Bears on:** `key-berkeley`, `key-claremont`, `key-sacramento`, `key-adeline-st`.
+- **Known:** the data has these trains on Adeline Street. The Emeryville Historical Society and the East Bay Hills Project say they ran one block east of it, by Linden Street, from about 40th Street to between 47th and 53rd streets.
 - **Looked:** the East Bay Hills Project's pages, on 29 December 2026.
-- **Would settle it:** the Geological Survey's sheet of 1949 read along both.
+- **Would settle it:** the Geological Survey's sheet of 1949 read along it.
 
 ### Corners where today's streets stand apart
 

@@ -5,7 +5,11 @@
     "from": "Wood St",
     "to": "Lake Merritt Blvd",
     "basis": {
-        "claims": ["tundria-1932/12th-st", "gibbs-hill-1911/12th-st"],
+        "claims": [
+            "tundria-1932/12th-st",
+            "gibbs-hill-1911/12th-st",
+            "east-bay-hills-project/a-line-by-poplar-and-12th-streets"
+        ],
         "reasoning": "The street is in the 1932 list. The 1911 map shows lines on the same pattern, but at its scale only the streets it names could be told apart."
     },
     "stretches": [
@@ -46,6 +50,36 @@
                     "basis": {
                         "claims": ["hanson-1959-02/1893-07-19-opened"],
                         "reasoning": "Wood Street to the 16th Street station after March 1898. The research has the line of 1893 from 12th Street and Broadway by 12th Street to Wood Street."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Poplar St", "Oak St"],
+            "when": {
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1958-04-20-closed",
+                            "east-bay-hills-project/a-line-cut-back-to-oak-street-1950"
+                        ],
+                        "reasoning": "The Key System's A trains were the last to run here, after the trams had gone. 19 April 1958 by some sources."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Oak St", "Lake Merritt Blvd"],
+            "when": {
+                "to": {
+                    "date": "1950-10",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/a-line-cut-back-to-oak-street-1950",
+                            "western-railroader-news/1950-10-28-a-line-to-the-courthouse"
+                        ],
+                        "reasoning": "The Key System's A trains were the last to run here, after the trams had gone. The plan was for 28 October."
                     }
                 }
             }

@@ -1,0 +1,49 @@
+{
+    "id": "key-ohlone-greenway",
+    "name": "Westbrae line",
+    "street": "Ohlone Greenway",
+    "from": "Sacramento St",
+    "to": "Santa Fe Ave",
+    "basis": {
+        "claims": [
+            "east-bay-hills-project/westbrae-line-from-delaware-to-santa-fe-avenue",
+            "east-bay-hills-project/westbrae-line-is-the-ohlone-greenway",
+            "railroad-commission-volumes/1928-westbrae-line-ends-at-santa-fe-avenue",
+            "bridge-report-1927/ohlone-greenway-unnamed"
+        ],
+        "reasoning": "On its own ground, a single track. It left Sacramento Street at Delaware Street, crossed Virginia Street at Acton Street and ran beside the Santa Fe's track."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "claims": ["railroad-commission-volumes/1928-westbrae-line-ends-at-santa-fe-avenue"],
+                "reasoning": "The decision calls it the Key System Transit Company's line."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1911-11-15",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-11-15-sacramento-street",
+                            "oakland-tribune/1911-11-15-branch-to-albany"
+                        ],
+                        "reasoning": "The newspaper has the Albany line begun that morning with the Sacramento Street line."
+                    }
+                },
+                "to": {
+                    "date": "1941-07-25",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed"],
+                        "reasoning": "The last day."
+                    }
+                }
+            }
+        }
+    ]
+}

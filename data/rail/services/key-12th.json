@@ -1,0 +1,270 @@
+{
+    "id": "key-12th",
+    "type": "train",
+    "when": {
+        "from": {
+            "date": "1911-06-11",
+            "basis": {
+                "claims": ["oakland-tribune/1911-06-12-through-trains-on-twelfth-street"],
+                "against": ["oakland-tribune/1911-06-26-large-cars-off-twelfth-street"],
+                "reasoning": "The first day of through trains. A single car had met the trains at Poplar Street since 1909 or before. The large cars were off the line again by 26 June 1911, and when through trains came back is not known."
+            }
+        },
+        "to": {
+            "date": "1958-04-20",
+            "basis": {
+                "claims": ["wikipedia/1958-04-20-closed"],
+                "reasoning": "The last day of all the Key System's trains. 19 April 1958 by some sources. No source of the time was seen."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "12th Street line",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1911-06-26-large-cars-off-twelfth-street",
+                    "western-railroader-news/1941-04-04-to-havenscourt"
+                ]
+            }
+        },
+        {
+            "name": "Poplar Street line",
+            "basis": {
+                "claims": ["east-bay-hills-project/a-line-was-the-poplar-street-line"]
+            }
+        },
+        {
+            "name": "A",
+            "basis": {
+                "claims": [
+                    "east-bay-hills-project/a-line-was-the-poplar-street-line",
+                    "tundria-1932/route-a",
+                    "western-railroader-news/1950-10-28-a-line-to-the-courthouse"
+                ],
+                "reasoning": "Sources disagree on whether the letters came in 1934 or 1939."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1911-06-26"
+                }
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1911-06-26-large-cars-off-twelfth-street",
+                    "western-railroader-news/1941-04-04-to-havenscourt"
+                ],
+                "reasoning": "The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "page": {
+        "slug": "key-route-12th-street",
+        "title": "12th Street",
+        "history": [
+            "By August 1909 a single car ran along 12th Street from Broadway to Poplar Street, where its riders changed to the Key Route's trains. On June 11, 1911 the change was done away with: trains ran through from Broadway to the company's pier in the bay. They left the pier joined to the 22nd Street train, and parted from it at 32nd Street.",
+            "That did not last at first. By June 26, 1911 the Key Route had taken the large cars off 12th Street again, though it still ran the line. The day the through trains came back has not been found.",
+            "By 1927 the line went on past Broadway, over the 12th Street dam at the foot of Lake Merritt, to a last stop at 3rd Avenue and East 18th Street.",
+            "When the transbay lines were given letters, this one became the A. Sources give 1934 or 1939 for that.",
+            "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended. Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
+            "When the Southern Pacific gave up its trains to East Oakland, the A took their place. From March 22, 1941 it ran out East 14th Street, now International Boulevard, to 105th Avenue, and from April 4 it turned off in Melrose onto the Southern Pacific's track to Havenscourt. Some trains still ran to 3rd Avenue and East 18th Street, as the A-1, until 1946.",
+            "In October 1950 the line was cut back to 12th and Oak streets. Sources give the last day of the trains as April 20, 1958. No report of the time has been read."
+        ],
+        "sources": [
+            {
+                "title": "Oakland Tribune, August 5, 1909",
+                "url": "https://archive.org/details/oakland-tribune-1909-08-05"
+            },
+            {
+                "title": "Oakland Tribune, June 12, 1911",
+                "url": "https://archive.org/details/oakland-tribune-1911-06-12"
+            },
+            {
+                "title": "Oakland Tribune, June 26, 1911",
+                "url": "https://archive.org/details/oakland-tribune-1911-06-26"
+            },
+            {
+                "title": "City of San Francisco, Board of Engineers, map of suburban lines, May 1927",
+                "url": "https://commons.wikimedia.org/wiki/File:1927_East_Bay_Electric_Lines_and_Key_System_map.jpg"
+            },
+            {
+                "title": "East Bay Hills Project, \"Interurban Routes\"",
+                "url": "https://eastbayhillsproject.org/gallery/transportation-corridors-and-lakeshore-interurban-routes/"
+            },
+            {
+                "title": "tundria.com, \"San Francisco 1932\"",
+                "url": "http://www.tundria.com/trams/USA/SanFrancisco-1932.shtml"
+            },
+            {
+                "title": "The Western Railroader, March 1939",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1939-03_2_5"
+            },
+            {
+                "title": "Southern Pacific Bulletin, February 1939",
+                "url": "https://archive.org/details/cscrm_002127"
+            },
+            {
+                "title": "The Western Railroader, April 1941",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1941-04_4_5"
+            },
+            {
+                "title": "The Western Railroader, October 1950",
+                "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1950-10_13_12"
+            },
+            {
+                "title": "Wikipedia, \"Key System\"",
+                "url": "https://en.wikipedia.org/wiki/Key_System"
+            },
+            {
+                "title": "Wikipedia, \"Key System Mole\"",
+                "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
+            }
+        ],
+        "caveat": "The track from 46th Avenue to Havenscourt is not drawn. Between East 15th Street and East 18th Street the line is placed by eye from a map of 1927. One list has the line on 11th Street in downtown Oakland; every other source read has it on 12th Street."
+    },
+    "routings": [
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "key-key-route-pier",
+                            "between": ["the Key Route ferry slips", "Yerba Buena Ave"],
+                            "basis": {
+                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
+                            }
+                        },
+                        {
+                            "track": "key-yerba-buena-ave",
+                            "between": ["Key Route Pier", "Louise St"],
+                            "basis": {
+                                "claims": [
+                                    "usgs-oakland-west-1949/key-system-yards",
+                                    "east-bay-hills-project/a-and-b-lines-to-louise-street"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-louise-st",
+                            "between": ["Yerba Buena Ave", "Peralta St"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/a-and-b-lines-to-louise-street",
+                                    "east-bay-hills-project/louise-street-to-poplar-street"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-poplar-st",
+                            "between": ["Peralta St", "12th St"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/louise-street-to-poplar-street",
+                                    "east-bay-hills-project/a-line-by-poplar-and-12th-streets"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "ot-12th-st",
+                            "between": ["Poplar St", "Lake Merritt Blvd"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/a-line-by-poplar-and-12th-streets",
+                                    "bridge-report-1927/12th-st-unnamed"
+                                ],
+                                "against": ["tundria-1932/route-a"],
+                                "reasoning": "The trains are taken to have shared the trams' rails."
+                            }
+                        },
+                        {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["12th St", "1st Ave"],
+                            "basis": {
+                                "claims": ["east-bay-hills-project/a-train-on-the-12th-street-dam"]
+                            }
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["Lake Merritt Blvd", "1st Avenue Place"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/1st-avenue-place-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-1st-avenue-place",
+                            "between": ["1st Ave", "E 18th St"],
+                            "basis": {
+                                "claims": ["east-bay-hills-project/a-1-by-the-right-of-way-now-1st-avenue-place"]
+                            }
+                        },
+                        {
+                            "track": "ot-e-18th-st",
+                            "between": ["1st Avenue Place", "3rd Ave"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/a-1-trains-to-3rd-avenue-and-east-18th-street",
+                                    "tundria-1932/route-a"
+                                ]
+                            }
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/a-and-b-lines-to-louise-street",
+                            "east-bay-hills-project/a-line-by-poplar-and-12th-streets"
+                        ]
+                    }
+                },
+                {
+                    "legs": [
+                        {
+                            "track": "ot-international-blvd",
+                            "between": ["1st Ave", "46th Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-04-04-to-havenscourt",
+                            "east-bay-hills-project/a-line-by-46th-avenue-to-bond-street-1941"
+                        ],
+                        "reasoning": "From 22 March 1941, to 105th Avenue until 4 April 1941 and after that off at 46th Avenue. Until October 1950."
+                    },
+                    "goes on": [
+                        {
+                            "at": "1st Ave",
+                            "basis": {
+                                "claims": ["western-railroader-news/1941-04-04-to-havenscourt"],
+                                "reasoning": "The branch leaves the other run here."
+                            }
+                        },
+                        {
+                            "at": "46th Ave",
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/a-line-by-46th-avenue-to-bond-street-1941",
+                                    "western-railroader-news/1941-04-04-to-havenscourt"
+                                ],
+                                "reasoning": "By Bond Street, now Bancroft Avenue, to Havenscourt, on the Southern Pacific's old track."
+                            }
+                        }
+                    ]
+                }
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": [
+                        "western-railroader-news/1941-04-04-to-havenscourt",
+                        "wikipedia/key-route-pier-last-trains"
+                    ],
+                    "reasoning": "The track from 46th Avenue to Havenscourt Boulevard is not held, nor the days to 105th Avenue between 22 March and 4 April 1941. From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
+        }
+    ]
+}

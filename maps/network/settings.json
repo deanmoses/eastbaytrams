@@ -739,6 +739,101 @@
                 ],
                 "source": "US Coast and Geodetic Survey, 1931, as maps/shoreline/data/ has it: the middle of the pier it draws, which was solid fill and then a trestle. The survey draws no rails. That trains ran its length is from the Geological Survey's sheet of San Francisco of 1915. Good to about 30 m."
             }
+        ],
+        "Ohlone Greenway": [
+            {
+                "points": [
+                    [
+                        -122.282364,
+                        37.87309
+                    ],
+                    [
+                        -122.28487,
+                        37.87493
+                    ],
+                    [
+                        -122.28655,
+                        37.87607
+                    ],
+                    [
+                        -122.28762,
+                        37.8769
+                    ],
+                    [
+                        -122.28797,
+                        37.87735
+                    ],
+                    [
+                        -122.2884,
+                        37.87829
+                    ],
+                    [
+                        -122.28862,
+                        37.87884
+                    ],
+                    [
+                        -122.28899,
+                        37.87965
+                    ],
+                    [
+                        -122.28939,
+                        37.88054
+                    ],
+                    [
+                        -122.28987,
+                        37.88155
+                    ],
+                    [
+                        -122.29012,
+                        37.88222
+                    ],
+                    [
+                        -122.290245,
+                        37.88275
+                    ],
+                    [
+                        -122.29023,
+                        37.88331
+                    ]
+                ],
+                "source": "City of San Francisco, Board of Engineers, map of May 1927, for the way from Sacramento Street to the Santa Fe's track; and US Census Bureau, TIGER/Line 2024, Alameda County, for the BART track that lies where the Santa Fe's did, beside which the line ran on the east. Good to about 20 m."
+            }
+        ],
+        "1st Avenue Place": [
+            {
+                "points": [
+                    [
+                        -122.25713,
+                        37.798725
+                    ],
+                    [
+                        -122.2569,
+                        37.79879
+                    ],
+                    [
+                        -122.2561,
+                        37.79893
+                    ],
+                    [
+                        -122.25585,
+                        37.79898
+                    ]
+                ],
+                "source": "US Census Bureau, TIGER/Line 2024, Alameda County: 1st Avenue Place, from 1st Avenue to East 15th Street."
+            },
+            {
+                "points": [
+                    [
+                        -122.25585,
+                        37.79898
+                    ],
+                    [
+                        -122.254398,
+                        37.800473
+                    ]
+                ],
+                "source": "City of San Francisco, Board of Engineers, map of May 1927: a straight line drawn by eye from East 15th Street to East 18th Street. Good to about 50 m."
+            }
         ]
     },
     "also called": {

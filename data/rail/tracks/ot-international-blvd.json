@@ -52,7 +52,7 @@
             }
         },
         {
-            "between": ["1st Ave", "105th Ave"],
+            "between": ["46th Ave", "105th Ave"],
             "when": {
                 "to": {
                     "date": "1948-11-27",
@@ -75,6 +75,21 @@
                     "basis": {
                         "claims": ["hanson-1958/1892-05-07-opened"],
                         "reasoning": "The source has the line from Hayward to 13th Avenue; this track holds it from 13th Avenue to where Mission Boulevard begins."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["1st Ave", "46th Ave"],
+            "when": {
+                "to": {
+                    "date": "1950-10",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/a-line-cut-back-to-oak-street-1950",
+                            "western-railroader-news/1950-10-28-a-line-to-the-courthouse"
+                        ],
+                        "reasoning": "The Key System's A trains were the last to run here, after the trams had gone. The plan was for 28 October."
                     }
                 }
             }

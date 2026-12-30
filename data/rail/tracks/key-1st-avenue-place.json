@@ -1,0 +1,46 @@
+{
+    "id": "key-1st-avenue-place",
+    "name": "1st Avenue Place",
+    "street": "1st Avenue Place",
+    "from": "1st Ave",
+    "to": "E 18th St",
+    "basis": {
+        "claims": [
+            "east-bay-hills-project/a-1-by-the-right-of-way-now-1st-avenue-place",
+            "bridge-report-1927/1st-avenue-place-unnamed"
+        ],
+        "reasoning": "On its own ground."
+    },
+    "stretches": [
+        {
+            "between": ["E 15th St", "E 18th St"],
+            "basis": {
+                "claims": ["bridge-report-1927/1st-avenue-place-unnamed"],
+                "reasoning": "No source names the way beyond East 15th Street. The map draws it on north-east through the blocks."
+            }
+        }
+    ],
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "claims": ["east-bay-hills-project/a-1-by-the-right-of-way-now-1st-avenue-place"],
+                "reasoning": "The caption is of the Key System's A-1 trains."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "to": {
+                    "date": "1946",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/a-1-by-the-right-of-way-now-1st-avenue-place"],
+                        "reasoning": "After March 1946."
+                    }
+                }
+            }
+        }
+    ]
+}

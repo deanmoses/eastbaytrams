@@ -3,13 +3,14 @@
     "name": "Poplar Street",
     "street": "Poplar St",
     "from": "Peralta St",
-    "to": "Grand Ave",
+    "to": "12th St",
     "basis": {
         "claims": [
             "east-bay-hills-project/louise-street-to-poplar-street",
-            "east-bay-hills-project/b-line-left-poplar-street-at-22nd"
-        ],
-        "reasoning": "The A line's track went on down the street to 12th Street. That line is not held yet."
+            "east-bay-hills-project/b-line-left-poplar-street-at-22nd",
+            "east-bay-hills-project/a-line-by-poplar-and-12th-streets",
+            "bridge-report-1927/poplar-st-unnamed"
+        ]
     },
     "owners": [
         {
@@ -29,7 +30,8 @@
                         "claims": ["oakland-tribune/1906-05-16-key-route-company"]
                     }
                 }
-            }
+            },
+            "between": ["Peralta St", "Grand Ave"]
         },
         {
             "when": {
@@ -40,6 +42,31 @@
                         "reasoning": "19 April 1958 by some sources. No source of the time was seen."
                     }
                 }
+            }
+        },
+        {
+            "power": "electric",
+            "between": ["Grand Ave", "12th St"],
+            "when": {
+                "from": {
+                    "date": "by 1909-08-05",
+                    "basis": {
+                        "claims": ["oakland-tribune/1909-08-05-single-car-to-poplar-street"],
+                        "reasoning": "The newspaper has the car on Poplar Street running before this, and gives no day."
+                    }
+                }
+            }
+        }
+    ],
+    "stretches": [
+        {
+            "between": ["Grand Ave", "12th St"],
+            "basis": {
+                "claims": [
+                    "east-bay-hills-project/a-line-by-poplar-and-12th-streets",
+                    "oakland-tribune/1911-06-12-poplar-street-route",
+                    "bridge-report-1927/poplar-st-unnamed"
+                ]
             }
         }
     ]
