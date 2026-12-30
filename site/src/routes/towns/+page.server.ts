@@ -1,5 +1,5 @@
-// The index of the town pages: every town, on the map of the whole network. site/CLAUDE.md says more, under
-// "Town pages".
+// The index of the town pages: every town, on the map of the whole network.
+// .claude/rules/site-history-pages.md says more.
 import { pages } from '#lib/towns/built.ts';
 import { pageMap } from '#lib/map/page-map.ts';
 import { stillMap } from '#lib/map/still-map.ts';

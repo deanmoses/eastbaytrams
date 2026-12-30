@@ -1,6 +1,6 @@
 // Joins what a company's page is made from into the facts each page shows: the company's record, with the page's own
 // words, its services and the map. It reads no file itself: built.ts hands it their contents, and companies.test.ts
-// does the same from disk. site/CLAUDE.md says more, under "Company pages".
+// does the same from disk. .claude/rules/site-history-pages.md says more.
 import type { Cited } from '../towns/types.ts';
 import { isStretch } from '../map/drawing.ts';
 import { frameOf, lengthOf } from '../map/measure.ts';

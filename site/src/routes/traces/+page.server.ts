@@ -1,5 +1,5 @@
 // The index of the trace pages: every trace, with those that have a place dotted on the map of the whole network.
-// site/CLAUDE.md says more, under "Trace pages".
+// .claude/rules/site-history-pages.md says more.
 import { resolve } from '$app/paths';
 import { pageMap } from '#lib/map/page-map.ts';
 import { stillMap } from '#lib/map/still-map.ts';

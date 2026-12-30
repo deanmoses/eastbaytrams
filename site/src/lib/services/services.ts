@@ -1,6 +1,6 @@
 // Joins what a service's page is made from into the facts each page shows: what the records tell of each service, the
 // map and the buses. It reads no file itself: built.ts hands it their contents, and services.test.ts does the same
-// from disk. site/CLAUDE.md says more, under "Service pages".
+// from disk. .claude/rules/site-history-pages.md says more.
 import { isStretch } from '../map/drawing.ts';
 import { between, frameOf, lengthOf, flat, segments, span } from '../map/measure.ts';
 import type { Flat } from '../map/measure.ts';

@@ -1,4 +1,4 @@
-// A service's page. Every service whose record has a `page` has one. site/CLAUDE.md says more, under "Service pages".
+// A service's page. Every service whose record has a `page` has one. .claude/rules/site-history-pages.md says more.
 import { error } from '@sveltejs/kit';
 import { slugs } from '#lib/towns/built.ts';
 import { photographsOf } from '#lib/photos/built.ts';

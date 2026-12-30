@@ -1,5 +1,5 @@
 // The index of the services: every service of the records, listed by the company that ran it, on the map of them all.
-// site/CLAUDE.md says more, under "Service pages".
+// .claude/rules/site-history-pages.md says more.
 import { pages as companies } from '#lib/companies/built.ts';
 import { pageMap } from '#lib/map/page-map.ts';
 import { stillMap } from '#lib/map/still-map.ts';

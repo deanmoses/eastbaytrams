@@ -2,8 +2,7 @@
 // company's show the photograph picked to lead the page, or else its map with its lines lit; a trace's shows its
 // first photograph, or its place marked on the map; an index of lines shows the whole network, and a page with none
 // of these the tram. The route src/routes/share/ draws each to a file, and src/routes/+layout.server.ts tells each
-// page's head of its own. Server only: it reads files. site/CLAUDE.md says more, under "Search engines and shared
-// links".
+// page's head of its own. Server only: it reads files. .claude/rules/page-heads.md says more.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import opentype from 'opentype.js';

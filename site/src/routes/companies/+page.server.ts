@@ -1,5 +1,5 @@
-// The index of the company pages: every company with a page, on the map of the whole network. site/CLAUDE.md says
-// more, under "Company pages".
+// The index of the company pages: every company with a page, on the map of the whole network.
+// .claude/rules/site-history-pages.md says more.
 import { pageMap } from '#lib/map/page-map.ts';
 import { stillMap } from '#lib/map/still-map.ts';
 import { pages } from '#lib/companies/built.ts';

@@ -1,5 +1,5 @@
 // Joins the records a trace's page is made from into what the page shows. It reads no file itself: built.ts hands it
-// their contents, and traces.test.ts does the same from disk. site/CLAUDE.md says more, under "Trace pages".
+// their contents, and traces.test.ts does the same from disk. .claude/rules/site-history-pages.md says more.
 import type { Trace } from '../../built/schemas/trace.d.ts';
 import type { Frame, Point } from '../map/types.ts';
 import { calledOf } from '../rail/records.ts';

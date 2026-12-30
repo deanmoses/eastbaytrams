@@ -1,8 +1,7 @@
 // Structured data for a page's head: what tells a search engine, in schema.org's words, what the page is, where it
 // sits in the site, whose the site is and what its picture is. PageHead.svelte writes it for every page. The types
 // are schema-dts's, which are made from schema.org's own vocabulary, so the type check refuses a type or a property
-// schema.org does not have. site/CLAUDE.md says which types were chosen and why, under "Search engines and shared
-// links". It names no person.
+// schema.org does not have. .claude/rules/page-heads.md says which types were chosen and why. It names no person.
 import type {
     Article,
     BreadcrumbList,

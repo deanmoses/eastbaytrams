@@ -26,6 +26,7 @@ The repo is worked on by AI agents, not read by people. Write docs for an agent 
 - `.github/` — CI, the deploy that publishes the site on a push to `main`, and Dependabot's weekly dependency updates, which `site/CLAUDE.md` explains
 - `.claude/rules/visual-style.md` — the look of anything the campaign shows. Read it before visual work in a folder not listed in its `paths`
 - `.claude/rules/svelte.md` — how the site's components and CSS are written. Read it before changing either
+- `.claude/rules/network-map.md`, `.claude/rules/site-history-pages.md`, `.claude/rules/page-heads.md` — rules for those parts of the site. `site/CLAUDE.md` says what each covers
 - `reference/` — reference photos, and in `reference/research-sources/` the texts the research was read from: old newspapers, directories and decisions. Git ignores this folder, so it is in the main checkout only, or missing. Never publish anything from it. `scripts/search_sources.py` searches the texts, and `docs/research/CLAUDE.md` says how
 
 ## The argument

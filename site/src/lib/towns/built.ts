@@ -1,6 +1,6 @@
 // Every town's page, made once at build time: the town's own words from data/, its limits
 // and its lines from maps/network/, the services from data/rail/, and the service pages it links to. The town pages,
-// their index and the service pages read it. site/CLAUDE.md says more, under "Town pages".
+// their index and the service pages read it. .claude/rules/site-history-pages.md says more.
 import { townPages } from '#lib/towns/towns.ts';
 import { network } from '#lib/map/built.ts';
 import { names, records, towns } from '#lib/rail/built.ts';

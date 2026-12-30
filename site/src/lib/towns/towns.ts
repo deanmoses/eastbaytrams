@@ -1,5 +1,5 @@
 // Joins the files a town page is made from into the facts each page shows. It reads no file itself: built.ts hands it
-// their contents, and towns.test.ts does the same from disk. site/CLAUDE.md says more, under "Town pages".
+// their contents, and towns.test.ts does the same from disk. .claude/rules/site-history-pages.md says more.
 import { isStretch } from '../map/drawing.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, kindOf, sourcesOf } from '../rail/records.ts';

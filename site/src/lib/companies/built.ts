@@ -1,6 +1,6 @@
 // Every company's page, made once at build time: the company's record in data/rail/, with the page's own words, its
 // services, the map from maps/network/, and the service and town pages it links to. The company pages and their index
-// read it. site/CLAUDE.md says more, under "Company pages".
+// read it. .claude/rules/site-history-pages.md says more.
 import { pages as towns } from '#lib/towns/built.ts';
 import { companyPages } from '#lib/companies/companies.ts';
 import { network } from '#lib/map/built.ts';

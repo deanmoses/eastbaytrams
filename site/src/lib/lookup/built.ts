@@ -1,5 +1,5 @@
 // The address files, read once at build time for the two addresses that hand them to the browser: a place's streets,
-// and today's streets and landmarks round it for the map. site/CLAUDE.md says more, under "Street lookup".
+// and today's streets and landmarks round it for the map. .claude/rules/site-history-pages.md says more.
 import { baseIn } from '#lib/map/drawing.ts';
 import type { Base } from '#lib/map/types.ts';
 import places from '#addresses/data/places.json';

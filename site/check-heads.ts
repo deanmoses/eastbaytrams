@@ -36,7 +36,7 @@ const DESCRIPTION = { least: 70, most: 160 };
 const PICTURE = { width: 1200, height: 630, bytes: 600_000 };
 /**
  * The most a page's HTML may weigh, before compression. Apple's link preview reads 1 MB of a page. A page with a
- * map this heavy most likely holds the map's data again: site/CLAUDE.md, under "The network map".
+ * map this heavy most likely holds the map's data again: .claude/rules/network-map.md.
  */
 const PAGE_BYTES = 1_000_000;
 const OG = ['og:type', 'og:site_name', 'og:url', 'og:title', 'og:description', 'og:image', 'og:image:alt'];

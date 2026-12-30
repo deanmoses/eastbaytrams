@@ -5,7 +5,7 @@ wheel with Ctrl held zoom it, and a button opens it over the whole window, where
 on a page those touches are the page's. While the reader
 moves, the drawing is slid and stretched; when they stop, it is drawn again at the new scale, with lines and lettering
 at their own sizes and with more named the closer they are. It draws in the browser, from the whole network and
-today's streets: site/CLAUDE.md says which pages may use it, under "The network map".
+today's streets: .claude/rules/network-map.md says which pages may use it.
 -->
 <script lang="ts">
     import { on } from 'svelte/events';

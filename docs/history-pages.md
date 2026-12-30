@@ -1,6 +1,6 @@
 # History pages and features
 
-What the history half of the website is for, and what it could still have. What is built is described in `site/CLAUDE.md`.
+What the history half of the website is for, and what it could still have. The rules for what is built are in `.claude/rules/site-history-pages.md`.
 
 ## Goals
 

@@ -2,7 +2,7 @@
 // campaign's lettering, beside its photograph or its map where it has one, and over the tram where it has neither.
 // It reads no file: built.ts hands it the font, the colors, the tram and the photograph. Lettering is drawn as
 // shapes from the font's own outlines, so the picture is the same on any machine and needs no browser.
-// site/CLAUDE.md says more, under "Search engines and shared links".
+// .claude/rules/page-heads.md says more.
 import type { Font } from 'opentype.js';
 import sharp from 'sharp';
 import type { OverlayOptions } from 'sharp';

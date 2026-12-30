@@ -1,5 +1,5 @@
 // Picks the historic photographs a page shows from the records in data/rail/photos/. It reads no file, so a page and the
-// test both hand it the photographs. site/CLAUDE.md says more, under "Photographs".
+// test both hand it the photographs. .claude/rules/site-history-pages.md says more.
 import { inWords } from '../words.ts';
 import type { Car, Fleet, Photo, PhotoEntry, PhotoImages, Photograph, Ran } from './types.ts';
 

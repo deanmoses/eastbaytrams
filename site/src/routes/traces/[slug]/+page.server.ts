@@ -1,4 +1,4 @@
-// A trace's page. Every record of data/rail/traces/ has one. site/CLAUDE.md says more, under "Trace pages".
+// A trace's page. Every record of data/rail/traces/ has one. .claude/rules/site-history-pages.md says more.
 import { error } from '@sveltejs/kit';
 import { slugs } from '#lib/towns/built.ts';
 import { pageMap } from '#lib/map/page-map.ts';

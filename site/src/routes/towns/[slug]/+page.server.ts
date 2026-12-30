@@ -1,4 +1,4 @@
-// A town's page. Every town of data/rail/towns/ with a `page` has one. site/CLAUDE.md says more, under "Town pages".
+// A town's page. Every town of data/rail/towns/ with a `page` has one. .claude/rules/site-history-pages.md says more.
 import { error } from '@sveltejs/kit';
 import { pages } from '#lib/towns/built.ts';
 import { photographsIn } from '#lib/photos/built.ts';

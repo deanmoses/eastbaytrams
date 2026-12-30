@@ -1,5 +1,5 @@
 // The historic network, made once at build time from the built map file and the service records. Every page that draws
-// or measures the network reads it here. site/CLAUDE.md says more, under "The network map".
+// or measures the network reads it here. .claude/rules/network-map.md says more.
 import raw from '#maps/data/network.geojson?raw';
 import { isNetworkMap, networkOf } from '#lib/map/network.ts';
 import { records } from '#lib/rail/built.ts';

@@ -1,5 +1,5 @@
 // Every trace's page, made once at build time from the records in data/rail/traces/, the claims they rest on and the
-// sources of those. The trace pages and their index read it. site/CLAUDE.md says more, under "Trace pages".
+// sources of those. The trace pages and their index read it. .claude/rules/site-history-pages.md says more.
 import { claims, records } from '#lib/rail/built.ts';
 import { pages as services } from '#lib/services/built.ts';
 import { sources } from '#lib/sources/built.ts';
