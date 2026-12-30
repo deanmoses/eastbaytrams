@@ -6,11 +6,14 @@ its sources. Everything on it comes from data, and a section with no data is lef
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
-    import CellNote from '#lib/blocks/CellNote.svelte';
     import DateInWords from '#lib/blocks/DateInWords.svelte';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
+    import Notes from '#lib/blocks/Notes.svelte';
+    import NoteMarks from '#lib/blocks/NoteMarks.svelte';
+    import Passages from '#lib/blocks/Passages.svelte';
+    import Works from '#lib/blocks/Works.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
@@ -44,8 +47,8 @@ its sources. Everything on it comes from data, and a section with no data is lef
     );
     /** The first and the last tram, where a source gives them. */
     const events = $derived([
-        ...(town.first === undefined ? [] : [{ label: 'First tram', ...town.first }]),
-        ...(town.last === undefined ? [] : [{ label: 'Last tram', ...town.last }]),
+        ...(town.first === undefined ? [] : [{ ...town.first, label: 'First tram' }]),
+        ...(town.last === undefined ? [] : [{ ...town.last, label: 'Last tram' }]),
     ]);
     /** The facts at the head of the page. One with nothing to say is left out. */
     const facts: Fact[] = $derived([
@@ -132,8 +135,7 @@ its sources. Everything on it comes from data, and a section with no data is lef
                         <tr>
                             <th scope="row"><DateInWords date={event.date} words={event.when} capital /></th>
                             <td>
-                                {event.what}
-                                <CellNote><a href={event.source.url}>{event.source.title}</a></CellNote>
+                                {event.what}<NoteMarks marks={event.marks} />
                             </td>
                         </tr>
                     {/each}
@@ -243,7 +245,7 @@ its sources. Everything on it comes from data, and a section with no data is lef
     {#if town.history.length > 0}
         <section>
             <h2>Its story</h2>
-            {#each town.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+            {#each town.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
         </section>
     {/if}
 
@@ -258,14 +260,14 @@ its sources. Everything on it comes from data, and a section with no data is lef
         </section>
     {/if}
 
-    {#if town.sources.length > 0}
+    {#if town.notes.length > 0 || town.works.length > 0}
         <section>
             <h2>Sources</h2>
-            <ul>
-                {#each town.sources as source (source.url)}
-                    <li><a href={source.url}>{source.title}</a></li>
-                {/each}
-            </ul>
+            {#if town.notes.length > 0}<Notes notes={town.notes} />{/if}
+            <Works
+                works={town.works}
+                lead={town.notes.length > 0 ? 'Its lines were read from' : 'This page rests on'}
+            />
         </section>
     {/if}
 </main>

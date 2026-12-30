@@ -1,7 +1,7 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
 // when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
 // a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a track's id is made of its street and town, that nothing free as published before 1931 is dated later, that a printed photograph is no younger than its print, that a street's id is its name and town and a track lies in it, that a trace's town and services exist and that it has a page or a rejection as its status says, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a track's id is made of its street and town, that nothing free as published before 1931 is dated later, that a printed photograph is no younger than its print, that a street's id is its name and town and a track lies in it, that a trace's town and services exist and that it has a page or a rejection as its status says, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that a date a page tells has a basis or its old source, that a trace's page cites only the trace's own claims, that no page's copy cites a claim whose source was not opened, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -105,6 +105,7 @@ const sources = loaded.get('evidence/sources') ?? new Map<string, Json>();
 const traces = loaded.get('rail/traces') ?? new Map<string, Json>();
 const photos = loaded.get('rail/photos') ?? new Map<string, Json>();
 const streets = loaded.get('rail/streets') ?? new Map<string, Json>();
+const places = loaded.get('rail/towns') ?? new Map<string, Json>();
 
 for (const [id, claim] of claims) {
     if (claim['quote'] === undefined && claim['statement'] === undefined) {
@@ -118,7 +119,7 @@ for (const [id, claim] of claims) {
 
 // A claim has to be cited by a record, in `claims` or `against`, or named in the research, where it is something to read.
 const cited = new Set<string>();
-for (const all of [sources, companies, tracks, services, streets, traces]) {
+for (const all of [sources, companies, tracks, services, streets, traces, places]) {
     for (const record of all.values()) {
         for (const claim of [...held(record, 'claims'), ...held(record, 'against')].flatMap((list) => strings(list))) {
             cited.add(claim);
@@ -143,6 +144,7 @@ for (const [kind, all] of [
     ['service', services],
     ['street', streets],
     ['trace', traces],
+    ['town', places],
     ['photo', photos],
 ] as const) {
     for (const [id, record] of all) {
@@ -310,7 +312,6 @@ for (const [id, service] of services) {
 }
 // The towns are those whose limits the map is cut by, each once, and no two pages share an address. A town named by
 // a track, a trace, a photograph or the built map is one of them, and a town's photograph is a record.
-const places = loaded.get('rail/towns') ?? new Map<string, Json>();
 const townNames = new Set<string>();
 const townSlugs = new Set<unknown>();
 for (const [id, town] of places) {
@@ -465,6 +466,49 @@ for (const [id, trace] of traces) {
     const taken = traceSlugs.get(slug);
     if (taken !== undefined) problems.push(`trace ${id}: its page's slug is trace ${taken}'s too`);
     traceSlugs.set(slug, id);
+}
+// Something a page tells with its date has a basis, or the source of one still to be converted, and never both.
+for (const [kind, all, dated] of [
+    ['town', places, (page: Json): unknown[] => [page['first'], page['last']]],
+    ['company', companies, (page: Json): unknown[] => (Array.isArray(page['dates']) ? page['dates'] : [])],
+] as const) {
+    for (const [id, record] of all) {
+        for (const one of isRecord(record['page']) ? dated(record['page']) : []) {
+            if (isRecord(one) && (one['basis'] === undefined) === (one['source'] === undefined)) {
+                problems.push(
+                    `${kind} ${id}: its page's ${String(one['date'])} needs a basis, and no source beside it`,
+                );
+            }
+        }
+    }
+}
+// A trace's story says no more than the trace rests on: a passage's claims are among the trace's own.
+for (const [id, trace] of traces) {
+    const own = new Set(held(trace['basis'], 'claims').flatMap((list) => strings(list)));
+    const against = new Set(held(trace['basis'], 'against').flatMap((list) => strings(list)));
+    const page = isRecord(trace['page']) ? trace['page'] : {};
+    for (const claim of [...held(page, 'claims'), ...held(page, 'against')].flatMap((list) => strings(list))) {
+        if (!own.has(claim) && !against.has(claim)) {
+            problems.push(`trace ${id}: its page cites ${claim}, which is not in the trace's basis`);
+        }
+    }
+}
+// A page's copy cites only what was read: a claim taken from research notes, whose source nobody opened, shows a
+// reader our words for the source and none of its own.
+for (const [kind, all] of [
+    ['service', services],
+    ['town', places],
+    ['company', companies],
+    ['trace', traces],
+] as const) {
+    for (const [id, record] of all) {
+        const page = isRecord(record['page']) ? record['page'] : {};
+        for (const claim of [...held(page, 'claims'), ...held(page, 'against')].flatMap((list) => strings(list))) {
+            if (claims.get(claim)?.['medium'] === 'not opened') {
+                problems.push(`${kind} ${id}: its page cites ${claim}, whose source was not opened. Read it first`);
+            }
+        }
+    }
 }
 // A track and a service never share an id: a service's id is what the pages join on.
 for (const id of tracks.keys()) {

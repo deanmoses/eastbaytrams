@@ -50,11 +50,22 @@ test('every published trace has one page, and the pages run north to south', () 
 test('every page says who says so, in words', () => {
     for (const one of pages) {
         assert.ok(one.notes.length > 0, one.id);
-        for (const note of one.notes) {
-            assert.equal(note.marked, false, one.id);
-            assert.ok(note.says.length > 0, one.id);
-        }
+        for (const note of one.notes) assert.ok(note.says.length > 0, one.id);
+        // The notes its story's numbers lead to come first, in the order the story cites them.
+        const first = one.text.flat().flatMap((passage) => passage.marks.flatMap((mark) => (mark.first ? mark.n : [])));
+        assert.deepEqual(
+            one.notes.flatMap((note) => (note.marked ? note.n : [])),
+            first,
+            one.id,
+        );
+        assert.deepEqual(
+            first,
+            first.map((_, at) => at + 1),
+            one.id,
+        );
     }
+    // A source that says otherwise than the story is among the notes, and says so.
+    assert.ok(page('northbrae-tunnel').notes.some((note) => note.otherwise));
 });
 
 test('a trace that one work alone speaks for is marked so', () => {

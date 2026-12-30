@@ -30,10 +30,61 @@
         "title": "Why does Solano Avenue end in a tunnel?",
         "summary": "The tunnel was built for trains. Southern Pacific electric trains ran through it from January 1, 1912, Key System trains from December 6, 1942, until April 1958, and cars since December 15, 1962.",
         "text": [
-            "The Southern Pacific wanted its electric trains to reach Solano Avenue, and the lie of the land near Marin Avenue was against it. So its engineers designed a 464-foot tunnel for two tracks, to join Sutter Street to a right of way of its own that led to Solano Avenue at The Alameda. It was finished in 1911.",
-            "“For many years, riding the ‘Red Trains’ to San Francisco was a North Berkeley tradition,” the city’s director of public works wrote in 1963.",
-            "Later the tracks were made available to the Key System, which ran its F train through the tunnel to a new end of the line at Solano Avenue and The Alameda. In 1958 the Key System gave up its trains too, and the tunnel was given to the City of Berkeley.",
-            "The city laid a roadway on five inches of the railroad’s own ballast. At the opening the mayor cut a chain that joined two lengths of rail."
+            [
+                {
+                    "text": "The Southern Pacific wanted its electric trains to reach Solano Avenue, and the lie of the land near Marin Avenue was against it. So its engineers designed a 464-foot tunnel for two tracks, to join Sutter Street to a right of way of its own that led to Solano Avenue at The Alameda.",
+                    "basis": {
+                        "claims": ["california-highways-1963/northbrae-tunnel-designed"]
+                    }
+                },
+                {
+                    "text": "It was finished in 1911.",
+                    "basis": {
+                        "claims": [
+                            "california-highways-1963/northbrae-tunnel-completed-1911",
+                            "wikipedia/northbrae-tunnel-opened-1912"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "“For many years, riding the ‘Red Trains’ to San Francisco was a North Berkeley tradition,” the city’s director of public works wrote in 1963.",
+                    "basis": {
+                        "claims": ["california-highways-1963/northbrae-tunnel-completed-1911"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Later the tracks were made available to the Key System, which ran its F train through the tunnel to a new end of the line at Solano Avenue and The Alameda.",
+                    "basis": {
+                        "claims": ["wikipedia/northbrae-tunnel-key-system-1942", "sfgate-2023/northbrae-tunnel-f-line"]
+                    }
+                },
+                {
+                    "text": "In 1958 the Key System gave up its trains too, and the tunnel was given to the City of Berkeley.",
+                    "basis": {
+                        "claims": [
+                            "california-highways-1963/northbrae-tunnel-donated-1958",
+                            "gribblenation/northbrae-tunnel-key-system-to-1958"
+                        ],
+                        "against": ["gribblenation/northbrae-tunnel-road-1962"],
+                        "reasoning": "Gribblenation says the city bought the tunnel. The city's own director of public works, writing in 1963, says it was donated, and his word is followed."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The city laid a roadway on five inches of the railroad’s own ballast. At the opening the mayor cut a chain that joined two lengths of rail.",
+                    "basis": {
+                        "claims": [
+                            "california-highways-1963/northbrae-tunnel-opened-to-traffic-1962",
+                            "wikipedia/northbrae-tunnel-road-1962"
+                        ]
+                    }
+                }
+            ]
         ]
     }
 }

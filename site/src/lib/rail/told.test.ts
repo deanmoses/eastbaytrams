@@ -174,6 +174,7 @@ test('a service has the openings and closings of its rails, where it rode them',
             from: 'horse',
             earlier: true,
             claims: ['a-paper/1893'],
+            against: [],
         },
         {
             part: 'Hill Road',
@@ -181,12 +182,14 @@ test('a service has the openings and closings of its rails, where it rode them',
             as: 'electric',
             earlier: true,
             claims: ['a-paper/1905'],
+            against: [],
         },
         {
             part: 'the whole route',
             date: '1906',
             when: 'by',
             claims: ['a-paper/1905'],
+            against: [],
         },
     ]);
     assert.deepEqual(hill.closed, [
@@ -194,6 +197,7 @@ test('a service has the openings and closings of its rails, where it rode them',
             part: 'the whole route',
             date: '1940-01-01',
             claims: ['a-paper/1940'],
+            against: [],
         },
     ]);
 });

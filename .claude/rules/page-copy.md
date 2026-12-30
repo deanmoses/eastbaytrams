@@ -8,7 +8,7 @@ paths:
 
 # The copy in a record's `page`
 
-A record's `page` is copy for the website. Everything outside it is a fact with a basis.
+A record's `page` is copy for the website, cited like any fact: its words name the claims they rest on, and the page shows each as a numbered note with the source's own words.
 
 - **Say only what the research or the claims support.** Leave a field out where there is nothing sourced to say: never write to fill one.
 - **Do not repeat what the page works out from the records:** openings and closings, streets, towns, lengths, buses.
@@ -16,3 +16,14 @@ A record's `page` is copy for the website. Everything outside it is a fact with 
 - **A train's `slug` starts with its company and its `title` does not:** `southern-pacific-ninth-street`, `Ninth Street`. The slug would otherwise pass for the tram's on the same street, and the page adds the company to the title.
 - **Never write that a company ran a line after it was merged away.** Oakland Traction, the Key Route and the East Shore and Suburban merged on 21 March 1912. Tell a later line as one "the railway had built", or as part of what became the Key System.
 - **Write dates in prose month first:** February 1, 1938.
+
+## Citing it
+
+- **A paragraph is a list of passages.** Cut it where the claims change: a passage is the words that rest on one set of claims, a sentence or several, or a clause where one sentence joins facts from different places. The page sets the notes' numbers after each passage, so end one at a comma or a full stop.
+- **Every passage that states a fact of the history has a `basis`.** One in our own words has none: that a date was not found, a sentence that only leads into the next.
+- **Read the claim before citing it.** Its quote or statement must say what the passage says. One in `against` must show where it differs: a reader sees its words under "Says otherwise". Where it does not, find the claim that does or write one from the source, as `docs/research/CLAUDE.md` says. Never bend a claim, and never keep a sentence no claim supports: cut it, or log what was searched in `docs/research/open-questions.md`.
+- **Never cite a claim whose `medium` is `not opened`.** A reader would see our words for the source and none of its own. Open the source and write the claim again first. `site/check-data.ts` refuses it.
+- **Follow a fact that rests only on Wikipedia or the 1932 list to what that page cites,** and cite that where it can be read. Where it cannot, cite the page and put the question in `docs/research/open-questions.md`.
+- **A fact a page tells twice names the same claims both times.** A company's merger is in its story and among its `dates`. The claims that say otherwise, and the reasoning, go once: on the dated fact where there is one.
+- **`summary` and `title` carry no notes,** so they say only what the story below them cites.
+- **A trace's passages cite only claims in the trace's own `basis`.**

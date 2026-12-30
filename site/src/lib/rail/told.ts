@@ -4,6 +4,7 @@
 // three, and a test does the same from disk through read-records.ts.
 import type { Claim } from '../../built/schemas/claim.d.ts';
 import type { NetworkMap, TrackHere } from '../../built/schemas/network-map.d.ts';
+import type { Paragraph } from '../../built/schemas/service.d.ts';
 import { spelledOut } from '../words.ts';
 import { calledOf, order, plain, spanOf, tracksOf } from './records.ts';
 import { leastSure, unsureOf } from './sure.ts';
@@ -33,6 +34,8 @@ export interface Dated {
     earlier?: true;
     /** Every claim the date rests on, by id, on every track it is the date of. None where the date is a guess. */
     claims: string[];
+    /** Every claim that gives another date, by id. */
+    against: string[];
 }
 
 /** Something a page cites that is not among the map's sources. */
@@ -57,12 +60,12 @@ interface PageWords {
     /** The photograph that leads the page, by its id in data/rail/photos/, picked by hand. */
     photo?: string;
     otherNames: OtherName[];
-    /** The service's story, a paragraph to an entry. */
-    history: string[];
+    /** The service's story, a paragraph to an entry: its passages, or a plain string where it is still to be cut. */
+    history: (string | Paragraph)[];
     /** What the story rests on. */
     sources: Cited[];
     /** What of the service is not held or not certain, in one to three plain sentences for a visitor. */
-    caveat?: string;
+    caveat?: string | Paragraph;
 }
 
 /** What a page takes of a service. */
@@ -111,6 +114,8 @@ interface Happened {
     throughout: boolean;
     /** The claims the date rests on, by id. */
     claims: string[];
+    /** The claims that give another date, by id. */
+    against: string[];
 }
 
 const LIST = new Intl.ListFormat('en-US');
@@ -245,6 +250,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                                       part,
                                       throughout: all,
                                       claims: from.basis?.claims ?? [],
+                                      against: from.basis?.against ?? [],
                                   },
                               ]),
                         ...(to === undefined
@@ -259,6 +265,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                                       part,
                                       throughout: all,
                                       claims: to.basis?.claims ?? [],
+                                      against: to.basis?.against ?? [],
                                   },
                               ]),
                     ];
@@ -269,7 +276,14 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
     const piers = new Set((map.piers ?? []).map((pier) => pier.name));
 
     /** A date with its source, as a page takes it. */
-    const dated = (part: string, written: string, rests: string[], as?: Power, from?: Power): Dated => {
+    const dated = (
+        part: string,
+        written: string,
+        rests: string[],
+        against: string[],
+        as?: Power,
+        from?: Power,
+    ): Dated => {
         const read = readOf(written);
         return {
             part,
@@ -278,6 +292,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
             ...(as === undefined ? {} : { as }),
             ...(from === undefined ? {} : { from }),
             claims: [...new Set(rests)],
+            against: [...new Set(against)],
         };
     };
 
@@ -301,6 +316,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                 onEvery ? whole : LIST.format(parts),
                 first?.written ?? '',
                 same.flatMap((one) => one.claims),
+                same.flatMap((one) => one.against),
                 first?.as,
                 same.find((one) => one.from !== undefined)?.from,
             );
@@ -325,7 +341,12 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                 day.part = whole.replace('whole', 'rest of the');
             }
         }
-        return [...marked, ...(own === undefined || told ? [] : [dated(whole, own.date, own.basis?.claims ?? [])])];
+        return [
+            ...marked,
+            ...(own === undefined || told
+                ? []
+                : [dated(whole, own.date, own.basis?.claims ?? [], own.basis?.against ?? [])]),
+        ];
     }
 
     /**

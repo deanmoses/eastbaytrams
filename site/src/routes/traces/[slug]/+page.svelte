@@ -14,8 +14,10 @@ off.
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import Notes from '#lib/blocks/Notes.svelte';
+    import Passages from '#lib/blocks/Passages.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described } from '#lib/head.ts';
+    import { wordsOf } from '#lib/sources/prose.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -67,7 +69,11 @@ off.
 <PageHead
     kind="article"
     title={trace.title}
-    description={described([trace.summary, ...trace.text].flatMap((paragraph) => paragraph.split(/(?<=\.) /v)))}
+    description={described(
+        [trace.summary, ...trace.text.map((paragraph) => wordsOf(paragraph))].flatMap((paragraph) =>
+            paragraph.split(/(?<=\.) /v),
+        ),
+    )}
     trail={[
         { name: 'East Bay Historic Rail Network', path: resolve('/history') },
         { name: 'Traces of the trams', path: resolve('/traces') },
@@ -103,7 +109,7 @@ off.
     {#if trace.text.length > 0}
         <section>
             <h2>The story</h2>
-            {#each trace.text as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+            {#each trace.text as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
         </section>
     {/if}
 
@@ -123,6 +129,6 @@ off.
         {#if trace.single}
             <p>This article relies on a single source.</p>
         {/if}
-        <Notes notes={trace.notes} numbered={false} />
+        <Notes notes={trace.notes} numbered={trace.notes.some((note) => note.marked)} />
     </section>
 </main>

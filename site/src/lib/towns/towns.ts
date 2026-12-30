@@ -4,11 +4,13 @@ import { isStretch } from '../map/drawing.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, kindOf, sourcesOf } from '../rail/records.ts';
 import type { FormerNames, Records } from '../rail/records.ts';
-import { formerNames, inWords, spelledOut } from '../words.ts';
+import { formerNames, spelledOut } from '../words.ts';
 import { frameOf, lengthOf } from '../map/measure.ts';
-import type { Told } from '../rail/told.ts';
+import type { Claim, Told } from '../rail/told.ts';
+import { noteBook } from '../sources/notes.ts';
+import { datedOf, proseOf, worksOf } from '../sources/prose.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
-import type { Cited, Limits, TownEvent, TownPage, TramHere, StreetHere, Town, TrainHere } from './types.ts';
+import type { Limits, TownPage, TramHere, StreetHere, Town, TrainHere } from './types.ts';
 
 /** Fails when the files disagree about which towns there are, or two pages share an address. */
 function checked(towns: Town[], limits: Limits[], services: ServicePage[]): void {
@@ -28,12 +30,6 @@ function checked(towns: Town[], limits: Limits[], services: ServicePage[]): void
 }
 
 const total = (inside: Stretch[]): number => Math.round(inside.reduce((sum, stretch) => sum + lengthOf(stretch), 0));
-
-/** The first or last tram, in words. */
-function eventOf(entry: NonNullable<Town['page']>['first']): TownEvent | undefined {
-    if (entry === undefined) return undefined;
-    return { date: entry.date, when: inWords(entry.date, entry.when), what: entry.what, source: entry.source };
-}
 
 /** A line as a table cell names it: "Route 4" for a numbered tram, and any other by its heading, as "the Ashby Avenue line". */
 const shortName = (page: ServicePage): string =>
@@ -88,7 +84,9 @@ export function townPages(
     records: Records,
     services: ServicePage[],
     sources: Sources,
+    claims: Claim[],
 ): TownPage[] {
+    const claimOf = new Map(claims.map((claim) => [claim.id, claim]));
     checked(towns, limits, services);
     const ordered = limits.flatMap((drawn) => {
         const town = towns.find((one) => one.name === drawn.name);
@@ -183,20 +181,18 @@ export function townPages(
             ...inside.flatMap((stretch) => stretch.properties.evidence.flatMap((claim) => claim.source ?? [])),
             ...records.services.filter((service) => riding.has(service.id)).flatMap((service) => sourcesOf(service)),
         ]);
-        const cited: Cited[] = [
-            ...[town.first, town.last].flatMap((entry) => (entry === undefined ? [] : [entry.source])),
-            ...(town.sources ?? []),
-            ...Object.entries(sources.sources)
-                .filter(([id]) => read.has(id))
-                .map(([, source]) => ({ title: `${source.title}, ${source.creator}`, url: source.url })),
-        ];
+        // The notes are numbered in the order the page cites them: its first and last tram, then its story.
+        const book = noteBook(claimOf, sources, `data/rail/towns/${town.slug}.json`);
+        const first = town.first === undefined ? undefined : datedOf(book, town.first);
+        const last = town.last === undefined ? undefined : datedOf(book, town.last);
+        const history = proseOf(book, town.history);
         return {
             name,
             slug: town.slug,
             heading: `The trams of ${name}`,
-            first: eventOf(town.first),
-            last: eventOf(town.last),
-            history: town.history ?? [],
+            first,
+            last,
+            history,
             trams: [...here.filter((tram) => tram.numbered), ...here.filter((tram) => !tram.numbered), ...unpaged],
             trains,
             streets: streetsOf(name, inside, names, firstOf, services),
@@ -209,8 +205,11 @@ export function townPages(
                 .map((other) => ({ name: other.name, slug: other.page.slug })),
             lit: { towns: [name] },
             frame,
-            // A source cited twice is listed once.
-            sources: cited.filter((source, index) => cited.findIndex((other) => other.url === source.url) === index),
+            notes: book.notes,
+            works: worksOf(book, sources, read, [
+                ...[first, last].flatMap((dated) => dated?.source ?? []),
+                ...(town.sources ?? []),
+            ]),
         };
     });
 }

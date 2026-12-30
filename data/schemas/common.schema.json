@@ -180,6 +180,79 @@
                 "required": ["at", "basis"],
                 "additionalProperties": false
             }
+        },
+        "passage": {
+            "title": "Passage",
+            "description": "A sentence or a few of a page's copy that rest on the same claims, with the basis of what they say. The page sets the numbers of its notes after the words. One in our own words, as that a date was not found, has no basis and gets no number.",
+            "type": "object",
+            "properties": {
+                "text": {
+                    "description": "The words, as the page shows them.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "basis": {
+                    "$ref": "#/$defs/basis"
+                }
+            },
+            "required": ["text"],
+            "additionalProperties": false
+        },
+        "paragraph": {
+            "title": "Paragraph",
+            "description": "A paragraph of a page's copy, as its passages in order. Cut it where what it rests on changes: a sentence to a passage where each has its own claims, several sentences to one where they share them.",
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/passage"
+            },
+            "minItems": 1
+        },
+        "dated": {
+            "title": "Dated",
+            "description": "Something a page tells with its date: a town's first or last tram, or what happened to a company. It has a `basis` as any fact has. One still to be converted has a `source` in its place.",
+            "type": "object",
+            "properties": {
+                "date": {
+                    "description": "A year, a year and month, or a day: `1904`, `1933-11`, `1904-07-28`.",
+                    "type": "string",
+                    "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+                },
+                "when": {
+                    "description": "How to read the date where the source does not give it outright.",
+                    "enum": ["by", "after", "about"]
+                },
+                "label": {
+                    "description": "On a company's page, what the date is called among the facts at its head, such as `Last tram`. Most have none.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "what": {
+                    "description": "What happened, in a sentence for a visitor.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "basis": {
+                    "$ref": "#/$defs/basis"
+                },
+                "source": {
+                    "description": "A work named by its title and address, from before a page's copy named claims. Never add one: give a `basis`.",
+                    "type": "object",
+                    "properties": {
+                        "title": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "url": {
+                            "type": "string",
+                            "pattern": "^https?://"
+                        }
+                    },
+                    "required": ["title", "url"],
+                    "additionalProperties": false
+                }
+            },
+            "required": ["date", "what"],
+            "additionalProperties": false
         }
     }
 }

@@ -11,6 +11,7 @@ section with no data is left off.
     import NoteMarks from '#lib/blocks/NoteMarks.svelte';
     import Notes from '#lib/blocks/Notes.svelte';
     import Notice from '#lib/blocks/Notice.svelte';
+    import Passages from '#lib/blocks/Passages.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
@@ -177,7 +178,7 @@ section with no data is left off.
     {#if service.history.length > 0}
         <section>
             <h2>Its story</h2>
-            {#each service.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+            {#each service.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
         </section>
     {/if}
 
@@ -266,7 +267,7 @@ section with no data is left off.
     {#if service.caveat !== undefined}
         <section>
             <h2>What is not certain</h2>
-            <p>{service.caveat}</p>
+            <p><Passages passages={service.caveat} /></p>
         </section>
     {/if}
 

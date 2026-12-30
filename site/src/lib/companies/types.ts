@@ -1,18 +1,9 @@
 // The shape of a company page's facts once they are joined. What the page says that no build can work out is the
 // `page` of the company's record, whose type is made from data/schemas/company.schema.json.
-import type { Cited } from '../towns/types.ts';
 import type { Frame, Kind, Selection } from '../map/types.ts';
-
-/** A date of a company, in words for a page. */
-interface CompanyEvent {
-    /** The date as the data has it. */
-    date: string;
-    /** The date in words, such as `July 28, 1904` or `about 1862`. */
-    when: string;
-    label: string | undefined;
-    what: string;
-    source: Cited;
-}
+import type { Note } from '../sources/notes.ts';
+import type { DatedFact, CitedPassage } from '../sources/prose.ts';
+import type { Citation } from '../sources/sources.ts';
 
 /** A service of a company: a tram with a number, a tram with none, or a train. */
 export interface CompanyService {
@@ -64,9 +55,11 @@ export interface CompanyPage {
     /** Every service the company ran, by id. One it handed on is another company's too. */
     ids: string[];
     /** Its dates, earliest first. */
-    events: CompanyEvent[];
-    history: string[];
-    uncertain: string[];
+    events: DatedFact[];
+    /** Its story, a paragraph to an entry, each as its passages. */
+    history: CitedPassage[][];
+    /** What is not known or not settled, an entry to a paragraph. */
+    uncertain: CitedPassage[][];
     /** Its services: the numbered trams, then the other trams, then the trains. */
     services: CompanyService[];
     /** The towns it ran in, north to south. */
@@ -82,6 +75,8 @@ export interface CompanyPage {
     lit: Selection;
     /** The part of the world a map of it shows, and nothing where none of its services is drawn. */
     frame: Frame | undefined;
-    /** What its dates and history rest on, then the maps and lists its services were read from. */
-    sources: Cited[];
+    /** Every note the page cites, in the order it first cites them: its story, its dates, then what is not certain. */
+    notes: Note[];
+    /** The maps and lists its services were read from, and what a story still to be converted rests on. */
+    works: Citation[];
 }

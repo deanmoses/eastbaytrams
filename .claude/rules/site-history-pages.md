@@ -24,6 +24,7 @@ The pages of the historic services, towns, companies and traces, their photograp
 
 - **A page holds no fact of its own.** All it says is worked out from the records in `data/`, the built map file and `maps/buses/overlaps.json`. Never write a list of services, a date or a weak spot of the data into a file under `site/`.
 - **A section with no data is left off.** Never fill one in, and never draw a stand-in for a missing map or picture.
+- **A page's copy and dates go through `site/src/lib/sources/prose.ts`,** which gives each passage the numbers of its notes, and are drawn with `site/src/lib/blocks/Passages.svelte`. Never write a second way to cite on one kind of page.
 - **A new `+page.server.ts` hands what it returns through `curled()`** of `site/src/lib/quotes.ts`, or the page shows the records' words with typewriter quotation marks. `/near` does not: its page matches street names as typed.
 - **A record with a `page` gets a page with no change to the code.** Look at it after: its map and wording are only as good as its data.
 

@@ -8,7 +8,7 @@ The historic network as records written by hand: what ran where and when, the ph
 
 Some records have rules of their own, in `.claude/rules/`. They load when you open such a record: read them before adding one.
 
-- `page-copy.md` — the `page` of a service, a company, a town or a trace, which is copy for the website. Everything outside `page` is a fact with a basis
+- `page-copy.md` — the `page` of a service, a company, a town or a trace, which is copy for the website, and how its words name their claims
 - `trace-records.md` — what is a trace and what is not
 - `photo-records.md` — which photographs get a record
 

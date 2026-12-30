@@ -11,6 +11,10 @@ on it comes from data, and a section with no data is left off.
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
+    import Notes from '#lib/blocks/Notes.svelte';
+    import NoteMarks from '#lib/blocks/NoteMarks.svelte';
+    import Passages from '#lib/blocks/Passages.svelte';
+    import Works from '#lib/blocks/Works.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
@@ -197,7 +201,7 @@ on it comes from data, and a section with no data is left off.
     {#if company.events.length > 0 || company.history.length > 0}
         <section>
             <h2>Its story</h2>
-            {#each company.history as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+            {#each company.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
             {#if company.events.length > 0}
                 <table>
                     <thead>
@@ -208,8 +212,7 @@ on it comes from data, and a section with no data is left off.
                             <tr>
                                 <th scope="row"><DateInWords date={event.date} words={event.when} capital /></th>
                                 <td>
-                                    {event.what}
-                                    <CellNote><a href={event.source.url}>{event.source.title}</a></CellNote>
+                                    {event.what}<NoteMarks marks={event.marks} />
                                 </td>
                             </tr>
                         {/each}
@@ -223,19 +226,19 @@ on it comes from data, and a section with no data is left off.
         <section>
             <h2>What is not certain</h2>
             <ul>
-                {#each company.uncertain as doubt (doubt)}<li>{doubt}</li>{/each}
+                {#each company.uncertain as doubt, at (at)}<li><Passages passages={doubt} /></li>{/each}
             </ul>
         </section>
     {/if}
 
-    {#if company.sources.length > 0}
+    {#if company.notes.length > 0 || company.works.length > 0}
         <section>
             <h2>Sources</h2>
-            <ul>
-                {#each company.sources as source (source.url)}
-                    <li><a href={source.url}>{source.title}</a></li>
-                {/each}
-            </ul>
+            {#if company.notes.length > 0}<Notes notes={company.notes} />{/if}
+            <Works
+                works={company.works}
+                lead={company.notes.length > 0 ? 'Its lines were read from' : 'This page rests on'}
+            />
         </section>
     {/if}
 </main>

@@ -10,6 +10,7 @@ import type { FormerNames, Records } from '../rail/records.ts';
 import type { Claim, Dated, Told } from '../rail/told.ts';
 import { noteBook } from '../sources/notes.ts';
 import type { NoteBook } from '../sources/notes.ts';
+import { notedBy, paragraphOf, proseOf } from '../sources/prose.ts';
 import { formerNames, inWords, spelledOut } from '../words.ts';
 import type {
     BusNow,
@@ -360,15 +361,16 @@ export function servicePages(
         const towns = townsOf(held, rode);
         const record = records.services.find((service) => service.id === id);
         const runs = (record?.routings ?? []).flatMap((routing) => routing.runs);
-        // The notes are numbered in the order the page cites them: its days, then its streets.
+        // The notes are numbered in the order the page cites them: its story, its days, its streets, then what is
+        // not certain.
         const book = noteBook(claimOf, sources, `data/rail/services/${id}.json`);
+        const history = proseOf(book, content.history);
         const mixed = held.opened.some((entry) => entry.as !== undefined && entry.as !== 'electric');
         const dated = [
             ...held.opened.map((entry) => ({ what: 'opened' as const, entry })),
             ...held.closed.map((entry) => ({ what: 'closed' as const, entry })),
         ];
         const frame = frameOf(rode);
-        const sourceOf = (claim: string): string => claim.slice(0, claim.indexOf('/'));
         const events = dated
             .toSorted((a, b) => a.entry.date.localeCompare(b.entry.date))
             .map(({ what, entry }) => ({
@@ -380,9 +382,10 @@ export function servicePages(
                 whole: WHOLE.has(entry.part),
                 date: entry.date,
                 when: inWords(entry.date, entry.when),
-                marks: book.cite(entry.claims),
+                marks: book.cite(entry.claims, entry.against),
             }));
         const streets = streetsOf(held, rode, numberOf, names, towns, book);
+        const caveat = content.caveat === undefined ? undefined : paragraphOf(book, content.caveat);
         // The opening sentence carries no numbers, so what it says is listed after the rest, by name.
         book.list(
             [...runs.flatMap((run) => run.basis?.claims ?? []), ...(record?.stub?.basis.claims ?? [])],
@@ -392,10 +395,7 @@ export function servicePages(
             facts.ran.flatMap((one) => one.claims),
             record?.stub === undefined ? 'Who ran it' : 'Whose rails they were',
         );
-        // The addresses the notes send a reader to: the page each was read on, and its work's own.
-        const noted = new Set(
-            [...book.cited].flatMap((claim) => [claimOf.get(claim)?.url, sources.sources[sourceOf(claim)]?.url]),
-        );
+        const noted = notedBy(book, sources);
         return [
             {
                 id,
@@ -409,10 +409,10 @@ export function servicePages(
                 title: content.title,
                 towns,
                 otherNames: content.otherNames,
-                history: content.history,
+                history,
                 drawn: held.drawn,
                 stub: records.services.some((one) => one.id === id && one.stub !== undefined),
-                caveat: content.caveat,
+                caveat,
                 events,
                 span: spanOf(events),
                 ends: [...new Set(held.ends.map((end) => spelledOut(end)))],
@@ -423,7 +423,7 @@ export function servicePages(
                 frame,
                 notes: book.notes,
                 // A work the notes already cite is not listed again for the story.
-                storySources: content.sources.filter((source) => !noted.has(source.url)),
+                storySources: content.sources.filter((source) => source.url === undefined || !noted.has(source.url)),
             },
         ];
     });

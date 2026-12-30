@@ -42,9 +42,10 @@ const towns = townPages(
     records,
     services,
     sources,
+    claims,
 );
 
-const pages = companyPages(told, network, records, services, towns, sources);
+const pages = companyPages(told, network, records, services, towns, sources, claims);
 const page = (slug: string) => {
     const found = pages.find((candidate) => candidate.slug === slug);
     assert.ok(found, `no page at ${slug}`);
@@ -102,7 +103,7 @@ test('a company that operated a service and has no page stops the build', () => 
             company.id === 'southern-pacific' ? { id: company.id, name: company.name } : company,
         ),
     };
-    assert.throws(() => companyPages(told, network, short, services, towns, sources), /has no page/v);
+    assert.throws(() => companyPages(told, network, short, services, towns, sources, claims), /has no page/v);
 });
 
 test('every company has services, towns, a length and a map, and its dates in order', () => {
@@ -237,9 +238,14 @@ test('the companies come out as the records have them', () => {
     assert.ok((richmond.ran.opened ?? '') >= '1904' && (richmond.ran.closed ?? '9999') <= '1933');
     assert.equal(richmond.events[0]?.when, 'July 28, 1904');
     assert.equal(richmond.events.find((event) => event.label === 'First tram')?.date, '1904-07-28');
+    // Its story is numbered first, then its dates: the opening day is the first note, in both. The merger's
+    // rival day is a note that says otherwise.
+    assert.deepEqual(richmond.history[0]?.[0]?.marks, [{ n: 1, first: true }]);
+    assert.deepEqual(richmond.events[0].marks[0], { n: 1, first: false });
+    assert.ok(richmond.notes.some((note) => note.otherwise));
 });
 
 test('no source is listed twice on a page', () => {
     for (const company of pages)
-        assert.equal(new Set(company.sources.map((source) => source.url)).size, company.sources.length, company.name);
+        assert.equal(new Set(company.works.map((work) => work.url)).size, company.works.length, company.name);
 });

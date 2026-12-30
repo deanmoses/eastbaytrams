@@ -21,7 +21,12 @@ words with no element round it: `Notes.svelte` puts it in a list item and in the
     );
 </script>
 
-<Citation citation={note.citation} />{#if where !== undefined}{gap}{where}.{/if}
+{#if note.short === undefined}<Citation citation={note.citation} />{:else}<a href={note.citation.url}>
+        {note.short}
+    </a>{where === undefined ? '.' : ','}{/if}{#if where !== undefined}{gap}{note.short === undefined
+        ? where
+        : note.locator}.{/if}
+{#if note.otherwise}<i>Says otherwise.</i>{/if}
 {#if note.shows !== undefined}Shows the lines of <DateInWords date={note.shows} />.{/if}
 {#each note.says as said (said.words)}
     <span class="says">

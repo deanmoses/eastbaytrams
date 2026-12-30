@@ -3,6 +3,9 @@
 // towns.test.ts, which read every one. A town's record is not among them: its type is made from
 // data/schemas/town.schema.json.
 import type { Frame, Kind, Point, Selection } from '../map/types.ts';
+import type { Note } from '../sources/notes.ts';
+import type { DatedFact, CitedPassage } from '../sources/prose.ts';
+import type { Citation } from '../sources/sources.ts';
 
 export type { Town } from '../../built/schemas/town.d.ts';
 
@@ -10,12 +13,6 @@ export type { Town } from '../../built/schemas/town.d.ts';
 export interface Limits {
     name: string;
     rings: Point[][];
-}
-
-/** Something a page cites that is not among the map's sources. */
-export interface Cited {
-    title: string;
-    url: string;
 }
 
 /**
@@ -56,16 +53,6 @@ export interface StreetHere {
     formerly: { name: string; where: string; until: string | undefined }[];
 }
 
-/** The first or last tram, in words for a page. */
-export interface TownEvent {
-    /** The date as the data has it. */
-    date: string;
-    /** The date in words, such as `May 7, 1892` or `about 1905`. */
-    when: string;
-    what: string;
-    source: Cited;
-}
-
 /** Another town with a page. */
 export interface TownLink {
     name: string;
@@ -78,9 +65,11 @@ export interface TownPage {
     slug: string;
     /** The page's heading: "The trams of Berkeley". */
     heading: string;
-    first: TownEvent | undefined;
-    last: TownEvent | undefined;
-    history: string[];
+    /** The first and the last tram, where a source gives them. */
+    first: DatedFact | undefined;
+    last: DatedFact | undefined;
+    /** Its story, a paragraph to an entry, each as its passages. */
+    history: CitedPassage[][];
     /** The tram services that ran here: the numbered ones first. */
     trams: TramHere[];
     trains: TrainHere[];
@@ -94,6 +83,8 @@ export interface TownPage {
     lit: Selection;
     /** The part of the world a map of it shows, and nothing where no line is drawn in the town. */
     frame: Frame | undefined;
-    /** What the history rests on, then the maps and lists the lines were read from. */
-    sources: Cited[];
+    /** Every note the page cites, in the order it first cites them: its first and last tram, then its story. */
+    notes: Note[];
+    /** The maps and lists its lines were read from, and what a story still to be converted rests on. */
+    works: Citation[];
 }

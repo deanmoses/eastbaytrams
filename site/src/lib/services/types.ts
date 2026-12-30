@@ -6,6 +6,7 @@ import type { Frame } from '../map/types.ts';
 import type { Cited, OtherName } from '../rail/told.ts';
 import type { Unsure } from '../rail/sure.ts';
 import type { Mark, Note } from '../sources/notes.ts';
+import type { CitedPassage } from '../sources/prose.ts';
 
 export type { Sources } from '../sources/sources.ts';
 
@@ -149,7 +150,8 @@ export interface ServicePage {
     title: string;
     towns: string[];
     otherNames: OtherName[];
-    history: string[];
+    /** Its story, a paragraph to an entry, each as its passages. */
+    history: CitedPassage[][];
     type: 'tram' | 'train';
     /** Who ran it, the earliest company first: a tram that outlived the merger of 1912 has two. */
     ranBy: RanBy[];
@@ -161,7 +163,7 @@ export interface ServicePage {
     /** Whether it is known only from the rails it ran on, with no routing of its own. */
     stub: boolean;
     /** What of the service is not drawn or not certain, in the data's words for a visitor. */
-    caveat: string | undefined;
+    caveat: CitedPassage[] | undefined;
     /** Its openings and closings, earliest first. */
     events: Event[];
     /** The first opening and the last closing, for the facts at the head of the page. */
@@ -179,8 +181,8 @@ export interface ServicePage {
     /** The part of the world a map of it shows, and nothing where no part of it is drawn. */
     frame: Frame | undefined;
     /**
-     * Every note the page's facts cite, in the order it first cites them: its days, its streets, and last what its
-     * opening sentence says, which carries no numbers.
+     * Every note the page cites, in the order it first cites them: its story, its days, its streets, what is not
+     * certain, and last what its opening sentence says, which carries no numbers.
      */
     notes: Note[];
     /** What its story rests on, apart from those. */

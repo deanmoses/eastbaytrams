@@ -90,3 +90,74 @@ test('what is listed from one place is one note that says each thing', () => {
         [['The cars began to run.', 'A second car followed.'], ['It draws a line.']],
     );
 });
+
+test('a claim that says otherwise is marked after the fact\u{2019}s own, and its note says so', () => {
+    const notes = book();
+    assert.deepEqual(notes.cite(['a-paper/opened'], ['a-paper/closed']), [
+        { n: 1, first: true },
+        { n: 2, first: true },
+    ]);
+    assert.deepEqual(
+        notes.notes.map((note) => note.otherwise),
+        [false, true],
+    );
+    // Once a fact rests on it, it is an ordinary note.
+    notes.cite(['a-paper/closed']);
+    assert.equal(notes.notes[1]?.otherwise, false);
+});
+
+test('a work cited again is cited by its author alone', () => {
+    const works = sourcesOf([
+        {
+            id: 'a-history',
+            type: 'book',
+            primary: false,
+            title: 'A History',
+            creator: 'A. Writer',
+            url: 'https://example.org/history',
+            rights: { reason: 'published before 1931', evidence: 'Its date.' },
+        },
+        {
+            id: 'another',
+            type: 'book',
+            primary: false,
+            title: 'Another History',
+            creator: 'A. Writer',
+            url: 'https://example.org/another',
+            rights: { reason: 'published before 1931', evidence: 'Its date.' },
+        },
+    ]);
+    const said = (id: string): Claim => ({
+        id,
+        source: id.slice(0, id.indexOf('/')),
+        url: 'https://example.org/read',
+        quote: id,
+    });
+    const all = new Map(
+        ['a-history/one', 'a-history/two', 'another/one', 'a-history/three'].map((id) => [id, said(id)]),
+    );
+    const notes = noteBook(all, works, 'a record');
+    notes.cite(['a-history/one', 'a-history/two']);
+    assert.deepEqual(
+        notes.notes.map((note) => note.short),
+        [undefined, 'A. Writer'],
+    );
+    // With two of the author's works on the page, the name alone no longer says which.
+    notes.cite(['another/one', 'a-history/three']);
+    assert.deepEqual(
+        notes.notes.map((note) => note.short),
+        [undefined, 'A. Writer', undefined, undefined],
+    );
+});
+
+test('a claim that says otherwise than a fact with no number is listed after it, and says so', () => {
+    const notes = book();
+    notes.list(['a-paper/opened'], undefined, ['a-paper/closed']);
+    assert.deepEqual(
+        notes.notes.map((note) => [note.marked, note.otherwise]),
+        [
+            [false, false],
+            [false, true],
+        ],
+    );
+});

@@ -8,6 +8,8 @@ import type { Claim } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
 import { noteBook } from '../sources/notes.ts';
 import type { Note } from '../sources/notes.ts';
+import { proseOf } from '../sources/prose.ts';
+import type { CitedPassage } from '../sources/prose.ts';
 
 export type { Trace } from '../../built/schemas/trace.d.ts';
 
@@ -41,7 +43,8 @@ export interface TracePage {
     title: string;
     /** The answer, in a sentence or two. */
     summary: string;
-    text: string[];
+    /** The rest of the story, a paragraph to an entry, each as its passages. */
+    text: CitedPassage[][];
     town: string;
     where: string | undefined;
     point: Point | undefined;
@@ -54,6 +57,10 @@ export interface TracePage {
     frame: Frame | undefined;
     /** The photograph that leads the page, by its id. */
     photo: string | undefined;
+    /**
+     * Every note the page cites: those its story's numbers lead to, in order, then the rest of what the trace
+     * rests on, which backs the one thing the page is about.
+     */
     notes: Note[];
     /** The wider trace it is one of, as a town's stairs and paths. */
     partOf: TraceLink | undefined;
@@ -100,9 +107,11 @@ export function tracePages(
             return claim;
         });
         const works = [...new Set(rests.map((claim) => claim.source))];
-        // A trace's text carries no numbers: everything it rests on backs the one thing the page is about.
+        // The story's notes are numbered as it is read. What else the trace rests on carries no number: it backs
+        // the one thing the page is about.
         const book = noteBook(claimed, sources, from);
-        book.list(trace.basis.claims ?? []);
+        const text = proseOf(book, written.text);
+        book.list(trace.basis.claims ?? [], undefined, trace.basis.against);
         const point = pointOf(trace);
         const linkOf = (other: Trace): TraceLink[] =>
             other.page === undefined || other.status === 'rejected'
@@ -114,7 +123,7 @@ export function tracePages(
             name: trace.name,
             title: written.title,
             summary: written.summary,
-            text: written.text ?? [],
+            text,
             town: trace.town,
             where: trace.where,
             point,

@@ -27,6 +27,10 @@
 --   select distinct service from legs where track = 'ot-telegraph'
 -- Photographs taken on a track's street, oldest first:
 --   select id, date, place, sure from photos where list_contains(tracks, 'ot-telegraph-ave') order by date
+-- Copy that names no claim, a page at a time:
+--   select kind, record, field, paragraph, passage, text from passages where len(claims) = 0 order by all
+-- Pages whose story is still to be converted:
+--   select distinct kind, record from passages where not is_cut
 -- Photographs no page can show, for want of a copy:
 --   select id, file from photos where not has_copy
 -- Photographs by the work they were printed in:
@@ -121,23 +125,61 @@ select
     record->>'$.successor.company' as successor
 from raw.companies;
 
--- A town's first and last tram are its page's words for a date, each with the page's own source, not facts with a
--- basis: `when` is `by`, `after` or `about` where the date is not outright. A town with no page has only the first three.
+-- A `dated` of the schemas: something a page tells with its date. `when` is `by`, `after` or `about` where the date
+-- is not outright. `source` and `url` are of one still to be converted, which has no basis.
+create macro staging.dated(j) as {
+    'date': j->>'$.date', 'when': j->>'$.when', 'label': j->>'$.label', 'what': j->>'$.what',
+    'claims': coalesce(j->>'$.basis.claims[*]', []), 'against': coalesce(j->>'$.basis.against[*]', []),
+    'reasoning': j->>'$.basis.reasoning', 'source': j->>'$.source.title', 'url': j->>'$.source.url'
+};
+
+-- A town with no page has only the first three. Its story is in staging.passages.
 create view staging.towns as
 select
     record->>'$.id' as id, record->>'$.name' as name, record->>'$.type' as type,
     record->>'$.page.slug' as slug, record->>'$.page.photo' as photo,
-    {date: record->>'$.page.first.date', "when": record->>'$.page.first.when', what: record->>'$.page.first.what',
-     source: record->>'$.page.first.source.title', url: record->>'$.page.first.source.url'} as first_tram,
-    {date: record->>'$.page.last.date', "when": record->>'$.page.last.when', what: record->>'$.page.last.what',
-     source: record->>'$.page.last.source.title', url: record->>'$.page.last.source.url'} as last_tram,
-    coalesce(record->>'$.page.history[*]', []) as history
+    staging.dated(record->'$.page.first') as first_tram, staging.dated(record->'$.page.last') as last_tram
 from raw.towns;
 
--- What a town's history rests on, as its page lists it.
-create view staging.town_sources as
-select town, s->>'$.title' as title, s->>'$.url' as url
-from (select record->>'$.id' as town, unnest(record->'$.page.sources[*]') as s from raw.towns);
+-- What happened to a company and when, as its page tells it.
+create view staging.company_dates as
+select company, unnest(staging.dated(d))
+from (select record->>'$.id' as company, unnest(record->'$.page.dates[*]') as d from raw.companies);
+
+-- What the story of a page still to be converted rests on, as the page lists it.
+create view staging.page_sources as
+select kind, record, s->>'$.title' as title, s->>'$.url' as url
+from (
+    select 'town' as kind, record->>'$.id' as record, unnest(record->'$.page.sources[*]') as s from raw.towns
+    union all select 'company', record->>'$.id', unnest(record->'$.page.sources[*]') from raw.companies
+    union all select 'service', record->>'$.id', unnest(record->'$.page.sources[*]') from raw.services
+);
+
+-- The copy of the pages, a row to a passage: `field` is where in the record's `page` it is, and `paragraph` and
+-- `passage` count from 1. A paragraph still to be converted is one passage with no claims, and is not `is_cut`.
+create view staging.passages as
+with fields as (
+    select 'service' as kind, record, 'history' as field, record->'$.page.history[*]' as paragraphs from raw.services
+    union all select 'service', record, 'caveat', [record->'$.page.caveat'] from raw.services
+    union all select 'town', record, 'history', record->'$.page.history[*]' from raw.towns
+    union all select 'company', record, 'history', record->'$.page.history[*]' from raw.companies
+    union all select 'company', record, 'uncertain', record->'$.page.uncertain[*]' from raw.companies
+    union all select 'trace', record, 'text', record->'$.page.text[*]' from raw.traces
+), paragraphs as (
+    select kind, record->>'$.id' as record, field, unnest(paragraphs) as p,
+        generate_subscripts(paragraphs, 1) as paragraph
+    from fields
+), cut as (
+    select *, json_type(p) = 'ARRAY' as is_cut,
+        case when json_type(p) = 'ARRAY' then p->'$[*]' else [json_object('text', p)] end as passages
+    from paragraphs where p is not null
+)
+select kind, record, field, paragraph, generate_subscripts(passages, 1) as passage, is_cut,
+    unnest(passages)->>'$.text' as text,
+    coalesce(unnest(passages)->>'$.basis.claims[*]', []) as claims,
+    coalesce(unnest(passages)->>'$.basis.against[*]', []) as against,
+    unnest(passages)->>'$.basis.reasoning' as reasoning
+from cut;
 
 create view staging.tracks as
 select
@@ -279,6 +321,7 @@ select distinct kind, record->>'$.id' as record, unnest(record->>'$..claims[*]')
 from (
     select 'company' as kind, record from raw.companies
     union all select 'service', record from raw.services
+    union all select 'town', record from raw.towns
     union all select 'street', record from raw.streets
     union all select 'track', record from raw.tracks
     union all select 'trace', record from raw.traces
@@ -295,7 +338,9 @@ from staging.photos p left join staging.photo_images i on i.photo = p.id;
 create view photo_cars as from staging.photo_cars;
 create view street_names as from staging.street_names;
 create view towns as from staging.towns;
-create view town_sources as from staging.town_sources;
+create view company_dates as from staging.company_dates;
+create view page_sources as from staging.page_sources;
+create view passages as from staging.passages;
 create view tracks as from staging.tracks;
 -- `sources` counts the works a trace's claims come from: one is a single source's word. A trace whose `status` is
 -- `rejected` has no page: `rejected_by` is the rule it fails, `rejection` why, and `reopen` what would overturn it.

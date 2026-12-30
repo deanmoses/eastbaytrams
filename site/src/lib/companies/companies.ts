@@ -1,15 +1,15 @@
 // Joins what a company's page is made from into the facts each page shows: the company's record, with the page's own
 // words, its services and the map. It reads no file itself: built.ts hands it their contents, and companies.test.ts
 // does the same from disk. .claude/rules/site-history-pages.md says more.
-import type { Cited } from '../towns/types.ts';
 import { isStretch } from '../map/drawing.ts';
 import { frameOf, lengthOf } from '../map/measure.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, kindOf, ranOf, sourcesOf } from '../rail/records.ts';
 import type { Company, Records } from '../rail/records.ts';
-import type { Dated, Told } from '../rail/told.ts';
+import type { Claim, Dated, Told } from '../rail/told.ts';
+import { noteBook } from '../sources/notes.ts';
+import { datedOf, proseOf, worksOf } from '../sources/prose.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
-import { inWords } from '../words.ts';
 import type { CompanyTown, CompanyPage, CompanyService } from './types.ts';
 
 /** A company whose record has a page. */
@@ -72,7 +72,9 @@ export function companyPages(
     services: ServicePage[],
     towns: { name: string; slug: string }[],
     sources: Sources,
+    claims: Claim[],
 ): CompanyPage[] {
+    const claimOf = new Map(claims.map((claim) => [claim.id, claim]));
     // What the records tell of a service: the years it opened and closed.
     const listed = new Map(told.map((service) => [service.id, service]));
     const paged = new Map(services.map((page) => [page.id, page]));
@@ -188,13 +190,13 @@ export function companyPages(
             ...laid.flatMap((stretch) => stretch.properties.evidence.flatMap((claim) => claim.source ?? [])),
             ...records.services.filter((service) => ids.has(service.id)).flatMap((service) => sourcesOf(service)),
         ]);
-        const cited: Cited[] = [
-            ...(content.dates ?? []).map((dated) => dated.source),
-            ...(content.sources ?? []),
-            ...Object.entries(sources.sources)
-                .filter(([id]) => read.has(id))
-                .map(([, source]) => ({ title: `${source.title}, ${source.creator}`, url: source.url })),
-        ];
+        // The notes are numbered in the order the page cites them: its story, its dates, then what is not certain.
+        const book = noteBook(claimOf, sources, `data/rail/companies/${company.id}.json`);
+        const history = proseOf(book, content.history);
+        const events = (content.dates ?? [])
+            .toSorted((a, b) => a.date.localeCompare(b.date))
+            .map((dated) => datedOf(book, dated));
+        const uncertain = proseOf(book, content.uncertain);
         return {
             id: company.id,
             slug: content.slug,
@@ -202,17 +204,9 @@ export function companyPages(
             title: content.title,
             summary: content.summary,
             ids: [...ids],
-            events: (content.dates ?? [])
-                .map((dated) => ({
-                    date: dated.date,
-                    when: inWords(dated.date, dated.when),
-                    label: dated.label,
-                    what: dated.what,
-                    source: dated.source,
-                }))
-                .toSorted((a, b) => a.date.localeCompare(b.date)),
-            history: content.history ?? [],
-            uncertain: content.uncertain ?? [],
+            events,
+            history,
+            uncertain,
             services: (['numbered', 'tram', 'train'] satisfies CompanyService['group'][]).flatMap((group) =>
                 shown.filter((service) => service.group === group),
             ),
@@ -237,8 +231,11 @@ export function companyPages(
             // lit for each, and a service the company handed on is lit on the company's own rails alone.
             lit: { ids: [...ids], tracks: [...lit].toSorted() },
             frame,
-            // A source cited twice is listed once.
-            sources: cited.filter((source, index) => cited.findIndex((other) => other.url === source.url) === index),
+            notes: book.notes,
+            works: worksOf(book, sources, read, [
+                ...events.flatMap((dated) => dated.source ?? []),
+                ...(content.sources ?? []),
+            ]),
         };
     });
 }

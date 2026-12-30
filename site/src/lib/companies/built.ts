@@ -4,9 +4,9 @@
 import { pages as towns } from '#lib/towns/built.ts';
 import { companyPages } from '#lib/companies/companies.ts';
 import { network } from '#lib/map/built.ts';
-import { records } from '#lib/rail/built.ts';
+import { claims, records } from '#lib/rail/built.ts';
 import { pages as services, told } from '#lib/services/built.ts';
 import { sources } from '#lib/sources/built.ts';
 
 /** Every company's page, the one with the most services first. */
-export const pages = companyPages(told, network, records, services, towns, sources);
+export const pages = companyPages(told, network, records, services, towns, sources, claims);

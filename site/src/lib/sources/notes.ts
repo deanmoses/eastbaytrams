@@ -45,6 +45,17 @@ export interface Note {
      * numbers, so what it says is cited by name, as `Where it ran`, or `Where it ran, and who ran it` for both.
      */
     about: string | undefined;
+    /**
+     * Whether the page cites it only as a source that says otherwise: a rival date, weighed and not followed. The
+     * note says so. One that a fact also rests on is an ordinary note.
+     */
+    otherwise: boolean;
+    /**
+     * On a note of a work an earlier note cites in full: the name the work is cited by here, its author's. None where
+     * the citation is given in full: the first of a work, a work with no author, whose citation is short already,
+     * and one whose author has another work on the page.
+     */
+    short: string | undefined;
 }
 
 // How a claim was read where its quote is a machine's reading of a scan. No claim says that anyone has since held its
@@ -60,13 +71,14 @@ export interface NoteBook {
     /**
      * The marks of a fact that rests on these claims, by id. A claim cited before keeps its number, and so does one
      * with no words to show that was read in the same place as another: the two would be the same note twice.
+     * `against` are the claims that say otherwise than the fact, whose marks follow.
      */
-    cite: (claims: string[]) => Mark[];
+    cite: (claims: string[], against?: string[]) => Mark[];
     /**
      * Lists the claims of a fact whose words carry no number, under what the fact is about where that is given. One a
-     * number already leads to is left as it is.
+     * number already leads to is left as it is. `against` are the claims that say otherwise, listed after.
      */
-    list: (claims: string[], about?: string) => void;
+    list: (claims: string[], about?: string, against?: string[]) => void;
     /** Every note cited so far, in order. */
     notes: Note[];
     /** Every claim cited or listed so far, by id. */
@@ -76,6 +88,8 @@ export interface NoteBook {
 /** An empty book for one page. `from` names the page's record, for an error. It fails on a claim that is not there. */
 export function noteBook(claims: Map<string, Claim>, sources: Sources, from: string): NoteBook {
     const numbered = new Map<string, number>();
+    /** The source of each note, by its number less one. */
+    const works: string[] = [];
     const notes: Note[] = [];
     const cited = new Set<string>();
     const found = (id: string): Claim => {
@@ -88,7 +102,7 @@ export function noteBook(claims: Map<string, Claim>, sources: Sources, from: str
         const quoted = claim.quote !== undefined;
         return words === undefined ? [] : [{ words, quoted, machineRead: quoted && MACHINE_READ.has(claim.medium) }];
     };
-    const cite = (ids: string[], marked = true, about?: string): Mark[] =>
+    const cite = (ids: string[], marked = true, about?: string, otherwise = false): Mark[] =>
         [...new Set(ids)].flatMap((id, at, all): Mark[] => {
             const claim = found(id);
             cited.add(id);
@@ -96,19 +110,32 @@ export function noteBook(claims: Map<string, Claim>, sources: Sources, from: str
             // Two claims of one fact that come to the same note get one mark.
             if (all.slice(0, at).some((other) => keyOf(found(other), other) === key)) return [];
             const before = numbered.get(key);
-            if (before !== undefined) return [{ n: before, first: false }];
+            if (before !== undefined) {
+                // A source a fact rests on is no longer one that only says otherwise.
+                const held = notes[before - 1];
+                if (held !== undefined && !otherwise) held.otherwise = false;
+                return [{ n: before, first: false }];
+            }
             const source = sources.sources[claim.source];
             if (source === undefined) throw new Error(`The claim ${id} names a source that is not there.`);
             const n = notes.length + 1;
             numbered.set(key, n);
+            const citation = citationOf(source, claim);
+            const again = works.includes(claim.source);
+            const shared = notes.some(
+                (note, held) => note.citation.author === citation.author && works[held] !== claim.source,
+            );
+            works.push(claim.source);
             notes.push({
                 n,
-                citation: citationOf(source, claim),
+                citation,
                 locator: claim.locator,
                 says: saidBy(claim),
                 shows: source.temporal,
                 marked,
                 about,
+                otherwise,
+                short: again && !shared ? citation.author : undefined,
             });
             return [{ n, first: true }];
         });
@@ -116,8 +143,16 @@ export function noteBook(claims: Map<string, Claim>, sources: Sources, from: str
         notes,
         cited,
         // A fact's marks read in order, whichever of its claims was numbered first.
-        cite: (ids) => cite(ids).toSorted((a, b) => a.n - b.n),
-        list: (ids, about) => {
+        cite: (ids, against = []) => [
+            ...cite(ids).toSorted((a, b) => a.n - b.n),
+            ...cite(
+                against.filter((id) => !ids.includes(id)),
+                true,
+                undefined,
+                true,
+            ).toSorted((a, b) => a.n - b.n),
+        ],
+        list: (ids, about, against = []) => {
             for (const id of new Set(ids)) {
                 const claim = found(id);
                 const key = keyOf(claim, id);
@@ -143,6 +178,12 @@ export function noteBook(claims: Map<string, Claim>, sources: Sources, from: str
                 )
                     before.about = `${before.about}, and ${about.charAt(0).toLowerCase()}${about.slice(1)}`;
             }
+            cite(
+                against.filter((id) => !ids.includes(id) && !cited.has(id)),
+                false,
+                about,
+                true,
+            );
         },
     };
 }

@@ -18,7 +18,7 @@
             "enum": ["city", "unincorporated"]
         },
         "page": {
-            "description": "What the website's page about the town says that no build can work out: copy, with no basis. Only a city has one.",
+            "description": "What the website's page about the town says that no build can work out. Only a city has one. `first` and `last` are the first and the last day a tram ran in the town, left out where no source gives one. No build can work them out: a track's dates are for parts of it told in words, and Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram. A train of the Key Route or the Southern Pacific is not a tram: its dates go in `history`.",
             "type": "object",
             "properties": {
                 "slug": {
@@ -31,22 +31,29 @@
                     "$ref": "common.schema.json#/$defs/id"
                 },
                 "first": {
-                    "$ref": "#/$defs/day"
+                    "$ref": "common.schema.json#/$defs/dated"
                 },
                 "last": {
-                    "$ref": "#/$defs/day"
+                    "$ref": "common.schema.json#/$defs/dated"
                 },
                 "history": {
-                    "description": "The town's story, a paragraph to an entry. Left out where there is nothing sourced to say.",
+                    "description": "The town's story, a paragraph to an entry. Left out where there is nothing sourced to say. One still to be converted is a plain string.",
                     "type": "array",
                     "minItems": 1,
                     "items": {
-                        "type": "string",
-                        "minLength": 1
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            {
+                                "$ref": "common.schema.json#/$defs/paragraph"
+                            }
+                        ]
                     }
                 },
                 "sources": {
-                    "description": "What the history rests on, as the page lists it.",
+                    "description": "What the story of a page still to be converted rests on, by title and address. Never add one: a passage names its claims.",
                     "type": "array",
                     "minItems": 1,
                     "items": {
@@ -61,32 +68,6 @@
     "required": ["id", "name", "type"],
     "additionalProperties": false,
     "$defs": {
-        "day": {
-            "title": "TownDay",
-            "description": "The first or the last day a tram ran in the town, as `first` or `last`. Left out where no source gives one. No build can work it out: a track's dates are for parts of it told in words, and Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram. A train of the Key Route or the Southern Pacific is not a tram: its dates go in `history`.",
-            "type": "object",
-            "properties": {
-                "date": {
-                    "description": "A year, a year and month, or a day: `1892`, `1892-05`, `1892-05-07`.",
-                    "type": "string",
-                    "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
-                },
-                "when": {
-                    "description": "How to read the date where the source does not give it outright.",
-                    "enum": ["by", "after", "about"]
-                },
-                "what": {
-                    "description": "What happened that day, in a sentence for a visitor.",
-                    "type": "string",
-                    "minLength": 1
-                },
-                "source": {
-                    "$ref": "#/$defs/cited"
-                }
-            },
-            "required": ["date", "what", "source"],
-            "additionalProperties": false
-        },
         "cited": {
             "title": "Cited",
             "description": "A work the page cites, as the page lists it.",

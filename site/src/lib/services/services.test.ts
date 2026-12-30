@@ -11,6 +11,7 @@ import { toldOf } from '../rail/told.ts';
 import { inMiles, inWords, spelledOut, wasCalled } from '../words.ts';
 import { busesInWords } from './buses.ts';
 import { listOf, mainStreets, servicePages } from './services.ts';
+import { wordsOf } from '../sources/prose.ts';
 import { readSources } from '../sources/read-sources.ts';
 import type { Overlaps } from './types.ts';
 
@@ -203,7 +204,7 @@ test('a service drawn in part says so in words for a visitor', () => {
     // A train's page says of every train that only its running along streets is drawn, so a train that goes on
     // past an end need not say so again.
     for (const candidate of pages.filter((each) => each.type === 'tram')) {
-        if (candidate.drawn === 'part') assert.ok((candidate.caveat ?? '') !== '', candidate.id);
+        if (candidate.drawn === 'part') assert.ok((candidate.caveat ?? []).length > 0, candidate.id);
     }
     assert.equal(pages.find((each) => each.id === 'sp-seventh')?.drawn, 'part');
     assert.equal(page('24').caveat, undefined);
@@ -230,7 +231,7 @@ test('a tram service with no number has a page of its own', () => {
     assert.deepEqual(pages.find((candidate) => candidate.id === 'key-40th')?.ranBy, [
         { company: 'key-system', name: 'the Key System', when: undefined },
     ]);
-    assert.ok((terrace.caveat ?? '') !== '');
+    assert.ok((terrace.caveat ?? []).length > 0);
     assert.deepEqual(
         terrace.span.map((fact) => fact.when),
         ['1907', 'January 29, 1928'],
@@ -280,7 +281,13 @@ test('every train service has a page of its own, named with its company', () => 
         assert.ok(train.slug.startsWith(company === 'Key Route' ? 'key-route-' : 'southern-pacific-'));
         assert.deepEqual(train.lit, { ids: [service.id] });
         // The data's own words on what is not certain, and nothing where it has none.
-        assert.equal(train.caveat, service.page?.caveat);
+        const written = service.page?.caveat;
+        assert.equal(
+            train.caveat === undefined ? undefined : wordsOf(train.caveat),
+            typeof written === 'string' || written === undefined
+                ? written
+                : written.map((passage) => passage.text).join(' '),
+        );
     }
 });
 
@@ -429,8 +436,10 @@ test('the buses on a service\u{2019}s streets are told in a sentence, each on th
 test('a page numbers its notes in the order it cites them, and what its opening sentence says is listed last', () => {
     for (const candidate of pages) {
         const marks = [
+            ...candidate.history.flat().flatMap((passage) => passage.marks),
             ...candidate.events.flatMap((event) => event.marks),
             ...candidate.streets.flatMap((street) => street.marks),
+            ...(candidate.caveat ?? []).flatMap((passage) => passage.marks),
         ];
         const first = marks.filter((mark) => mark.first).map((mark) => mark.n);
         assert.deepEqual(

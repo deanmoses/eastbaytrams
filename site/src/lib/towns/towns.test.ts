@@ -35,7 +35,7 @@ const services = servicePages(
     claims,
 );
 
-const pages = townPages(contents, towns, told, network, names, records, services, sources);
+const pages = townPages(contents, towns, told, network, names, records, services, sources, claims);
 const page = (name: string) => {
     const found = pages.find((candidate) => candidate.name === name);
     assert.ok(found, `no page for ${name}`);
@@ -106,12 +106,21 @@ test('a first and a last tram are told in words, with their source', () => {
     const hayward = page('Hayward');
     assert.equal(hayward.first?.when, 'May 7, 1892');
     assert.equal(hayward.last?.when, 'March 10, 1935');
-    assert.ok(hayward.sources.some((source) => source.url === hayward.first?.source.url));
+    // Emeryville's rest on claims: each has the number of its note, and the story's passages theirs.
+    const emeryville = page('Emeryville');
+    assert.deepEqual(emeryville.first?.marks, [{ n: 1, first: true }]);
+    assert.equal(emeryville.first.source, undefined);
+    const marked = emeryville.history.flat().flatMap((passage) => passage.marks);
+    assert.ok(marked.length > 0 && marked.every((mark) => emeryville.notes[mark.n - 1]?.marked === true));
 });
 
 test('no source is listed twice on a page', () => {
     for (const town of pages)
-        assert.equal(new Set(town.sources.map((source) => source.url)).size, town.sources.length, town.name);
+        assert.equal(new Set(town.works.map((work) => work.url)).size, town.works.length, town.name);
+    // One a note cites is not named again under the notes.
+    const emeryville = page('Emeryville');
+    const noted = new Set(emeryville.notes.map((note) => note.citation.url));
+    assert.ok(emeryville.works.length > 0 && emeryville.works.every((work) => !noted.has(work.url)));
 });
 
 test('a tram service with no page is named by its tracks, and only where no page covers its street', () => {

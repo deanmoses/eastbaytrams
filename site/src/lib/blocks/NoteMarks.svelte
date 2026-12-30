@@ -29,6 +29,15 @@ for a fact with no note.
         line-height: 0;
         letter-spacing: 0;
         margin-inline-start: 0.15em;
+
+        /* A number stays on the line of the word it follows. */
+        white-space: nowrap;
+    }
+
+    /* A word joiner: without it a browser may break the line after a full stop that an opening bracket follows.
+       It is drawn by CSS so that copied words do not carry it. */
+    sup::before {
+        content: '\2060';
     }
 
     a {
