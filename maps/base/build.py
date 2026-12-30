@@ -10,7 +10,7 @@ the two counties whose shore the frame takes in. The Census classes freeways and
 not the other main streets, so base.json lists those by name, by hand. The landmarks are the
 Census's own landmark files, picked by name in base.json, and places worked out from its streets, paths,
 rails and water. A few parks the Census lacks come from the US Geological Survey's inventory of protected areas.
-CLAUDE.md says how each step works and how far to trust it.
+CLAUDE.md says how to choose a street or a landmark, and which oddities of the result are meant.
 
 Standard library only. Downloads are kept in .cache/, which git ignores. TIGER/Line files are a work
 of the US government and are in the public domain, and the Survey releases its inventory as public domain.
@@ -30,7 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 CACHE = HERE / ".cache"
 DATA = HERE / "data"
-YEAR = 2024
+YEAR = 2024  # the year maps/network/fetch.py uses too, so that a historic line lies on the street under it
 URL = "https://www2.census.gov/geo/tiger/TIGER{year}/{kind}/tl_{year}_{area}_{name}.zip"
 STATE = "06"  # California, whose landmarks the Census files as one layer
 # Alameda, Contra Costa, and the two across the bay that the frame's west edge takes in: San Francisco and San Mateo.
@@ -51,9 +51,12 @@ PRIMARY, SECONDARY, LOCAL = "S1100", "S1200", "S1400"
 # Its walkways and bike paths are no streets of the base map, but a landmark may be drawn along one.
 PATHS = ("S1710", "S1820")
 CLASSES = ["freeway", "major", "minor"]
-# A line is thinned until no point is more than this many metres off it.
+# A line is thinned until no point is more than this many metres off it. The Census's lines are themselves good to about
+# 10 m. Thinning more saves little, because a street of the grid is already two points: 20 m takes off about an eighth.
 THIN = 10
-# A minor street shorter than this many metres, after its pieces are joined, is left out.
+# A minor street shorter than this many metres, after its pieces are joined, is left out. That drops courts
+# and stubs and keeps the grid, though it leaves holes in the hills. It is what holds the file's size down: in the
+# close frame, 150 m makes it about a third larger and 60 m over a half.
 SHORTEST_MINOR = 300
 # A landmark worked out from two streets has to fall within this many metres of where base.json says to look.
 NEAR = 150
@@ -348,6 +351,7 @@ def census_roads():
             rank = "IUS".find(route) % 4
         else:  # a street by its own name, and by a highway number only if it has no other
             rank = 0 if route == "M" else 1
+        # Of two names of its own the first in the alphabet wins, so Ralph Appezzato Memorial Parkway is W Atlantic Ave.
         return kind, rank, name, points
 
     return sorted(roads, key=order), paths
