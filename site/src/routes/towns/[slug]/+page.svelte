@@ -2,7 +2,7 @@
 @component
 The page of one town: whether trams ran there and when, its lines lit up on the map of the whole network, the services
 and trains that ran there, its streets that carried rails, its story, the towns next to it and
-its sources. Everything on it comes from data, and a section with no data is left off. docs/history-pages.md plans it, under "Town pages".
+its sources. Everything on it comes from data, and a section with no data is left off.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';

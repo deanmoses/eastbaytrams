@@ -1,5 +1,5 @@
-// Street lookup's measuring: which historic services ran near a place, and how far off. docs/history-pages.md plans the
-// feature, under "Street lookup". It reads the historic network and what each service is called, and runs in the browser.
+// Street lookup's measuring: which historic services ran near a place, and how far off. It reads the historic network
+// and what each service is called, and runs in the browser.
 import { bestBasis, isStretch } from '../map/drawing.ts';
 import type { Basis, Kind, Network, Point } from '../map/types.ts';
 import type { Called } from '../rail/records.ts';

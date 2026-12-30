@@ -1,8 +1,7 @@
 <!--
 @component
 The index of the services: the map of the historic network, and under each company every service it ran, trams and trains
-together, with a link to the page of each that has one. 
-docs/history-pages.md plans it, under "Service pages".
+together, with a link to the page of each that has one.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';

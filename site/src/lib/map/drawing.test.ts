@@ -1,4 +1,4 @@
-// The map drawing's test, as docs/history-pages.md sets it: every line in the built map file is drawn.
+// The map drawing's test: every line in the built map file is drawn.
 // Run with `npm test` in site/.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

@@ -1,6 +1,6 @@
 # The address files
 
-Where each block of each street is today, and which house numbers it holds. The website's street lookup, which `docs/history-pages.md` plans under "Street lookup", turns what a visitor gives it into a point with these files: a house number on a street, or a corner of two streets. It does so in the visitor's browser, so an address is never sent anywhere. That is why the campaign keeps its own files and uses no outside geocoding service.
+Where each block of each street is today, and which house numbers it holds. The website's street lookup turns what a visitor gives it into a point with these files: a house number on a street, or a corner of two streets. It does so in the visitor's browser, so an address is never sent anywhere. That is why the campaign keeps its own files and uses no outside geocoding service.
 
 The files hold nothing about the historic lines. How far a point is from a line is measured afterwards, by `site/src/lib/lookup/near.ts`.
 

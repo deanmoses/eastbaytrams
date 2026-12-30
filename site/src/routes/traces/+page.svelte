@@ -1,7 +1,7 @@
 <!--
 @component
 The index of the trace pages: the map of the whole historic network with each placed trace dotted, and the traces town by
-town, each by the question its page answers. docs/history-pages.md plans it, under "Traces pages".
+town, each by the question its page answers.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';

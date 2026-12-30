@@ -8,8 +8,8 @@ build publishes it.
     import { resolve } from '$app/paths';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
 
-    // The weak spots of the data first, then the history pages, in the order docs/history-pages.md plans them, then
-    // the pages that show the map and the type.
+    // The weak spots of the data first, then the history pages, then the pages that show the map
+    // and the type.
     const groups = [
         {
             title: 'The data',

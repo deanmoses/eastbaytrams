@@ -6,7 +6,7 @@ The repo is worked on by AI agents, not read by people. Write docs for an agent 
 
 ## Where things are
 
-- `docs/` — `domain-model.md`, the terms for the parts of the historic network, which its data follows, `history-pages.md`, a plan for pages and features about that network, and `docs/research/`, what has been found out about the historic lines, their streets and dates, the towns, what can still be seen, historic photographs, other cities' trams and East Bay politics today. Look there before stating a fact or searching the web. Read `docs/research/CLAUDE.md` first: it says what each file covers
+- `docs/` — `domain-model.md`, the terms for the parts of the historic network, which its data follows, `history-pages.md`, the aims of the website's history pages and what is not built yet, and `docs/research/`, what has been found out about the historic lines, their streets and dates, the towns, what can still be seen, historic photographs, other cities' trams and East Bay politics today. Look there before stating a fact or searching the web. Read `docs/research/CLAUDE.md` first: it says what each file covers
 - `style/` — the campaign colors as design tokens
 - `fonts/northbrae/` — the campaign typeface, Northbrae
 - `models/tram_car/` — the tram: paint definitions, front and side drawings and a 3D viewer. Draw the tram from these everywhere, so the car is the same in every piece

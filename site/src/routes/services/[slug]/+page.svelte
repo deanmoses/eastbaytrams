@@ -2,8 +2,7 @@
 @component
 The page of one historic service, a tram or a train: where it ran, lit up on the map of the whole network, the
 streets it used, its story, the buses on those streets now, the services it met and its sources. Everything on it comes from data, and a
-section with no data is left off. docs/history-pages.md plans
-it, under "Service pages".
+section with no data is left off.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';

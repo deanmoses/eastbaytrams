@@ -3,7 +3,7 @@
 The page of one trace: the question a neighbor might ask of it and the answer, a label where it is hearsay, its historic
 photographs, its place marked on the map with the lines it belonged to lit, its story, the lines and the town it
 belongs to, the wider trace it is one of or the traces that are part of it, and who says so, in their words. Everything on it comes from data, and a section with no data is left
-off. docs/history-pages.md plans it, under "Traces pages".
+off.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';

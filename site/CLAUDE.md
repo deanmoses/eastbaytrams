@@ -4,7 +4,7 @@ The source of eastbaytrams.org. The campaign's pages and the history pages are a
 
 ## SvelteKit, built to plain files
 
-The site is a SvelteKit project. Its build writes every page ahead of time to a plain HTML file in `build/`, and the Cloudflare Worker serves those files without running code for any of them. The owner's plan for this is in `docs/history-pages.md`, under "Build strategy".
+The site is a SvelteKit project. Its build writes every page ahead of time to a plain HTML file in `build/`, and the Cloudflare Worker serves those files without running code for any of them. The builds that prepare data are in Python in their own folders and commit what they write, so the website's build never has to run one.
 
 - **The build never runs Python.** What it borrows from the rest of the repo is already built and committed there.
 - **The code is TypeScript,** under every check the compiler offers: `tsconfig.json` lists them. Components are `<script lang="ts">`. Node runs `assets.ts` and the tests as they are, with no compile step, so a relative import ends in `.ts`, and syntax Node cannot strip (enums, namespaces, parameter properties) is an error.
@@ -149,7 +149,7 @@ A page under `src/routes/dev/` is a tool for the owner: the data's weak spots, t
 
 ## The network map
 
-`src/lib/map/NetworkMap.svelte` draws the historic network as SVG, from `maps/network/data/network.geojson`. `docs/history-pages.md` plans it, under "Network map". The network data is a first reading with known gaps, which `/dev/quality` shows. The front page shows it through `src/routes/+page.server.ts`.
+`src/lib/map/NetworkMap.svelte` draws the historic network as SVG, from `maps/network/data/network.geojson`. The network data is a first reading with known gaps, which `/dev/quality` shows. The front page shows it through `src/routes/+page.server.ts`.
 
 - **The site only reads `maps/network/`,** through the `#maps` alias. Never edit it from here.
 - **The whole network's map** is `whole()` from `src/lib/map/whole.ts`, drawn by `src/lib/blocks/WholeMap.svelte`, on the front page and `/history`.
@@ -172,7 +172,7 @@ A page under `src/routes/dev/` is a tool for the owner: the data's weak spots, t
 
 ## Service pages
 
-A page for each historic service that has one, a tram or a train, which `docs/history-pages.md` plans under "Service pages". `/services` is their index: every service of the records under the company that operated it, trams and trains together, and one with no page named without a link.
+A page for each historic service that has one, a tram or a train. `/services` is their index: every service of the records under the company that operated it, trams and trains together, and one with no page named without a link.
 
 - **A page holds no fact of its own.** `src/lib/services/services.ts` joins it from the records in `data/rail/`, the built map file and `maps/buses/overlaps.json`, on a service's permanent id, and names its sources from `data/evidence/sources/`. The site only reads those. A service whose record has a `page` gets a page with no change here: look at it after, since a page's map and wording are only as good as its data.
 - **Everything a page says of a service is worked out from the records,** by `toldOf()` in `src/lib/rail/told.ts`: its number, its page's words, its streets in order, its ends and its dates. No file under `site/` reads a list of services written by hand, and none may again.
@@ -188,14 +188,14 @@ A page for each historic service that has one, a tram or a train, which `docs/hi
 
 ## Town pages
 
-A page for each town that is a city, 11 of them, which `docs/history-pages.md` plans under "Town pages". Each is under `/towns`, as `/towns/berkeley`, with the index at `/towns`. `src/lib/towns/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
+A page for each town that is a city, 11 of them. Each is under `/towns`, as `/towns/berkeley`, with the index at `/towns`. `src/lib/towns/` makes them the way the service pages are made, and what "Service pages" above rules holds here too.
 
 - **Only a city has a page, and it is today's limits.** A town that is no city, as Kensington or Ashland, has a record and no page: a service's page names it without a link.
 - **No count of the numbered routes alone is given.** Those are the routes of the 1932 list, which was not the network's peak.
 
 ## Company pages
 
-A page for each company that operated a service, which `docs/history-pages.md` plans under "Company pages". Their index is `/companies`. `src/lib/companies/` makes them, and what "Service pages" above rules holds here too.
+A page for each company that operated a service. Their index is `/companies`. `src/lib/companies/` makes them, and what "Service pages" above rules holds here too.
 
 - **A service is on the page of every company that ran it,** each `operators` entry of its record: `ranOf()` in `src/lib/rail/records.ts`. The owner settled on 29 December 2026 that a service may be on two companies' pages. A company gets a page when its record in `data/rail/companies/` has a `page`, and the build stops at a service whose company has none.
 - **A service a company handed on counts for it only on rails that were its own,** by the tracks' `owners`: its length, its towns and what its map lights. Route 1 ran on to Richmond and route 4 up Arlington Avenue, on rails that were never Oakland Traction's. The page says who ran the service later. A company's `lit` names the tracks, and each service on a stretch carries its `track` for this.
@@ -226,10 +226,11 @@ A service's page shows the historic photographs taken where it ran, a town's tho
 
 ## Street lookup
 
-"Were there trams near you?", which `docs/history-pages.md` plans under "Street lookup". It is `/near`, made by `src/lib/lookup/`.
+The page that answers "Were there trams near you?" It is `/near`, made by `src/lib/lookup/`.
 
 - **The answer is worked out in the browser.** Never send an address to a geocoding service or to code on a server. The answer's own link does hold what was asked, so opening one sends it to the site's host as a page address.
 - **The page makes no promise of privacy,** such as "What you type stays on your device": none could check it.
+- **Distance is to a line, not to a stop.** No source read gives stops, and a tram stopped at any corner where someone rang the bell or flagged it.
 - **Do not swap the street list for the browser's `<datalist>`,** which is patchy on phones. Free text is never parsed.
 - **A "no" never says no tram ran there.** It says no line on the map so far, since the map data has known gaps.
 - **Not done:** a street alone gives no answer, two streets that meet twice give the first corner found, a narrow phone squeezes the table, and nothing tests the page itself.

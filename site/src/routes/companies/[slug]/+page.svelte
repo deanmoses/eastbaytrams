@@ -2,7 +2,7 @@
 @component
 The page of one historic company: what it was and when, its services lit up on the map of the
 whole network, the services themselves, the towns it ran in, its story, what is not certain and its sources. Everything
-on it comes from data, and a section with no data is left off. docs/history-pages.md plans it, under "Company pages".
+on it comes from data, and a section with no data is left off.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';

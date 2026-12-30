@@ -1,8 +1,7 @@
 <!--
 @component
 The index of the company pages: the map of the whole historic network, and a row for each company with a
-link to its page. docs/history-pages.md plans it, under "Company
-pages".
+link to its page.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';

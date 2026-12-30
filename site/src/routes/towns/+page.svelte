@@ -1,6 +1,6 @@
 <!--
 @component
-The index of the town pages: the map of the whole historic network, and a row for each town with a link to its page. docs/history-pages.md plans it, under "Town pages".
+The index of the town pages: the map of the whole historic network, and a row for each town with a link to its page.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';

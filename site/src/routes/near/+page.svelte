@@ -2,7 +2,7 @@
 @component
 Street lookup: a visitor chooses a place and a street, gives a house number or a cross street, and is told which historic
 lines ran within a walk of it, with a map of the spot. Everything after the place is chosen happens in the browser:
-the place's streets are fetched as a file, and what is typed goes nowhere. docs/history-pages.md plans it, under "Street lookup".
+the place's streets are fetched as a file, and what is typed goes nowhere.
 -->
 <script lang="ts">
     import { goto } from '$app/navigation';
