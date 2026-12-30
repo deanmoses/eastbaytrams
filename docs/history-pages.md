@@ -15,7 +15,7 @@ The overall goal is to build interest in and support for East Bay Trams. Methods
 
 ## Principles
 
-- **Keep the pitch on the network.** A service's page must not become "bring back the 6", which is the single-line debate the campaign wants to avoid. Every service page shows its service lit up within the whole network and links to the network idea.
+- **Keep the pitch on the network.** A service's page must not become "bring back the 6", which is the single-line debate the campaign wants to avoid. Every service page shows its service lit up within the whole network, and the band across the top of every history page, `site/src/lib/blocks/Invite.svelte`, asks for trams in the East Bay and never for one line.
 - **Every state has its own URL,** of a lookup or of the map, so it can be shared and linked to.
 - **Dense links.** Service to town to neighborhood to street. That web of links is what makes the collection feel like a network, and it helps with search too.
 - **Driven by data.** Facts and prose are in records, not in the pages.
@@ -34,4 +34,4 @@ The overall goal is to build interest in and support for East Bay Trams. Methods
 ## To answer
 
 - When a tram route ended its life as a transbay line, as the 31 did as the K, which page is the main one?
-- Should the Southern Pacific's page be named for the red trains or for the East Bay Electric Lines, the company's own name for them? No source read says the trains were red: the name is from the title of a book that was not read.
+- What should the Southern Pacific's page be named for? "Red trains" is a name from after they stopped: The Western Railroader has "red cars" in May 1942 and "The Big Red Cars" in May 1956, and local histories of today have "Red Trains". No source of the years they ran, 1911 to 1941, was found to call them that. "East Bay Electric Lines" is not shown to be the railroad's own name either: it is in Wikipedia and other websites of today, while the railroad's staff magazine of March 1926 has an "East Bay Electric Division", and a map of 1927 "Suburban Lines of the Southern Pacific Co."

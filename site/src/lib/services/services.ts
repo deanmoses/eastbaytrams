@@ -17,6 +17,7 @@ import type {
     RanBy,
     ServiceMet,
     ServicePage,
+    SharedStretch,
     Source,
     Sources,
     StreetRidden,
@@ -176,6 +177,13 @@ export function mainStreets(streets: Pick<StreetRidden, 'name' | 'metres'>[]): s
     return streets.filter((street) => longest.has(street)).map((street) => street.name);
 }
 
+/** The street a bus shares the most of with the service. */
+function mainStreet(stretches: SharedStretch[]): string {
+    const metres = new Map<string, number>();
+    for (const stretch of stretches) metres.set(stretch.street, (metres.get(stretch.street) ?? 0) + stretch.metres);
+    return [...metres].toSorted((a, b) => b[1] - a[1])[0]?.[0] ?? '';
+}
+
 /** The all-day buses that follow the service, longest first. */
 function busesOf(id: string, overlaps: Overlaps): { buses: BusNow[]; covered: number | undefined } {
     const followed = overlaps.services.find((entry) => entry.id === id);
@@ -187,13 +195,7 @@ function busesOf(id: string, overlaps: Overlaps): { buses: BusNow[]; covered: nu
         .map((bus) => ({
             route: bus.route,
             operator: overlaps['bus routes'][bus.route]?.operator ?? '',
-            name: overlaps['bus routes'][bus.route]?.name ?? '',
-            share: bus.share,
-            stretches: bus.stretches.map((stretch) => ({
-                street: spelledOut(stretch.street),
-                from: stretch.from === null ? undefined : spelledOut(stretch.from),
-                to: stretch.to === null ? undefined : spelledOut(stretch.to),
-            })),
+            main: spelledOut(mainStreet(bus.stretches)),
         }));
     return { buses, covered: followed.covered['all-day'] };
 }

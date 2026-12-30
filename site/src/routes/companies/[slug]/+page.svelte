@@ -10,6 +10,7 @@ on it comes from data, and a section with no data is left off.
     import DateInWords from '#lib/blocks/DateInWords.svelte';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
@@ -165,13 +166,10 @@ on it comes from data, and a section with no data is left off.
                     </tbody>
                 </table>
             {/each}
-            <p>
-                <small>
-                    Lengths are of the lines as far as they are drawn. The years are of a line&rsquo;s first opening and
-                    its last closing, whoever ran it then: the parts of a long line opened and closed at other times,
-                    which its page tells. A blank is a date not found.
-                </small>
-            </p>
+            <SmallPrint>
+                The years are of a line&rsquo;s first opening and its last closing, whoever ran it then. A blank is a
+                date not found.
+            </SmallPrint>
         </section>
     {/if}
 
@@ -193,7 +191,6 @@ on it comes from data, and a section with no data is left off.
                     {/each}
                 </tbody>
             </table>
-            <p><small>A town is the ground inside its limits of today.</small></p>
         </section>
     {/if}
 
@@ -230,12 +227,6 @@ on it comes from data, and a section with no data is left off.
             </ul>
         </section>
     {/if}
-
-    <section>
-        <h2>One network</h2>
-        <p>No one company made the East Bay tram territory. The network did, from Richmond to Hayward.</p>
-        <p><a href={resolve('/')}>East Bay Trams</a> is a campaign to bring that network back.</p>
-    </section>
 
     {#if company.sources.length > 0}
         <section>

@@ -50,6 +50,8 @@ export interface StreetHere {
     metres: number;
     /** What ran along it. */
     kinds: Kind[];
+    /** The lines with a page that ran along it here, the numbered trams first: each as a cell names it, and its page. */
+    lines: { name: string; slug: string }[];
     /** What it was called in the trams' time, in this town. */
     formerly: { name: string; where: string; until: string | undefined }[];
 }

@@ -10,6 +10,7 @@ its sources. Everything on it comes from data, and a section with no data is lef
     import DateInWords from '#lib/blocks/DateInWords.svelte';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
@@ -23,6 +24,13 @@ its sources. Everything on it comes from data, and a section with no data is lef
     const town = $derived(data.page);
 
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
+    /** What follows an item of a list in words: a comma, "and", or nothing after the last. */
+    function joiner(length: number, at: number): string {
+        const left = length - 1 - at;
+        if (left === 0) return '';
+        if (left > 1) return ', ';
+        return length > 2 ? ', and ' : ' and ';
+    }
     const ran = { tram: 'Trams', key: 'Key Route trains', sp: 'Southern Pacific trains' };
     /** A length for a table: one too short to show as a tenth of a mile says so. */
     const miles = (metres: number): string => (metres < 80 ? 'under 0.1' : inMiles(metres));
@@ -203,14 +211,22 @@ its sources. Everything on it comes from data, and a section with no data is lef
             <h2>The streets that carried rails</h2>
             <table>
                 <thead>
-                    <tr><th scope="col">Street</th><th scope="col">Miles</th><th scope="col">What ran</th></tr>
+                    <tr><th scope="col">Street</th><th scope="col">Miles</th><th scope="col">Lines</th></tr>
                 </thead>
                 <tbody>
                     {#each town.streets as street (street.name)}
                         <tr>
                             <th scope="row">{street.name}</th>
                             <td>{miles(street.metres)}</td>
-                            <td>{list.format(street.kinds.map((kind) => ran[kind]))}</td>
+                            <td>
+                                {#each street.lines as line, at (line.slug)}
+                                    <a href={resolve('/services/[slug]', { slug: line.slug })}>
+                                        {at === 0 ? line.name.charAt(0).toUpperCase() + line.name.slice(1) : line.name}
+                                    </a>{joiner(street.lines.length, at)}
+                                {:else}
+                                    {list.format(street.kinds.map((kind) => ran[kind]))}
+                                {/each}
+                            </td>
                         </tr>
                         {#each street.formerly as old (old.name + old.where)}
                             <tr class="formerly">
@@ -220,12 +236,7 @@ its sources. Everything on it comes from data, and a section with no data is lef
                     {/each}
                 </tbody>
             </table>
-            <p>
-                <small>
-                    Streets are given their names of today, and {town.name} is the ground inside its limits of today. Lengths
-                    are of the lines as far as they are drawn.
-                </small>
-            </p>
+            <SmallPrint>{town.name} is the ground inside its limits of today.</SmallPrint>
         </section>
     {/if}
 
@@ -246,12 +257,6 @@ its sources. Everything on it comes from data, and a section with no data is lef
             </ul>
         </section>
     {/if}
-
-    <section>
-        <h2>One town of many</h2>
-        <p>No one town made the East Bay tram territory. The network did, from Richmond to Hayward.</p>
-        <p><a href={resolve('/')}>East Bay Trams</a> is a campaign to bring that network back.</p>
-    </section>
 
     {#if town.sources.length > 0}
         <section>

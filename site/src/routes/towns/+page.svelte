@@ -5,6 +5,7 @@ The index of the town pages: the map of the whole historic network, and a row fo
 <script lang="ts">
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
@@ -64,10 +65,6 @@ The index of the town pages: the map of the whole historic network, and a row fo
                 {/each}
             </tbody>
         </table>
-        <p>
-            <small>
-                A town is the ground inside its limits of today. Lengths are of the lines as far as they are drawn.
-            </small>
-        </p>
+        <SmallPrint>A town is the ground inside its limits of today.</SmallPrint>
     </section>
 </main>

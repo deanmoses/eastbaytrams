@@ -97,10 +97,8 @@ export interface BusNow {
     route: string;
     /** Who runs it, such as `AC Transit`. */
     operator: string;
-    name: string;
-    /** The part of the service's drawn length it runs along, from 0 to 1. */
-    share: number;
-    stretches: { street: string; from: string | undefined; to: string | undefined }[];
+    /** The street it shares the most of with the service, spelled out. */
+    main: string;
 }
 
 /** A company that ran a service, as a sentence of its page names it. */

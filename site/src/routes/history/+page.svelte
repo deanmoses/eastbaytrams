@@ -24,7 +24,6 @@ reader might come with.
     <!-- The no-break spaces leave one place to break: "The East Bay", "Historic Rail Network". -->
     <PageTitle title="The East&nbsp;Bay Historic&nbsp;Rail&nbsp;Network">
         <p>In the 1920s, trams carried more than 100 million passengers a year through the East Bay.</p>
-        <p class="call"><a href={resolve('/')}>It&rsquo;s time to bring trams&nbsp;back.</a></p>
     </PageTitle>
 
     <MapFigure>
@@ -63,16 +62,6 @@ reader might come with.
 </main>
 
 <style>
-    /* The campaign's call, set as the tram page sets its own line. */
-    .call {
-        font-family: var(--display);
-        font-weight: 700;
-        font-size: var(--size-lead);
-        line-height: var(--leading-display);
-        letter-spacing: var(--tracking-display);
-        text-wrap: balance;
-    }
-
     section {
         margin-top: var(--space-l);
         padding-top: var(--space-l);

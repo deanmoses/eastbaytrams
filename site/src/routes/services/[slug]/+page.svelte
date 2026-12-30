@@ -1,7 +1,7 @@
 <!--
 @component
 The page of one historic service, a tram or a train: where it ran, lit up on the map of the whole network, the
-streets it used, its story, the buses on those streets now, the services it met and its sources. Everything on it comes from data, and a
+streets it used with the buses on them now, its story and its sources. Everything on it comes from data, and a
 section with no data is left off.
 -->
 <script lang="ts">
@@ -11,13 +11,14 @@ section with no data is left off.
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import Notice from '#lib/blocks/Notice.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
+    import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described, listed } from '#lib/head.ts';
     import { inMiles, inWords, routeNamed, wasCalled } from '#lib/words.ts';
+    import { busesInWords } from '#lib/services/buses.ts';
     import { kindOf } from '#lib/sources/sources.ts';
-    import type { BusNow, ServiceMet } from '#lib/services/types.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -26,14 +27,11 @@ section with no data is left off.
     const numbered = $derived(service.type === 'tram' && service.number !== undefined);
 
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
-    const percent = (share: number): string => `${String(Math.round(share * 100))}%`;
 
     const named = $derived(routeNamed(service.number));
 
     /** What a reader calls the service, in a sentence. */
     const thing = $derived(numbered ? 'route' : 'line');
-    const shared = $derived(service.met.filter((other) => other.how === 'shared'));
-    const crossed = $derived(service.met.filter((other) => other.how === 'crossed'));
     const train = $derived(service.type === 'train');
     /** Who the description says ran: a numbered tram, a train by its heading, or a tram with no number. */
     const subject = $derived.by(() => {
@@ -91,20 +89,23 @@ section with no data is left off.
         ),
     );
 
-    /** The numbered trams on a street, in words: none of them shared a train's rails. */
-    function sharing(numbers: string[]): string {
-        if (numbers.length > 0) return `${numbers.length > 1 ? 'Routes' : 'Route'} ${list.format(numbers)}`;
-        return train ? 'None' : 'No other route';
+    /** The page of each numbered tram this one met, by its number. */
+    const pageOf = $derived(
+        new Map(service.met.flatMap((other) => (other.number === undefined ? [] : [[other.number, other.slug]]))),
+    );
+    /** The numbered trams on a street, each with its page and what follows it in a list: a comma, "and", or nothing. */
+    function sharing(numbers: string[]): { number: string; slug: string | undefined; joiner: string }[] {
+        const and = numbers.length > 2 ? ', and ' : ' and ';
+        return numbers.map((number, at) => {
+            const left = numbers.length - 1 - at;
+            const inside = left > 1 ? ', ' : and;
+            return { number, slug: pageOf.get(number), joiner: left === 0 ? '' : inside };
+        });
     }
+    /** Whether any street was shared: the column is left off where none was. */
+    const anyShared = $derived(service.streets.some((street) => street.shared.length > 0));
 
-    /** Where a bus runs along the service: "Dwight Way from 7th Street to Shattuck Avenue". */
-    function along(bus: BusNow): string {
-        return list.format(
-            bus.stretches.map(({ street, from, to }) =>
-                from === undefined || to === undefined || from === to ? street : `${street} from ${from} to ${to}`,
-            ),
-        );
-    }
+    const busWords = $derived(busesInWords(service.buses, service.streets));
 </script>
 
 <PageHead
@@ -117,10 +118,6 @@ section with no data is left off.
     ]}
     photo={data.photos[0]}
 />
-
-{#snippet other(met: ServiceMet)}
-    <a href={resolve('/services/[slug]', { slug: met.slug })}>{met.heading}</a>
-{/snippet}
 
 <main>
     <PageTitle
@@ -204,60 +201,52 @@ section with no data is left off.
     {#if service.streets.length > 0}
         <section>
             <h2>Along the line</h2>
+            {#if service.covered !== undefined}
+                <p class="buses">
+                    {#if busWords === undefined}
+                        No all-day bus follows these streets today.
+                    {:else}
+                        {busWords}
+                    {/if}
+                </p>
+                <SmallPrint>{data.credit}</SmallPrint>
+            {/if}
             <table>
                 <thead>
                     <tr>
-                        <th scope="col">Street</th><th scope="col">Miles</th><th scope="col">
-                            {train ? 'Tram routes on the street' : 'Shared with'}
-                        </th>
+                        <th scope="col">Street</th>
+                        {#if anyShared}
+                            <th scope="col">{train ? 'Tram routes on the street' : 'Shared with'}</th>
+                        {/if}
                     </tr>
                 </thead>
                 <tbody>
                     {#each service.streets as street (street.name)}
                         <tr>
                             <th scope="row">{street.name}</th>
-                            <td>{inMiles(street.metres)}</td>
-                            <td>
-                                {sharing(street.shared)}
-                            </td>
+                            {#if anyShared}
+                                <td>
+                                    {#if street.shared.length > 0}
+                                        {street.shared.length > 1 ? 'Routes' : 'Route'}
+                                        {#each sharing(street.shared) as { number, slug, joiner } (number)}
+                                            {#if slug === undefined}{number}{:else}<a
+                                                    href={resolve('/services/[slug]', { slug })}
+                                                >
+                                                    {number}
+                                                </a>{/if}{joiner}
+                                        {/each}
+                                    {/if}
+                                </td>
+                            {/if}
                         </tr>
                         {#each street.formerly as old (old.name + old.town + old.where)}
                             <tr class="formerly">
-                                <td colspan="3">{wasCalled(old)}</td>
+                                <td colspan={anyShared ? 2 : 1}>{wasCalled(old)}</td>
                             </tr>
                         {/each}
                     {/each}
                 </tbody>
             </table>
-            <p><small>Streets are given their names of today.</small></p>
-        </section>
-    {/if}
-
-    {#if service.covered !== undefined}
-        <section>
-            <h2>Buses on these streets now</h2>
-            {#if service.buses.length > 0}
-                <ul class="buses" role="list">
-                    {#each service.buses as bus (bus.route)}
-                        <li>
-                            <b>{bus.operator} {bus.route}</b>{bus.name === '' || bus.name === bus.route
-                                ? ''
-                                : `, ${bus.name}`}. It runs along {along(bus)}:
-                            {percent(bus.share)} of the historic {thing}.
-                        </li>
-                    {/each}
-                </ul>
-                {#if service.covered < 0.995}
-                    <p>
-                        An all-day bus runs along {percent(service.covered)} of the historic {thing}. The rest has none.
-                    </p>
-                {:else}
-                    <p>An all-day bus runs along the whole of the historic {thing}.</p>
-                {/if}
-            {:else}
-                <p>No all-day bus follows these streets today.</p>
-            {/if}
-            <p><small>{data.credit} Buses of other operators are not counted.</small></p>
         </section>
     {/if}
 
@@ -267,30 +256,6 @@ section with no data is left off.
             <p>{service.caveat}</p>
         </section>
     {/if}
-
-    {#if service.met.length > 0}
-        <section>
-            <h2>The lines it met</h2>
-            {#if shared.length > 0}
-                <h3>Shared a street with</h3>
-                <ul>
-                    {#each shared as met (met.slug)}<li>{@render other(met)}</li>{/each}
-                </ul>
-            {/if}
-            {#if crossed.length > 0}
-                <h3>{shared.length > 0 ? 'Crossed or met' : 'Crossed or met, sharing no street'}</h3>
-                <ul>
-                    {#each crossed as met (met.slug)}<li>{@render other(met)}</li>{/each}
-                </ul>
-            {/if}
-        </section>
-    {/if}
-
-    <section>
-        <h2>One line of many</h2>
-        <p>No one line made the East Bay tram territory. The network did.</p>
-        <p><a href={resolve('/')}>East Bay Trams</a> is a campaign to bring that network back.</p>
-    </section>
 
     {#if service.sources.length > 0 || service.storySources.length > 0}
         <section>
@@ -332,14 +297,12 @@ section with no data is left off.
         padding-top: 0;
     }
 
+    /* The credit of the bus data sits close under the sentence it is for. */
     .buses {
-        padding: 0;
-        list-style: none;
+        margin-bottom: 0;
     }
 
-    .buses b {
-        font-family: var(--display);
-        letter-spacing: var(--tracking-display);
-        color: var(--brick);
+    section {
+        --small-print-top: 0;
     }
 </style>

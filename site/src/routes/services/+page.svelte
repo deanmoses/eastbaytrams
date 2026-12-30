@@ -6,6 +6,7 @@ together, with a link to the page of each that has one.
 <script lang="ts">
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
@@ -102,12 +103,10 @@ together, with a link to the page of each that has one.
             </table>
         </section>
     {/each}
-    <p>
-        <small>
-            <span class="wide">A length marked &ldquo;or more&rdquo; is of a line not drawn to its end.</span> A line with
-            no link is known only from its rails, and has no page yet.
-        </small>
-    </p>
+    <SmallPrint>
+        <span class="wide">A length marked &ldquo;or more&rdquo; is of a line not drawn to its end.</span> A line with no
+        link is known only from its rails, and has no page yet.
+    </SmallPrint>
 </main>
 
 <style>

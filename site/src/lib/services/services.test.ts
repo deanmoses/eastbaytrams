@@ -9,6 +9,7 @@ import { readClaims, readMap, readRecords, readNames } from '../rail/read-record
 import { calledOf, companyOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { inMiles, inWords, spelledOut, wasCalled } from '../words.ts';
+import { busesInWords } from './buses.ts';
 import { listOf, mainStreets, servicePages } from './services.ts';
 import { readSources } from '../sources/read-sources.ts';
 import type { Overlaps } from './types.ts';
@@ -383,4 +384,25 @@ test('the main streets are the longest, in the order the cars ran them, and no s
     );
     assert.deepEqual(mainStreets([street('A', 50), street('B', 950)]), ['B']);
     for (const candidate of pages) assert.ok(mainStreets(candidate.streets).length > 0, candidate.id);
+});
+
+test('the buses on a service\u{2019}s streets are told in a sentence, each on the street it shares the most of', () => {
+    const bus = (route: string, operator: string, main: string) => ({ route, operator, main });
+    const streets = [{ name: 'San Pablo Avenue' }, { name: '40th Street' }];
+    assert.equal(busesInWords([], streets), undefined);
+    assert.equal(
+        busesInWords(
+            [
+                bus('57', 'AC Transit', '40th Street'),
+                bus('72M', 'AC Transit', 'San Pablo Avenue'),
+                bus('72', 'AC Transit', 'San Pablo Avenue'),
+            ],
+            streets,
+        ),
+        'Today AC Transit\u{2019}s 72 and 72M run along San Pablo Avenue, and the 57 along 40th Street.',
+    );
+    assert.equal(
+        busesInWords([bus('Hollis', 'Emery Go-Round', '40th Street')], streets),
+        'Today Emery Go-Round\u{2019}s Hollis runs along 40th Street.',
+    );
 });

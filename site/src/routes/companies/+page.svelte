@@ -6,6 +6,7 @@ link to its page.
 <script lang="ts">
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
+    import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
@@ -64,13 +65,10 @@ link to its page.
                 {/each}
             </tbody>
         </table>
-        <p>
-            <small>
-                The years are of the first opening and the last closing of any of a company&rsquo;s lines, horse cars
-                and steam trains among them. Lengths are of the lines as far as they are drawn. A street that two
-                companies used is counted for each.
-            </small>
-        </p>
+        <SmallPrint>
+            The years are of the first opening and the last closing of any of a company&rsquo;s lines, horse cars and
+            steam trains among them. A street that two companies used is counted for each.
+        </SmallPrint>
     </section>
 
     <MapFigure>

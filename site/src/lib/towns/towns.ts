@@ -35,12 +35,19 @@ function eventOf(entry: NonNullable<Town['page']>['first']): TownEvent | undefin
     return { date: entry.date, when: inWords(entry.date, entry.when), what: entry.what, source: entry.source };
 }
 
+/** A line as a table cell names it: "Route 4" for a numbered tram, and any other by its heading, as "the Ashby Avenue line". */
+const shortName = (page: ServicePage): string =>
+    page.type === 'tram' && /^\d+$/v.test(page.number ?? '')
+        ? `Route ${page.number ?? ''}`
+        : page.heading.replace(/^The /v, 'the ');
+
 /** The streets of a town that carried rails, longest first, each with what it was called then in that town. */
 function streetsOf(
     town: string,
     inside: Stretch[],
     names: FormerNames,
     firstOf: (stretch: Stretch) => string | undefined,
+    services: ServicePage[],
 ): StreetHere[] {
     const streets = [...new Set(inside.map((stretch) => stretch.properties.street))];
     return streets
@@ -48,10 +55,14 @@ function streetsOf(
             const stretches = inside.filter((stretch) => stretch.properties.street === street);
             const kinds = new Set(stretches.flatMap((stretch) => stretch.properties.kinds));
             const first = stretches.flatMap((stretch) => firstOf(stretch) ?? []).toSorted()[0];
+            const riding = new Set(stretches.flatMap((stretch) => stretch.properties.services.map((use) => use.id)));
             return {
                 name: spelledOut(street),
                 metres: total(stretches),
                 kinds: (['tram', 'key', 'sp'] satisfies Kind[]).filter((kind) => kinds.has(kind)),
+                lines: services
+                    .filter((page) => riding.has(page.id))
+                    .map((page) => ({ name: shortName(page), slug: page.slug })),
                 // A name that went before the street's first rails is not one its trams ran under.
                 formerly: formerNames(names[street], (towns) => towns.includes(town), first).map(
                     ({ name, where, until }) => ({ name, where, until }),
@@ -188,7 +199,7 @@ export function townPages(
             history: town.history ?? [],
             trams: [...here.filter((tram) => tram.numbered), ...here.filter((tram) => !tram.numbered), ...unpaged],
             trains,
-            streets: streetsOf(name, inside, names, firstOf),
+            streets: streetsOf(name, inside, names, firstOf, services),
             metres: {
                 tram: total(inside.filter((stretch) => stretch.properties.kinds.includes('tram'))),
                 train: total(inside.filter((stretch) => stretch.properties.kinds.some((kind) => kind !== 'tram'))),
