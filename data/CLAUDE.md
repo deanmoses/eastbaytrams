@@ -96,6 +96,7 @@ A trace is something the trams or trains left that is still there today, out in 
 - **A photograph names its traces,** in `traces` of its record in `rail/photos/`. A trace names only the one that leads its page.
 - **A town's page lists no traces.** A trace's page links to its town, its services and their pages, and none of those links back.
 - **No claim of a trace uses the word the traces had before,** which the owner wants nowhere in the repo. Where a source uses it, give the claim a `statement` in our words and no `quote`.
+- **A trace's `point` is worked out, never copied.** A corner or an address is read from `maps/addresses/data/`, a building, stair or tunnel from its outline on a map, and a stretch of street is marked at its middle. A coordinate in `docs/research/traces.md` is a note of where to look: one copied from there put a published dot 380 m from its corner. No check holds a point to the streets its `where` names.
 
 ## Photographs
 
