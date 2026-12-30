@@ -25,10 +25,13 @@
             "part": "South of the approach to the Bay Bridge",
             "when": {
                 "to": {
-                    "date": "1939-01-14",
+                    "date": "1939-01-15",
                     "basis": {
-                        "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
-                        "reasoning": "The day before the trains went over the Bay Bridge."
+                        "claims": [
+                            "sp-bulletin/1939-01-15-last-boat-to-the-alameda-pier",
+                            "sp-bulletin/1939-01-15-trains-leave-the-pier"
+                        ],
+                        "reasoning": "The last trains to the pier ran early that morning, before the trains went over the Bay Bridge."
                     }
                 }
             }

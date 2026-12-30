@@ -82,8 +82,9 @@ M_PER_DEG = 111_320
 # A degree of longitude is this much shorter than one of latitude, anywhere in the East Bay.
 M_SQUASH = math.cos(math.radians(37.8))
 
-# Ways of the historic lines that no bus can run along: a bridge that is gone, with a road tunnel beside it.
-GONE = ("Harrison Street Bridge",)
+# Ways of the historic lines that no bus can run along: a bridge that is gone, with a road tunnel beside it, and a
+# pier that is gone, with the approach to the Bay Bridge beside it.
+GONE = ("Harrison Street Bridge", "Key Route Pier")
 
 # The lines to draw for --check, by id.
 CHECK = [
