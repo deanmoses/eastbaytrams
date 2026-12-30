@@ -12,6 +12,24 @@
             "basis": {
                 "claims": ["railroad-commission-volumes/decision-15634-tracks-at-addison"]
             }
+        },
+        {
+            "name": "Interurban Electric Railway",
+            "when": {
+                "from": {
+                    "date": "by 1939-01-15"
+                },
+                "to": {
+                    "date": "after 1941-07"
+                }
+            },
+            "basis": {
+                "claims": [
+                    "sp-bulletin/1939-01-15-interurban-electric-train",
+                    "western-railroader-news/1941-07-25-closed-2"
+                ],
+                "reasoning": "The two are the first and last uses of the name among the claims held, not the first and last there were. The research has the company running the trains from December 1, 1938, on a source whose words were not copied. It is held as a name of the Southern Pacific and not as a company of its own: the Southern Pacific's annual report lists it among the companies it solely controlled, and the trains and the lines were the same before and after. docs/domain-model.md gives the rule."
+            }
         }
     ],
     "legal names": [
@@ -24,6 +42,18 @@
             },
             "basis": {
                 "claims": ["railroad-commission-volumes/decision-15634-tracks-at-addison"]
+            }
+        },
+        {
+            "name": "Interurban Electric Railway Company",
+            "when": {
+                "on": {
+                    "date": "1941"
+                }
+            },
+            "basis": {
+                "claims": ["sp-bulletin/1941-interurban-electric-railway-company"],
+                "reasoning": "It is held as a name of the Southern Pacific and not as a company of its own: the Southern Pacific's annual report lists it among the companies it solely controlled, and the trains and the lines were the same before and after. docs/domain-model.md gives the rule."
             }
         }
     ],
