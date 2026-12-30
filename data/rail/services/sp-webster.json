@@ -65,9 +65,13 @@
             {
                 "title": "Decisions of the Railroad Commission of the State of California, volume 29",
                 "url": "https://archive.org/details/california-railroad-commission-decisions_29"
+            },
+            {
+                "title": "Alameda Museum Quarterly, December 2022",
+                "url": "https://alamedamuseum.org/wp-content/uploads/2024/09/AMQ_Dec2022_WEB.pdf"
             }
         ],
-        "caveat": "The trams’ way from the Harrison Street bridge to Lincoln Avenue is not drawn. In Alameda only the link on 8th Street is drawn as the trams’ own: they went round the town on the track of the Lincoln Avenue and Encinal Avenue lines. A newspaper of 1911 names 8th Street; that the link ran from Lincoln Avenue to Central Avenue is our reading. The Southern Pacific ran both a train and a tram over this line."
+        "caveat": "In Alameda only the trams’ own track is drawn as theirs, from the Harrison Street bridge to Central Avenue. They also went round the town on the track of the Lincoln Avenue and Encinal Avenue lines. A newspaper of 1911 names 8th Street; that the link ran from Lincoln Avenue to Central Avenue is our reading. The Southern Pacific ran both a train and a tram over this line."
     },
     "routings": [
         {
@@ -134,6 +138,46 @@
                 {
                     "legs": [
                         {
+                            "track": "sp-webster-st-oakland",
+                            "between": ["20th St", "6th St"],
+                            "basis": {
+                                "claims": [
+                                    "san-francisco-call/1913-07-25-crosstown-route",
+                                    "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-webster-st-oakland",
+                            "between": ["6th St", "Harrison Street Bridge"],
+                            "basis": {
+                                "claims": [
+                                    "san-francisco-call/1913-07-25-crosstown-route",
+                                    "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-harrison-street-bridge",
+                            "between": ["Webster St", "Constitution Way"],
+                            "basis": {
+                                "claims": [
+                                    "san-francisco-call/1913-07-25-crosstown-route",
+                                    "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-constitution-way",
+                            "between": ["Harrison Street Bridge", "Lincoln Ave"],
+                            "basis": {
+                                "claims": [
+                                    "san-francisco-call/1913-07-25-crosstown-route",
+                                    "alameda-museum-quarterly-2022/mastick-station-at-eighth-and-lincoln"
+                                ]
+                            }
+                        },
+                        {
                             "track": "sp-8th-st-alameda",
                             "between": ["Lincoln Ave", "Central Ave"],
                             "basis": {
@@ -146,11 +190,11 @@
                             "san-francisco-call/1911-10-08-crosstown-line-in-eighth-street",
                             "san-francisco-call/1913-07-25-crosstown-route"
                         ],
-                        "reasoning": "Eighth Street in Alameda is a run of this service and not a service of its own because the source makes it one: the San Francisco Call calls it part of the company's crosstown line to 14th and Franklin streets, which is the service that ran on Webster Street. Only that service is known to have used it, and the only dates found for it are this service's."
+                        "reasoning": "The trams' run. It shares the train's way to the foot of the Harrison Street bridge, and has its own from there. Eighth Street in Alameda is a run of this service and not a service of its own because the source makes it one: the San Francisco Call calls it part of the company's crosstown line to 14th and Franklin streets, which is the service that ran on Webster Street. Only that service is known to have used it, and the only dates found for it are this service's."
                     },
                     "goes on": [
                         {
-                            "at": "Lincoln Ave",
+                            "at": "20th St",
                             "basis": {
                                 "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
                             }
@@ -167,7 +211,7 @@
             "incomplete": {
                 "basis": {
                     "claims": ["san-francisco-call/1913-07-25-crosstown-route"],
-                    "reasoning": "The trams left the train's way at the foot of the Harrison Street bridge and ran to Lincoln Avenue at 8th Street. That way is not held yet."
+                    "reasoning": "Two parts are not held: the trams' way in Oakland between the 18th Street line and Webster Street, and their loop round Alameda by Lincoln Avenue and Encinal Avenue, since where Lincoln Junction was is not known."
                 }
             }
         }

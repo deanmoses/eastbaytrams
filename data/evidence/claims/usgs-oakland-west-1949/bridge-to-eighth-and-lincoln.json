@@ -1,0 +1,8 @@
+{
+    "id": "usgs-oakland-west-1949/bridge-to-eighth-and-lincoln",
+    "source": "usgs-oakland-west-1949",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Oakland%20West_293623_1949_24000_geo.tif",
+    "statement": "The map draws a railway from the yard beside the estuary south, east of Webster Street in Alameda, to the corner of Eighth Street and Lincoln Avenue.",
+    "medium": "scan",
+    "accessed": "2026-12-30"
+}

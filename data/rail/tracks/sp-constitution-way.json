@@ -1,0 +1,52 @@
+{
+    "id": "sp-constitution-way",
+    "name": "Constitution Way",
+    "street": "Constitution Way",
+    "from": "Harrison Street Bridge",
+    "to": "Lincoln Ave",
+    "basis": {
+        "claims": [
+            "san-francisco-call/1913-07-25-crosstown-route",
+            "alameda-museum-quarterly-2022/mastick-station-at-eighth-and-lincoln",
+            "usgs-san-francisco-1915/bridge-to-eighth-and-lincoln",
+            "usgs-oakland-west-1949/bridge-to-eighth-and-lincoln"
+        ],
+        "reasoning": "The newspaper has the trams run from the bridge to Mastick junction. Mastick Station was at Eighth Street and Lincoln Avenue, and both maps draw one track from the bridge to that corner. From about Ralph Appezzato Memorial Parkway south it lies within about 15 m of today's Constitution Way. North of there it had ground of its own, west of Mariner Square Loop."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "claims": ["railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"]
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "about 1913-08-01",
+                    "basis": {
+                        "claims": ["san-francisco-call/1913-08-01-opened"],
+                        "reasoning": "Announced on 25 July 1913 for that day; no report of the day was found. The Oakland Tribune of 1923 has a local service over the bridge since 1898; what ran on this track before the trams is not worked out."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "after 1923-12-27",
+                    "basis": {
+                        "claims": [
+                            "railroad-commission-volumes/1923-12-27-closed",
+                            "oakland-tribune/1923-12-26-southern-pacific-services-end-tonight"
+                        ],
+                        "reasoning": "The last day of the trams. The Commission's leave to stop on or after that day; the newspaper of 26 December has them ending that night. The track stayed for freight: the map of 1949 still has it."
+                    }
+                }
+            }
+        }
+    ]
+}

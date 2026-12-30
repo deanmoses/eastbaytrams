@@ -972,6 +972,15 @@
                     [
                         -122.27546,
                         37.79042
+                    ]
+                ],
+                "source": "US Geological Survey, San Francisco, 1:62,500, edition of 1915, read off the map by eye and moved 0.0011 degrees east and 0.0018 north, by today's streets on both sides of the estuary: the track that leaves Webster Street at 2nd Street, the bridge, and the curve west to the yard. Good to about 40 m."
+            },
+            {
+                "points": [
+                    [
+                        -122.27546,
+                        37.79042
                     ],
                     [
                         -122.27612,
@@ -983,6 +992,58 @@
                     ]
                 ],
                 "source": "US Geological Survey, San Francisco, 1:62,500, edition of 1915, read off the map by eye and moved 0.0011 degrees east and 0.0018 north, by today's streets on both sides of the estuary: the track that leaves Webster Street at 2nd Street, the bridge, and the curve west to the yard. Good to about 40 m."
+            }
+        ],
+        "Constitution Way": [
+            {
+                "carries on": true,
+                "points": [
+                    [
+                        -122.27546,
+                        37.79042
+                    ],
+                    [
+                        -122.27571,
+                        37.79029
+                    ],
+                    [
+                        -122.27591,
+                        37.78945
+                    ],
+                    [
+                        -122.27603,
+                        37.78885
+                    ],
+                    [
+                        -122.27581,
+                        37.788
+                    ],
+                    [
+                        -122.27573,
+                        37.78754
+                    ],
+                    [
+                        -122.2756,
+                        37.78676
+                    ],
+                    [
+                        -122.27541,
+                        37.78531
+                    ],
+                    [
+                        -122.27521,
+                        37.78416
+                    ],
+                    [
+                        -122.27506,
+                        37.78302
+                    ],
+                    [
+                        -122.275012,
+                        37.781707
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the freight track that was left on the way, read off the map by eye, from today's street north to about 100 m short of the estuary. From there to the bridge, US Geological Survey, San Francisco, 1:62,500, edition of 1915, moved 0.0011 degrees east and 0.0018 north, as the bridge is. Good to about 20 m, and 40 m near the bridge."
             }
         ]
     },

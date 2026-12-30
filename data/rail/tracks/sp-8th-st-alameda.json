@@ -23,13 +23,6 @@
     ],
     "goes on": [
         {
-            "at": "Lincoln Ave",
-            "where": "On to the track of the Lincoln Avenue train line, toward Mastick junction and the bridge to Oakland.",
-            "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-            }
-        },
-        {
             "at": "Central Ave",
             "where": "On to the track of the Encinal Avenue train line, round Alameda.",
             "basis": {

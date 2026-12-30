@@ -66,7 +66,8 @@ The second source is newspapers of the time at the California Digital Newspaper 
     - The same, the order: "Southern Pacific Company may cease the operation of the above lines on or after December 27, 1923".
     - Volume 5, pages 560 to 561, decision 1863 of 1914, on the Southern Pacific's fares in Oakland: "The line from Sixteenth street depot to the Fourteenth and Franklin streets depot parallels the Key Route Twenty-second street line as far as Broadway."
     - Volume 29, page 183, a complaint of the City of Oakland against the Southern Pacific, decided about December 1926: "On June 29, 1926, the Commission made its Decision No. 17028 (Application. Хо. 12934) permitting joint use of tracks on Webster street from Sixth street to Twentieth street by Key System Transit Company and Southern Pacifie Company."
-- **Not known:** where Mastick junction and Lincoln Junction were, though the data's two train lines should show them; how the track got from 14th and Franklin streets to Webster Street; the trains' way from Mastick junction to the pier; and the first day of each service.
+- **Mastick junction** was at Eighth Street and Lincoln Avenue, by the Alameda Museum Quarterly of December 2022.
+- **Not known:** where Lincoln Junction was, though the data's two train lines should show them; how the track got from 14th and Franklin streets to Webster Street; and the first day of each service.
 
 ### The San Lorenzo branch
 
