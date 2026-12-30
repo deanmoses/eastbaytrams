@@ -345,7 +345,7 @@ Many questions below end at the same few sources, none of which a session can re
     - Horse cars on Piedmont Avenue: the data has 1876, from History of Piedmont, and the note "1879 by other sources". chicagorailfan's table is one of them.
     - Cable cars on Oakland Avenue: the data has 1 August 1890, and the note "17 or 20 August 1890 by other sources".
     - The last trams of routes 7, 10, 11 and 12: the data has 20 June 1948, announced as the first day of buses, and the note "Other sources give 1, 26 and 27 June". History of Piedmont and chicagorailfan give some of these, and claims hold what the old notes report of them. A photograph's caption gives 26 June for Euclid Avenue; the note does not say whose photograph.
-    - The last trains of the Key System: the data has 20 April 1958, from Wikipedia, and the note "19 April 1958 by some sources". No source of the time was seen.
+    - The last trains of the Key System: the data has 20 April 1958, from Wikipedia, and the note "19 April 1958 by some sources". No source of the time was seen. A collector's caption, `gadsdon-flickr/last-bridge-unit-1958-04-20`, has the last train on the A line on the 20th.
 - **Looked:** nowhere new. `line-dates-evidence.md` has a row for each source's day, and "Where these sources disagree" there sets them side by side.
 - **Would settle it:** the newspapers of the days themselves.
 

@@ -233,6 +233,7 @@ Nothing left to see was found.
     - [Northbrae Tunnel facing north, May 2018](https://commons.wikimedia.org/wiki/File:Northbrae_Tunnel_facing_north,_May_2018.JPG) and [facing south](https://commons.wikimedia.org/wiki/File:Northbrae_Tunnel_facing_south,_May_2018.JPG), the inside, credit Pi.1415926535, taken 9 May 2018.
 - **Photographs, old:**
     - The 1963 article prints two of 1911, the inside and the south end before the wire was strung, "made available through the courtesy of" a collector. It is a journal of the State of California, not of the United States, so the government rule does not cover it, and the photographs' maker is not named. Rights not sure.
+    - Robert Gadsdon's Flickr page has [a color slide of early 1958](https://www.flickr.com/photos/rgadsdon/16160305633/): an F train by the shelter at the end of the line, with the Oaks Theatre's sign behind. All rights reserved.
     - The Berkeley Historical Society's online catalog has photographs of the tunnel and of the trestle of 1911 over Codornices Creek. Its terms were not read.
 
 ### Shattuck Square and Berkeley Square

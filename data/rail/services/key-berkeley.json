@@ -243,7 +243,10 @@
                             "track": "sp-solano-ave",
                             "between": ["Sutter St", "The Alameda"],
                             "basis": {
-                                "claims": ["wikipedia/northbrae-tunnel-key-system-1942"]
+                                "claims": [
+                                    "wikipedia/northbrae-tunnel-key-system-1942",
+                                    "gadsdon-flickr/f-line-end-at-the-alameda-1958"
+                                ]
                             }
                         }
                     ]
