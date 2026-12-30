@@ -106,7 +106,7 @@ A trace is something the trams or trains left that is still there today, out in 
 
 - **A record is a street, not a track,** since a street was renamed once whoever's rails lay in it. Its id is its `street` and its `town`, and it has a `town` where its tracks do.
 - **Only a street with a track has a record, and only names cars could have run under.** A name that went before any rails, a spelling, a street that is only a cross street here and a street not researched stay in the research file. The site leaves out a name that went before the street's first rails, so a name near that line may be a record and on no page.
-- **`between` is given only where both ends are known and are streets of today that meet the street.** About half the names have none: an end is the bay, a town's limit or a street since gone, or no source says. `where` then holds all that is known, in words.
+- **`between` is given only where both ends are known and are streets of today that meet the street.** Ten of the 43 names have one. The rest have none: an end is the bay, a town's limit or a street since gone, or no source says. `where` then holds all that is known, in words.
 - **`where` is copy,** the words a page shows after the name and its date. Keep it when adding a `between`.
 - **`towns` are by today's limits,** since a page picks a town's names by them. Pleasant Valley Avenue's name is in Oakland alone, though the research has it in Oakland and Piedmont.
 - **The claims were written from the research file's notes, with no source opened again,** and each says so in `context`. A count of addresses across several editions of a directory is one claim, filed under one edition. Better one when its source is next read.

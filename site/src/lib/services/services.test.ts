@@ -245,14 +245,11 @@ test('a tram with no number and a numbered one that ran on part of it name each 
     assert.ok(page('3').met.some((other) => other.slug === 'washington-street' && other.how === 'shared'));
 });
 
-test('an old street name says where it applied, unless the data does not state it', () => {
+test('an old street name says where it applied, unless the record does not give it', () => {
     const old = { name: 'Grove Street', until: 'until 1983' };
     assert.equal(wasCalled({ ...old, where: 'the whole street' }), 'Was Grove Street until 1983: the whole street.');
-    assert.equal(wasCalled({ ...old, where: 'not stated' }), 'Was Grove Street until 1983.');
-    assert.equal(
-        wasCalled({ ...old, where: 'not stated; about Addison Street by the addresses', until: undefined }),
-        'Was Grove Street.',
-    );
+    assert.equal(wasCalled({ ...old, where: '' }), 'Was Grove Street until 1983.');
+    assert.equal(wasCalled({ ...old, where: '', until: undefined }), 'Was Grove Street.');
 });
 
 test('every train service has a page of its own, named with its company', () => {

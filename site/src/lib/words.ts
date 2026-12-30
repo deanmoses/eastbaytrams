@@ -64,12 +64,11 @@ function untilOf(date: string, when?: 'by' | 'after' | 'about'): string {
 
 /**
  * What a street was called, as a sentence under its name of today: "Was Grove Street until November 8, 1983: the
- * whole street in Berkeley." Where the name applied is left off when the data does not give it, or says it is not
- * stated, with or without a researcher's guess after it.
+ * whole street in Berkeley." Where the name applied is left off when the record does not give it.
  */
 export function wasCalled(old: { name: string; where: string; until: string | undefined }): string {
     const until = old.until === undefined ? '' : ` ${old.until}`;
-    const where = old.where === '' || old.where.startsWith('not stated') ? '' : `: ${old.where}`;
+    const where = old.where === '' ? '' : `: ${old.where}`;
     return `Was ${old.name}${until}${where}.`;
 }
 
