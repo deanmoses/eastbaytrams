@@ -157,8 +157,8 @@ it, under "Service pages".
 
     {#if service.stub}
         <Notice label="Provisional article">
-            We know rails lay here, but not what service ran on them. No route number or name nor service dates have
-            been found yet.
+            We know rails lay here, but not yet which route ran on them.
+            {#if years !== undefined}The dates on this page are those of the rails.{/if}
         </Notice>
     {/if}
 
