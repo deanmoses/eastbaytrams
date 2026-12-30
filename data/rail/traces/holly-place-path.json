@@ -5,6 +5,7 @@
     "kind": "path",
     "town": "Piedmont",
     "where": "Between York Drive and Ricardo Avenue",
+    "point": [-122.24109, 37.82624],
     "services": ["key-piedmont"],
     "basis": {
         "claims": ["sfgate-2023/path-to-holly-place-station"],

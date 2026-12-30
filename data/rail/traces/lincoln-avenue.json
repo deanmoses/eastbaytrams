@@ -5,6 +5,7 @@
     "kind": "street",
     "town": "Alameda",
     "where": "From Park Street west to Fifth Street",
+    "point": [-122.26036, 37.77461],
     "services": ["sp-lincoln"],
     "basis": {
         "claims": [

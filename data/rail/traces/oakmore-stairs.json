@@ -5,6 +5,7 @@
     "kind": "path",
     "town": "Oakland",
     "where": "From Leimert Boulevard up to Arden Place, by way of Bridgeview Drive",
+    "point": [-122.21127, 37.81219],
     "partOf": "oakland-stairs",
     "services": ["key-18"],
     "hearsay": "One magazine’s list of stairs says so and names no source. The neighborhood association’s page on the stairs has no word of trams.",

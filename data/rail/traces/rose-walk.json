@@ -5,6 +5,7 @@
     "kind": "path",
     "town": "Berkeley",
     "where": "Between Euclid Avenue and Le Roy Avenue, a block north of Rose Street",
+    "point": [-122.2612, 37.88314],
     "partOf": "berkeley-paths",
     "services": ["key-4"],
     "basis": {

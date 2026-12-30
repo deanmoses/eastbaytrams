@@ -5,6 +5,7 @@
     "kind": "street",
     "town": "Piedmont",
     "where": "Linda Avenue near Lake Avenue",
+    "point": [-122.24632, 37.82299],
     "services": ["key-11"],
     "basis": {
         "claims": ["east-bay-hills-project/right-of-way-past-lake-avenue-still-intact"],

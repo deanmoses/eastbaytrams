@@ -5,6 +5,7 @@
     "kind": "name",
     "town": "Berkeley",
     "where": "Off Solano Avenue, by Colusa Avenue",
+    "point": [-122.27857, 37.89216],
     "services": ["sp-ninth", "sp-california"],
     "hearsay": "Wikipedia says so in two sentences with no source of their own, and does not say outright that the street is named for the substation. Nobody has looked for a better source, or at the street.",
     "basis": {

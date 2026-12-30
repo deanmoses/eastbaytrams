@@ -5,6 +5,7 @@
     "kind": "path",
     "town": "Piedmont",
     "where": "Between Wildwood Avenue and Crocker Avenue, by the gate of Crocker Park",
+    "point": [-122.22567, 37.81963],
     "services": ["key-10"],
     "basis": {
         "claims": ["piedmont-exedra-2025/hall-fenway-was-the-streetcar-right-of-way"],

@@ -5,6 +5,7 @@
     "kind": "marker",
     "town": "Richmond",
     "where": "Macdonald Avenue, under Interstate 80",
+    "point": [-122.3259, 37.93265],
     "services": ["ess-macdonald"],
     "basis": {
         "claims": [
