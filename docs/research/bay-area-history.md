@@ -6,11 +6,11 @@ Research on the East Bay's historic tram and ferry systems.
 
 - **Opening.** The Claremont, University and Ferries Railroad, a narrow-gauge horsecar line, opened in May 1891. Source: [mshhig.com](https://mshhig.com/transportation.php).
 - **Route.** From Center and Shattuck via Shattuck, Addison, Sacramento, University and Fourth to Delaware, with a branch to Peralta Park. Source: [mshhig.com](https://mshhig.com/transportation.php).
-- **Closure.** Operations stopped in July 1901. Source: [mshhig.com](https://mshhig.com/transportation.php).
+- **Closure.** The horse cars had stopped by 18 June 1901: "the •horse cars have been taken from between East and West Berkeley", as OCR text. Source: Oakland Tribune, 18 June 1901. [mshhig.com](https://mshhig.com/transportation.php) says July 1901.
 - **Reopening.** It reopened in 1903 as a double-track, standard-gauge electric line. Source: [mshhig.com](https://mshhig.com/transportation.php).
 - **End.** It was converted to buses in 1937. Source: [mshhig.com](https://mshhig.com/transportation.php).
 
-All of this section rests on one web page. Find a second source before building a poster on a date.
+All but the closure rests on one web page. Find a second source before building a poster on a date.
 
 ## The network and its towns
 
@@ -95,6 +95,13 @@ Read on 29 December 2026 to check the About page's words that in many neighborho
 - **"3,621 passengers" on the first day,** in the Berkeley Daily Gazette of 17 June 1927, must be the people in the 1,851 vehicles, since the certificate let no others aboard. Do not read it as people on foot. Source: [Berkeley Historical Society newsletter, Fall 2023](https://berkhistory.org/wp-content/uploads/2023_fall_newsletter-.pdf).
 - **The electric trams stopped short of the auto ferry's pier.** The University Avenue cars ended at Third Street, by the 1932 route list, and closed on 1 February 1937. The boats left from the pier's far end, more than three miles out in the bay. No local bus or jitney to them was found. One page says the ferry was for people in cars "and later those on buses", with no source: [Pier Fishing in California](https://www.pierfishing.com/berkeley-pier/).
 - **How Berkeley's tram and train riders crossed the bay in the auto ferry's years:** by the trains to the Southern Pacific's pier at Oakland and the Key System's pier, and the ferries from those.
+
+What not to say of the University Avenue trams and the ferries:
+
+- **That trams ran to the Marina.** It was not built. They ran to West Berkeley, near the shore of the time.
+- **That the historic line was there to meet the ferry,** or that many people made the trip.
+- **That the University & Ferries ran until 1937.** It was the horse car company, and its cars stopped in 1901. Electric trams of other companies ran from 1903 to 1937, by 1932 on University Avenue from Oxford Street to Third Street, not on the horse cars' way by Addison and Sacramento streets.
+- **That Berkeley never had a passenger ferry.** One began in 1874.
 
 The auto ferry's own dates:
 

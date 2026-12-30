@@ -4,11 +4,9 @@ This repo holds the website eastbaytrams.org and the digital assets for a public
 
 The repo is worked on by AI agents, not read by people. Write docs for an agent that arrives with no context. The repo is public: never put private details about the people involved in it, such as contact information. The founder's name is on the About and Press pages. Ask before adding it, or anyone else's name, anywhere else.
 
-Read `docs/brief.md` before any creative work. It is the founding brief.
-
 ## Where things are
 
-- `docs/` — the brief, `history-pages.md`, a plan for pages and features about the historic network, and the research in `docs/research/`: `comparables.md` covers other cities' systems, `bay-area-history.md` the historic East Bay network, `tram-towns.md` each town's trams and their first and last days, `traces.md` what the trams left in each town that can still be seen, with the sources and photographs for each, `network-maps.md` the source maps and route list for a map of that network, `street-names.md` what each street of that network was called then and when its name changed, `line-dates.md` when each line opened and closed and how the 1932 route list checks against sources of the time, with `line-dates-evidence.md` the source for every date and the source's own words for each date the map data uses, `track-second-reading.json` a second, independent reading of which streets the 1916 and 1911 maps show rails on, `missing-lines.md` what sources say, in their own words, about lines the map data lacks and streets it holds only in part, for drawing them from, `bay-area-today.md` current politics and rules, `photographs.md` which historic photographs the campaign may publish and where they were looked for, and `open-questions.md` what is not known or settled and where it has been looked for. Read `docs/research/CLAUDE.md` before adding to the research
+- `docs/` — `domain-model.md`, the terms for the parts of the historic network, which its data follows, `history-pages.md`, a plan for pages and features about that network, and `docs/research/`, what has been found out about the historic lines, their streets and dates, the towns, what can still be seen, historic photographs, other cities' trams and East Bay politics today. Look there before stating a fact or searching the web. Read `docs/research/CLAUDE.md` first: it says what each file covers
 - `style/` — the campaign colors as design tokens
 - `fonts/northbrae/` — the campaign typeface, Northbrae
 - `models/tram_car/` — the tram: paint definitions, front and side drawings and a 3D viewer. Draw the tram from these everywhere, so the car is the same in every piece
@@ -42,7 +40,7 @@ The campaign is about identity, not practicality. The thesis is that Berkeley wa
     - Not "light rail": it invites comparison with bus rapid transit.
     - Not "trolley": it sounds like San Francisco's tourist trolleys.
     - "Streetcar" is fine for the historic system and for San Francisco's touristy vintage F line. Don't use it for what we propose: it looks backward, and the campaign is about the future.
-- Say "historic" for what ran here before: the historic network, historic trams, a historic line, historic photographs. Not "old". This holds in docs, code comments and records too, since their words end up in copy. Quotes keep their own words.
+- Say "historic" for what ran here before: the historic network, historic trams, a historic line, historic photographs. Not "old".
 
 ## The tram car
 
@@ -56,7 +54,7 @@ In copy, lead with what the reader gets: cheaper, on time, frequent. Don't lead 
 
 ## Licenses
 
-Three licenses apply, and `README.md` says which covers what. The copyright holder in every notice is "The San Francisco East Bay Trams Authors", never a person's name. Only add material the project can release under these terms.
+`README.md` says which license covers what. The copyright holder in every notice is "The San Francisco East Bay Trams Authors". Only add material the project can release under these terms.
 
 ## Builds
 

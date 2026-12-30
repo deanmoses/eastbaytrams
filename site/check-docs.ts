@@ -11,7 +11,7 @@
 //   `static/built/`. A built file git ignores counts as there when the doc names its folder.
 // - the `paths` of a rule in .claude/rules/, each of which has to match a file, or the rule would never load.
 // - `npm run <script>`, which has to be a script of site/package.json.
-// In any other file: the path of a doc from the root, such as docs/brief.md.
+// In any other file: the path of a doc from the root, such as docs/domain-model.md.
 //
 // Usage: node site/check-docs.ts
 

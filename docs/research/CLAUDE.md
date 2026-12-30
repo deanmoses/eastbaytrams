@@ -1,6 +1,24 @@
 # The research
 
-What has been found out about the historic network, the towns and other cities' systems. The root `CLAUDE.md` says what each file covers. This file is about the two that hold the research together: the claims and the open questions. The owner agreed to both on 27 December 2026, to make a fact easy to trace to its source and to stop a session searching where another already looked.
+What has been found out about the historic network, the towns and other cities' systems.
+
+## What each file covers
+
+- `bay-area-history.md` — the historic East Bay network, and the ferries from Berkeley
+- `bay-area-today.md` — current politics and rules
+- `comparables.md` — other cities' systems
+- `line-dates.md` — when each line opened and closed, and how the 1932 route list checks against sources of the time
+- `line-dates-evidence.md` — the source for every date, and the source's own words for each date the map data uses
+- `missing-lines.md` — what sources say, in their own words, about lines the map data lacks and streets it holds only in part, for drawing them from
+- `network-maps.md` — the source maps and route list for a map of the network
+- `open-questions.md` — what is not known or settled, and where it has been looked for
+- `photographs.md` — which historic photographs the campaign may publish, and where they were looked for
+- `street-names.md` — what each street of the network was called then, and when its name changed
+- `traces.md` — what the trams left in each town that can still be seen, with the sources and photographs for each
+- `track-second-reading.json` — a second, independent reading of which streets the 1916 and 1911 maps show rails on
+- `tram-towns.md` — each town's trams, and their first and last days
+
+The rest of this file is about what holds the research together: the claims, the texts that were read and the open questions. They are there to make a fact easy to trace to its source and to stop a session searching where another already looked.
 
 ## Claims
 
