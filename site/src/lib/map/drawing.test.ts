@@ -199,7 +199,7 @@ test("today's streets and landmarks are cut to a frame and drawn by class", () =
                 ],
             },
         ],
-        landmarks: [{ name: 'Campus', kind: 'point', at: [-122.26, 37.87], source: 'made-up' }],
+        landmarks: [{ name: 'Campus', kind: 'point', at: [-122.26, 37.87], within: 18, source: 'made-up' }],
     };
     const frame: Frame = [-122.3, 37.85, -122.24, 37.89];
     const cut = baseIn(base, frame);

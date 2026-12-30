@@ -34,9 +34,10 @@ under the historic lines. A development page: the build leaves it out.
             aria-label="Today's streets and landmarks: {drawing.title}"
         >
             <rect class="paper" width={drawing.width} height={drawing.height} />
+            <!-- The areas lie under the water: a shoreline park's outline takes in the water it looks on. -->
+            <path class="area" d={drawing.areas} />
             <!-- The Census cuts the bay along the county lines. An edge of the water's own color hides the seams. -->
             <path class="water" fill-rule="evenodd" d={drawing.water} />
-            <path class="area" d={drawing.areas} />
             <path class="street minor" d={drawing.minor} />
             <path class="street freeway" d={drawing.freeway} />
             <path class="street major" d={drawing.major} />

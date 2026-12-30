@@ -104,28 +104,40 @@ function drawing(title: string, frame: Frame, names: boolean) {
     const dots: Pixel[] = [];
     const letters: Letters[] = names ? streetNames(shown, view) : [];
     for (const place of landmarks) {
-        if (place.kind === 'area') {
-            if (!touches(place.ring, frame)) continue;
-            areas += `${path(place.ring, view)}Z`;
-            const lines = place.lines ?? [place.name];
-            const down = HALF_CAPITAL - (LEAD / 2) * (lines.length - 1);
-            letters.push(...named(place.label ?? centre(place.ring), lines, down, 'middle', view));
-        } else if (place.kind === 'line') {
-            const at = middle(place.points);
-            if (!at || !touches(place.points, frame)) continue;
-            spans.push(path(place.points, view));
-            letters.push(...named(at, [place.name], -8, 'middle', view));
-        } else {
-            if (!touches([place.at], frame)) continue;
-            dots.push(view.xy(place.at));
-            if (place.place === 'below') {
-                // Under the point, on two lines, broken at the first space unless the data says where.
-                const [first, ...rest] = place.name.split(' ');
-                const lines = place.lines ?? [first ?? place.name, rest.join(' ')].filter((line) => line !== '');
-                letters.push(...named(place.at, lines, 18, 'middle', view));
-            } else {
-                const [x, y] = view.xy(place.at);
-                letters.push({ at: [x + 7, y - 7], text: place.name, size: MARK_SIZE, anchor: 'start' });
+        switch (place.kind) {
+            case 'area': {
+                if (!touches(place.ring, frame)) break;
+                areas += `${path(place.ring, view)}Z`;
+                const lines = place.lines ?? [place.name];
+                const down = HALF_CAPITAL - (LEAD / 2) * (lines.length - 1);
+                letters.push(...named(place.label ?? centre(place.ring), lines, down, 'middle', view));
+                break;
+            }
+            case 'line': {
+                const at = middle(place.points);
+                if (!at || !touches(place.points, frame)) break;
+                spans.push(path(place.points, view));
+                letters.push(...named(at, [place.name], -8, 'middle', view));
+                break;
+            }
+            case 'water': {
+                if (!touches([place.at], frame)) break;
+                letters.push(...named(place.at, place.lines ?? [place.name], HALF_CAPITAL, 'middle', view));
+                break;
+            }
+            case 'point': {
+                if (!touches([place.at], frame)) break;
+                dots.push(view.xy(place.at));
+                if (place.place === 'below') {
+                    // Under the point, on two lines, broken at the first space unless the data says where.
+                    const [first, ...rest] = place.name.split(' ');
+                    const lines = place.lines ?? [first ?? place.name, rest.join(' ')].filter((line) => line !== '');
+                    letters.push(...named(place.at, lines, 18, 'middle', view));
+                } else {
+                    const [x, y] = view.xy(place.at);
+                    letters.push({ at: [x + 7, y - 7], text: place.name, size: MARK_SIZE, anchor: 'start' });
+                }
+                break;
             }
         }
     }

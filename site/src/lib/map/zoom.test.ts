@@ -90,6 +90,17 @@ test("today's side streets are drawn only close in, and a street that only cross
     const close = groundIn(streets, landmarks, frameOf(TELEGRAPH, 1000, 700), TELEGRAPH.scale);
     assert.ok(close.streets.some((street) => street.class === 'minor'));
 
+    // A landmark is drawn from its own level in, and not before.
+    const names = (scale: number): string[] =>
+        groundIn(streets, landmarks, WHOLE, scale).landmarks.map((place) => place.name);
+    assert.ok(names(60).includes('Tilden Park'));
+    assert.ok(!names(20).includes('Lake Merritt'));
+    assert.ok(names(12).includes('Lake Merritt'));
+    for (const place of landmarks) {
+        assert.ok(!names(place.within).includes(place.name), `${place.name} at its level`);
+        assert.ok(names(place.within * 0.99).includes(place.name), `${place.name} inside its level`);
+    }
+
     const straight: Street = {
         class: 'minor',
         name: 'Long St',

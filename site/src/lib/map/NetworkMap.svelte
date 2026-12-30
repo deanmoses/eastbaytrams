@@ -269,12 +269,14 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     <clipPath id="{id}-frame"><rect width={view.width} height={view.height} /></clipPath>
     <g clip-path="url(#{id}-frame)">
         <rect class="paper" width={view.width} height={view.height} />
+        <!-- The areas lie under the water: a shoreline park's outline takes in the water it looks on. -->
+        {#if ground}<path class="area" d={ground.areas} />{/if}
         <!-- The thin edge in the same color closes the hairline seams between neighboring bodies of water. -->
         <path class="water" fill-rule="evenodd" d={sea} />
 
         {#if ground}
-            <path class="area" d={ground.areas} />
             {#each ground.streets as street (street.class)}<path class={['street', street.class]} d={street.d} />{/each}
+            <path class="span green" d={ground.greens} />
             <path class="span" d={ground.spans} />
             <!-- eslint-disable-next-line svelte/require-each-key -- a dot has nothing that names it -->
             {#each ground.dots as dot}<circle class="spot" cx={round(dot[0])} cy={round(dot[1])} r="4" />{/each}
@@ -311,7 +313,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         <!-- The names of today's places lie over the lines, on a paper edge. -->
         {#if ground}
             {#each ground.names as place (place.name)}
-                <text class="place" font-size={PLACE_SIZE} text-anchor={place.anchor}>
+                <text class={['place', { 'on-water': place.water }]} font-size={PLACE_SIZE} text-anchor={place.anchor}>
                     {#each place.lines as words, index (index)}
                         <tspan x={round(place.at[0])} y={round(place.at[1] + place.down + index * PLACE_LEAD)}>
                             {words}
@@ -593,6 +595,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         stroke-width: 3;
     }
 
+    .span.green {
+        stroke: var(--map-park);
+        stroke-width: 5;
+        stroke-opacity: 0.7;
+    }
+
     .spot {
         fill: var(--map-ink);
     }
@@ -605,6 +613,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         stroke: var(--map-paper);
         stroke-width: 4;
         stroke-linejoin: round;
+    }
+
+    .place.on-water {
+        fill: var(--map-on-water);
+        stroke: var(--map-water);
     }
 
     .way {

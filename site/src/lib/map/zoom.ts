@@ -36,7 +36,7 @@ export interface Called {
 
 // The closest a reader may come, in metres to a px: a block of houses fills a phone.
 export const CLOSEST = 0.8;
-// Today's side streets are drawn closer than this, and a town's middle gets its dot.
+// Today's side streets are drawn closer than this. A landmark has a level of its own, `within` in the data.
 const MINOR_WITHIN = 18;
 // Lettering appears closer than these: the names of streets that carried rails, the lines' own names, and the names
 // of today's freeways, main streets and side streets.
@@ -49,8 +49,6 @@ const OWN_FARTHER = 2;
 const FREEWAY_NAMES_WITHIN = 24;
 const MAJOR_NAMES_WITHIN = 12;
 const MINOR_NAMES_WITHIN = 4.5;
-// Today's landmarks are named closer than this.
-const LANDMARK_NAMES_WITHIN = 32;
 // The sizes of that lettering, in px.
 // A ring is 13 px in radius, and lettering keeps this far from its middle.
 const MARK_CLEAR = 17;
@@ -116,15 +114,15 @@ export function weightAt(scale: number): number {
     return Math.round(Math.min(Math.max(weight, 0.5), 2) * 100) / 100;
 }
 
-/** Whether a landmark is a town's middle, which a town's name stands for on a map that shows many towns. */
-const central = (place: Landmark): boolean => place.kind === 'point' && place.name.startsWith('Downtown ');
-
 function landmarkPoints(landmark: Landmark): Point[] {
     if (landmark.kind === 'area') return landmark.ring;
     return landmark.kind === 'line' ? landmark.points : [landmark.at];
 }
 
-/** Today's streets and landmarks that a frame shows at a scale. A street keeps its name, for the lettering. */
+/**
+ * Today's streets and landmarks that a frame shows at a scale: a landmark from its own level in. A street keeps its
+ * name, for the lettering.
+ */
 export function groundIn(
     streets: Street[],
     landmarks: Landmark[],
@@ -138,9 +136,8 @@ export function groundIn(
             const points = landmarkPoints(place);
             // A point is a line of no length.
             const inside = crosses(points.length > 1 ? points : [...points, ...points], frame);
-            return inside && (close || !central(place));
+            return inside && scale < place.within;
         }),
-        unnamed: scale >= LANDMARK_NAMES_WITHIN,
     };
 }
 
@@ -302,6 +299,7 @@ function linesCalled(stretch: Stretch, kinds: Kind[], called: Record<string, Cal
 
 /** About where the map component sets the name of a landmark that is an area or a line. */
 function nameSpot(place: Exclude<Landmark, { kind: 'point' }>, view: View): Pixel {
+    if (place.kind === 'water') return view.xy(place.at);
     if (place.kind === 'line') {
         const [x, y] = view.xy(place.points[Math.floor(place.points.length / 2)] ?? [0, 0]);
         return [x, y - 14];
@@ -424,7 +422,7 @@ export function lettering(
     }
     // The landmarks' names take their ground only now: one gives way to a page's own street, and the map component
     // moves it or leaves it out.
-    for (const place of scale < LANDMARK_NAMES_WITHIN ? landmarks : []) {
+    for (const place of landmarks) {
         const lines = place.lines ?? [place.name];
         const wide = Math.max(...lines.map((line) => line.length)) * PLACE_SIZE * LETTER_WIDE;
         if (place.kind === 'point') {

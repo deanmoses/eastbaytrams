@@ -2,7 +2,7 @@
   "census-roads": {
     "title": "TIGER/Line 2024, all roads, for Alameda, Contra Costa, San Francisco and San Mateo counties",
     "maker": "US Census Bureau",
-    "shows": "Today's streets, as the Census held them at the start of 2024",
+    "shows": "Today's streets and named paths, as the Census held them at the start of 2024",
     "address": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/",
     "rights": "Public domain: a work of the US government"
   },
@@ -19,5 +19,26 @@
     "shows": "Named points, among them the summits of the hills",
     "address": "https://www2.census.gov/geo/tiger/TIGER2024/POINTLM/",
     "rights": "Public domain: a work of the US government"
+  },
+  "census-areawater": {
+    "title": "TIGER/Line 2024, area hydrography, for Alameda, Contra Costa, San Francisco and San Mateo counties",
+    "maker": "US Census Bureau",
+    "shows": "The outlines of lakes and the bay, by name",
+    "address": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/",
+    "rights": "Public domain: a work of the US government"
+  },
+  "census-rails": {
+    "title": "TIGER/Line 2024, rails, for the United States",
+    "maker": "US Census Bureau",
+    "shows": "Railway and BART track",
+    "address": "https://www2.census.gov/geo/tiger/TIGER2024/RAILS/",
+    "rights": "Public domain: a work of the US government"
+  },
+  "usgs-padus": {
+    "title": "Protected Areas Database of the United States (PAD-US) 4.1, fee lands",
+    "maker": "US Geological Survey, Gap Analysis Project",
+    "shows": "The outlines of parks and other protected land, as the park districts and cities gave them, most of California's by way of the California Protected Areas Database of 2022",
+    "address": "https://doi.org/10.5066/P96WBCHS",
+    "rights": "Public domain: the data release's own page says \"Rights: Public Domain\""
   }
 }

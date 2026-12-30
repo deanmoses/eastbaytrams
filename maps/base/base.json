@@ -56,7 +56,10 @@
     { "name": "Stanford Ave", "in": ["oakland-west", "berkeley"] },
     { "name": "Broadway", "in": ["oakland-west", "alameda"] },
     { "name": "Broadway Ter" },
-    { "name": "Market St", "in": ["oakland-west", "berkeley", "san-francisco"] },
+    {
+      "name": "Market St",
+      "in": ["oakland-west", "berkeley", "san-francisco"]
+    },
     { "name": "Mandela Pkwy" },
     { "name": "Peralta St", "in": ["oakland-west"] },
     { "name": "7th St", "in": ["oakland-west"] },
@@ -171,7 +174,8 @@
       "kind": "area",
       "census": "Univ of California",
       "near": [-122.259, 37.872],
-      "label": [-122.2538, 37.8722]
+      "label": [-122.2538, 37.8722],
+      "within": 100
     },
     {
       "name": "Tilden Park",
@@ -179,65 +183,85 @@
       "census": "Tilden Regional Pk",
       "near": [-122.245, 37.895],
       "label": [-122.2605, 37.9145],
-      "lines": ["Tilden", "Park"]
+      "lines": ["Tilden", "Park"],
+      "within": 100
     },
     {
       "name": "Claremont Canyon",
       "kind": "area",
       "census": "Claremont Canyon Regional Preserve",
-      "near": [-122.236, 37.866]
+      "near": [-122.236, 37.866],
+      "within": 32
     },
     {
       "name": "Mountain View Cemetery",
       "kind": "area",
       "census": "Mtn View Cmtry",
       "near": [-122.238, 37.835],
-      "lines": ["Mountain View", "Cemetery"]
+      "lines": ["Mountain View", "Cemetery"],
+      "within": 48
     },
-    { "name": "Joaquin Miller Park", "kind": "area", "census": "Joaquin Miller Park", "near": [-122.186, 37.811] },
-    { "name": "Redwood Regional Park", "kind": "area", "census": "Redwood Regional Pk", "near": [-122.16, 37.81] },
-    { "name": "Mills College", "kind": "area", "census": "Mills Colg", "near": [-122.183, 37.78] },
-    { "name": "Knowland Park", "kind": "area", "census": "Knowland Park", "near": [-122.14, 37.75] },
+    {
+      "name": "Joaquin Miller Park",
+      "kind": "area",
+      "census": "Joaquin Miller Park",
+      "near": [-122.186, 37.811],
+      "within": 48
+    },
+    {
+      "name": "Redwood Regional Park",
+      "kind": "area",
+      "census": "Redwood Regional Pk",
+      "near": [-122.16, 37.81],
+      "within": 100
+    },
+    { "name": "Mills College", "kind": "area", "census": "Mills Colg", "near": [-122.183, 37.78], "within": 32 },
+    { "name": "Knowland Park", "kind": "area", "census": "Knowland Park", "near": [-122.14, 37.75], "within": 48 },
     {
       "name": "Oakland Airport",
       "kind": "area",
       "census": "Metropolitan Oakland International",
-      "near": [-122.22, 37.72]
+      "near": [-122.22, 37.72],
+      "within": 100
     },
-    { "name": "Treasure Island", "kind": "area", "census": "Treasure Is", "near": [-122.37, 37.824] },
+    { "name": "Treasure Island", "kind": "area", "census": "Treasure Is", "near": [-122.37, 37.824], "within": 100 },
     {
       "name": "Yerba Buena Island",
       "kind": "area",
       "census": "Yerba Buena Is",
-      "near": [-122.365, 37.81]
+      "near": [-122.365, 37.81],
+      "within": 48
     },
     {
       "name": "Bay Bridge",
       "kind": "line",
-      "road": "I- 80",
-      "box": [-122.3595, 37.805, -122.318, 37.83],
-      "note": "The east span and its landing: Interstate 80 from the tunnel on Yerba Buena Island to the toll plaza in Oakland, one roadway of the two"
+      "note": "The east span and its landing: Interstate 80 from the tunnel on Yerba Buena Island to the toll plaza in Oakland, one roadway of the two",
+      "within": 100,
+      "runs": [{ "road": "I- 80", "box": [-122.3595, 37.805, -122.318, 37.83] }]
     },
     {
       "name": "Downtown Richmond",
       "kind": "point",
       "where": ["Macdonald Ave", "Harbour Way"],
       "near": [-122.3601, 37.9357],
-      "place": "below"
+      "place": "below",
+      "within": 18
     },
     {
       "name": "Downtown Oakland",
       "kind": "point",
       "where": ["Broadway", "14th St"],
       "near": [-122.2713, 37.8044],
-      "place": "below"
+      "place": "below",
+      "within": 18
     },
     {
       "name": "Downtown Alameda",
       "kind": "point",
       "where": ["Park St", "Santa Clara Ave"],
       "near": [-122.2419, 37.7653],
-      "place": "below"
+      "place": "below",
+      "within": 18
     },
     {
       "name": "Downtown San Leandro",
@@ -245,25 +269,294 @@
       "where": ["E 14th St", "Davis St"],
       "near": [-122.1568, 37.7258],
       "place": "below",
-      "lines": ["Downtown", "San Leandro"]
+      "lines": ["Downtown", "San Leandro"],
+      "within": 18
     },
     {
       "name": "Downtown Hayward",
       "kind": "point",
       "where": ["B St", "Main St"],
       "near": [-122.0827, 37.6729],
-      "place": "below"
+      "place": "below",
+      "within": 18
     },
     {
       "name": "Downtown Berkeley",
       "kind": "point",
       "where": ["Shattuck Ave", "Center St"],
       "near": [-122.2682, 37.8703],
-      "place": "below"
+      "place": "below",
+      "within": 18
     },
-    { "name": "Grizzly Peak", "kind": "point", "census": "Grizzly Peak" },
-    { "name": "Round Top", "kind": "point", "census": "Round Top" },
-    { "name": "Redwood Peak", "kind": "point", "census": "Redwood Peak" },
-    { "name": "Albany Hill", "kind": "point", "census": "Albany Hl" }
+    { "name": "Grizzly Peak", "kind": "point", "census": "Grizzly Peak", "within": 32 },
+    { "name": "Round Top", "kind": "point", "census": "Round Top", "within": 32 },
+    { "name": "Redwood Peak", "kind": "point", "census": "Redwood Peak", "within": 32 },
+    {
+      "name": "Lake Merritt",
+      "kind": "water",
+      "census": "Lk Merritt",
+      "near": [-122.2562, 37.8046],
+      "lines": ["Lake", "Merritt"],
+      "within": 16
+    },
+    {
+      "name": "Aquatic Park",
+      "kind": "area",
+      "census": "Berkeley Aquatic Park",
+      "near": [-122.2987, 37.8565],
+      "within": 12
+    },
+    {
+      "name": "Lake Temescal",
+      "kind": "area",
+      "census": "Temescal Regional Rec Area",
+      "near": [-122.2299, 37.8461],
+      "within": 12
+    },
+    { "name": "Laney College", "kind": "area", "census": "Laney Colg", "near": [-122.2612, 37.794], "within": 8 },
+    { "name": "Mosswood Park", "kind": "area", "census": "Mosswood Park", "near": [-122.2613, 37.824], "within": 6 },
+    { "name": "San Pablo Park", "kind": "area", "census": "San Pablo Park", "near": [-122.284, 37.8555], "within": 6 },
+    { "name": "DeFremery Park", "kind": "area", "census": "De Fremery Park", "near": [-122.287, 37.8122], "within": 6 },
+    { "name": "Piedmont Park", "kind": "area", "census": "Piedmont Park", "near": [-122.2316, 37.8233], "within": 6 },
+    {
+      "name": "Washington Park",
+      "kind": "area",
+      "census": "Washington Park",
+      "near": [-122.2732, 37.7693],
+      "within": 6
+    },
+    { "name": "Nicholl Park", "kind": "area", "census": "Nicholl Park", "near": [-122.3402, 37.9334], "within": 6 },
+    {
+      "name": "Oyster Bay Shoreline",
+      "kind": "area",
+      "census": "Oyster Bay Regional Shoreline",
+      "near": [-122.1974, 37.7083],
+      "within": 16
+    },
+    {
+      "name": "Hayward Shoreline",
+      "kind": "area",
+      "census": "Hayward Regional Shoreline",
+      "near": [-122.1591, 37.6608],
+      "within": 24
+    },
+    {
+      "name": "Cesar Chavez Park",
+      "kind": "area",
+      "padus": "Cesar Chavez Park",
+      "near": [-122.3196, 37.8725],
+      "within": 12,
+      "lines": ["Cesar Chavez", "Park"]
+    },
+    {
+      "name": "Emeryville Marina",
+      "kind": "area",
+      "padus": "Marina Park",
+      "near": [-122.3144, 37.8401],
+      "within": 12,
+      "lines": ["Emeryville", "Marina"],
+      "note": "The outline is the city's Marina Park, the green end of the peninsula the marina lies beside"
+    },
+    { "name": "Point Isabel", "kind": "area", "padus": "Point Isabel", "near": [-122.3226, 37.9021], "within": 12 },
+    {
+      "name": "Middle Harbor Shoreline Park",
+      "kind": "area",
+      "padus": "Middle Harbor Shoreline Park",
+      "near": [-122.3233, 37.8043],
+      "within": 8,
+      "lines": ["Middle Harbor", "Shoreline Park"]
+    },
+    {
+      "name": "Crown Beach",
+      "kind": "area",
+      "padus": "Crown Memorial Regional Shoreline",
+      "near": [-122.2778, 37.7668],
+      "within": 12
+    },
+    {
+      "name": "Miller Knox Shoreline",
+      "kind": "area",
+      "padus": "Miller Knox Regional Shoreline",
+      "near": [-122.3798, 37.916],
+      "within": 12
+    },
+    {
+      "name": "MLK Shoreline",
+      "kind": "area",
+      "padus": "MLK Regional Shoreline",
+      "near": [-122.2197, 37.753],
+      "within": 16
+    },
+    { "name": "Ohlone Park", "kind": "area", "padus": "Ohlone Park", "near": [-122.2791, 37.8727], "within": 6 },
+    {
+      "name": "Wildcat Canyon",
+      "kind": "area",
+      "padus": "Wildcat Canyon Regional Park",
+      "near": [-122.2931, 37.934],
+      "within": 48
+    },
+    {
+      "name": "Anthony Chabot Park",
+      "kind": "area",
+      "padus": "Anthony Chabot Regional Park",
+      "near": [-122.1194, 37.7593],
+      "within": 100
+    },
+    { "name": "Albany Hill", "kind": "area", "padus": "Albany Hill Park", "by": "Albany, City of", "within": 18 },
+    { "name": "Memorial Park", "kind": "area", "padus": "Albany Memorial Park", "by": "Albany, City of", "within": 5 },
+    { "name": "Ocean View Park", "kind": "area", "padus": "Ocean View Park", "by": "Albany, City of", "within": 5 },
+    { "name": "Codornices Park", "kind": "area", "padus": "Codornices Park", "by": "Berkeley, City of", "within": 5 },
+    { "name": "Rose Garden", "kind": "area", "padus": "Berkeley Rose Garden", "by": "Berkeley, City of", "within": 5 },
+    { "name": "Live Oak Park", "kind": "area", "padus": "Live Oak Park", "by": "Berkeley, City of", "within": 5 },
+    { "name": "Indian Rock", "kind": "area", "padus": "Indian Rock Park", "by": "Berkeley, City of", "within": 5 },
+    { "name": "John Hinkel Park", "kind": "area", "padus": "John Hinkel Park", "by": "Berkeley, City of", "within": 5 },
+    {
+      "name": "Glendale-La Loma Park",
+      "kind": "area",
+      "padus": "Glendale-La Loma Park",
+      "by": "Berkeley, City of",
+      "within": 5
+    },
+    { "name": "Cedar-Rose Park", "kind": "area", "padus": "Cedar-Rose Park", "by": "Berkeley, City of", "within": 5 },
+    {
+      "name": "James Kenney Park",
+      "kind": "area",
+      "padus": "James Kenney Park",
+      "by": "Berkeley, City of",
+      "within": 5
+    },
+    {
+      "name": "Strawberry Creek Park",
+      "kind": "area",
+      "padus": "Strawberry Creek Park",
+      "by": "Berkeley, City of",
+      "within": 5
+    },
+    {
+      "name": "Civic Center Park",
+      "kind": "area",
+      "padus": "Martin Luther King Jr. Civic Center Park",
+      "by": "Berkeley, City of",
+      "within": 5
+    },
+    { "name": "Willard Park", "kind": "area", "padus": "Willard Park", "by": "Berkeley, City of", "within": 5 },
+    { "name": "Grove Park", "kind": "area", "padus": "Grove Park", "by": "Berkeley, City of", "within": 5 },
+    { "name": "Shorebird Park", "kind": "area", "padus": "Shorebird Park", "by": "Berkeley, City of", "within": 5 },
+    {
+      "name": "Hillside Natural Area",
+      "kind": "area",
+      "padus": "Hillside Natural Area",
+      "by": "El Cerrito, City of",
+      "within": 12
+    },
+    {
+      "name": "Cerrito Vista Park",
+      "kind": "area",
+      "padus": "Cerrito Vista Park",
+      "by": "El Cerrito, City of",
+      "within": 5
+    },
+    {
+      "name": "Canyon Trail Park",
+      "kind": "area",
+      "padus": "Canyon Trail Park",
+      "by": "El Cerrito, City of",
+      "within": 5
+    },
+    { "name": "Dimond Park", "kind": "area", "padus": "Dimond Canyon Park", "by": "Oakland, City of", "within": 8 },
+    {
+      "name": "Shepherd Canyon Park",
+      "kind": "area",
+      "padus": "Shepherd Canyon Park",
+      "by": "Oakland, City of",
+      "within": 6
+    },
+    {
+      "name": "Morcom Rose Garden",
+      "kind": "area",
+      "padus": "Morcom Rose Garden",
+      "by": "Oakland, City of",
+      "within": 5
+    },
+    { "name": "San Antonio Park", "kind": "area", "padus": "San Antonio Park", "by": "Oakland, City of", "within": 5 },
+    { "name": "Montclair Park", "kind": "area", "padus": "Montclair Park", "by": "Oakland, City of", "within": 5 },
+    {
+      "name": "Bushrod Park",
+      "kind": "area",
+      "padus": "Bushrod Recreation Center",
+      "by": "Oakland, City of",
+      "within": 5
+    },
+    { "name": "Raimondi Park", "kind": "area", "padus": "Raimondi Park", "by": "Oakland, City of", "within": 5 },
+    { "name": "Lowell Park", "kind": "area", "padus": "Lowell Park", "by": "Oakland, City of", "within": 5 },
+    { "name": "Snow Park", "kind": "area", "padus": "Snow Park", "by": "Oakland, City of", "within": 5 },
+    {
+      "name": "Arroyo Viejo Park",
+      "kind": "area",
+      "padus": "Arroyo Viejo Park",
+      "by": "Oakland, City of",
+      "within": 5
+    },
+    { "name": "Union Point Park", "kind": "area", "padus": "Union Point Park", "by": "Oakland, City of", "within": 5 },
+    { "name": "Estuary Park", "kind": "area", "padus": "Estuary Park", "by": "Oakland, City of", "within": 5 },
+    { "name": "Dracena Park", "kind": "area", "padus": "Dracena Park", "by": "Piedmont, City of", "within": 5 },
+    { "name": "Shoreline Park", "kind": "area", "padus": "Shoreline Park", "by": "Alameda, City of", "within": 8 },
+    {
+      "name": "Jean Sweeney Park",
+      "kind": "area",
+      "padus": "Jean Sweeney Park",
+      "by": "Alameda, City of",
+      "within": 5
+    },
+    { "name": "Lincoln Park", "kind": "area", "padus": "Lincoln Park", "by": "Alameda, City of", "within": 5 },
+    { "name": "Krusi Park", "kind": "area", "padus": "Krusi Park", "by": "Alameda, City of", "within": 5 },
+    {
+      "name": "Booker T. Anderson Park",
+      "kind": "area",
+      "padus": "Booker T. Anderson Jr. Park",
+      "by": "Richmond, City of",
+      "within": 5
+    },
+    {
+      "name": "MLK Park",
+      "kind": "area",
+      "padus": "Martin Luther King Jr. Park",
+      "by": "Richmond, City of",
+      "within": 5
+    },
+    { "name": "Marina Park", "kind": "area", "padus": "Marina Park", "by": "San Leandro, City of", "within": 6 },
+    {
+      "name": "Hayward Memorial Park",
+      "kind": "area",
+      "padus": "Hayward Memorial Park",
+      "by": "Hayward Area Recreation and Park District",
+      "within": 6
+    },
+    {
+      "name": "Kennedy Park",
+      "kind": "area",
+      "padus": "Kennedy Park",
+      "by": "Hayward Area Recreation and Park District",
+      "within": 5
+    },
+    {
+      "name": "Berkeley Marina",
+      "kind": "point",
+      "where": ["University Ave", "Marina Blvd"],
+      "near": [-122.3112, 37.8652],
+      "within": 18
+    },
+    {
+      "name": "Ohlone Greenway",
+      "kind": "line",
+      "as": "park",
+      "within": 12,
+      "source": "census-roads",
+      "runs": [
+        { "path": "Ohlone Greenway", "box": [-122.4, 37.652, -122.062, 37.957] },
+        { "rail": "Bay Area Rapid Transit RR", "box": [-122.3, 37.8814, -122.285, 37.9] }
+      ],
+      "note": "From Gilman Street in Berkeley into El Cerrito, as far as the Census's path goes. In El Cerrito it is the Census's own path of that name. In Berkeley and Albany, where the Census has no path, it is the BART track the greenway lies under, from census-rails"
+    }
   ]
 }

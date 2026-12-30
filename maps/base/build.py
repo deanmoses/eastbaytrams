@@ -8,16 +8,19 @@ lines. To check them by eye, look at /dev/base-map on the site's dev server.
 The streets are the US Census Bureau's TIGER/Line roads of Alameda and Contra Costa counties and of
 the two counties whose shore the frame takes in. The Census classes freeways and state highways but
 not the other main streets, so base.json lists those by name, by hand. The landmarks are the
-Census's own landmark files, picked by name in base.json, and two places worked out from the streets.
+Census's own landmark files, picked by name in base.json, and places worked out from its streets, paths,
+rails and water. A few parks the Census lacks come from the US Geological Survey's inventory of protected areas.
 CLAUDE.md says how each step works and how far to trust it.
 
 Standard library only. Downloads are kept in .cache/, which git ignores. TIGER/Line files are a work
-of the US government and are in the public domain.
+of the US government and are in the public domain, and the Survey releases its inventory as public domain.
 """
 
+import hashlib
 import json
 import math
 import struct
+import urllib.parse
 import urllib.request
 import zipfile
 from collections import defaultdict
@@ -33,6 +36,9 @@ STATE = "06"  # California, whose landmarks the Census files as one layer
 # Alameda, Contra Costa, and the two across the bay that the frame's west edge takes in: San Francisco and San Mateo.
 COUNTIES = ["06001", "06013", "06075", "06081"]
 
+# The fee lands of the US Geological Survey's Protected Areas Database of the United States, version 4.1.
+PADUS = "https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query"
+
 # What is written by hand: the two frames, which streets are major and which landmarks are kept.
 SPEC = json.loads((HERE / "base.json").read_text())
 # West, south, east, north. The frame of the network map: nothing outside it is kept.
@@ -42,6 +48,8 @@ CLOSE = tuple(SPEC["close"])
 
 # The Census's kinds of road that are kept: primary roads, secondary roads, and local streets.
 PRIMARY, SECONDARY, LOCAL = "S1100", "S1200", "S1400"
+# Its walkways and bike paths are no streets of the base map, but a landmark may be drawn along one.
+PATHS = ("S1710", "S1820")
 CLASSES = ["freeway", "major", "minor"]
 # A line is thinned until no point is more than this many metres off it.
 THIN = 10
@@ -107,6 +115,39 @@ def layer(kind, area, name):
             path.write_bytes(response.read())
     with zipfile.ZipFile(path) as z:
         return list(zip(read_dbf(z.read(f"{stem}.dbf")), read_shp(z.read(f"{stem}.shp"))))
+
+
+def protected(names):
+    """The protected areas in the frame that the Survey files under each of some names: (manager, outer ring)."""
+    query = {
+        "where": "Unit_Nm IN ({})".format(",".join("'{}'".format(n.replace("'", "''")) for n in sorted(names))),
+        "geometry": ",".join(str(v) for v in FRAME),
+        "geometryType": "esriGeometryEnvelope",
+        "inSR": "4326",
+        "spatialRel": "esriSpatialRelIntersects",
+        "outFields": "Unit_Nm,Loc_Mang",
+        "outSR": "4326",
+        "f": "geojson",
+    }
+    url = PADUS + "?" + urllib.parse.urlencode(query)
+    path = CACHE / f"padus_{hashlib.sha256(url.encode()).hexdigest()[:16]}.json"
+    if not path.exists():
+        CACHE.mkdir(exist_ok=True)
+        print("fetching", url)
+        request = urllib.request.Request(url, headers={"User-Agent": "base-map-build"})
+        with urllib.request.urlopen(request) as response:
+            path.write_bytes(response.read())
+    found = json.loads(path.read_text())
+    if "features" not in found or found.get("exceededTransferLimit"):
+        path.unlink()
+        raise SystemExit(f"the Survey's server did not answer in full: {str(found)[:200]}")
+    rings = defaultdict(list)
+    for feature in found["features"]:
+        shape = feature["geometry"]
+        polygons = shape["coordinates"] if shape["type"] == "MultiPolygon" else [shape["coordinates"]]
+        who = feature["properties"]["Loc_Mang"]
+        rings[feature["properties"]["Unit_Nm"]] += [(who, [tuple(p) for p in polygon[0]]) for polygon in polygons]
+    return rings
 
 
 # ---------------------------------------------------------------- geometry
@@ -282,10 +323,15 @@ def tidy(name):
 
 
 def census_roads():
-    """The roads worth keeping, each (kind, route type, name, points), with those drawn first that name a line best."""
-    roads, seen = [], set()
+    """The roads worth keeping, each (kind, route type, name, points), with those drawn first that name a line best.
+
+    With them, the named paths, each (name, points), for the landmarks.
+    """
+    roads, paths, seen = [], [], set()
     for county in COUNTIES:
         for row, parts in layer("ROADS", county, "roads"):
+            if row["MTFCC"] in PATHS and row["FULLNAME"]:
+                paths += [(row["FULLNAME"], part) for part in parts if len(part) >= 2 and touches(part, FRAME)]
             if row["MTFCC"] not in (PRIMARY, SECONDARY, LOCAL) or not row["FULLNAME"]:
                 continue
             # A carpool lane is drawn as a road of its own beside the freeway's.
@@ -304,7 +350,7 @@ def census_roads():
             rank = 0 if route == "M" else 1
         return kind, rank, name, points
 
-    return sorted(roads, key=order)
+    return sorted(roads, key=order), paths
 
 
 def streets(roads, spec):
@@ -371,20 +417,44 @@ def streets(roads, spec):
 # ---------------------------------------------------------------- landmarks
 
 
-def landmarks(roads, spec):
+def landmarks(roads, paths, spec):
     areas = [(row, parts) for row, parts in layer("AREALM", STATE, "arealm") if parts and touches(parts[0], FRAME)]
     points = [(row, parts) for row, parts in layer("POINTLM", STATE, "pointlm") if parts and within(parts[0][0], FRAME)]
+    waters, rails = None, None  # read only if a landmark asks for them
+    parks = protected({want["padus"] for want in spec["landmarks"] if "padus" in want})
     out = []
     for want in spec["landmarks"]:
-        made = {"name": want["name"], "kind": want["kind"]}
+        made = {"name": want["name"], "kind": want["kind"], "within": want["within"]}
         if want["kind"] == "area":
-            # The Census files a campus or a park as several pieces under one name: take the piece at the place given.
-            rings = [max(parts, key=area) for row, parts in areas if row["FULLNAME"] == want["census"]]
+            # A campus or a park is filed as several pieces under one name, and a name can be several parks: take the
+            # piece at the place given.
+            if "by" in want:
+                # A city's park of a common name: the largest piece of those its manager has under the name.
+                rings = [ring for who, ring in parks[want["padus"]] if who == want["by"]]
+                rings = [max(rings, key=area)] if rings else []
+            elif "padus" in want:
+                rings = [ring for _, ring in parks[want["padus"]] if holds(ring, want["near"])]
+            else:
+                rings = [max(parts, key=area) for row, parts in areas if row["FULLNAME"] == want["census"]]
+                rings = [r for r in rings if holds(r, want["near"])]
+            if len(rings) != 1:
+                raise SystemExit(f"{want['name']}: {len(rings)} areas of that name hold the place given")
+            made["ring"] = rounded(thin(rings[0]))
+            made["source"] = "usgs-padus" if "padus" in want else "census-arealm"
+        elif want["kind"] == "water":
+            # A name only, set on the water the maps draw from their own files: the middle of the Census's outline.
+            if waters is None:
+                waters = [(row, parts) for c in COUNTIES for row, parts in layer("AREAWATER", c, "areawater") if parts]
+            rings = [max(parts, key=area) for row, parts in waters if row["FULLNAME"] == want["census"]]
             rings = [r for r in rings if holds(r, want["near"])]
             if len(rings) != 1:
-                raise SystemExit(f"{want['name']}: {len(rings)} Census areas of that name hold the place given")
-            made["ring"] = rounded(thin(rings[0]))
-            made["source"] = "census-arealm"
+                raise SystemExit(f"{want['name']}: {len(rings)} Census waters of that name hold the place given")
+            xs, ys = [p[0] for p in rings[0]], [p[1] for p in rings[0]]
+            middle = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+            if not holds(rings[0], middle):
+                raise SystemExit(f"{want['name']}: the middle of its outline is not on the water")
+            made["at"] = rounded([middle])[0]
+            made["source"] = "census-areawater"
         elif "census" in want:
             at = [parts[0][0] for row, parts in points if row["FULLNAME"] == want["census"]]
             if len(at) != 1:
@@ -402,13 +472,29 @@ def landmarks(roads, spec):
             made["at"] = rounded([meet])[0]
             made["source"] = "census-roads"
         else:
-            # A stretch of one road: its longest run inside a box. A freeway is two roadways, so this is one of them.
-            runs = [c for _, _, name, pts in roads if name == want["road"] for c in clipped(pts, want["box"])]
-            if not runs:
-                raise SystemExit(f"{want['name']}: no road named {want['road']} in its box")
+            # Stretches of a road, a path or a railway, each cut to a box: the longest line they join into. A freeway
+            # is two roadways, so this is one of them.
+            runs = []
+            for run in want["runs"]:
+                if "road" in run:
+                    lines = [pts for _, _, name, pts in roads if name == run["road"]]
+                elif "path" in run:
+                    lines = [pts for name, pts in paths if name == run["path"]]
+                else:
+                    if rails is None:
+                        rails = [
+                            (row["FULLNAME"], part) for row, parts in layer("RAILS", "us", "rails") for part in parts
+                        ]
+                    lines = [pts for name, pts in rails if name == run["rail"] and touches(pts, FRAME)]
+                cut = [c for pts in lines for c in clipped(pts, run["box"])]
+                if not cut:
+                    raise SystemExit(
+                        f"{want['name']}: nothing named {run.get('road') or run.get('path') or run['rail']}"
+                    )
+                runs += cut
             made["points"] = rounded(thin(max(joined(runs), key=length)))
-            made["source"] = "census-roads"
-        for extra in ("label", "place", "lines"):  # how a map might letter the name: where, and broken where
+            made["source"] = want.get("source", "census-roads")
+        for extra in ("label", "place", "lines", "as"):  # how a map might letter the name, and draw a line
             if extra in want:
                 made[extra] = want[extra]
         if "note" in want:
@@ -448,9 +534,9 @@ def report(found):
 def main():
     spec = SPEC
     DATA.mkdir(exist_ok=True)
-    roads = census_roads()
+    roads, paths = census_roads()
     found, short = streets(roads, spec)
-    marks = landmarks(roads, spec)
+    marks = landmarks(roads, paths, spec)
     (DATA / "streets.json").write_text(lines_of_json(found))
     (DATA / "landmarks.json").write_text(lines_of_json(marks))
     print(f"{len(found)} lines, {len(marks)} landmarks, {short} minor streets under {SHORTEST_MINOR} m left out")

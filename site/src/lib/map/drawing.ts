@@ -181,6 +181,8 @@ export interface PlaceName {
     anchor: 'middle' | 'start' | 'end';
     /** How far the first line's baseline is below `at`, in px. */
     down: number;
+    /** The name lies on water. */
+    water?: true;
 }
 
 // The size of a landmark's name, and the gap between its lines, in px.
@@ -188,6 +190,16 @@ export const PLACE_SIZE = 17;
 export const PLACE_LEAD = 18;
 // A letter of Northbrae is about this share of its size wide, before any space between letters.
 export const LETTER_WIDE = 0.62;
+
+/** A name broken over two lines at the space nearest its middle, or whole where it has no space. */
+function halved(name: string): string[] {
+    const spaces = [...name.matchAll(/ /gv)].map((match) => match.index);
+    if (spaces.length === 0) return [name];
+    const at = spaces.reduce((best, index) =>
+        Math.abs(index - name.length / 2) < Math.abs(best - name.length / 2) ? index : best,
+    );
+    return [name.slice(0, at), name.slice(at + 1)];
+}
 
 /** A point landmark's name broken over two lines, as it is set above or below its point. */
 function broken(landmark: Landmark): string[] {
@@ -206,20 +218,38 @@ function placeNames(landmark: Landmark, view: View): PlaceName[] {
         const xs = pixels.map(([x]) => x);
         const ys = pixels.map(([, y]) => y);
         const middle: Pixel = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
-        const lines = landmark.lines ?? [name];
-        return [
-            {
-                name,
-                lines,
-                at: landmark.label ? view.xy(landmark.label) : middle,
-                anchor: 'middle',
-                down: PLACE_SIZE / 3 - (PLACE_LEAD * (lines.length - 1)) / 2,
-            },
-        ];
+        const at = landmark.label ? view.xy(landmark.label) : middle;
+        const centred = (lines: string[]): PlaceName => ({
+            name,
+            lines,
+            at,
+            anchor: 'middle',
+            down: PLACE_SIZE / 3 - (PLACE_LEAD * (lines.length - 1)) / 2,
+        });
+        if (landmark.lines) return [centred(landmark.lines)];
+        // On one line, or failing that on two, which fits between the lines of a street grid; then under the area
+        // or over it, for a small park that a line runs beside.
+        const stacked = halved(name);
+        const under: PlaceName = { ...centred(stacked), at: [middle[0], Math.max(...ys)], down: PLACE_SIZE + 2 };
+        const over: PlaceName = {
+            ...under,
+            at: [middle[0], Math.min(...ys)],
+            down: -6 - PLACE_LEAD * (stacked.length - 1),
+        };
+        return [centred([name]), centred(stacked), under, over];
     }
     if (landmark.kind === 'line') {
-        const half = landmark.points[Math.floor(landmark.points.length / 2)] ?? [0, 0];
-        return [{ name, lines: [name], at: view.xy(half), anchor: 'middle', down: -9 }];
+        // At the middle of the line, or failing that part of the way along it: a long line is seldom all in view.
+        const pixels = landmark.points.map((point) => view.xy(point));
+        return LINE_SHARES.flatMap((share): PlaceName[] => {
+            const at = alongLine(pixels, share);
+            return at ? [{ name, lines: [name], at, anchor: 'middle', down: -9 }] : [];
+        });
+    }
+    if (landmark.kind === 'water') {
+        const lines = landmark.lines ?? [name];
+        const down = PLACE_SIZE / 3 - (PLACE_LEAD * (lines.length - 1)) / 2;
+        return [{ name, lines, at: view.xy(landmark.at), anchor: 'middle', down, water: true }];
     }
     const [x, y] = view.xy(landmark.at);
     const stacked = broken(landmark);
@@ -228,6 +258,26 @@ function placeNames(landmark: Landmark, view: View): PlaceName[] {
     const right: PlaceName = { name, lines: [name], at: [x + 9, y], anchor: 'start', down: PLACE_SIZE / 3 };
     const left: PlaceName = { ...right, at: [x - 9, y], anchor: 'end' };
     return landmark.place === 'below' ? [below, right, left, above] : [right, left, below, above];
+}
+
+// Where along a line its name is tried: the middle first, then every sixteenth of the way, nearest the middle first.
+const LINE_SHARES = [8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15].map((part) => part / 16);
+
+/** The spot a share of the way along a line on the drawing. */
+function alongLine(pixels: Pixel[], share: number): Pixel | undefined {
+    const pieces = [...stretches(pixels)].map(([from, to]) => ({
+        from,
+        to,
+        long: Math.hypot(to[0] - from[0], to[1] - from[1]),
+    }));
+    let left = pieces.reduce((sum, piece) => sum + piece.long, 0) * share;
+    for (const { from, to, long } of pieces) {
+        if (left <= long && long > 0) {
+            return [from[0] + ((to[0] - from[0]) * left) / long, from[1] + ((to[1] - from[1]) * left) / long];
+        }
+        left -= long;
+    }
+    return pixels.at(-1);
 }
 
 /**
@@ -313,6 +363,7 @@ export function baseDrawing(
     streets: { class: Street['class']; d: string }[];
     areas: string;
     spans: string;
+    greens: string;
     dots: Pixel[];
     names: PlaceName[];
 } {
@@ -331,7 +382,7 @@ export function baseDrawing(
     };
     const names: PlaceName[] = [];
     const spots: Pixel[] = [];
-    for (const landmark of base.unnamed === true ? [] : base.landmarks) {
+    for (const landmark of base.landmarks) {
         // A name whose place is off the drawing, as a park's that the frame shows a corner of, is left out.
         const name = placeNames(landmark, view)
             .filter((place) => onDrawing(place.at))
@@ -354,7 +405,14 @@ export function baseDrawing(
             .flatMap((landmark) => (landmark.kind === 'area' ? [`${pathData(landmark.ring, view.xy)}Z`] : []))
             .join(''),
         spans: base.landmarks
-            .flatMap((landmark) => (landmark.kind === 'line' ? [pathData(landmark.points, view.xy)] : []))
+            .flatMap((landmark) =>
+                landmark.kind === 'line' && landmark.as !== 'park' ? [pathData(landmark.points, view.xy)] : [],
+            )
+            .join(''),
+        greens: base.landmarks
+            .flatMap((landmark) =>
+                landmark.kind === 'line' && landmark.as === 'park' ? [pathData(landmark.points, view.xy)] : [],
+            )
             .join(''),
         dots: spots,
         names,

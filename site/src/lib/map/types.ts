@@ -240,13 +240,16 @@ export interface Street {
 }
 
 /**
- * A place a local knows at a glance, from maps/base/data/landmarks.json. `lines` is its name broken over two lines,
- * `label` where an area's name goes when its middle reads badly, and `place` says a point's name goes below it.
+ * A place a local knows at a glance, from maps/base/data/landmarks.json. `within` is its level: a map that a reader
+ * moves draws and names it where a px shows fewer metres than this. `lines` is its name broken over two lines,
+ * `label` where an area's name goes when its middle reads badly, and `place` says a point's name goes below it. A line drawn
+ * `as` a `park` is a strip of green, where another is a bridge. A `water` is a name alone, set on water the map draws from its own files.
  */
-export type Landmark = { name: string; source: string; note?: string; lines?: string[] } & (
+export type Landmark = { name: string; within: number; source: string; note?: string; lines?: string[] } & (
     | { kind: 'area'; ring: Point[]; label?: Point }
-    | { kind: 'line'; points: Point[] }
+    | { kind: 'line'; points: Point[]; as?: 'park' }
     | { kind: 'point'; at: Point; place?: 'below' }
+    | { kind: 'water'; at: Point }
 );
 
 /** Today's East Bay, drawn faintly under the historic lines so that a reader knows the place. */
@@ -254,8 +257,6 @@ export interface Base {
     /** A street's name is left behind: the drawing has no use for it, and it is nearly half of the file. */
     streets: Pick<Street, 'class' | 'points'>[];
     landmarks: Landmark[];
-    /** The landmarks are drawn without their names and dots: the map is too far out for them. */
-    unnamed?: boolean;
 }
 
 /** All that a page's map is drawn from. `pageMap()` in `src/lib/map/page-map.ts` makes it. */
