@@ -1,5 +1,5 @@
 {
-    "about": "What the map build needs that is no record of the network, written by hand. `places` are spots a track or a leg may name where no cross street marks its end, each as longitude and latitude. `also called` gives the other names the Census files a street under, by the name the records use. `names` is what streets were called while cars ran on them. build.py, fetch.py and data/check_legs.py read it.",
+    "about": "What the map build needs that is no record of the network, written by hand. `places` are spots a track or a leg may name where no cross street marks its end, each as longitude and latitude. `own ground` is where rails left the streets for ground of their own, by a name of today: each piece is its points in order and the `source` they were read from. `also called` gives the other names the Census files a street under, by the name the records use. `names` is what streets were called while cars ran on them. build.py, fetch.py and data/check_legs.py read it.",
     "places": {
         "downtown Oakland": [
             -122.2713,
@@ -48,6 +48,186 @@
         "Chestnut Street's south end": [
             -122.2885,
             37.7997
+        ]
+    },
+    "own ground": {
+        "Gill Tract": [
+            {
+                "points": [
+                    [
+                        -122.300963,
+                        37.887698
+                    ],
+                    [
+                        -122.300308,
+                        37.885705
+                    ],
+                    [
+                        -122.29992,
+                        37.88443
+                    ],
+                    [
+                        -122.29945,
+                        37.8829
+                    ],
+                    [
+                        -122.29924,
+                        37.88242
+                    ],
+                    [
+                        -122.29895,
+                        37.88206
+                    ],
+                    [
+                        -122.298609,
+                        37.88181
+                    ]
+                ],
+                "source": "US Geological Survey, San Francisco, 1:62,500, edition of June 1915. The map draws the track straight on from Jackson Street to the creek and then bending east to 9th Street. It lies about 230 m off today's streets, so the track was placed by its distance from the corners at both ends. Good to about 20 m."
+            }
+        ],
+        "9th Street Greenway": [
+            {
+                "points": [
+                    [
+                        -122.289727,
+                        37.853942
+                    ],
+                    [
+                        -122.28943,
+                        37.85307
+                    ],
+                    [
+                        -122.28901,
+                        37.85174
+                    ],
+                    [
+                        -122.28883,
+                        37.85123
+                    ],
+                    [
+                        -122.28875,
+                        37.8509
+                    ],
+                    [
+                        -122.28879,
+                        37.85065
+                    ],
+                    [
+                        -122.28888,
+                        37.85041
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the track is read off the map by eye, along the street that then lay beside it from Ashby Avenue to Folger Avenue. Good to about 15 m."
+            }
+        ],
+        "Emeryville Greenway": [
+            {
+                "points": [
+                    [
+                        -122.28888,
+                        37.85041
+                    ],
+                    [
+                        -122.28886,
+                        37.8502
+                    ],
+                    [
+                        -122.28893,
+                        37.84985
+                    ],
+                    [
+                        -122.28919,
+                        37.84835
+                    ],
+                    [
+                        -122.28937,
+                        37.84737
+                    ],
+                    [
+                        -122.28947,
+                        37.84664
+                    ],
+                    [
+                        -122.28944,
+                        37.846038
+                    ]
+                ],
+                "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the track is read off the map by eye. Good to about 15 m."
+            },
+            {
+                "points": [
+                    [
+                        -122.288484,
+                        37.843049
+                    ],
+                    [
+                        -122.28844,
+                        37.8429
+                    ],
+                    [
+                        -122.28832,
+                        37.84246
+                    ],
+                    [
+                        -122.288284,
+                        37.842313
+                    ],
+                    [
+                        -122.288312,
+                        37.842157
+                    ],
+                    [
+                        -122.28835,
+                        37.841955
+                    ],
+                    [
+                        -122.288403,
+                        37.841753
+                    ],
+                    [
+                        -122.288473,
+                        37.841548
+                    ],
+                    [
+                        -122.288607,
+                        37.841146
+                    ],
+                    [
+                        -122.289011,
+                        37.839942
+                    ],
+                    [
+                        -122.289147,
+                        37.839541
+                    ],
+                    [
+                        -122.289204,
+                        37.839475
+                    ],
+                    [
+                        -122.28929,
+                        37.839219
+                    ],
+                    [
+                        -122.28935,
+                        37.839042
+                    ],
+                    [
+                        -122.289488,
+                        37.838615
+                    ],
+                    [
+                        -122.28954,
+                        37.838448
+                    ],
+                    [
+                        -122.289575,
+                        37.83804
+                    ]
+                ],
+                "source": "US Census Bureau, TIGER/Line 2008, Alameda County: the path from Doyle Street to Powell Street and the railroad from there to Stanford Avenue. The last block, to 61st Street, is taken along Doyle Street, beside which the track lay."
+            }
         ]
     },
     "also called": {

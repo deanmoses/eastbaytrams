@@ -2,11 +2,16 @@
     "id": "sp-9th-st",
     "name": "9th Street",
     "street": "9th St",
-    "from": "Harrison St",
-    "to": "Folger Ave",
+    "from": "Gill Tract",
+    "to": "9th Street Greenway",
     "basis": {
-        "claims": ["bridge-report-1927/9th-st-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies."
+        "claims": [
+            "wikipedia/ninth-street-line-streets",
+            "albany-scanner-2026/red-trains-turned-south-at-jackson-street",
+            "east-bay-hills-project/ninth-street-right-of-way-ended-at-heinz",
+            "bridge-report-1927/9th-st-unnamed"
+        ],
+        "reasoning": "The street's own rails lay from Harrison Street to Heinz Avenue. Beyond both the track was on its own ground."
     },
     "owners": [
         {
@@ -43,22 +48,6 @@
                         "reasoning": "The last runs were that evening. The company's magazine gives 26 July."
                     }
                 }
-            }
-        }
-    ],
-    "goes on": [
-        {
-            "at": "Harrison St",
-            "where": "Round through Albany, west of San Pablo Avenue, to Solano Avenue, by a street that was not made out.",
-            "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-            }
-        },
-        {
-            "at": "Folger Ave",
-            "where": "Across to the main line at Shellmound.",
-            "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }
         }
     ]

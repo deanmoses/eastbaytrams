@@ -84,7 +84,7 @@ test('Berkeley comes out as the files have it', () => {
     assert.ok(berkeley.trains.some((train) => train.slug === 'key-route-berkeley'));
     assert.deepEqual(
         berkeley.neighbors.map((other) => other.name),
-        ['Albany', 'Oakland'],
+        ['Albany', 'Emeryville', 'Oakland'],
     );
     const grove = berkeley.streets.find((street) => street.name === 'Martin Luther King Jr Way');
     assert.equal(

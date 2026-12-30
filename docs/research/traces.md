@@ -187,7 +187,7 @@ Nothing left to see was found.
         - "Station stops for what became known as the "Big Red Cars" or "Red Trains" existed along Solano Avenue at Contra Costa, Colusa ("Thousand Oaks"), Peralta, Ramona, Evelyn and San Pablo avenues ("Albany")."
         - "In Albany, the Red Trains turned south from Solano Avenue at Jackson Street and ran along Ninth Street (where Harrison Street was another nearby station stop) into Emeryville."
         - Of Key Route Boulevard, above: "For financial reasons, the company never carried out its plan, but the name "Key Route" lived on through the renaming of Ashbury Avenue in Albany."
-- **Not found:** anything left of the trams on San Pablo Avenue, of the Shipyard Railway across what is now University Village, or of the turn at Jackson Street, which nobody has looked at on a map. The city's history page has no word of trains.
+- **Not found:** anything left of the trams on San Pablo Avenue, of the Shipyard Railway across what is now University Village, or of the turn at Jackson Street. The East Bay Hills Project has the tracks cut that corner on a curve of their own between Madison and Jackson streets; nobody has looked for what is there now. The city's history page has no word of trains.
 - **Photographs, today:** [20220601 Solano avenue, Albany, CA.jpg](https://commons.wikimedia.org/wiki/File:20220601_Solano_avenue,_Albany,_CA.jpg), 1 June 2022, CC BY-SA 4.0, credit Tbo47. It shows the street's width.
 - **Photographs, old:** the Scanner's view of a red train at San Pablo Avenue is a family's, by courtesy: not free.
 

@@ -1,0 +1,16 @@
+{
+    "id": "usgs-san-francisco-1915",
+    "type": "map",
+    "primary": true,
+    "title": "San Francisco, 1:62,500, topographic map",
+    "creator": "US Geological Survey",
+    "issued": "1915-06",
+    "temporal": "1914",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco_298898_1915_62500_geo.tif",
+    "rights": {
+        "reason": "US government work",
+        "evidence": "The sheet was made and published by the US Geological Survey.",
+        "checked": "2026-12-29"
+    },
+    "reliability": "Its imprint has the streets, buildings and railways revised in 1914. It draws railways and does not say whose. Laid on today's streets by its printed grid, it lies about 230 m off in Albany."
+}

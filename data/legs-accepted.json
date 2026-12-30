@@ -36,11 +36,6 @@
     },
     {
         "fault": "apart",
-        "streets": ["9th St", "Folger Ave"],
-        "reason": "Today's 9th Street ends at the city limit 86 m short of Folger Avenue. The Southern Pacific's line went on there, on its own ground: the old data's note has it cut across to Shellmound south of Folger Avenue."
-    },
-    {
-        "fault": "apart",
         "streets": ["California St", "Stanford Ave"],
         "reason": "California Street ends 133 m short of Stanford Avenue. The Southern Pacific's line crossed the gap, and the map build joins the two across it."
     },

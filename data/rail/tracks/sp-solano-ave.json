@@ -3,10 +3,16 @@
     "name": "Solano Avenue",
     "street": "Solano Ave",
     "from": "Sutter St",
-    "to": "San Pablo Ave",
+    "to": "Jackson St",
     "basis": {
-        "claims": ["bridge-report-1927/solano-ave-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. West of San Pablo Avenue the line ran round to Ninth Street through Albany, by a street that was not made out."
+        "claims": [
+            "wikipedia/ninth-street-line-streets",
+            "wikipedia/shattuck-avenue-line-streets",
+            "albany-scanner-2026/red-train-stops-along-solano-avenue",
+            "albany-scanner-2026/red-trains-turned-south-at-jackson-street",
+            "oakland-tribune/1910-02-27-tracks-on-jackson-and-main",
+            "bridge-report-1927/solano-ave-unnamed"
+        ]
     },
     "owners": [
         {
@@ -19,7 +25,7 @@
     "use": [
         {
             "power": "electric",
-            "between": ["The Alameda", "San Pablo Ave"],
+            "between": ["Colusa Ave", "Jackson St"],
             "when": {
                 "from": {
                     "date": "1912-02-07",
@@ -35,7 +41,7 @@
             }
         },
         {
-            "between": ["The Alameda", "San Pablo Ave"],
+            "between": ["Colusa Ave", "Jackson St"],
             "when": {
                 "to": {
                     "date": "1941-07-25",
@@ -49,19 +55,19 @@
         },
         {
             "power": "electric",
-            "between": ["Sutter St", "The Alameda"],
+            "between": ["Sutter St", "Colusa Ave"],
             "when": {
                 "from": {
                     "date": "1911-12-23",
                     "basis": {
-                        "claims": ["oakland-tribune/1911-12-23-opened"],
-                        "reasoning": "With the new track through the Northbrae tunnel. Before that it was a steam line."
+                        "claims": ["oakland-tribune/1911-12-23-opened", "oakland-tribune/1912-01-04-northern-terminal"],
+                        "reasoning": "With the new track through the Northbrae tunnel. The Shattuck Avenue and Northbrae trains ended at Colusa Avenue."
                     }
                 }
             }
         },
         {
-            "between": ["Sutter St", "The Alameda"],
+            "between": ["Sutter St", "Colusa Ave"],
             "when": {
                 "to": {
                     "date": "1941-07-25",
@@ -71,14 +77,6 @@
                         "reasoning": "The last runs were that evening. The company's magazine gives 26 July."
                     }
                 }
-            }
-        }
-    ],
-    "goes on": [
-        {
-            "at": "San Pablo Ave",
-            "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
             }
         }
     ]

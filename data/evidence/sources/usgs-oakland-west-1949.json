@@ -1,0 +1,16 @@
+{
+    "id": "usgs-oakland-west-1949",
+    "type": "map",
+    "primary": true,
+    "title": "Oakland West, 1:24,000, topographic map",
+    "creator": "US Geological Survey",
+    "issued": "1949",
+    "temporal": "1946",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Oakland%20West_293623_1949_24000_geo.tif",
+    "rights": {
+        "reason": "US government work",
+        "evidence": "The sheet was made and published by the US Geological Survey.",
+        "checked": "2026-12-29"
+    },
+    "reliability": "Drawn from aerial photographs of 1946 and checked in the field in 1947, after the Southern Pacific's passenger trains ended, when freight still used the track. It draws railways and does not name this one."
+}

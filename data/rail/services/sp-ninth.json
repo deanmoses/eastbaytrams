@@ -38,7 +38,7 @@
         "slug": "southern-pacific-ninth-street",
         "title": "Ninth Street",
         "history": [
-            "This was a new line, not a steam line made electric. It ran from Thousand Oaks by Solano Avenue, Jackson Street and Ninth Street.",
+            "This was a new line, not a steam line made electric. It ran from Thousand Oaks by Solano Avenue, Jackson Street and Ninth Street, and on through Emeryville. Between Albany and Berkeley, and for much of the way through Emeryville, the tracks were on ground of their own. The Emeryville Greenway follows them today.",
             "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco.",
             "The Western Railroader announced the last runs for the evening of July 25, 1941, and its history of 1956 has the last train on that day. The company’s magazine gives July 26. During the Second World War most of the track on Ninth Street was used by the Shipyard Railway."
         ],
@@ -46,6 +46,14 @@
             {
                 "title": "Wikipedia, “East Bay Electric Lines”",
                 "url": "https://en.wikipedia.org/wiki/East_Bay_Electric_Lines"
+            },
+            {
+                "title": "East Bay Hills Project, “The Early Oakland, Alameda and Berkeley Days, 1912-1934”",
+                "url": "https://eastbayhillsproject.org/gallery/the-early-oakland-alameda-and-berkeley-days-1912-1934/"
+            },
+            {
+                "title": "East Bay Hills Project, “Unsustainability, 1920-1933”",
+                "url": "https://eastbayhillsproject.org/gallery/unsustainability-1920-1933-george-russells-flight-and-tracks-through-the-weeds/"
             },
             {
                 "title": "Southern Pacific Bulletin, February 1939",
@@ -72,44 +80,54 @@
                     "legs": [
                         {
                             "track": "sp-solano-ave",
-                            "between": ["The Alameda", "San Pablo Ave"],
-                            "basis": {
-                                "claims": ["bridge-report-1927/solano-ave-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        }
-                    ],
-                    "goes on": [
-                        {
-                            "at": "San Pablo Ave",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-                            }
-                        }
-                    ]
-                },
-                {
-                    "legs": [
-                        {
-                            "track": "sp-9th-st",
-                            "between": ["Harrison St", "Folger Ave"],
-                            "basis": {
-                                "claims": ["bridge-report-1927/9th-st-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        }
-                    ],
-                    "goes on": [
-                        {
-                            "at": "Harrison St",
-                            "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
-                            }
+                            "between": ["Colusa Ave", "Jackson St"]
                         },
                         {
-                            "at": "Folger Ave",
+                            "track": "sp-jackson-st",
+                            "between": ["Solano Ave", "Gill Tract"]
+                        },
+                        {
+                            "track": "sp-gill-tract",
+                            "between": ["Jackson St", "9th St"]
+                        },
+                        {
+                            "track": "sp-9th-st",
+                            "between": ["Gill Tract", "9th Street Greenway"]
+                        },
+                        {
+                            "track": "sp-9th-street-greenway",
+                            "between": ["9th St", "Emeryville Greenway"]
+                        },
+                        {
+                            "track": "sp-emeryville-greenway-north",
+                            "between": ["9th Street Greenway", "Ocean Ave"]
+                        },
+                        {
+                            "track": "sp-doyle-st",
+                            "between": ["Ocean Ave", "61st St"]
+                        },
+                        {
+                            "track": "sp-emeryville-greenway-south",
+                            "between": ["61st St", "Stanford Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "wikipedia/ninth-street-line-streets",
+                            "albany-scanner-2026/red-trains-turned-south-at-jackson-street",
+                            "east-bay-hills-project/ninth-street-line-in-the-gill-tract",
+                            "east-bay-hills-project/greenway-is-the-ninth-street-line",
+                            "east-bay-hills-project/ninth-street-line-on-doyle-street",
+                            "oakland-tribune/1912-01-04-northern-terminal"
+                        ],
+                        "reasoning": "The line began at Thousand Oaks station, at Colusa Avenue, and not at The Alameda, where only the Shattuck Avenue trains ran."
+                    },
+                    "goes on": [
+                        {
+                            "at": "Stanford Ave",
+                            "where": "On to the main line along the shore, and by it to the 16th Street station and the Oakland pier.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["wikipedia/ninth-street-line-streets"]
                             }
                         }
                     ]

@@ -4,10 +4,10 @@
     python3 build.py --check    fail if the file is not what the records make
 
 Reads the records in data/rail/ (the tracks, and the services that rode them), the claims and sources in
-data/evidence/, settings.json (the places, the streets' other names and their old names), and data/streets.json
-and data/towns.json (the base data that fetch.py extracts). Writes data/network.geojson, whose shape
-data/schemas/network-map.schema.json gives, and prints what it could not trace or place.
-Standard library only. The website's map component draws the file.
+data/evidence/, settings.json (the places, the ways off the streets, the streets' other names and their old
+names), and data/streets.json and data/towns.json (the base data that fetch.py extracts). Writes
+data/network.geojson, whose shape data/schemas/network-map.schema.json gives, and prints what it could not
+trace or place. Standard library only. The website's map component draws the file.
 
 How it goes:
 
@@ -333,6 +333,29 @@ def unkinked(points):
         if abs(math.degrees(turn)) < KINK or off > JOG:
             kept.append(here)
     return kept + [points[-1]]
+
+
+def with_own_ground(streets, ways):
+    """The streets, with the ways in settings.json's `own ground` that rails took off the streets.
+
+    Each is one stretch. An end written as the very point of a street's junction is that junction, so the line
+    turns there from one to the other. Any other end is a point of its own.
+    """
+    at = {
+        tuple(points[end]): node for its in streets.values() for a, b, points in its for node, end in ((a, 0), (b, -1))
+    }
+    streets, new = dict(streets), itertools.count(-1, -1)
+    for name, pieces in ways.items():
+        if name in streets:
+            raise SystemExit(f"settings.json: `own ground` has {name!r}, which is a street in data/streets.json")
+        streets[name] = []
+        for piece in pieces:
+            points = piece["points"]
+            for end in (tuple(points[0]), tuple(points[-1])):
+                if end not in at:
+                    at[end] = next(new)
+            streets[name].append([at[tuple(points[0])], at[tuple(points[-1])], points])
+    return streets
 
 
 class Streets:
@@ -1028,8 +1051,9 @@ class Network:
 
 def build():
     """The file's text, how many lines and ends it holds, and what could not be traced or placed."""
-    streets = Streets(json.loads((HERE / "data" / "streets.json").read_text()))
-    network = Network(streets, json.loads((HERE / "settings.json").read_text()))
+    settings = json.loads((HERE / "settings.json").read_text())
+    streets = json.loads((HERE / "data" / "streets.json").read_text())
+    network = Network(Streets(with_own_ground(streets, settings["own ground"])), settings)
     return (*network.text(), network.failed)
 
 

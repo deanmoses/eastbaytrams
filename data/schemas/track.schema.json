@@ -14,7 +14,7 @@
             "minLength": 1
         },
         "street": {
-            "description": "The street the rails lay in, by today's name as the Census spells it: `Telegraph Ave`.",
+            "description": "The street the rails lay in, by today's name as the Census spells it: `Telegraph Ave`. Rails on ground of their own have the name of a way in `own ground` of `maps/network/settings.json` here.",
             "type": "string",
             "minLength": 1
         },

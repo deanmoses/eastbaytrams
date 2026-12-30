@@ -2,11 +2,15 @@
     "id": "sp-stanford-ave",
     "name": "Stanford Avenue",
     "street": "Stanford Ave",
-    "from": "Hollis St",
+    "from": "Peladeau St",
     "to": "Adeline St",
     "basis": {
-        "claims": ["bridge-report-1927/stanford-ave-unnamed"],
-        "reasoning": "The street is the one that fits where the line lies. West of Hollis Street the track joined the main line along the shore."
+        "claims": [
+            "wikipedia/ninth-street-line-streets",
+            "east-bay-hills-project/ninth-street-junction",
+            "bridge-report-1927/stanford-ave-unnamed"
+        ],
+        "reasoning": "The junction with the Ninth Street line was at Peladeau Street."
     },
     "owners": [
         {
@@ -44,9 +48,19 @@
     ],
     "goes on": [
         {
-            "at": "Hollis St",
+            "at": "Peladeau St",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["wikipedia/ninth-street-line-streets"]
+            },
+            "where": "On to the main line along the shore, and by it to the 16th Street station and the Oakland pier."
+        }
+    ],
+    "stretches": [
+        {
+            "between": ["Hollis St", "Adeline St"],
+            "basis": {
+                "claims": ["bridge-report-1927/stanford-ave-unnamed"],
+                "reasoning": "The street is the one that fits where the line lies."
             }
         }
     ]

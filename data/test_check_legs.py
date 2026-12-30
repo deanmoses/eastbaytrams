@@ -6,7 +6,8 @@ cannot quietly stop it seeing a track cut short.
 Standard library only. `scripts/lint.sh` runs it. The town is one long street, `Main St`, with six cross
 streets about 111 m apart, `0th St` to `5th St`; `Side St`, which runs beside it 88 m to the east from
 `1st St` to `3rd St` and never meets it; `Loop Rd`, which leaves it at `0th St` and comes back at `4th St`;
-and `Far St`, in two pieces with a gap of 222 m.
+`Far St`, in two pieces with a gap of 222 m; and `the cut`, a way on its own ground from the north end of
+`Main St` to `6th St`.
 """
 
 import unittest
@@ -40,6 +41,10 @@ def streets():
     block("Far St", (FAR, north(3)), (FAR, north(4)))
     block("0th St", (EAST, north(0)), (FAR, north(0)))
     block("4th St", (EAST, north(4)), (FAR, north(4)))
+    # A right of way on from the end of Main St, bending on its way to 6th St.
+    way = [[WEST, north(5)], [WEST, north(5.5)], [EAST, north(6)]]
+    check_legs.Streets.add_own_ground(blocks, {"the cut": [{"points": way}]})
+    block("6th St", (EAST, north(6)), (FAR, north(6)))
     return check_legs.Streets(blocks, {}, {"the north end": (WEST, north(5.5)), "nowhere": (WEST, north(20))})
 
 
@@ -128,6 +133,12 @@ class LegsTest(unittest.TestCase):
         main = track("main", "Main St", "0th St", "the north end")
         self.assertEqual(self.wrong([main], [service(("main", ("5th St", "0th St")))]), [])
         self.assertOne(self.wrong([track("main", "Main St", "0th St", "nowhere")]), "the place `nowhere` is")
+
+    def test_a_way_on_its_own_ground_meets_streets_at_its_ends(self):
+        tracks = [track("main", "Main St", "0th St", "the cut"), track("cut", "the cut", "Main St", "6th St")]
+        legs = service(("main", ("0th St", "the cut")), ("cut", ("Main St", "6th St")))
+        self.assertEqual(self.wrong(tracks, [legs]), [])
+        self.assertOne(self.wrong([track("cut", "the cut", "Main St", "1st St")]), "`1st St` does not meet `the cut`")
 
     def test_a_fault_said_once(self):
         main = track("main", "Main St", "0th St", "5th St")

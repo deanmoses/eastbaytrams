@@ -25,9 +25,9 @@ Run it from anywhere after changing a track or a service:
 Standard library only. `scripts/lint.sh` runs it. `legs-accepted.json` lists the faults that are
 known and let stand, each with a reason, and the check fails on an entry that no longer matches one.
 
-It reads today's streets, from `maps/addresses/data/`, and the places and second names of streets
-from `maps/network/settings.json`. It cannot show that rails lay where a record says: only that the
-record names a stretch of street that is there.
+It reads today's streets, from `maps/addresses/data/`, and the places, the ways off the streets and the
+second names of streets from `maps/network/settings.json`. It cannot show that rails lay where a record
+says: only that the record names a stretch of street that is there.
 """
 
 import heapq
@@ -35,6 +35,7 @@ import json
 import math
 import sys
 from collections import defaultdict
+from itertools import pairwise
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -108,7 +109,15 @@ class Streets:
                 for block in its:
                     blocks[name].add((file["place"], (block[0], block[1]), (block[2], block[3])))
         settings = read(SETTINGS)
+        cls.add_own_ground(blocks, settings["own ground"])
         return cls(blocks, settings["also called"], settings["places"])
+
+    @staticmethod
+    def add_own_ground(blocks, ways):
+        """Adds the ways that rails took off the streets, each point to the next as a block, in no town."""
+        for name, pieces in ways.items():
+            for piece in pieces:
+                blocks[name].update((None, tuple(a), tuple(b)) for a, b in pairwise(piece["points"]))
 
     def of(self, name, town=None):
         """The blocks of a street, with those the Census files under its other names, in one town or in all."""

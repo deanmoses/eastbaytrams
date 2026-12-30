@@ -1,0 +1,55 @@
+{
+    "id": "sp-jackson-st",
+    "name": "Jackson Street",
+    "street": "Jackson St",
+    "from": "Solano Ave",
+    "to": "Gill Tract",
+    "basis": {
+        "claims": [
+            "wikipedia/ninth-street-line-streets",
+            "albany-scanner-2026/red-trains-turned-south-at-jackson-street",
+            "oakland-tribune/1910-02-27-tracks-on-jackson-and-main",
+            "east-bay-hills-project/ninth-street-line-in-the-gill-tract"
+        ],
+        "reasoning": "Drawn to the corner of Solano Avenue. The trains cut that corner on a curve of their own ground between Madison and Jackson streets, by the East Bay Hills Project."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "claims": ["wikipedia/ninth-street-line-streets"],
+                "reasoning": "The article is on the Southern Pacific's electric lines and has this as one of them."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1912-02-07",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1912-02-07-opened",
+                            "oakland-tribune/1912-02-06-loop-tomorrow",
+                            "oakland-tribune/1912-02-08-albany-loop"
+                        ],
+                        "reasoning": "The newspaper has the service to begin on this day, and celebrated that evening."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1941-07-25",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed-2"],
+                        "against": ["sp-bulletin/1941-07-26-service-discontinued"],
+                        "reasoning": "The last runs were that evening. The company's magazine gives 26 July."
+                    }
+                }
+            }
+        }
+    ]
+}

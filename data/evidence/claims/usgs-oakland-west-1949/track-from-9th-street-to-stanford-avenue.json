@@ -1,0 +1,9 @@
+{
+    "id": "usgs-oakland-west-1949/track-from-9th-street-to-stanford-avenue",
+    "source": "usgs-oakland-west-1949",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Oakland%20West_293623_1949_24000_geo.tif",
+    "statement": "The map draws a railroad from 9th Street in Berkeley across Folger Avenue to Doyle Street at Ocean Avenue, along Doyle Street, and from there across Powell Street to Stanford Avenue. It does not name it.",
+    "unnamed": true,
+    "medium": "scan",
+    "accessed": "2026-12-29"
+}

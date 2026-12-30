@@ -1,0 +1,55 @@
+{
+    "id": "sp-emeryville-greenway-south",
+    "name": "Emeryville Greenway",
+    "street": "Emeryville Greenway",
+    "from": "61st St",
+    "to": "Stanford Ave",
+    "basis": {
+        "claims": [
+            "wikipedia/ninth-street-line-streets",
+            "east-bay-hills-project/ninth-street-line-on-doyle-street",
+            "east-bay-hills-project/greenway-is-the-ninth-street-line",
+            "usgs-oakland-west-1949/track-from-9th-street-to-stanford-avenue"
+        ],
+        "reasoning": "On its own ground from Doyle Street to Stanford Avenue at Peladeau Street."
+    },
+    "owners": [
+        {
+            "company": "southern-pacific",
+            "basis": {
+                "claims": ["wikipedia/ninth-street-line-streets"],
+                "reasoning": "The article is on the Southern Pacific's electric lines and has this as one of them."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1912-02-07",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1912-02-07-opened",
+                            "oakland-tribune/1912-02-06-loop-tomorrow",
+                            "oakland-tribune/1912-02-08-albany-loop"
+                        ],
+                        "reasoning": "The newspaper has the service to begin on this day, and celebrated that evening."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1941-07-25",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed-2"],
+                        "against": ["sp-bulletin/1941-07-26-service-discontinued"],
+                        "reasoning": "The last runs were that evening. The company's magazine gives 26 July."
+                    }
+                }
+            }
+        }
+    ]
+}

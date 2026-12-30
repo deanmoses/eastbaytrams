@@ -171,7 +171,7 @@ def wanted_streets():
     settings = json.loads((HERE / "settings.json").read_text())
     for name, others in settings["also called"].items():
         also.setdefault(name, set()).update(others)
-    names -= set(settings["places"])
+    names -= set(settings["places"]) | set(settings["own ground"])
     wanted = {name: name for name in names}
     # The Census files some stretches of a street without its last word, as "Telegraph" for "Telegraph Ave".
     # Take those too, unless two streets here would share the short name.

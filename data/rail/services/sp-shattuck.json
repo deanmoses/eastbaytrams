@@ -86,10 +86,13 @@
                     "legs": [
                         {
                             "track": "sp-stanford-ave",
-                            "between": ["Hollis St", "Adeline St"],
+                            "between": ["Peladeau St", "Adeline St"],
                             "basis": {
-                                "claims": ["bridge-report-1927/stanford-ave-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
+                                "claims": [
+                                    "east-bay-hills-project/ninth-street-junction",
+                                    "bridge-report-1927/stanford-ave-unnamed"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies, and the junction with the Ninth Street line was at Peladeau Street."
                             }
                         },
                         {
@@ -137,18 +140,23 @@
                         },
                         {
                             "track": "sp-solano-ave",
-                            "between": ["Sutter St", "The Alameda"],
+                            "between": ["Sutter St", "Colusa Ave"],
                             "basis": {
-                                "claims": ["bridge-report-1927/solano-ave-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
+                                "claims": [
+                                    "wikipedia/shattuck-avenue-line-streets",
+                                    "oakland-tribune/1912-01-04-northern-terminal",
+                                    "bridge-report-1927/solano-ave-unnamed"
+                                ]
                             }
                         }
                     ],
                     "goes on": [
                         {
-                            "at": "Hollis St",
+                            "at": "Peladeau St",
+                            "where": "On to the main line along the shore, and by it to the 16th Street station and the Oakland pier.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["wikipedia/ninth-street-line-streets"],
+                                "reasoning": "The article gives the same way on from Stanford Avenue for both lines."
                             }
                         }
                     ]
