@@ -8,14 +8,14 @@ The owner decided on 28 December 2026 what a trace is:
 - **Hearsay is welcome,** labeled as hearsay, with who says it. It may be among the most interesting.
 - **Not a trace:** anything kept in a museum, such as a preserved car; anything of which nothing is left; a tour or a business built around the historic system.
 
-A candidate here has not been judged. Once one is judged, its record in `data/rail/traces/` says so, published or rejected with the reason, and `data/CLAUDE.md` says how.
+Each entry's first line says where it stands. **Judged** names its record in `data/rail/traces/`, which holds what the page says, or why it was rejected: change the record, not the entry, which stays as the notes of what was read. **Not judged a trace yet** says what is missing. `data/CLAUDE.md` says how one is judged.
 
 ## How an entry is written
 
 - **How sure** is one of three. **Confirmed:** a source of the time, a record such as a landmark file, or the thing's own words, as on a plaque, says it, or two sources that do not copy each other do. **One source:** one page says it and nothing else was found. **Hearsay:** someone is reported as saying it, or a page says it with no source of its own.
 - **A quote is the source's own words,** copied exactly. Each was read on 28 December 2026 unless the entry says otherwise. Words from a newspaper of the time are OCR unless the entry says the scan was read.
 - **Today** is what sources say is there, with the year of the source. Nobody from the campaign has stood at any of these spots: a page that says what a visitor sees should be checked on the ground first.
-- **Photographs** are ones found on Wikimedia Commons under a free license, with the credit the license asks for, by the rules in `photographs.md`. None was added to `data/rail/photos/`.
+- **Photographs** are ones found on Wikimedia Commons under a free license, with the credit the license asks for, by the rules in `photographs.md`. Those since published have records in `data/rail/photos/`.
 - **The texts read** are kept as `web/traces/` in the research sources, which `CLAUDE.md` in this folder describes.
 
 ## Sources that would not open
@@ -26,6 +26,7 @@ A candidate here has not been judged. Once one is judged, its record in `data/ra
 
 ### The bus yard on Macdonald Avenue
 
+- **Judged:** published, as `richmond-bus-yard` in `data/rail/traces/`.
 - **Spot:** the south side of Macdonald Avenue just east of the railroad and BART tracks, from about 19th to 22nd streets, about 37.9352, -122.3515. OpenStreetMap has an address point "2016 Macdonald Avenue" at the yard; no page of AC Transit's that was read gives a number.
 - **Today:** AC Transit's Division 3, a fenced bus yard seen from the street or from a BART train. It shut in 2011 and reopened on 27 January 2017. The newest sign of use found is a photograph of March 2019. **No building of the tram years is shown to stand:** the architects of the 2017 work say the yard "was constructed in the late 1980's".
 - **What the trams had to do with it:** the East Shore and Suburban Railway bought the land and built its car barn here, and buses have been kept on it since the trams went.
@@ -48,6 +49,7 @@ A candidate here has not been judged. Once one is judged, its record in `data/ra
 
 ### The dip of Macdonald Avenue under the railroad
 
+- **Judged:** published, as `macdonald-avenue-subway` in `data/rail/traces/`.
 - **Spot:** Macdonald Avenue where it drops under the tracks at the south end of Richmond station, between Marina Way, the old 16th Street, and 19th Street, about 37.9357, -122.353. The point is read from a map, not from a source.
 - **Today:** the avenue passes under the railroad and BART. Wikipedia's article on the station: "The rail right-of-way runs diagonally (northwest–southeast) through the block at street level, with bridges over lowered sections of Macdonald Avenue and Barrett Avenue at the ends of the station."
 - **What the trams had to do with it:** the underpass, called the subway, was dug for the trams. From 1905 the cars ran on Macdonald Avenue on both sides of the Southern Pacific's main line and could not carry riders across it.
@@ -69,6 +71,7 @@ A candidate here has not been judged. Once one is judged, its record in `data/ra
 
 ### A ghost tram painted under the freeway
 
+- **Judged:** published, as `past-perfect-mural` in `data/rail/traces/`.
 - **Spot:** Macdonald Avenue under Interstate 80, a few blocks east of San Pablo Avenue. No coordinates were worked out.
 - **Today:** "Past Perfect", a mural by John Wehrle on the underpass wall, paid for by the city's arts commission. Tagged with graffiti by 2023, when the city said the painter would restore it. Its state in 2026 was not found.
 - **What the trams had to do with it:** it is a picture of the Macdonald Avenue tram of 1908. A work about the trams, not a thing they left: whether that is a trace is the owner's call.
@@ -82,6 +85,7 @@ A candidate here has not been judged. Once one is judged, its record in `data/ra
 
 ### The name Eastshore
 
+- **Not judged a trace yet:** read on 29 December 2026 and left here, since no source read says the park's name came from the tram company.
 - **Spot:** Booker T. Anderson Jr. Park and the Eastshore neighborhood around it, south of Potrero Avenue about South 47th Street, 37.9190, -122.3248.
 - **Today:** a city park of 22 acres, and a neighborhood called Eastshore.
 - **What the trams had to do with it:** the East Shore and Suburban Railway built "Eastshore Park" at Stege in 1906 as a pleasure ground to fill its cars, and laid a branch to it. The park and the neighborhood seem to carry the tram company's name.
@@ -118,6 +122,7 @@ Nothing left to see was found.
 
 ### The "Streetcars in El Cerrito" paver
 
+- **Judged:** published, as `streetcars-in-el-cerrito-paver` in `data/rail/traces/`.
 - **Spot:** the sidewalk at the southwest corner of San Pablo and Potrero avenues, by 11299 San Pablo Avenue, 37.9206, -122.3153.
 - **Today:** a concrete paver two feet square with a picture and a few lines, one of 28 on the city's history that it set along the avenue from 11 May 2011 with the El Cerrito Historical Society. Seen in place in April 2016 and named in a walk of 2020. **Not known for 2026:** street works on the avenue by El Cerrito del Norte station were finished in July 2026, and the article read does not say how far they reached. Look before a page goes up.
 - **What the trams had to do with it:** it is the city's own memorial to the trams, at the corner where the branch to Stege left the main line.
@@ -133,6 +138,7 @@ Nothing left to see was found.
 
 ### The name Stege Junction
 
+- **Judged:** published, as `stege-junction` in `data/rail/traces/`.
 - **Spot:** San Pablo Avenue at Potrero Avenue. A second paver, "Stege Sanitary", is just north of the corner by 11319 San Pablo Avenue, 37.9209, -122.3155.
 - **Today:** nothing of the junction. The second paver uses its name as a place name, as the Historical Marker Database gives its words in the Wayback Machine's copy: "Formed on May 15, 1913, Stege Sanitary District held it first Board of Directors meeting at what is called Stege Junction, the corner of San Pablo and Portrero."
 - **What the trams had to do with it:** the trams made the name. Stege itself is the older town's name, not the trams'.
@@ -153,6 +159,7 @@ Nothing left to see was found.
 
 ### Key Route Boulevard
 
+- **Judged:** published, as `key-route-boulevard` in `data/rail/traces/`.
 - **Spot:** Key Route Boulevard from Solano Avenue north to the county line at Cerrito Creek, crossing Washington, Portland and Brighton avenues and Thousand Oaks Boulevard. From 37.8906, -122.2930 to 37.8984, -122.2927. South of Solano Avenue the street carries on to Santa Fe Avenue as an ordinary two-way street, by OpenStreetMap.
 - **Today:** a street of two roadways with a wide planted median between them, among houses. The East Bay Times, 2008: "With its uncommon width and prominent location off of Solano Avenue, Key Route Boulevard in Albany can't be missed."
 - **What the trains had to do with it:** the street was laid out in 1907 to carry a Key Route line to Richmond, and lots were sold on the promise of it. The line was never built, and no train ever ran on the street.
@@ -177,6 +184,7 @@ Nothing left to see was found.
 
 ### Solano Avenue, the red trains' street
 
+- **Judged:** rejected, as `solano-avenue-albany` in `data/rail/traces/`.
 - **Spot:** Solano Avenue from San Pablo Avenue east to the Berkeley line. A present view is at 37.8907, -122.2958.
 - **Today:** Albany's main street, broad for a street of small shops. Nothing of the railway is claimed to be left on Albany's part. The bank building at the corner of San Pablo Avenue, in an old view beside a red train, still stands, by the article below.
 - **What the trams had to do with it:** the Southern Pacific's electric trains ran down the middle of it from 1912 to 1941, and stopped at its corners.
@@ -195,6 +203,7 @@ Nothing left to see was found.
 
 ### The Northbrae Tunnel
 
+- **Judged:** published, as `northbrae-tunnel` in `data/rail/traces/`.
 - **Spot:** under the ridge that carries Marin and Los Angeles avenues, just west of the Circle. The middle is at 37.8903, -122.2728, by Wikipedia. The south end is where Sutter Street becomes Solano Avenue, and the west end is on Solano Avenue a block east of The Alameda.
 - **Today:** a road tunnel of two lanes on a curve, with a narrow sidewalk on the inside of the curve, carrying Solano Avenue. The city's director of public works wrote in 1963 that the tunnel was 464 feet long, with walls two feet thick, and that "The roadway is 24½ feet between curbs in the tunnel". Trees line the old right of way at each end.
 - **What the trains had to do with it:** the Southern Pacific built it for its electric trains from the ferry to Thousand Oaks. The city turned it into a street after the last train.
@@ -228,6 +237,7 @@ Nothing left to see was found.
 
 ### Shattuck Square and Berkeley Square
 
+- **Judged:** published, as `shattuck-square` in `data/rail/traces/`.
 - **Spot:** the island that Shattuck Avenue's two legs enclose between Center Street and University Avenue, cut by Addison Street. Shattuck Square, the north part, is at 37.8717, -122.2681; Berkeley Square is the wedge to the south.
 - **Today:** two blocks of shops and offices with traffic on both sides. On Shattuck Square stand three commercial buildings of 1926.
 - **What the trains had to do with it:** the island is the railway's station ground. Shattuck Avenue splits because the station and its yard stood in the middle of it.
@@ -243,17 +253,18 @@ Nothing left to see was found.
 
 ### The crossing of two lines at California and Rose streets
 
+- **Judged:** published, as `california-and-rose-crossing` in `data/rail/traces/`.
 - **Spot:** California Street at Rose Street, about 37.8817, -122.2776, and the blocks north to Hopkins Street.
 - **Today:** by the East Bay Hills Project, with photographs of 2026: "A north view from California St. at Rose St. in Berkeley in 2026 reveals a railing over a previous street underpass seen toward the left edge, and an offset continuation of California St. to the north". On Rose Street are "houses on the north side set at an angle to the street". From the air there are "telltale signs of two former right-of-ways crossing each other through the area. First, one path as straight as an arrow" coming "off California St. at Buena Ave. onto a private right-of-way from the south, and splitting the intersection of Hopkins St. and Monterey Ave. from the north. The other a large reverse curve coming off a turning lane of Sacramento St. from the south, across Rose St., and then onto a private right-of-way until exiting on Hopkins St. just west of McGee Ave."
 - **What the trains had to do with it:** two rival companies' lines crossed here, one over the other, each on its own strip of land through the blocks. The strips were built on or left open, and the lots still follow them.
 - **Line:** the straight one is the Southern Pacific's California Street line, `sp-california`. The curve from Sacramento Street is the Key Route's line to Northbrae, `key-sacramento`. Which passed under which was not checked.
 - **How sure:** one source, but a good one: a railway historians' site that shows today's photographs beside the old ones.
-- **Sources:** [East Bay Hills Project, "Railway Battle for Berkeley – Introduction"](https://eastbayhillsproject.org/?p=43832), as quoted. It calls these "the remnants of an intense battle that took place between the Key System" and "the Southern Pacific".
+- **Sources:** [East Bay Hills Project, "Railway Battle for Berkeley – Introduction"](https://eastbayhillsproject.org/?p=43832), as quoted. It says these are what is left of a battle between the Key System and the Southern Pacific.
 - **Photographs:** none looked for on Commons. The East Bay Hills Project's own photographs of 2026 are not under a free license.
 
 ### Fountain Walk
 
-- **Judged:** `fountain-walk` and `berkeley-paths` in `data/rail/traces/`. Each path is a trace of its own, and one needs a source of its own that ties it to the trams. Fountain Walk has such a source. Rose Walk, below, has one too, found later, and has no record yet. No other Berkeley path has one.
+- **Judged:** `fountain-walk` and `berkeley-paths` in `data/rail/traces/`. Each path is a trace of its own, and one needs a source of its own that ties it to the trams. Fountain Walk has such a source. Rose Walk, below, has one too. No other Berkeley path has one.
 - **Spot:** Fountain Walk runs down from the Circle, at Marin Avenue, to Sutter Street by the tunnel's south end, at 37.8892, -122.2723. The other paths are all over the Berkeley hills, numbered 1 to 140 by the city.
 - **Today:** public footpaths and stairs between houses, most with a sign at each end.
 - **What the trains had to do with it:** the developers of the hill tracts built the paths so that buyers with no horse and no car could walk straight down to the trains and trams.
@@ -282,6 +293,7 @@ Nothing left to see was found.
 
 ### The Circle, the stone pillars and the name Northbrae
 
+- **Judged:** rejected, as `northbrae-circle-and-pillars` in `data/rail/traces/`.
 - **Spot:** the Circle at Marin Avenue, and the stone pillars at street corners through Northbrae.
 - **Today:** a traffic circle with a fountain and balustrade, restored in 1996, and stone pillars that carry the streets' names. A web search reports that some pillars have been destroyed.
 - **What the trains had to do with it:** hearsay as a trace of the trams. Northbrae was laid out and sold as the trains reached it, and the planners' association says so; no source read says the pillars or the Circle were built because of the trains.
@@ -291,6 +303,7 @@ Nothing left to see was found.
 
 ### Adeline Street, and the names Lorin and Ashby Station
 
+- **Judged:** published, as `adeline-street` in `data/rail/traces/`.
 - **Spot:** Adeline Street from the Oakland line north to Shattuck Avenue, cutting across the grid. Adeline Street and Alcatraz Avenue is the old Lorin station; Adeline Street just south of Ashby Avenue is the old Newbury, later Ashby, station, where the BART station is now.
 - **Today:** a very wide street on a diagonal. A University of California study that a web search reports gives the width as 180 feet and says part of it came from clearing houses and shops for BART. That study was not read.
 - **What the trains had to do with it:** the street is the line of the steam railway of 1876 to Berkeley, later the Southern Pacific's electric trains, with the Key Route's trains beside them. The neighborhoods' names are the stations' names.
@@ -305,6 +318,7 @@ Nothing left to see was found.
 
 ### Sacramento Street's median
 
+- **Judged:** rejected, as `sacramento-street-median` in `data/rail/traces/`.
 - **Spot:** Sacramento Street, from about Dwight Way north to Hopkins Street.
 - **Today:** a wide street with a planted median.
 - **What the trains had to do with it:** the Key Route's trains ran down it from 1911 to 1941, with the Santa Fe's freight track moved to the middle of the street about 1942, by a web search's report of the East Bay Hills Project.
@@ -315,6 +329,7 @@ Nothing left to see was found.
 
 ### Station Place, off Solano Avenue
 
+- **Judged:** published, as `station-place` in `data/rail/traces/`.
 - **Hearsay.** Wikipedia's article on Solano Avenue, in two sentences with no source of their own, says the Southern Pacific built an electric substation at the junction by Colusa Avenue and that "A small cul de sac behind the building that now occupies the site of the old substation is still called "Station Place"." It also says: "Until the early 2000s, the trace of these tracks was still visible in the pavement on Solano adjacent to Colusa."
 - **Line:** `sp-ninth` and `sp-california`.
 - **Not done:** nobody has looked for a better source or at the street.
@@ -323,6 +338,7 @@ Nothing left to see was found.
 
 ### The subway under the Southern Pacific tracks
 
+- **Judged:** published, as `emeryville-tunnel` in `data/rail/traces/`.
 - **Spot:** under Beach Street and the Union Pacific main line, in line with Yerba Buena Avenue, behind the Target store, about 37.8275, -122.2912. That point is the middle of a way an OpenStreetMap mapper has named "Key System ROW" and marked as a tunnel closed to the public; it is not a survey.
 - **Today:** a short underpass, "paved and gated", that the water district uses to reach its sewage works west of the tracks. A visitor sees a portal behind a gate and cannot go through.
 - **What the trains had to do with it:** every Key Route train to the pier, and from 1939 to the Bay Bridge, left Emeryville through it. It was being built in 1909. Trains used it until 20 April 1958.
@@ -338,6 +354,7 @@ Nothing left to see was found.
 
 ### Key Route Lofts and the cut behind them
 
+- **Judged:** published, as `key-route-lofts` in `data/rail/traces/`.
 - **Spot:** 3960 Adeline Street, at the northeast corner of Adeline Street and Yerba Buena Avenue, 37.8306, -122.2782.
 - **Today:** a block of flats of 2005. Next door, at 3986 Adeline Street, is the two-story building that was a Chinese restaurant whose back fence carried an advertisement painted for passing trains.
 - **What the trains had to do with it:** the building was never the Key System's. It is named for it, and it stands on the ground of signal tower 3, of 1910, and of the cut by which the Berkeley trains left Yerba Buena Avenue. Its odd shape is the cut's.
@@ -356,6 +373,7 @@ Nothing left to see was found.
 
 ### Key Route Plaza
 
+- **Judged:** published, as `key-route-plaza` in `data/rail/traces/`.
 - **Spot:** the corner of 41st Street and Piedmont Avenue. The old station building is 4063 Piedmont Avenue, at 37.8263, -122.2528, and the plaza is behind and beside it, on 41st Street.
 - **Today:**
     - **The station building,** now a restaurant. SFGate, July 2023: "Charm Thai Bistro, in Oakland, was the former Key System station at 4063 Piedmont Ave. Trains stopped in what's now Key Route Plaza behind the building." Who the tenant is now was not checked.
@@ -375,11 +393,11 @@ Nothing left to see was found.
         - Of what was kept: "Fortunately, key reminders of the buildings past were left intact for the rest of the 20th century."
     - [SFGate, July 2023](https://www.sfgate.com/travel/article/bay-area-key-system-transit-remembered-18214791.php), as quoted above, and of the mural: "In 2005, to mark the history, artist Rocky Rische-Baird painted a mural showing Key founder Francis Marion "Borax" Smith holding a big skeleton key above an electric train and a crowd of people."
     - [Oakland LocalWiki, Key Route Plaza mural](https://localwiki.org/oakland/Key_Route_Plaza_mural): "In December, 2014, the mural was destroyed while the space was being renovated for the new tenant".
-    - [East Bay Express](https://eastbayexpress.com/?p=67447), undated: "J's Coffee Shop and the plaza at Piedmont Avenue and 41st Street are remnants of a C-line stop, now highlighted by a commemorative plaque and mural".
+    - [East Bay Express](https://eastbayexpress.com/?p=67447), undated, says that the coffee shop and the plaza at Piedmont Avenue and 41st Street are what is left of a stop of the C, with a plaque and a mural.
     - [Wikipedia, Key System](https://en.wikipedia.org/wiki/Key_System), with no source of its own, on where the tracks lay: "The tracks followed 40th Street, crossed Howe Street and curved through the parking lot behind Piedmont Avenue shops, then merged onto Piedmont Avenue at 41st Street and headed toward Pleasant Valley Avenue."
 - **Take care:**
     - **The mural is partly gone.** LocalWiki says "destroyed"; SFGate saw what is left in 2023. Do not send a visitor to see a mural without saying so.
-    - **Which building is which.** The sources do not say plainly whether the restaurant is the station of 1912, the shed of 1937 or part of each. Wikipedia calls it "the partial remnant of what was formerly a covered stop". A Commons caption says it "was a train station in the Key System from 1939 to 1958", which is the years the trains were called the C, not the building's age.
+    - **Which building is which.** The sources do not say plainly whether the restaurant is the station of 1912, the shed of 1937 or part of each. Wikipedia says it is part of what was a covered stop. A Commons caption says it "was a train station in the Key System from 1939 to 1958", which is the years the trains were called the C, not the building's age.
     - **"built from streamlined trains"** is LocalWiki's transcription and is likely the plaque's "for". Read the plaque before quoting that sentence.
     - **19 or 20 April 1958.** The plaque and the East Bay Hills Project give the last train from here as the evening of 19 April. Wikipedia gives 20 April for the end of all the bridge trains, whose last runs were after midnight. `open-questions.md` has the last day of the trains as a question.
     - **The cut on 40th Street** between Broadway and Howe Street, which Wikipedia's page on the C line says was dug for this line, was not looked into. It may be a trace of its own.
@@ -390,6 +408,7 @@ Nothing left to see was found.
 
 ### The Claremont Hotel and the path between the tennis courts
 
+- **Judged:** published, as `claremont-hotel` in `data/rail/traces/`.
 - **Spot:** the hotel is 41 Tunnel Road, Oakland, 37.8588, -122.2418. The end of the line is the Berkeley Tennis Club below it, 1 Tunnel Road, Berkeley, about 37.8584, -122.2432.
 - **Today:**
     - **The hotel,** open since 1915, an Oakland landmark since July 2002.
@@ -419,6 +438,7 @@ Nothing left to see was found.
 
 ### The powerhouse at Bay Place
 
+- **Judged:** published, as `bay-place-powerhouse` in `data/rail/traces/`.
 - **Spot:** 230 Bay Place, at Harrison and 27th streets, 37.8131, -122.2607. Now a Whole Foods Market.
 - **Today:** a supermarket behind the brick front of a car showroom of the 1920s, which was itself made from the cable railway's building. The dynamos stood "approximately just inside the front entrance of Whole Foods today", says Oakland LocalWiki.
 - **What the trams had to do with it:** it was built as the powerhouse and car barn of the cable line up Oakland Avenue to Piedmont. Electric trams of route 11 later passed its door.
@@ -439,6 +459,7 @@ Nothing left to see was found.
 
 ### The car barn on Martin Luther King Jr. Way
 
+- **Judged:** published, as `adeline-car-barn` in `data/rail/traces/`.
 - **Spot:** 4629 Martin Luther King Jr. Way, near 47th Street, 37.8346, -122.2674.
 - **Today:** "A squat gray brick building" of one story "nestled among a crowd of houses and a nursery school", by the journalism school's article. What it is used for was not found.
 - **What the trams had to do with it:** it is the car barn of Oakland's first electric tram line, which ran up Grove Street, now Martin Luther King Jr. Way, to Berkeley from 12 May 1891.
@@ -456,11 +477,13 @@ Nothing left to see was found.
 
 ### Steel poles on Telegraph and San Pablo avenues
 
+- **Not judged a trace yet:** read on 29 December 2026 and left here, since no source names a pole or its corner.
 - **Hearsay.** The journalism school's article says "a few steel power poles on Telegraph and San Pablo Avenues" are left, and that buses "amble past the steel streetcar poles that still line parts of Telegraph and San Pablo Avenues". It names no block and has no date. SFGate in 2023 speaks of "the old poles that supported the overhead electric wires that powered the trains" without saying where, and quotes the treasurer of the Oakland Heritage Alliance: "Some backyards on Trestle Glen Road still have trolley poles".
 - **Not found:** any source that names a pole and its corner. Telegraph Avenue has been rebuilt for bus lanes since the article was written. Somebody has to walk it.
 
 ### The red trains' poles at 29th Avenue
 
+- **Not judged a trace yet:** read on 29 December 2026 and left here, since whether either pole still stands is not known.
 - **Spot:** the railroad at 29th Avenue, in Fruitvale. No coordinates were worked out.
 - **One source,** of 2023, and it says one pole was to go. A consultant's memorandum for the Alameda County Transportation Commission, [28 July 2023](https://www.alamedactc.org/wp-content/uploads/2023/09/Errata_Memo_SPRRCatenary.pdf): "The railroad segment evaluated for this Errata Memorandum is characterized by three sets of tracks and two steel catenary poles on both sides of 29th Avenue." and "The existing catenary poles within the recorded segment of the SPRR are likely associated with the 1911 electrification project."
 - **Line:** the Southern Pacific's trains by Fruitvale to Alameda, `sp-lincoln` and `sp-encinal`.
@@ -488,6 +511,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The stairs off 14th Avenue by Highland Hospital
 
+- **Not judged a trace yet:** read on 29 December 2026 and left here, since no stair is named.
 - **Spot:** the east side of 14th Avenue across from Highland Hospital. The source names no stair and no cross street.
 - **Today:** several public stairs up the hill, some with houses reached only by them. One had a sidewalk stamp of 1922, by the walk's leader.
 - **What the trams had to do with it:** built to bring the neighbors down to the trams on 14th Avenue, by the walking group.
@@ -499,6 +523,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The steps to Northvale and Underhills stations
 
+- **Not judged a trace yet:** read on 29 December 2026 and left here, since what is left is on private land.
 - **Not for a page as it stands: what is left is on private land.** The source is the best there is on any Oakland stair, and it shows these were the railway's own steps.
 - **Spot:** Trestle Glen. Northvale station's shelter was behind the houses of Trestle Glen Road, across from what is now Warren Hook Park at Trestle Glen and Brookwood roads. Underhills was the end of the line.
 - **Today:** two flights of the Key System's own steps beside a private driveway, and the bottom few steps of the long stair at Underhills behind a house. The wooden stair down from Northvale Road is gone and its place is not known. **A public stair** runs from Rosemount Road down to Northvale Road: the source shows it and does not say it was built for the trains.
@@ -514,6 +539,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The name Trestle Glen
 
+- **Judged:** published, as `trestle-glen-name` in `data/rail/traces/`.
 - **Spot:** the valley and neighborhood east of Lakeshore Avenue.
 - **What the trams had to do with it:** the neighborhood is named for a tram line's trestle that stood from 1893 to 1906. Nothing of the trestle is left. The name is.
 - **Line:** the East Oakland Street Railway's line up Fourth Avenue, which is not in the records. The B trains, `key-22nd`, came up the glen later.
@@ -525,6 +551,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The Bridge Yard building
 
+- **Judged:** published, as `bridge-yard-building` in `data/rail/traces/`.
 - **Spot:** at the foot of the Bay Bridge, in Judge John Sutter Regional Shoreline, off Burma Road, about 37.8228, -122.3150.
 - **Today:** a restored industrial building of 24,000 square feet, open as the park's hall for events.
 - **What the trains had to do with it:** it is the shop built in 1938 where the trains that crossed the bridge were kept and mended. The park stands where the Key Route's pier left the shore.
@@ -539,6 +566,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The Key System Building
 
+- **Judged:** published, as `key-system-building` in `data/rail/traces/`.
 - **Spot:** 1100 Broadway, at 11th Street, 37.8025, -122.2719.
 - **Today:** the old bank building, joined to an office tower that is named The Key at 12th.
 - **What the trams had to do with it:** it was the Key System's head office from 1943, and both the old building and the new tower carry the name.
@@ -552,6 +580,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### Rails in Poplar and Louise streets
 
+- **Judged:** rejected, as `poplar-and-louise-rails` in `data/rail/traces/`.
 - **Spot:** Poplar Street and Louise Street, West Oakland, north of 26th Street.
 - **Today:** rails set in the street, as of July 2023.
 - **What the trains had to do with it:** the Key System's trains ran here; the rails now in the street were relaid for freight in the year the trains stopped.
@@ -561,6 +590,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The platforms at 16th Street station
 
+- **Judged:** published, as `16th-street-station-platforms` in `data/rail/traces/`.
 - **Spot:** 16th and Wood streets, West Oakland, 37.8155, -122.2971.
 - **Today:** the station of 1912 stands empty, with its raised platforms. Wikipedia: "The station buildings are largely intact, including the interlocking tower and ironwork elevated platforms."
 - **What the trains had to do with it:** the raised platforms were for the Southern Pacific's electric trains, which crossed over the main line here.
@@ -571,6 +601,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The Montclair Railroad Trail
 
+- **Judged:** rejected, as `montclair-railroad-trail` in `data/rail/traces/`.
 - **Spot:** from behind Montclair Village up Shepherd Canyon to Saroni Drive, about 37.8273, -122.2030.
 - **Today:** a walking and cycling trail on a gentle grade, with signs about the railway.
 - **What the trains had to do with it:** it is the roadbed of the electric railway to Sacramento.
@@ -581,6 +612,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### A strip bought for a line to San Jose
 
+- **Judged:** published, as `san-jose-line-strip` in `data/rail/traces/`.
 - **Hearsay.** A Commons photograph, [Never-used Key System ROW, September 2019](https://commons.wikimedia.org/wiki/File:Never-used_Key_System_ROW,_September_2019.JPG), CC BY-SA 3.0, credit Pi.1415926535, is captioned: "A parking lot near Broadway in Oakland, seen in September 2019. The long, thin lot is located on a right-of-way originally purchased by the Key System for a never-built line to San Jose." It gives no cross street and no source. The Piedmont page under Highland Avenue says the C line's extension of 1924 "went along part of the proposed and unbuilt line to San Jose". The company was first the San Francisco, Oakland and San Jose Railway. Worth finding: it would be Oakland's Key Route Boulevard.
 
 ### Looked at and left out
@@ -594,6 +626,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### Highland Avenue and the line to Crocker Park
 
+- **Judged:** published, as `highland-avenue` in `data/rail/traces/`.
 - **Spot:** Highland Avenue from Moraga Avenue through the city's center, then the line's own strip south and east by Sheridan, Caperton and Wildwood avenues to Crocker Park, at 37.8186, -122.2243, and Hampton Road at Indian Road.
 - **Today,** by a walking group's report on a Piedmont history site:
     - **Highland Avenue** is two lanes for its first block, from Moraga Avenue to Park Way, and four from there to Vista Avenue.
@@ -632,6 +665,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The path to Holly Place station
 
+- **Judged:** published, as `holly-place-path` in `data/rail/traces/`.
 - **Spot:** a footpath between York Drive and Ricardo Avenue.
 - **Today:** a neighborhood shortcut between houses.
 - **What the trains had to do with it:** the C trains ran behind the houses of the two streets from 1924 to 1958, and the path led from each street to the stop.
@@ -644,6 +678,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 
 ### The tram's strip beside Beach School
 
+- **Judged:** published, as `beach-school-strip` in `data/rail/traces/`.
 - **Spot:** Linda Avenue near Lake Avenue, by Beach Elementary School.
 - **Today:** the East Bay Hills Project shows a tram on the strip in 1944 "with Beach Elementary School in the background" and then: "The aforementioned right-of-way is still intact as appreciated in this northeast view from 2017." What stands on it was not found; an earlier note of this research guessed a dog run.
 - **Line:** route 11, Oakland Avenue, `key-11`, until 26 June 1948.
@@ -656,6 +691,7 @@ Alameda's traces are nearly all of the Southern Pacific's red trains, which ran 
 
 ### The stations
 
+- **Judged:** published, as `alameda-stations` in `data/rail/traces/`.
 - **Spot:** corners along Lincoln, Central and Encinal avenues, each a red trains' stop:
     - **Grand Station,** Lincoln Avenue at Grand Street, 37.7727, -122.2553.
     - **Bay Station,** Lincoln Avenue at Bay Street, 37.7748, -122.2645.
@@ -678,6 +714,7 @@ Alameda's traces are nearly all of the Southern Pacific's red trains, which ran 
 
 ### The waiting shelter in Jean Sweeney Open Space Park
 
+- **Not judged a trace yet:** read on 29 December 2026 and left here, since no source says the park's shelter is the one from Lincoln Avenue. A web search on 29 December 2026 found none.
 - **Spot:** Jean Sweeney Open Space Park, 1925 Sherman Street, about 37.7792, -122.2688. It first stood on the south side of Lincoln Avenue just east of Webster Street.
 - **Today:** a small open shelter with arches, used as the park's gazebo. The city calls it "a gazebo that is a restoration of the last Alameda Beltline train waiting station".
 - **What the trams had to do with it:** by the Alameda Sun, it is the red trains' shelter at Webster Street, of about 1912, which stood for decades hidden inside the office of a car lot and was found in 2016, days before it was to be torn down.
@@ -694,6 +731,7 @@ Alameda's traces are nearly all of the Southern Pacific's red trains, which ran 
 
 ### The red trains' shops on Main Street
 
+- **Judged:** published, as `red-train-shops` in `data/rail/traces/`.
 - **Spot:** 2900 Main Street, at the north end of the street on the estuary, beside the ferry terminal, 37.7892, -122.2922.
 - **Today:** a very large shop building with a sawtooth roof, let to boat yards. "The building is still in use today", said the Alameda Museum in December 2022. Nothing later was found.
 - **What the trams had to do with it:** every red train of the East Bay, Berkeley's and Oakland's too, was inspected, mended and painted here from 1911 to 1941.
@@ -706,6 +744,7 @@ Alameda's traces are nearly all of the Southern Pacific's red trains, which ran 
 
 ### Fernside Boulevard
 
+- **Judged:** published, as `fernside-boulevard` in `data/rail/traces/`.
 - **Spot:** the boulevard's curve round the east end, as at High Street, 37.7637, -122.2265, and at Encinal Avenue, 37.7540, -122.2309.
 - **Today:** a broad street that sweeps round the east end in one curve, unlike the grid inside it.
 - **What the trams had to do with it:** the Southern Pacific laid it out in 1909 as the loop that joined its two lines, and the city made it build a road beside the tracks.
@@ -719,6 +758,7 @@ Alameda's traces are nearly all of the Southern Pacific's red trains, which ran 
 
 ### The median of Encinal Avenue east of High Street
 
+- **Judged:** published, as `encinal-avenue-median` in `data/rail/traces/`.
 - **Spot:** Encinal Avenue from High Street, 37.7563, -122.2344, to Fernside Boulevard, 37.7540, -122.2309.
 - **Today:** a strip of grass and trees down the avenue for two blocks, which has none elsewhere.
 - **What the trams had to do with it:** it is the ground of the yard and station of the narrow gauge steam railroad of 1878, which the red trains kept as the place both their lines began and ended.
@@ -731,6 +771,7 @@ Alameda's traces are nearly all of the Southern Pacific's red trains, which ran 
 
 ### Tilden Way's curve and Marshall Way's slant
 
+- **Judged:** published, as `tilden-way-and-marshall-way` in `data/rail/traces/`.
 - **Spot:** Tilden Way from Park Street and Lincoln Avenue, 37.7666, -122.2408, to the Fruitvale bridge, and Marshall Way, one block between Lincoln Avenue at Fifth Street, 37.7754, -122.2823, and Pacific Avenue at Fourth Street.
 - **Today:** two streets that cut across the grid, one at each end of Lincoln Avenue.
 - **What the trams had to do with it:** both are the railroad's own strip, the trains' way onto and off Lincoln Avenue. The old station stood where Tilden Way meets Park Street.
@@ -745,6 +786,7 @@ Alameda's traces are nearly all of the Southern Pacific's red trains, which ran 
 
 ### Lincoln Avenue, once Railroad Avenue
 
+- **Judged:** published, as `lincoln-avenue` in `data/rail/traces/`.
 - **Spot:** Lincoln Avenue from Park Street west to Fifth Street.
 - **Today:** one of the widest streets of the island, straight for two miles.
 - **What the trams had to do with it:** it was laid out as Railroad Avenue with the railroad of 1864 down it, and the red trains' two tracks ran on it from 1911 to 1941.
@@ -761,12 +803,14 @@ Alameda's traces are nearly all of the Southern Pacific's red trains, which ran 
 
 ### "Mastick" on Lincoln Avenue
 
+- **Not judged a trace yet:** read on 29 December 2026 and left here, since the one source does not say what the lettering is or how old.
 - **Hearsay.** A resident's post on [Patch](https://patch.com/california/alameda/a-brief-history-of-the-mastick-mansion-and-mastick-station): "After Mozart you will reach Mastick Court where you will find the "Mastick" lettering letting you know that you have arrived at what once was Mastick Station". It does not say what the lettering is or how old. Mastick Court meets Lincoln Avenue at 37.7750, -122.2691.
 - **Confirmed** that Mastick Station was there, where trains for Oakland left the line. Alameda Museum Quarterly, December 2022: "Mastick Station at today’s Eighth Street and Lincoln Avenue".
 - **Line:** `sp-lincoln`.
 
 ### The Alameda Mole
 
+- **Not judged a trace yet:** read on 29 December 2026 and left here, since the bank of rock may be a harbor wall, and one paper says the mole is buried.
 - **One source, and weak.** Three photographs on Commons, of October 2017 and April 2018, call a long bank of rock on the estuary side of the old naval air station the remains of the pier where the red trains met the ferries until January 1939. Their point is 37.7979, -122.3338. The Alameda Sun says the mole is "now buried beneath the old runways", and the bank may be a harbor wall and not the railroad's. Whether the public can reach it was not found.
 - **Line:** `sp-lincoln` and `sp-encinal`.
 - **Photographs, today:** [Alameda Mole facing east, October 2017](https://commons.wikimedia.org/wiki/File:Alameda_Mole_facing_east,_October_2017.JPG), CC BY-SA 3.0, credit Pi.1415926535.
@@ -785,7 +829,7 @@ Alameda's traces are nearly all of the Southern Pacific's red trains, which ran 
 Nothing left to see was found.
 
 - **Looked on 28 December 2026:**
-    - Two web searches for a plaque, marker or remnant of the line on East 14th Street. They found markers of the Historical Marker Database on East 14th Street, at number 1300 and at Joaquin Avenue, with nothing in the search's report to say they speak of trams. That site refuses a script, so they were not read.
+    - Two web searches for a plaque, a marker or anything left of the line on East 14th Street. They found markers of the Historical Marker Database on East 14th Street, at number 1300 and at Joaquin Avenue, with nothing in the search's report to say they speak of trams. That site refuses a script, so they were not read.
     - One web search for a median or strip left by the Southern Pacific's Dutton Avenue line on Bancroft Avenue. Nothing.
     - The Hayward Area Historical Society's pages, below, which name the Estudillo Hotel as a stop and nothing that stands.
 - **Leads not followed:**
@@ -810,6 +854,7 @@ Nothing left to see was found. Three things are worth a walk to check.
 
 ### The letters and numbers on the buses
 
+- **Judged:** published, as `bus-letters` in `data/rail/traces/`.
 - **What survives:** AC Transit's buses across the bay carry the letters the Key System gave its trains in 1939, and some local buses keep a tram's number.
 - **How sure:** confirmed for the letters, which the records hold as each train line's later name: the F is `key-berkeley`, the C `key-piedmont`, the E `key-claremont`, the B `key-22nd`, the H `key-sacramento`. One source for the numbers.
 - **Sources:**

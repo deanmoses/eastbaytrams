@@ -9,7 +9,7 @@
             "$ref": "common.schema.json#/$defs/id"
         },
         "name": {
-            "description": "The town's name, as the Census Bureau's file of places has it: `San Pablo`. A track, a remnant, a photograph and the built map name a town by it.",
+            "description": "The town's name, as the Census Bureau's file of places has it: `San Pablo`. A track, a trace, a photograph and the built map name a town by it.",
             "type": "string",
             "minLength": 1
         },
