@@ -18,7 +18,7 @@ paths:
 
 # The site's history pages
 
-The pages of the historic services, towns, companies and traces, their photographs, and street lookup. `data/CLAUDE.md` says what their records hold, and the comments in the code say how each page is made from them.
+The pages of the historic services, towns, companies and traces, their photographs, and street lookup. The schemas in `data/schemas/` say what their records hold, `.claude/rules/page-copy.md` how their copy is written, and the comments in the code say how each page is made from them.
 
 ## Every page
 

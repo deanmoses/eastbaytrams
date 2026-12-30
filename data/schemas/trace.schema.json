@@ -69,7 +69,7 @@
             "type": "object",
             "properties": {
                 "rule": {
-                    "description": "The rule it fails, of those in data/CLAUDE.md under \"Traces\": `museum` for a thing kept in one, `nothing-left` where nothing is there to see and no name or saying lives on, `business` for a tour or a business about the historic system, `not-of-the-trams` where no source ties the thing itself to a line or a station.",
+                    "description": "The rule it fails: `museum` for a thing kept in one, `nothing-left` where nothing is there to see and no name or saying lives on, `business` for a tour or a business about the historic system, `not-of-the-trams` where no source ties the thing itself to a line or a station.",
                     "enum": ["museum", "nothing-left", "business", "not-of-the-trams"]
                 },
                 "reasoning": {

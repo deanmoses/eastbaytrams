@@ -8,7 +8,7 @@ The owner decided on 28 December 2026 what a trace is:
 - **Hearsay is welcome,** labeled as hearsay, with who says it. It may be among the most interesting.
 - **Not a trace:** anything kept in a museum, such as a preserved car; anything of which nothing is left; a tour or a business built around the historic system.
 
-Each entry's first line says where it stands. **Judged** names its record in `data/rail/traces/`, which holds what the page says, or why it was rejected: change the record, not the entry, which stays as the notes of what was read. **Not judged a trace yet** says what is missing. `data/CLAUDE.md` says how one is judged.
+Each entry's first line says where it stands. **Judged** names its record in `data/rail/traces/`, which holds what the page says, or why it was rejected: change the record, not the entry, which stays as the notes of what was read. **Not judged a trace yet** says what is missing. `.claude/rules/trace-records.md` says how one is judged.
 
 ## How an entry is written
 

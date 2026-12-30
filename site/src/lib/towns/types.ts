@@ -1,5 +1,5 @@
-// The shapes of the files a town page is made from, and of the page's facts once they are joined. data/CLAUDE.md and
-// maps/network/CLAUDE.md describe the files. Nothing checks these types against them but the build and
+// The shapes of the files a town page is made from, and of the page's facts once they are joined. data/schemas/
+// describes the records and the built map. Nothing checks these types against them but the build and
 // towns.test.ts, which read every one. A town's record is not among them: its type is made from
 // data/schemas/town.schema.json.
 import type { Frame, Kind, Point, Selection } from '../map/types.ts';

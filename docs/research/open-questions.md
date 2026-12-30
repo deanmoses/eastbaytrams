@@ -247,6 +247,12 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the East Bay Hills Project's pages, on 29 December 2026.
 - **Would settle it:** the Geological Survey's sheet of 1949 read along it.
 
+### Whether two companies had rails of their own on Yerba Buena Avenue and Telegraph Avenue
+
+- **Bears on:** `ot-yerba-buena-ave`, `key-yerba-buena-ave`, `ot-telegraph-ave`, `key-telegraph-ave`.
+- **Known:** each pair is held as two sets of rails, side by side. On Yerba Buena Avenue, and on Telegraph Avenue north of 55th Street, that is a guess: it was taken from two companies' lines being drawn on one street, and one company could have run over the other's rails.
+- **Would settle it:** a source that shows or counts the tracks in either street.
+
 ### Ends marked as going on with no source found
 
 - **Bears on:** `ot-23rd-ave`, `ot-e-28th-st`, and with them `key-23` and `key-17`.

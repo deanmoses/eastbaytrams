@@ -28,6 +28,12 @@ Run it from anywhere after changing a track or a service:
 
 Standard library only. `scripts/lint.sh` runs it. `legs-accepted.json` lists the faults that are
 known and let stand, each with a reason, and the check fails on an entry that no longer matches one.
+Mend a record in preference to listing its fault, and list one only after looking at the corner: most of
+those listed are streets since cut or rebuilt. A newer year of the Census in the address files can turn up
+a fault that no record caused.
+
+When this refuses something new, add a case to `test_check_legs.py`: the real records have almost no
+faults, so they cannot show that the check still sees one.
 
 It reads today's streets, from `maps/addresses/data/`, and the places, the ways off the streets and the
 second names of streets from `maps/network/settings.json`. It cannot show that rails lay where a record
