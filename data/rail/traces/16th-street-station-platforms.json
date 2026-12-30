@@ -7,7 +7,6 @@
     "where": "16th Street and Wood Street",
     "point": [-122.2971, 37.8155],
     "services": ["sp-shattuck", "sp-california", "sp-ninth", "sp-ellsworth"],
-    "hearsay": "Wikipedia says so in two articles, and neither gives a source for what the platforms were for. The station's landmark file would settle it and was not looked for.",
     "basis": {
         "claims": [
             "wikipedia/elevated-platforms-at-16th-street-station",
@@ -17,12 +16,12 @@
             "kqed-2022/skeleton-of-an-elevated-train-line",
             "architect-and-engineer-1917/sixteenth-street-station-elevated-electric-trains"
         ],
-        "reasoning": "The four services are the Southern Pacific's lines from Berkeley, which the research has calling here. The point is as the research gives it."
+        "reasoning": "The Architect and Engineer of February 1917 has the station serve main line trains at grade and elevated electric trains for Oakland, Alameda and Berkeley. The four services are the Southern Pacific's lines from Berkeley, which the research has calling here. The point is as the research gives it."
     },
     "page": {
         "slug": "16th-street-station-platforms",
         "title": "Why does Oakland’s old 16th Street station have platforms upstairs?",
-        "summary": "They are said to have been built for the Southern Pacific’s electric trains, which crossed over the main line here.",
+        "summary": "They served the Southern Pacific’s electric trains, which crossed over the main line here.",
         "text": [
             [
                 {
