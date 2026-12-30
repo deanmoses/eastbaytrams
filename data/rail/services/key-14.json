@@ -95,6 +95,14 @@
                             "between": ["E 21st St", "E 24th St"]
                         },
                         {
+                            "track": "ot-e-24th-st",
+                            "between": ["25th Ave", "26th Ave"],
+                            "basis": {
+                                "claims": ["hanson-1959-03/1896-12-by-east-24th-street"],
+                                "reasoning": "The 1932 list goes from 25th Avenue to 26th Avenue and does not name the street between them. The line of 1896 crossed here, and the route is taken to have kept to it."
+                            }
+                        },
+                        {
                             "track": "ot-26th-ave",
                             "between": ["E 24th St", "E 27th St"]
                         },

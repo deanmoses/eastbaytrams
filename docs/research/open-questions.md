@@ -181,13 +181,6 @@ Many questions below end at the same few sources, none of which a session can re
 - **Would settle it:** Sappers' _Key System Streetcars_; the Oakland Tribune of late September and 1 October 1932; decision 26438; a Key System map or timetable of 1932 or 1933.
 - **In the data, 29 December 2026:** the owner chose to draw the route as one run, joined by Broadway from 14th Street to 12th Street as a guess, and on 12th Street in both directions. 11th Street is not drawn, and the routing's `incomplete` and the page's caveat say so.
 
-### How did route 14 get from 25th Avenue to 26th Avenue?
-
-- **Bears on:** `key-14`, the tracks `ot-25th-ave` and `ot-26th-ave`.
-- **Known:** Hanson's history of March 1959 has the line of 1896 go "E. 21st, 25th Avenue, E. 24th, 26th Avenue, E. 27th". The two avenues run side by side about 76 m apart, so the cars rode a block of East 24th Street. No track in `data/rail/tracks/` holds that block, and the old data's runs do not name the street. `data/legs-accepted.json` lets the gap stand.
-- **Looked:** the repo's research, on 28 December 2026. No map was read for the block.
-- **Would settle it:** nothing more is needed to know the street. Adding it is a new track in `data/rail/tracks/` and a leg on it in route 14's routing.
-
 ### How did the rails get from 23rd Avenue to the Park Street bridge?
 
 - **Bears on:** `key-9`, `ot-park-street`, the track `ot-29th-ave`.
@@ -438,3 +431,8 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Bore on:** `key-chestnut`, the track `key-chestnut-st`.
 - **Settled on 29 December 2026:** on 8th Street at Chestnut Street. The Railroad Commission's decisions of 1918, of 17 April 1925 and of 13 May 1935 all have it there, the second as "a connection with the double track street railway" on 8th Street, and so does the Oakland Tribune of 29 April 1918. The map used to follow today's street, which turns west into Adeline Street 22 m short of 8th Street. The 1927 map of the suburban lines draws every street there straight across 8th Street, though it does not letter Chestnut Street, and today's street is in one line on both sides of the gap, so the map now draws the last block straight.
+
+### How did route 14 get from 25th Avenue to 26th Avenue?
+
+- **Bore on:** `key-14`, the tracks `ot-25th-ave` and `ot-26th-ave`.
+- **Settled on 29 December 2026:** by the block of East 24th Street between them, now the track `ot-e-24th-st`. Hanson's history of March 1959 has the line of 1896 go "E. 21st, 25th Avenue, E. 24th, 26th Avenue, E. 27th". The 1932 list does not name the street, so that the route still crossed there in 1932 is inferred. The 1911 map draws a step in the line about there.

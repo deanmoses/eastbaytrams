@@ -1,0 +1,50 @@
+{
+    "id": "ot-e-24th-st",
+    "name": "East 24th Street",
+    "street": "E 24th St",
+    "from": "25th Ave",
+    "to": "26th Ave",
+    "basis": {
+        "claims": ["hanson-1959-03/1896-12-by-east-24th-street"],
+        "reasoning": "The history of 1959 has the line of 1896 go by this street from 25th Avenue to 26th Avenue. That the rails of 1932 still crossed here is taken from this: the 1932 list has the two avenues one after the other and does not name East 24th Street."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/25th-ave-unnamed"],
+                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A red line runs north from the east end of East 21st Street, steps aside part way and reaches the line lettered 27 St. This block is taken for the step. The street is the one that fits where the line lies."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1896-12",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1896-12-opened"],
+                        "reasoning": "Of: East 21st Street to Fruitvale Avenue."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-03-27",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-03-27-closed"],
+                        "reasoning": "Of: East 18th Street to Fruitvale Avenue, as route 14. The last cars ran that Saturday evening."
+                    }
+                }
+            }
+        }
+    ]
+}

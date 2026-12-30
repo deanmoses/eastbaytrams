@@ -63,18 +63,6 @@
   },
   {
     "fault": "turn",
-    "street": "26th Ave",
-    "kinds": [
-      "tram"
-    ],
-    "at": [
-      -122.2268,
-      37.787
-    ],
-    "reason": "A real corner drawn on the wrong block. Route 14 crossed from 25th Avenue to 26th Avenue by a block of East 24th Street that no track in data/rail/tracks/ holds, so the build joins the two avenues by a straight link where they come nearest, about 76 m, some 200 m south of East 24th Street. The mend is a track for that block: docs/research/open-questions.md has the question. Looked at on 29 December 2026."
-  },
-  {
-    "fault": "turn",
     "street": "Lakeshore Ave",
     "kinds": [
       "tram"

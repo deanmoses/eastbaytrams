@@ -65,11 +65,5 @@
         "track": "ot-29th-ave",
         "name": "Park St",
         "reason": "Open: 23rd Avenue and Park Street both reach 29th Avenue at the foot of the bridge, so the track has no length. How the rails came from 23rd Avenue to the Park Street bridge was not read from a map. docs/research/open-questions.md has it."
-    },
-    {
-        "fault": "legs apart",
-        "track": "ot-26th-ave",
-        "name": "E 24th St",
-        "reason": "Open: route 14 rode the block of East 24th Street between 25th and 26th avenues, and no track holds it. Adding one needs the street in the old data's runs too. docs/research/open-questions.md has it."
     }
 ]
