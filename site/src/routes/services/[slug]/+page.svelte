@@ -144,7 +144,7 @@ it, under "Service pages".
             {/each}
             {service.stub ? 'The rails were owned by' : 'It was run by'}
             {#each data.ranBy as ran, at (ran.company)}
-                {at > 0 ? 'and' : ''}
+                {at > 0 ? ' and ' : ''}
                 {#if ran.slug === undefined}{ran.name}{:else}<a href={resolve('/companies/[slug]', { slug: ran.slug })}>
                         {ran.name}
                     </a>{/if}{ran.when === undefined ? '' : ` ${ran.when}`}{at === data.ranBy.length - 1 ? '.' : ''}
