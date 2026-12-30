@@ -11,6 +11,16 @@ export const load: PageServerLoad = () =>
     curled({
         ...whole('history'),
         services: list.length,
+        trams: list.filter((service) => service.type === 'tram').length,
+        trains: list.filter((service) => service.type === 'train').length,
+        /** The years of the first tram and the last in any town, where the towns' records give them. */
+        years: {
+            from: towns.flatMap((town) => town.first?.date.slice(0, 4) ?? []).toSorted()[0],
+            to: towns
+                .flatMap((town) => town.last?.date.slice(0, 4) ?? [])
+                .toSorted()
+                .at(-1),
+        },
         /** Every town with a page, north to south. */
         towns: towns.map(({ name, slug }) => ({ name, slug })),
         traces: traces.length,

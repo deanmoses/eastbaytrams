@@ -107,3 +107,39 @@ export const routeNamed = (number: string | undefined): string =>
     number !== undefined && /^\d+$/v.test(number) ? `Route ${number}` : 'This line';
 
 export const inMiles = (metres: number): string => (metres / 1609.344).toFixed(1);
+
+const UNITS = [
+    'one',
+    'two',
+    'three',
+    'four',
+    'five',
+    'six',
+    'seven',
+    'eight',
+    'nine',
+    'ten',
+    'eleven',
+    'twelve',
+    'thirteen',
+    'fourteen',
+    'fifteen',
+    'sixteen',
+    'seventeen',
+    'eighteen',
+    'nineteen',
+];
+const TENS = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+/** A count below a hundred in words, as "thirty-four", to begin a sentence with. A larger one stays in figures. */
+export function spelled(count: number): string {
+    if (count < 1 || count > 99) return String(count);
+    const unit = UNITS[(count % 10) - 1];
+    const tens = TENS[Math.floor(count / 10) - 2];
+    if (count < 20 || tens === undefined) return UNITS[count - 1] ?? String(count);
+    return unit === undefined ? tens : `${tens}-${unit}`;
+}
+
+/** A count with its noun: the number in words where it begins a sentence or is twelve or less, as "twelve tram lines". */
+export const counted = (count: number, noun: string, plural = `${noun}s`, begins = false): string =>
+    `${begins || count <= 12 ? spelled(count) : String(count)} ${count === 1 ? noun : plural}`;

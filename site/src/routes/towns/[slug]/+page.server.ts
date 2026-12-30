@@ -22,9 +22,22 @@ export const load: PageServerLoad = ({ params }) => {
         }),
         /** The historic photographs taken in the town. */
         photos: photographsIn(page.name),
-        /** The companies that ran in the town, each with its page's address, the one with the most services first. */
+        /**
+         * The companies that ran in the town, each with its page's address, the one with the most services first,
+         * and whether it ran one of the town's trams: a company that ran only trains here did not.
+         */
         companies: companies
             .filter((company) => company.towns.some((town) => town.slug === page.slug))
-            .map(({ slug, name }) => ({ slug, name })),
+            .map(({ slug, name, services }) => ({
+                slug,
+                name,
+                trams: services.some(
+                    (service) =>
+                        service.group !== 'train' &&
+                        page.trams.some((tram) =>
+                            tram.slug === undefined ? tram.heading === service.heading : tram.slug === service.slug,
+                        ),
+                ),
+            })),
     });
 };

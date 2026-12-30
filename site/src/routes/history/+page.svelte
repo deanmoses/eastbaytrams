@@ -12,7 +12,10 @@ reader might come with.
     import WholeMap from '#lib/blocks/WholeMap.svelte';
     import type { PageProps } from './$types';
 
+    import { counted } from '#lib/words.ts';
+
     let { data }: PageProps = $props();
+    const capital = (words: string): string => words.charAt(0).toUpperCase() + words.slice(1);
 </script>
 
 <PageHead
@@ -23,7 +26,15 @@ reader might come with.
 <main>
     <!-- The no-break spaces leave one place to break: "The East Bay", "Historic Rail Network". -->
     <PageTitle title="The East&nbsp;Bay Historic&nbsp;Rail&nbsp;Network">
-        <p>In the 1920s, trams carried more than 100 million passengers a year through the East Bay.</p>
+        <p>
+            {#if data.years.from !== undefined && data.years.to !== undefined}
+                For {Number(data.years.to) - Number(data.years.from)} years, from {data.years.from} to {data.years.to},
+                the East Bay was a land of trams.
+            {/if}
+            At its peak in the 1920s, the network carried more than 100 million passengers a year.
+            {capital(counted(data.trams, 'tram line', 'tram lines', true))} and {counted(data.trains, 'train line')} ran through
+            {counted(data.towns.length, 'town')}.
+        </p>
     </PageTitle>
 
     <MapFigure>
