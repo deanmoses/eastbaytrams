@@ -2,6 +2,17 @@
     "id": "oakland-traction",
     "name": "Oakland Traction",
     "when": {
+        "from": {
+            "date": "1898-03-21",
+            "basis": {
+                "claims": [
+                    "hanson-1959-03/1898-03-21-became-oakland-transit",
+                    "hanson-1959-02/1898-03-22-central-avenue-became-oakland-transit",
+                    "history-of-piedmont/oakland-transit-formed-1898-03-01"
+                ],
+                "reasoning": "The company is taken to begin when the Oakland Transit Co. first ran trams: its later names, Oakland Traction among them, were that company renamed, which docs/domain-model.md holds to be one company. Sappers has the company formed on March 1, 1898. Hanson has the first tram companies take its name on March 21 and 22, and the earlier of his days is kept as the first on which it ran a service."
+            }
+        },
         "to": {
             "date": "1912",
             "basis": {
@@ -49,6 +60,7 @@
     "page": {
         "slug": "oakland-traction",
         "title": "Oakland Traction",
-        "summary": "Oakland Traction ran the trams of Oakland, Berkeley and the towns beside them on the map of 1911. In 1912 it was merged into the company that became the Key System."
+        "summary": "Oakland Traction ran the trams of Oakland, Berkeley and the towns beside them on the map of 1911. In 1912 it was merged into the company that became the Key System.",
+        "began": "under the name Oakland Transit"
     }
 }
