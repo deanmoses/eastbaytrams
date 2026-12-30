@@ -111,7 +111,7 @@
             "type": "object",
             "properties": {
                 "reason": {
-                    "description": "The rule it rests on. `in copyright` is for a work in copyright or not shown to be free: we state its facts and reproduce nothing of it. docs/research/photographs.md explains the others.",
+                    "description": "The rule it rests on. `in copyright` is for a work in copyright or not shown to be free: we state its facts, and may quote a sentence or two of its words with attribution. We reproduce no picture, map or longer passage of it. docs/research/photographs.md explains the others.",
                     "enum": [
                         "published before 1931",
                         "US government work",
