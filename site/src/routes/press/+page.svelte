@@ -9,6 +9,7 @@ docs/research/comparables.md.
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
+    import Quotation from '#lib/blocks/Quotation.svelte';
     import historicMap from '#lib/pictures/press-map.webp?w=1200;768;540&enhanced';
     import tramFront from '#lib/pictures/press-tram-front.webp?w=1200;768;540&enhanced';
     import tramSide from '#lib/pictures/press-tram-side.webp?w=1200;768;540&enhanced';
@@ -56,9 +57,7 @@ docs/research/comparables.md.
 </script>
 
 <!-- Under each quote, since a reporter copies one at a time. -->
-{#snippet by()}
-    <footer>Dean Moses, founder of East&nbsp;Bay Trams</footer>
-{/snippet}
+{#snippet by()}Dean Moses, founder of East&nbsp;Bay Trams{/snippet}
 
 <PageHead
     title="Press"
@@ -137,56 +136,47 @@ docs/research/comparables.md.
                 a new ferry terminal
             </a> at the Marina.
         </p>
-        <blockquote>
-            <p>
-                &ldquo;For years I drove to the Berkeley Marina to catch the Tideline ferry to San Francisco. It was
-                great. My commute never felt like a grind. But how much more magical would it have been to get to the
-                ferry by tram?&rdquo;
-            </p>
-            {@render by()}
-        </blockquote>
+        <Quotation
+            words={[
+                `For years I drove to the Berkeley Marina to catch the Tideline ferry to San Francisco. It was great. My commute never felt like a grind. But how much more magical would it have been to get to the ferry by tram?`,
+            ]}
+            {by}
+        />
         <h3>Why trams?</h3>
-        <blockquote>
-            <p>
-                &ldquo;Ninety percent of the trips out of my house are on foot. It&rsquo;s healthy, it&rsquo;s scenic,
-                it&rsquo;s social. But that means my world is fairly small. Trams would make it bigger. I could pop over
-                to Oakland or Solano for lunch, or catch a show, and never need the car.&rdquo;
-            </p>
-            {@render by()}
-        </blockquote>
+        <Quotation
+            words={[
+                `Ninety percent of the trips out of my house are on foot. It’s healthy, it’s scenic, it’s social. But that means my world is fairly small. Trams would make it bigger. I could pop over to Oakland or Solano for lunch, or catch a show, and never need the car.`,
+            ]}
+            {by}
+        />
         <h3>On trams and buses</h3>
-        <blockquote>
-            <p>
-                &ldquo;Buses do an important job, and we need them. But I&rsquo;ve never been on one that made me happy.
-                A tram ride can be the best part of the trip.&rdquo;
-            </p>
-            {@render by()}
-        </blockquote>
+        <Quotation
+            words={[
+                `Buses do an important job, and we need them. But I’ve never been on one that made me happy. A tram ride can be the best part of the trip.`,
+            ]}
+            {by}
+        />
         <h3>On streets people love</h3>
-        <blockquote>
-            <p>
-                &ldquo;The most beloved streets in the world are made for walking, and trams fit right in. They can rub
-                shoulders with pedestrians. They can cross a plaza or a park. They can even run on grass.&rdquo;
-            </p>
-            {@render by()}
-        </blockquote>
+        <Quotation
+            words={[
+                `The most beloved streets in the world are made for walking, and trams fit right in. They can rub shoulders with pedestrians. They can cross a plaza or a park. They can even run on grass.`,
+            ]}
+            {by}
+        />
         <h3>On bikes</h3>
-        <blockquote>
-            <p>
-                &ldquo;I ride a bike. But what about when it&rsquo;s raining? Or cold, like every evening here? Berkeley
-                is aging, and I don&rsquo;t see many 70-year-olds on bikes. That&rsquo;s going to be me in 20 years.
-                Trams work for all of us, all the time.&rdquo;
-            </p>
-            {@render by()}
-        </blockquote>
+        <Quotation
+            words={[
+                `I ride a bike. But what about when it’s raining? Or cold, like every evening here? Berkeley is aging, and I don’t see many 70-year-olds on bikes. That’s going to be me in 20 years. Trams work for all of us, all the time.`,
+            ]}
+            {by}
+        />
         <h3>On going driverless</h3>
-        <blockquote>
-            <p>
-                &ldquo;We can&rsquo;t afford to run a tram every five minutes with a driver on each one. Without
-                drivers, we might.&rdquo;
-            </p>
-            {@render by()}
-        </blockquote>
+        <Quotation
+            words={[
+                `We can’t afford to run a tram every five minutes with a driver on each one. Without drivers, we might.`,
+            ]}
+            {by}
+        />
     </section>
 
     <section class="wide">
@@ -274,22 +264,6 @@ docs/research/comparables.md.
     .address {
         font-size: var(--size-lead);
         overflow-wrap: anywhere;
-    }
-
-    blockquote {
-        margin: var(--space-xs) 0 var(--space-l);
-        padding-inline-start: var(--space-m);
-        border-inline-start: 3px solid var(--gold);
-    }
-
-    blockquote p {
-        margin: 0;
-    }
-
-    blockquote footer {
-        margin-top: var(--space-2xs);
-        font-size: var(--size-small);
-        font-style: italic;
     }
 
     .wide {

@@ -7,12 +7,14 @@ off. docs/history-pages.md plans it, under "Traces pages".
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
+    import Citation from '#lib/blocks/Citation.svelte';
     import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import Notice from '#lib/blocks/Notice.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
+    import Quotation from '#lib/blocks/Quotation.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described } from '#lib/head.ts';
     import type { PageProps } from './$types';
@@ -122,18 +124,17 @@ off. docs/history-pages.md plans it, under "Traces pages".
         {#if trace.single}
             <p>One source alone says this. Nothing else read so far confirms it.</p>
         {/if}
-        {#each trace.sources as source (source.url)}
-            <h3><a href={source.url}>{source.title}</a></h3>
-            <p>
-                <small>{source.kind}{source.reliability === undefined ? '' : ` ${source.reliability}`}</small>
-            </p>
-            <ul>
-                {#each source.says as said (said.words)}
-                    <li>
-                        {#if said.quoted}<q>{said.words}</q>{:else}{said.words}{/if}
-                    </li>
-                {/each}
-            </ul>
+        {#each trace.sources as source (source.citation.url)}
+            {#each source.says as said (said.words)}
+                {#if !said.quoted}<p>{said.words}</p>{/if}
+            {/each}
+            {#if source.says.some((said) => said.quoted)}
+                <Quotation excerpts words={source.says.filter((said) => said.quoted).map((said) => said.words)}>
+                    {#snippet by()}<Citation citation={source.citation} />{/snippet}
+                </Quotation>
+            {:else}
+                <p class="cited">Source: <Citation citation={source.citation} /></p>
+            {/if}
         {/each}
     </section>
 
@@ -143,3 +144,10 @@ off. docs/history-pages.md plans it, under "Traces pages".
         <p><a href={resolve('/')}>East Bay Trams</a> is a campaign to bring the network back.</p>
     </section>
 </main>
+
+<style>
+    .cited {
+        margin-top: calc(-1 * var(--space-xs));
+        font-size: var(--size-small);
+    }
+</style>

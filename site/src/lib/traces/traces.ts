@@ -6,7 +6,8 @@ import { calledOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
 import type { Claim } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
-import { kindOf } from '../sources/sources.ts';
+import { citationOf } from '../sources/sources.ts';
+import type { Citation } from '../sources/sources.ts';
 
 export type { Trace } from '../../built/schemas/trace.d.ts';
 
@@ -14,15 +15,9 @@ export type { Trace } from '../../built/schemas/trace.d.ts';
 const REACH = { across: 900, up: 600 };
 const METRES_PER_DEGREE = 111_320;
 
-/** A source a trace rests on, with what it says of the trace. */
+/** A page of a source a trace rests on, with what it says of the trace there. */
 interface TraceSource {
-    title: string;
-    /** Where it says so: the page of the first of its claims. */
-    url: string;
-    /** What kind of source it is, in a sentence. */
-    kind: string;
-    /** How far to trust it, where its record says. */
-    reliability: string | undefined;
+    citation: Citation;
     /** What it says, each in its own words where they were copied, and in ours where not. */
     says: { words: string; quoted: boolean }[];
 }
@@ -143,15 +138,14 @@ export function tracePages(
                 .filter((other) => other.partOf === trace.id)
                 .flatMap(linkOf)
                 .toSorted((a, b) => a.name.localeCompare(b.name)),
-            sources: works.map((id) => {
-                const source = sources.sources[id];
-                const said = rests.filter((claim) => claim.source === id);
-                if (source === undefined) throw new Error(`${from} rests on the source ${id}, which is not there.`);
+            sources: [...new Set(rests.map((claim) => claim.url))].map((url) => {
+                const said = rests.filter((claim) => claim.url === url);
+                const [first] = said;
+                const source = first === undefined ? undefined : sources.sources[first.source];
+                if (first === undefined || source === undefined)
+                    throw new Error(`${from} rests on a claim of ${url} whose source is not there.`);
                 return {
-                    title: source.isPartOf === undefined ? source.title : `${source.title}, ${source.isPartOf}`,
-                    url: said[0]?.url ?? source.url,
-                    kind: kindOf(source),
-                    reliability: source.reliability,
+                    citation: citationOf(source, first),
                     says: said.map((claim) => ({
                         words: claim.quote ?? claim.statement ?? '',
                         quoted: claim.quote !== undefined,
