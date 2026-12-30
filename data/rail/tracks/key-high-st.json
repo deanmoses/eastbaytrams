@@ -30,9 +30,8 @@
                 "from": {
                     "date": "1888",
                     "basis": {
-                        "claims": ["wikipedia/1888-opened"],
-                        "against": ["localwiki/1888-08-laundry-farm"],
-                        "reasoning": "19 May 1888 by this source; August 1888 by Oakland LocalWiki. Not placed: the source has a short piece of the route opened, and which piece was not found."
+                        "claims": ["wikipedia/1888-opened", "localwiki/1888-08-laundry-farm"],
+                        "reasoning": "19 May 1888 by this source; August 1888 by Oakland LocalWiki. Only the year is held, which both fit. Not placed: the source has a short piece of the route opened, and which piece was not found."
                     }
                 }
             }

@@ -5,8 +5,10 @@
         "from": {
             "date": "1911-06-11",
             "basis": {
-                "claims": ["oakland-tribune/1911-06-12-through-trains-on-twelfth-street"],
-                "against": ["oakland-tribune/1911-06-26-large-cars-off-twelfth-street"],
+                "claims": [
+                    "oakland-tribune/1911-06-12-through-trains-on-twelfth-street",
+                    "oakland-tribune/1911-06-26-large-cars-off-twelfth-street"
+                ],
                 "reasoning": "The first day of through trains. A single car had met the trains at Poplar Street since 1909 or before. The large cars were off the line again by 26 June 1911, and when through trains came back is not known."
             }
         },
@@ -178,7 +180,7 @@
                                     "bridge-report-1927/12th-st-unnamed"
                                 ],
                                 "against": ["tundria-1932/route-a"],
-                                "reasoning": "The trains are taken to have shared the trams' rails."
+                                "reasoning": "The trains are taken to have shared the trams' rails. The 1932 list has them on 11th Street. Every other source read has the line on 12th Street, and they are followed."
                             }
                         },
                         {

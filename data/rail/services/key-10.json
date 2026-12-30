@@ -15,13 +15,11 @@
             "basis": {
                 "claims": [
                     "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
-                    "railroad-commission/1948-05-25-buses-on-route-10"
-                ],
-                "against": [
+                    "railroad-commission/1948-05-25-buses-on-route-10",
                     "chicagorailfan/1948-06-01-piedmont-avenue",
                     "history-of-piedmont/1948-06-01-piedmont-line-abandoned"
                 ],
-                "reasoning": "The last part of the route to close: Piedmont Avenue to Piedmont. The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June."
+                "reasoning": "The last part of the route to close: Piedmont Avenue to Piedmont. The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; other sources give 1 and 27 June. The day is not settled, so the month is held, which all of these fit."
             }
         }
     },

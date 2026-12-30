@@ -25,7 +25,7 @@
                     "basis": {
                         "claims": ["oakland-tribune/1912-01-04-opened"],
                         "against": ["wikipedia/1912-01-03-california-street"],
-                        "reasoning": "A partial service. 3 January by Wikipedia."
+                        "reasoning": "A partial service. 3 January by Wikipedia. The newspaper of the day itself is followed."
                     }
                 }
             }
@@ -35,9 +35,8 @@
                 "to": {
                     "date": "1933-03",
                     "basis": {
-                        "claims": ["wikipedia/1933-03-closed"],
-                        "against": ["east-bay-hills-project/1933-03-26-california-street"],
-                        "reasoning": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                        "claims": ["wikipedia/1933-03-closed", "east-bay-hills-project/1933-03-26-california-street"],
+                        "reasoning": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project. The day is not settled, so the month is held, which both fit."
                     }
                 }
             }

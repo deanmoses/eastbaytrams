@@ -29,7 +29,7 @@
                     "basis": {
                         "claims": ["san-francisco-call/1911-06-27-opened"],
                         "against": ["wikipedia/1911-06-29-webster-street-electric"],
-                        "reasoning": "Printed that morning as going into effect that day."
+                        "reasoning": "Printed that morning as going into effect that day. Wikipedia has 29 June 1911, citing a paper that was not seen. The newspaper of the time is followed."
                     }
                 }
             }

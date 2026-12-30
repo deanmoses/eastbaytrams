@@ -31,7 +31,7 @@
                     "basis": {
                         "claims": ["hanson-1959-02/1893-03-11-opened"],
                         "against": ["chicagorailfan/west-16th-street-row"],
-                        "reasoning": "1893 by chicagorailfan. The source names the 16th Street line and not its ends, so the day is held for the whole track."
+                        "reasoning": "1893 by chicagorailfan. Hanson's history, which gives the month, is followed over the table, which gives a year and names no source. The source names the 16th Street line and not its ends, so the day is held for the whole track."
                     }
                 }
             }

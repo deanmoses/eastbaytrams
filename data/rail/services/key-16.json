@@ -5,9 +5,8 @@
         "from": {
             "date": "1888",
             "basis": {
-                "claims": ["wikipedia/1888-opened"],
-                "against": ["localwiki/1888-08-laundry-farm"],
-                "reasoning": "The earliest opening held for any street of the route: the whole route. That the cars there were this service from then is not shown. 19 May 1888 by this source; August 1888 by Oakland LocalWiki."
+                "claims": ["wikipedia/1888-opened", "localwiki/1888-08-laundry-farm"],
+                "reasoning": "The earliest opening held for any street of the route: the whole route. That the cars there were this service from then is not shown. 19 May 1888 by this source; August 1888 by Oakland LocalWiki. Only the year is held, which both fit."
             }
         },
         "to": {

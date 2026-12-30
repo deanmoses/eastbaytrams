@@ -57,13 +57,11 @@
                     "basis": {
                         "claims": [
                             "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
-                            "railroad-commission/1948-05-25-buses-on-route-10"
-                        ],
-                        "against": [
+                            "railroad-commission/1948-05-25-buses-on-route-10",
                             "history-of-piedmont/1948-06-26-route-11-buses",
                             "chicagorailfan/1948-06-26-oakland-avenue"
                         ],
-                        "reasoning": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June."
+                        "reasoning": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 26 June. The day is not settled, so the month is held, which all of these fit."
                     }
                 }
             }

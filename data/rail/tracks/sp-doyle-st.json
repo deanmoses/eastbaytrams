@@ -41,9 +41,11 @@
                 "to": {
                     "date": "1941-07-25",
                     "basis": {
-                        "claims": ["western-railroader-news/1941-07-25-closed-2"],
-                        "against": ["sp-bulletin/1941-07-26-service-discontinued"],
-                        "reasoning": "The last runs were that evening. The company's magazine gives 26 July."
+                        "claims": [
+                            "western-railroader-news/1941-07-25-closed-2",
+                            "sp-bulletin/1941-07-26-service-discontinued"
+                        ],
+                        "reasoning": "The last runs were on the evening of 25 July. The company's magazine has service discontinued on 26 July, which is taken as the first day without trains, so the two agree."
                     }
                 }
             }
