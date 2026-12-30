@@ -5,7 +5,7 @@
     "kind": "street",
     "town": "Alameda",
     "where": "Round the east end, from High Street to Encinal Avenue",
-    "point": [-122.2265, 37.7637],
+    "point": [-122.22646, 37.75812],
     "services": ["sp-lincoln", "sp-encinal"],
     "basis": {
         "claims": [

@@ -5,7 +5,7 @@
     "kind": "street",
     "town": "Alameda",
     "where": "From High Street to Fernside Boulevard",
-    "point": [-122.2344, 37.7563],
+    "point": [-122.23257, 37.75512],
     "services": ["sp-encinal", "sp-lincoln"],
     "basis": {
         "claims": [
