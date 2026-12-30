@@ -1,0 +1,18 @@
+{
+    "id": "san-jose-ave",
+    "street": "San Jose Ave",
+    "formerly": [
+        {
+            "names": ["Jefferson St"],
+            "towns": ["Alameda"],
+            "where": "Versailles Avenue east to San Leandro Bay",
+            "until": {
+                "date": "by 1908"
+            },
+            "basis": {
+                "claims": ["husted-directory/1908-jefferson-see-san-jose-avenue"],
+                "reasoning": "The year was not found: earlier guides to Alameda were not read."
+            }
+        }
+    ]
+}

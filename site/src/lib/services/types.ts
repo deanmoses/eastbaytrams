@@ -45,7 +45,7 @@ export interface StreetRidden {
     formerly: FormerName[];
 }
 
-/** An old name of a street, in words for a page. */
+/** A historic name of a street, in words for a page. */
 export interface FormerName {
     /** Spelled out, such as `Grove Street`. */
     name: string;

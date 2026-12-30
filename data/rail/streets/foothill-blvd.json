@@ -1,0 +1,39 @@
+{
+    "id": "foothill-blvd",
+    "street": "Foothill Blvd",
+    "formerly": [
+        {
+            "names": ["East 16th St"],
+            "towns": ["Oakland"],
+            "between": ["2nd Ave", "23rd Ave"],
+            "where": "2nd Avenue to 23rd Avenue",
+            "until": {
+                "date": "about 1927"
+            },
+            "basis": {
+                "claims": [
+                    "polk-directory/1926-foothill-from-east-16th-and-23rd",
+                    "polk-directory/1927-foothill-from-2nd-avenue-and-east-16th"
+                ],
+                "reasoning": "Between the 1926 and 1927 directories. The ordinance was not found."
+            }
+        },
+        {
+            "names": ["Talcott Ave"],
+            "towns": ["Oakland"],
+            "between": ["23rd Ave", "26th Ave"],
+            "where": "23rd Avenue to 26th Avenue",
+            "until": {
+                "date": "by 1925"
+            },
+            "basis": {
+                "claims": [
+                    "husted-directory/1907-talcott-avenue-including-former-names",
+                    "polk-husted-directory/1912-talcott-avenue-23rd-to-26th",
+                    "polk-directory/1925-foothill-from-east-16th-and-23rd"
+                ],
+                "reasoning": "Still Talcott Avenue in the 1912 directory. East of 26th Avenue it was Foothill Boulevard by 1910."
+            }
+        }
+    ]
+}

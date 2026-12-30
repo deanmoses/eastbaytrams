@@ -9,8 +9,18 @@
             "$ref": "common.schema.json#/$defs/id"
         },
         "type": {
-            "description": "What kind of work it is. A `newspaper` or a `magazine` is a run of issues, and an `article` is one piece in one issue.",
-            "enum": ["map", "newspaper", "magazine", "article", "book", "government record", "report", "website"]
+            "description": "What kind of work it is. A `newspaper` or a `magazine` is a run of issues, a `directory` a run of yearly editions, and an `article` is one piece in one issue.",
+            "enum": [
+                "map",
+                "newspaper",
+                "magazine",
+                "directory",
+                "article",
+                "book",
+                "government record",
+                "report",
+                "website"
+            ]
         },
         "primary": {
             "description": "True where it was made at the time of what it reports, and false where it was written later, looking back.",

@@ -1,0 +1,18 @@
+{
+    "id": "lake-merritt-blvd",
+    "street": "Lake Merritt Blvd",
+    "formerly": [
+        {
+            "names": ["12th St"],
+            "towns": ["Oakland"],
+            "where": "the 12th Street dam, from the east shore of the lake to 1st Avenue",
+            "until": {
+                "date": "about 2011"
+            },
+            "basis": {
+                "claims": ["localwiki/12th-street-dam-became-lake-merritt-boulevard"],
+                "reasoning": "About 2011 to 2013. The date and the act were not found."
+            }
+        }
+    ]
+}

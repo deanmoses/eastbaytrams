@@ -1,10 +1,9 @@
 // Joins the files a town page is made from into the facts each page shows. It reads no file itself: built.ts hands it
 // their contents, and towns.test.ts does the same from disk. site/CLAUDE.md says more, under "Town pages".
 import { isStretch } from '../map/drawing.ts';
-import type { OldNames } from '../map/network.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, kindOf, sourcesOf } from '../rail/records.ts';
-import type { Records } from '../rail/records.ts';
+import type { FormerNames, Records } from '../rail/records.ts';
 import { formerNames, inWords, spelledOut } from '../words.ts';
 import { frameOf, lengthOf } from '../map/measure.ts';
 import type { Told } from '../rail/told.ts';
@@ -40,7 +39,7 @@ function eventOf(entry: NonNullable<Town['page']>['first']): TownEvent | undefin
 function streetsOf(
     town: string,
     inside: Stretch[],
-    names: OldNames,
+    names: FormerNames,
     firstOf: (stretch: Stretch) => string | undefined,
 ): StreetHere[] {
     const streets = [...new Set(inside.map((stretch) => stretch.properties.street))];
@@ -66,15 +65,15 @@ function streetsOf(
 const spot = (point: readonly number[]): string => point.join(',');
 
 /**
- * Every town's page, north to south. `told` is what the records tell of every service, `names` the map file's old
- * street names, and `services` the service pages, which a town's page links to. It fails when the files disagree about which towns there are.
+ * Every town's page, north to south. `told` is what the records tell of every service, `names` the streets' historic
+ * names, by today's name, and `services` the service pages, which a town's page links to. It fails when the files disagree about which towns there are.
  */
 export function townPages(
     towns: Town[],
     limits: Limits[],
     told: Told[],
     network: Network,
-    names: OldNames,
+    names: FormerNames,
     records: Records,
     services: ServicePage[],
     sources: Sources,

@@ -1,0 +1,13 @@
+{
+    "id": "polk-directory",
+    "type": "directory",
+    "primary": true,
+    "title": "Polk's Oakland City Directory",
+    "creator": "R. L. Polk & Co.",
+    "url": "https://archive.org/details/polksoaklandcali1928rlpo",
+    "rights": {
+        "reason": "in copyright",
+        "evidence": "The editions read run from 1918 to 1943. Whether the copyright of those of 1931 and after was renewed was not looked up, so the run is held not to be free."
+    },
+    "reliability": "Read as the OCR text the Internet Archive serves, so the spelling of a minor name may be an error of the OCR. The run that follows the Polk-Husted directories. The editions of 1925 to 1927 are titled Polk's Oakland, Berkeley, Alameda Directory."
+}

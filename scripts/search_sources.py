@@ -285,10 +285,10 @@ def spellings(phrase: str) -> set[str]:
 
 
 def old_names(phrase: str) -> list[dict]:
-    """What the map's settings say a street of today was called in the trams' time."""
+    """What the records in data/rail/streets/ say a street of today was called in the trams' time."""
     asked = spellings(phrase)
-    streets = json.loads((REPO / "maps/network/settings.json").read_text())["names"]["streets"]
-    return [entry for street, entries in streets.items() if asked & spellings(street) for entry in entries]
+    streets = [json.loads(path.read_text()) for path in sorted((REPO / "data/rail/streets").glob("*.json"))]
+    return [entry for street in streets if asked & spellings(street["street"]) for entry in street["formerly"]]
 
 
 def misread(db: sqlite3.Connection, word: str) -> set[str]:
@@ -329,7 +329,7 @@ def ways(db: sqlite3.Connection, term: str, then: bool, fuzzy: bool) -> set[str]
         found |= spellings(part)
         if then:
             for entry in old_names(part):
-                for name in entry["name"].split(";"):
+                for name in entry["names"]:
                     found |= spellings(name)
     if fuzzy:
         for way in list(found):
@@ -343,7 +343,7 @@ def ways(db: sqlite3.Connection, term: str, then: bool, fuzzy: bool) -> set[str]
 def tell_old_names(term: str) -> None:
     """Say what a street asked for was called in the trams' time."""
     told = [
-        f"{e['name']} ({e['town']}{', until ' + str(e['until']) if e.get('until') else ''})"
+        f"{'; '.join(e['names'])} ({' and '.join(e['towns'])}{', until ' + e['until']['date'] if 'until' in e else ''})"
         for part in term.split("|")
         for e in old_names(part)
     ]
@@ -478,7 +478,9 @@ def main() -> None:
     parser.add_argument(
         "--in", dest="within", metavar="PART", help="only files with this in their path, as trib or dirs/"
     )
-    parser.add_argument("--then", action="store_true", help="look for a street's old names too, from the network data")
+    parser.add_argument(
+        "--then", action="store_true", help="look for a street's historic names too, from data/rail/streets/"
+    )
     parser.add_argument(
         "--fuzzy", action="store_true", help="let a word of five letters or more have one misread letter"
     )

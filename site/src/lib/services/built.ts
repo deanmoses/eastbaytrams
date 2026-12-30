@@ -3,9 +3,9 @@
 // The service pages and their index both read it. site/CLAUDE.md says more, under "Service pages".
 import { resolve } from '$app/paths';
 import overlaps from '#buses/overlaps.json';
-import { file, network, names } from '#lib/map/built.ts';
+import { file, network } from '#lib/map/built.ts';
 import type { Card } from '#lib/map/types.ts';
-import { claims, records } from '#lib/rail/built.ts';
+import { claims, names, records } from '#lib/rail/built.ts';
 import { toldOf } from '#lib/rail/told.ts';
 import { listOf, mainStreets, servicePages } from '#lib/services/services.ts';
 import type { ServicePage } from '#lib/services/types.ts';

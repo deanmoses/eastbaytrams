@@ -1,0 +1,18 @@
+{
+    "id": "24th-st",
+    "street": "24th St",
+    "formerly": [
+        {
+            "names": ["Elm St"],
+            "towns": ["Oakland"],
+            "where": "San Pablo Avenue to Oakland Avenue",
+            "until": {
+                "date": "1896"
+            },
+            "basis": {
+                "claims": ["oakland-tribune/1896-10-22-elm-street-to-24th-street"],
+                "reasoning": "The 1887 directory already has 24th Street here, so the two names overlapped."
+            }
+        }
+    ]
+}

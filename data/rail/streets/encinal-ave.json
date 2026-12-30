@@ -1,0 +1,18 @@
+{
+    "id": "encinal-ave",
+    "street": "Encinal Ave",
+    "formerly": [
+        {
+            "names": ["Monroe St"],
+            "towns": ["Alameda"],
+            "where": "Versailles Avenue east to San Leandro Bay",
+            "until": {
+                "date": "by 1908"
+            },
+            "basis": {
+                "claims": ["husted-directory/1908-monroe-see-encinal-avenue"],
+                "reasoning": "The year was not found: earlier guides to Alameda were not read."
+            }
+        }
+    ]
+}

@@ -1,6 +1,7 @@
 // How a page puts the data in words: a street's name spelled out, a date, a length, and what a street was called in
 // the cars' time.
-import type { OldNames } from './map/network.ts';
+import { plain } from './rail/records.ts';
+import type { FormerNames } from './rail/records.ts';
 
 const WORDS = new Map([
     ['St', 'Street'],
@@ -55,7 +56,7 @@ export function inWords(date: string, when?: 'by' | 'after' | 'about'): string {
     return when === undefined ? words : `${when} ${words}`;
 }
 
-/** When an old street name went, in words: `until 1996`, `until about 1911`, `until 1921 or earlier`. */
+/** When a street's historic name went, in words: `until 1996`, `until about 1911`, `until 1921 or earlier`. */
 function untilOf(date: string, when?: 'by' | 'after' | 'about'): string {
     if (when === 'by') return `until ${inWords(date)} or earlier`;
     return `until ${inWords(date, when)}`;
@@ -72,32 +73,32 @@ export function wasCalled(old: { name: string; where: string; until: string | un
     return `Was ${old.name}${until}${where}.`;
 }
 
-/** How an old name's date is to be read, where the map file says: it holds the word as any text. */
-function readAs(when: string | undefined): 'by' | 'after' | 'about' | undefined {
+/** How a date is to be read, where it starts with the word: `by 1907` is 1907 or earlier. */
+function readAs(date: string): 'by' | 'after' | 'about' | undefined {
+    const [when] = date.split(' ', 1);
     return when === 'by' || when === 'after' || when === 'about' ? when : undefined;
 }
 
 /**
- * What a street was called in the cars' time, in words for a page, from the map file's old names. `inTown` chooses
- * by an old name's town, and a name that went before `first`, the year of the street's first rails, is left out: it
+ * What a street was called in the cars' time, in words for a page, from the street records' historic names. `inTown`
+ * chooses by a name's towns, and a name that went before `first`, the year of the street's first rails, is left out: it
  * is not one its cars ran under.
  */
 export function formerNames(
-    old: OldNames[string] | undefined,
+    old: FormerNames[string] | undefined,
     inTown: (towns: string[]) => boolean,
     first: string | undefined,
 ): { name: string; town: string; where: string; until: string | undefined }[] {
     return (old ?? [])
-        .filter((entry) => inTown((entry.town ?? '').split(' and ')))
-        .filter((entry) => first === undefined || entry.until === undefined || entry.until.slice(0, 4) >= first)
+        .filter((entry) => inTown(entry.towns))
+        .filter(
+            (entry) => first === undefined || entry.until === undefined || plain(entry.until.date).slice(0, 4) >= first,
+        )
         .map((entry) => ({
-            name: entry.name
-                .split(';')
-                .map((name) => spelledOut(name.trim()))
-                .join(' or '),
-            town: entry.town ?? '',
+            name: entry.names.map((name) => spelledOut(name)).join(' or '),
+            town: entry.towns.join(' and '),
             where: entry.where ?? '',
-            until: entry.until === undefined ? undefined : untilOf(entry.until, readAs(entry.when)),
+            until: entry.until === undefined ? undefined : untilOf(plain(entry.until.date), readAs(entry.until.date)),
         }));
 }
 

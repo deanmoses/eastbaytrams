@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
-import { readClaims, readMap, readRecords } from '../rail/read-records.ts';
+import { readClaims, readMap, readRecords, readNames } from '../rail/read-records.ts';
 import { calledOf, companyOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { inMiles, inWords, spelledOut, wasCalled } from '../words.ts';
@@ -24,7 +24,7 @@ const network = networkOf(file, records.services);
 const overlaps = read('maps/buses/overlaps.json') as Overlaps;
 const sources = readSources();
 
-const pages = servicePages(told, network, file.names ?? {}, records, overlaps, sources);
+const pages = servicePages(told, network, readNames(), records, overlaps, sources);
 /** The page of the tram with a number. */
 const page = (number: string) => {
     const found = pages.find((candidate) => candidate.number === number);

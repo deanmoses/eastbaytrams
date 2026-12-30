@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "network-map.schema.json",
     "title": "NetworkMap",
-    "description": "The historic network as lines on today's streets: `maps/network/data/network.geojson`, which a build traces from the records in `data/rail/`. GeoJSON. It holds where things are and the ids of what is there, and nothing a record says in words: a reader takes names, sources and reasons from the records, by id. `names` is the one exception, held in words until old street names are records. It is the only built file of the network: the files of one layer each are gone.",
+    "description": "The historic network as lines on today's streets: `maps/network/data/network.geojson`, which a build traces from the records in `data/rail/`. GeoJSON. It holds where things are and the ids of what is there, and nothing a record says in words: a reader takes names, sources and reasons from the records, by id. It is the only built file of the network: the files of one layer each are gone.",
     "type": "object",
     "properties": {
         "type": {
@@ -12,16 +12,6 @@
             "description": "What the file is and what built it, for a reader who opens it cold.",
             "type": "string",
             "minLength": 1
-        },
-        "names": {
-            "description": "What a street was called while cars ran on it, by today's name.",
-            "type": "object",
-            "additionalProperties": {
-                "type": "array",
-                "items": {
-                    "$ref": "#/$defs/oldName"
-                }
-            }
         },
         "piers": {
             "description": "The ferry piers the trains ran out on, which are gone. `ring` is the pier's outline in the trams' time, each corner once.",
@@ -367,38 +357,6 @@
             },
             "required": ["type", "geometry", "properties"],
             "additionalProperties": false
-        },
-        "oldName": {
-            "type": "object",
-            "properties": {
-                "name": {
-                    "type": "string"
-                },
-                "town": {
-                    "type": "string"
-                },
-                "where": {
-                    "type": "string"
-                },
-                "until": {
-                    "type": "string"
-                },
-                "when": {
-                    "type": "string"
-                },
-                "source": {
-                    "type": "string"
-                },
-                "strength": {
-                    "type": "string"
-                },
-                "note": {
-                    "type": "string"
-                }
-            },
-            "required": ["name"],
-            "additionalProperties": false,
-            "description": "An old name of a street, as `names` in the map's hand-written settings gives it: `where` is words, not geometry."
         }
     }
 }

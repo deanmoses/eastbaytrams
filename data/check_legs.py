@@ -16,7 +16,9 @@ files have it, block by block, and finds how far along it each cross street meet
 - a `between` of a track's `use` or `stretches` that runs against the track's `from` and `to`;
 - two of a track's `stretches` that lie over each other;
 - a part of a track that no service's leg and no stub covers;
-- a leg that begins far from where the leg before it ends, though the two name the same corner.
+- a leg that begins far from where the leg before it ends, though the two name the same corner;
+- a historic name of a street, in `rail/streets/`, in a town the street does not run in, or `between` two
+  names that do not both meet the street, or that are one spot on it.
 
 Run it from anywhere after changing a track or a service:
 
@@ -208,8 +210,9 @@ class Street:
 
 
 class Check:
-    def __init__(self, streets, tracks, services, accepted):
+    def __init__(self, streets, tracks, services, accepted, named=()):
         self.streets = streets
+        self.named = named
         self.tracks = {track["id"]: track for track in tracks}
         self.services = services
         self.accepted = accepted
@@ -221,7 +224,8 @@ class Check:
     def read(cls):
         tracks = [read(path) for path in sorted((HERE / "rail/tracks").glob("*.json"))]
         services = [read(path) for path in sorted((HERE / "rail/services").glob("*.json"))]
-        return cls(Streets.read(), tracks, services, read(ACCEPTED))
+        named = [read(path) for path in sorted((HERE / "rail/streets").glob("*.json"))]
+        return cls(Streets.read(), tracks, services, read(ACCEPTED), named)
 
     def say(self, text):
         """Records what is wrong, once however many legs come upon it."""
@@ -368,7 +372,35 @@ class Check:
             self.fault("one spot", track_id, pair[1], text)
         return found
 
+    def names(self):
+        """Holds each historic name of a street to today's streets: its towns, and the two names it lay between.
+
+        No fault here is let stand by the list: leave a `between` out where a cross street is gone.
+        """
+        for record in self.named:
+            street = self.streets.lay(record["street"], record.get("town"))
+            where = f"`{record['street']}`" + (f" in {record['town']}" if "town" in record else "")
+            for entry in record["formerly"]:
+                whose = f"street {record['id']}: its name `{entry['names'][0]}`"
+                for town in entry["towns"]:
+                    if not self.streets.of(record["street"], town):
+                        self.say(f"{whose} is in {town}, where maps/addresses/data/ has no {where}")
+                if "between" not in entry:
+                    continue
+                found = []
+                for name in entry["between"]:
+                    junctions = {node for block in self.streets.of(name) for node in block}
+                    met = [(street.piece[node], street.along[node]) for node in street.along if node in junctions]
+                    if not met:
+                        self.say(f"{whose} lies between `{name}`, which does not meet {where}")
+                    found.append(met)
+                if all(found) and not any(
+                    a[0] == b[0] and abs(a[1] - b[1]) >= SPOT for a in found[0] for b in found[1]
+                ):
+                    self.say(f"{whose} lies between two names that are one spot on {where}")
+
     def run(self):
+        self.names()
         for track in self.tracks.values():
             self.place_track(track)
         ridden = {name: [] for name in self.placed}

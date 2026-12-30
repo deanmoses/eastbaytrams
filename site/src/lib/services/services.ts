@@ -2,12 +2,11 @@
 // map and the buses. It reads no file itself: built.ts hands it their contents, and services.test.ts does the same
 // from disk. site/CLAUDE.md says more, under "Service pages".
 import { isStretch } from '../map/drawing.ts';
-import type { OldNames } from '../map/network.ts';
 import { between, frameOf, lengthOf, flat, segments, span } from '../map/measure.ts';
 import type { Flat } from '../map/measure.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, companyOf, kindOf, operatorOf, sourcesOf } from '../rail/records.ts';
-import type { Records } from '../rail/records.ts';
+import type { FormerNames, Records } from '../rail/records.ts';
 import type { Dated, Told } from '../rail/told.ts';
 import { formerNames, inWords, spelledOut } from '../words.ts';
 import type {
@@ -81,7 +80,7 @@ function streetsOf(
     listed: Told,
     rode: Stretch[],
     numberOf: Map<string, string>,
-    names: OldNames,
+    names: FormerNames,
     towns: string[],
 ): StreetRidden[] {
     const first = listed.opened.map((opening) => opening.date.slice(0, 4)).toSorted()[0];
@@ -99,7 +98,7 @@ function streetsOf(
             metres: Math.round(stretches.reduce((sum, stretch) => sum + lengthOf(stretch), 0)),
             shared: [...new Set(others)].toSorted(byNumber),
             // A street runs through several towns under one name today. Where the service's towns are known, only
-            // their old names are told.
+            // their historic names are told.
             formerly: formerNames(
                 names[street],
                 (named) => towns.length === 0 || named.some((town) => towns.includes(town)),
@@ -248,13 +247,13 @@ function checked(told: Told[]): void {
 
 /**
  * Every service's page: the services whose record has a `page`, the numbered trams first, then the trams with
- * no number, then the trains. `told` is what the records tell of every service, from `toldOf()`, and `names` the map
- * file's old street names. It fails when two pages share an address.
+ * no number, then the trains. `told` is what the records tell of every service, from `toldOf()`, and `names` the
+ * streets' historic names, by today's name. It fails when two pages share an address.
  */
 export function servicePages(
     told: Told[],
     network: Network,
-    names: OldNames,
+    names: FormerNames,
     records: Records,
     overlaps: Overlaps,
     sources: Sources,

@@ -1,0 +1,18 @@
+{
+    "id": "26th-ave",
+    "street": "26th Ave",
+    "formerly": [
+        {
+            "names": ["Shuey Ave"],
+            "towns": ["Oakland"],
+            "between": ["E 24th St", "E 27th St"],
+            "where": "East 24th Street to East 27th Street",
+            "until": {
+                "date": "by 1912"
+            },
+            "basis": {
+                "claims": ["polk-husted-directory/1912-shuey-avenue-now-26th-avenue"]
+            }
+        }
+    ]
+}

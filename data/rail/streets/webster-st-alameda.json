@@ -1,0 +1,18 @@
+{
+    "id": "webster-st-alameda",
+    "street": "Webster St",
+    "town": "Alameda",
+    "formerly": [
+        {
+            "names": ["Seventh St"],
+            "towns": ["Alameda"],
+            "until": {
+                "date": "by 1908"
+            },
+            "basis": {
+                "claims": ["husted-directory/1908-seventh-see-webster"],
+                "reasoning": "The guide does not say which stretch, and the year was not found. Oakland's Webster Street is another street, and kept its name."
+            }
+        }
+    ]
+}

@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import type { Limits } from '../towns/types.ts';
 import { networkOf } from '../map/network.ts';
 import { photosAt } from '../photos/photos.ts';
-import { readClaims, readMap, readPhotos, readRecords, readTraces } from '../rail/read-records.ts';
+import { readClaims, readMap, readPhotos, readRecords, readTraces, readNames } from '../rail/read-records.ts';
 import { toldOf } from '../rail/told.ts';
 import { servicePages } from '../services/services.ts';
 import type { Overlaps } from '../services/types.ts';
@@ -23,7 +23,7 @@ const network = networkOf(file, records.services);
 const services = servicePages(
     toldOf(records, file, claims),
     network,
-    file.names ?? {},
+    readNames(),
     records,
     read('maps/buses/overlaps.json') as Overlaps,
     sources,

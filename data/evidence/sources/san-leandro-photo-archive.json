@@ -1,0 +1,12 @@
+{
+    "id": "san-leandro-photo-archive",
+    "type": "website",
+    "primary": false,
+    "title": "San Leandro Historical Photo Archive",
+    "creator": "San Leandro Historical Photo Archive",
+    "url": "https://slhpda.appspot.com/slhpa/",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "Captions written long after the photographs, with no source given."
+}

@@ -1,0 +1,21 @@
+{
+    "id": "29th-ave",
+    "street": "29th Ave",
+    "formerly": [
+        {
+            "names": ["Park Ave"],
+            "towns": ["Oakland"],
+            "where": "the south end, at the tidal canal",
+            "until": {
+                "date": "about 1918"
+            },
+            "basis": {
+                "claims": [
+                    "polk-husted-directory/1912-29th-avenue-south-to-the-railroad",
+                    "polk-directory/1925-29th-avenue-from-the-tidal-canal"
+                ],
+                "reasoning": "The two editions read for 29th Avenue put the change between 1912 and 1925. It is taken to have come with 23rd Avenue's, between the 1917 and 1918 directories, since this end was part of the same Park Avenue."
+            }
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "id": "38th-ave",
+    "street": "38th Ave",
+    "formerly": [
+        {
+            "names": ["Liese Ave"],
+            "towns": ["Oakland"],
+            "where": "from the Southern Pacific tracks north to Allendale",
+            "until": {
+                "date": "about 1911"
+            },
+            "basis": {
+                "claims": [
+                    "husted-directory/1910-liese-avenue-38th-avenue",
+                    "polk-husted-directory/1911-liese-avenue-see-38th-avenue",
+                    "polk-husted-directory/1912-38th-avenue-including-former-liese"
+                ],
+                "reasoning": "Between the 1910 and 1911 directories. The tram was the Liese Avenue line, and the earlier name stayed in everyday use in 1912."
+            }
+        }
+    ]
+}

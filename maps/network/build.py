@@ -4,10 +4,10 @@
     python3 build.py --check    fail if the file is not what the records make
 
 Reads the records in data/rail/ (the tracks, and the services that rode them), the claims and sources in
-data/evidence/, settings.json (the places, the ways off the streets, the streets' other names and their old
-names), and data/streets.json and data/towns.json (the base data that fetch.py extracts). Writes
-data/network.geojson, whose shape data/schemas/network-map.schema.json gives, and prints what it could not
-trace or place. Standard library only. The website's map component draws the file.
+data/evidence/, settings.json (the places, the ways off the streets and the streets' other names), and
+data/streets.json and data/towns.json (the base data that fetch.py extracts). Writes data/network.geojson,
+whose shape data/schemas/network-map.schema.json gives, and prints what it could not trace or place. Standard
+library only. The website's map component draws the file.
 
 How it goes:
 
@@ -75,7 +75,7 @@ ABOUT = (
     "its rails rest on, the dated `use` that holds there and the `services` that rode those rails. A point is where a "
     "track or a service's run ends. The file holds ids and where things are: names, companies, kinds, sources and "
     "reasons are in the records, by id. `town` is the town whose limits of today a stretch lies in, from the "
-    "Census Bureau's places. `names`, at the top, gives what each street was called then, by today's name. "
+    "Census Bureau's places. "
     "The street geometry is from the US Census Bureau's TIGER/Line files."
 )
 # A line is tried against the towns' limits every this many metres.
@@ -1086,14 +1086,9 @@ class Network:
             self.ride(name, service)
         self.track_ends()
         features, lines = self.features()
-        drawn = {feature["properties"]["street"] for feature in features[:lines]}
-        stray = sorted(set(self.settings["names"]["streets"]) - drawn)
-        if stray:
-            self.fail(f"settings.json: `names` has {', '.join(stray)}, and no line is drawn there")
         head = {
             "type": "FeatureCollection",
             "about": ABOUT,
-            "names": {street: names for street, names in self.settings["names"]["streets"].items() if street in drawn},
             "piers": [{"name": name, "ring": pier["ring"]} for name, pier in self.settings["piers"].items()],
             "ferries": [
                 {"name": name, "lines": ferry["lines"], "points": ferry["points"]}

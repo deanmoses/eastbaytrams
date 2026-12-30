@@ -1,0 +1,22 @@
+{
+    "id": "hearst-ave",
+    "street": "Hearst Ave",
+    "formerly": [
+        {
+            "names": ["College Way"],
+            "towns": ["Berkeley"],
+            "between": ["Bonita Ave", "La Loma Ave"],
+            "where": "today's Bonita Avenue east to La Loma Avenue",
+            "until": {
+                "date": "about 1899"
+            },
+            "basis": {
+                "claims": [
+                    "husted-directory/1900-college-way-see-hearst-avenue",
+                    "husted-directory/1898-college-way-in-berkeley-addresses"
+                ],
+                "reasoning": "Between the 1898 and 1899 directories. Louisa Street is today's Bonita Avenue, and Bonte Avenue today's La Loma Avenue. The franchise of 1900 for the Euclid Avenue line still calls it College Way."
+            }
+        }
+    ]
+}

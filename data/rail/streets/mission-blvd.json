@@ -1,0 +1,22 @@
+{
+    "id": "mission-blvd",
+    "street": "Mission Blvd",
+    "formerly": [
+        {
+            "names": ["Castro St"],
+            "towns": ["Hayward"],
+            "between": ["B St", "D St"],
+            "where": "through downtown, by B, C and D streets",
+            "until": {
+                "date": "after 1928-05"
+            },
+            "basis": {
+                "claims": [
+                    "telephone-directory-1928/hayward-addresses-on-castro-street",
+                    "wikipedia/castro-street-now-mission-boulevard"
+                ],
+                "reasoning": "The year was not found. The trams to Hayward, to 1935, ran on Castro Street for most or all of their life."
+            }
+        }
+    ]
+}

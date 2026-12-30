@@ -1,0 +1,43 @@
+{
+    "id": "martin-luther-king-jr-way",
+    "street": "Martin Luther King Jr Way",
+    "formerly": [
+        {
+            "names": ["Grove St"],
+            "towns": ["Berkeley"],
+            "where": "the whole street in Berkeley",
+            "until": {
+                "date": "1983-11-08"
+            },
+            "basis": {
+                "claims": ["localwiki/grove-street-renamed-in-berkeley"],
+                "reasoning": "The resolution's date is taken over the newspaper of 2003. The trams only ever knew it as Grove Street."
+            }
+        },
+        {
+            "names": ["Grove St"],
+            "towns": ["Oakland"],
+            "where": "the whole street in Oakland",
+            "until": {
+                "date": "1984-07-24"
+            },
+            "basis": {
+                "claims": ["localwiki/grove-street-renamed-in-oakland"]
+            }
+        },
+        {
+            "names": ["Sherman St"],
+            "towns": ["Berkeley"],
+            "until": {
+                "date": "about 1894"
+            },
+            "basis": {
+                "claims": [
+                    "husted-directory/1900-grove-including-west-and-sherman",
+                    "husted-directory/1894-sherman-in-berkeley-addresses"
+                ],
+                "reasoning": "The guide does not say which stretch. The addresses put Sherman Street at Dwight Way, Addison Street, Channing Way and other central cross streets. It became Grove Street."
+            }
+        }
+    ]
+}

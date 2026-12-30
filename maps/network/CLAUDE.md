@@ -11,7 +11,7 @@ This folder draws nothing. The website's map component, `site/src/lib/map/Networ
 
 ## Files
 
-- `settings.json` — what the build needs that is no record of the network, written by hand: `places`, `straightened`, `own ground`, `piers`, `ferries`, `also called` and `names`, which "Streets, places and ids" and "Old street names" describe. `fetch.py`, `data/check_legs.py` and `scripts/search_sources.py` read it too.
+- `settings.json` — what the build needs that is no record of the network, written by hand: `places`, `straightened`, `own ground`, `piers`, `ferries` and `also called`, which "Streets, places and ids" describes. `fetch.py`, `data/check_legs.py` and `scripts/search_sources.py` read it too.
 - `labels.json`, `labels-1916.json` — a framing of each layer for the website's map, the routes of 1932 and the track of about 1916: the `frame` of the world it shows, its `width`, the lettering and the title plate. Written by hand. `site/src/lib/map/types.ts` has their shape, as `Picture`.
 - `fetch.py` — downloads US Census Bureau TIGER/Line files and writes `data/`. Standard library only. It keeps its downloads in `.cache/`, which git ignores.
 - `suspects-accepted.json` — the shape faults in `data/network.geojson` that are known and let stand, each with a reason. Written by hand. "Shape faults" below.
@@ -25,7 +25,7 @@ After changing a track or a service in `data/rail/`, run `python3 build.py`, the
 
 A service's leg in `data/rail/services/` names a track and the two cross streets it rode between, and the build traces it along the Census's streets.
 
-- **Names are today's, as the Census spells them:** `Martin Luther King Jr Way`, not the Grove Street of 1932. What a street was called then is in `names` in `settings.json`, as "Old street names" says. The build finds where two streets meet, and when two street names meet in more than one place it takes the shortest run.
+- **Names are today's, as the Census spells them:** `Martin Luther King Jr Way`, not the Grove Street of 1932. What a street was called then is in its record in `data/rail/streets/`, which `data/CLAUDE.md` describes. The build finds where two streets meet, and when two street names meet in more than one place it takes the shortest run.
 - **An end or a cross street may be a place** from `places` in `settings.json`, a point given as longitude and latitude, where no cross street marks the spot.
 - **Rails that left the streets are a way in `own ground`,** in `settings.json`: a name of today, and for each piece its points in order and the `source` they were read from. A track gives that name as its `street`, and the tracks at its ends name it as their cross street. A piece that `carries on` lengthens a street of today, and the way then has that street's name. **Write an end as the exact point of the street's junction in `data/streets.json`,** or the way does not join the street. Take the points from a map the campaign may publish from, never from OpenStreetMap or an in-copyright map. The Geological Survey's old sheets draw such track, and lie up to 230 m off today's streets, so measure a sheet against corners near the track before reading points off it.
 - **A stretch that has been bent since the trams is put back in `straightened`,** in `settings.json`: today's stretch by its two ends, `today`, and the `points` it ran by, with the `source`. Both ends are exact points of junctions in `data/streets.json`. Chestnut Street in Oakland is the one entry: today it turns into Adeline Street just short of 8th Street, and drew as a hook.
@@ -57,16 +57,6 @@ The website's code has a finder of shape faults in `data/network.geojson`, in `s
 - **A track's end is marked `goes_on`** where its own `goes on` says so, and where a service that rode it to that end has a run that goes on from there.
 - **`fetch.py` takes every street the records name,** the cross streets of every `between` too, so `data/streets.json` changes when a record names a new one. A new cross street can move a line a few metres: of the two roadways of a divided street the build keeps the one more streets cross. In December 2026 eight new cross streets moved about 900 m each of Market Street and Martin Luther King Jr Way 8 m to the side.
 - **A street name in two towns is told apart by which stretch makes a run shortest,** and a track's `town` is only checked: the build stops where a track that has one is traced in another town.
-
-## Old street names
-
-`names` in `settings.json` gives, for a street written here under today's name, what it was called while trams or trains ran on it. It came from `docs/research/street-names.md` on 27 December 2026.
-
-- **One entry for each old name on each stretch:** `name`, `town`, `where` in words, `until`, `source` and `strength`. `until` is read with `when`, as a line's dates are. An entry without `until` means the date was not found.
-- **`where` is words, not geometry.** Grove Street was the whole of today's Martin Luther King Jr Way, but Main Street was only Albany's part of Solano Avenue. Nothing ties an old name to a stretch of the geometry, so a page that shows one has to show `where` with it.
-- **Only names a tram or train could have run under.** Names that went before any rails, spellings, and streets that are only cross streets here are left in the research file. So are its nine streets not researched.
-- **`source` is in the research file's short names,** such as `D1926` for a city directory, not ids of the sources in `data/evidence/sources/`.
-- **The build copies the entries into `data/network.geojson`,** under `names` at the top, and stops if one is for a street no line is drawn on.
 
 ## The geometry file
 
@@ -139,7 +129,7 @@ They describe the routes layer and how it is drawn.
 
 - **The date is 5 December 1932,** the date of the route list.
 - **Trams only.** The Key System's transbay trains and the Southern Pacific's trains are left off.
-- **Street names are today's,** so a reader can find their own street. The old names are in the data but not on the map.
+- **Street names are today's,** so a reader can find their own street. The historic names are in `data/rail/streets/` but not on the map.
 - **The shoreline is today's,** from the Census. The 1932 shore lay further east: the Berkeley Marina, the Emeryville peninsula, Treasure Island, the Oakland airport and much of the Oakland and Alameda waterfront are later fill.
 - **The reservoirs and lakes in the hills are left off.** Lake Merritt stays.
 

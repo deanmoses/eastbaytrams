@@ -1,0 +1,13 @@
+{
+    "id": "husted-directory",
+    "type": "directory",
+    "primary": true,
+    "title": "Husted's Oakland, Alameda and Berkeley Directory",
+    "creator": "F. M. Husted",
+    "url": "https://archive.org/details/hustedsoaklandal1900hust",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "The editions read are those of 1889-90 to 1910."
+    },
+    "reliability": "Read as the OCR text the Internet Archive serves, so the spelling of a minor name may be an error of the OCR. A street guide's own cross-reference, as \"MASON, changed to Ashby av\", is firm. A count of how often a name appears in residents' addresses, edition by edition, is rougher. An edition was compiled some months before the year on its cover, and names linger. No edition for 1904 or 1905 is on the Internet Archive."
+}

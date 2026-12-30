@@ -1,0 +1,49 @@
+{
+    "id": "international-blvd",
+    "street": "International Blvd",
+    "formerly": [
+        {
+            "names": ["East 14th St"],
+            "towns": ["Oakland"],
+            "where": "1st Avenue to the San Leandro line",
+            "until": {
+                "date": "1996"
+            },
+            "basis": {
+                "claims": [
+                    "localwiki/east-14th-street-became-international-boulevard",
+                    "wikipedia/east-14th-street-renamed-1996"
+                ],
+                "reasoning": "In San Leandro the street is still East 14th Street. Wikipedia's article on Fruitvale says the name lasted until 1995."
+            }
+        },
+        {
+            "names": ["San Leandro Road"],
+            "towns": ["Oakland"],
+            "where": "east of about 23rd Avenue, through Fruitvale and Elmhurst",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1906-10-30-east-fourteenth-street-san-leandro-road",
+                    "husted-directory/1907-san-leandro-road-see-east-14th"
+                ],
+                "reasoning": "Both names were in use in 1906 and 1907. When the earlier one went was not found."
+            }
+        },
+        {
+            "names": ["Hayward Avenue", "Haywards Road"],
+            "towns": ["San Leandro"],
+            "where": "through the town",
+            "until": {
+                "date": "by 1921"
+            },
+            "basis": {
+                "claims": [
+                    "husted-directory/1907-san-leandro-addresses-on-hayward-avenue",
+                    "polk-directory/1921-san-leandro-addresses-on-east-14th",
+                    "san-leandro-photo-archive/haywards-road-later-east-14th-street"
+                ],
+                "reasoning": "Still Hayward Avenue in the 1907 directory, so the electric line of 1892 opened under the earlier name. The editions of 1908 to 1918 do not cover San Leandro."
+            }
+        }
+    ]
+}

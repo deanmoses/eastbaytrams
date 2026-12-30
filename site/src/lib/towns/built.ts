@@ -2,8 +2,8 @@
 // and its lines from maps/network/, the services from data/rail/, and the service pages it links to. The town pages,
 // their index and the service pages read it. site/CLAUDE.md says more, under "Town pages".
 import { townPages } from '#lib/towns/towns.ts';
-import { network, names } from '#lib/map/built.ts';
-import { records, towns } from '#lib/rail/built.ts';
+import { network } from '#lib/map/built.ts';
+import { names, records, towns } from '#lib/rail/built.ts';
 import { pages as services, told } from '#lib/services/built.ts';
 import limits from '#maps/data/towns.json';
 import { sources } from '#lib/sources/built.ts';

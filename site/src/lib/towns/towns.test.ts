@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { isStretch, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
-import { readClaims, readMap, readRecords, readTowns } from '../rail/read-records.ts';
+import { readClaims, readMap, readRecords, readTowns, readNames } from '../rail/read-records.ts';
 import { calledOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { servicePages } from '../services/services.ts';
@@ -19,7 +19,7 @@ const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, re
 const contents = readTowns();
 const towns = read('maps/network/data/towns.json') as Limits[];
 const file = readMap();
-const names = file.names ?? {};
+const names = readNames();
 const records = readRecords();
 const network = networkOf(file, records.services);
 const sources = readSources();

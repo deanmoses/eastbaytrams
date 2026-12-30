@@ -1,0 +1,77 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "street.schema.json",
+    "title": "Street",
+    "description": "A street the rails lay in, and what it was called while cars ran on it, where that differs from today's name. A street has a record only where it had another name then: a name that went before any rails is left in docs/research/street-names.md.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "$ref": "common.schema.json#/$defs/id"
+        },
+        "street": {
+            "description": "The street by today's name as the Census spells it, which is the name its tracks give as their `street`: `Martin Luther King Jr Way`.",
+            "type": "string",
+            "minLength": 1
+        },
+        "town": {
+            "description": "The town the street is in, by today's limits, where its tracks give one: a street of the same name in another town is another street.",
+            "type": "string",
+            "minLength": 1
+        },
+        "formerly": {
+            "description": "The names the street had, one entry for each name on each stretch. `until` is when the name went, and is left out where the date was not found. `basis` says why the name is held for that stretch.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "names": {
+                        "description": "The name as it was written then, in the Census's short forms: `Grove St`. More than one where sources of the time use several for the same stretch.",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                    },
+                    "towns": {
+                        "description": "The towns, by today's limits, that the name was used in. With no `between`, the name is held for the street's whole length in them, unless `where` says less.",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                    },
+                    "between": {
+                        "description": "The two cross streets of today that the name lay between, where both ends are known and are still there. Left out where an end is not known, is a street since gone, or is no street.",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                    },
+                    "where": {
+                        "description": "Where the name applied, in words for a page, which follow `Was Grove Street until 1983:`. Left out where no source says.",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "until": {
+                        "$ref": "common.schema.json#/$defs/moment"
+                    },
+                    "basis": {
+                        "$ref": "common.schema.json#/$defs/basis"
+                    }
+                },
+                "required": ["names", "towns", "basis"],
+                "additionalProperties": false
+            }
+        }
+    },
+    "required": ["id", "street", "formerly"],
+    "additionalProperties": false
+}

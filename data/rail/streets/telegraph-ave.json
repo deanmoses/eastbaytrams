@@ -1,0 +1,36 @@
+{
+    "id": "telegraph-ave",
+    "street": "Telegraph Ave",
+    "formerly": [
+        {
+            "names": ["Choate St"],
+            "towns": ["Berkeley"],
+            "where": "Allston Way to Dwight Way",
+            "until": {
+                "date": "about 1890"
+            },
+            "basis": {
+                "claims": [
+                    "wpa-berkeley-1941/choate-street-renamed-1890",
+                    "husted-directory/1900-choate-see-telegraph-avenue",
+                    "husted-directory/1891-choate-in-berkeley-addresses"
+                ],
+                "reasoning": "1890 by the history; the directories still use the earlier name in 1891 and drop it by 1895."
+            }
+        },
+        {
+            "names": ["Humboldt Ave"],
+            "towns": ["Berkeley", "Oakland"],
+            "where": "Dwight Way south",
+            "until": {
+                "date": "about 1891"
+            },
+            "basis": {
+                "claims": [
+                    "husted-directory/1900-humboldt-avenue-see-telegraph-avenue",
+                    "husted-directory/1891-humboldt-avenue-in-addresses"
+                ]
+            }
+        }
+    ]
+}

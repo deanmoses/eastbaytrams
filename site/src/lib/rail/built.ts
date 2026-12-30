@@ -1,8 +1,10 @@
 // The records under data/rail/ and the claims under data/evidence/claims/, read once at build time.
-// Every page that needs a service, a track, a company or a town reads them here. A test reads them through
+// Every page that needs a service, a track, a company, a town or a street's historic names reads them here. A test reads them through
 // read-records.ts.
 import type { Town } from '#lib/towns/types.ts';
-import type { Company, Records, Service, Track } from '#lib/rail/records.ts';
+import { formerNamesOf } from '#lib/rail/records.ts';
+import type { Company, FormerNames, Records, Service, Track } from '#lib/rail/records.ts';
+import type { Street } from '../../built/schemas/street.d.ts';
 import type { Claim } from '#lib/rail/told.ts';
 
 const services: Record<string, Service> = import.meta.glob('#data/rail/services/*.json', {
@@ -23,6 +25,14 @@ export const records: Records = {
     tracks: Object.values(tracks),
     companies: Object.values(companies),
 };
+
+const streets: Record<string, Street> = import.meta.glob('#data/rail/streets/*.json', {
+    eager: true,
+    import: 'default',
+});
+
+/** What each street was called while cars ran on it, by today's name. */
+export const names: FormerNames = formerNamesOf(Object.values(streets));
 
 const places: Record<string, Town> = import.meta.glob('#data/rail/towns/*.json', {
     eager: true,

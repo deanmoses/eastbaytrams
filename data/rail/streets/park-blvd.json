@@ -1,0 +1,34 @@
+{
+    "id": "park-blvd",
+    "street": "Park Blvd",
+    "formerly": [
+        {
+            "names": ["4th Ave"],
+            "towns": ["Oakland"],
+            "where": "East 18th Street to about East 38th Street",
+            "until": {
+                "date": "1912"
+            },
+            "basis": {
+                "claims": [
+                    "localwiki/4th-avenue-became-park-boulevard",
+                    "oakland-tribune/1912-10-01-park-boulevard-formerly-fourth-avenue",
+                    "polk-husted-directory/1912-4th-avenue-to-east-38th",
+                    "polk-husted-directory/1917-park-boulevard-from-east-18th"
+                ],
+                "reasoning": "The tram of the 1890s was the 4th Avenue line."
+            }
+        },
+        {
+            "names": ["13th Ave"],
+            "towns": ["Oakland"],
+            "where": "the upper part, beyond the junction with 13th Avenue",
+            "until": {
+                "date": "by 1917"
+            },
+            "basis": {
+                "claims": ["polk-husted-directory/1917-park-boulevard-late-13th-avenue"]
+            }
+        }
+    ]
+}

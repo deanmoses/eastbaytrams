@@ -1,0 +1,47 @@
+{
+    "id": "harrison-st",
+    "street": "Harrison St",
+    "formerly": [
+        {
+            "names": ["Walsworth Ave"],
+            "towns": ["Oakland"],
+            "where": "from near 29th Street north to Monte Vista Avenue",
+            "until": {
+                "date": "1924-12"
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1907-04-10-walsworth-avenue-to-harrison-street",
+                    "oakland-tribune/1924-12-10-walsworth-avenue-to-harrison-street",
+                    "polk-directory/1933-walsworth-avenue-now-harrison"
+                ],
+                "reasoning": "Proposed in 1907, and still Walsworth Avenue in the directories of 1907 to 1917. Changed by the ordinance of December 1924."
+            }
+        },
+        {
+            "names": ["Oakland Ave"],
+            "towns": ["Oakland"],
+            "where": "24th Street to the south end of Walsworth Avenue",
+            "until": {
+                "date": "1907"
+            },
+            "basis": {
+                "claims": ["oakland-tribune/1907-04-10-oakland-avenue-to-harrison-street"],
+                "reasoning": "The ordinance as recommended; its final text was not seen."
+            }
+        },
+        {
+            "names": ["Harrison Boulevard"],
+            "towns": ["Oakland"],
+            "between": ["20th St", "24th St"],
+            "where": "20th Street to 24th Street",
+            "until": {
+                "date": "1907"
+            },
+            "basis": {
+                "claims": ["oakland-tribune/1907-04-10-harrison-boulevard-to-harrison-street"],
+                "reasoning": "The ordinance as recommended; its final text was not seen."
+            }
+        }
+    ]
+}

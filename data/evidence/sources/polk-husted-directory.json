@@ -1,0 +1,13 @@
+{
+    "id": "polk-husted-directory",
+    "type": "directory",
+    "primary": true,
+    "title": "Polk-Husted Directory Co.'s Oakland, Berkeley and Alameda Directory",
+    "creator": "Polk-Husted Directory Co.",
+    "url": "https://archive.org/details/polkhusteddirect1911polk",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "The editions read are those of 1911 to 1917."
+    },
+    "reliability": "Read as the OCR text the Internet Archive serves, so the spelling of a minor name may be an error of the OCR. The run that follows Husted's, read the same way."
+}

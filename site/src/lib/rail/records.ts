@@ -3,12 +3,26 @@
 // itself: built.ts hands the records to a build, and read-records.ts to a test. The records' own types are made from their schemas, in src/built/schemas/.
 import type { Company } from '../../built/schemas/company.d.ts';
 import type { Service } from '../../built/schemas/service.d.ts';
+import type { Street } from '../../built/schemas/street.d.ts';
 import type { Track } from '../../built/schemas/track.d.ts';
 import type { Kind } from '../map/types.ts';
 
 export type { Company } from '../../built/schemas/company.d.ts';
 export type { Service } from '../../built/schemas/service.d.ts';
 export type { Track } from '../../built/schemas/track.d.ts';
+
+/** What each street was called while cars ran on it, by today's name: the entries of every street of that name. */
+export type FormerNames = Record<string, Street['formerly']>;
+
+/**
+ * The historic names of every street that has a record, by the street's name of today. A name in two towns, as
+ * Webster Street, is two records and one entry here: each name says which towns it was used in.
+ */
+export function formerNamesOf(streets: Street[]): FormerNames {
+    const names: FormerNames = {};
+    for (const { street, formerly } of streets) names[street] = [...(names[street] ?? []), ...formerly];
+    return names;
+}
 
 /** The records of the historic network. */
 export interface Records {

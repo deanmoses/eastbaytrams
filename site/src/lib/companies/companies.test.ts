@@ -6,7 +6,7 @@ import { townPages } from '../towns/towns.ts';
 import type { Limits } from '../towns/types.ts';
 import { isStretch, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
-import { readClaims, readMap, readRecords, readTowns } from '../rail/read-records.ts';
+import { readClaims, readMap, readRecords, readTowns, readNames } from '../rail/read-records.ts';
 import { kindOf, operatorOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { servicePages } from '../services/services.ts';
@@ -18,7 +18,7 @@ const repo = new URL('../../../../', import.meta.url);
 const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, repo), 'utf8'));
 
 const file = readMap();
-const names = file.names ?? {};
+const names = readNames();
 const records = readRecords();
 const network = networkOf(file, records.services);
 const sources = readSources();

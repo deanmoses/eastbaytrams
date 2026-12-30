@@ -1,6 +1,6 @@
 # Street names then and now
 
-For every street the old network data named on the morning of 27 December 2026, in its routes and its track: whether it had another name while trams or trains ran, about 1869 to 1958, and when the name changed. Researched on 27 December 2026, online only. The route data is written in today's names, and `names` in `maps/network/settings.json` now carries the old names a tram or train ran under.
+For every street the old network data named on the morning of 27 December 2026, in its routes and its track: whether it had another name while trams or trains ran, about 1869 to 1958, and when the name changed. Researched on 27 December 2026, online only. The route data is written in today's names. The names a tram or train ran under are records now, one to a street, in `data/rail/streets/`, with the claims they rest on in `data/evidence/claims/`: change a name there, and add what a source says here only as research. The names that went before any rails, the spellings, the streets that are only cross streets and the streets not researched are in this file alone.
 
 ## How to read it
 

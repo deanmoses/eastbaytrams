@@ -29,6 +29,7 @@ FOLDERS = {
     "company": "data/rail/companies",
     "photo": "data/rail/photos",
     "service": "data/rail/services",
+    "street": "data/rail/streets",
     "town": "data/rail/towns",
     "track": "data/rail/tracks",
     "trace": "data/rail/traces",
@@ -150,6 +151,9 @@ def against_records() -> list[str]:
             "path" in image for image in json.loads((HERE / "../photos/images.json").read_text()).values()
         ),
         "select count(*) from services": len(list(HERE.glob("rail/services/*.json"))),
+        "select count(*) from street_names": sum(
+            len(json.loads(p.read_text())["formerly"]) for p in HERE.glob("rail/streets/*.json")
+        ),
         "select count(*) from towns": len(list(HERE.glob("rail/towns/*.json"))),
         "select count(*) from tracks": len(tracks),
         "select count(*) from traces": len(list(HERE.glob("rail/traces/*.json"))),

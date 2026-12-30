@@ -1,0 +1,23 @@
+{
+    "id": "solano-ave",
+    "street": "Solano Ave",
+    "formerly": [
+        {
+            "names": ["Main St"],
+            "towns": ["Albany"],
+            "between": ["Cleveland Ave", "Masonic Ave"],
+            "where": "the Southern Pacific tracks east to Masonic Avenue",
+            "until": {
+                "date": "about 1926"
+            },
+            "basis": {
+                "claims": [
+                    "polk-husted-directory/1911-main-street-albany",
+                    "polk-directory/1925-albany-addresses-on-main-street",
+                    "polk-directory/1926-albany-addresses-on-solano-avenue"
+                ],
+                "reasoning": "Between the 1925 and 1926 directories."
+            }
+        }
+    ]
+}

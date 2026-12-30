@@ -31,6 +31,8 @@
 --   select id, file from photos where not has_copy
 -- Photographs by the work they were printed in:
 --   select printed_in, count(*) from photos where printed_in is not null group by all order by 2 desc
+-- What a street was called on a day, where it had another name then:
+--   select street, names, towns, "where", until.date from street_names where (until.latest < '1932-12-05') is not true
 -- Each town's first and last tram, and the tracks that name it:
 --   select name, type, first_tram.date, last_tram.date, (select count(*) from tracks where town = towns.name) from towns
 --
@@ -61,6 +63,8 @@ select id, json_extract(json, '$."' || id || '"') as record
 from (select json, unnest(json_keys(json)) as id from read_json_objects('photos/images.json'));
 create view raw.services as
 select filename, json as record from read_json_objects('data/rail/services/*.json', filename = true);
+create view raw.streets as
+select filename, json as record from read_json_objects('data/rail/streets/*.json', filename = true);
 create view raw.towns as
 select filename, json as record from read_json_objects('data/rail/towns/*.json', filename = true);
 create view raw.tracks as
@@ -141,6 +145,19 @@ select
     record->>'$.from' as starts_at, record->>'$.to' as ends_at,
     coalesce(record->>'$.basis.claims[*]', []) as claims, record->>'$.basis.reasoning' as reasoning
 from raw.tracks;
+
+-- A street's historic names, a row for each name on each stretch. `until` is when the name went.
+create view staging.street_names as
+select
+    id, street, town, coalesce(n->>'$.names[*]', []) as names, coalesce(n->>'$.towns[*]', []) as towns,
+    n->>'$.between[0]' as between_start, n->>'$.between[1]' as between_end, n->>'$.where' as "where",
+    staging.moment(n->'$.until') as until,
+    coalesce(n->>'$.basis.claims[*]', []) as claims, n->>'$.basis.reasoning' as reasoning
+from (
+    select record->>'$.id' as id, record->>'$.street' as street, record->>'$.town' as town,
+        unnest(record->'$.formerly[*]') as n
+    from raw.streets
+);
 
 create view staging.track_owners as
 select
@@ -262,6 +279,7 @@ select distinct kind, record->>'$.id' as record, unnest(record->>'$..claims[*]')
 from (
     select 'company' as kind, record from raw.companies
     union all select 'service', record from raw.services
+    union all select 'street', record from raw.streets
     union all select 'track', record from raw.tracks
     union all select 'trace', record from raw.traces
 );
@@ -275,6 +293,7 @@ create view photos as
 select p.*, i.path is not null as has_copy, i.width, i.height, i.original_width, i.original_height
 from staging.photos p left join staging.photo_images i on i.photo = p.id;
 create view photo_cars as from staging.photo_cars;
+create view street_names as from staging.street_names;
 create view towns as from staging.towns;
 create view town_sources as from staging.town_sources;
 create view tracks as from staging.tracks;

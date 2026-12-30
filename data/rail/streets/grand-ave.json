@@ -1,0 +1,47 @@
+{
+    "id": "grand-ave",
+    "street": "Grand Ave",
+    "formerly": [
+        {
+            "names": ["22nd St"],
+            "towns": ["Oakland"],
+            "where": "Telegraph Avenue west to the bay",
+            "until": {
+                "date": "1949"
+            },
+            "basis": {
+                "claims": [
+                    "localwiki/22nd-street-became-west-grand-avenue",
+                    "polk-directory/1943-22nd-street-still-listed"
+                ],
+                "reasoning": "The 22nd Street of the Key Route's line."
+            }
+        },
+        {
+            "names": ["Pleasant Valley Ave"],
+            "towns": ["Oakland", "Piedmont"],
+            "where": "Perry Street north to Piedmont Avenue",
+            "until": {
+                "date": "by 1907"
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1896-10-22-lake-avenue-to-pleasant-valley-avenue",
+                    "husted-directory/1907-pleasant-valley-avenue-now-grand"
+                ],
+                "reasoning": "Lake Avenue before 1896."
+            }
+        },
+        {
+            "names": ["Boulevard Terrace"],
+            "towns": ["Oakland"],
+            "where": "Webster Street to Lake Merritt",
+            "until": {
+                "date": "by 1907"
+            },
+            "basis": {
+                "claims": ["husted-directory/1907-boulevard-terrace-now-grand"]
+            }
+        }
+    ]
+}

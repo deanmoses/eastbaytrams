@@ -1,0 +1,29 @@
+{
+    "id": "kala-bagai-way",
+    "street": "Kala Bagai Way",
+    "formerly": [
+        {
+            "names": ["Stanford Pl"],
+            "towns": ["Berkeley"],
+            "between": ["University Ave", "Center St"],
+            "where": "University Avenue to Center Street, on the east side of the Southern Pacific's station",
+            "until": {
+                "date": "by 1925"
+            },
+            "basis": {
+                "claims": ["railroad-commission-volumes/decision-15634-key-system-east-side"],
+                "reasoning": "The decision of November 13, 1925 has the east side as Shattuck Avenue, once Stanford Place. A franchise of April 1900 still calls it Stanford Place."
+            }
+        },
+        {
+            "names": ["Shattuck Ave"],
+            "towns": ["Berkeley"],
+            "between": ["University Ave", "Center St"],
+            "where": "University Avenue to Center Street, as the east branch of the avenue",
+            "basis": {
+                "claims": ["railroad-commission-volumes/decision-15634-key-system-east-side"],
+                "reasoning": "The decision of 1925 calls the east side Shattuck Avenue. When it took today's name was not looked for."
+            }
+        }
+    ]
+}

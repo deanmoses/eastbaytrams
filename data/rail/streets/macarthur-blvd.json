@@ -1,0 +1,48 @@
+{
+    "id": "macarthur-blvd",
+    "street": "Macarthur Blvd",
+    "formerly": [
+        {
+            "names": ["Hopkins St"],
+            "towns": ["Oakland"],
+            "where": "Park Boulevard east to 55th Avenue",
+            "until": {
+                "date": "1942"
+            },
+            "basis": {
+                "claims": [
+                    "localwiki/hopkins-street-became-macarthur-boulevard",
+                    "polk-directory/1941-hopkins-street-listed",
+                    "polk-directory/1943-hopkins-changed-to-macarthur"
+                ],
+                "reasoning": "The Hopkins Street of the 1932 route list."
+            }
+        },
+        {
+            "names": ["Mound St"],
+            "towns": ["Oakland"],
+            "where": "13th Avenue to Clinton Street",
+            "until": {
+                "date": "1896"
+            },
+            "basis": {
+                "claims": ["oakland-tribune/1896-10-22-mound-street-to-hopkins-street"]
+            }
+        },
+        {
+            "names": ["Idaho St", "Fruitvale Boulevard"],
+            "towns": ["Oakland"],
+            "where": "east of the old city line, towards High Street",
+            "until": {
+                "date": "about 1911"
+            },
+            "basis": {
+                "claims": [
+                    "polk-husted-directory/1911-hopkins-including-idaho-and-fruitvale-boulevard",
+                    "polk-husted-directory/1912-hopkins-including-idaho-and-fruitvale-boulevard"
+                ],
+                "reasoning": "Became Hopkins Street between the 1910 and 1911 directories. What the 1910 edition has of it was not noted."
+            }
+        }
+    ]
+}

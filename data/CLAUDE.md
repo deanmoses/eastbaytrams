@@ -8,6 +8,7 @@ The historic rail network as records that follow `docs/domain-model.md`: every l
 
 - `rail/services/`, `rail/tracks/`, `rail/companies/` — one record to a file, named by its id.
 - `rail/towns/` — the towns the network ran in, one record to a file: a city, or a place of no city. **`maps/network/fetch.py` fetches the limits of each town that has a record,** by its `name` and `type`, into `maps/network/data/towns.json`, north to south, so run it and the map's build after adding one. The check refuses a town that is in one and not the other. A town's `page` is copy, as a service's is: its first and last tram are the page's words with the page's source, not facts with a basis, since no claim record holds them yet.
+- `rail/streets/` — what a street was called while cars ran on it, one street to a file. "Streets' historic names" below.
 - `rail/photos/` — one historic photograph to a file, named by its id. "Photographs" below.
 - `rail/traces/` — one trace to a file, named by its id: something the trams or trains left that is still there. "Traces" below.
 - `evidence/sources/` — the works that claims are read from, one to a file. **These are read:** the network's build and date check and the website's pages cite them by id, so a source's id never changes.
@@ -37,10 +38,11 @@ What no schema and no check can hold:
 
 The check and the types:
 
-- **`node site/check-data.ts`,** which `scripts/lint.sh` runs, refuses a record that does not fit its schema, and what no schema can say: a folder of records it has no schema for, an id that is not its file's name, a claim, company, source, track, service or town that is not there, a track's id that is not its code, street and town, a work or photograph free as published before 1931 and dated later, a photograph dated after the work it was printed in, a claim that no record cites, in `claims` or `against`, and no file in `docs/research/` names by its path, a leg with no basis or that does not begin where the one before it ends, tracks `beside` each other that do not both say so, and a service with both a routing and a `stub`, or neither.
+- **`node site/check-data.ts`,** which `scripts/lint.sh` runs, refuses a record that does not fit its schema, and what no schema can say: a folder of records it has no schema for, an id that is not its file's name, a claim, company, source, track, service or town that is not there, a track's id that is not its code, street and town, a street's id that is not its street and town, a street no track lies in, a work or photograph free as published before 1931 and dated later, a photograph dated after the work it was printed in, a claim that no record cites, in `claims` or `against`, and no file in `docs/research/` names by its path, a leg with no basis or that does not begin where the one before it ends, tracks `beside` each other that do not both say so, and a service with both a routing and a `stub`, or neither.
 - **`python3 data/check_legs.py`,** which `scripts/lint.sh` runs too, lays each track's street out block by block from `maps/addresses/data/` and finds how far along it each cross street meets it. Standard library only, and it builds no file.
     - **Every part of a track is ridden by a service,** by a leg or by a stub, and it refuses a part that is not: what ran on rails is a fact about a service, so the map cannot draw rails no service covers. Rails known only as rails get a stub, with `between` where it is part of a track.
     - **It refuses** a track end or a `between`, of a leg, of a track's `use` or of a stub, that does not meet the track's street or meets it at several spots with nothing to choose between them; a track or a `between` whose two names are one spot; a `between` beyond its track's ends, or in a `use` against the order of `from` and `to`; and a leg that begins more than 70 m from where the leg before it ends, which is a street ridden with no track.
+    - **A street's historic name is held to today's streets too:** it refuses a name in a town the street does not run in, and one `between` two names that do not both meet the street or are one spot on it. No fault of these is let stand by a list: leave the `between` out.
     - **A place in words** is one of `places` in `maps/network/settings.json`, and is put at its street's nearest point, within 400 m. A street the Census files under two names is joined by that file's `also called`. A new place needs its point there. Rails off the streets are a way in that file's `own ground`, and a track names it as its `street`.
     - **A street name in two towns** is told apart by the track's `town`. Without one, the stretch that both ends meet is taken.
     - **`legs-accepted.json` lists the faults let stand,** each with a `reason`, never empty: `apart` for two `streets` that today stand more than 35 m apart, and `one spot`, `several spots`, `beyond` or `legs apart` for a `name` on a `track`. The check fails on an entry that matches no fault any more, so take it out with the mend. Mend a record in preference to listing it, and list one only after looking at the corner: most of the entries are streets since cut or rebuilt, and the three that are open are in `docs/research/open-questions.md`.
@@ -97,6 +99,21 @@ A trace is something the trams or trains left that is still there today, out in 
 - **A town's page lists no traces.** A trace's page links to its town, its services and their pages, and none of those links back.
 - **No claim of a trace uses the word the traces had before,** which the owner wants nowhere in the repo. Where a source uses it, give the claim a `statement` in our words and no `quote`.
 - **A trace's `point` is worked out, never copied.** A corner or an address is read from `maps/addresses/data/`, a building, stair or tunnel from its outline on a map, and a stretch of street is marked at its middle. A coordinate in `docs/research/traces.md` is a note of where to look: one copied from there put a published dot 380 m from its corner. No check holds a point to the streets its `where` names.
+
+## Streets' historic names
+
+`rail/streets/` holds what a street was called while trams or trains ran on it, where that was not today's name. The tracks, the services and the map are written in today's names, and the site's service and town pages show these under them. They came from `names` in `maps/network/settings.json` on 29 December 2026, which is gone, and before that from `docs/research/street-names.md`.
+
+- **A record is a street, not a track,** since a street was renamed once whoever's rails lay in it. Its id is its `street` and its `town`, and it has a `town` where its tracks do.
+- **Only a street with a track has a record, and only names cars could have run under.** A name that went before any rails, a spelling, a street that is only a cross street here and a street not researched stay in the research file. The site leaves out a name that went before the street's first rails, so a name near that line may be a record and on no page.
+- **`between` is given only where both ends are known and are streets of today that meet the street.** About half the names have none: an end is the bay, a town's limit or a street since gone, or no source says. `where` then holds all that is known, in words.
+- **`where` is copy,** the words a page shows after the name and its date. Keep it when adding a `between`.
+- **`towns` are by today's limits,** since a page picks a town's names by them. Pleasant Valley Avenue's name is in Oakland alone, though the research has it in Oakland and Piedmont.
+- **The claims were written from the research file's notes, with no source opened again,** and each says so in `context`. A count of addresses across several editions of a directory is one claim, filed under one edition. Better one when its source is next read.
+- **A directory is one source for a publisher's run,** as `husted-directory`, with the edition in each claim's `issued` and `url`.
+- **`scripts/search_sources.py` reads these** to say what a street was called then, and to look for it under those names with `--then`.
+
+**To find a street's names,** use the `street_names` view of `data/views.sql`.
 
 ## Photographs
 

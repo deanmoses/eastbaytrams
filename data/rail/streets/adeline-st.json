@@ -1,0 +1,20 @@
+{
+    "id": "adeline-st",
+    "street": "Adeline St",
+    "formerly": [
+        {
+            "names": ["Stanford Ave"],
+            "towns": ["Berkeley"],
+            "until": {
+                "date": "about 1897"
+            },
+            "basis": {
+                "claims": [
+                    "husted-directory/1900-stanford-avenue-see-adeline",
+                    "husted-directory/1894-stanford-avenue-in-berkeley-addresses"
+                ],
+                "reasoning": "The guide does not say which stretch. Addresses such as \"cor Stanford ave and Ward\" in the 1892-93 edition put it through south Berkeley. Stanford Avenue survives in Oakland and Emeryville."
+            }
+        }
+    ]
+}

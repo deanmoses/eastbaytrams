@@ -1,0 +1,22 @@
+{
+    "id": "7th-st",
+    "street": "7th St",
+    "formerly": [
+        {
+            "names": ["Railroad Ave"],
+            "towns": ["Oakland"],
+            "where": "west of Market Street",
+            "until": {
+                "date": "by 1887"
+            },
+            "basis": {
+                "claims": [
+                    "bishop-directory-1874/west-seventh-see-railroad-avenue",
+                    "mckenney-directory-1887/railroad-avenue-see-seventh",
+                    "localwiki/railroad-avenue-on-a-map-of-1877"
+                ],
+                "reasoning": "After the 1874 directory. The Southern Pacific's local trains ran here."
+            }
+        }
+    ]
+}

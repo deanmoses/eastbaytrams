@@ -1,0 +1,21 @@
+{
+    "id": "pleasant-valley-ave",
+    "street": "Pleasant Valley Ave",
+    "formerly": [
+        {
+            "names": ["Grand Ave"],
+            "towns": ["Oakland"],
+            "where": "Piedmont Avenue to today's end of Grand Avenue",
+            "until": {
+                "date": "by 1917"
+            },
+            "basis": {
+                "claims": [
+                    "husted-directory/1907-grand-avenue-to-piedmont-avenue",
+                    "polk-husted-directory/1917-pleasant-valley-avenue-listed-again"
+                ],
+                "reasoning": "Listed as part of Grand Avenue in 1907 and 1912, and under its own name again in 1917. The research gives it as in Oakland and Piedmont: by today's limits the street is in Oakland alone."
+            }
+        }
+    ]
+}

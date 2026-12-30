@@ -1,0 +1,23 @@
+{
+    "id": "piedmont-ave",
+    "street": "Piedmont Ave",
+    "formerly": [
+        {
+            "names": ["Webster St", "Webster Avenue", "Cemetery Avenue"],
+            "towns": ["Oakland"],
+            "where": "Broadway to the city line of the time",
+            "until": {
+                "date": "1896"
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1896-10-22-webster-street-to-piedmont-avenue",
+                    "husted-directory/1907-piedmont-avenue-former-webster-or-cemetery",
+                    "bishop-directory-1874/webster-avenue-to-the-cemetery",
+                    "mckenney-directory-1887/webster-avenue-to-the-cemetery"
+                ],
+                "reasoning": "The horse cars and the cable cars ran on it under the earlier name."
+            }
+        }
+    ]
+}

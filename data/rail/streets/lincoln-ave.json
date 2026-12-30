@@ -1,0 +1,21 @@
+{
+    "id": "lincoln-ave",
+    "street": "Lincoln Ave",
+    "formerly": [
+        {
+            "names": ["Railroad Ave"],
+            "towns": ["Alameda"],
+            "where": "West End Avenue east to Park Street",
+            "until": {
+                "date": "by 1906"
+            },
+            "basis": {
+                "claims": [
+                    "husted-directory/1906-railroad-avenue-changed-to-lincoln-avenue",
+                    "husted-directory/1903-railroad-avenue-in-alameda-addresses"
+                ],
+                "reasoning": "After the 1903 directory."
+            }
+        }
+    ]
+}

@@ -6,12 +6,14 @@ import path from 'node:path';
 import type { NetworkMap } from '../../built/schemas/network-map.d.ts';
 import type { PhotoImages } from '../../built/schemas/photo-images.d.ts';
 import type { Photograph } from '../../built/schemas/photo.d.ts';
+import type { Street } from '../../built/schemas/street.d.ts';
 import type { Trace } from '../../built/schemas/trace.d.ts';
 import { DATA, validator } from '../../../data-schemas.ts';
 import type { Town } from '../towns/types.ts';
 import { withImages } from '../photos/photos.ts';
 import type { PhotoEntry } from '../photos/types.ts';
-import type { Company, Records, Service, Track } from './records.ts';
+import { formerNamesOf } from './records.ts';
+import type { Company, FormerNames, Records, Service, Track } from './records.ts';
 import type { Claim } from './told.ts';
 
 const ajv = validator();
@@ -37,6 +39,11 @@ export function readRecords(): Records {
         tracks: folder<Track>('rail/tracks', 'track.schema.json'),
         companies: folder<Company>('rail/companies', 'company.schema.json'),
     };
+}
+
+/** What each street of data/rail/streets/ was called while cars ran on it, by today's name. */
+export function readNames(): FormerNames {
+    return formerNamesOf(folder<Street>('rail/streets', 'street.schema.json'));
 }
 
 /** Every town's record. */

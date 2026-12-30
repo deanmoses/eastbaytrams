@@ -1,0 +1,14 @@
+{
+    "id": "telephone-directory-1928",
+    "type": "book",
+    "primary": true,
+    "title": "Telephone Directory for Oakland, Alameda, Berkeley, San Leandro and Bay Counties California, May 1928 Issue",
+    "creator": "The Pacific Telephone and Telegraph Co.",
+    "issued": "1928-05",
+    "url": "https://archive.org/details/telephonedirecto0000vari_v9y9",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "The issue of May 1928."
+    },
+    "reliability": "Read as the OCR text the Internet Archive serves, so the spelling of a minor name may be an error of the OCR. It covers Hayward, which the city directories read do not."
+}

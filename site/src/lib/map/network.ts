@@ -133,6 +133,3 @@ export function networkOf(file: NetworkMap, services: Service[]): Network {
         })),
     };
 }
-
-/** What a street was called while cars ran on it, as the map file's head gives it, by today's name. */
-export type OldNames = NonNullable<NetworkMap['names']>;

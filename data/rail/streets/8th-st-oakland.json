@@ -1,0 +1,22 @@
+{
+    "id": "8th-st-oakland",
+    "street": "8th St",
+    "town": "Oakland",
+    "formerly": [
+        {
+            "names": ["Division St"],
+            "towns": ["Oakland"],
+            "where": "Wood Street west to the bay",
+            "until": {
+                "date": "1907"
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1907-04-10-division-street-to-8th-street",
+                    "mckenney-directory-1887/division-street-from-wood-street"
+                ],
+                "reasoning": "The ordinance as recommended; its final text was not seen."
+            }
+        }
+    ]
+}

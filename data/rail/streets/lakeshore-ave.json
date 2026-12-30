@@ -1,0 +1,22 @@
+{
+    "id": "lakeshore-ave",
+    "street": "Lakeshore Ave",
+    "formerly": [
+        {
+            "names": ["Lake Shore Boulevard"],
+            "towns": ["Oakland"],
+            "where": "East 12th Street to Prospect Avenue",
+            "until": {
+                "date": "about 1928"
+            },
+            "basis": {
+                "claims": [
+                    "polk-directory/1927-lake-shore-boulevard-and-avenue",
+                    "polk-directory/1928-lake-shore-boulevard-now-avenue",
+                    "polk-directory/1941-lake-shore-boulevard-changed"
+                ],
+                "reasoning": "Between the 1927 and 1928 directories, to Lake Shore Avenue in two words. Called \"the Boulevard\" before 1907."
+            }
+        }
+    ]
+}

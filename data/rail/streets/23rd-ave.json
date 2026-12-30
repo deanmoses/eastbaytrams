@@ -1,0 +1,21 @@
+{
+    "id": "23rd-ave",
+    "street": "23rd Ave",
+    "formerly": [
+        {
+            "names": ["Park Ave"],
+            "towns": ["Oakland"],
+            "where": "the tidal canal to East 12th Street",
+            "until": {
+                "date": "about 1918"
+            },
+            "basis": {
+                "claims": [
+                    "polk-husted-directory/1917-park-avenue-from-the-alameda-bridge",
+                    "polk-directory/1918-23rd-avenue-from-the-tidal-canal"
+                ],
+                "reasoning": "Between the 1917 and 1918 directories. Not Emeryville's Park Avenue."
+            }
+        }
+    ]
+}

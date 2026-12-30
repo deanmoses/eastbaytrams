@@ -1,7 +1,7 @@
 // Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
 // when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
 // a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a track's id is made of its street and town, that nothing free as published before 1931 is dated later, that a printed photograph is no younger than its print, that a trace's town and services exist and that it has a page or a rejection as its status says, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
+// file's name, that a service's name has a number or a name, that a claim has a quote or a statement, that a track's id is made of its street and town, that nothing free as published before 1931 is dated later, that a printed photograph is no younger than its print, that a street's id is its name and town and a track lies in it, that a trace's town and services exist and that it has a page or a rejection as its status says, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names its better copy, that photos/images.json fits its schema and holds only photographs, that a work's rights are given in full, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that every street of a run has a basis,
 // and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
 // repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
 //
@@ -25,6 +25,7 @@ const FOLDERS = {
     'rail/photos': 'photo.schema.json',
     'rail/tracks': 'track.schema.json',
     'rail/services': 'service.schema.json',
+    'rail/streets': 'street.schema.json',
     'rail/towns': 'town.schema.json',
     'rail/traces': 'trace.schema.json',
 } as const;
@@ -103,6 +104,7 @@ const services = loaded.get('rail/services') ?? new Map<string, Json>();
 const sources = loaded.get('evidence/sources') ?? new Map<string, Json>();
 const traces = loaded.get('rail/traces') ?? new Map<string, Json>();
 const photos = loaded.get('rail/photos') ?? new Map<string, Json>();
+const streets = loaded.get('rail/streets') ?? new Map<string, Json>();
 
 for (const [id, claim] of claims) {
     if (claim['quote'] === undefined && claim['statement'] === undefined) {
@@ -116,7 +118,7 @@ for (const [id, claim] of claims) {
 
 // A claim has to be cited by a record, in `claims` or `against`, or named in the research, where it is something to read.
 const cited = new Set<string>();
-for (const all of [sources, companies, tracks, services, traces]) {
+for (const all of [sources, companies, tracks, services, streets, traces]) {
     for (const record of all.values()) {
         for (const claim of [...held(record, 'claims'), ...held(record, 'against')].flatMap((list) => strings(list))) {
             cited.add(claim);
@@ -139,6 +141,7 @@ for (const [kind, all] of [
     ['company', companies],
     ['track', tracks],
     ['service', services],
+    ['street', streets],
     ['trace', traces],
     ['photo', photos],
 ] as const) {
@@ -273,6 +276,25 @@ const noTown = (town: unknown): town is string => typeof town === 'string' && !t
 for (const [id, track] of tracks) {
     if (noTown(track['town'])) problems.push(`track ${id}: no town named ${track['town']} in data/rail/towns/`);
 }
+// A street's id is its name of today and its town where it has one. Some track lies in it, in that town or in none
+// as the record says, so a street has a record only where rails lay, and every town a name was used in is a record.
+for (const [id, street] of streets) {
+    const name = worded(String(street['street']));
+    const base = typeof street['town'] === 'string' ? `${name}-${worded(street['town'])}` : name;
+    if (id !== base) problems.push(`street ${id}: its id has to be ${base}, its street and its town`);
+    if (noTown(street['town'])) problems.push(`street ${id}: no town named ${street['town']} in data/rail/towns/`);
+    const lies = tracks
+        .values()
+        .some((track) => track['street'] === street['street'] && track['town'] === street['town']);
+    if (!lies) {
+        problems.push(
+            `street ${id}: no track in data/rail/tracks/ has its \`street\` and its \`town\`, so no cars ran on it`,
+        );
+    }
+    for (const town of records(street['formerly']).flatMap((entry) => strings(entry['towns']))) {
+        if (noTown(town)) problems.push(`street ${id}: a name of it is in ${town}, no town of data/rail/towns/`);
+    }
+}
 // A photograph names only what is there, and the photograph that leads a page is a record.
 for (const [id, photo] of photos) {
     const town = isRecord(photo['place']) ? photo['place']['town'] : undefined;
@@ -302,7 +324,7 @@ for (const [id, photo] of photos) {
     // A printed photograph gives its issue's day only where the work is a run of issues, and is no younger than it.
     const work = typeof source === 'string' ? sources.get(source) : undefined;
     if (work !== undefined) {
-        const run = work['type'] === 'magazine' || work['type'] === 'newspaper';
+        const run = ['directory', 'magazine', 'newspaper'].includes(String(work['type']));
         if (run !== (printed['issued'] !== undefined)) {
             problems.push(`photo ${id}: \`printed in\` gives \`issued\` for a run of issues, and for no other work`);
         }

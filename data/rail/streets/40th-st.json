@@ -1,0 +1,19 @@
+{
+    "id": "40th-st",
+    "street": "40th St",
+    "formerly": [
+        {
+            "names": ["Evoy Ave"],
+            "towns": ["Oakland"],
+            "between": ["Broadway", "Telegraph Ave"],
+            "where": "Broadway to Telegraph Avenue, and in legal notices as far as Adeline Street",
+            "basis": {
+                "claims": [
+                    "mckenney-directory-1887/evoy-avenue-see-fortieth",
+                    "husted-directory/1907-evoy-avenue-broadway-to-telegraph"
+                ],
+                "reasoning": "Both names were in legal use as late as 1912. When Evoy Avenue went was not found."
+            }
+        }
+    ]
+}

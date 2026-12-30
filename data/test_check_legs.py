@@ -140,6 +140,23 @@ class LegsTest(unittest.TestCase):
         self.assertEqual(self.wrong(tracks, [legs]), [])
         self.assertOne(self.wrong([track("cut", "the cut", "Main St", "1st St")]), "`1st St` does not meet `the cut`")
 
+    def named(self, towns=("Town",), between=None):
+        entry = {"names": ["First St"], "towns": list(towns)} | ({"between": between} if between else {})
+        record = {"id": "main-st", "street": "Main St", "formerly": [entry]}
+        return check_legs.Check(streets(), [], [], [], [record]).run()
+
+    def test_a_historic_name_on_its_street(self):
+        self.assertEqual(self.named(), [])
+        self.assertEqual(self.named(between=["1st St", "3th St"]), [])
+
+    def test_a_historic_name_in_a_town_the_street_is_not_in(self):
+        self.assertIn("is in Elsewhere", self.named(towns=("Elsewhere",))[0])
+
+    def test_a_historic_name_between_streets_that_do_not_meet_it(self):
+        self.assertIn("`Side St`, which does not meet", self.named(between=["1st St", "Side St"])[0])
+        self.assertIn("`No St`, which does not meet", self.named(between=["No St", "2th St"])[0])
+        self.assertIn("one spot", self.named(between=["2th St", "2th St"])[0])
+
     def test_a_fault_said_once(self):
         main = track("main", "Main St", "0th St", "5th St")
         legs = service(("main", ("0th St", "9th St")), ("main", ("9th St", "5th St")))
