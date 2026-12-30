@@ -13,7 +13,7 @@
         { "pattern": "TelegramBot", "kind": "link preview", "name": "Telegram" },
         { "pattern": "LinkedInBot", "kind": "link preview", "name": "LinkedIn" },
         { "pattern": "redditbot", "kind": "link preview", "name": "Reddit" },
-        { "pattern": "Mastodon|Bluesky|Pinterestbot|Nextdoor|SkypeUriPreview|Signal|Iframely|Embedly|vkShare|Snap URL Preview", "kind": "link preview", "name": "another app's preview" },
+        { "pattern": "Mastodon/|Bluesky Cardyb|Pinterestbot|SkypeUriPreview|Iframely|Embedly|vkShare|Snap URL Preview", "kind": "link preview", "name": "another app's preview" },
         { "pattern": "NetworkingExtension|com\\.apple\\.WebKit\\.Networking|CFNetwork", "kind": "link preview", "name": "an Apple device, fetching outside a browser" },
 
         { "pattern": "Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Google-Site-Verification", "kind": "search crawler", "name": "Google" },
@@ -56,6 +56,6 @@
         { "pattern": "python-requests|python-urllib|Python/|aiohttp|httpx|Scrapy", "kind": "script", "name": "Python" },
         { "pattern": "Go-http-client|okhttp|Java/|Apache-HttpClient|node-fetch|axios|undici|got \\(|libwww-perl|Wget|Ruby|Faraday|PHP|Guzzle|reqwest|Dart/|HTTPie|PostmanRuntime|insomnia", "kind": "script", "name": "another HTTP library" },
 
-        { "pattern": "bot\\b|bot/|crawl|spider|scrap|scan|https?://|@", "kind": "other bot", "name": "names itself a bot" }
+        { "pattern": "(?<!cu)bot\\b|(?<!cu)bot/|crawl|spider|scrap|scan|https?://|@", "kind": "other bot", "name": "names itself a bot" }
     ]
 }

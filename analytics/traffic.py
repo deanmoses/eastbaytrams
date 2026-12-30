@@ -36,6 +36,9 @@ PACIFIC = ZoneInfo("America/Los_Angeles")
 LAUNCH = dt.date(2026, 12, 26)
 # The API refuses a range that reaches further back than about 30 days.
 REACH = dt.timedelta(days=29)
+# The day the site began its own count, and how far back Cloudflare keeps it: three months.
+COUNTING = dt.date(2026, 12, 29)
+READS_REACH = dt.timedelta(days=88)
 # The most groups one query answers with. A window that fills it is asked for again in halves.
 LIMIT = 10000
 # Cloudflare goes on adding to an hour for a while after it ends, so a day fetched sooner than this is fetched again.
@@ -202,10 +205,12 @@ def write_lines(path: Path, rows: list[dict]) -> None:
     partial.replace(path)
 
 
-def days_to_fetch(fetched: dict[str, str], now: dt.datetime) -> list[dt.date]:
-    """Each day the API still answers for that the store lacks, or holds from before the day had settled."""
+def days_to_fetch(
+    fetched: dict[str, str], now: dt.datetime, first: dt.date = LAUNCH, reach: dt.timedelta = REACH
+) -> list[dt.date]:
+    """Each day from `first` on that the API still answers for and the store lacks, or holds from before it settled."""
     today = now.astimezone(PACIFIC).date()
-    day = max(LAUNCH, today - REACH)
+    day = max(first, today - reach)
     wanted = []
     while day <= today:
         last = fetched.get(day.isoformat())
@@ -215,15 +220,32 @@ def days_to_fetch(fetched: dict[str, str], now: dt.datetime) -> list[dt.date]:
     return wanted
 
 
-def own_address() -> str | None:
-    """The address this machine reaches the site from, as Cloudflare sees it."""
-    request = urllib.request.Request(f"https://{SITE}/cdn-cgi/trace", headers={"User-Agent": AGENT})
-    try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            found = re.search(r"^ip=(\S+)$", response.read().decode(), re.MULTILINE)
-    except OSError:
-        return None
-    return found.group(1) if found else None
+def own_addresses() -> list[str]:
+    """The addresses this machine reaches the site from, as Cloudflare sees them: one of each kind it has.
+
+    A browser may use the newer kind of address, IPv6, while a script uses the older, so both are asked for.
+    """
+    found = []
+    for kind in ("-4", "-6"):
+        asked = subprocess.run(
+            ["curl", "--silent", kind, "--max-time", "10", "--user-agent", AGENT, f"https://{SITE}/cdn-cgi/trace"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        address = re.search(r"^ip=(\S+)$", asked.stdout, re.MULTILINE)
+        if address:
+            found.append(address.group(1))
+    return found
+
+
+def own_range(address: str) -> str:
+    """What to list for an address of the owner's: itself, or for IPv6 its whole /64.
+
+    A home is given a /64, and each device changes its address within it every day or so.
+    """
+    parsed = ipaddress.ip_address(address)
+    return str(ipaddress.ip_network(f"{parsed}/64", strict=False)) if parsed.version == 6 else str(parsed)
 
 
 def read_own(folder: Path) -> list[str]:
@@ -235,16 +257,17 @@ def read_own(folder: Path) -> list[str]:
 
 
 def note_own_address(folder: Path) -> None:
-    address = own_address()
-    if not address:
+    addresses = own_addresses()
+    if not addresses:
         print("Could not read this machine's address from the site, so none was added to own-ips.txt")
-        return
-    if any(ipaddress.ip_address(address) in ipaddress.ip_network(known, strict=False) for known in read_own(folder)):
-        return
-    folder.mkdir(parents=True, exist_ok=True)
-    with (folder / "own-ips.txt").open("a") as file:
-        file.write(f"{address}  # this machine, first seen {dt.date.today().isoformat()}\n")
-    print("Added this machine's address to own-ips.txt")
+    for address in addresses:
+        known = [ipaddress.ip_network(network, strict=False) for network in read_own(folder)]
+        if any(ipaddress.ip_address(address) in network for network in known):
+            continue
+        folder.mkdir(parents=True, exist_ok=True)
+        with (folder / "own-ips.txt").open("a") as file:
+            file.write(f"{own_range(address)}  # this machine, first seen {dt.date.today().isoformat()}\n")
+        print("Added an address of this machine's to own-ips.txt")
 
 
 def collect(_: argparse.Namespace) -> None:
@@ -261,19 +284,29 @@ def collect(_: argparse.Namespace) -> None:
         pageloads = [flatten(row, PAGELOAD_DIMENSIONS, day) for row in loads]
         write_lines(folder / "raw/requests" / f"{day}.jsonl", requests)
         write_lines(folder / "raw/pageloads" / f"{day}.jsonl", pageloads)
-        reads = reads_between(secret, day, start, end)
-        if reads is not None:
-            write_lines(folder / "raw/reads" / f"{day}.jsonl", reads)
         state.setdefault("fetched", {})[day.isoformat()] = now.isoformat()
         state_path.write_text(json.dumps(state, indent=2) + "\n")
         sampled = max((row["sample"] for row in requests), default=1)
         print(
             f"{day}: {sum(row['count'] for row in requests)} requests in {len(requests)} groups, "
-            f"{sum(row['count'] for row in pageloads)} page loads reported by browsers, "
-            f"{len(reads or [])} pages in the site's own count"
+            f"{sum(row['count'] for row in pageloads)} page loads reported by browsers"
             + (f", sampled 1 in {sampled:g} at most" if sampled > 1 else "")
         )
+    # The site's own count has a state of its own: a day whose fetch failed is asked for again, and Cloudflare
+    # keeps it longer than the rest.
+    failed = []
+    for day in days_to_fetch(state.get("reads_fetched", {}), now, COUNTING, READS_REACH):
+        reads = reads_between(secret, day, *bounds(day))
+        if reads is None:
+            failed.append(day)
+            continue
+        write_lines(folder / "raw/reads" / f"{day}.jsonl", reads)
+        state.setdefault("reads_fetched", {})[day.isoformat()] = now.isoformat()
+        state_path.write_text(json.dumps(state, indent=2) + "\n")
+        print(f"{day}: {len(reads)} pages in the site's own count")
     print(f"Kept in {folder}")
+    if failed:
+        sys.exit(f"The site's own count was not fetched for {len(failed)} days. Run `collect` again.")
 
 
 def classify(user_agent: str, rules: list[dict]) -> tuple[str, str] | None:
@@ -286,10 +319,10 @@ def classify(user_agent: str, rules: list[dict]) -> tuple[str, str] | None:
     return None
 
 
-def network_kind(network: str, rules: list[dict]) -> tuple[str, str] | None:
-    """The kind and name of the first rule a network's name matches, or nothing for one people read from."""
+def network_kind(asn: str, rules: list[dict]) -> tuple[str, str] | None:
+    """The kind and name of the rule that lists a network's number, or nothing for one people read from."""
     for rule in rules:
-        if re.search(rule["pattern"], network, re.IGNORECASE):
+        if asn in {str(number) for number in rule["asns"]}:
             return rule["kind"], rule["name"]
     return None
 
@@ -320,11 +353,11 @@ def connect():
         if found:
             db.execute("insert into agents values (?, ?, ?)", [user_agent, *found])
     hosts = json.loads((HERE / "networks.json").read_text())["rules"]
-    db.execute("create table networks (network varchar, kind varchar, name varchar)")
-    for (network,) in db.execute("select distinct network from reads").fetchall():
-        found = network_kind(network, hosts)
+    db.execute("create table networks (asn varchar, kind varchar, name varchar)")
+    for (asn,) in db.execute("select distinct asn from reads").fetchall():
+        found = network_kind(asn, hosts)
         if found:
-            db.execute("insert into networks values (?, ?, ?)", [network, *found])
+            db.execute("insert into networks values (?, ?, ?)", [asn, *found])
     db.execute(views)
     return db
 
@@ -371,8 +404,8 @@ def report(arguments: argparse.Namespace) -> None:
     table(
         db,
         "Pages readers read",
-        """select path, count(*) as views, count(distinct ip) as readers
-           from reads_sorted where class = 'human' and day between ? and ?
+        """select path, cast(sum(sample) as bigint) as views, count(distinct ip) as readers
+           from reads_sorted where class = 'human' and not missing and day between ? and ?
            group by path order by views desc, path limit 25""",
         span,
     )
@@ -386,7 +419,7 @@ def report(arguments: argparse.Namespace) -> None:
     )
     table(
         db,
-        "What sent readers: the page that linked to the first page each read",
+        "What sent readers: the first page elsewhere that linked each to the site that day",
         """select coalesce(nullif(came_from, ''), '(none: typed, a bookmark, an app)') as came_from,
               count(*) as reader_days, sum(pages) as pages
            from readers where class = 'human' and day between ? and ?
@@ -395,8 +428,15 @@ def report(arguments: argparse.Namespace) -> None:
     )
     table(
         db,
+        "Missing pages readers landed on",
+        """select path, cast(sum(sample) as bigint) as times from reads_sorted
+           where class = 'human' and missing and day between ? and ? group by path order by times desc limit 15""",
+        span,
+    )
+    table(
+        db,
         "Each reader, for checking the sorting",
-        """select day, class, name, city, network, pages, left(came_from, 40) as came_from,
+        """select day, class, name, city, asn as network_number, network, pages, left(came_from, 40) as came_from,
               left(user_agent, 60) as user_agent
            from readers where class <> 'own' and day between ? and ? order by day, class, pages desc limit 80""",
         span,

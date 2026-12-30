@@ -54,7 +54,8 @@ from read_json(
 -- A reader is one address with one user agent on one day in the site's own count, so a browser that loaded a page
 -- and ran its scripts. Its class, by the first of these that holds:
 --   own    the address is the owner's
---   bot    agents.json names its user agent, or networks.json names its network: a browser run in a data center
+--   bot    agents.json names its user agent, or networks.json lists its network's number: a browser run in a data
+--          center
 --   human  anything else
 create view readers as
 with seen as (
@@ -62,10 +63,11 @@ with seen as (
         day,
         ip,
         user_agent,
-        count(*) as pages,
+        -- Cloudflare may keep one line in several once there are very many, and says so in `sample`.
+        cast(sum(sample) as bigint) as pages,
         count(distinct path) as different_pages,
         min(read_at) as first_at,
-        -- The page that linked to the first page read, when it is not one of the site's own.
+        -- The first page elsewhere that linked to a page read that day.
         coalesce(
             arg_min(referrer, read_at) filter (referrer <> '' and referrer not like 'https://eastbaytrams.org/%'), ''
         ) as came_from,
@@ -97,13 +99,20 @@ select
     end as name
 from seen
 left join agents on seen.user_agent = agents.user_agent
-left join networks on seen.network = networks.network;
+left join networks on seen.asn = networks.asn;
 
 create view reads_sorted as
 select
     reads.*,
     readers.class,
-    readers.name
+    readers.name,
+    -- A page that was not there: Cloudflare's records have the address answered "not found" that day.
+    exists(
+        select 1 from requests
+        where
+            requests.day = reads.day and requests.path = reads.path and requests.status = 404
+            and requests.host = 'eastbaytrams.org' and requests.content_type = 'html'
+    ) as missing
 from reads
 inner join readers
     on reads.day = readers.day and reads.ip = readers.ip and reads.user_agent = readers.user_agent;

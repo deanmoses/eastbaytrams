@@ -177,6 +177,12 @@ if require uv; then
     check uv run --locked --quiet python data/check_views.py
 fi
 
+# The numbers it sorts are on one machine and not public, so a rule that takes a reader for a bot would show nowhere.
+echo -n "Test: the count of the site's readers... "
+if require uv; then
+    check uv run --locked --quiet python analytics/test_traffic.py
+fi
+
 # The texts it searches are on one machine, so without this a break would show only in a session that needs them.
 echo -n "Test: the search of the research's texts... "
 check python3 scripts/test_search_sources.py

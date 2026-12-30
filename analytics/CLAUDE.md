@@ -8,7 +8,9 @@ uv run --locked python analytics/traffic.py report --days 7
 uv run --locked python analytics/traffic.py sql "select class, count(*) from visitors group by all"
 ```
 
-Run `collect` before `report`: it fetches each day the store lacks and today again. Cloudflare's API answers for about 30 days back, so a month without a `collect` loses days for good.
+Run `collect` before `report`: it fetches each day the store lacks and today again. Cloudflare's API answers for about 30 days back, so a month without a `collect` loses days of its records for good. It keeps the site's own count three months. `collect` ends with an error when a day of that count could not be fetched, and asks for the day again on its next run.
+
+`test_traffic.py` tests the sorting and the collecting on a made-up store, and `scripts/lint.sh` runs it. A new rule that could take a reader for a bot gets a case there.
 
 **Quote the site's own count for readers,** the report's first tables. It began the day the counting code in `site/src/worker/index.ts` was published. For a day before that there are only Cloudflare's records, where a bot driving a browser passes for a person: say so with any number from them.
 
@@ -16,7 +18,7 @@ Run `collect` before `report`: it fetches each day the store lacks and today aga
 
 - **They are kept outside the repo,** in `~/.local/share/eastbaytrams-analytics/`, which every worktree shares. `EASTBAYTRAMS_ANALYTICS_DIR` names another folder.
 - **Never commit a number or an address from the store,** and never paste a reader's address anywhere. The repo is public.
-- **`own-ips.txt` there lists the owner's addresses,** one a line, a range allowed. `collect` adds the address this machine has when it runs. Add another by hand.
+- **`own-ips.txt` there lists the owner's addresses,** one a line, a range allowed. `collect` adds the addresses this machine has when it runs, one of each kind, and an IPv6 address as its whole `/64`, since a device changes its address within that every day or so. Add another by hand. A phone off the home wifi is not covered, so the owner's reads from one count as a reader's.
 
 ## The token
 
@@ -39,10 +41,12 @@ The files hold Cloudflare's answers as they came, so a change to a rule or a vie
 `views.sql` gives each reader of the site's own count, one address with one user agent on one day, the first class that holds:
 
 - **own**: the address is in `own-ips.txt`.
-- **bot**: a rule in `agents.json` names its user agent, or a rule in `networks.json` names its network: a company that rents out servers, so a browser a program runs.
+- **bot**: a rule in `agents.json` names its user agent, or a rule in `networks.json` lists its network's number: a company that rents out servers, so a browser a program runs.
 - **human**: anything else.
 
-When the report's "Each reader" table shows a reader on a network no person reads from, add a rule to `networks.json`. A reader on a work network or a VPN can look like a bot, and a bot on a rented home connection like a reader.
+When the report's "Each reader" table shows a reader on a network no person reads from, add its number to `networks.json`, after checking whose it is. **Never match a network by its name,** and never list Cloudflare, Akamai, Fastly, Google, Apple, Meta or Microsoft: an iPhone's Private Relay goes out through the first three, and people read from the others' offices and home service. That file says which numbers are left out. A reader on a VPN can look like a bot, and a bot on a rented home connection like a reader.
+
+Cloudflare gave no network name with the first lines, only the number, so the `network` column may be empty.
 
 The Bay Area there is Cloudflare's metro area 807, San Francisco, Oakland and San Jose.
 

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { COUNT_PATH, readingIn, readingOf } from '../lib/count/reading.ts';
-import worker from './index.ts';
+import worker, { COLUMNS } from './index.ts';
 
 const SITE = 'https://eastbaytrams.org';
 
@@ -93,7 +94,7 @@ test('what is not a reading is refused and nothing is written', async () => {
     assert.equal((await worker.fetch(posted('not json'), env)).status, 400);
     assert.equal((await worker.fetch(posted('{"path":"//evil.example/"}'), env)).status, 400);
     assert.equal((await worker.fetch(posted('{"path":5}'), env)).status, 400);
-    assert.equal((await worker.fetch(posted(JSON.stringify(readingOf(`/${'x'.repeat(3000)}`, ''))), env)).status, 400);
+    assert.equal((await worker.fetch(posted(JSON.stringify(readingOf(`/${'x'.repeat(3000)}`, ''))), env)).status, 413);
     assert.equal((await worker.fetch(posted(good, { origin: 'https://elsewhere.example' }), env)).status, 403);
     assert.equal((await worker.fetch(new Request(`${SITE}${COUNT_PATH}`), env)).status, 405);
     assert.deepEqual(lines, []);
@@ -116,5 +117,73 @@ test('any other address gets what the site’s files answer', async () => {
     const response = await worker.fetch(new Request(`${SITE}/wp-login.php`), env);
     assert.equal(response.status, 404);
     assert.deepEqual(served, ['/wp-login.php']);
+    assert.deepEqual(lines, []);
+});
+
+test('a request from no page of the site is refused', async () => {
+    const { env, lines } = surroundings();
+    const body = JSON.stringify(readingOf('/', ''));
+    const bare = new Request(`${SITE}${COUNT_PATH}`, { method: 'POST', body });
+    assert.equal((await worker.fetch(bare, env)).status, 403);
+    assert.equal((await worker.fetch(posted(body, { origin: 'null' }), env)).status, 403);
+    assert.deepEqual(lines, []);
+});
+
+test('a body too long is refused without being read whole, whether or not it gives its length', async () => {
+    const { env, lines } = surroundings();
+    let pieces = 0;
+    const endless = new ReadableStream<Uint8Array>({
+        pull(controller) {
+            pieces += 1;
+            controller.enqueue(new TextEncoder().encode('x'.repeat(1000)));
+        },
+    });
+    const streamed = new Request(`${SITE}${COUNT_PATH}`, {
+        method: 'POST',
+        body: endless,
+        headers: { origin: SITE },
+        // @ts-expect-error -- Node asks for this of a request with a stream for a body, and the DOM's type lacks it.
+        duplex: 'half',
+    });
+    assert.equal((await worker.fetch(streamed, env)).status, 413);
+    assert.ok(pieces < 10);
+    assert.equal((await worker.fetch(posted('{}', { 'content-length': '5000000' }), env)).status, 413);
+    assert.deepEqual(lines, []);
+});
+
+test('a long user agent is cut, and a path that names another host is not a path', async () => {
+    const { env, lines } = surroundings();
+    const body = JSON.stringify(readingOf('/', ''));
+    await worker.fetch(posted(body, { 'user-agent': 'x'.repeat(20_000) }), env);
+    assert.equal(lines[0]?.blobs[COLUMNS.indexOf('user_agent')]?.length, 500);
+    const path = readingIn(String.raw`{"path":"/\evil.example/x"}`, SITE)?.path;
+    assert.ok(path === undefined || path.startsWith('/'));
+    assert.ok(path === undefined || !path.includes('evil.example') || URL.parse(path, SITE)?.origin === SITE);
+});
+
+test('the script that reads the lines names the same columns in the same order', () => {
+    const script = readFileSync(new URL('../../../analytics/traffic.py', import.meta.url), 'utf8');
+    const listed = /^READ_COLUMNS = \[(?<names>[^\]]*)\]/mv.exec(script)?.groups?.['names'] ?? '';
+    assert.deepEqual(
+        [...listed.matchAll(/"(?<name>[^"]+)"/gv)].map((found) => found.groups?.['name']),
+        [...COLUMNS],
+    );
+});
+
+test('a body that breaks off part way is refused, and nothing is thrown', async () => {
+    const { env, lines } = surroundings();
+    const broken = new ReadableStream<Uint8Array>({
+        pull(controller) {
+            controller.error(new Error('the sender went away'));
+        },
+    });
+    const request = new Request(`${SITE}${COUNT_PATH}`, {
+        method: 'POST',
+        body: broken,
+        headers: { origin: SITE },
+        // @ts-expect-error -- Node asks for this of a request with a stream for a body, and the DOM's type lacks it.
+        duplex: 'half',
+    });
+    assert.equal((await worker.fetch(request, env)).status, 400);
     assert.deepEqual(lines, []);
 });

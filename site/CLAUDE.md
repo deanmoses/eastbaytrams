@@ -250,6 +250,7 @@ The site counts its own readers, because Cloudflare's free numbers cannot tell a
 - **`/reuse` says what the count is for, not what a line holds,** so that it does not go stale. Change it in the same commit as anything that uses a line for more than counting pages and telling readers from robots, or that sets a cookie.
 - **No page or file may be at `/count`.**
 - **The dev server and `npm run preview` have no Worker,** so nothing is sent from the first and nothing takes it on the second. To run the Worker here: `npm run build`, then `npx wrangler dev`, at the version the deploy workflow pins.
+- **Each page counts because each link is a whole page load.** Without `data-sveltekit-reload` in `src/app.html`, only the first page of a visit would send a reading.
 - **Not done:** nothing tests that a built page sends its reading.
 
 ## How the page is made
