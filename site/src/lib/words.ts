@@ -143,3 +143,40 @@ export function spelled(count: number): string {
 /** A count with its noun: the number in words where it begins a sentence or is twelve or less, as "twelve tram lines". */
 export const counted = (count: number, noun: string, plural = `${noun}s`, begins = false): string =>
     `${begins || count <= 12 ? spelled(count) : String(count)} ${count === 1 ? noun : plural}`;
+
+/** The years a line ran: "1909–1938", or "from 1909" or "until 1938" where one of them was not found. */
+export function yearsRan({ opened, closed }: { opened: string | undefined; closed: string | undefined }): string {
+    if (opened !== undefined && closed !== undefined) return `${opened}–${closed}`;
+    if (opened !== undefined) return `from ${opened}`;
+    return closed === undefined ? '' : `until ${closed}`;
+}
+
+/** A dated fact's date as its year alone, with the words that go with it, as "by 1908". */
+export const yearWords = (event: { date: string; when: string }): string =>
+    event.when.replace(inWords(event.date), () => event.date.slice(0, 4));
+
+/** What follows an item of a list in words, where each item is a link: a comma, "and", or nothing after the last. */
+export function joiner(length: number, at: number): string {
+    const left = length - 1 - at;
+    if (left === 0) return '';
+    if (left > 1) return ', ';
+    return length > 2 ? ', and ' : ' and ';
+}
+
+/**
+ * A line's name for `LineName.svelte`: a numbered tram's number, and the name to stand under it, as `1` and "The
+ * Hayward to Richmond line". Any other line has no number here and keeps the heading it is given.
+ */
+export function numbered(
+    page: { type: 'tram' | 'train'; number: string | undefined; title: string } | undefined,
+    heading: string,
+): { route: string | undefined; line: string } {
+    const route = page?.type === 'tram' && /^\d+$/v.test(page.number ?? '') ? page.number : undefined;
+    return { route, line: route === undefined || page === undefined ? heading : `The ${page.title} line` };
+}
+
+/** A length for a table, in miles: one too short to show as a tenth of a mile says so. */
+export const milesOf = (metres: number): string => (metres < 80 ? 'under 0.1' : inMiles(metres));
+
+/** Words with a capital first letter, to begin a sentence. */
+export const capital = (words: string): string => words.charAt(0).toUpperCase() + words.slice(1);

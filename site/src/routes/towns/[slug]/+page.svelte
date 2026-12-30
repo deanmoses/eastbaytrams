@@ -7,11 +7,11 @@ off.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
-    import DateInWords from '#lib/blocks/DateInWords.svelte';
+    import Dated from '#lib/blocks/Dated.svelte';
+    import LineName from '#lib/blocks/LineName.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import Notes from '#lib/blocks/Notes.svelte';
-    import NoteMarks from '#lib/blocks/NoteMarks.svelte';
     import Passages from '#lib/blocks/Passages.svelte';
     import Works from '#lib/blocks/Works.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
@@ -20,23 +20,14 @@ off.
     import type { TramHere } from '#lib/towns/types.ts';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described, townTitle } from '#lib/head.ts';
-    import { counted, inMiles, inWords, spelled, wasCalled } from '#lib/words.ts';
+    import { capital, counted, inMiles, inWords, joiner, milesOf, spelled, wasCalled, yearWords } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
     const town = $derived(data.page);
 
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
-    /** What follows an item of a list in words: a comma, "and", or nothing after the last. */
-    function joiner(length: number, at: number): string {
-        const left = length - 1 - at;
-        if (left === 0) return '';
-        if (left > 1) return ', ';
-        return length > 2 ? ', and ' : ' and ';
-    }
     const ran = { tram: 'Trams', key: 'Key Route trains', sp: 'Southern Pacific trains' };
-    /** A length for a table: one too short to show as a tenth of a mile says so. */
-    const miles = (metres: number): string => (metres < 80 ? 'under 0.1' : inMiles(metres));
     /** The answer to "were there trams here?", in a sentence. */
     const answer = $derived(
         town.metres.tram > 0
@@ -48,10 +39,8 @@ off.
         ...(town.first === undefined ? [] : [{ ...town.first, label: 'First tram' }]),
         ...(town.last === undefined ? [] : [{ ...town.last, label: 'Last tram' }]),
     ]);
-    /** An event's date as its year alone, with the words that go with it, as "by 1908". */
-    const yearOf = (event: { date: string; when: string }): string =>
-        event.when.replace(inWords(event.date), () => event.date.slice(0, 4));
-    const capital = (words: string): string => words.charAt(0).toUpperCase() + words.slice(1);
+    /** Whether the town had trams and trains both, so that each needs a table with a heading of its own. */
+    const both = $derived(town.trams.length > 0 && town.trains.length > 0);
     /** Whether the town had a single tram line, which gets a plainer opening than a town with a network. */
     const single = $derived(town.trams.length === 1);
     /** The companies that ran the town's trams, and not only its trains. */
@@ -73,7 +62,7 @@ off.
         // A first tram known only as running by a day gives no count of years.
         return town.first.when === inWords(town.first.date)
             ? `For ${Number(to) - Number(from)} years, from ${from} to ${to}, ${was}.`
-            : `${capital(yearOf(town.first))} ${was}, and it stayed one until ${to}.`;
+            : `${capital(yearWords(town.first))} ${was}, and it stayed one until ${to}.`;
     });
     /** A single tram line's trains, in a sentence: "Two train lines served the city as well." */
     const also = $derived(
@@ -123,11 +112,11 @@ off.
 />
 
 {#snippet named(tram: TramHere)}
-    {#if tram.slug === undefined}
-        {tram.heading}
-    {:else}
-        <a href={resolve('/services/[slug]', { slug: tram.slug })}>{tram.heading}</a>
-    {/if}
+    <LineName
+        route={tram.route}
+        name={tram.line}
+        href={tram.slug === undefined ? undefined : resolve('/services/[slug]', { slug: tram.slug })}
+    />
 {/snippet}
 
 <main>
@@ -188,35 +177,23 @@ off.
     {#if events.length > 0}
         <section>
             <h2>First &amp; Last Trams</h2>
-            <table>
-                <tbody>
-                    {#each events as event (event.label)}
-                        <tr>
-                            <th scope="row">
-                                <DateInWords date={event.date.slice(0, 4)} words={yearOf(event)} capital />
-                            </th>
-                            <td>
-                                {event.what}<NoteMarks marks={event.marks} />
-                            </td>
-                        </tr>
-                    {/each}
-                </tbody>
-            </table>
+            <Dated {events} years />
         </section>
     {/if}
 
     {#if town.history.length > 0}
         <section>
-            <h2>Its story</h2>
+            <h2>The story</h2>
             {#each town.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
         </section>
     {/if}
 
     {#if town.trams.length > 0 || town.trains.length > 0}
         <section>
-            <h2>The lines</h2>
+            <!-- With one kind of line the section's heading names it, and the table needs none of its own. -->
+            <h2>{both ? 'The lines' : `The ${town.trams.length > 0 ? 'tram' : 'train'} lines`}</h2>
             {#if town.trams.length > 0}
-                <h3>Trams</h3>
+                {#if both}<h3>Trams</h3>{/if}
                 <table>
                     <thead>
                         <tr><th scope="col">Line</th><th scope="col">Miles in {town.name}</th></tr>
@@ -227,14 +204,14 @@ off.
                                 <th scope="row">
                                     {@render named(tram)}
                                 </th>
-                                <td>{miles(tram.metres)}</td>
+                                <td>{milesOf(tram.metres)}</td>
                             </tr>
                         {/each}
                     </tbody>
                 </table>
             {/if}
             {#if town.trains.length > 0}
-                <h3>Trains</h3>
+                {#if both}<h3>Trains</h3>{/if}
                 <table>
                     <thead>
                         <tr><th scope="col">Line</th><th scope="col">Miles in {town.name}</th></tr>
@@ -249,7 +226,7 @@ off.
                                         <a href={resolve('/services/[slug]', { slug: train.slug })}>{train.name}</a>
                                     {/if}
                                 </th>
-                                <td>{miles(train.metres)}</td>
+                                <td>{milesOf(train.metres)}</td>
                             </tr>
                         {/each}
                     </tbody>
@@ -269,7 +246,7 @@ off.
                     {#each town.streets as street (street.name)}
                         <tr>
                             <th scope="row">{street.name}</th>
-                            <td>{miles(street.metres)}</td>
+                            <td>{milesOf(street.metres)}</td>
                             <td>
                                 {#each street.lines as line, at (line.slug)}
                                     <a href={resolve('/services/[slug]', { slug: line.slug })}>
@@ -296,7 +273,7 @@ off.
         <section>
             <h2>Sources</h2>
             {#if town.notes.length > 0}<Notes notes={town.notes} />{/if}
-            <Works works={town.works} lead="Its lines were read from" />
+            <Works works={town.works} after={town.notes.length > 0} />
         </section>
     {/if}
 </main>

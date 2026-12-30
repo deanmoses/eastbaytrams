@@ -100,6 +100,7 @@
         "title": "The Key System",
         "photo": "piedmont-car-942-beside-the-h-c-capwell",
         "summary": "The Key System ran most of the East Bay's trams, and the trains that crossed the bay to San Francisco. It grew out of older companies, Oakland Traction and the Key Route among them.",
+        "began": "with a train from downtown Berkeley to the San Francisco ferry",
         "dates": [
             {
                 "date": "1869",
@@ -204,32 +205,51 @@
         "history": [
             [
                 {
-                    "text": "The historic network was several companies' lines, and most of them were joined in the Key System.",
+                    "text": "Nearly ten companies once ran trams in the East Bay. Over time they were bought up or merged, until only two were left: the Southern Pacific and the Key System.",
                     "basis": {
                         "claims": [
                             "from-horses-to-hybrid/nearly-ten-companies-gave-way-to-two",
                             "kqed-2026/lines-consolidated-by-smith"
-                        ],
-                        "reasoning": "The one article has nearly ten companies' local lines give way to two competitors, the Southern Pacific and Key System Transit, and the other has the Key System a collection of lines built or bought and consolidated. Neither counts the lines: \"most of them\" is the page's reading.",
-                        "inferred": true
+                        ]
                     }
-                },
+                }
+            ],
+            [
                 {
-                    "text": "Francis \"Borax\" Smith's network of lines in time stretched from Richmond to San Leandro,",
+                    "text": "The Key System was the work of Francis \"Borax\" Smith. Starting in the 1890s he bought up tram companies,",
                     "basis": {
                         "claims": ["kqed-2026/lines-consolidated-by-smith"]
                     }
                 },
                 {
-                    "text": "and the line through San Leandro ran on to Hayward from 1892 until March 10, 1935.",
+                    "text": "which became Oakland Traction.",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1910-oakland-traction-gains-control"],
+                        "reasoning": "The chronology calls Oakland Traction Smith's company in 1910. That the tram companies he bought from the 1890s are the ones that became it is the page's reading: no claim held follows each company into it.",
+                        "inferred": true
+                    }
+                },
+                {
+                    "text": "In 1903 he started the Key Route, with trains to the San Francisco ferry.",
                     "basis": {
                         "claims": [
-                            "hanson-1958/1892-05-07-opened",
-                            "hayward-area-historical-society/1892-05-07-opened",
-                            "hanson-1958/1935-01-10-closed",
-                            "hanson-1958/1935-03-10-last-car-to-leave-hayward",
-                            "hayward-area-historical-society/1935-03-10-last-car-left-hayward",
-                            "east-bay-labor-journal/1935-03-10-closed"
+                            "transit-times/1960-09-key-route-until-1923",
+                            "el-cerrito-chronology/1903-10-26-first-transbay-train",
+                            "shadows-of-our-forgotten-railways-1983/first-train-from-shattuck-and-university-1903",
+                            "wikipedia/key-system-transbay-service-began",
+                            "wikipedia/first-train-left-downtown-berkeley",
+                            "oakland-tribune/1903-10-23-first-train-next-monday",
+                            "tundria-1932/route-f"
+                        ]
+                    }
+                },
+                {
+                    "text": "In 1912 the two were merged into the company that became the Key System.",
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1912-03-21-consolidated",
+                            "wikipedia/terminal-railway-from-1912",
+                            "railroad-commission-volumes/1914-03-30-one-track-in-the-macdonald-avenue-underpass"
                         ]
                     }
                 }

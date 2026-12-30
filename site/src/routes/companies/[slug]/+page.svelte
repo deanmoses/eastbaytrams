@@ -1,18 +1,17 @@
 <!--
 @component
-The page of one historic company: what it was and when, its services lit up on the map of the
-whole network, the services themselves, the towns it ran in, its story, what is not certain and its sources. Everything
-on it comes from data, and a section with no data is left off.
+The page of one historic company: a paragraph on what it was, its services lit up on the map of the whole network,
+its photographs, its dates and story, the services themselves, the towns it ran in, what is not certain and its
+sources. Everything on it comes from data, and a section with no data is left off.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
     import CellNote from '#lib/blocks/CellNote.svelte';
-    import DateInWords from '#lib/blocks/DateInWords.svelte';
-    import Facts, { type Fact } from '#lib/blocks/Facts.svelte';
+    import Dated from '#lib/blocks/Dated.svelte';
+    import LineName from '#lib/blocks/LineName.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import Notes from '#lib/blocks/Notes.svelte';
-    import NoteMarks from '#lib/blocks/NoteMarks.svelte';
     import Passages from '#lib/blocks/Passages.svelte';
     import Works from '#lib/blocks/Works.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
@@ -20,69 +19,41 @@ on it comes from data, and a section with no data is left off.
     import Photographs from '#lib/blocks/Photographs.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described } from '#lib/head.ts';
-    import { inMiles } from '#lib/words.ts';
+    import { capital, counted, joiner, milesOf, yearsRan } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
     const company = $derived(data.page);
 
-    /** A length for a table: one too short to show as a tenth of a mile says so. */
-    const miles = (metres: number): string => (metres < 80 ? 'under 0.1' : inMiles(metres));
-    // The services in the groups the page lists them in. A group with none is left off.
+    const trams = $derived(company.services.filter((service) => service.group !== 'train'));
+    const trains = $derived(company.services.filter((service) => service.group === 'train'));
+    // The services in the tables the page lists them in: its trams, then its trains. One with none is left off.
     const groups = $derived(
         [
-            { group: 'numbered', title: 'Numbered tram routes', column: 'Route' },
-            { group: 'tram', title: 'Tram lines', column: 'Line' },
-            { group: 'train', title: 'Train lines', column: 'Line' },
-        ]
-            .map((each) => ({ ...each, services: company.services.filter((service) => service.group === each.group) }))
-            .filter((each) => each.services.length > 0),
+            { title: 'Trams', services: trams },
+            { title: 'Trains', services: trains },
+        ].filter((each) => each.services.length > 0),
     );
-    /** The facts at the head of the page. One with nothing to say is left out. */
-    const facts: Fact[] = $derived([
-        ...company.events.flatMap((event) =>
-            event.label === undefined ? [] : [{ label: event.label, text: event.when, date: event.date }],
+    const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
+    /** How many lines it ran, in words: "38 tram lines", "ten tram lines and nine train lines". */
+    const lines = $derived(
+        list.format(
+            [[trams.length, 'tram line'] as const, [trains.length, 'train line'] as const].flatMap(([count, noun]) =>
+                count > 0 ? [counted(count, noun)] : [],
+            ),
         ),
-        ...(company.metres.tram > 0 ? [{ label: 'Tram streets', text: `${inMiles(company.metres.tram)} miles` }] : []),
-        ...(company.metres.train > 0
-            ? [{ label: 'Train streets', text: `${inMiles(company.metres.train)} miles` }]
-            : []),
-        ...(company.towns.length > 0
-            ? [
-                  {
-                      label: 'Ran in',
-                      links: company.towns.map((town) => ({
-                          text: town.name,
-                          href: resolve('/towns/[slug]', { slug: town.slug }),
-                      })),
-                  },
-              ]
-            : []),
-        ...(company.into === undefined
-            ? []
-            : [
-                  {
-                      label: 'Became part of',
-                      links: [
-                          {
-                              text: company.into.title,
-                              href: resolve('/companies/[slug]', { slug: company.into.slug }),
-                          },
-                      ],
-                  },
-              ]),
-        ...(company.tookIn.length > 0
-            ? [
-                  {
-                      label: 'Took in',
-                      links: company.tookIn.map((other) => ({
-                          text: other.title,
-                          href: resolve('/companies/[slug]', { slug: other.slug }),
-                      })),
-                  },
-              ]
-            : []),
-    ]);
+    );
+    /** The network's life in whole decades, for "more than 90 years": nothing where the records give no years. */
+    const decades = $derived(
+        data.network.opened === undefined || data.network.closed === undefined
+            ? undefined
+            : Math.floor((Number(data.network.closed) - Number(data.network.opened)) / 10) * 10,
+    );
+    /** When it took other companies in, to begin a sentence: one year where they merged together. */
+    const tookOver = $derived.by(() => {
+        const [year, ...more] = data.tookInYears;
+        return year === undefined || more.length > 0 ? 'Over the years it' : `In ${year} it`;
+    });
 </script>
 
 <PageHead
@@ -105,8 +76,37 @@ on it comes from data, and a section with no data is left off.
             { href: resolve('/companies'), text: 'Tram companies' },
         ]}
     >
-        <p>{company.summary}</p>
-        <Facts {facts} />
+        <p>
+            {#if decades !== undefined}For more than {decades} years, the East Bay had a thriving rail network.{/if}
+            {capital(company.inWords)} was one of the <a href={resolve('/companies')}>companies</a> that ran this
+            network.
+            {#if company.began !== undefined}
+                {#if company.beganWith === undefined}
+                    The company began running in {company.began}, and came to run {lines}.
+                {:else}
+                    The company began running in {company.began}, {company.beganWith}, and came to run {lines}.
+                {/if}
+            {:else if company.ran.opened === undefined}
+                It ran {lines}.
+            {:else}
+                Its first line opened in {company.ran.opened}, and it came to run {lines}.
+            {/if}
+            {#if company.into !== undefined}
+                {company.ended === undefined ? 'The' : `In ${company.ended} the`} company was merged into
+                <a href={resolve('/companies/[slug]', { slug: company.into.slug })}>{company.into.inWords}</a>.
+            {:else if company.tookIn.length > 0}
+                {tookOver} took over the lines of
+                {#each company.tookIn as other, at (other.slug)}
+                    <a href={resolve('/companies/[slug]', { slug: other.slug })}>{other.inWords}</a>{joiner(
+                        company.tookIn.length,
+                        at,
+                    )}
+                {/each}.
+                {#if company.ran.closed !== undefined}Its last line closed in {company.ran.closed}.{/if}
+            {:else if company.ran.closed !== undefined}
+                Its last line closed in {company.ran.closed}.
+            {/if}
+        </p>
     </PageTitle>
 
     {#if data.map}
@@ -117,35 +117,47 @@ on it comes from data, and a section with no data is left off.
 
     <Photographs photos={data.photos} />
 
+    {#if company.events.length > 0}
+        <section>
+            <h2>Key dates</h2>
+            <Dated events={company.events} />
+        </section>
+    {/if}
+
+    {#if company.history.length > 0}
+        <section>
+            <h2>The story</h2>
+            {#each company.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
+        </section>
+    {/if}
+
     {#if company.services.length > 0}
         <section>
-            <h2>Its lines</h2>
-            {#each groups as each (each.group)}
-                <h3>{each.title}</h3>
+            <!-- With one kind of line the section's heading names it, and the table needs none of its own. -->
+            <h2>
+                {groups.length === 1 ? `The ${groups[0]?.title === 'Trains' ? 'train' : 'tram'} lines` : 'The lines'}
+            </h2>
+            {#each groups as each (each.title)}
+                {#if groups.length > 1}<h3>{each.title}</h3>{/if}
                 <table>
                     <thead>
-                        <tr>
-                            <th scope="col">{each.column}</th><th scope="col">Miles</th><th scope="col">
-                                First opened
-                            </th><th scope="col">Last closed</th>
-                        </tr>
+                        <tr><th scope="col">Line</th><th scope="col">Miles</th><th scope="col">Ran</th></tr>
                     </thead>
                     <tbody>
                         {#each each.services as service (service.id)}
                             <tr>
                                 <th scope="row">
-                                    {#if service.slug === undefined}
-                                        {service.heading}
-                                    {:else}
-                                        <a href={resolve('/services/[slug]', { slug: service.slug })}>
-                                            {service.heading}
-                                        </a>
-                                    {/if}
+                                    <LineName
+                                        route={service.route}
+                                        name={service.line}
+                                        href={service.slug === undefined
+                                            ? undefined
+                                            : resolve('/services/[slug]', { slug: service.slug })}
+                                    />
                                 </th>
-                                <td>{miles(service.metres)}</td>
-                                <td>{service.opened}</td>
+                                <td>{milesOf(service.metres)}</td>
                                 <td>
-                                    {service.closed}
+                                    {yearsRan(service)}
                                     {#if service.later !== undefined}
                                         <CellNote>
                                             Later run by
@@ -171,7 +183,7 @@ on it comes from data, and a section with no data is left off.
                 </table>
             {/each}
             <SmallPrint>
-                The years are of a line&rsquo;s first opening and its last closing, whoever ran it then. A blank is a
+                The years are from a line&rsquo;s first opening to its last closing, whoever ran it then. A blank is a
                 date not found.
             </SmallPrint>
         </section>
@@ -179,46 +191,24 @@ on it comes from data, and a section with no data is left off.
 
     {#if company.towns.length > 0}
         <section>
-            <h2>Its towns</h2>
+            <h2>The towns</h2>
             <table>
                 <thead>
-                    <tr><th scope="col">Town</th><th scope="col">Miles of streets</th></tr>
+                    <tr><th scope="col">Town</th><th scope="col">Lines</th><th scope="col">Miles</th></tr>
                 </thead>
                 <tbody>
-                    {#each company.towns as town (town.slug)}
+                    <!-- By length, the longest first: the table shows where the company mattered most. -->
+                    {#each company.towns.toSorted((a, b) => b.metres - a.metres) as town (town.slug)}
                         <tr>
                             <th scope="row">
                                 <a href={resolve('/towns/[slug]', { slug: town.slug })}>{town.name}</a>
                             </th>
-                            <td>{miles(town.metres)}</td>
+                            <td>{town.lines}</td>
+                            <td>{milesOf(town.metres)}</td>
                         </tr>
                     {/each}
                 </tbody>
             </table>
-        </section>
-    {/if}
-
-    {#if company.events.length > 0 || company.history.length > 0}
-        <section>
-            <h2>Its story</h2>
-            {#each company.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
-            {#if company.events.length > 0}
-                <table>
-                    <thead>
-                        <tr><th scope="col">Date</th><th scope="col">What</th></tr>
-                    </thead>
-                    <tbody>
-                        {#each company.events as event (event.date + event.what)}
-                            <tr>
-                                <th scope="row"><DateInWords date={event.date} words={event.when} capital /></th>
-                                <td>
-                                    {event.what}<NoteMarks marks={event.marks} />
-                                </td>
-                            </tr>
-                        {/each}
-                    </tbody>
-                </table>
-            {/if}
         </section>
     {/if}
 
@@ -235,7 +225,7 @@ on it comes from data, and a section with no data is left off.
         <section>
             <h2>Sources</h2>
             {#if company.notes.length > 0}<Notes notes={company.notes} />{/if}
-            <Works works={company.works} lead="Its lines were read from" />
+            <Works works={company.works} after={company.notes.length > 0} />
         </section>
     {/if}
 </main>

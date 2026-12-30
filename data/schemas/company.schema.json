@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "company.schema.json",
     "title": "Company",
-    "description": "An enterprise as the public knew it, which owned track or operated a service. docs/domain-model.md says when a company is the same company: a change of legal name the public did not see is not a new one. Its `when` is its life, from the day it first ran a service or owned track to the day it stopped.",
+    "description": "An enterprise as the public knew it, which owned track or operated a service. docs/domain-model.md says when a company is the same company: a change of legal name the public did not see is not a new one. Its `when` is its time in the East Bay, from the day it first ran a service or owned track here to the day it stopped: not the life of the corporation, which for a railroad such as the Southern Pacific began long before and went on after.",
     "type": "object",
     "properties": {
         "id": {
@@ -67,7 +67,12 @@
                     "$ref": "common.schema.json#/$defs/id"
                 },
                 "summary": {
-                    "description": "What the company was, in a sentence or two under the heading.",
+                    "description": "What the company was, in a sentence or two. Search engines and link previews show it: the page opens with a paragraph it makes from the records.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "began": {
+                    "description": "How the company began running, as words that end the page's sentence \"The company began running in 1903, …\": `with a train from downtown Berkeley to the San Francisco ferry`. It carries no notes, so it says only what one of the `dates` cites. Left out where the company's `when` has no first day.",
                     "type": "string",
                     "minLength": 1
                 },

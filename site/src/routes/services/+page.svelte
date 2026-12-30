@@ -5,12 +5,13 @@ together, with a link to the page of each that has one.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
+    import LineName from '#lib/blocks/LineName.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
-    import { inMiles } from '#lib/words.ts';
+    import { inMiles, yearsRan } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -31,12 +32,6 @@ together, with a link to the page of each that has one.
     /** What a row's miles say: a service not drawn to its end, and every train, has more than is drawn. */
     const miles = (service: Row): string =>
         `${inMiles(service.metres)}${service.drawn === 'part' || service.type === 'train' ? ' or more' : ''}`;
-    /** The years a service ran: "1909–1938", or "from 1909" or "until 1938" where one of them was not found. */
-    function ran({ opened, closed }: Row): string {
-        if (opened !== undefined && closed !== undefined) return `${opened}–${closed}`;
-        if (opened !== undefined) return `from ${opened}`;
-        return closed === undefined ? '' : `until ${closed}`;
-    }
 </script>
 
 <PageHead
@@ -87,16 +82,18 @@ together, with a link to the page of each that has one.
                     {#each company.services as service (service.id)}
                         <tr>
                             <th scope="row">
-                                {#if service.slug === undefined}
-                                    {service.name}
-                                {:else}
-                                    <a href={resolve('/services/[slug]', { slug: service.slug })}>{service.name}</a>
-                                {/if}
+                                <LineName
+                                    route={service.route}
+                                    name={service.called}
+                                    href={service.slug === undefined
+                                        ? undefined
+                                        : resolve('/services/[slug]', { slug: service.slug })}
+                                />
                             </th>
                             <td class="wide">{service.type === 'tram' ? 'Tram' : 'Train'}</td>
                             <td>{through(service.towns)}</td>
                             <td class="wide">{miles(service)}</td>
-                            <td class="ran">{ran(service)}</td>
+                            <td class="ran">{yearsRan(service)}</td>
                         </tr>
                     {/each}
                 </tbody>

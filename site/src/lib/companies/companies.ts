@@ -9,6 +9,7 @@ import type { Company, Records } from '../rail/records.ts';
 import type { Claim, Dated, Told } from '../rail/told.ts';
 import { noteBook } from '../sources/notes.ts';
 import { datedOf, proseOf, worksOf } from '../sources/prose.ts';
+import { numbered } from '../words.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
 import type { CompanyTown, CompanyPage, CompanyService } from './types.ts';
 
@@ -49,6 +50,10 @@ function yearOf(dates: Dated[] | undefined, which: 'first' | 'last'): string | u
     const years = (dates ?? []).map((dated) => dated.date.slice(0, 4)).toSorted();
     return which === 'first' ? years[0] : years.at(-1);
 }
+
+/** A company's name inside a sentence. One whose title has "The" takes it: "the Key System", "Oakland Traction". */
+const inWords = (company: { name: string; page: { title: string } }): string =>
+    company.page.title.startsWith(`The ${company.name}`) ? `the ${company.name}` : company.name;
 
 /**
  * What a company's page calls one of its services. A train's page names its company, as "The Southern Pacific's
@@ -102,7 +107,9 @@ export function companyPages(
     const kinds = new Map(owned.map((service) => [service.id, service.kind]));
     const link = (id: string | undefined) => {
         const found = companies.find((company) => company.id === id);
-        return found === undefined ? undefined : { slug: found.page.slug, title: found.page.title };
+        return found === undefined
+            ? undefined
+            : { slug: found.page.slug, title: found.page.title, inWords: inWords(found) };
     };
 
     return companies.map((company): CompanyPage => {
@@ -168,6 +175,7 @@ export function companyPages(
                     id: service.id,
                     slug: page?.slug,
                     heading: headingOf(service.called, page),
+                    ...numbered(page, headingOf(service.called, page)),
                     group,
                     kind: service.kind,
                     metres: total(own),
@@ -181,7 +189,11 @@ export function companyPages(
 
         const here = towns.flatMap((town): CompanyTown[] => {
             const inside = laid.filter((stretch) => stretch.properties.town === town.name);
-            return inside.length === 0 ? [] : [{ name: town.name, slug: town.slug, metres: total(inside) }];
+            // The lines counted are those the page lists, so that a town's count is of lines a reader can find on it.
+            const lines = shown.filter((service) => inside.some((stretch) => mineOn(stretch).includes(service.id)));
+            return inside.length === 0
+                ? []
+                : [{ name: town.name, slug: town.slug, lines: lines.length, metres: total(inside) }];
         });
 
         const frame = frameOf(laid);
@@ -190,19 +202,21 @@ export function companyPages(
             ...laid.flatMap((stretch) => stretch.properties.evidence.flatMap((claim) => claim.source ?? [])),
             ...records.services.filter((service) => ids.has(service.id)).flatMap((service) => sourcesOf(service)),
         ]);
-        // The notes are numbered in the order the page cites them: its story, its dates, then what is not certain.
+        // The notes are numbered in the order the page cites them: its dates, its story, then what is not certain.
         const book = noteBook(claimOf, sources, `data/rail/companies/${company.id}.json`);
-        const history = proseOf(book, content.history);
         const events = (content.dates ?? [])
             .toSorted((a, b) => a.date.localeCompare(b.date))
             .map((dated) => datedOf(book, dated));
+        const history = proseOf(book, content.history);
         const uncertain = proseOf(book, content.uncertain);
         return {
             id: company.id,
             slug: content.slug,
             name: company.name,
+            inWords: inWords(company),
             title: content.title,
             summary: content.summary,
+            beganWith: content.began,
             ids: [...ids],
             events,
             history,
@@ -222,10 +236,13 @@ export function companyPages(
                 tram: total(laid.filter((stretch) => kindsOn(stretch).includes('tram'))),
                 train: total(laid.filter((stretch) => kindsOn(stretch).some((kind) => kind !== 'tram'))),
             },
+            began:
+                company.when !== undefined && 'from' in company.when ? company.when.from.date.slice(0, 4) : undefined,
+            ended: company.when !== undefined && 'to' in company.when ? company.when.to.date.slice(0, 4) : undefined,
             into: link(company.successor?.company),
             tookIn: companies
                 .filter((other) => other.successor?.company === company.id)
-                .map((other) => ({ slug: other.page.slug, title: other.page.title })),
+                .flatMap((other) => link(other.id) ?? []),
             // The map lights a kind of service on a stretch of street where a service of that kind there has one
             // of these ids, on one of these tracks. So a street two companies used, as route 1's in Richmond, is
             // lit for each, and a service the company handed on is lit on the company's own rails alone.

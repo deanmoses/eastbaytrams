@@ -2,6 +2,13 @@
     "id": "east-shore-and-suburban",
     "name": "East Shore and Suburban",
     "when": {
+        "from": {
+            "date": "1904-07-28",
+            "basis": {
+                "claims": ["oakland-tribune/1904-07-28-opened"],
+                "reasoning": "The first tram is taken for the company's first day."
+            }
+        },
         "to": {
             "date": "1912",
             "basis": {

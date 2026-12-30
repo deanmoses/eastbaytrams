@@ -13,6 +13,9 @@ export interface CompanyService {
     slug: string | undefined;
     /** As its page's heading names it, or for a service with no page, by the tracks it is known from. */
     heading: string;
+    /** A numbered tram's number, and the name to stand under it in a table: with no number, the heading. */
+    route: string | undefined;
+    line: string;
     /** A tram with a number in the list of 1932, a tram with none, or a train. */
     group: 'numbered' | 'tram' | 'train';
     kind: Kind;
@@ -32,6 +35,8 @@ export interface CompanyTown {
     name: string;
     /** Its page's address. */
     slug: string;
+    /** How many of the lines the page lists ran inside the town's limits of today. */
+    lines: number;
     /** The length of the company's streets inside the town's limits of today. */
     metres: number;
 }
@@ -40,6 +45,8 @@ export interface CompanyTown {
 interface CompanyLink {
     slug: string;
     title: string;
+    /** Its name inside a sentence: "the Key System", "Oakland Traction". */
+    inWords: string;
 }
 
 /** Everything a company's page shows, joined from the files. */
@@ -49,9 +56,13 @@ export interface CompanyPage {
     slug: string;
     /** The company's name in a list or a link, with no article: `Key System`. */
     name: string;
+    /** Its name inside a sentence: "the Key System", "Oakland Traction". */
+    inWords: string;
     /** The page's heading: "The Key System". */
     title: string;
     summary: string;
+    /** How it began running, as words that end a sentence: "with a train from downtown Berkeley to the San Francisco ferry". */
+    beganWith: string | undefined;
     /** Every service the company ran, by id. One it handed on is another company's too. */
     ids: string[];
     /** Its dates, earliest first. */
@@ -68,6 +79,9 @@ export interface CompanyPage {
     ran: { opened: string | undefined; closed: string | undefined };
     /** The length of the streets that carried its trams, and of those that carried its trains. */
     metres: { tram: number; train: number };
+    /** The years the company began and ended, where its record has them. */
+    began: string | undefined;
+    ended: string | undefined;
     /** The company its track and services passed to, and those whose track and services passed to it. */
     into: CompanyLink | undefined;
     tookIn: CompanyLink[];
@@ -75,7 +89,7 @@ export interface CompanyPage {
     lit: Selection;
     /** The part of the world a map of it shows, and nothing where none of its services is drawn. */
     frame: Frame | undefined;
-    /** Every note the page cites, in the order it first cites them: its story, its dates, then what is not certain. */
+    /** Every note the page cites, in the order it first cites them: its dates, its story, then what is not certain. */
     notes: Note[];
     /** The maps and lists its services were read from. */
     works: Citation[];

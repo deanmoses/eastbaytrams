@@ -6,19 +6,16 @@ link to its page.
 <script lang="ts">
     import { resolve } from '$app/paths';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
-    import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described } from '#lib/head.ts';
-    import { inMiles } from '#lib/words.ts';
+    import { yearsRan } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
 
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
-    /** A length for a table, and a dash where the company had none of the kind. */
-    const miles = (metres: number): string => (metres === 0 ? '\u{2013}' : inMiles(metres));
 </script>
 
 <PageHead
@@ -44,9 +41,7 @@ link to its page.
         <table>
             <thead>
                 <tr>
-                    <th scope="col">Company</th><th scope="col">Lines ran</th><th scope="col">Towns</th><th scope="col">
-                        Miles of tram streets
-                    </th><th scope="col">Miles of train streets</th>
+                    <th scope="col">Company</th><th scope="col">Lines</th><th scope="col"> Ran </th>
                 </tr>
             </thead>
             <tbody>
@@ -55,20 +50,12 @@ link to its page.
                         <th scope="row">
                             <a href={resolve('/companies/[slug]', { slug: company.slug })}>{company.title}</a>
                         </th>
-                        <td>
-                            {[company.ran.opened, company.ran.closed].filter((year) => year !== undefined).join(' to ')}
-                        </td>
-                        <td>{company.towns}</td>
-                        <td>{miles(company.metres.tram)}</td>
-                        <td>{miles(company.metres.train)}</td>
+                        <td>{company.services}</td>
+                        <td>{yearsRan({ opened: company.began, closed: company.ended })}</td>
                     </tr>
                 {/each}
             </tbody>
         </table>
-        <SmallPrint>
-            The years are of the first opening and the last closing of any of a company&rsquo;s lines, horse cars and
-            steam trains among them. A street that two companies used is counted for each.
-        </SmallPrint>
     </section>
 
     <MapFigure>

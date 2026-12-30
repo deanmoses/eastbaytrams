@@ -13,15 +13,13 @@ export const load: PageServerLoad = () =>
         map: stillMap('companies', pageMap(labels.frame), {
             alt: "Map of the East Bay's historic tram and train lines, from Richmond through Berkeley and Oakland to Hayward.",
         }),
-        companies: pages.map(({ slug, name, title, summary, services, towns, metres, ran }) => ({
+        companies: pages.map(({ slug, name, title, services, began, ended }) => ({
             slug,
             name,
             title,
-            summary,
             services: services.length,
-            towns: towns.length,
-            metres,
-            /** The years the first of its services opened and the last of them closed. */
-            ran,
+            /** The years the company itself began and ended, where its record has them. */
+            began,
+            ended,
         })),
     });

@@ -24,6 +24,9 @@ export interface TramHere {
     slug: string | undefined;
     /** As its page's heading names it, or for a service with no page, by the tracks it is known from. */
     heading: string;
+    /** A numbered tram's number, and the name to stand under it in a table: with no number, the heading. */
+    route: string | undefined;
+    line: string;
     /** Whether it had a number in the list of 1932. */
     numbered: boolean;
     /** How much of it lies in the town. */

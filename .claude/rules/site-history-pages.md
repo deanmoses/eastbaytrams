@@ -26,6 +26,9 @@ The pages of the historic services, towns, companies and traces, their photograp
 - **A section with no data is left off.** Never fill one in, and never draw a stand-in for a missing map or picture.
 - **A page's copy and dates go through `site/src/lib/sources/prose.ts`,** which gives each passage the numbers of its notes, and are drawn with `site/src/lib/blocks/Passages.svelte`. Never write a second way to cite on one kind of page.
 - **A new `+page.server.ts` hands what it returns through `curled()`** of `site/src/lib/quotes.ts`, or the page shows the records' words with typewriter quotation marks. `/near` does not: its page matches street names as typed.
+- **The kinds of page share an order and their names for things,** and differ only on purpose. A town's and a company's run: opening paragraph, map, photographs, dates, "The story", "The lines", then sources. Headings say "The", never "Its". A section with one kind of line is "The tram lines" or "The train lines", with no heading over its table.
+- **What two kinds of page show alike is one block in `site/src/lib/blocks/`:** a line's name in a table is `LineName.svelte`, a table of dates `Dated.svelte`, and a line's years are `yearsRan()` of `site/src/lib/words.ts`.
+- **The opening paragraph is made by the page from the records,** and says what the thing was to the East Bay's rail network before any count. A company's never gives a count of the companies, which the mergers make arguable.
 - **A record with a `page` gets a page with no change to the code.** Look at it after: its map and wording are only as good as its data.
 
 ## Services

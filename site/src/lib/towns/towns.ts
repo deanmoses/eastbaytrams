@@ -4,7 +4,7 @@ import { isStretch } from '../map/drawing.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, kindOf, sourcesOf } from '../rail/records.ts';
 import type { FormerNames, Records } from '../rail/records.ts';
-import { formerNames, spelledOut } from '../words.ts';
+import { formerNames, numbered, spelledOut } from '../words.ts';
 import { frameOf, lengthOf } from '../map/measure.ts';
 import type { Claim, Told } from '../rail/told.ts';
 import { noteBook } from '../sources/notes.ts';
@@ -123,6 +123,7 @@ export function townPages(
                       {
                           slug: page.slug,
                           heading: page.heading,
+                          ...numbered(page, page.heading),
                           numbered: page.number !== undefined,
                           metres: total(ridden),
                       },
@@ -139,6 +140,7 @@ export function townPages(
                       {
                           slug: undefined,
                           heading: calledOf(records, service).name,
+                          ...numbered(undefined, calledOf(records, service).name),
                           numbered: false,
                           metres: total(ridden),
                       },

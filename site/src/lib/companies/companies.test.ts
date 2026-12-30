@@ -205,6 +205,22 @@ test('the companies come out as the records have them', () => {
         ['oakland-traction', 'east-shore-and-suburban'],
     );
     assert.equal(key.into, undefined);
+    // Its own years are its record's, not its lines': its oldest line opened under an earlier company.
+    assert.equal(key.began, '1903');
+    assert.ok((key.ran.opened ?? '') < '1903');
+    assert.equal(key.inWords, 'the Key System');
+    assert.deepEqual(
+        key.tookIn.map((other) => other.inWords),
+        ['Oakland Traction', 'the East Shore and Suburban'],
+    );
+    // A town's count is of the lines the page lists, and a line counts in every town it ran through.
+    for (const each of pages) {
+        for (const town of each.towns) assert.ok(town.lines >= 1 && town.lines <= each.services.length);
+        if (each.towns.length > 1)
+            assert.ok(each.towns.reduce((sum, town) => sum + town.lines, 0) >= each.services.length);
+    }
+    const first = key.services.find((service) => service.id === 'key-1');
+    assert.deepEqual([first?.route, first?.line], ['1', 'The Hayward to Richmond line']);
     assert.ok(key.metres.tram > 0 && key.metres.train > 0);
     assert.equal(key.services.find((service) => service.id === 'key-berkeley')?.heading, 'The Berkeley line');
     assert.ok(key.services.every((service) => !service.id.startsWith('ess-') && !service.id.startsWith('sp-')));
@@ -238,10 +254,10 @@ test('the companies come out as the records have them', () => {
     assert.ok((richmond.ran.opened ?? '') >= '1904' && (richmond.ran.closed ?? '9999') <= '1933');
     assert.equal(richmond.events[0]?.when, 'July 28, 1904');
     assert.equal(richmond.events.find((event) => event.label === 'First tram')?.date, '1904-07-28');
-    // Its story is numbered first, then its dates: the opening day is the first note, in both. The merger's
+    // Its dates are numbered first, then its story: the opening day is the first note, in both. The merger's
     // rival day is a note that says otherwise.
-    assert.deepEqual(richmond.history[0]?.[0]?.marks, [{ n: 1, first: true }]);
-    assert.deepEqual(richmond.events[0].marks[0], { n: 1, first: false });
+    assert.deepEqual(richmond.events[0].marks[0], { n: 1, first: true });
+    assert.deepEqual(richmond.history[0]?.[0]?.marks, [{ n: 1, first: false }]);
     assert.ok(richmond.notes.some((note) => note.otherwise));
 });
 

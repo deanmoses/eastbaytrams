@@ -177,7 +177,7 @@ section with no data is left off.
 
     {#if service.history.length > 0}
         <section>
-            <h2>Its story</h2>
+            <h2>The story</h2>
             {#each service.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
         </section>
     {/if}

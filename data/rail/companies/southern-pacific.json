@@ -1,6 +1,29 @@
 {
     "id": "southern-pacific",
     "name": "Southern Pacific",
+    "when": {
+        "from": {
+            "date": "1911-06-01",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1911-06-01-opened",
+                    "western-railroader-1956/1911-06-01-alameda-electrified",
+                    "wikipedia/encinal-avenue-line-first-electric"
+                ],
+                "reasoning": "The company's time here is taken to be that of its electric trains, which the page is about. Steam trains ran on Seventh Street from 1862, and no claim held says which company ran them then or when the Southern Pacific took them over."
+            }
+        },
+        "to": {
+            "date": "1941-07-25",
+            "basis": {
+                "claims": [
+                    "western-railroader-news/1941-07-25-closed-2",
+                    "western-railroader-1956/1941-07-25-last-train"
+                ],
+                "reasoning": "Its last trains in the East Bay are taken for its last day here. The railroad itself went on."
+            }
+        }
+    },
     "names": [
         {
             "name": "Southern Pacific",

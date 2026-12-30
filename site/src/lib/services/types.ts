@@ -125,6 +125,9 @@ export interface Listed {
     slug: string | undefined;
     /** What the index calls it: its number and its page's title, or what its record calls it. */
     name: string;
+    /** A numbered tram's number, and what the line is called without it: `1` and `Hayward to Richmond`. */
+    route: string | undefined;
+    called: string;
     type: 'tram' | 'train';
     /** The company that last ran it, by its id in data/rail/companies/: the one the index lists it under. */
     company: string;
