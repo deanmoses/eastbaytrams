@@ -15,8 +15,14 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1912-03-21"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["oakland-tribune/1912-03-21-loop-line"],
+                "reasoning": "The Oakland Tribune of 21 March 1912 calls it the Southern Pacific Company's loop line, and names Franklin Street among the streets its tracks are on."
             }
         }
     ],
@@ -55,7 +61,11 @@
             "at": "14th St",
             "where": "To Webster Street, by a way that was not found.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "san-francisco-call/1913-07-25-crosstown-route",
+                    "wikipedia/webster-street-line-to-the-pier"
+                ],
+                "reasoning": "The San Francisco Call of 25 July 1913 has the trams come over the 18th Street line to 14th and Franklin streets and go on along Webster Street, and Wikipedia has the trains for the Alameda pier leave the station at 14th and Franklin streets by Webster Street. Webster Street is a block east, and the way between them was not found."
             }
         }
     ]

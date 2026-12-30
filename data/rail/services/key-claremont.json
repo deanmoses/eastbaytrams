@@ -6,14 +6,14 @@
             "date": "1906-08-01",
             "basis": {
                 "claims": ["wikipedia/1906-08-01-opened"],
-                "reasoning": "The earliest opening held for any part of the line: 55th Street, as a shuttle. The old data holds the line as one thing, track and service, so the service's day is the line's. Down Claremont Avenue in 1907, with through trains from 10 May 1910."
+                "reasoning": "The earliest opening held for any part of the line: 55th Street, as a shuttle. The service is taken to have begun when cars first ran on any part of it. Down Claremont Avenue in 1907, with through trains from 10 May 1910."
             }
         },
         "to": {
             "date": "1958-04-20",
             "basis": {
                 "claims": ["wikipedia/1958-04-20-closed"],
-                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. 19 April 1958 by some sources. No source of the time was seen."
+                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it. 19 April 1958 by some sources. No source of the time was seen."
             }
         }
     },
@@ -21,7 +21,8 @@
         {
             "name": "Claremont line",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
+                "claims": ["polk-husted-directory/1911-key-route-claremont-line"],
+                "reasoning": "The city directory of 1911 calls it the Key Route Railway's Claremont line."
             }
         },
         {

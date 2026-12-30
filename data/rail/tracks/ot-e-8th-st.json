@@ -40,7 +40,8 @@
             "at": "East 8th Street's west end",
             "where": "Toward downtown Oakland, by a way that is not known.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["oakland-tribune/1931-02-20-fifth-avenue-and-east-eighth-street-line"],
+                "reasoning": "The Oakland Tribune of 20 February 1931 has the line run from a street the OCR reads as Franklin, which may be Fallon. Either is west of where today's East 8th Street ends, by the channel from Lake Merritt."
             }
         }
     ]

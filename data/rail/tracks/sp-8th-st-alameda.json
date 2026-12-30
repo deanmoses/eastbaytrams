@@ -16,8 +16,14 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1911-10-08"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["san-francisco-call/1911-10-08-crosstown-line-in-eighth-street"],
+                "reasoning": "The San Francisco Call of 8 October 1911 calls it the Southern Pacific Company's crosstown line in Eighth Street."
             }
         }
     ],
@@ -26,7 +32,8 @@
             "at": "Central Ave",
             "where": "On to the track of the Encinal Avenue train line, round Alameda.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["san-francisco-call/1913-07-25-crosstown-route"],
+                "reasoning": "The San Francisco Call of 25 July 1913 has the trams come back to Oakland by Encinal Avenue and Eighth Street. The Encinal Avenue line's track is held on Central Avenue here."
             }
         }
     ]

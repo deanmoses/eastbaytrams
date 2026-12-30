@@ -15,8 +15,14 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1912-03-21"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["oakland-tribune/1912-03-21-loop-line"],
+                "reasoning": "The Oakland Tribune of 21 March 1912 calls it the Southern Pacific Company's loop line, and names 20th Street among the streets its tracks are on."
             }
         }
     ],

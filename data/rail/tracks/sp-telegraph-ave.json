@@ -10,8 +10,18 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1912-03-21"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": [
+                    "oakland-tribune/1912-03-21-loop-line",
+                    "san-francisco-call/1912-03-12-twenty-first-street-line"
+                ],
+                "reasoning": "No source shows rails in this street. The track stands for where the Southern Pacific's loop line crossed private property between Jones Street and 22nd Street, so it is held as that company's.",
+                "inferred": true
             }
         }
     ],

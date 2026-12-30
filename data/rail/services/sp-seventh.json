@@ -7,14 +7,14 @@
             "basis": {
                 "claims": ["wikipedia/1862-opened"],
                 "against": ["el-cerrito-chronology/1863-09-02-seventh-street"],
-                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. 2 September 1863 by the El Cerrito Historical Society's chronology."
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The service is taken to have begun when cars first ran on any part of it. 2 September 1863 by the El Cerrito Historical Society's chronology."
             }
         },
         "to": {
             "date": "1941-03-22",
             "basis": {
                 "claims": ["sp-bulletin/1941-03-22-closed"],
-                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's."
+                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it."
             }
         }
     },
@@ -22,15 +22,22 @@
         {
             "name": "Seventh Street line",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
+                "claims": ["oakland-tribune/1911-12-19-opened"],
+                "reasoning": "The Oakland Tribune of 19 December 1911 calls it the Seventh Street line."
             }
         }
     ],
     "operators": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1927-05"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["bridge-report-1927/lines-of-two-companies", "bridge-report-1927/7th-st-unnamed"],
+                "reasoning": "The map of May 1927 is of the suburban lines of the Southern Pacific and the Key System, and draws the line on 7th Street solid, which its legend gives for the Southern Pacific. No source read names the company on the service on a day."
             }
         }
     ],
@@ -114,8 +121,13 @@
                     "goes on": [
                         {
                             "at": "Fallon St",
+                            "where": "East along the Southern Pacific's main line to Fruitvale and East Oakland.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": [
+                                    "wikipedia/seventh-street-line-from-seminary-avenue-to-the-pier",
+                                    "bridge-report-1927/line-from-seventh-street-to-the-east-edge"
+                                ],
+                                "reasoning": "Wikipedia has the trains come along the Southern Pacific's main line through Fruitvale to 7th Street, and the map of May 1927 draws the line on east from 7th Street along the harbor. No record holds the track on the main line."
                             }
                         }
                     ]

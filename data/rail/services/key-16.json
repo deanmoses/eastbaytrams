@@ -96,7 +96,8 @@
                             "at": "Macarthur Blvd",
                             "where": "Up to Leona Heights, by streets that are not known.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["tundria-1932/route-16"],
+                                "reasoning": "The 1932 list ends the route at Leona Heights, beyond High Street. It names no street between them."
                             }
                         }
                     ]

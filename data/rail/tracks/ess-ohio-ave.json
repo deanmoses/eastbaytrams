@@ -45,14 +45,16 @@
             "at": "Ohio Avenue's west end",
             "where": "West to the main line on Ashland Avenue, now Garrard Boulevard, by a link not placed on today's streets.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["el-cerrito-chronology/1905-01-opened-2"],
+                "reasoning": "The chronology has the line run west from 3rd and Ohio to the main line on Ashland Avenue, now Garrard Boulevard. Today's Ohio Avenue ends at the railroad short of it, and the link was not placed on today's streets."
             }
         },
         {
             "at": "Marina Way S",
             "where": "South to Potrero Avenue, by a line not placed on today's streets.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["el-cerrito-chronology/1905-12-ohio-street-line-to-potrero-avenue"],
+                "reasoning": "The chronology has the line extended in December 1905 east to 14th Street and south on it to Potrero Avenue. Marina Way is taken to be that 14th Street, and the line south was not placed on today's streets."
             }
         }
     ]

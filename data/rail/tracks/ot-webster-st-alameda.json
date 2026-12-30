@@ -24,9 +24,13 @@
         {
             "between": ["Santa Clara Ave", "Central Ave"],
             "basis": {
-                "claims": ["gibbs-hill-1911/webster-st", "railroad-commission-volumes/webster-st"],
+                "claims": [
+                    "railroad-commission-volumes/1915-12-15-webster-street-line-in-alameda",
+                    "gibbs-hill-1911/webster-street-line-back-to-santa-clara-avenue",
+                    "gibbs-hill-1911/webster-st"
+                ],
                 "inferred": true,
-                "reasoning": "The old network data marks this stretch as inferred from the source, not read off it."
+                "reasoning": "A Railroad Commission decision of 15 December 1915 counts the houses between Buena Vista Avenue and Central Avenue as served by the company's tram line on Webster Street, so the track ran at least as far as Central Avenue. The 1911 map draws the line on down Webster Street past Santa Clara Avenue. How far the rails went is inferred."
             }
         }
     ],
@@ -101,14 +105,19 @@
             "at": "Atlantic Ave",
             "where": "North over the estuary by the Webster Street bridge to Oakland.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "gibbs-hill-1911/webster-street-across-the-harbor",
+                    "railroad-commission-volumes/1928-santa-clara-avenue-cars-on-the-webster-street-bridge"
+                ],
+                "reasoning": "The 1911 map draws the line on Webster Street across the harbor, and a Railroad Commission decision of 1928 has the Santa Clara Avenue cars still crossing by the Webster Street bridge. No record holds the bridge."
             }
         },
         {
             "at": "Central Ave",
             "where": "The 1911 map draws the line further down Webster Street and back to Santa Clara Avenue by another street, which was not made out.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["gibbs-hill-1911/webster-street-line-back-to-santa-clara-avenue"],
+                "reasoning": "The 1911 map draws the line on down Webster Street to a corner near the south shore and back to Santa Clara Avenue by another street. Which of today's streets those were could not be made out, so the track is stopped at Central Avenue, as far as a decision of 1915 carries it."
             }
         }
     ]

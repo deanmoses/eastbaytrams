@@ -7,14 +7,14 @@
             "basis": {
                 "claims": ["east-bay-hills-project/1911-12-31-opened", "oakland-tribune/1912-01-01-ellsworth-street"],
                 "against": ["wikipedia/1912-01-03-ellsworth-street"],
-                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. 3 January 1912 by Wikipedia. The Oakland Tribune of 1 January 1912 has regular service begun the morning before, and the newspaper of the time is followed. The Oakland Tribune of 4 January 1912 has the service begun since the first of the year."
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The service is taken to have begun when cars first ran on any part of it. 3 January 1912 by Wikipedia. The Oakland Tribune of 1 January 1912 has regular service begun the morning before, and the newspaper of the time is followed. The Oakland Tribune of 4 January 1912 has the service begun since the first of the year."
             }
         },
         "to": {
             "date": "1933-03",
             "basis": {
                 "claims": ["wikipedia/1933-03-closed"],
-                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it. After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
             }
         }
     },
@@ -22,15 +22,22 @@
         {
             "name": "Ellsworth Street line",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
+                "claims": ["oakland-tribune/1912-01-01-ellsworth-street"],
+                "reasoning": "The Oakland Tribune of 1 January 1912 calls it the Ellsworth Street electric line of the Southern Pacific."
             }
         }
     ],
     "operators": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1911-12-31"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["oakland-tribune/1912-01-01-ellsworth-street"],
+                "reasoning": "The Oakland Tribune of 1 January 1912 has regular service begun the morning before on the Ellsworth Street electric line of the Southern Pacific."
             }
         }
     ],

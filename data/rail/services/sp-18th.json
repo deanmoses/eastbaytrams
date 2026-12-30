@@ -17,7 +17,7 @@
             "date": "1933-03",
             "basis": {
                 "claims": ["wikipedia/1933-03-closed"],
-                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it. After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
             }
         }
     },
@@ -25,15 +25,22 @@
         {
             "name": "18th Street line",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
+                "claims": ["san-francisco-call/1913-07-25-crosstown-route"],
+                "reasoning": "The San Francisco Call of 25 July 1913 calls it the Eighteenth Street line."
             }
         }
     ],
     "operators": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1912-03-21"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["oakland-tribune/1912-03-21-loop-line"],
+                "reasoning": "The Oakland Tribune of that day has regular service begun on the Southern Pacific Company's loop line."
             }
         }
     ],
@@ -87,8 +94,13 @@
                     "goes on": [
                         {
                             "at": "Market St",
+                            "where": "East across private property to Curtis Street, and the tracks on 20th and 21st streets.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": [
+                                    "san-francisco-call/1912-03-12-twenty-first-street-line",
+                                    "san-francisco-call/1912-03-12-twentieth-street-division"
+                                ],
+                                "reasoning": "The San Francisco Call of 12 March 1912 has the tracks on 20th and 21st streets leave them at Curtis Street for 18th and Market streets, the 21st Street one across private property. No street runs there today. No record holds the crossing."
                             }
                         }
                     ]
@@ -106,8 +118,10 @@
                     "goes on": [
                         {
                             "at": "Curtis St",
+                            "where": "Across private property to 18th and Market streets.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["san-francisco-call/1912-03-12-twentieth-street-division"],
+                                "reasoning": "The San Francisco Call of 12 March 1912 has the tracks on 20th and 21st streets leave them at Curtis Street for 18th and Market streets, the 21st Street one across private property. No street runs there today. No record holds the crossing."
                             }
                         }
                     ]
@@ -125,8 +139,10 @@
                     "goes on": [
                         {
                             "at": "Curtis St",
+                            "where": "Across private property to 18th and Market streets.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["san-francisco-call/1912-03-12-twenty-first-street-line"],
+                                "reasoning": "The San Francisco Call of 12 March 1912 has the tracks on 20th and 21st streets leave them at Curtis Street for 18th and Market streets, the 21st Street one across private property. No street runs there today. No record holds the crossing."
                             }
                         }
                     ]
@@ -167,8 +183,13 @@
                     "goes on": [
                         {
                             "at": "14th St",
+                            "where": "Along Webster Street, by a way from the station that was not found.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": [
+                                    "san-francisco-call/1913-07-25-crosstown-route",
+                                    "wikipedia/webster-street-track-from-2nd-street"
+                                ],
+                                "reasoning": "The station at 14th and Franklin streets was the end of the line when it opened in 1912. The company's cars went on from it later: the San Francisco Call of 25 July 1913 has its trams come over the 18th Street line to the station and go on along Webster Street, and Wikipedia has the line itself begin at Webster and 2nd streets from 1926. Neither way is held as a routing of this service."
                             }
                         }
                     ]

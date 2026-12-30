@@ -85,7 +85,8 @@
                             "at": "downtown Oakland",
                             "where": "On Broadway through downtown Oakland, on the track routes 4, 5 and 6 rode.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["tundria-1932/route-2"],
+                                "reasoning": "The 1932 list has the route on Broadway from 2nd Street, and back by Washington Street, before San Pablo Avenue. The run holds San Pablo Avenue alone."
                             }
                         }
                     ]

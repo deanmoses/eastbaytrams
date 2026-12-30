@@ -6,14 +6,14 @@
             "date": "1903-10-26",
             "basis": {
                 "claims": ["wikipedia/key-system-transbay-service-began"],
-                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. No report of the time could be read."
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The service is taken to have begun when cars first ran on any part of it. No report of the time could be read."
             }
         },
         "to": {
             "date": "1958-04-20",
             "basis": {
                 "claims": ["wikipedia/1958-04-20-closed"],
-                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. 19 April 1958 by some sources. No source of the time was seen."
+                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it. 19 April 1958 by some sources. No source of the time was seen."
             }
         }
     },
@@ -21,7 +21,8 @@
         {
             "name": "Berkeley line",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
+                "claims": ["oakland-tribune/1911-06-12-our-key-route-berkeley-line"],
+                "reasoning": "The company's own statement in the Oakland Tribune of 12 June 1911 calls it its Key Route Berkeley line."
             }
         },
         {

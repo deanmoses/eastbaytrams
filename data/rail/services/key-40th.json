@@ -15,15 +15,25 @@
             "name": "40th Street trams",
             "basis": {
                 "claims": ["wikipedia/40th-street-numbered-32"],
-                "reasoning": "The old network data's name for the line. No source is named for it. A table on Wikipedia has it numbered 32 in 1929."
+                "reasoning": "The name is ours, after the street the trams ran on: no source read gives them a name. A table on Wikipedia has them numbered 32 in 1929.",
+                "inferred": true
             }
         }
     ],
     "operators": [
         {
             "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1931"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": [
+                    "electric-railway-journal-1931/east-bay-street-railways-may-stop-the-40th-street-cars",
+                    "wikipedia/trams-as-east-bay-street-railways"
+                ],
+                "reasoning": "The Electric Railway Journal of 1931 has the East Bay Street Railways, Ltd., running the street cars on 40th Street. Wikipedia has that as the name the Key System's trams ran under by then, so the company is held as the Key System."
             }
         }
     ],

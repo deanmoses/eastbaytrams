@@ -22,17 +22,26 @@
         {
             "between": ["San Pablo Ave", "Telegraph Ave"],
             "basis": {
-                "claims": ["san-francisco-call/21st-st"],
+                "claims": ["san-francisco-call/1912-03-12-twenty-first-street-line", "san-francisco-call/21st-st"],
                 "inferred": true,
-                "reasoning": "The old network data marks this stretch as inferred from the source, not read off it. The Call has Jones Street here. Jones Street is taken to be today's 21st Street between San Pablo Avenue and Telegraph Avenue, which is a guess."
+                "reasoning": "The San Francisco Call of 12 March 1912 has Jones Street here, between Telegraph Avenue and San Pablo Avenue. Jones Street is taken to be today's 21st Street there, which is a guess."
             }
         }
     ],
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1912-03-21"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": [
+                    "oakland-tribune/1912-03-21-loop-line",
+                    "san-francisco-call/1912-03-12-twenty-first-street-line"
+                ],
+                "reasoning": "The Oakland Tribune of 21 March 1912 calls the line between the two stations the Southern Pacific Company's loop line. The San Francisco Call of 12 March 1912 has this street as one of that line's two tracks."
             }
         }
     ],

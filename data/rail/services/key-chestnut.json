@@ -79,7 +79,11 @@
                             "at": "Chestnut Street's south end",
                             "where": "The last 100 m or so to First Street, on what is now railroad and port land.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": [
+                                    "tundria-1932/route-cs",
+                                    "railroad-commission-volumes/1925-04-17-chestnut-street-track"
+                                ],
+                                "reasoning": "The 1932 list ends the route at 1st Street, and a Railroad Commission decision of 17 April 1925 has the track run 2,176 feet from 8th Street to a terminal at First Street. Today's Chestnut Street ends about 100 m short of that."
                             }
                         }
                     ]

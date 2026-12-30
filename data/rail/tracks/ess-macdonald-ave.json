@@ -73,9 +73,14 @@
     "goes on": [
         {
             "at": "Garrard Blvd",
-            "where": "On to Point Richmond, and round to a ferry or quarry the 1911 map names San Pablo.",
+            "where": "On to Point Richmond, and round to a place the 1911 map letters San Pablo Quarry.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "gibbs-hill-1911/line-on-to-san-pablo-quarry",
+                    "el-cerrito-chronology/1904-07-07-from-the-refinery-to-the-depot",
+                    "railroad-commission-volumes/1913-02-11-switch-on-standard-avenue"
+                ],
+                "reasoning": "The 1911 map draws the line on west of the Santa Fe's tracks to Point Richmond and round the point. The chronology has the first cars of 1904 run from the Standard Oil refinery in Point Richmond, and a Railroad Commission decision of 1913 has the company's track on Standard Avenue. How the rails got there from Macdonald Avenue was not found, so no record holds them."
             }
         }
     ]

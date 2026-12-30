@@ -117,7 +117,8 @@
                             "at": "Harrison St",
                             "where": "On Oakland Avenue, with route 11.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["tundria-1932/route-12"],
+                                "reasoning": "The 1932 list ends the route with Grand Avenue and Oakland Avenue, so the cars went on from Grand Avenue at Harrison Street up Oakland Avenue. How far is not known, and the run is stopped here."
                             }
                         }
                     ]

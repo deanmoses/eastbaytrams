@@ -6,7 +6,7 @@
             "date": "1876-08-16",
             "basis": {
                 "claims": ["wikipedia/1876-08-16-opened"],
-                "reasoning": "The earliest opening held for any part of the line: Shattuck Avenue to University Avenue. The old data holds the line as one thing, track and service, so the service's day is the line's. North to Vine Street in 1878."
+                "reasoning": "The earliest opening held for any part of the line: Shattuck Avenue to University Avenue. The service is taken to have begun when cars first ran on any part of it. North to Vine Street in 1878."
             }
         },
         "to": {
@@ -16,7 +16,7 @@
                     "western-railroader-news/1941-07-25-closed-2",
                     "sp-bulletin/1941-07-26-service-discontinued"
                 ],
-                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. The last runs were on the evening of 25 July. The company's magazine has service discontinued on 26 July, which is taken as the first day without trains, so the two agree."
+                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it. The last runs were on the evening of 25 July. The company's magazine has service discontinued on 26 July, which is taken as the first day without trains, so the two agree."
             }
         }
     },
@@ -24,15 +24,22 @@
         {
             "name": "Shattuck Avenue line",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
+                "claims": ["western-railroader-news/1941-07-25-closed-2", "oakland-tribune/1911-12-23-opened"],
+                "reasoning": "The Western Railroader of 1941 calls it the Shattuck Avenue line, and the Oakland Tribune of 23 December 1911 the Shattuck Avenue and Northbrae line."
             }
         }
     ],
     "operators": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1911-12-23"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["oakland-tribune/1911-12-23-opened"],
+                "reasoning": "The Oakland Tribune of that day has electric service begun on the Shattuck Avenue and Northbrae line of the Southern Pacific. Who ran the steam trains before it is not held."
             }
         }
     ],

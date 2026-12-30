@@ -83,8 +83,13 @@
     "goes on": [
         {
             "at": "Rheem Ave",
+            "where": "North on 23rd Street and east on Market Avenue to Church Lane, in San Pablo.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue",
+                    "gibbs-hill-1911/line-north-to-san-pablo"
+                ],
+                "reasoning": "The chronology has the line run north on 23rd Street and east on Market Avenue to Church Lane, and the 1911 map draws it on to the town of San Pablo. Where the map's line ended was not made out, so the track is stopped at Rheem Avenue. No record holds the rest."
             }
         }
     ]

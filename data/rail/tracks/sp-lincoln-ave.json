@@ -14,8 +14,14 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1927-05"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["bridge-report-1927/lines-of-two-companies", "bridge-report-1927/lincoln-ave-unnamed"],
+                "reasoning": "The map of May 1927 draws this line solid, which its legend gives for the Southern Pacific."
             }
         }
     ],
@@ -61,9 +67,14 @@
     "goes on": [
         {
             "at": "Tilden Way",
-            "where": "East over the Fruitvale bridge to Oakland.",
+            "where": "East by a private right of way to the loop on Fernside Boulevard, and over the Fruitvale bridge to Oakland.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "wikipedia/lincoln-avenue-line-from-high-street-south",
+                    "bridge-report-1927/loop-round-the-east-end-of-alameda",
+                    "wikipedia/horseshoe-line-by-the-fruitvale-bridge"
+                ],
+                "reasoning": "The map of May 1927 draws the line on east of Lincoln Avenue to the loop round the east end of Alameda, with a line from the loop over the harbor to Fruitvale. Wikipedia has the Lincoln Avenue trains come by Fernside and a private right of way to the station at Park Street, and other trains run between the two piers by the Fruitvale bridge. No record holds the right of way or the bridge."
             }
         }
     ]

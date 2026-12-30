@@ -51,8 +51,10 @@
     "goes on": [
         {
             "at": "the Leimert bridge",
+            "where": "Over the Leimert bridge to Oakmore Road.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["tundria-1932/route-18"],
+                "reasoning": "The 1932 list begins route 18 at Oakmore Road, which is beyond the Leimert bridge. No record holds the track there."
             }
         }
     ]

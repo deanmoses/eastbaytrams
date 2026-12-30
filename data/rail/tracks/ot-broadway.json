@@ -23,7 +23,7 @@
             "basis": {
                 "claims": ["gibbs-hill-1911/broadway"],
                 "inferred": true,
-                "reasoning": "The old network data marks this stretch as inferred from the source, not read off it."
+                "reasoning": "North of College Avenue the 1911 map draws a line that Broadway fits and does not letter the street there."
             }
         }
     ],

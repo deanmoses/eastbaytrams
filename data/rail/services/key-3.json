@@ -121,7 +121,8 @@
                             "at": "Arch St",
                             "where": "North of Hearst Avenue, to an end the 1932 list puts on Arch Street.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["tundria-1932/route-3", "terminal-railways-1916/spruce-st"],
+                                "reasoning": "The 1932 list ends the route with Hearst Avenue and Arch Street, and the 1916 map has track north of Hearst Avenue on Spruce Street, to an end where Arch Street meets it. Whether route 3 still ran there in 1932 is not settled, and the run is stopped at Hearst Avenue and Arch Street."
                             }
                         }
                     ]

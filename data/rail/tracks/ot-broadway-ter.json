@@ -56,7 +56,9 @@
         {
             "at": "Clarewood Dr",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["terminal-railways-1916/broadway-ter"],
+                "reasoning": "The 1916 map marks an end of track well up Broadway Terrace. Where exactly was not made out, and the track is stopped at Clarewood Drive as a guess, so the rails may have gone on past it.",
+                "inferred": true
             }
         }
     ]

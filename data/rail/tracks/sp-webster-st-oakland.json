@@ -17,8 +17,17 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1923-12-07"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": [
+                    "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge",
+                    "railroad-commission-volumes/1926-joint-use-of-webster-street"
+                ],
+                "reasoning": "A Railroad Commission decision of December 1923 has the Southern Pacific running its cars on Webster Street under a franchise of its own. A decision of 29 June 1926 let the Key System Transit Company share the track with it."
             }
         }
     ],
@@ -74,8 +83,13 @@
     "goes on": [
         {
             "at": "20th St",
+            "where": "West along 20th Street to the track on Franklin Street.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "wikipedia/webster-street-track-from-2nd-street",
+                    "railroad-commission-volumes/1926-joint-use-of-webster-street"
+                ],
+                "reasoning": "A Railroad Commission decision of 1926 gives the track as far north as 20th Street, and Wikipedia has the 18th Street line's cars, from 1926, come up Webster Street and turn onto 20th Street for Franklin Street. No record holds the block of 20th Street between Webster and Franklin streets."
             }
         }
     ],

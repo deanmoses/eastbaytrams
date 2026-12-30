@@ -6,14 +6,14 @@
             "date": "1864",
             "basis": {
                 "claims": ["wikipedia/1864-opened"],
-                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's."
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The service is taken to have begun when cars first ran on any part of it."
             }
         },
         "to": {
             "date": "1941-01-18",
             "basis": {
                 "claims": ["western-railroader-news/1941-01-18-closed"],
-                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. The last trains ran just after midnight that Saturday."
+                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it. The last trains ran just after midnight that Saturday."
             }
         }
     },
@@ -21,15 +21,22 @@
         {
             "name": "Lincoln Avenue line",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
+                "claims": ["alameda-post/encinal-line-became-a-lincoln-line"],
+                "reasoning": "The Alameda Post calls it the Lincoln Avenue Line, as Wikipedia does. No source of the time was read for the name."
             }
         }
     ],
     "operators": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1911-08-01"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["alameda-museum-quarterly-2022/1911-08-01-loop-service"],
+                "reasoning": "The Alameda Museum's quarterly has the Southern Pacific begin loop service on that day, with trains on Lincoln and Encinal avenues. It writes long after. Who ran the steam trains before 1911 is not held."
             }
         }
     ],
@@ -105,8 +112,13 @@
                     "goes on": [
                         {
                             "at": "Tilden Way",
+                            "where": "Round the loop on Fernside Boulevard to Encinal Avenue, as an Encinal Avenue train.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": [
+                                    "wikipedia/lincoln-avenue-line-from-high-street-south",
+                                    "wikipedia/encinal-trains-became-lincoln-trains"
+                                ],
+                                "reasoning": "Wikipedia has the Lincoln Avenue trains begin at High Street South and come by Fernside and a private right of way to Lincoln Avenue, and the trains that came out by Lincoln Avenue go back as Encinal Avenue trains. The run holds Lincoln Avenue and west of it alone."
                             }
                         }
                     ]

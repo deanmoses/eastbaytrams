@@ -76,8 +76,10 @@
     "goes on": [
         {
             "at": "Central Ave",
+            "where": "South along San Pablo Avenue, on Oakland Traction's rails.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["gibbs-hill-1911/san-pablo-avenue-lines-meet", "el-cerrito-chronology/1905-opened"],
+                "reasoning": "The 1911 map draws the line along San Pablo Avenue with no break where the East Shore and Suburban's rails meet Oakland Traction's, and the chronology has the East Shore and Suburban's line end at the county line. So this end is where one company's rails met the other's. The track `ot-san-pablo-ave` holds the avenue south of here."
             }
         }
     ]

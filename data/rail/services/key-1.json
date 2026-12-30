@@ -141,7 +141,8 @@
                             "at": "Garrard Blvd",
                             "where": "To the San Rafael ferry, west of Garrard Boulevard.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["tundria-1932/route-1"],
+                                "reasoning": "The 1932 list begins the route at the San Rafael ferry, which was west of Garrard Boulevard. No record holds the track there."
                             }
                         }
                     ]

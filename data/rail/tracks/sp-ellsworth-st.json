@@ -11,8 +11,15 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1912-01-01"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["oakland-tribune/1912-01-01-ellsworth-street"],
+                "against": ["bridge-report-1927/ellsworth-line-dotted"],
+                "reasoning": "The Oakland Tribune of 1 January 1912 calls it the Ellsworth Street electric line of the Southern Pacific. The map of May 1927 draws the line dotted, as it draws the Key System's, which Wikimedia Commons notes as the map's error."
             }
         }
     ],

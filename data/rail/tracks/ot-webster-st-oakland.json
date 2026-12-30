@@ -54,7 +54,11 @@
             "at": "the Webster Street bridge",
             "where": "Over the estuary by the Webster Street bridge, which no record holds, to Webster Street in Alameda.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "gibbs-hill-1911/webster-street-across-the-harbor",
+                    "railroad-commission-volumes/1928-santa-clara-avenue-cars-on-the-webster-street-bridge"
+                ],
+                "reasoning": "The 1911 map draws the line on Webster Street across the harbor, and a Railroad Commission decision of 1928 has the Santa Clara Avenue cars still crossing by the Webster Street bridge. No record holds the bridge."
             }
         }
     ]

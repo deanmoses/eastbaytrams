@@ -7,7 +7,7 @@
             "basis": {
                 "claims": ["san-francisco-call/1911-06-27-opened"],
                 "against": ["wikipedia/1911-06-29-webster-street-electric"],
-                "reasoning": "The earliest opening held for any part of the line: the train from 14th and Franklin streets to the Alameda pier. The old data holds the line as one thing, track and service, so the service's day is the line's. Printed that morning as going into effect that day. Wikipedia has 29 June 1911, citing a paper that was not seen. The newspaper of the time is followed. A local service over the bridge is said to have run since 1898."
+                "reasoning": "The earliest opening held for any part of the line: the train from 14th and Franklin streets to the Alameda pier. The service is taken to have begun when cars first ran on any part of it. Printed that morning as going into effect that day. Wikipedia has 29 June 1911, citing a paper that was not seen. The newspaper of the time is followed. A local service over the bridge is said to have run since 1898."
             }
         },
         "to": {
@@ -17,7 +17,7 @@
                     "railroad-commission-volumes/1923-12-27-closed",
                     "oakland-tribune/1923-12-26-southern-pacific-services-end-tonight"
                 ],
-                "reasoning": "The last part of the line to close: the services over the Harrison Street bridge. The old data holds the line as one thing, track and service, so the service's day is the line's. The Commission's leave to stop on or after that day. The Oakland Tribune of 26 December 1923 has both services ending that night. The track on Webster Street stayed, and the Key System shared it from June 1926."
+                "reasoning": "The last part of the line to close: the services over the Harrison Street bridge. The service is taken to have ended when cars last ran on any part of it. The Commission's leave to stop on or after that day. The Oakland Tribune of 26 December 1923 has both services ending that night. The track on Webster Street stayed, and the Key System shared it from June 1926."
             }
         }
     },
@@ -25,15 +25,25 @@
         {
             "name": "Webster Street line",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
+                "claims": ["san-francisco-call/1911-06-27-opened"],
+                "reasoning": "The San Francisco Call of 27 June 1911 calls it the Webster Street line of the Southern Pacific."
             }
         }
     ],
     "operators": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1911-06-27"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": [
+                    "san-francisco-call/1911-06-27-opened",
+                    "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"
+                ],
+                "reasoning": "The San Francisco Call of that day has the new electric service on the Webster Street line of the Southern Pacific begin that morning. A Railroad Commission decision of December 1923 has the Southern Pacific Company still running both the train and the tram."
             }
         }
     ],
@@ -129,8 +139,13 @@
                     "goes on": [
                         {
                             "at": "20th St",
+                            "where": "To the station at 14th and Franklin streets.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": [
+                                    "wikipedia/webster-street-line-to-the-pier",
+                                    "railroad-commission-volumes/1926-joint-use-of-webster-street"
+                                ],
+                                "reasoning": "Wikipedia has the trains for the Alameda pier begin at the station at 14th and Franklin streets and run by Webster Street. The run begins at 20th Street because the track does, by a Railroad Commission decision of 1926. Which way the trains took from the station to Webster Street is not held."
                             }
                         }
                     ]
@@ -195,14 +210,21 @@
                     "goes on": [
                         {
                             "at": "20th St",
+                            "where": "By the 18th Street line to the 16th Street station.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": [
+                                    "san-francisco-call/1913-07-25-crosstown-route",
+                                    "railroad-commission-volumes/1926-joint-use-of-webster-street"
+                                ],
+                                "reasoning": "The San Francisco Call of 25 July 1913 has the trams come from the 16th Street station over the 18th Street line to 14th and Franklin streets, and then along Webster Street. The run begins at 20th Street because the track does, by a Railroad Commission decision of 1926."
                             }
                         },
                         {
                             "at": "Central Ave",
+                            "where": "Onto the Encinal Avenue line's track, round Alameda.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["san-francisco-call/1913-07-25-crosstown-route"],
+                                "reasoning": "The San Francisco Call of 25 July 1913 has the trams go up Lincoln Avenue to Lincoln Junction and come back by Encinal Avenue and Eighth Street. The Encinal Avenue line's track is held on Central Avenue here."
                             }
                         }
                     ]

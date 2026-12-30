@@ -49,8 +49,11 @@
     "goes on": [
         {
             "at": "Fruitvale Ave",
+            "where": "Onto the rails in Fruitvale Avenue.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": ["gibbs-hill-1911/fruitvale-ave", "tundria-1932/route-14"],
+                "reasoning": "The track ends at Fruitvale Avenue, where the 1911 map names a line, which the track `ot-fruitvale-ave` holds. So the rails met others here. The 1932 list ends route 14 with \"27th St., Fruitvale Av.\"; whether its cars rode on along the avenue is not known.",
+                "inferred": true
             }
         }
     ]

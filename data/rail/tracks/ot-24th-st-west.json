@@ -53,8 +53,8 @@
                 "to": {
                     "date": "about 1935-10-20",
                     "basis": {
-                        "claims": ["east-bay-labor-journal/1935-10-20-closed"],
-                        "reasoning": "'About' the 20th, in a paper of 4 October 1935. The 1932 list has 20 October. The words read are an announcement and do not name Hollis Street. The old data has the part closed run from Yerba Buena Avenue to Market Street, which takes in all of this track."
+                        "claims": ["east-bay-labor-journal/1935-10-20-closed", "tundria-1932/route-12"],
+                        "reasoning": "'About' the 20th, in a paper of 4 October 1935. The 1932 list has 20 October. The words read are an announcement and do not name Hollis Street. The 1932 list has the part closed run from Yerba Buena Avenue to Market Street, which takes in all of this track."
                     }
                 }
             }

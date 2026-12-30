@@ -16,8 +16,18 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1927-05"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": [
+                    "bridge-report-1927/lines-of-two-companies",
+                    "bridge-report-1927/shattuck-ave-unnamed",
+                    "railroad-commission-volumes/decision-15634-station-grounds-between"
+                ],
+                "reasoning": "The map of May 1927 draws this line solid, which its legend gives for the Southern Pacific. A Railroad Commission decision of 1925 has the Southern Pacific's interurban tracks on the west side of the avenue."
             }
         }
     ],

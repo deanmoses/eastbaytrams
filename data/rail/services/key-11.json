@@ -97,7 +97,8 @@
                             "at": "Monte Vista Ave",
                             "where": "From Oakland Avenue to Piedmont Avenue at Rio Vista, by streets that are not known.",
                             "basis": {
-                                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                                "claims": ["tundria-1932/route-11"],
+                                "reasoning": "The 1932 list takes the route on from Oakland Avenue to Piedmont Avenue and Rio Vista. It does not name the streets between them, and the run is stopped at Monte Vista Avenue."
                             }
                         }
                     ]

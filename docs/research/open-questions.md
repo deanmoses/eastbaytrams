@@ -247,6 +247,27 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the East Bay Hills Project's pages, on 29 December 2026.
 - **Would settle it:** the Geological Survey's sheet of 1949 read along it.
 
+### Ends marked as going on with no source found
+
+- **Bears on:** `ot-23rd-ave`, `ot-e-28th-st`, and with them `key-23` and `key-17`.
+- **Known:** two ends of track are marked `goes on` on no source: 23rd Avenue at East 27th Street, and East 28th Street at 13th Avenue. The first reading of the 1932 list marked them so and left no note of why. The list ends route 23 with "23rd Av., E 27th St.", which may name a street ridden or the cross street where the cars stopped, and route 17 at "E 28th St. & 13th Av.", which reads as a corner. `line-dates.md` has route 17's base route begin at that corner, by a Railroad Commission decision of June 1933. So both may be true ends, which the map would then draw as ends.
+- **Looked:** on 29 December 2026: the 1932 list; the notes of the first reading, in git history, in the network file that the records replaced; `line-dates.md`, `missing-lines.md` and `network-maps.md`. The map of 1911 was looked at as a scan 2,497 pixels wide, where the numbered avenues cannot be told apart. No newspaper was searched.
+- **Would settle it:** the map of 1916 read at those two corners; Sappers; the Commission's decision of June 1933 on routes 17 and 23.
+
+### What the other 41 ends marked as going on rest on
+
+- **Bears on:** every `goes on` of a track or a run.
+- **Known:** on 29 December 2026 each got a basis, from the first reading's notes checked against the claims and, for the maps of 1911 and 1927, against the scans. Three rest on something weaker than a source that shows the rails or cars going on. East 27th Street at Fruitvale Avenue is held as going on because another track lies in Fruitvale Avenue, and whether route 14's cars rode it is not known. Broadway Terrace at Clarewood Drive is a guess at where the 1916 map's end of track is. The 18th Street line's end at 14th and Franklin streets was the trains' end in 1912: it is marked because the company's trams, and from 1926 by Wikipedia the line itself, went on along Webster Street.
+- **Looked:** the scans of the 1911 and 1927 maps in `reference/east-bay-maps/`; the kept copies of Wikipedia's "East Bay Electric Lines" and the El Cerrito chronology.
+- **Would settle it:** the 1916 map read at Broadway Terrace; a source of 1926 for the 18th Street line on Webster Street.
+
+### Names of train lines with no source of the time
+
+- **Bears on:** `key-sacramento`, `sp-encinal`, `sp-lincoln`, `key-40th`.
+- **Known:** the names "Sacramento Street line", "Encinal Avenue line" and "Lincoln Avenue line" rest on Wikipedia and the Alameda Post, which write long after. "40th Street trams" is our own name, after the street. The other train lines' names were found in a newspaper, a directory or a decision of their time on 29 December 2026.
+- **Looked:** the research texts, with `scripts/search_sources.py`, for each name as a phrase. The Western Railroader of May 1956 has "the Encinal Avenue line" in a caption, which was not read on the scan.
+- **Would settle it:** a Southern Pacific or Key System timetable; an Alameda newspaper of 1911 to 1941.
+
 ### Corners where today's streets stand apart
 
 - **Bears on:** routes 7, 14, 17 and 18, the Southern Pacific's California Street and Shattuck Avenue lines, and the tracks under them.
@@ -303,6 +324,13 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** they were closed on 27 May 1931, by chicagorailfan, with the Commission's leave reported in the Electric Railway Journal. A table on Wikipedia has the line numbered 32 in 1929. No opening was found, so its place in the layer of about 1916 is an assumption.
 - **Looked,** on 27 December 2026: chicagorailfan's page, whose row is "57 40th Street 57 32 - OCSR 1892 5/27/31": one year, 1892, under the Oakland Consolidated Street Railway, with nothing to say whether it is horse or electric cars. The Railroad Commission's printed volumes stop in 1928.
 - **Would settle it:** Sappers; the Commission's decision of 1931.
+
+### Which routes' cars ran on Grove Street north of University Avenue in June 1948?
+
+- **Bears on:** `ot-martin-luther-king-jr-way`, `ot-the-alameda`, `ot-arlington-ave`, `ot-marin-ave`.
+- **Known:** these tracks are closed on 20 June 1948, the day announced for buses on routes 7, 10, 11 and 12. The announcement names no streets. `line-dates.md` has the Arlington Avenue line, route 6 of the 1932 list, part of a new route 7 by early 1942, from the Western Railroader's news. No claim holds those words.
+- **Looked:** on 29 December 2026, `line-dates.md` and `line-dates-evidence.md` only. The issue was not opened.
+- **Would settle it:** the Western Railroader's news of early 1942, read and made a claim.
 
 ### Days and years the sources disagree on
 

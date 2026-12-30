@@ -68,7 +68,7 @@
                     "date": "1948-06-20",
                     "basis": {
                         "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
-                        "reasoning": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June. The announcement names the routes and no streets. That this is Grove Street north of University Avenue is the old data's reading."
+                        "reasoning": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June. The announcement names the routes and no streets. The Arlington Avenue line came by Grove Street north of University Avenue, and the research in `docs/research/line-dates.md` has it part of a new route 7 by early 1942, from the Western Railroader's news. No claim holds those words yet."
                     }
                 }
             }

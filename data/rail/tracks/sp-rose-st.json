@@ -10,8 +10,19 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1927-05"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": [
+                    "bridge-report-1927/lines-of-two-companies",
+                    "bridge-report-1927/shattuck-ave-unnamed",
+                    "bridge-report-1927/henry-st-unnamed"
+                ],
+                "reasoning": "No source shows rails in this block. It joins the line on Shattuck Avenue to the same line on Henry Street, which the map of May 1927 draws solid, as its legend gives for the Southern Pacific. So it is held as that company's.",
+                "inferred": true
             }
         }
     ],

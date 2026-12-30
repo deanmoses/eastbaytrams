@@ -6,14 +6,14 @@
             "date": "1904-06-01",
             "basis": {
                 "claims": ["oakland-tribune/1904-06-01-opened"],
-                "reasoning": "The earliest opening held for any part of the line: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's."
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The service is taken to have begun when cars first ran on any part of it."
             }
         },
         "to": {
             "date": "1958-04-20",
             "basis": {
                 "claims": ["wikipedia/1958-04-20-closed"],
-                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. 19 April 1958 by some sources. No source of the time was seen."
+                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it. 19 April 1958 by some sources. No source of the time was seen."
             }
         }
     },
@@ -21,7 +21,8 @@
         {
             "name": "Piedmont line",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
+                "claims": ["oakland-tribune/1904-07-25-more-cars-on-the-piedmont-line"],
+                "reasoning": "The Oakland Tribune of 25 July 1904 calls it the Key Route Railway's Piedmont line."
             }
         },
         {

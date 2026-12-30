@@ -11,8 +11,14 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1927-05"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["bridge-report-1927/lines-of-two-companies", "bridge-report-1927/7th-st-unnamed"],
+                "reasoning": "The map of May 1927 draws this line solid, which its legend gives for the Southern Pacific."
             }
         }
     ],
@@ -60,8 +66,13 @@
     "goes on": [
         {
             "at": "Fallon St",
+            "where": "East along the Southern Pacific's main line to Fruitvale and East Oakland.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "wikipedia/seventh-street-line-from-seminary-avenue-to-the-pier",
+                    "bridge-report-1927/line-from-seventh-street-to-the-east-edge"
+                ],
+                "reasoning": "Wikipedia has the trains come along the Southern Pacific's main line through Fruitvale to 7th Street, and the map of May 1927 draws the line on east from 7th Street along the harbor. No record holds the track on the main line."
             }
         }
     ],

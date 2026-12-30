@@ -11,8 +11,14 @@
     "owners": [
         {
             "company": "southern-pacific",
+            "when": {
+                "on": {
+                    "date": "1927-05"
+                }
+            },
             "basis": {
-                "reasoning": "The old network data gives this company and no date or source for it."
+                "claims": ["bridge-report-1927/lines-of-two-companies", "bridge-report-1927/bancroft-ave-unnamed"],
+                "reasoning": "The map of May 1927 draws this line solid, which its legend gives for the Southern Pacific."
             }
         }
     ],
@@ -33,7 +39,11 @@
             "at": "Havenscourt Blvd",
             "where": "West to Fruitvale, on the line's own right of way.",
             "basis": {
-                "reasoning": "The old network data marks this as an end the line goes on from, and names no source for it."
+                "claims": [
+                    "wikipedia/seventh-street-line-from-seminary-avenue-to-the-pier",
+                    "bridge-report-1927/line-from-seventh-street-to-the-east-edge"
+                ],
+                "reasoning": "Wikipedia has the line come from Seminary Avenue by Bond Street and a private right of way through Melrose to the main line at Fruitvale, and the map of May 1927 draws it curving north from Fruitvale before it runs straight east. No record holds the track west of Havenscourt Boulevard."
             }
         }
     ]

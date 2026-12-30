@@ -13,7 +13,7 @@
             "date": "1941-07-25",
             "basis": {
                 "claims": ["western-railroader-news/1941-07-25-closed"],
-                "reasoning": "The last part of the line to close: the whole line. The old data holds the line as one thing, track and service, so the service's day is the line's. The last day."
+                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it. The last day."
             }
         }
     },
@@ -21,7 +21,8 @@
         {
             "name": "Sacramento Street line",
             "basis": {
-                "reasoning": "The old network data's name for the line. No source is named for it."
+                "claims": ["wikipedia/originally-the-sacramento-street-line"],
+                "reasoning": "Wikipedia has the H train originally known as the Sacramento Street Line. No source of the time was found that uses the name."
             }
         },
         {
