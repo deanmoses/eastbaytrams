@@ -31,6 +31,6 @@ paths:
 - **The map file holds ids and no names.** A name, a page or a company comes from the record, by id. A service with no name and no page is called by the `name` of its tracks. Never make a name up.
 - **What `networkOf()` returns goes to the browser.** Add a field to it only when a page reads it.
 - **A service is on a stretch once for each day a routing of it is known there.** Count ids, not entries.
-- **Two lines of one kind side by side on a street are a fault in the data.** Do not work around it here: `maps/network/CLAUDE.md` says where to look, under "A divided street is traced along one roadway".
+- **Two lines of one kind side by side on a street are a fault in the data.** Do not work around it here: `maps/network/CLAUDE.md` says where to look, under "When a line comes out wrong".
 - **A new shape fault in the map file fails a test,** `site/src/lib/map/suspects.test.ts`. Mend it in `maps/network/`, or list it with a reason in `maps/network/suspects-accepted.json`: a hill street winds, so not every suspect is a fault.
 - **A map file of a new shape** needs its type in `site/src/lib/map/types.ts` and a line in `site/src/maps.d.ts`. The type of the built map file is made from its schema: never write it by hand.

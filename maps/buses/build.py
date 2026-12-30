@@ -12,7 +12,7 @@ with an empty list.
 How a bus is matched: every historic line is cut into short pieces. A piece is followed by a bus route if
 the bus's path passes within NEAR metres to one side of it, heading within TURN degrees of the same way. So
 a bus that only crosses the line does not count, and a stretch ends where the bus turns off. CLAUDE.md in
-this folder gives each threshold and why.
+this folder says how sensitive the thresholds are.
 
 Uses only the Python standard library.
 """

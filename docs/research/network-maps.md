@@ -1,6 +1,6 @@
 # Maps of the historic network
 
-Sources for drawing the campaign's own map of the historic East Bay tram network, and the route list to draw it from. Collected on 26 December 2026. The map is in `maps/network/`, whose `CLAUDE.md` says how far it has got.
+Sources for drawing the campaign's own map of the historic East Bay tram network, and the route list to draw it from. Collected on 26 December 2026. The map is in `maps/network/`.
 
 The scans are in `reference/east-bay-maps/`, which git ignores, so they may be missing. Each entry below has the address to fetch it again.
 
@@ -26,11 +26,14 @@ The owner's position, from 26 December 2026: where a line ran is a fact, and fac
 | 1939-1941 | "San Francisco-East Bay Rail Lines", calurbanist.com, 2012                                                                                                                                      | Transbay trains                                | In copyright                                     | What a subway-style diagram looks like                                         |
 
 - **The 1916 map has two catches.** The boundary lines of the 1917 map are drawn over it. And it does not mark which lines are trams and which are transbay trains; use the 1911 map for that.
+- **Reading the 1916 map.** North is to the left. A street with track is a double line, with each cross street a named stub. Single thin lines marked `S.P.Co.` are the Southern Pacific. Heavy solid and dashed lines are the town boundaries, not track.
+- **What the data assumes from the maps.** A line seen only on the 1911 map is taken to have still been there in 1916. The Southern Pacific's trains are from the 1927 map, the only one that draws them, and are taken to have run on the same streets in 1916.
+- **The 1911 map is small outside Berkeley and Oakland.** In Richmond, in Alameda and on the way to Hayward only the streets it names were taken from it.
 - **The 1938 map's legend** calls the local trams "East Bay Electric & The Key System". East Bay Electric was the Southern Pacific's train network, so check any line taken from it.
 - **The 1941 site draws trams and transbay trains alike,** so it cannot sort them. It is not an independent check on the 1932 list either, because it names tundria.com among its sources.
 - **Books the 1941 site names,** not seen by any session: _Key System Streetcars_ by Vernon Sappers, and _The Key System: San Francisco and the Eastshore Empire_ by Walter Rice and Emiliano Echeverria. The first is the likeliest place to check a route in print.
 - **Not found:** a ready-made GIS file of the historic lines, and a tram map of the 1920s online. Fred Bain's guide map, in 1920, 1924 and 1928 editions, is said to show the lines and is held by the Oakland Public Library and UC Berkeley. The Berkeley Historical Society lists a 1920 map of Berkeley's transit lines. Neither was seen.
-- **Not checked:** whether the US Geological Survey's 1915 San Francisco quadrangle marks tram lines.
+- **The US Geological Survey's sheets do not mark street railways.** `open-questions.md` says what they do draw.
 
 ## The date to draw
 

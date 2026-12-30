@@ -1,6 +1,6 @@
 // The shapes of the files a service's page is made from, and of the page's facts once they are joined. What a page takes
-// of a service is worked out from the records, in src/lib/rail/told.ts, which has its shape. maps/buses/CLAUDE.md
-// describes the buses' file: nothing checks its type against it but the build and services.test.ts. The records under
+// of a service is worked out from the records, in src/lib/rail/told.ts, which has its shape. maps/buses/build.py
+// writes the buses' file: nothing checks its type against it but the build and services.test.ts. The records under
 // data/rail/ and the built map file have schemas, and their types are made from those.
 import type { Frame } from '../map/types.ts';
 import type { Cited, OtherName } from '../rail/told.ts';
@@ -8,7 +8,7 @@ import type { Source } from '../sources/sources.ts';
 
 export type { Source, Sources } from '../sources/sources.ts';
 
-/** How often a bus route runs, as `maps/buses/CLAUDE.md` works it out. */
+/** How often a bus route runs, as `maps/buses/build.py` works it out. */
 type Runs = 'all-day' | 'rush-hour' | 'school' | 'weekend' | 'overnight';
 
 /** One street of a historic service that a bus runs along. */
