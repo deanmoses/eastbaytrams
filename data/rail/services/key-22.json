@@ -34,6 +34,18 @@
     ],
     "operators": [
         {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The service was running in July 1911, and the map of that month draws rails it rode, in Fruitvale Ave, as Oakland Traction's. No source of that month names the company on the service itself."
+            }
+        },
+        {
             "company": "key-system",
             "when": {
                 "on": {

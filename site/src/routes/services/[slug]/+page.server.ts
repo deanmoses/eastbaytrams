@@ -3,7 +3,6 @@ import { error } from '@sveltejs/kit';
 import { slugs } from '#lib/towns/built.ts';
 import { photographsOf } from '#lib/photos/built.ts';
 import { pages as companies } from '#lib/companies/built.ts';
-import { companyPageOf } from '#lib/companies/companies.ts';
 import { credit, pages } from '#lib/services/built.ts';
 import { pageMap } from '#lib/map/page-map.ts';
 import { stillMap } from '#lib/map/still-map.ts';
@@ -28,8 +27,11 @@ export const load: PageServerLoad = ({ params }) => {
         }),
         /** Each town's page address, by the town's name, for the towns the page names. */
         towns: slugs,
-        /** The page address of the company that ran the service. */
-        companyPage: companyPageOf(companies, page.id)?.slug,
+        /** Who ran the service, each with its page's address where it has a page. */
+        ranBy: page.ranBy.map((ran) => ({
+            ...ran,
+            slug: companies.find((company) => company.id === ran.company)?.slug,
+        })),
         credit,
         /** The historic photographs taken where the service ran. */
         photos: photographsOf(page.id),

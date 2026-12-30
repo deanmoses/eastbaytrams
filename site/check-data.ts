@@ -247,6 +247,56 @@ for (const [id, service] of services) {
     if (taken !== undefined) problems.push(`service ${id}: its page's slug is service ${taken}'s too`);
     slugs.set(slug, id);
 }
+// The companies that ran a service are in the order they ran it, each passing it to the next by its `successor`,
+// and each is dated where there are two. The rails a service rode were a company's of that same line: its own, one
+// it took over, or one that took it over. So a train never rides another company's rails unseen.
+const successorOf = (company: string): string | undefined => {
+    const next = companies.get(company)?.['successor'];
+    return isRecord(next) ? String(next['company']) : undefined;
+};
+const passedTo = (from: string, to: string): boolean => {
+    const seen = new Set<string>();
+    let at: string | undefined = from;
+    while (at !== undefined && at !== to && !seen.has(at)) {
+        seen.add(at);
+        at = successorOf(at);
+    }
+    return at === to;
+};
+for (const [id, service] of services) {
+    const operators = records(service['operators']);
+    const ran = operators.map((operator) => String(operator['company']));
+    for (const [at, company] of ran.entries()) {
+        const next = ran[at + 1];
+        if (next !== undefined && next !== company && successorOf(company) !== next) {
+            problems.push(
+                `service ${id}: its operators name ${company} and then ${next}, which is not ${company}'s \`successor\`. ` +
+                    'List them in the order they ran it',
+            );
+        }
+    }
+    if (new Set(ran).size > 1 && operators.some((operator) => !isRecord(operator['when']))) {
+        problems.push(`service ${id}: it has two operators, so each needs a \`when\``);
+    }
+    const last = ran.at(-1);
+    const ridden = new Set([
+        ...records(service['routings'])
+            .flatMap((routing) => records(routing['runs']))
+            .flatMap((run) => records(run['legs']))
+            .map((leg) => String(leg['track'])),
+        ...records(isRecord(service['stub']) ? service['stub']['tracks'] : []).map((entry) => String(entry['track'])),
+    ]);
+    for (const track of ridden) {
+        for (const owner of records(tracks.get(track)?.['owners']).map((entry) => String(entry['company']))) {
+            if (last !== undefined && !passedTo(owner, last) && !passedTo(last, owner)) {
+                problems.push(
+                    `service ${id}: it rides ${track}, which was ${owner}'s, and no \`successor\` joins ${owner} and ` +
+                        `${last}, which ran it. Name the company whose rails they were, or the one that ran the service`,
+                );
+            }
+        }
+    }
+}
 // The towns are those whose limits the map is cut by, each once, and no two pages share an address. A town named by
 // a track, a trace, a photograph or the built map is one of them, and a town's photograph is a record.
 const places = loaded.get('rail/towns') ?? new Map<string, Json>();

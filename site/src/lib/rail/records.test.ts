@@ -15,7 +15,10 @@ test('route 4 fits the schema of a service, and reads as its type', () => {
     if (!isService(record)) assert.fail(ajv.errorsText(isService.errors));
     assert.equal(record.type, 'tram');
     assert.equal(record.names?.[0]?.number, '4');
-    assert.equal(record.operators?.[0]?.company, 'key-system');
+    assert.deepEqual(
+        record.operators?.map((operator) => operator.company),
+        ['oakland-traction', 'key-system'],
+    );
     const life = record.when;
     assert.ok(life !== undefined && 'from' in life);
     assert.equal(life.from.date, 'about 1891-05-12');

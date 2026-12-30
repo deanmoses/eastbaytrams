@@ -5,7 +5,7 @@ import type { Cited } from '../towns/types.ts';
 import { isStretch } from '../map/drawing.ts';
 import { frameOf, lengthOf } from '../map/measure.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
-import { calledOf, kindOf, operatorOf, sourcesOf } from '../rail/records.ts';
+import { calledOf, kindOf, ranOf, sourcesOf } from '../rail/records.ts';
 import type { Company, Records } from '../rail/records.ts';
 import type { Dated, Told } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
@@ -15,12 +15,14 @@ import type { CompanyTown, CompanyPage, CompanyService } from './types.ts';
 /** A company whose record has a page. */
 type Paged = Company & { page: NonNullable<Company['page']> };
 
-/** A service with the company that operated it. */
+/** A service with a company that ran it: a service two companies ran is here once for each. */
 interface Owned {
     id: string;
     kind: Kind;
     /** The company's id. */
     company: string;
+    /** The company the service passed to from this one, by id. The last company to run it has none. */
+    later: string | undefined;
 }
 
 /** Fails when a service's company has no page, or two companies share an address. */
@@ -58,11 +60,6 @@ function headingOf(called: string, page: ServicePage | undefined): string {
     return page.type === 'train' ? `The ${page.title} line` : page.heading;
 }
 
-/** The page of the company that operated a service, by the service's id: what a service's page links to. */
-export function companyPageOf(pages: CompanyPage[], id: string): CompanyPage | undefined {
-    return pages.find((page) => page.ids.includes(id));
-}
-
 /**
  * Every company's page: the companies whose record has a `page`, the one with the most services first. `told` is what
  * the records tell of every service, `services` the service pages and `towns` the towns with a page, north to
@@ -83,12 +80,16 @@ export function companyPages(
     const order = services.map((page) => page.id);
     const place = (id: string): number => (order.includes(id) ? order.indexOf(id) : Infinity);
     const owned = records.services
-        .map((service) => ({
-            id: service.id,
-            kind: kindOf(service),
-            company: operatorOf(service),
-            called: calledOf(records, service).name,
-        }))
+        .flatMap((service) => {
+            const ran = ranOf(records, service);
+            return ran.map((one, at) => ({
+                id: service.id,
+                kind: kindOf(service),
+                company: one.company,
+                later: ran[at + 1]?.company,
+                called: calledOf(records, service).name,
+            }));
+        })
         .toSorted((a, b) => place(a.id) - place(b.id) || a.id.localeCompare(b.id));
     const count = (company: Company): number => owned.filter((service) => service.company === company.id).length;
     const companies = records.companies
@@ -106,12 +107,37 @@ export function companyPages(
         const { page: content } = company;
         const mine = owned.filter((service) => service.company === company.id);
         const ids = new Set(mine.map((service) => service.id));
-        const laid = stretches.filter((stretch) => idsOn(stretch).some((id) => ids.has(id)));
+        // A service it handed on kept running, and on rails laid later and on other companies' rails. So such a
+        // service counts for this company only on the rails that were its own.
+        const handedOn = new Set(mine.flatMap((service) => (service.later === undefined ? [] : [service.id])));
+        const rails = new Set(
+            records.tracks.flatMap((track) =>
+                (track.owners ?? []).some((owner) => owner.company === company.id) ? [track.id] : [],
+            ),
+        );
+        /** The company's services on a stretch of street, by id, each once. */
+        const mineOn = (stretch: Stretch): string[] => [
+            ...new Set(
+                stretch.properties.services.flatMap((use) =>
+                    ids.has(use.id) && (!handedOn.has(use.id) || rails.has(use.track)) ? [use.id] : [],
+                ),
+            ),
+        ];
+        const laid = stretches.filter((stretch) => mineOn(stretch).length > 0);
         /** The kinds of service the company had on a stretch of street. */
         const kindsOn = (stretch: Stretch): Kind[] => [
-            ...new Set(idsOn(stretch).flatMap((id) => (ids.has(id) ? (kinds.get(id) ?? []) : []))),
+            ...new Set(mineOn(stretch).flatMap((id) => kinds.get(id) ?? [])),
         ];
-        const ridden = (id: string): Stretch[] => laid.filter((stretch) => idsOn(stretch).includes(id));
+        const ridden = (id: string): Stretch[] => laid.filter((stretch) => mineOn(stretch).includes(id));
+        // The tracks the map lights its services on: every track of a service it ran to the end, and its own rails.
+        const lit = new Set([
+            ...rails,
+            ...stretches.flatMap((stretch) =>
+                stretch.properties.services.flatMap((use) =>
+                    ids.has(use.id) && !handedOn.has(use.id) ? [use.track] : [],
+                ),
+            ),
+        ]);
 
         const shown = mine.flatMap((service): CompanyService[] => {
             const page = paged.get(service.id);
@@ -146,6 +172,7 @@ export function companyPages(
                     opened: yearOf(listed.get(service.id)?.opened, 'first'),
                     closed: yearOf(listed.get(service.id)?.closed, 'last'),
                     told: toldBy.map((other) => ({ slug: other.slug, heading: other.heading })),
+                    later: link(service.later),
                 },
             ];
         });
@@ -206,8 +233,9 @@ export function companyPages(
                 .filter((other) => other.successor?.company === company.id)
                 .map((other) => ({ slug: other.page.slug, title: other.page.title })),
             // The map lights a kind of service on a stretch of street where a service of that kind there has one
-            // of these ids. So a street two companies used, as route 1's in Richmond, is lit for each.
-            lit: { ids: [...ids] },
+            // of these ids, on one of these tracks. So a street two companies used, as route 1's in Richmond, is
+            // lit for each, and a service the company handed on is lit on the company's own rails alone.
+            lit: { ids: [...ids], tracks: [...lit].toSorted() },
             frame,
             // A source cited twice is listed once.
             sources: cited.filter((source, index) => cited.findIndex((other) => other.url === source.url) === index),

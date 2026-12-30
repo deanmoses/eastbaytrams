@@ -78,9 +78,6 @@ it, under "Service pages".
             ? ` for ${inMiles(service.metres)} miles${service.drawn === 'part' || train ? ', as far as it is drawn,' : ''}`
             : '',
     );
-    /** The company in the middle of a sentence, and the year it is the company of, where the data gives one. */
-    const company = $derived(service.company.replace(/^The /v, 'the ').replace(/, in \d{4}$/v, ''));
-    const companyYear = $derived(/, (?<year>in \d{4})$/v.exec(service.company)?.groups?.['year']);
     /** What follows a town in the opening sentence: a comma, "and", or the full stop. */
     function after(at: number): string {
         const left = service.towns.length - 1 - at;
@@ -146,11 +143,12 @@ it, under "Service pages".
                     </a>{/if}{after(at)}
             {/each}
             {service.stub ? 'The rails were owned by' : 'It was run by'}
-            {#if data.companyPage === undefined}{company}{:else}<a
-                    href={resolve('/companies/[slug]', { slug: data.companyPage })}
-                >
-                    {company}
-                </a>{/if}{companyYear === undefined ? '' : ` ${companyYear}`}.
+            {#each data.ranBy as ran, at (ran.company)}
+                {at > 0 ? 'and' : ''}
+                {#if ran.slug === undefined}{ran.name}{:else}<a href={resolve('/companies/[slug]', { slug: ran.slug })}>
+                        {ran.name}
+                    </a>{/if}{ran.when === undefined ? '' : ` ${ran.when}`}{at === data.ranBy.length - 1 ? '.' : ''}
+            {/each}
             {#if service.otherNames.length > 0}Also known as {names}.{/if}
         </p>
     </PageTitle>

@@ -116,15 +116,15 @@ test('a stretch has the kinds of the services on all its tracks, each once for e
     assert.ok(shared && own && far);
     assert.deepEqual(shared.properties.kinds, ['tram', 'key']);
     assert.deepEqual(shared.properties.services, [
-        { id: 'key-1', kind: 'tram', when: '1932-12-05' },
-        { id: 'key-1', kind: 'tram', when: '1941' },
-        { id: 'key-train', kind: 'key' },
+        { id: 'key-1', kind: 'tram', track: 'ot-shared-st', when: '1932-12-05' },
+        { id: 'key-1', kind: 'tram', track: 'ot-shared-st', when: '1941' },
+        { id: 'key-train', kind: 'key', track: 'key-shared-st' },
     ]);
     assert.equal(shared.properties.town, 'Berkeley');
     // A routing told as a span has no day, and a stub has none.
     assert.deepEqual(own.properties.services, [
-        { id: 'key-1', kind: 'tram' },
-        { id: 'ot-own', kind: 'tram' },
+        { id: 'key-1', kind: 'tram', track: 'ot-own-st' },
+        { id: 'ot-own', kind: 'tram', track: 'ot-own-st' },
     ]);
     assert.deepEqual(own.properties.kinds, ['tram']);
     assert.equal('town' in own.properties, false);

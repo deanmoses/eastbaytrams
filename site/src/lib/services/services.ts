@@ -5,7 +5,7 @@ import { isStretch } from '../map/drawing.ts';
 import { between, frameOf, lengthOf, flat, segments, span } from '../map/measure.ts';
 import type { Flat } from '../map/measure.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
-import { calledOf, companyOf, kindOf, operatorOf, sourcesOf } from '../rail/records.ts';
+import { calledOf, companyOf, kindOf, operatorOf, ranOf, sourcesOf } from '../rail/records.ts';
 import type { FormerNames, Records } from '../rail/records.ts';
 import type { Dated, Told } from '../rail/told.ts';
 import { formerNames, inWords, spelledOut } from '../words.ts';
@@ -14,6 +14,7 @@ import type {
     Event,
     Listed,
     Overlaps,
+    RanBy,
     ServiceMet,
     ServicePage,
     Source,
@@ -37,12 +38,21 @@ const MAIN_AT_MOST = 3;
 const LASTING = new Set(['Key System', 'Southern Pacific']);
 
 /**
- * Who ran a service, in words. A company of the 1911 map that merged into another the year after has the year said.
- * One that only changed its name, as the Key Route became the Key System, is given by the name that lasted.
+ * Who ran a service, in words, the earliest first. A company that merged into another has the year it is known to
+ * have run the service, and the company it passed to has the year of the merger. A company that only changed its
+ * name, as the Key Route became the Key System, is given by the name that lasted, and alone it has no year.
  */
-function ranBy(called: string, own: string | undefined): string {
-    const lasting = [called, own].find((name) => name !== undefined && LASTING.has(name));
-    return lasting === undefined ? `${called}, in 1911` : `The ${lasting}`;
+function ranBy(records: Records, service: Records['services'][number]): RanBy[] {
+    const ran = ranOf(records, service);
+    return ran.map((one, at): RanBy => {
+        const own = records.companies.find((company) => company.id === one.company)?.name;
+        const lasting = [one.name, own].find((name) => name !== undefined && LASTING.has(name));
+        const name = lasting === undefined ? one.name : `the ${lasting}`;
+        if (at > 0)
+            return { company: one.company, name, when: one.since === undefined ? undefined : `from ${one.since}` };
+        const dated = (lasting === undefined || ran.length > 1) && one.seen !== undefined;
+        return { company: one.company, name, when: dated ? `in ${one.seen ?? ''}` : undefined };
+    });
 }
 
 // What a date's part is called when the date holds for all of the service: `toldOf()` writes these.
@@ -57,8 +67,8 @@ interface Facts {
     kind: Kind;
     /** Who ran it, as a page names the company: `Key Route` for a train of 1911. */
     company: string;
-    /** The company's own name, whatever it was called then: `Key System`. */
-    own: string | undefined;
+    /** Every company that ran it, in words. */
+    ran: RanBy[];
     /** Its number, where it had one. */
     no: string | undefined;
 }
@@ -270,7 +280,7 @@ export function servicePages(
             {
                 kind: kindOf(service),
                 company: companyOf(records, service),
-                own: records.companies.find((one) => one.id === operatorOf(service))?.name,
+                ran: ranBy(records, service),
                 no: toldOf.get(service.id)?.no,
             },
         ]),
@@ -371,7 +381,7 @@ export function servicePages(
                 id,
                 number: facts.no,
                 type: facts.kind === 'tram' ? 'tram' : 'train',
-                company: ranBy(facts.company, facts.own),
+                ranBy: facts.ran,
                 operator: facts.company,
                 lit: { ids: [id] },
                 slug: content.slug,

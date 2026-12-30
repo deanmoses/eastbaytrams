@@ -294,7 +294,7 @@
             },
             "required": ["id", "type"],
             "additionalProperties": false,
-            "description": "A service on a track's rails. `type` and `company` are copied from its record, so the map can tell trams from each company's trains without it: every service has one type, and `company` is the one company its operators name. `when` is when the routing that rode here held, and is left out for a stub and for a routing with no date."
+            "description": "A service on a track's rails. `type` and `company` are copied from its record, so the map can tell trams from each company's trains without it: every service has one type, and `company` is the last of the companies that ran it: the one the others passed it on to, by their `successor`. `when` is when the routing that rode here held, and is left out for a stub and for a routing with no date."
         },
         "end": {
             "description": "Where a track or a service's run ends.",

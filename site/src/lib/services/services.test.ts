@@ -219,9 +219,15 @@ test('a tram service with no number has a page of its own', () => {
     assert.ok(terrace);
     assert.equal(terrace.heading, 'The Broadway Terrace line');
     assert.equal(terrace.slug, 'broadway-terrace');
-    assert.equal(terrace.company, 'Oakland Traction, in 1911');
-    assert.equal(page('24').company, 'The Key System');
-    assert.equal(pages.find((candidate) => candidate.id === 'key-40th')?.company, 'The Key System');
+    // A company that merged away has the year it is known in, and a service that outlived it both companies.
+    assert.deepEqual(terrace.ranBy, [{ company: 'oakland-traction', name: 'Oakland Traction', when: 'in 1911' }]);
+    assert.deepEqual(page('24').ranBy, [
+        { company: 'oakland-traction', name: 'Oakland Traction', when: 'in 1911' },
+        { company: 'key-system', name: 'the Key System', when: 'from 1912' },
+    ]);
+    assert.deepEqual(pages.find((candidate) => candidate.id === 'key-40th')?.ranBy, [
+        { company: 'key-system', name: 'the Key System', when: undefined },
+    ]);
     assert.ok((terrace.caveat ?? '') !== '');
     assert.deepEqual(
         terrace.span.map((fact) => fact.when),
@@ -286,7 +292,7 @@ test('a train service comes out as the files have it', () => {
     assert.equal(berkeley?.heading, 'The Key Route\u{2019}s Berkeley line');
     assert.equal(berkeley.slug, 'key-route-berkeley');
     // The Key Route is the Key System under an earlier name, and the Southern Pacific kept its name.
-    assert.equal(berkeley.company, 'The Key System');
+    assert.deepEqual(berkeley.ranBy, [{ company: 'key-system', name: 'the Key System', when: undefined }]);
     assert.deepEqual(berkeley.towns, ['Oakland', 'Emeryville', 'Berkeley']);
     assert.deepEqual(
         berkeley.streets.map((street) => street.name),
@@ -305,7 +311,10 @@ test('a train service comes out as the files have it', () => {
 
     const shattuck = pages.find((candidate) => candidate.id === 'sp-shattuck');
     assert.equal(shattuck?.heading, 'The Southern Pacific\u{2019}s Shattuck Avenue line');
-    assert.equal(shattuck.company, 'The Southern Pacific');
+    assert.deepEqual(
+        shattuck.ranBy.map((ran) => [ran.name, ran.when]),
+        [['the Southern Pacific', undefined]],
+    );
     assert.deepEqual(
         shattuck.events.map((event) => event.did),
         ['Opened as a steam line', 'Became an electric line', 'Closed', 'Closed'],

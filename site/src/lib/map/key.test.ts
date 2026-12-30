@@ -40,7 +40,7 @@ test('a kind that is not drawn is not named, and faint trains are sampled as the
 test('only lines that cross the frame are in view', () => {
     const line = (kind: Kind, id: string, coordinates: Point[]): Network['features'][number] => ({
         geometry: { type: 'LineString', coordinates },
-        properties: { street: id, kinds: [kind], services: [{ id, kind }], evidence: [] },
+        properties: { street: id, kinds: [kind], services: [{ id, kind, track: id }], evidence: [] },
     });
     const frame: Frame = [0, 0, 10, 10];
     const network: Network = {

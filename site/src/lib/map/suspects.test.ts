@@ -18,7 +18,12 @@ const place = (east: number, north: number): Point => [-122.27 + east * EAST, 37
 
 const stretch = (street: string, ...coordinates: Point[]): Stretch => ({
     geometry: { type: 'LineString', coordinates },
-    properties: { street, kinds: ['tram'], services: [{ id: 'ot-made-up', kind: 'tram' }], evidence: [] },
+    properties: {
+        street,
+        kinds: ['tram'],
+        services: [{ id: 'ot-made-up', kind: 'tram', track: 'ot-made-up-st' }],
+        evidence: [],
+    },
 });
 const end = (at: Point): End => ({
     geometry: { type: 'Point', coordinates: at },

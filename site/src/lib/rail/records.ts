@@ -75,8 +75,9 @@ export function kindFrom(type: Service['type'], company: string | undefined, id:
     );
 }
 
-/** A service's kind, by the company that first ran it. */
-export const kindOf = (service: Service): Kind => kindFrom(service.type, service.operators?.[0]?.company, service.id);
+/** A service's kind, by the last company that ran it. */
+export const kindOf = (service: Service): Kind =>
+    kindFrom(service.type, service.operators?.at(-1)?.company, service.id);
 
 /** The tracks a service rides, by id: those its legs name, or those its stub is known from. */
 export function tracksOf(service: Service): string[] {
@@ -103,27 +104,67 @@ export function sourcesOf(service: Service): string[] {
     return [...new Set(claims.map((claim) => claim.slice(0, claim.indexOf('/'))))];
 }
 
-/** The company that operated a service, by its id: the first operator its record names. It fails on one with none. */
+/**
+ * The company that last ran a service, by its id: the last operator its record names, which the others passed the
+ * service on to. `check-data.ts` holds the operators to that order. It fails on a service with none.
+ */
 export function operatorOf(service: Service): string {
-    const company = service.operators?.[0]?.company;
+    const company = service.operators?.at(-1)?.company;
     if (company === undefined) throw new Error(`data/rail/services/${service.id}.json names no operator.`);
     return company;
 }
 
+/** A company that ran a service. */
+export interface Ran {
+    /** The company's id. */
+    company: string;
+    /** What the public called it on the day it is known to have run the service, else the company's own name. */
+    name: string;
+    /** The year it is known to have run the service in, where its record gives a day. */
+    seen: string | undefined;
+    /** The year the service passed to it from the company before, by that company's `successor`. */
+    since: string | undefined;
+}
+
 /**
- * The name a page gives the company that ran a service: what the public called the company on the day the service's
- * first operator is known on, as `Key Route` in 1911, else the company's own name. It fails on a service with no
- * operator, or one whose company has no record.
+ * Every company that ran a service, the earliest first and each once. It fails on a service with no operator, or
+ * one whose company has no record.
+ */
+export function ranOf(records: Records, service: Service): Ran[] {
+    const operators = service.operators ?? [];
+    if (operators.length === 0) throw new Error(`data/rail/services/${service.id}.json names no operator.`);
+    const ran: Ran[] = [];
+    let before: Company | undefined;
+    for (const operator of operators) {
+        const company = records.companies.find((one) => one.id === operator.company);
+        if (company === undefined) {
+            throw new Error(
+                `data/rail/services/${service.id}.json names the operator ${operator.company}, which ` +
+                    'data/rail/companies/ does not hold.',
+            );
+        }
+        if (company.id === before?.id) continue;
+        const day = dayOf(operator.when);
+        const called =
+            day === undefined ? undefined : (company.names ?? []).find((name) => holds(name.when, plain(day)));
+        const passed = before?.successor?.company === company.id ? before.successor.when : undefined;
+        ran.push({
+            company: company.id,
+            name: called?.name ?? company.name,
+            seen: day === undefined ? undefined : plain(day).slice(0, 4),
+            since: passed !== undefined && 'on' in passed ? plain(passed.on.date).slice(0, 4) : undefined,
+        });
+        before = company;
+    }
+    return ran;
+}
+
+/**
+ * The name a page gives the company that last ran a service: what the public called it on the day it is known to
+ * have run the service, as `Key Route` in 1911, else the company's own name.
  */
 export function companyOf(records: Records, service: Service): string {
-    const [first] = service.operators ?? [];
-    const company = records.companies.find((one) => one.id === first?.company);
-    if (first === undefined || company === undefined) {
-        throw new Error(`data/rail/services/${service.id}.json names no operator that data/rail/companies/ holds.`);
-    }
-    const day = dayOf(first.when);
-    const called = day === undefined ? undefined : (company.names ?? []).find((name) => holds(name.when, plain(day)));
-    return called?.name ?? company.name;
+    return ranOf(records, service).at(-1)?.name ?? '';
 }
 
 /** What a reader is to call a service: its number, where it had one, and its name. */

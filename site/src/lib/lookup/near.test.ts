@@ -17,9 +17,9 @@ const NORTH = 0.0000898;
 const place = (east: number, north: number): Point => [-122.27 + east * EAST, 37.87 + north * NORTH];
 
 /** A numbered route, on the day of the 1932 list. */
-const route = (id: string): ServiceHere => ({ id, kind: 'tram', when: '1932-12-05' });
+const route = (id: string): ServiceHere => ({ id, kind: 'tram', track: `${id}-st`, when: '1932-12-05' });
 /** A service known only from its rails. */
-const stub = (id: string, kind: Kind): ServiceHere => ({ id, kind });
+const stub = (id: string, kind: Kind): ServiceHere => ({ id, kind, track: `${id}-st` });
 
 /** What the made-up services are called. */
 const names: Record<string, Called> = {

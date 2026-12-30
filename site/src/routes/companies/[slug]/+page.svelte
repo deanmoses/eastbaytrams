@@ -141,6 +141,14 @@ on it comes from data, and a section with no data is left off. docs/history-page
                                 <td>{service.opened}</td>
                                 <td>
                                     {service.closed}
+                                    {#if service.later !== undefined}
+                                        <CellNote>
+                                            Later run by
+                                            <a href={resolve('/companies/[slug]', { slug: service.later.slug })}>
+                                                {service.later.title.replace(/^The /v, 'the ')}
+                                            </a>.
+                                        </CellNote>
+                                    {/if}
                                     {#if service.told.length > 0}
                                         <CellNote>
                                             Its rails later carried

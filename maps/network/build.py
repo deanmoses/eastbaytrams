@@ -765,6 +765,7 @@ class Network:
         self.settings = settings
         self.tracks = folder("rail", "tracks")
         self.services = folder("rail", "services")
+        self.companies = folder("rail", "companies")
         self.claims = folder("evidence", "claims")
         self.sources = folder("evidence", "sources")
         self.towns = Towns(json.loads((HERE / "data" / "towns.json").read_text()))
@@ -935,16 +936,31 @@ class Network:
             for source, (named, claims) in sorted(found.items())
         ] or [{"basis": "guessed"}]
 
+    def passed_to(self, company, last):
+        """Whether a company's services passed to another, by one `successor` or a line of them."""
+        seen = set()
+        while company != last and company not in seen:
+            seen.add(company)
+            company = self.companies.get(company, {}).get("successor", {}).get("company")
+        return company == last
+
+    def lasting(self, name, companies):
+        """Of the companies that ran a service, the one every other passed it on to."""
+        for last in sorted(companies):
+            if all(self.passed_to(other, last) for other in companies):
+                return last
+        self.fail(f"service {name}: its operators name {sorted(companies)}, which no `successor` joins into one line")
+        return None
+
     def service_here(self, name, when):
-        """A service on a track's rails, with the type and the one company its record gives."""
+        """A service on a track's rails, with its type and the last of the companies that ran it."""
         service = self.services[name]
         companies = {operator["company"] for operator in service.get("operators", [])}
-        if len(companies) > 1:
-            self.fail(f"service {name}: its operators name {len(companies)} companies, and the map takes one")
+        company = self.lasting(name, companies) if companies else None
         return {
             "id": name,
             "type": service["type"],
-            **({"company": companies.pop()} if len(companies) == 1 else {}),
+            **({"company": company} if company else {}),
             **({"when": dict(when)} if when else {}),
         }
 

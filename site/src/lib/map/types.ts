@@ -33,6 +33,8 @@ export interface ServiceHere {
     /** Its permanent id, such as `key-6` or `key-berkeley`: what filters and addresses use. */
     id: string;
     kind: Kind;
+    /** The track it rode here, by id: whose rails they were is in the track's record. */
+    track: string;
     /**
      * The day the routing that rode here is known on, such as `1932-12-05`. A service known only from its rails, or
      * from a routing with no day, has none.
@@ -190,6 +192,11 @@ export interface Selection {
      * chooses the kinds of those services alone.
      */
     ids?: string[];
+    /**
+     * Of the services in `ids`, only where they rode one of these tracks, by id: a company's page lights a service
+     * it handed on only on the rails that were its own.
+     */
+    tracks?: string[];
     /**
      * Lines a service rode by a routing with a day: the numbered tram routes of the 1932 list. A service known only
      * from its rails does not count.

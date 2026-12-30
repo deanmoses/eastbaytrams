@@ -582,7 +582,7 @@ export function bestBasis(stretch: Stretch, kind: Kind): Basis | undefined {
 export function chosen(
     stretch: Stretch,
     kind: Kind,
-    { kinds, ids, routed, towns, date, basis }: Selection = {},
+    { kinds, ids, tracks, routed, towns, date, basis }: Selection = {},
 ): boolean {
     if (kinds && !kinds.includes(kind)) return false;
     if (towns && (stretch.properties.town === undefined || !towns.includes(stretch.properties.town))) return false;
@@ -593,7 +593,9 @@ export function chosen(
     // The services of this kind on the stretch: a tram service says nothing of a train on the same street.
     const here = stretch.properties.services.filter((service) => service.kind === kind);
     if (routed === true && here.every((service) => service.when === undefined)) return false;
-    if (ids && here.every((service) => !ids.includes(service.id))) return false;
+    const picked = ids ? here.filter((service) => ids.includes(service.id)) : here;
+    if (ids && picked.length === 0) return false;
+    if (tracks && picked.every((service) => !tracks.includes(service.track))) return false;
     if (date === undefined) return true;
     return (
         stretch.properties.evidence.some((claim) => claim.kind === kind && claim.shows?.startsWith(date) === true) ||

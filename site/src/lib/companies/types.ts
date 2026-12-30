@@ -32,6 +32,8 @@ export interface CompanyService {
     closed: string | undefined;
     /** For a tram with no page: the pages of another company's numbered trams that ran on its rails, where it is told. */
     told: { slug: string; heading: string }[];
+    /** The company it passed to, where this one handed it on: it is on that company's page too. */
+    later: CompanyLink | undefined;
 }
 
 /** A town a company ran in. */
@@ -59,7 +61,7 @@ export interface CompanyPage {
     /** The page's heading: "The Key System". */
     title: string;
     summary: string;
-    /** Every service the company operated, by id: what a service's page finds it by. */
+    /** Every service the company ran, by id. One it handed on is another company's too. */
     ids: string[];
     /** Its dates, earliest first. */
     events: CompanyEvent[];

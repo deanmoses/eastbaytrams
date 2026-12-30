@@ -43,7 +43,7 @@
             }
         },
         "operators": {
-            "description": "Who ran it, and when, each by the company's id.",
+            "description": "Who ran it, each by the company's id, in the order they ran it. An entry's `when` is a day a source shows the company running it, not a span. The day the service passed from one company to the next is that company's `successor`, in its own record, and is never repeated here.",
             "type": "array",
             "items": {
                 "type": "object",

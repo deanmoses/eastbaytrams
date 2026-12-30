@@ -103,6 +103,16 @@ export interface BusNow {
     stretches: { street: string; from: string | undefined; to: string | undefined }[];
 }
 
+/** A company that ran a service, as a sentence of its page names it. */
+export interface RanBy {
+    /** The company's id in data/rail/companies/: what its page is found by. */
+    company: string;
+    /** Its name in the middle of a sentence: `Oakland Traction`, `the Key System`. */
+    name: string;
+    /** When, where the page says it: `in 1911` of a company that merged away, `from 1912` of the one it passed to. */
+    when: string | undefined;
+}
+
 /** A service as the index lists it: every service of the records, with a page or without one. */
 export interface Listed {
     id: string;
@@ -111,7 +121,7 @@ export interface Listed {
     /** What the index calls it: its number and its page's title, or what its record calls it. */
     name: string;
     type: 'tram' | 'train';
-    /** The company that operated it, by its id in data/rail/companies/. */
+    /** The company that last ran it, by its id in data/rail/companies/: the one the index lists it under. */
     company: string;
     /** The towns it ran through: in the order it ran where it has a page, and as the map has them where not. */
     towns: string[];
@@ -137,12 +147,9 @@ export interface ServicePage {
     otherNames: OtherName[];
     history: string[];
     type: 'tram' | 'train';
-    /**
-     * Who ran it, for the page's facts: for a numbered tram the company of 1932, and for any other the company of 1911, with that
-     * year said where the company merged into another the year after.
-     */
-    company: string;
-    /** The same company as the data names it, such as `Key Route`: what the index groups the services by. */
+    /** Who ran it, the earliest company first: a tram that outlived the merger of 1912 has two. */
+    ranBy: RanBy[];
+    /** The company that last ran it, as the data names it, such as `Key Route`. */
     operator: string;
     /** What lights it up on the network map: its service, by id. */
     lit: { ids: string[] };

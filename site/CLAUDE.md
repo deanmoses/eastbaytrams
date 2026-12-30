@@ -161,7 +161,7 @@ A page under `src/routes/dev/` is a tool for the owner: the data's weak spots, t
 - **`ZoomMap.svelte` draws in the browser, anew at each scale,** from data handed to it. `/near` uses it directly, since its map depends on the address a visitor gives. Every other page reaches it through `StillPickMap.svelte`. `NetworkMap.svelte`'s `weight` and its `.weighted` styles are for both: a map with no weight is drawn by the plain rules.
 - **The map file holds ids and no names.** `maps/network/data/network.geojson` is built from the records in `data/rail/`, and `data/schemas/network-map.schema.json` is its shape. A service's name, its page and its company's name come from its record, by id: `src/lib/rail/records.ts` works them out. A service with no name and no page is called by the `name` of its tracks. Never make a name up.
 - **Read the records in one place:** `src/lib/rail/built.ts` in a build, and `src/lib/rail/read-records.ts` in a test. Read the network from `src/lib/map/built.ts`, which makes it once, not from the file.
-- **The file has no kind, and the map draws by kind.** `networkOf()` in `src/lib/map/network.ts` works out `tram`, `key` or `sp` from each service's `type` and `company` in the file, and stops the build at a train of any other company. A track's evidence counts for the kinds of that track's own services, so two companies' rails in one street each keep their own.
+- **The file has no kind, and the map draws by kind.** `networkOf()` in `src/lib/map/network.ts` works out `tram`, `key` or `sp` from each service's `type` and `company` in the file, the last of the companies that ran it, and stops the build at a train of any other company. A track's evidence counts for the kinds of that track's own services, so two companies' rails in one street each keep their own.
 - **What `networkOf()` returns goes to the browser,** in `/near/network.json` and on `/near`. Add a field to it only when a page reads it: a track's `use` and the `claims` stay in the file.
 - **A service is on a stretch once for each day a routing of it is known there.** Count ids, not entries.
 - **Filters take service ids, and a reader sees numbers and names.** `{ routed: true }` chooses the numbered tram routes of the 1932 list: the services with a day on the stretch.
@@ -182,7 +182,8 @@ A page for each historic service that has one, a tram or a train, which `docs/hi
 - **No page is of a lettered service.** No record is named by its letter alone. A letter is told only as another of a service's `names`, where the research ties that line to it.
 - **A train's page says "train" and never "tram".** Most trains had rails of their own; the Key Route's 12th Street line is taken to have run on the trams'.
 - **No page's copy gives the date of the 1932 list.** A reader has no interest in it. A page's sources name the list.
-- **Never write that a company of the 1911 map ran a line after 1912,** when Oakland Traction and the East Shore and Suburban merged into another company. So a page says "in 1911" of them. The Key Route is the Key System under an earlier name, so its trains were run by "the Key System".
+- **Never write that a company of the 1911 map ran a line after 1912,** when Oakland Traction and the East Shore and Suburban merged into another company. So a page says "in 1911" of them, and of a tram that outlived the merger "Oakland Traction in 1911 and the Key System from 1912": `ranBy()` in `src/lib/services/services.ts` words it from the record's `operators` and the first company's `successor`. Never write the year into a page. The Key Route is the Key System under an earlier name, so its trains were run by "the Key System".
+- **The index lists a service once,** under the last company that ran it: `operatorOf()` in `src/lib/rail/records.ts`.
 - **The bus operators' credit** is kept wherever the buses show. Their terms ask for it.
 
 ## Town pages
@@ -196,8 +197,8 @@ A page for each town that is a city, 11 of them, which `docs/history-pages.md` p
 
 A page for each company that operated a service, which `docs/history-pages.md` plans under "Company pages". Their index is `/companies`. `src/lib/companies/` makes them, and what "Service pages" above rules holds here too.
 
-- **A service is on the page of the company that operated it,** the first `operators` entry of its record: `operatorOf()` in `src/lib/rail/records.ts`. A company gets a page when its record in `data/rail/companies/` has a `page`, and the build stops at a service whose company has none.
-- **A company's page lists its own services only.** One it took over has a page of its own, and each links to the other by the record's `successor`.
+- **A service is on the page of every company that ran it,** each `operators` entry of its record: `ranOf()` in `src/lib/rail/records.ts`. The owner settled on 29 December 2026 that a service may be on two companies' pages. A company gets a page when its record in `data/rail/companies/` has a `page`, and the build stops at a service whose company has none.
+- **A service a company handed on counts for it only on rails that were its own,** by the tracks' `owners`: its length, its towns and what its map lights. Route 1 ran on to Richmond and route 4 up Arlington Avenue, on rails that were never Oakland Traction's. The page says who ran the service later. A company's `lit` names the tracks, and each service on a stretch carries its `track` for this.
 - **Rails one company laid and only another's service is known on are that other's here.** The East Shore and Suburban's Macdonald Avenue is the Key System's route 1 alone, until a service of its own rides those tracks in `data/rail/`.
 - **No page says a company ran a service after it was merged away in 1912.** The years beside a service are its own, whoever ran it.
 - **Read the companies from `src/lib/companies/built.ts` in a page's `+page.server.ts`,** not in `src/lib/services/built.ts` or `src/lib/towns/built.ts`, which it imports.

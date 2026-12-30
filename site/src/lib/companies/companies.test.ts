@@ -7,12 +7,12 @@ import type { Limits } from '../towns/types.ts';
 import { isStretch, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
 import { readClaims, readMap, readRecords, readTowns, readNames } from '../rail/read-records.ts';
-import { kindOf, operatorOf } from '../rail/records.ts';
+import { kindOf, ranOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { servicePages } from '../services/services.ts';
 import { readSources } from '../sources/read-sources.ts';
 import type { Overlaps } from '../services/types.ts';
-import { companyPageOf, companyPages } from './companies.ts';
+import { companyPages } from './companies.ts';
 
 const repo = new URL('../../../../', import.meta.url);
 const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, repo), 'utf8'));
@@ -53,16 +53,37 @@ test('every company whose record has a page has one, at an address of its own', 
     assert.ok(pages.length >= 4);
 });
 
-test('every service of the records is on the page of the company that operated it, and no other', () => {
+test('every service of the records is on the page of each company that ran it, and no other', () => {
     for (const service of records.services) {
         const holding = pages.filter((company) => company.ids.includes(service.id));
-        assert.equal(holding.length, 1, `${service.id} is on ${String(holding.length)} pages`);
-        assert.equal(holding[0]?.id, operatorOf(service), service.id);
-        assert.equal(companyPageOf(pages, service.id), holding[0]);
+        assert.deepEqual(
+            holding.map((company) => company.id).toSorted(),
+            ranOf(records, service)
+                .map((ran) => ran.company)
+                .toSorted(),
+            service.id,
+        );
     }
-    assert.equal(companyPageOf(pages, 'no-such-service'), undefined);
     // A grouping of streets that was only a way to read a map is no service, and no company's.
-    assert.equal(companyPageOf(pages, 'ot-telegraph'), undefined);
+    assert.ok(pages.every((company) => !company.ids.includes('ot-telegraph')));
+});
+
+test('a service a company handed on is on its page on its own rails alone, and names who ran it later', () => {
+    const traction = page('oakland-traction');
+    const key = page('key-system');
+    const four = traction.services.find((service) => service.id === 'key-4');
+    assert.ok(four);
+    assert.equal(four.later?.slug, 'key-system');
+    assert.equal(key.services.find((service) => service.id === 'key-4')?.later, undefined);
+    // Route 4 went on up Arlington Avenue on rails the Key System laid in 1912, so it is shorter here.
+    assert.ok(four.metres < (key.services.find((service) => service.id === 'key-4')?.metres ?? 0));
+    const lit = strands(network, undefined, traction.lit).filter((strand) => strand.lit);
+    const streets = new Set(lit.map((strand) => strand.stretch.properties.street));
+    assert.ok(streets.has('Telegraph Ave'));
+    // Route 1 ran on to Richmond on the East Shore and Suburban's rails, which were never Oakland Traction's.
+    assert.ok(!streets.has('Macdonald Ave') && !streets.has('Arlington Ave'));
+    // A service it ran to the end is told whole, whoever's rails it rode.
+    assert.ok(traction.services.every((service) => service.later !== undefined || service.id.startsWith('ot-')));
 });
 
 test('a company that operated a service and has no page stops the build', () => {
@@ -94,9 +115,14 @@ test('the map lights every service of a company, and none that is not its own', 
     for (const company of pages) {
         const lit = strands(network, undefined, company.lit).filter((strand) => strand.lit);
         const mine = new Set(company.ids);
-        /** The kinds of service the company had on a stretch of street. */
+        const rails = new Set(company.lit.tracks);
+        /** The kinds of service the company had on a stretch of street, on the rails its map lights. */
         const kindsOn = (stretch: (typeof stretches)[number]) =>
-            new Set(idsOn(stretch).flatMap((id) => (mine.has(id) ? (kinds.get(id) ?? []) : [])));
+            new Set(
+                stretch.properties.services.flatMap((use) =>
+                    mine.has(use.id) && rails.has(use.track) ? (kinds.get(use.id) ?? []) : [],
+                ),
+            );
         for (const stretch of stretches) {
             for (const kind of kindsOn(stretch))
                 assert.ok(
@@ -175,6 +201,7 @@ test('the companies come out as the records have them', () => {
     // the Hopkins Street rails are first seen on the Key System's own map of 1916.
     assert.ok(key.services.some((service) => service.id === 'ot-hopkins'));
     assert.ok(key.services.every((service) => !service.id.startsWith('ess-') && !service.id.startsWith('sp-')));
+    assert.ok(key.services.every((service) => service.later === undefined));
 
     // A service known only from its rails, with no page and no name, is named by them, on its own company's page.
     const traction = page('oakland-traction');

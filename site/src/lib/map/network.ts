@@ -80,7 +80,12 @@ export function networkOf(file: NetworkMap, services: Service[]): Network {
                 const day = when !== undefined && 'on' in when ? when.on : undefined;
                 kinds.push(kind);
                 // A service is in the file once for each routing that rode here: here, once for each day.
-                riding.set(`${id} ${day ?? ''}`, { id, kind, ...(day === undefined ? {} : { when: day }) });
+                riding.set(`${id} ${day ?? ''}`, {
+                    id,
+                    kind,
+                    track: track.id,
+                    ...(day === undefined ? {} : { when: day }),
+                });
             }
             for (const kind of sorted(kinds)) {
                 for (const { basis, source, shows } of track.evidence) {
