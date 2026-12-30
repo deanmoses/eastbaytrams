@@ -4,7 +4,9 @@ uv run --locked python analytics/test_traffic.py
 """
 
 import argparse
+import contextlib
 import datetime as dt
+import io
 import json
 import os
 import tempfile
@@ -44,6 +46,24 @@ class Days(unittest.TestCase):
     def test_nothing_is_asked_for_further_back_than_the_api_reaches(self):
         now = dt.datetime(2027, 6, 1, 20, tzinfo=dt.UTC)
         self.assertEqual(len(traffic.days_to_fetch({}, now, traffic.LAUNCH, dt.timedelta(days=29))), 30)
+
+
+class Sampling(unittest.TestCase):
+    def test_a_window_is_asked_for_by_the_hour_and_in_order(self):
+        start, end = traffic.bounds(dt.date(2027, 3, 14))
+        with mock.patch.object(traffic, "ask", side_effect=lambda _, __, window: [window]):
+            windows = traffic.requests_between("", start, end)
+        self.assertEqual(len(windows), 23)
+        self.assertEqual((windows[0]["start"], windows[-1]["end"]), (traffic.stamp(start), traffic.stamp(end)))
+        self.assertEqual([w["end"] for w in windows[:-1]], [w["start"] for w in windows[1:]])
+
+    def test_an_hour_is_not_replaced_by_one_sampled_more(self):
+        row = lambda hour, sample, count: {"hour": f"2027-01-05T{hour}:00:00Z", "sample": sample, "count": count}
+        fetched = dt.datetime(2027, 1, 5, 21, tzinfo=dt.UTC)
+        old = [row("15", 1, 1), row("16", 1, 2), row("17", 10, 3), row("20", 1, 4)]
+        new = [row("16", 10, 20), row("17", 2, 30), row("20", 10, 40), row("21", 1, 50)]
+        # 15 is gone from the new answer, 16 is sampled more in it, 17 less, and 20 had not settled.
+        self.assertEqual([r["count"] for r in traffic.keep_better(old, new, fetched)], [1, 2, 30, 40, 50])
 
 
 class Sorting(unittest.TestCase):
@@ -169,6 +189,27 @@ class Readers(Store):
         traffic.write_lines(self.folder / "raw/requests/2027-01-05.jsonl", [request("/", "198.51.100.1", 200)])
         traffic.write_lines(self.folder / "raw/pageloads/2027-01-05.jsonl", [])
         self.assertEqual(traffic.connect().execute("select count(*) from readers").fetchone(), (0,))
+
+
+class Reporting(Store):
+    def report(self, *options: str) -> str:
+        said = io.StringIO()
+        arguments = ["traffic.py", "report", "--to", "2027-01-05", *options]
+        with mock.patch("sys.argv", arguments), contextlib.redirect_stdout(said):
+            traffic.main()
+        return said.getvalue()
+
+    def test_what_is_kept_is_reported_when_nothing_can_be_collected(self):
+        traffic.write_lines(
+            self.folder / "raw/requests/2027-01-05.jsonl", [{**request("/", "198.51.100.1", 200), "sample": 10}]
+        )
+        traffic.write_lines(self.folder / "raw/pageloads/2027-01-05.jsonl", [])
+        with mock.patch.object(traffic, "collect", side_effect=SystemExit("no token")):
+            said = self.report()
+        self.assertIn("no token", said)
+        self.assertIn("estimate: 1 in 10", said)
+        self.assertNotIn("Bots, by kind", said)
+        self.assertIn("Bots, by kind", self.report("--full", "--no-collect"))
 
 
 class Collecting(Store):

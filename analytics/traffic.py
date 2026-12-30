@@ -1,14 +1,14 @@
 """Who reads eastbaytrams.org: fetch Cloudflare's counts to this machine, sort people from bots, and report.
 
-    uv run --locked python analytics/traffic.py collect
     uv run --locked python analytics/traffic.py report --days 7
+    uv run --locked python analytics/traffic.py collect
     uv run --locked python analytics/traffic.py sql "select class, count(*) from visitors group by all"
 
 `collect` asks Cloudflare's GraphQL analytics API for every day it lacks, back to the oldest the API still answers for,
 and for today again, and the store of the site's own count for the same days, and writes what comes back as JSON
-lines, one file per source per day. `report` and `sql` read
-those files through the views in views.sql; nothing else is stored. CLAUDE.md beside this file says where the numbers
-are kept, what the token is and what each class of visitor means.
+lines, one file per source per day. `report` collects first, and `sql` does not. Both read those files through the
+views in views.sql, which says what each class of visitor means; nothing else is stored. CLAUDE.md beside this file
+says where the numbers are kept and what the token is.
 """
 
 import argparse
@@ -21,6 +21,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -39,8 +40,11 @@ REACH = dt.timedelta(days=29)
 # The day the site began its own count, and how far back Cloudflare keeps it: three months.
 COUNTING = dt.date(2026, 12, 29)
 READS_REACH = dt.timedelta(days=88)
-# The most groups one query answers with. A window that fills it is asked for again in halves.
+HOUR = dt.timedelta(hours=1)
+# The most groups one query answers with.
 LIMIT = 10000
+# How many hours are asked for at once.
+AT_ONCE = 6
 # Cloudflare goes on adding to an hour for a while after it ends, so a day fetched sooner than this is fetched again.
 SETTLE = dt.timedelta(hours=2)
 # The site's own count: a line for each page a browser loaded, which site/src/worker/index.ts writes to a Workers
@@ -127,6 +131,9 @@ def ask(secret: str, query: str, variables: dict) -> list[dict]:
         with urllib.request.urlopen(request, timeout=60) as response:
             answer = json.load(response)
     except urllib.error.HTTPError as error:
+        if error.code == 429:
+            # 300 queries in five minutes, so about 12 days of hours. Each day already fetched is kept.
+            sys.exit("Cloudflare's limit on queries is reached. Run `collect` again in five minutes for the rest.")
         sys.exit(f"Cloudflare answered {error.code}: {error.read().decode(errors='replace')[:500]}")
     if answer.get("errors"):
         sys.exit("Cloudflare refused the query: " + "; ".join(e["message"] for e in answer["errors"]))
@@ -155,21 +162,44 @@ def flatten(row: dict, names: dict[str, str], day: dt.date) -> dict:
 
 
 def requests_between(secret: str, start: dt.datetime, end: dt.datetime) -> list[dict]:
-    """Every group of requests in a window.
+    """Every group of requests in a window, asked for an hour at a time.
 
-    A full answer has lost groups, and Cloudflare samples a wide window, counting one request in several and so
-    missing a visitor's only report. Either way the window is asked for again in halves, down to an hour.
+    Cloudflare samples a wide window more, counting one request in several and so missing a visitor's only report. A
+    busy hour is sampled too, and asking for it in quarters does not help.
     """
-    rows = ask(secret, REQUESTS, {"zone": ZONE, "start": stamp(start), "end": stamp(end)})
-    if len(rows) < LIMIT and all(row["avg"]["sampleInterval"] <= 1 for row in rows):
-        return rows
-    if end - start <= dt.timedelta(hours=1):
+
+    def one_hour(hour: dt.datetime) -> list[dict]:
+        rows = ask(secret, REQUESTS, {"zone": ZONE, "start": stamp(hour), "end": stamp(min(hour + HOUR, end))})
         if len(rows) >= LIMIT:
-            print(f"  {stamp(start)}: more than {LIMIT} groups in one hour, so some are missing", file=sys.stderr)
+            print(f"  {stamp(hour)}: more than {LIMIT} groups in one hour, so some are missing", file=sys.stderr)
         return rows
-    # Halves that fall on the hour, since the groups are by the hour.
-    middle = start + dt.timedelta(hours=max(1, (end - start) // dt.timedelta(hours=2)))
-    return requests_between(secret, start, middle) + requests_between(secret, middle, end)
+
+    hours = [start + HOUR * i for i in range(-((start - end) // HOUR))]
+    with ThreadPoolExecutor(AT_ONCE) as pool:
+        return [row for rows in pool.map(one_hour, hours) for row in rows]
+
+
+def keep_better(old: list[dict], new: list[dict], fetched: dt.datetime) -> list[dict]:
+    """The new answer for a day, but for each hour that the old one, fetched at `fetched`, had sampled less.
+
+    Cloudflare may sample the same hour more on a later day. An hour fetched before it settled is always replaced.
+    """
+
+    def by_hour(rows: list[dict]) -> dict[str, list[dict]]:
+        hours = {}
+        for row in rows:
+            hours.setdefault(row["hour"], []).append(row)
+        return hours
+
+    def sampling(rows: list[dict]) -> float:
+        return max(row["sample"] for row in rows)
+
+    kept = by_hour(new)
+    for hour, rows in by_hour(old).items():
+        settled = dt.datetime.fromisoformat(hour) + HOUR + SETTLE <= fetched
+        if settled and (hour not in kept or sampling(rows) < sampling(kept[hour])):
+            kept[hour] = rows
+    return [row for hour in sorted(kept) for row in kept[hour]]
 
 
 def reads_between(secret: str, day: dt.date, start: dt.datetime, end: dt.datetime) -> list[dict] | None:
@@ -196,6 +226,10 @@ def reads_between(secret: str, day: dt.date, start: dt.datetime, end: dt.datetim
         {"day": day.isoformat(), "read_at": stamp(at(row.pop("timestamp")).replace(tzinfo=dt.UTC)), **row}
         for row in rows
     ]
+
+
+def read_lines(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
 
 
 def write_lines(path: Path, rows: list[dict]) -> None:
@@ -277,23 +311,8 @@ def collect(_: argparse.Namespace) -> None:
     state_path = folder / "state.json"
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
     now = dt.datetime.now(dt.UTC)
-    for day in days_to_fetch(state.get("fetched", {}), now):
-        start, end = bounds(day)
-        requests = [flatten(row, REQUEST_DIMENSIONS, day) for row in requests_between(secret, start, end)]
-        loads = ask(secret, PAGELOADS, {"account": ACCOUNT, "start": stamp(start), "end": stamp(end)})
-        pageloads = [flatten(row, PAGELOAD_DIMENSIONS, day) for row in loads]
-        write_lines(folder / "raw/requests" / f"{day}.jsonl", requests)
-        write_lines(folder / "raw/pageloads" / f"{day}.jsonl", pageloads)
-        state.setdefault("fetched", {})[day.isoformat()] = now.isoformat()
-        state_path.write_text(json.dumps(state, indent=2) + "\n")
-        sampled = max((row["sample"] for row in requests), default=1)
-        print(
-            f"{day}: {sum(row['count'] for row in requests)} requests in {len(requests)} groups, "
-            f"{sum(row['count'] for row in pageloads)} page loads reported by browsers"
-            + (f", sampled 1 in {sampled:g} at most" if sampled > 1 else "")
-        )
     # The site's own count has a state of its own: a day whose fetch failed is asked for again, and Cloudflare
-    # keeps it longer than the rest.
+    # keeps it longer than the rest. It goes first, since the rest may stop at Cloudflare's limit on queries.
     failed = []
     for day in days_to_fetch(state.get("reads_fetched", {}), now, COUNTING, READS_REACH):
         reads = reads_between(secret, day, *bounds(day))
@@ -304,6 +323,25 @@ def collect(_: argparse.Namespace) -> None:
         state.setdefault("reads_fetched", {})[day.isoformat()] = now.isoformat()
         state_path.write_text(json.dumps(state, indent=2) + "\n")
         print(f"{day}: {len(reads)} pages in the site's own count")
+    for day in days_to_fetch(state.get("fetched", {}), now):
+        start, end = bounds(day)
+        requests = [flatten(row, REQUEST_DIMENSIONS, day) for row in requests_between(secret, start, end)]
+        requests_path = folder / "raw/requests" / f"{day}.jsonl"
+        last = state.get("fetched", {}).get(day.isoformat())
+        if last:
+            requests = keep_better(read_lines(requests_path), requests, dt.datetime.fromisoformat(last))
+        loads = ask(secret, PAGELOADS, {"account": ACCOUNT, "start": stamp(start), "end": stamp(end)})
+        pageloads = [flatten(row, PAGELOAD_DIMENSIONS, day) for row in loads]
+        write_lines(requests_path, requests)
+        write_lines(folder / "raw/pageloads" / f"{day}.jsonl", pageloads)
+        state.setdefault("fetched", {})[day.isoformat()] = now.isoformat()
+        state_path.write_text(json.dumps(state, indent=2) + "\n")
+        sampled = max((row["sample"] for row in requests), default=1)
+        print(
+            f"{day}: {sum(row['count'] for row in requests)} requests in {len(requests)} groups, "
+            f"{sum(row['count'] for row in pageloads)} page loads reported by browsers"
+            + (f", its most sampled hour 1 in {sampled:g}" if sampled > 1 else "")
+        )
     print(f"Kept in {folder}")
     if failed:
         sys.exit(f"The site's own count was not fetched for {len(failed)} days. Run `collect` again.")
@@ -379,15 +417,19 @@ def table(db, title: str, query: str, parameters: list | None = None) -> None:
 
 
 def report(arguments: argparse.Namespace) -> None:
+    if arguments.collect:
+        try:
+            collect(arguments)
+        except (SystemExit, OSError) as error:
+            print(f"Not everything was collected, so the latest numbers may be missing: {error}")
+        print()
     db = connect()
     last = dt.date.fromisoformat(arguments.to) if arguments.to else dt.datetime.now(PACIFIC).date()
     first = dt.date.fromisoformat(arguments.since) if arguments.since else last - dt.timedelta(days=arguments.days - 1)
     span = [first, last]
     print(f"# eastbaytrams.org, {first} to {last}, Pacific days")
-    print("\nThe first tables are the site's own count, which began the day its counting code was published: a reader")
-    print("is a browser that loaded a page, on a network people read from, less the owner's addresses. The tables")
-    print("after them are from Cloudflare's records, which reach back to the launch and cannot tell a reader from a")
-    print("bot driving a browser. CLAUDE.md beside traffic.py says what each class is.")
+    print("\nReaders are the site's own count: quote these. People are from Cloudflare's records, which reach back to")
+    print("the launch and cannot tell a reader from a bot driving a browser.")
     table(
         db,
         "Readers each day",
@@ -435,24 +477,36 @@ def report(arguments: argparse.Namespace) -> None:
     )
     table(
         db,
-        "Each reader, for checking the sorting",
-        """select day, class, name, city, asn as network_number, network, pages, left(came_from, 40) as came_from,
-              left(user_agent, 60) as user_agent
-           from readers where class <> 'own' and day between ? and ? order by day, class, pages desc limit 80""",
+        "Each day, from Cloudflare's records: people may be bots driving a browser",
+        """with sampling as (select day, max(sample) as most from requests group by day)
+           select day,
+              count(*) filter (class in ('human', 'likely human')) as people,
+              coalesce(sum(pages) filter (class in ('human', 'likely human')), 0) as their_pages,
+              count(*) filter (class = 'human') as people_who_sent_a_report,
+              count(*) filter (class in ('human', 'likely human') and bay_area) as bay_area_people,
+              coalesce(sum(pages) filter (class = 'own'), 0) as own_pages,
+              coalesce(sum(page_requests) filter (class in ('bot', 'pretender')), 0) as bot_page_requests,
+              any_value(case when most > 1 then 'estimate: 1 in ' || cast(most as integer) else 'exact' end)
+                  as most_sampled_hour
+           from visitors join sampling using (day) where day between ? and ? group by day order by day""",
         span,
     )
     table(
         db,
-        "Each day, from Cloudflare's records",
-        """select day,
-              count(*) filter (class = 'human') as people,
-              coalesce(sum(pages) filter (class = 'human'), 0) as their_pages,
-              count(*) filter (class = 'human' and bay_area) as bay_area_people,
-              count(*) filter (class = 'likely human') as likely_people,
-              coalesce(sum(pages) filter (class = 'likely human'), 0) as their_pages_,
-              coalesce(sum(pages) filter (class = 'own'), 0) as own_pages,
-              coalesce(sum(page_requests) filter (class in ('bot', 'pretender')), 0) as bot_page_requests
-           from visitors where day between ? and ? group by day order by day""",
+        "Link previews: a link to the site pasted into a message or a post, and what it led to",
+        """select name, day, path, colo as data_center, sum(count) as requests from pageviews
+           where kind = 'link preview' and day between ? and ? group by all order by day, requests desc""",
+        span,
+    )
+    if not arguments.full:
+        print("\n`--full` adds each reader and person, the bots, and Cloudflare's records by page and place.")
+        return
+    table(
+        db,
+        "Each reader, for checking the sorting",
+        """select day, class, name, city, asn as network_number, network, pages, left(came_from, 40) as came_from,
+              left(user_agent, 60) as user_agent
+           from readers where class <> 'own' and day between ? and ? order by day, class, pages desc limit 80""",
         span,
     )
     table(
@@ -507,15 +561,8 @@ def report(arguments: argparse.Namespace) -> None:
     )
     table(
         db,
-        "Link previews: a link to the site pasted into a message or a post, and what it led to",
-        """select name, day, path, colo as data_center, sum(count) as requests from pageviews
-           where kind = 'link preview' and day between ? and ? group by all order by day, requests desc""",
-        span,
-    )
-    table(
-        db,
         "Missing pages people asked for",
-        """select path, sum(count) as times from pageviews
+        """select left(path, 100) as path, sum(count) as times from pageviews
            where class in ('human', 'likely human') and status = 404 and day between ? and ?
            group by path order by times desc limit 15""",
         span,
@@ -549,10 +596,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     commands = parser.add_subparsers(required=True)
     commands.add_parser("collect", help="fetch the days the store lacks").set_defaults(run=collect)
-    reporting = commands.add_parser("report", help="print the numbers for a span of days")
+    reporting = commands.add_parser("report", help="collect, then print the numbers for a span of days")
     reporting.add_argument("--days", type=int, default=7, help="how many days, ending today (default 7)")
     reporting.add_argument("--since", metavar="YYYY-MM-DD", help="the first day, in place of --days")
     reporting.add_argument("--to", metavar="YYYY-MM-DD", help="the last day (default today)")
+    reporting.add_argument("--full", action="store_true", help="add the tables for checking the sorting, and the bots")
+    reporting.add_argument("--no-collect", dest="collect", action="store_false", help="only what is already kept")
     reporting.set_defaults(run=report)
     asking = commands.add_parser("sql", help="run one query over the views")
     asking.add_argument("query")

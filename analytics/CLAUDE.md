@@ -3,16 +3,18 @@
 `traffic.py` fetches the site's own count of its readers and Cloudflare's counts of eastbaytrams.org to this machine, sorts people from bots, and reports. It is how a session answers "how is the site doing". The site's own analytics dashboard counts bots with people, so never quote it as readers.
 
 ```bash
-uv run --locked python analytics/traffic.py collect
 uv run --locked python analytics/traffic.py report --days 7
+uv run --locked python analytics/traffic.py report --days 7 --full
 uv run --locked python analytics/traffic.py sql "select class, count(*) from visitors group by all"
 ```
 
-Run `collect` before `report`: it fetches each day the store lacks and today again. Cloudflare's API answers for about 30 days back, so a month without a `collect` loses days of its records for good. It keeps the site's own count three months. `collect` ends with an error when a day of that count could not be fetched, and asks for the day again on its next run.
+`report` collects first. `sql` reads only what is kept. `--full` adds the tables for checking the sorting, and the bots.
+
+Cloudflare's API answers for about 30 days back, so a month without a report loses days of its records for good. It keeps the site's own count three months. It allows 300 queries in five minutes, and a day takes 24, so catching up on more than about 12 days stops part way: run `collect` again five minutes later.
 
 `test_traffic.py` tests the sorting and the collecting on a made-up store, and `scripts/lint.sh` runs it. A new rule that could take a reader for a bot gets a case there.
 
-**Quote the site's own count for readers,** the report's first tables. It began the day the counting code in `site/src/worker/index.ts` was published. For a day before that there are only Cloudflare's records, where a bot driving a browser passes for a person: say so with any number from them.
+**Quote the site's own count for readers,** the report's first tables. It began the day the counting code in `site/src/worker/index.ts` was published. For a day before that there are only Cloudflare's records, where a bot driving a browser passes for a person: say so with any number from them. Cloudflare counts only a sample of a busy hour, so call a day the report marks "estimate" an estimate.
 
 ## The numbers are not public
 
@@ -38,25 +40,13 @@ The files hold Cloudflare's answers as they came, so a change to a rule or a vie
 
 ## The classes
 
-`views.sql` gives each reader of the site's own count, one address with one user agent on one day, the first class that holds:
+`views.sql` sorts each reader of the site's own count, and each visitor of Cloudflare's records, into a class, and its comments say what each class is.
 
-- **own**: the address is in `own-ips.txt`.
-- **bot**: a rule in `agents.json` names its user agent, or a rule in `networks.json` lists its network's number: a company that rents out servers, so a browser a program runs.
-- **human**: anything else.
-
-When the report's "Each reader" table shows a reader on a network no person reads from, add its number to `networks.json`, after checking whose it is. **Never match a network by its name,** and never list Cloudflare, Akamai, Fastly, Google, Apple, Meta or Microsoft: an iPhone's Private Relay goes out through the first three, and people read from the others' offices and home service. That file says which numbers are left out. A reader on a VPN can look like a bot, and a bot on a rented home connection like a reader.
+When the "Each reader" table of `report --full` shows a reader on a network no person reads from, add its number to `networks.json`, after checking whose it is. **Never match a network by its name,** and never list Cloudflare, Akamai, Fastly, Google, Apple, Meta or Microsoft: an iPhone's Private Relay goes out through the first three, and people read from the others' offices and home service. That file says which numbers are left out. A reader on a VPN can look like a bot, and a bot on a rented home connection like a reader.
 
 Cloudflare gave no network name with the first lines, only the number, so the `network` column may be empty.
 
-The Bay Area there is Cloudflare's metro area 807, San Francisco, Oakland and San Jose.
-
-It gives each visitor of Cloudflare's records, counted the same way, the first class that holds:
-
-- **own**: the address is in `own-ips.txt`.
-- **bot**: Cloudflare has verified it as a bot, or a rule in `agents.json` names its user agent, or its user agent is no browser's, or it asked for missing files three times or more in a day and more often than for pages.
-- **human**: its browser posted to `/cdn-cgi/rum`, the analytics script's report, so it ran the page's scripts.
-- **likely human**: it loaded scripts or styles but sent no report. A reader with an ad blocker, or a bot driving a whole browser.
-- **pretender**: a browser's user agent that asked for pages and nothing else. A bot.
+In the site's own count the Bay Area is Cloudflare's metro area 807, San Francisco, Oakland and San Jose.
 
 When the report shows a bot among the people, add a rule to `agents.json`, where the first match wins.
 

@@ -117,10 +117,10 @@ from reads
 inner join readers
     on reads.day = readers.day and reads.ip = readers.ip and reads.user_agent = readers.user_agent;
 
--- A visitor is one address with one user agent on one day. Its class, by the first of these that holds:
+-- A visitor is one address with one user agent on one day. The report calls human and likely human together "people". Its class, by the first of these that holds:
 --   own           the address is the owner's
 --   bot           Cloudflare has verified it as a bot, or agents.json names its user agent, or the user agent is no
---                 browser's, or it asked for missing files more than for pages
+--                 browser's, or it asked for missing files three times or more in a day and more often than for pages
 --   human         its browser sent the analytics script's report, so it ran the page's scripts
 --   likely human  it loaded the page's scripts or styles on some day, but sent no report: a reader with an ad blocker,
 --                 or a bot driving a whole browser
