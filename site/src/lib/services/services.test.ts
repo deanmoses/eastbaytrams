@@ -288,8 +288,8 @@ test('a train service comes out as the files have it', () => {
     const berkeley = pages.find((candidate) => candidate.id === 'key-berkeley');
     assert.equal(berkeley?.heading, 'The Key Route\u{2019}s Berkeley line');
     assert.equal(berkeley.slug, 'key-route-berkeley');
-    // The Key Route merged into another company in 1912, and the Southern Pacific kept its name.
-    assert.equal(berkeley.company, 'Key Route, in 1911');
+    // The Key Route is the Key System under an earlier name, and the Southern Pacific kept its name.
+    assert.equal(berkeley.company, 'The Key System');
     assert.deepEqual(berkeley.towns, ['Emeryville', 'Oakland', 'Berkeley']);
     assert.deepEqual(
         berkeley.streets.map((street) => street.name),

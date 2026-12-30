@@ -37,6 +37,15 @@ const MAIN_AT_MOST = 3;
 // merged into another in 1912.
 const LASTING = new Set(['Key System', 'Southern Pacific']);
 
+/**
+ * Who ran a service, in words. A company of the 1911 map that merged into another the year after has the year said.
+ * One that only changed its name, as the Key Route became the Key System, is given by the name that lasted.
+ */
+function ranBy(called: string, own: string | undefined): string {
+    const lasting = [called, own].find((name) => name !== undefined && LASTING.has(name));
+    return lasting === undefined ? `${called}, in 1911` : `The ${lasting}`;
+}
+
 // What a date's part is called when the date holds for all of the service: `toldOf()` writes these.
 const WHOLE = new Set(['the whole route', 'the whole line']);
 /** The services that rode a stretch of street, by id, each once. */
@@ -49,6 +58,8 @@ interface Facts {
     kind: Kind;
     /** Who ran it, as a page names the company: `Key Route` for a train of 1911. */
     company: string;
+    /** The company's own name, whatever it was called then: `Key System`. */
+    own: string | undefined;
     /** Its number, where it had one. */
     no: string | undefined;
 }
@@ -257,7 +268,12 @@ export function servicePages(
     const factsOf = new Map(
         records.services.map((service): [string, Facts] => [
             service.id,
-            { kind: kindOf(service), company: companyOf(records, service), no: toldOf.get(service.id)?.no },
+            {
+                kind: kindOf(service),
+                company: companyOf(records, service),
+                own: records.companies.find((one) => one.id === operatorOf(service))?.name,
+                no: toldOf.get(service.id)?.no,
+            },
         ]),
     );
     /** What has a page and rode a stretch of street. */
@@ -356,8 +372,7 @@ export function servicePages(
                 id,
                 number: facts.no,
                 type: facts.kind === 'tram' ? 'tram' : 'train',
-                // A company of the 1911 map that merged into another the year after: say the year.
-                company: LASTING.has(facts.company) ? `The ${facts.company}` : `${facts.company}, in 1911`,
+                company: ranBy(facts.company, facts.own),
                 operator: facts.company,
                 lit: { ids: [id] },
                 slug: content.slug,

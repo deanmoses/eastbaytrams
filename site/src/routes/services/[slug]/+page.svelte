@@ -91,7 +91,7 @@ it, under "Service pages".
 
     const names = $derived(
         list.format(
-            service.otherNames.map(({ name, from }) => (from === undefined ? name : `${name}, from ${inWords(from)}`)),
+            service.otherNames.map(({ name, from }) => (from === undefined ? name : `${name} (from ${inWords(from)})`)),
         ),
     );
 

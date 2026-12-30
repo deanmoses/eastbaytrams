@@ -181,7 +181,7 @@ A page for each historic service that has one, a tram or a train, which `docs/hi
 - **No page is of a lettered service.** The records have no A, B, C, E, F or H. A letter is told only as another of a service's `names`, where the research ties that line to it.
 - **A train's page says "train" and never "tram".** Trains and trams did not share rails.
 - **No page's copy gives the date of the 1932 list.** A reader has no interest in it. A page's sources name the list.
-- **Never write that a company of the 1911 map ran a line after 1912,** when Oakland Traction, the Key Route and the East Shore and Suburban merged into another company. So "Run by" says "in 1911" of them.
+- **Never write that a company of the 1911 map ran a line after 1912,** when Oakland Traction and the East Shore and Suburban merged into another company. So a page says "in 1911" of them. The Key Route is the Key System under an earlier name, so its trains were run by "the Key System".
 - **The bus operators' credit** is kept wherever the buses show. Their terms ask for it.
 
 ## Town pages
