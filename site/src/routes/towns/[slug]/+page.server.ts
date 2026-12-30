@@ -5,6 +5,7 @@ import { photographsIn } from '#lib/photos/built.ts';
 import { pageMap } from '#lib/map/page-map.ts';
 import { stillMap } from '#lib/map/still-map.ts';
 import { pages as companies } from '#lib/companies/built.ts';
+import { curled } from '#lib/quotes.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () => pages.map((page) => ({ slug: page.slug }));
@@ -12,7 +13,7 @@ export const entries: EntryGenerator = () => pages.map((page) => ({ slug: page.s
 export const load: PageServerLoad = ({ params }) => {
     const page = pages.find((candidate) => candidate.slug === params.slug);
     if (page === undefined) error(404, 'There is no town page at this address.');
-    return {
+    return curled({
         page,
         map: stillMap(`towns/${page.slug}`, pageMap(page.frame), {
             lit: page.lit,
@@ -25,5 +26,5 @@ export const load: PageServerLoad = ({ params }) => {
         companies: companies
             .filter((company) => company.towns.some((town) => town.slug === page.slug))
             .map(({ slug, name }) => ({ slug, name })),
-    };
+    });
 };

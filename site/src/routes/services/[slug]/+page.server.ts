@@ -8,6 +8,7 @@ import { credit, pages } from '#lib/services/built.ts';
 import { pageMap } from '#lib/map/page-map.ts';
 import { stillMap } from '#lib/map/still-map.ts';
 import { routeNamed } from '#lib/words.ts';
+import { curled } from '#lib/quotes.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () => pages.map((page) => ({ slug: page.slug }));
@@ -15,7 +16,7 @@ export const entries: EntryGenerator = () => pages.map((page) => ({ slug: page.s
 export const load: PageServerLoad = ({ params }) => {
     const page = pages.find((candidate) => candidate.slug === params.slug);
     if (page === undefined) error(404, 'There is no service page at this address.');
-    return {
+    return curled({
         page,
         /** The map, with every other service that has a page a link. */
         map: stillMap(`services/${page.slug}`, pageMap(page.frame, { without: page.id }), {
@@ -32,5 +33,5 @@ export const load: PageServerLoad = ({ params }) => {
         credit,
         /** The historic photographs taken where the service ran. */
         photos: photographsOf(page.id),
-    };
+    });
 };

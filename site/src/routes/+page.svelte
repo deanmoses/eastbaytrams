@@ -21,14 +21,14 @@ reader to write in.
     title="East Bay Trams"
     tab="East Bay Trams: bring trams back to the East Bay"
     description="The East Bay is tram territory. Trams ran here for decades, and it's time to bring them back."
-    shareDescription="It's time to bring trams back to the East Bay."
+    shareDescription="It’s time to bring trams back to the East Bay."
 />
 
 <main>
     <Hero
         kicker="San Francisco"
         title="East Bay Trams"
-        motto="It's time to bring trams back to the East Bay."
+        motto="It’s time to bring trams back to the East Bay."
         picture={tramOnStreet}
         alt="A small green and cream tram signed Fourth Street on a street of shops, with people walking, a cyclist in a bike lane and golden hills behind."
     />

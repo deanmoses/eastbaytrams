@@ -21,6 +21,7 @@ The site is a SvelteKit project. Its build writes every page ahead of time to a 
 - `src/lib/services/` — joins the files a service's page is made from. "Service pages" below.
 - `src/lib/sources/` — the sources in `data/evidence/sources/`, by id, for every page that cites one.
 - `src/lib/words.ts` — how a page puts the data in words: a street's name spelled out, a date, a length.
+- `src/lib/quotes.ts` — makes the records' straight quotation marks and apostrophes curly. **A page's `+page.server.ts` hands what it returns through `curled()`,** a new page's too, or the page shows the records' words with typewriter marks. `/near` does not: its page matches street names as typed. Write the records with straight marks, and the words in a page or a component with curly ones.
 - `src/lib/head.ts` — holds a page's description to the length a search result shows, and names the site after its title.
 - `src/lib/structured-data.ts`, `src/lib/share/`, `src/lib/modified.ts`, `check-heads.ts` — a page's structured data, its share picture, the day its record last changed, and the check of every built page's head. "Search engines and shared links" below.
 - `src/lib/sections.ts` — the pages of the history half that the menu lists, with each one's name there and the title on its share picture.
