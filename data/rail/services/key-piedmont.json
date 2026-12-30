@@ -94,7 +94,8 @@
                 "title": "Wikipedia, “Key System Mole”",
                 "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
             }
-        ]
+        ],
+        "caveat": "From Pleasant Valley Avenue to Oakland Avenue the line is placed between the streets the sources name, so it may be some 25 meters out."
     },
     "routings": [
         {
@@ -133,6 +134,38 @@
                             "between": ["Adeline St", "Piedmont Ave"],
                             "basis": {
                                 "claims": ["railroad-commission-volumes/40th-st", "gibbs-hill-1911/40th-st"]
+                            }
+                        },
+                        {
+                            "track": "ot-piedmont-ave",
+                            "between": ["40th St", "Pleasant Valley Ave"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/c-line-to-oakland-avenue-1924",
+                                    "key-system-map-1926/piedmont-line-to-piedmont"
+                                ],
+                                "reasoning": "From 21 November 1924."
+                            }
+                        },
+                        {
+                            "track": "ot-pleasant-valley-ave",
+                            "between": ["Piedmont Ave", "Piedmont Strip"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/c-line-to-oakland-avenue-1924",
+                                    "key-system-map-1926/piedmont-line-to-piedmont"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-piedmont-strip",
+                            "between": ["Pleasant Valley Ave", "Oakland Ave"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/c-line-to-oakland-avenue-1924",
+                                    "key-system-map-1926/piedmont-line-to-piedmont",
+                                    "wikipedia/c-line-between-york-and-ricardo"
+                                ]
                             }
                         }
                     ]

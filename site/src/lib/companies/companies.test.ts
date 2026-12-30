@@ -206,9 +206,6 @@ test('the companies come out as the records have them', () => {
     assert.equal(key.into, undefined);
     assert.ok(key.metres.tram > 0 && key.metres.train > 0);
     assert.equal(key.services.find((service) => service.id === 'key-berkeley')?.heading, 'The Berkeley line');
-    // An id keeps the code of the company a line was first filed under, so it does not say whose page a service is on:
-    // the Hopkins Street rails are first seen on the Key System's own map of 1916.
-    assert.ok(key.services.some((service) => service.id === 'ot-hopkins'));
     assert.ok(key.services.every((service) => !service.id.startsWith('ess-') && !service.id.startsWith('sp-')));
     assert.ok(key.services.every((service) => service.later === undefined));
 

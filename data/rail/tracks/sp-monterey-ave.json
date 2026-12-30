@@ -20,6 +20,18 @@
                 "claims": ["bridge-report-1927/lines-of-two-companies", "bridge-report-1927/monterey-ave-unnamed"],
                 "reasoning": "The map of May 1927 draws this line solid, which its legend gives for the Southern Pacific."
             }
+        },
+        {
+            "company": "key-system",
+            "when": {
+                "from": {
+                    "date": "1933-03"
+                }
+            },
+            "basis": {
+                "claims": ["wikipedia/originally-the-sacramento-street-line"],
+                "reasoning": "The Key System's trains ran on the track from then, after the Southern Pacific gave up its own. Whether it bought the rails or only had the use of them is not said."
+            }
         }
     ],
     "use": [
@@ -46,6 +58,26 @@
                     }
                 }
             }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/originally-the-sacramento-street-line", "wikipedia/1933-03-closed"],
+                        "reasoning": "The trains moved to the Southern Pacific's track once its own trains had stopped, which was in March 1933. The day is not known."
+                    }
+                },
+                "to": {
+                    "date": "1941-07-25",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed"],
+                        "reasoning": "The last day."
+                    }
+                }
+            },
+            "services": ["key-sacramento"]
         }
     ]
 }

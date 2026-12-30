@@ -1,0 +1,45 @@
+{
+    "id": "key-trestle-glen",
+    "name": "Trestle Glen",
+    "street": "Trestle Glen",
+    "from": "Lakeshore Ave",
+    "to": "Underhills station",
+    "basis": {
+        "claims": [
+            "east-bay-hills-project/b-line-behind-trestle-glen-road",
+            "east-bay-hills-project/underhills-station-behind-1318",
+            "bridge-report-1927/electric-railway-in-trestle-glen",
+            "key-system-map-1926/22nd-street-line-to-underhills"
+        ],
+        "reasoning": "On its own ground, behind the lots on the north side of Trestle Glen Road. The map of 1927 letters the railway there and puts its dots one street over, on Longridge Road, which is taken for a slip: the photographs show the trains on the strip."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "claims": ["east-bay-hills-project/22nd-street-line-to-underhills-1920"],
+                "reasoning": "The page tells of it as the Key System's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1920-11-08",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/22nd-street-line-to-underhills-1920"]
+                    }
+                },
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ]
+}

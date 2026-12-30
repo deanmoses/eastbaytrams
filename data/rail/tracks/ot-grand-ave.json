@@ -53,6 +53,27 @@
                     }
                 }
             }
+        },
+        {
+            "power": "electric",
+            "between": ["Broadway", "Lake Park Ave"],
+            "when": {
+                "from": {
+                    "date": "1919-07-19",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/22nd-street-line-to-wesley-1919"],
+                        "reasoning": "When the Key Route's trains began to share the track."
+                    }
+                },
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            },
+            "services": ["key-22nd"]
         }
     ]
 }

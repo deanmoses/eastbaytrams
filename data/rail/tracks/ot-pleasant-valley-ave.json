@@ -53,6 +53,27 @@
                     }
                 }
             }
+        },
+        {
+            "power": "electric",
+            "between": ["Piedmont Ave", "Moraga Ave"],
+            "when": {
+                "from": {
+                    "date": "1924-11-21",
+                    "basis": {
+                        "claims": ["wikipedia/c-line-to-oakland-avenue-1924"],
+                        "reasoning": "History of Piedmont gives the same day, and in another place 2 November 1924 for the start of the service from Piedmont Station."
+                    }
+                },
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            },
+            "services": ["key-piedmont"]
         }
     ]
 }

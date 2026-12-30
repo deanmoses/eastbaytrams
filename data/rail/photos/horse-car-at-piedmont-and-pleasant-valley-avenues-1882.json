@@ -27,6 +27,6 @@
             "power": "horse"
         }
     ],
-    "services": ["key-10", "key-27"],
+    "services": ["key-10", "key-27", "key-piedmont"],
     "companies": ["key-system"]
 }

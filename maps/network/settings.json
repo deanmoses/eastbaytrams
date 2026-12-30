@@ -60,6 +60,10 @@
         "the Alameda ferry slips": [
             -122.33175,
             37.79657
+        ],
+        "Underhills station": [
+            -122.22835,
+            37.808311
         ]
     },
     "straightened": {
@@ -1044,6 +1048,208 @@
                     ]
                 ],
                 "source": "US Geological Survey, Oakland West, 1:24,000, edition of 1949, from aerial photographs of 1946: the freight track that was left on the way, read off the map by eye, from today's street north to about 100 m short of the estuary. From there to the bridge, US Geological Survey, San Francisco, 1:62,500, edition of 1915, moved 0.0011 degrees east and 0.0018 north, as the bridge is. Good to about 20 m, and 40 m near the bridge."
+            }
+        ],
+        "Trestle Glen": [
+            {
+                "points": [
+                    [
+                        -122.243241,
+                        37.810994
+                    ],
+                    [
+                        -122.242469,
+                        37.810689
+                    ],
+                    [
+                        -122.241924,
+                        37.810402
+                    ],
+                    [
+                        -122.241155,
+                        37.809946
+                    ],
+                    [
+                        -122.24048,
+                        37.809537
+                    ],
+                    [
+                        -122.239695,
+                        37.80909
+                    ],
+                    [
+                        -122.238869,
+                        37.808663
+                    ],
+                    [
+                        -122.23821,
+                        37.808434
+                    ],
+                    [
+                        -122.237445,
+                        37.80807
+                    ],
+                    [
+                        -122.236832,
+                        37.80777
+                    ],
+                    [
+                        -122.236257,
+                        37.807619
+                    ],
+                    [
+                        -122.23555,
+                        37.80759
+                    ],
+                    [
+                        -122.23474,
+                        37.80765
+                    ],
+                    [
+                        -122.234002,
+                        37.807553
+                    ],
+                    [
+                        -122.233271,
+                        37.807452
+                    ],
+                    [
+                        -122.232353,
+                        37.807445
+                    ],
+                    [
+                        -122.231002,
+                        37.807514
+                    ],
+                    [
+                        -122.229792,
+                        37.807747
+                    ],
+                    [
+                        -122.229001,
+                        37.80805
+                    ],
+                    [
+                        -122.22835,
+                        37.808311
+                    ]
+                ],
+                "source": "City of San Francisco, Board of Engineers, map of May 1927, for the strip it letters \"ELECTRIC R.R.\"; and US Census Bureau, TIGER/Line 2024, Alameda County, for the streets on both sides of it today and the numbers of the lots it ran behind. Drawn by eye between those streets. Good to about 25 m."
+            }
+        ],
+        "Rose Street Strip": [
+            {
+                "points": [
+                    [
+                        -122.282998,
+                        37.878899
+                    ],
+                    [
+                        -122.28266,
+                        37.87919
+                    ],
+                    [
+                        -122.28232,
+                        37.87954
+                    ],
+                    [
+                        -122.28194,
+                        37.88008
+                    ],
+                    [
+                        -122.281596,
+                        37.880632
+                    ]
+                ],
+                "source": "City of San Francisco, Board of Engineers, map of May 1927, laid on today's streets by four corners, to the crossing with the California Street line. Good to about 25 m."
+            },
+            {
+                "points": [
+                    [
+                        -122.281596,
+                        37.880632
+                    ],
+                    [
+                        -122.28124,
+                        37.88108
+                    ],
+                    [
+                        -122.28108,
+                        37.88142
+                    ],
+                    [
+                        -122.28107,
+                        37.88175
+                    ],
+                    [
+                        -122.281196,
+                        37.881991
+                    ]
+                ],
+                "source": "City of San Francisco, Board of Engineers, map of May 1927, in the same way, on to Hopkins Street at McGee Avenue. Good to about 25 m."
+            }
+        ],
+        "Piedmont Strip": [
+            {
+                "points": [
+                    [
+                        -122.245808,
+                        37.828849
+                    ],
+                    [
+                        -122.24524,
+                        37.82868
+                    ],
+                    [
+                        -122.244637,
+                        37.82854
+                    ],
+                    [
+                        -122.24381,
+                        37.82826
+                    ],
+                    [
+                        -122.2433,
+                        37.82831
+                    ],
+                    [
+                        -122.2427,
+                        37.82841
+                    ],
+                    [
+                        -122.24232,
+                        37.82838
+                    ],
+                    [
+                        -122.24203,
+                        37.82817
+                    ],
+                    [
+                        -122.24178,
+                        37.8277
+                    ],
+                    [
+                        -122.24158,
+                        37.82712
+                    ],
+                    [
+                        -122.24111,
+                        37.82628
+                    ],
+                    [
+                        -122.24066,
+                        37.82545
+                    ],
+                    [
+                        -122.2402,
+                        37.82465
+                    ],
+                    [
+                        -122.239691,
+                        37.82395
+                    ]
+                ],
+                "source": "City of San Francisco, Board of Engineers, map of May 1927, for the strip it letters \"S.F. OAK. TERMINAL RY.\"; and US Census Bureau, TIGER/Line 2024, Alameda County: midway between York Drive and Ricardo Avenue, to Oakland Avenue at Latham Street. Good to about 25 m."
             }
         ]
     },

@@ -136,6 +136,19 @@
                                 "reasoning": "The street is the one that fits where the line lies."
                             }
                         }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Ashby Ave",
+                            "where": "On to the Claremont Hotel's grounds, between the tennis courts.",
+                            "basis": {
+                                "claims": [
+                                    "key-system-map-1926/claremont-line-past-domingo-avenue",
+                                    "claremont-hotel-register-form-2003/passageway-between-the-courts"
+                                ],
+                                "reasoning": "The last few hundred feet, past Domingo Avenue. No map read shows just where the track lay."
+                            }
+                        }
                     ]
                 }
             ],

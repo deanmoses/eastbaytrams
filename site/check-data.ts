@@ -249,7 +249,8 @@ for (const [id, service] of services) {
 }
 // The companies that ran a service are in the order they ran it, each passing it to the next by its `successor`,
 // and each is dated where there are two. The rails a service rode were a company's of that same line: its own, one
-// it took over, or one that took it over. So a train never rides another company's rails unseen.
+// it took over, or one that took it over. So a train never rides another company's rails unseen. Rails that passed to a
+// company that is no successor, as the Southern Pacific's did to the Key System, need only one owner of that line.
 const successorOf = (company: string): string | undefined => {
     const next = companies.get(company)?.['successor'];
     return isRecord(next) ? String(next['company']) : undefined;
@@ -286,14 +287,24 @@ for (const [id, service] of services) {
             .map((leg) => String(leg['track'])),
         ...records(isRecord(service['stub']) ? service['stub']['tracks'] : []).map((entry) => String(entry['track'])),
     ]);
+    for (const [track, record] of tracks) {
+        const named = records(record['use']).some((use) => strings(use['services']).includes(id));
+        if (named && !ridden.has(track)) {
+            problems.push(`track ${track}: a \`use\` of it names the service ${id}, which does not ride it`);
+        }
+    }
     for (const track of ridden) {
-        for (const owner of records(tracks.get(track)?.['owners']).map((entry) => String(entry['company']))) {
-            if (last !== undefined && !passedTo(owner, last) && !passedTo(last, owner)) {
-                problems.push(
-                    `service ${id}: it rides ${track}, which was ${owner}'s, and no \`successor\` joins ${owner} and ` +
-                        `${last}, which ran it. Name the company whose rails they were, or the one that ran the service`,
-                );
-            }
+        const owners = records(tracks.get(track)?.['owners']).map((entry) => String(entry['company']));
+        if (
+            last !== undefined &&
+            owners.length > 0 &&
+            owners.every((owner) => !passedTo(owner, last) && !passedTo(last, owner))
+        ) {
+            const whose = owners.join(' and ');
+            problems.push(
+                `service ${id}: it rides ${track}, which was ${whose}'s, and no \`successor\` joins ${whose} and ` +
+                    `${last}, which ran it. Name the company whose rails they were, or the one that ran the service`,
+            );
         }
     }
 }

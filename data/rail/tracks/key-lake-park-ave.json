@@ -1,0 +1,42 @@
+{
+    "id": "key-lake-park-ave",
+    "name": "Lake Park Avenue",
+    "street": "Lake Park Ave",
+    "from": "Grand Ave",
+    "to": "Lakeshore Ave",
+    "basis": {
+        "claims": [
+            "east-bay-hills-project/b-line-by-lake-park-avenue",
+            "bridge-report-1927/grand-and-lakeshore-avenues"
+        ]
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "claims": ["east-bay-hills-project/b-line-by-lake-park-avenue"],
+                "reasoning": "The caption is of the B line's track."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1919-07-19",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/22nd-street-line-to-wesley-1919"]
+                    }
+                },
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ]
+}

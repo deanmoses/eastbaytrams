@@ -1,0 +1,50 @@
+{
+    "id": "key-hopkins-st",
+    "name": "Hopkins Street",
+    "street": "Hopkins St",
+    "from": "McGee Ave",
+    "to": "Sutter St",
+    "basis": {
+        "claims": [
+            "terminal-railways-1916/hopkins-st",
+            "east-bay-hills-project/northbrae-line-the-alameda-to-sutter",
+            "east-bay-hills-project/northbrae-line-reached-hopkins-before-mcgee",
+            "bridge-report-1927/hopkins-st-from-sacramento-street",
+            "key-system-map-1926/sacramento-street-line-to-northbrae"
+        ],
+        "reasoning": "The map of 1927 ends the line at The Alameda. The map of 1926, the company's own, has it go on to Northbrae, and a photograph of 1911 shows the track to Sutter Street."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "claims": ["bridge-report-1927/hopkins-st-from-sacramento-street"],
+                "reasoning": "The map gives the line to the Key System."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1911-11-15",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-11-15-sacramento-street",
+                            "east-bay-hills-project/1911-11-11-opened"
+                        ],
+                        "reasoning": "The newspaper reports the line begun that morning. 11 November is from a photograph's caption, written later."
+                    }
+                },
+                "to": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/originally-the-sacramento-street-line", "wikipedia/1933-03-closed"],
+                        "reasoning": "The trains moved to the Southern Pacific's track once its own trains had stopped, which was in March 1933. The day is not known."
+                    }
+                }
+            }
+        }
+    ]
+}

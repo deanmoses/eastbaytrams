@@ -20,6 +20,18 @@
                 "claims": ["bridge-report-1927/lines-of-two-companies", "bridge-report-1927/henry-st-unnamed"],
                 "reasoning": "The map of May 1927 draws this line solid, which its legend gives for the Southern Pacific."
             }
+        },
+        {
+            "company": "key-system",
+            "when": {
+                "from": {
+                    "date": "1941-08-06"
+                }
+            },
+            "basis": {
+                "claims": ["wikipedia/f-line-to-hopkins-street-1941"],
+                "reasoning": "The Key System's trains ran on the track from then, after the Southern Pacific gave up its own. Whether it bought the rails or only had the use of them is not said."
+            }
         }
     ],
     "use": [
@@ -48,6 +60,26 @@
                     }
                 }
             }
+        },
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1941-08-06",
+                    "basis": {
+                        "claims": ["wikipedia/f-line-to-hopkins-street-1941"],
+                        "reasoning": "The first day of the Key System's F line on the track the Southern Pacific had left in July."
+                    }
+                },
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            },
+            "services": ["key-berkeley"]
         }
     ]
 }

@@ -142,7 +142,7 @@ Many questions below end at the same few sources, none of which a session can re
 
 ### Which lines on the 1916 map were trams and which trains?
 
-- **Bears on:** `ot-hopkins`, and the kind of every line read from that map alone.
+- **Bears on:** the kind of every line read from that map alone. Its track on Hopkins Street in Berkeley was the Key Route's Sacramento Street line, by the maps of 1926 and 1927 and photographs of 1911.
 - **Known:** the 1916 map draws trams and Key Route trains alike and has no legend. Neither old map tells a Southern Pacific electric line from a steam one. The second reading saw a line on Shafter Avenue it took for the Oakland, Antioch and Eastern, which is not in the data.
 - **Would settle it:** the 1911 map for lines that existed then, which colors the two apart; dates of opening for the rest.
 
@@ -220,7 +220,7 @@ Many questions below end at the same few sources, none of which a session can re
     - **When it reached 3rd Avenue and East 18th Street.** By May 1927, by the map. The Railroad Commission of 1914 has the line "as far as Mel- rose".
     - **11th or 12th Street downtown.** tundria has 11th. All else read has 12th, which is drawn.
     - **The way from East 15th Street to East 18th Street.** 1st Avenue Place was its own ground; beyond that the map of 1927 alone shows it, and it is placed by eye.
-    - **East Oakland, 1941 to 1950.** Drawn on International Boulevard to 46th Avenue. The track by Bond Street, now Bancroft Avenue, to Havenscourt Boulevard is not held. tundria has the change at Melrose on 3 April 1941, The Western Railroader on 4 April.
+    - **East Oakland, 1941 to 1950.** Drawn on International Boulevard, 46th Avenue and Bond Street, now Bancroft Avenue, to Havenscourt Boulevard. The weeks to 105th Avenue are not held. tundria has the change at Melrose on 3 April 1941, The Western Railroader on 4 April.
     - **The cut to 12th and Oak streets in October 1950.** Planned for the 28th; Wikipedia has the 29th.
     - **The A-1's last day.** 1946, after March.
 - **Open, on the G:**

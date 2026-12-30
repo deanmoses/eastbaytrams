@@ -1,0 +1,73 @@
+{
+    "id": "key-rose-street-strip",
+    "name": "Rose Street Strip",
+    "street": "Rose Street Strip",
+    "from": "Sacramento St",
+    "to": "Hopkins St",
+    "basis": {
+        "claims": [
+            "east-bay-hills-project/two-rights-of-way-crossing",
+            "east-bay-hills-project/northbrae-line-reached-hopkins-before-mcgee",
+            "bridge-report-1927/hopkins-st-from-sacramento-street",
+            "key-system-map-1926/sacramento-street-line-to-northbrae"
+        ],
+        "reasoning": "On its own ground, in a double curve through the blocks from Sacramento Street at Rose Street to Hopkins Street at McGee Avenue."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "claims": ["east-bay-hills-project/northbrae-line-reached-hopkins-before-mcgee"],
+                "reasoning": "The caption calls it the Key Northbrae line. The Key Route is the Key System under an earlier name."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "between": ["Sacramento St", "California St"],
+            "when": {
+                "from": {
+                    "date": "1911-11-15",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-11-15-sacramento-street",
+                            "east-bay-hills-project/1911-11-11-opened"
+                        ],
+                        "reasoning": "The newspaper reports the line begun that morning. 11 November is from a photograph's caption, written later."
+                    }
+                },
+                "to": {
+                    "date": "1941-07-25",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-07-25-closed"],
+                        "reasoning": "The last day."
+                    }
+                }
+            }
+        },
+        {
+            "power": "electric",
+            "between": ["California St", "Hopkins St"],
+            "when": {
+                "from": {
+                    "date": "1911-11-15",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-11-15-sacramento-street",
+                            "east-bay-hills-project/1911-11-11-opened"
+                        ],
+                        "reasoning": "The newspaper reports the line begun that morning. 11 November is from a photograph's caption, written later."
+                    }
+                },
+                "to": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/originally-the-sacramento-street-line", "wikipedia/1933-03-closed"],
+                        "reasoning": "The trains moved to the Southern Pacific's track once its own trains had stopped, which was in March 1933. The day is not known."
+                    }
+                }
+            }
+        }
+    ]
+}

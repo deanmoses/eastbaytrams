@@ -107,6 +107,15 @@
                     },
                     "when": {
                         "$ref": "common.schema.json#/$defs/when"
+                    },
+                    "services": {
+                        "description": "The services whose cars these days are, each by its id, where another company's cars or another kind of car had other days on the same rails. The page of a service named in an entry tells the days of the entries that name it and no others, and the page of any other service tells those of the entries that name none.",
+                        "type": "array",
+                        "items": {
+                            "$ref": "common.schema.json#/$defs/id"
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
                     }
                 },
                 "required": ["when"],

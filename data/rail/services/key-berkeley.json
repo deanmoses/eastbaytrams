@@ -163,6 +163,107 @@
                     "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
                 }
             }
+        },
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "key-key-route-pier",
+                            "between": ["the Key Route ferry slips", "Yerba Buena Ave"],
+                            "basis": {
+                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
+                            }
+                        },
+                        {
+                            "track": "key-yerba-buena-ave",
+                            "between": ["Key Route Pier", "Adeline St"],
+                            "basis": {
+                                "claims": [
+                                    "railroad-commission-volumes/yerba-buena-ave",
+                                    "gibbs-hill-1911/yerba-buena-ave-unnamed",
+                                    "usgs-oakland-west-1949/key-system-yards"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-adeline-st",
+                            "between": ["Yerba Buena Ave", "Shattuck Ave"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-shattuck-ave",
+                            "between": ["Adeline St", "Dwight Way"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/shattuck-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "sp-shattuck-ave",
+                            "between": ["Dwight Way", "Rose St"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/f-line-to-hopkins-street-1941",
+                                    "wikipedia/f-line-past-dwight-way"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-rose-st",
+                            "between": ["Shattuck Ave", "Henry St"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "sp-henry-st",
+                            "between": ["Rose St", "Sutter St"],
+                            "basis": {
+                                "claims": ["wikipedia/f-line-to-hopkins-street-1941"],
+                                "reasoning": "The way the Southern Pacific's trains had run."
+                            }
+                        },
+                        {
+                            "track": "sp-sutter-st",
+                            "between": ["Henry St", "Solano Ave"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/f-line-to-hopkins-street-1941",
+                                    "wikipedia/northbrae-tunnel-key-system-1942"
+                                ],
+                                "reasoning": "To Hopkins Street from 6 August 1941, and on through the Northbrae Tunnel from 6 December 1942."
+                            }
+                        },
+                        {
+                            "track": "sp-solano-ave",
+                            "between": ["Sutter St", "The Alameda"],
+                            "basis": {
+                                "claims": ["wikipedia/northbrae-tunnel-key-system-1942"]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["wikipedia/key-route-pier-last-trains"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            },
+            "when": {
+                "from": {
+                    "date": "1941-08-06",
+                    "basis": {
+                        "claims": ["wikipedia/f-line-to-hopkins-street-1941"],
+                        "reasoning": "The first day of the Key System's F line on the track the Southern Pacific had left in July."
+                    }
+                }
+            }
         }
     ]
 }

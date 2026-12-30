@@ -298,11 +298,29 @@ test('a train service comes out as the files have it', () => {
     assert.deepEqual(berkeley.towns, ['Oakland', 'Emeryville', 'Berkeley']);
     assert.deepEqual(
         berkeley.streets.map((street) => street.name),
-        ['Key Route Pier', 'Yerba Buena Avenue', 'Adeline Street', 'Shattuck Avenue', 'Kala Bagai Way'],
+        [
+            'Key Route Pier',
+            'Yerba Buena Avenue',
+            'Adeline Street',
+            'Shattuck Avenue',
+            'Kala Bagai Way',
+            // From 1941, on the track the Southern Pacific had left.
+            'Rose Street',
+            'Henry Street',
+            'Sutter Street',
+            'Solano Avenue',
+        ],
     );
     assert.deepEqual(
         berkeley.events.map((event) => event.part),
-        ['the whole line', 'Key Route Pier', 'the rest of the line'],
+        [
+            'Key Route Pier, Yerba Buena Avenue, Adeline Street, Shattuck Avenue, and Kala Bagai Way',
+            'Key Route Pier',
+            // The Southern Pacific's own days on these rails, from 1876 to 1941, are not this line's.
+            'Shattuck Avenue, from Dwight Way to Rose Street, Rose Street, Henry Street, and Sutter Street, from Henry Street to Hopkins Street',
+            'Sutter Street, from Hopkins Street to Solano Avenue and Solano Avenue, from Sutter Street to The Alameda',
+            'the rest of the line',
+        ],
     );
     // The way to the pier was open before this line, which began on one street of its own.
     const claremont = pages.find((candidate) => candidate.id === 'key-claremont');

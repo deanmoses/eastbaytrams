@@ -1,0 +1,46 @@
+{
+    "id": "key-piedmont-strip",
+    "name": "Piedmont Strip",
+    "street": "Piedmont Strip",
+    "from": "Pleasant Valley Ave",
+    "to": "Oakland Ave",
+    "basis": {
+        "claims": [
+            "wikipedia/c-line-between-york-and-ricardo",
+            "wikipedia/c-line-to-oakland-avenue-1924",
+            "bridge-report-1927/terminal-railway-strip-across-piedmont",
+            "key-system-map-1926/piedmont-line-to-piedmont"
+        ],
+        "reasoning": "On its own ground: beside Pleasant Valley and Arroyo avenues, then through the block between York Drive and Ricardo Avenue to Oakland Avenue at Latham Street."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "claims": ["bridge-report-1927/terminal-railway-strip-across-piedmont"],
+                "reasoning": "The map letters the strip as the San Francisco-Oakland Terminal Railways', which is the Key System under an earlier name."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1924-11-21",
+                    "basis": {
+                        "claims": ["wikipedia/c-line-to-oakland-avenue-1924"],
+                        "reasoning": "History of Piedmont gives the same day, and in another place 2 November 1924 for the start of the service from Piedmont Station."
+                    }
+                },
+                "to": {
+                    "date": "1958-04-20",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"],
+                        "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                    }
+                }
+            }
+        }
+    ]
+}

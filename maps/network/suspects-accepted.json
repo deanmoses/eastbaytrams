@@ -1,88 +1,76 @@
 [
-  {
-    "fault": "turn",
-    "street": "40th St",
-    "kinds": [
-      "key",
-      "tram"
-    ],
-    "at": [
-      -122.2546,
-      37.8261
-    ],
-    "reason": "The street itself steps. Its median ends about 100 m west of Piedmont Avenue, and the street from there to Piedmont Avenue lies about 35 m north-east of the divided part. The Census has no stretch of 40th Street between the two, so the build joins them by a straight link, as a street that crosses there would. The build keeps the south roadway of the divided part, which makes the step 45 m; with the north one it would be 36 m. Looked at on 27 December 2026."
-  },
-  {
-    "fault": "step",
-    "street": "Euclid Ave",
-    "kinds": [
-      "tram"
-    ],
-    "at": [
-      -122.2626,
-      37.8874
-    ],
-    "reason": "The street itself winds. Euclid Avenue swings right and then left here round a bend with a small island in it, in the Census's own line. The build draws the island's three points as one junction, which makes the bend a little sharper than the street's, by under 10 m. Looked at on 27 December 2026."
-  },
-  {
-    "fault": "step",
-    "street": "Highland Ave",
-    "kinds": [
-      "tram"
-    ],
-    "at": [
-      -122.2299,
-      37.824
-    ],
-    "reason": "The street itself winds. Highland Avenue bends left and then right here on its way round a corner, in the Census's own line of one unbroken stretch, with no junction or second roadway near. Looked at on 27 December 2026."
-  },
-  {
-    "fault": "step",
-    "street": "Shattuck Ave",
-    "kinds": [
-      "sp",
-      "tram"
-    ],
-    "at": [
-      -122.2693,
-      37.8803
-    ],
-    "reason": "The Census's own line of the roadway the build keeps steps 6 m to the side at one of its junctions here, about 190 m south of Rose Street, where the two roadways pinch together. It is too small to show on any map drawn from the file, and the build cannot tell a 6 m step at a junction from a street that is really offset there. Not the guessed link on Rose Street, which is further north and draws clean. Looked at on 27 December 2026."
-  },
-  {
-    "fault": "step",
-    "street": "20th St",
-    "kinds": [
-      "sp"
-    ],
-    "at": [
-      -122.2765,
-      37.8113
-    ],
-    "reason": "The Census's own line. Today's 20th Street stops here, east of West Street, at the freeway that was cut through after the trains had gone, and the last 50 m of its line bends about 3 m to one side and back on the way to its end. East of that the build carries the line straight over the freeway to where 20th Street starts again. The rails ran straight through; the bend is too small to show on a map drawn from the file. Looked at on 27 December 2026."
-  },
-  {
-    "fault": "turn",
-    "street": "Lakeshore Ave",
-    "kinds": [
-      "tram"
-    ],
-    "at": [
-      -122.2477,
-      37.809
-    ],
-    "reason": "A real corner drawn by a straight link. Lakeshore Avenue and Grand Avenue do not meet today, and no record names the way the cars took between them, so the build joins the two where they come nearest, across about 160 m. docs/research/open-questions.md has the question, under the corners where today's streets stand apart. Looked at on 29 December 2026."
-  },
-  {
-    "fault": "turn",
-    "street": "Ygnacio Ave",
-    "kinds": [
-      "tram"
-    ],
-    "at": [
-      -122.1986,
-      37.7735
-    ],
-    "reason": "A real corner drawn by a straight link. Ygnacio Avenue and Foothill Boulevard run side by side here and do not meet, and no record names the street the cars crossed by, so the build joins them where they come nearest, across about 90 m. docs/research/open-questions.md has the question, under the corners where today's streets stand apart. Looked at on 29 December 2026."
-  }
+    {
+        "fault": "turn",
+        "street": "40th St",
+        "kinds": [
+            "key",
+            "tram"
+        ],
+        "at": [
+            -122.2546,
+            37.8261
+        ],
+        "reason": "The street itself steps. Its median ends about 100 m west of Piedmont Avenue, and the street from there to Piedmont Avenue lies about 35 m north-east of the divided part. The Census has no stretch of 40th Street between the two, so the build joins them by a straight link, as a street that crosses there would. The build keeps the south roadway of the divided part, which makes the step 45 m; with the north one it would be 36 m. Looked at on 27 December 2026."
+    },
+    {
+        "fault": "step",
+        "street": "Euclid Ave",
+        "kinds": [
+            "tram"
+        ],
+        "at": [
+            -122.2626,
+            37.8874
+        ],
+        "reason": "The street itself winds. Euclid Avenue swings right and then left here round a bend with a small island in it, in the Census's own line. The build draws the island's three points as one junction, which makes the bend a little sharper than the street's, by under 10 m. Looked at on 27 December 2026."
+    },
+    {
+        "fault": "step",
+        "street": "Highland Ave",
+        "kinds": [
+            "tram"
+        ],
+        "at": [
+            -122.2299,
+            37.824
+        ],
+        "reason": "The street itself winds. Highland Avenue bends left and then right here on its way round a corner, in the Census's own line of one unbroken stretch, with no junction or second roadway near. Looked at on 27 December 2026."
+    },
+    {
+        "fault": "step",
+        "street": "Shattuck Ave",
+        "kinds": [
+            "sp",
+            "tram"
+        ],
+        "at": [
+            -122.2693,
+            37.8803
+        ],
+        "reason": "The Census's own line of the roadway the build keeps steps 6 m to the side at one of its junctions here, about 190 m south of Rose Street, where the two roadways pinch together. It is too small to show on any map drawn from the file, and the build cannot tell a 6 m step at a junction from a street that is really offset there. Not the guessed link on Rose Street, which is further north and draws clean. Looked at on 27 December 2026."
+    },
+    {
+        "fault": "step",
+        "street": "20th St",
+        "kinds": [
+            "sp"
+        ],
+        "at": [
+            -122.2765,
+            37.8113
+        ],
+        "reason": "The Census's own line. Today's 20th Street stops here, east of West Street, at the freeway that was cut through after the trains had gone, and the last 50 m of its line bends about 3 m to one side and back on the way to its end. East of that the build carries the line straight over the freeway to where 20th Street starts again. The rails ran straight through; the bend is too small to show on a map drawn from the file. Looked at on 27 December 2026."
+    },
+    {
+        "fault": "turn",
+        "street": "Ygnacio Ave",
+        "kinds": [
+            "tram"
+        ],
+        "at": [
+            -122.1986,
+            37.7735
+        ],
+        "reason": "A real corner drawn by a straight link. Ygnacio Avenue and Foothill Boulevard run side by side here and do not meet, and no record names the street the cars crossed by, so the build joins them where they come nearest, across about 90 m. docs/research/open-questions.md has the question, under the corners where today's streets stand apart. Looked at on 29 December 2026."
+    }
 ]

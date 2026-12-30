@@ -127,7 +127,7 @@
                 "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
             }
         ],
-        "caveat": "The track from 46th Avenue to Havenscourt is not drawn. Between East 15th Street and East 18th Street the line is placed by eye from a map of 1927. One list has the line on 11th Street in downtown Oakland; every other source read has it on 12th Street."
+        "caveat": "Between East 15th Street and East 18th Street the line is placed by eye from a map of 1927. One list has the line on 11th Street in downtown Oakland; every other source read has it on 12th Street."
     },
     "routings": [
         {
@@ -228,6 +228,21 @@
                         {
                             "track": "ot-international-blvd",
                             "between": ["1st Ave", "46th Ave"]
+                        },
+                        {
+                            "track": "key-46th-ave",
+                            "between": ["International Blvd", "Bancroft Ave"],
+                            "basis": {
+                                "claims": ["east-bay-hills-project/a-line-by-46th-avenue-to-bond-street-1941"]
+                            }
+                        },
+                        {
+                            "track": "sp-bancroft-ave",
+                            "between": ["46th Ave", "Havenscourt Blvd"],
+                            "basis": {
+                                "claims": ["western-railroader-news/1941-04-04-to-havenscourt"],
+                                "reasoning": "Bond Street is now Bancroft Avenue."
+                            }
                         }
                     ],
                     "basis": {
@@ -244,16 +259,6 @@
                                 "claims": ["western-railroader-news/1941-04-04-to-havenscourt"],
                                 "reasoning": "The branch leaves the other run here."
                             }
-                        },
-                        {
-                            "at": "46th Ave",
-                            "basis": {
-                                "claims": [
-                                    "east-bay-hills-project/a-line-by-46th-avenue-to-bond-street-1941",
-                                    "western-railroader-news/1941-04-04-to-havenscourt"
-                                ],
-                                "reasoning": "By Bond Street, now Bancroft Avenue, to Havenscourt, on the Southern Pacific's old track."
-                            }
                         }
                     ]
                 }
@@ -264,7 +269,7 @@
                         "western-railroader-news/1941-04-04-to-havenscourt",
                         "wikipedia/key-route-pier-last-trains"
                     ],
-                    "reasoning": "The track from 46th Avenue to Havenscourt Boulevard is not held, nor the days to 105th Avenue between 22 March and 4 April 1941. From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                    "reasoning": "The days are not held when trains ran on to 105th Avenue between 22 March and 4 April 1941. From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
                 }
             }
         }

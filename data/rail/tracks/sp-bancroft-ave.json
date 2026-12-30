@@ -2,7 +2,7 @@
     "id": "sp-bancroft-ave",
     "name": "Dutton Avenue line",
     "street": "Bancroft Ave",
-    "from": "Havenscourt Blvd",
+    "from": "46th Ave",
     "to": "Dutton Ave",
     "basis": {
         "claims": ["bridge-report-1927/bancroft-ave-unnamed"],
@@ -20,6 +20,18 @@
                 "claims": ["bridge-report-1927/lines-of-two-companies", "bridge-report-1927/bancroft-ave-unnamed"],
                 "reasoning": "The map of May 1927 draws this line solid, which its legend gives for the Southern Pacific."
             }
+        },
+        {
+            "company": "key-system",
+            "when": {
+                "from": {
+                    "date": "1941-04-04"
+                }
+            },
+            "basis": {
+                "claims": ["western-railroader-news/1941-04-04-to-havenscourt"],
+                "reasoning": "The Key System's trains ran on the track from then, after the Southern Pacific gave up its own. Whether it bought the rails or only had the use of them is not said."
+            }
         }
     ],
     "use": [
@@ -32,18 +44,53 @@
                     }
                 }
             }
+        },
+        {
+            "power": "electric",
+            "between": ["46th Ave", "Havenscourt Blvd"],
+            "when": {
+                "from": {
+                    "date": "1941-04-04",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-04-04-to-havenscourt"]
+                    }
+                },
+                "to": {
+                    "date": "1950-10-28",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1950-10-28-a-line-to-the-courthouse",
+                            "east-bay-hills-project/a-line-cut-back-to-oak-street-1950"
+                        ],
+                        "reasoning": "When the line was cut back to 12th and Oak streets. Planned for the 28th; Wikipedia has the 29th."
+                    }
+                }
+            },
+            "services": ["key-12th"]
         }
     ],
     "goes on": [
         {
-            "at": "Havenscourt Blvd",
+            "at": "46th Ave",
             "where": "West to Fruitvale, on the line's own right of way.",
             "basis": {
                 "claims": [
                     "wikipedia/seventh-street-line-from-seminary-avenue-to-the-pier",
                     "bridge-report-1927/line-from-seventh-street-to-the-east-edge"
                 ],
-                "reasoning": "Wikipedia has the line come from Seminary Avenue by Bond Street and a private right of way through Melrose to the main line at Fruitvale, and the map of May 1927 draws it curving north from Fruitvale before it runs straight east. No record holds the track west of Havenscourt Boulevard."
+                "reasoning": "Wikipedia has the line come from Seminary Avenue by Bond Street and a private right of way through Melrose to the main line at Fruitvale, and the map of May 1927 draws it curving north from Fruitvale before it runs straight east. No record holds the track west of 46th Avenue."
+            }
+        }
+    ],
+    "stretches": [
+        {
+            "between": ["46th Ave", "Havenscourt Blvd"],
+            "basis": {
+                "claims": [
+                    "east-bay-hills-project/a-line-by-46th-avenue-to-bond-street-1941",
+                    "wikipedia/seventh-street-line-from-seminary-avenue-to-the-pier"
+                ],
+                "reasoning": "Bond Street is now Bancroft Avenue. The A line joined the track there from 46th Avenue."
             }
         }
     ]

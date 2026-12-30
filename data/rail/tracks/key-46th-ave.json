@@ -1,0 +1,43 @@
+{
+    "id": "key-46th-ave",
+    "name": "46th Avenue connection",
+    "street": "46th Ave",
+    "from": "International Blvd",
+    "to": "Bancroft Ave",
+    "basis": {
+        "claims": ["east-bay-hills-project/a-line-by-46th-avenue-to-bond-street-1941"],
+        "reasoning": "Bond Street is now Bancroft Avenue."
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "basis": {
+                "claims": ["east-bay-hills-project/a-line-by-46th-avenue-to-bond-street-1941"],
+                "reasoning": "Built for the Key System's A line."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1941-04-04",
+                    "basis": {
+                        "claims": ["western-railroader-news/1941-04-04-to-havenscourt"]
+                    }
+                },
+                "to": {
+                    "date": "1950-10-28",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1950-10-28-a-line-to-the-courthouse",
+                            "east-bay-hills-project/a-line-cut-back-to-oak-street-1950"
+                        ],
+                        "reasoning": "When the line was cut back to 12th and Oak streets. Planned for the 28th; Wikipedia has the 29th."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -129,6 +129,16 @@ function isUse(here: NonNullable<TrackHere['use']>[number], use: Use): boolean {
 }
 
 /**
+ * The entries of a track's `use` that are of a service's own cars: those that name it, or where none does, those that
+ * name no service.
+ */
+function usesOf(service: string, track: Track): Use[] {
+    const uses = track.use ?? [];
+    const own = uses.filter((use) => use.services?.includes(service) === true);
+    return own.length > 0 ? own : uses.filter((use) => use.services === undefined);
+}
+
+/**
  * What the pages take of every service, in the order of the records. `claims` is every claim of
  * data/evidence/claims/, of which a date's source and link are read.
  */
@@ -181,11 +191,11 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                 (here.use ?? []).some((held) => isUse(held, a)) && (here.use ?? []).some((held) => isUse(held, b)),
         );
 
-    /** What ran before an opening: the power of the latest earlier opening of another power on the same rails. */
-    function before(track: Track, use: Use): Power | undefined {
+    /** What ran before an opening: the power of the latest earlier one of `uses` of another power on the same rails. */
+    function before(track: Track, uses: Use[], use: Use): Power | undefined {
         const { from } = spanOf(use.when);
         if (from === undefined || use.power === undefined) return undefined;
-        return (track.use ?? [])
+        return uses
             .flatMap((other) => {
                 const began = spanOf(other.when).from;
                 const earlier =
@@ -214,7 +224,8 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         return tracksOf(service).flatMap((id) => {
             const track = trackOf.get(id);
             if (track === undefined) return [];
-            return (track.use ?? [])
+            const uses = usesOf(service.id, track);
+            return uses
                 .filter((use) => rode(service.id, track, use))
                 .flatMap((use): Happened[] => {
                     if ('on' in use.when) return [];
@@ -230,7 +241,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                                       track: id,
                                       written: from.date,
                                       as: use.power,
-                                      from: before(track, use),
+                                      from: before(track, uses, use),
                                       part,
                                       throughout: all,
                                       claims: from.basis?.claims ?? [],

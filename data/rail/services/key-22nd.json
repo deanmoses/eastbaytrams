@@ -96,7 +96,8 @@
                 "title": "Wikipedia, “Key System Mole”",
                 "url": "https://en.wikipedia.org/wiki/Key_System_Mole"
             }
-        ]
+        ],
+        "caveat": "Behind Trestle Glen Road the line is placed from a map of 1927 and today's lots, so it may be some 25 meters out."
     },
     "routings": [
         {
@@ -148,6 +149,50 @@
                                     "gibbs-hill-1911/grand-ave",
                                     "east-bay-hills-project/b-line-left-poplar-street-at-22nd"
                                 ]
+                            }
+                        },
+                        {
+                            "track": "ot-grand-ave",
+                            "between": ["Broadway", "Lake Park Ave"],
+                            "basis": {
+                                "claims": [
+                                    "bridge-report-1927/grand-and-lakeshore-avenues",
+                                    "key-system-map-1926/22nd-street-line-to-underhills",
+                                    "east-bay-hills-project/22nd-street-line-to-wesley-1919"
+                                ],
+                                "reasoning": "From 19 July 1919."
+                            }
+                        },
+                        {
+                            "track": "key-lake-park-ave",
+                            "between": ["Grand Ave", "Lakeshore Ave"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/b-line-by-lake-park-avenue",
+                                    "bridge-report-1927/grand-and-lakeshore-avenues"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "ot-lakeshore-ave",
+                            "between": ["Lake Park Ave", "Trestle Glen"],
+                            "basis": {
+                                "claims": [
+                                    "bridge-report-1927/grand-and-lakeshore-avenues",
+                                    "east-bay-hills-project/22nd-street-line-to-wesley-1919"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-trestle-glen",
+                            "between": ["Lakeshore Ave", "Underhills station"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/22nd-street-line-to-underhills-1920",
+                                    "east-bay-hills-project/b-line-behind-trestle-glen-road",
+                                    "east-bay-hills-project/underhills-station-behind-1318"
+                                ],
+                                "reasoning": "From 8 November 1920."
                             }
                         }
                     ]
