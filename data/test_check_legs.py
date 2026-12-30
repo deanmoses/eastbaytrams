@@ -157,6 +157,31 @@ class LegsTest(unittest.TestCase):
         self.assertIn("`No St`, which does not meet", self.named(between=["No St", "2th St"])[0])
         self.assertIn("one spot", self.named(between=["2th St", "2th St"])[0])
 
+    def test_two_tracks_over_each_other(self):
+        south = track("south", "Main St", "0th St", "3th St")
+        north_ = track("north", "Main St", "2th St", "5th St")
+        self.assertOne(self.wrong([south, north_]), "111 m of `Main St` is in both")
+        # Two companies' rails side by side say so, and two tracks that meet end to end share nothing.
+        self.assertEqual(self.wrong([south | {"beside": ["north"]}, north_ | {"beside": ["south"]}]), [])
+        self.assertEqual(self.wrong([south, track("north", "Main St", "3th St", "5th St")]), [])
+
+    def test_two_last_days_on_one_stretch(self):
+        def closed(day, between=None, **more):
+            return ({"between": between} if between else {}) | {"when": {"to": {"date": day}}} | more
+
+        def main(*use):
+            return [track("main", "Main St", "0th St", "5th St", use=list(use))]
+
+        found = self.wrong(main(closed("1948"), closed("1937", ["0th St", "2th St"])))
+        self.assertOne(found, "ends the whole of it on 1948 and `0th St` to `2th St` on 1937, and 223 m is in both")
+        self.assertEqual(
+            self.wrong(main(closed("1948", ["2th St", "5th St"]), closed("1937", ["0th St", "2th St"]))), []
+        )
+        # The same day twice, the horses' last day beside the rails', and a part told only in words are all let be.
+        self.assertEqual(self.wrong(main(closed("1948"), closed("1948", ["0th St", "2th St"]))), [])
+        self.assertEqual(self.wrong(main(closed("1948"), closed("1903", power="horse"))), [])
+        self.assertEqual(self.wrong(main(closed("1948"), closed("1937", part="the south end"))), [])
+
     def test_a_fault_said_once(self):
         main = track("main", "Main St", "0th St", "5th St")
         legs = service(("main", ("0th St", "9th St")), ("main", ("9th St", "5th St")))

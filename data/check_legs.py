@@ -15,6 +15,8 @@ files have it, block by block, and finds how far along it each cross street meet
 - a `between` that lies beyond its track's ends, or whose two names are one spot;
 - a `between` of a track's `use` or `stretches` that runs against the track's `from` and `to`;
 - two of a track's `stretches` that lie over each other;
+- two tracks that lie over each other in one street and do not name each other in `beside`;
+- two of a track's `use` entries that give one stretch of it two last days;
 - a part of a track that no service's leg and no stub covers;
 - a leg that begins far from where the leg before it ends, though the two name the same corner;
 - a historic name of a street, in `rail/streets/`, in a town the street does not run in, or `between` two
@@ -37,7 +39,7 @@ import json
 import math
 import sys
 from collections import defaultdict
-from itertools import pairwise
+from itertools import combinations, pairwise
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -372,6 +374,58 @@ class Check:
             self.fault("one spot", track_id, pair[1], text)
         return found
 
+    def overlaps(self):
+        """Refuses two tracks that lie over each other in one street and do not name each other in `beside`.
+
+        One company's rails in a street are one track, so two records over one stretch are one set of rails held
+        twice, unless they are two companies' rails side by side, and then each says so.
+        """
+        lying = defaultdict(list)
+        for name, (piece, start, end) in self.placed.items():
+            track = self.tracks[name]
+            lying[track["street"], track.get("town"), piece].append((min(start, end), max(start, end), name))
+        for (street, *_), tracks in lying.items():
+            for (low, high, one), (other_low, other_high, other) in combinations(sorted(tracks), 2):
+                shared = min(high, other_high) - max(low, other_low)
+                # `site/check-data.ts` refuses a `beside` that only one of the two has.
+                beside = other in self.tracks[one].get("beside", []) or one in self.tracks[other].get("beside", [])
+                if shared > SLACK and not beside:
+                    self.say(
+                        f"tracks {one} and {other}: {shared:.0f} m of `{street}` is in both, and neither names "
+                        "the other in `beside`"
+                    )
+
+    def last_days(self, track):
+        """Refuses two of a track's `use` entries that give one stretch of it two last days.
+
+        Rails close once. A second day on the same stretch is another fact: a service's last day, which goes on the
+        service, or a part of the track, which says `between` which streets. Two kinds of `power` each have
+        their own last day, and an entry in `part` is not placed, so neither is held to this.
+        """
+        if track["id"] not in self.placed:
+            return
+        _, start, end = self.placed[track["id"]]
+        ended = []
+        for entry in track.get("use", []):
+            if "to" not in entry.get("when", {}) or "part" in entry:
+                continue
+            span, where = sorted((start, end)), "the whole of it"
+            if "between" in entry:
+                found = self.between(track["id"], entry["between"], f"track {track['id']}: a `use` entry")
+                if not found:
+                    continue
+                span = sorted((found[0][1], found[1][1]))
+                where = f"`{entry['between'][0]}` to `{entry['between'][1]}`"
+            day = entry["when"]["to"]["date"]
+            for other_span, other_day, other_where, power in ended:
+                shared = min(span[1], other_span[1]) - max(span[0], other_span[0])
+                if power == entry.get("power") and other_day != day and shared > SLACK:
+                    self.say(
+                        f"track {track['id']}: its `use` ends {other_where} on {other_day} and {where} on {day}, "
+                        f"and {shared:.0f} m is in both"
+                    )
+            ended.append((span, day, where, entry.get("power")))
+
     def names(self):
         """Holds each historic name of a street to today's streets: its towns, and the two names it lay between.
 
@@ -403,6 +457,9 @@ class Check:
         self.names()
         for track in self.tracks.values():
             self.place_track(track)
+        self.overlaps()
+        for track in self.tracks.values():
+            self.last_days(track)
         ridden = {name: [] for name in self.placed}
         for track in self.tracks.values():
             grounds = []
