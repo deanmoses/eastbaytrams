@@ -67,7 +67,7 @@ The site has two halves, each with a front door: the campaign's, `/`, and the hi
 ### A new page
 
 - **A push publishes it,** and the sitemap lists it by itself.
-- **It opens with `PageHead.svelte`,** with its own `title`, without the site's name, its `description` of 70 to 160 characters, its `kind` and, in the history half, its `trail`. The `above` of its `PageTitle.svelte` has the same steps as the `trail`, the widest first.
+- **It opens with `PageHead.svelte`,** with its own `title`, the words of its `h1` without the site's name, its `description` of 70 to 160 characters, its `kind` and, in the history half, its `trail`. The `above` of its `PageTitle.svelte` has the same steps as the `trail`, the widest first.
 - **It needs a line in `shares`** in `src/lib/share/built.ts`, or the build stops.
 - **One whose address comes from data,** in a folder named like `[slug]`, needs its addresses in `FILLED` in `src/routes/sitemap.xml/+server.ts`, or the build stops.
 - **One that should not be listed** does without `PageHead`: it writes its own `<title>` and a `noindex` tag, as the 404 page does, and goes in `UNLISTED` there.

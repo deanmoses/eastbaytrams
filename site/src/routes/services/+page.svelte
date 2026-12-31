@@ -44,7 +44,7 @@ together, with a link to the page of each that has one.
                 : [{ name: service.name, path: resolve('/services/[slug]', { slug: service.slug }) }],
         ),
     )}
-    title="The East Bay’s tram and train lines"
+    title="The tram and train lines"
     description="Every tram and train line of the East Bay’s historic network, {years[0]} to {years[1]}, on one map and listed by the company that ran it, with a page for each."
 />
 

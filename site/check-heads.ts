@@ -2,7 +2,8 @@
 // it on every build, on every page, before it takes out the development pages, so a page that fails stops the
 // build. It holds:
 //
-//   - one title, with the site's name; the page's own title, which is its og:title, no longer than OWN_TITLE
+//   - one title, with the site's name; the page's own title, which is its og:title, no longer than OWN_TITLE and
+//     the same words as its h1
 //   - one description, of 70 to 160 characters; no title and no description shared by two pages
 //   - a canonical link at the page's own address, the same as its og:url
 //   - every og: tag a preview reads, and the card type; a share picture that the build wrote, 1200 by 630 and
@@ -149,6 +150,8 @@ export async function faultsOf(folder: string): Promise<string[]> {
         if (own.length > OWN_TITLE)
             fault(`its own title is ${String(own.length)} characters, over ${String(OWN_TITLE)}`);
         if (!tab.startsWith(own)) fault(`its title does not start with its own title: ${tab}`);
+        const [heading = ''] = named(document, 'h1').map((one) => text(one).replaceAll(/\s+/gv, ' ').trim());
+        if (own !== heading) fault(`its own title, "${own}", is not its heading, "${heading}"`);
 
         const described = meta('description');
         const [description = ''] = described;

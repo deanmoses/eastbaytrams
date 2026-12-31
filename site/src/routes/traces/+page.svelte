@@ -21,7 +21,7 @@ town, each by the question its page answers.
     trail={[{ name: 'East Bay Historic Rail Network', path: resolve('/history') }]}
     kind="collection"
     items={data.traces.map((trace) => ({ name: trace.title, path: resolve('/traces/[slug]', { slug: trace.slug }) }))}
-    title="What the East Bay’s trams left behind"
+    title="Traces of the trams"
     description="What the East Bay’s trams and trains left that you can still walk to: a wide street, a tunnel, a flight of stairs, a name. {data
         .traces.length} of them, town by town."
 />

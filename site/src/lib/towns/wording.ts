@@ -19,11 +19,7 @@ export function descriptionOf(town: TownPage): string {
         town.first === undefined || town.last === undefined
             ? []
             : [`The first ran in ${town.first.date.slice(0, 4)} and the last in ${town.last.date.slice(0, 4)}.`];
-    return described([
-        `${town.metres.tram > 0 ? 'Yes. ' : ''}${answerOf(town)}`,
-        ...years,
-        'The map, every line and street, and what became of them.',
-    ]);
+    return described([answerOf(town), ...years, 'The map, every line and street, and what became of them.']);
 }
 
 /** Where a single tram line ran: its street or two by name, and nothing for more, which a sentence cannot hold. */

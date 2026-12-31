@@ -21,7 +21,6 @@ off.
     import type { TramHere } from '#lib/towns/types.ts';
     import { alongOf, descriptionOf, eraOf, scaleOf, trainsOf } from '#lib/towns/wording.ts';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
-    import { townTitle } from '#lib/head.ts';
     import { capital, counted, joiner, milesOf } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
@@ -46,7 +45,7 @@ off.
 
 <PageHead
     kind="article"
-    title={townTitle(town.name)}
+    title={town.heading}
     description={descriptionOf(town)}
     trail={[
         { name: 'East Bay Historic Rail Network', path: resolve('/history') },

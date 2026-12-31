@@ -15,6 +15,7 @@ paths:
 
 What a search engine or a link preview reads of a page. The aim is to win searches such as "were there trams in Berkeley?", to be what an AI summary cites, and for a shared link to look good. `site/check-heads.ts` holds every built page to its rules on every build, and its header lists them. `site/CLAUDE.md` says what a new page needs, under "A new page".
 
+- **A page's title is its heading,** word for word: a reader who clicks a search result or a tab lands on the same words. To win a search, word the heading for it, or answer in the description.
 - **A title is never cut in code.** The check refuses a long one: shorten the title in the record.
 - **Never write a build's date into the sitemap or a page.** A page's date is the day its record last changed, from git: a search engine trusts these dates only while they are true.
 - **Structured data names no person.** An article's author is the campaign.

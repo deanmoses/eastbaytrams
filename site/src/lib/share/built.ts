@@ -9,7 +9,6 @@ import opentype from 'opentype.js';
 import water from '#maps/data/water.json';
 import labels from '#maps/labels.json';
 import { pages as companies } from '#lib/companies/built.ts';
-import { townTitle } from '#lib/head.ts';
 import { baseFor } from '#lib/map/base.ts';
 import { network } from '#lib/map/built.ts';
 import { photograph, photographsAt, photographsBy, photographsIn, photographsOf } from '#lib/photos/built.ts';
@@ -86,7 +85,7 @@ export const shares: Share[] = [
     ...towns.map((page) =>
         share(
             `/towns/${page.slug}`,
-            townTitle(page.name),
+            page.heading,
             picked(photographsIn(page.name), townRecords.find((one) => one.name === page.name)?.page?.photo),
             page.frame === undefined ? undefined : { frame: page.frame, lit: page.lit, marks: [] },
             `, with those of ${page.name} marked`,

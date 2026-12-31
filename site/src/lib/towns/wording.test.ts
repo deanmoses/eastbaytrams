@@ -41,7 +41,7 @@ test('a place that is no city is never called a city, however many lines it had'
 
 test('a length too short for a tenth of a mile is told in feet', () => {
     const short = { ...town, metres: { tram: 65, train: 0 } };
-    assert.equal(descriptionOf(short).startsWith('Yes. Trams ran along about 200 feet of Albany'), true);
+    assert.equal(descriptionOf(short).startsWith('Trams ran along about 200 feet of Albany'), true);
 });
 
 test('a first tram known only by a day gives no count of years', () => {
@@ -60,7 +60,7 @@ test('a town with no tram line says so', () => {
     const none = { ...town, trams: [], metres: { tram: 0, train: 0 } };
     assert.equal(eraOf(none), 'No tram line is drawn inside Albany\u{2019}s limits of today.');
     assert.equal(descriptionOf(none).startsWith('No tram line'), true);
-    assert.equal(descriptionOf(town).startsWith('Yes. Trams ran along 1.0 miles'), true);
+    assert.equal(descriptionOf(town).startsWith('Trams ran along 1.0 miles'), true);
 });
 
 test('one or two streets are named, and more are not', () => {

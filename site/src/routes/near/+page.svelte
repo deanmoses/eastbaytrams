@@ -205,7 +205,7 @@ the place's streets are fetched as a file, and what is typed goes nowhere.
 <PageHead
     kind="tool"
     trail={[{ name: 'East Bay Historic Rail Network', path: resolve('/history') }]}
-    title="Were there trams on your street?"
+    title="Were there trams near you?"
     description="Give an East Bay street and a house number or a cross street, and see which historic tram and train lines ran within a ten-minute walk, on a map."
 />
 

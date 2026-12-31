@@ -14,11 +14,8 @@ export function titled(title: string): string {
     return `${title} · ${SITE_NAME}`;
 }
 
-/** The most a page's own title may run to, in characters: a question a search result shows whole on a desk. */
+/** The most a page's own title may run to, in characters: what a search result shows whole on a desk. */
 export const OWN_TITLE = 70;
-
-/** The title of a town's page: the question a search asks. */
-export const townTitle = (town: string): string => `Were there trams in ${town}?`;
 
 /**
  * A description made of whole sentences, in order, leaving out each one that would run it past what a search result
