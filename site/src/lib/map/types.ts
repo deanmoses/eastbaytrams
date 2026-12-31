@@ -264,12 +264,25 @@ export interface Street {
  * `label` where an area's name goes when its middle reads badly, and `place` says a point's name goes below it. A line drawn
  * `as` a `park` is a strip of green, where another is a bridge. A `water` is a name alone, set on water the map draws from its own files.
  */
-export type Landmark = { name: string; within: number; source: string; note?: string; lines?: string[] } & (
+export type Place = { name: string; within: number; source: string; note?: string; lines?: string[] } & (
     | { kind: 'area'; ring: Point[]; label?: Point }
     | { kind: 'line'; points: Point[]; as?: 'park' }
     | { kind: 'point'; at: Point; place?: 'below' }
     | { kind: 'water'; at: Point }
 );
+
+/**
+ * A large piece of open land: a park of the hills, or the watershed behind them. It has no name and no level, and a map
+ * of any scale fills it in the green of an area, which is what shows a reader where the hills are.
+ */
+export interface Green {
+    kind: 'green';
+    ring: Point[];
+    source: string;
+}
+
+/** One entry of maps/base/data/landmarks.json. */
+export type Landmark = Place | Green;
 
 /** Today's East Bay, drawn faintly under the historic lines so that a reader knows the place. */
 export interface Base {

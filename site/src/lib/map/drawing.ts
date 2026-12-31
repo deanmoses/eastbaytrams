@@ -10,6 +10,7 @@ import type {
     Frame,
     Kind,
     Landmark,
+    Place,
     Stretch,
     Network,
     Pixel,
@@ -173,7 +174,7 @@ export function baseIn(base: Base, frame: Frame): Base {
 }
 
 function landmarkPoints(landmark: Landmark): Point[] {
-    if (landmark.kind === 'area') return landmark.ring;
+    if (landmark.kind === 'area' || landmark.kind === 'green') return landmark.ring;
     return landmark.kind === 'line' ? landmark.points : [landmark.at];
 }
 
@@ -206,7 +207,7 @@ function halved(name: string): string[] {
 }
 
 /** A point landmark's name broken over two lines, as it is set above or below its point. */
-function broken(landmark: Landmark): string[] {
+function broken(landmark: Place): string[] {
     const [first = landmark.name, ...rest] = landmark.name.split(' ');
     return landmark.lines ?? (rest.length > 0 ? [first, rest.join(' ')] : [first]);
 }
@@ -216,6 +217,7 @@ function broken(landmark: Landmark): string[] {
  * point's name has other places to fall back on, round its dot.
  */
 function placeNames(landmark: Landmark, view: View): PlaceName[] {
+    if (landmark.kind === 'green') return [];
     const { name } = landmark;
     if (landmark.kind === 'area') {
         const pixels = landmark.ring.map((point) => view.xy(point));
@@ -439,7 +441,9 @@ export function baseDrawing(
                 .join(''),
         })),
         areas: base.landmarks
-            .flatMap((landmark) => (landmark.kind === 'area' ? [`${pathData(landmark.ring, view.xy)}Z`] : []))
+            .flatMap((landmark) =>
+                landmark.kind === 'area' || landmark.kind === 'green' ? [`${pathData(landmark.ring, view.xy)}Z`] : [],
+            )
             .join(''),
         spans: base.landmarks
             .flatMap((landmark) =>

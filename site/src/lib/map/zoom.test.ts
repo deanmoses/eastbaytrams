@@ -85,21 +85,30 @@ test("today's side streets are drawn only close in, and a street that only cross
     const far = groundIn(streets, landmarks, frameOf(whole, 1000, 700), whole.scale);
     assert.ok(far.streets.length > 0);
     assert.ok(far.streets.every((street) => street.class !== 'minor'));
-    assert.ok(far.landmarks.every((place) => !place.name.startsWith('Downtown ')));
+    assert.ok(far.landmarks.every((place) => place.kind === 'green' || !place.name.startsWith('Downtown ')));
 
     const close = groundIn(streets, landmarks, frameOf(TELEGRAPH, 1000, 700), TELEGRAPH.scale);
     assert.ok(close.streets.some((street) => street.class === 'minor'));
 
     // A landmark is drawn from its own level in, and not before.
     const names = (scale: number): string[] =>
-        groundIn(streets, landmarks, WHOLE, scale).landmarks.map((place) => place.name);
+        groundIn(streets, landmarks, WHOLE, scale).landmarks.flatMap((place) =>
+            place.kind === 'green' ? [] : [place.name],
+        );
     assert.ok(names(60).includes('Tilden Park'));
     assert.ok(!names(20).includes('Lake Merritt'));
     assert.ok(names(12).includes('Lake Merritt'));
     for (const place of landmarks) {
+        if (place.kind === 'green') continue;
         assert.ok(!names(place.within).includes(place.name), `${place.name} at its level`);
         assert.ok(names(place.within * 0.99).includes(place.name), `${place.name} inside its level`);
     }
+
+    // Open land has no level: the hills are green on a map of any scale.
+    const green = (scale: number): number =>
+        groundIn(streets, landmarks, WHOLE, scale).landmarks.filter((place) => place.kind === 'green').length;
+    assert.ok(green(200) > 0);
+    assert.equal(green(200), green(2));
 
     const straight: Street = {
         class: 'minor',

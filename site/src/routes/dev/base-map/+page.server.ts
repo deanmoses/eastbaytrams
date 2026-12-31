@@ -113,6 +113,10 @@ function drawing(title: string, frame: Frame, names: boolean) {
                 letters.push(...named(place.label ?? centre(place.ring), lines, down, 'middle', view));
                 break;
             }
+            case 'green': {
+                if (touches(place.ring, frame)) areas += `${path(place.ring, view)}Z`;
+                break;
+            }
             case 'line': {
                 const at = middle(place.points);
                 if (!at || !touches(place.points, frame)) break;
@@ -167,5 +171,6 @@ export const load: PageServerLoad = () => ({
         kind,
         lines: streets.filter((street) => street.class === kind).length,
     })),
-    landmarks: landmarks.length,
+    landmarks: landmarks.filter((place) => place.kind !== 'green').length,
+    green: landmarks.filter((place) => place.kind === 'green').length,
 });

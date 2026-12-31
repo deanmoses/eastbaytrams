@@ -20,7 +20,8 @@ under the historic lines. A development page: the build leaves it out.
         Today's East Bay as <code>maps/base/</code> builds it, for checking that data after a change to it:
         {data.counts.map((count) => `${count.lines} ${count.kind} lines`).join(', ')}
         and {data.landmarks} landmarks. Khaki is a freeway, dark a major street and pale a minor one. Green is a landmark:
-        an area, a line or a point. Teal is today's water, from <code>maps/network/</code>.
+        an area, a line or a point, or one of the {data.green} pieces of open land, which have no name. Teal is today's water,
+        from <code>maps/network/</code>.
     </p>
 
     {#each data.drawings as drawing (drawing.title)}

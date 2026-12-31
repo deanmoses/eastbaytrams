@@ -9,7 +9,8 @@ The streets are the US Census Bureau's TIGER/Line roads of Alameda and Contra Co
 the two counties whose shore the frame takes in. The Census classes freeways and state highways but
 not the other main streets, so base.json lists those by name, by hand. The landmarks are the
 Census's own landmark files, picked by name in base.json, and places worked out from its streets, paths,
-rails and water. A few parks the Census lacks come from the US Geological Survey's inventory of protected areas.
+rails and water. A few parks the Census lacks come from the US Geological Survey's inventory of protected areas,
+and so does the open land: every large piece of it, as green with no name.
 CLAUDE.md says how to choose a street or a landmark, and which oddities of the result are meant.
 
 Standard library only. Downloads are kept in .cache/, which git ignores. TIGER/Line files are a work
@@ -60,6 +61,14 @@ THIN = 10
 SHORTEST_MINOR = 300
 # A landmark worked out from two streets has to fall within this many metres of where base.json says to look.
 NEAR = 150
+# A piece of open land smaller than this many square metres, 10 hectares, is left out. The hills' parks and watershed
+# are far larger. Smaller ones are the neighborhood parks, which base.json picks by name.
+SMALLEST_OPEN = 100_000
+# Open land is thinned to this many metres, more than a street is: its edge is a hillside, which no reader checks
+# against a street, and its outlines are a large part of landmarks.json.
+THIN_OPEN = 20
+# The Survey's server gives this many areas to a query, so the open land is asked for in pages.
+PAGE = 500
 
 EARTH = 6371008.8
 MY = EARTH * math.radians(1)  # metres to a degree of latitude
@@ -120,10 +129,10 @@ def layer(kind, area, name):
         return list(zip(read_dbf(z.read(f"{stem}.dbf")), read_shp(z.read(f"{stem}.shp"))))
 
 
-def protected(names):
-    """The protected areas in the frame that the Survey files under each of some names: (manager, outer ring)."""
+def survey(where, **more):
+    """The Survey's protected areas in the frame that a condition picks, as GeoJSON features."""
     query = {
-        "where": "Unit_Nm IN ({})".format(",".join("'{}'".format(n.replace("'", "''")) for n in sorted(names))),
+        "where": where,
         "geometry": ",".join(str(v) for v in FRAME),
         "geometryType": "esriGeometryEnvelope",
         "inSR": "4326",
@@ -131,6 +140,7 @@ def protected(names):
         "outFields": "Unit_Nm,Loc_Mang",
         "outSR": "4326",
         "f": "geojson",
+        **more,
     }
     url = PADUS + "?" + urllib.parse.urlencode(query)
     path = CACHE / f"padus_{hashlib.sha256(url.encode()).hexdigest()[:16]}.json"
@@ -141,16 +151,41 @@ def protected(names):
         with urllib.request.urlopen(request) as response:
             path.write_bytes(response.read())
     found = json.loads(path.read_text())
-    if "features" not in found or found.get("exceededTransferLimit"):
+    # A page that is full says more follow, which is no fault.
+    if "features" not in found or (found.get("exceededTransferLimit") and "resultOffset" not in more):
         path.unlink()
         raise SystemExit(f"the Survey's server did not answer in full: {str(found)[:200]}")
+    return found["features"]
+
+
+def outlines(feature):
+    """The outer ring of each piece of a protected area. A hole, such as a house lot inside a park, is filled in."""
+    shape = feature["geometry"]
+    polygons = shape["coordinates"] if shape["type"] == "MultiPolygon" else [shape["coordinates"]]
+    return [[tuple(p) for p in polygon[0]] for polygon in polygons]
+
+
+def protected(names):
+    """The protected areas in the frame that the Survey files under each of some names: (manager, outer ring)."""
     rings = defaultdict(list)
-    for feature in found["features"]:
-        shape = feature["geometry"]
-        polygons = shape["coordinates"] if shape["type"] == "MultiPolygon" else [shape["coordinates"]]
+    listed = ",".join("'{}'".format(n.replace("'", "''")) for n in sorted(names))
+    for feature in survey(f"Unit_Nm IN ({listed})"):
         who = feature["properties"]["Loc_Mang"]
-        rings[feature["properties"]["Unit_Nm"]] += [(who, [tuple(p) for p in polygon[0]]) for polygon in polygons]
+        rings[feature["properties"]["Unit_Nm"]] += [(who, ring) for ring in outlines(feature)]
     return rings
+
+
+def open_land():
+    """The outline of every large piece of protected land that the frame shows any of, the largest first."""
+    rings, at = [], 0
+    while True:
+        page = survey("1=1", orderByFields="OBJECTID", resultOffset=at, resultRecordCount=PAGE)
+        rings += [ring for feature in page for ring in outlines(feature)]
+        if len(page) < PAGE:
+            break
+        at += PAGE
+    large = [ring for ring in rings if touches(ring, FRAME) and area(ring) >= SMALLEST_OPEN]
+    return sorted(large, key=lambda ring: (-area(ring), ring))
 
 
 # ---------------------------------------------------------------- geometry
@@ -255,6 +290,13 @@ def node(p):
 def area(ring):
     pts = [metres(p) for p in ring]
     return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))) / 2
+
+
+def wound(ring):
+    """A ring turned to run counter-clockwise. A map fills all its areas as one shape, and where two that run opposite
+    ways overlap, as a park drawn by name and as open land, the fill would leave a hole."""
+    signed = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))
+    return ring if signed >= 0 else ring[::-1]
 
 
 def holds(ring, p):
@@ -443,7 +485,7 @@ def landmarks(roads, paths, spec):
                 rings = [r for r in rings if holds(r, want["near"])]
             if len(rings) != 1:
                 raise SystemExit(f"{want['name']}: {len(rings)} areas of that name hold the place given")
-            made["ring"] = rounded(thin(rings[0]))
+            made["ring"] = rounded(thin(wound(rings[0])))
             made["source"] = "usgs-padus" if "padus" in want else "census-arealm"
         elif want["kind"] == "water":
             # A name only, set on the water the maps draw from their own files: the middle of the Census's outline.
@@ -504,6 +546,9 @@ def landmarks(roads, paths, spec):
         if "note" in want:
             made["note"] = want["note"]
         out.append(made)
+    # The open land has no name and no level: it is the green that shows where the hills are, on a map of any scale.
+    for ring in open_land():
+        out.append({"kind": "green", "source": "usgs-padus", "ring": rounded(thin(wound(ring), THIN_OPEN))})
     return out
 
 
@@ -543,7 +588,10 @@ def main():
     marks = landmarks(roads, paths, spec)
     (DATA / "streets.json").write_text(lines_of_json(found))
     (DATA / "landmarks.json").write_text(lines_of_json(marks))
-    print(f"{len(found)} lines, {len(marks)} landmarks, {short} minor streets under {SHORTEST_MINOR} m left out")
+    green = [m for m in marks if m["kind"] == "green"]
+    named = len(marks) - len(green)
+    print(f"{len(found)} lines, {named} landmarks, {short} minor streets under {SHORTEST_MINOR} m left out")
+    print(f"{len(green)} pieces of open land, {len(lines_of_json(green)) / 1000:.0f} kB of landmarks.json")
     report(found)
 
 

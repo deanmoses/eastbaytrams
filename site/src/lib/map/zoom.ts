@@ -14,6 +14,7 @@ import type {
     Network,
     Pin,
     Pixel,
+    Place,
     Point,
     Selection,
     Street,
@@ -115,12 +116,13 @@ export function weightAt(scale: number): number {
 }
 
 function landmarkPoints(landmark: Landmark): Point[] {
-    if (landmark.kind === 'area') return landmark.ring;
+    if (landmark.kind === 'area' || landmark.kind === 'green') return landmark.ring;
     return landmark.kind === 'line' ? landmark.points : [landmark.at];
 }
 
 /**
- * Today's streets and landmarks that a frame shows at a scale: a landmark from its own level in. A street keeps its
+ * Today's streets and landmarks that a frame shows at a scale: a landmark from its own level in, and open land at
+ * any. A street keeps its
  * name, for the lettering.
  */
 export function groundIn(
@@ -136,7 +138,7 @@ export function groundIn(
             const points = landmarkPoints(place);
             // A point is a line of no length.
             const inside = crosses(points.length > 1 ? points : [...points, ...points], frame);
-            return inside && scale < place.within;
+            return inside && (place.kind === 'green' || scale < place.within);
         }),
     };
 }
@@ -298,7 +300,7 @@ function linesCalled(stretch: Stretch, kinds: Kind[], called: Record<string, Cal
 }
 
 /** About where the map component sets the name of a landmark that is an area or a line. */
-function nameSpot(place: Exclude<Landmark, { kind: 'point' }>, view: View): Pixel {
+function nameSpot(place: Exclude<Place, { kind: 'point' }>, view: View): Pixel {
     if (place.kind === 'water') return view.xy(place.at);
     if (place.kind === 'line') {
         const [x, y] = view.xy(place.points[Math.floor(place.points.length / 2)] ?? [0, 0]);
@@ -423,6 +425,7 @@ export function lettering(
     // The landmarks' names take their ground only now: one gives way to a page's own street, and the map component
     // moves it or leaves it out.
     for (const place of landmarks) {
+        if (place.kind === 'green') continue;
         const lines = place.lines ?? [place.name];
         const wide = Math.max(...lines.map((line) => line.length)) * PLACE_SIZE * LETTER_WIDE;
         if (place.kind === 'point') {

@@ -44,6 +44,15 @@ The aim is that someone who zooms to their neighborhood knows it, not a full map
 - **Sibley:** its name would lie on Round Top's.
 - **The Albany Bulb:** the Survey has it only as an unnamed piece of McLaughlin Eastshore State Park.
 
+## Open land
+
+The green that shows where the hills are. The build takes every piece of the Survey's inventory of 10 hectares or more, and writes it to `landmarks.json` as a `green`: an outline with no name and no level, which a map of any scale fills.
+
+- **Nothing in `base.json` lists it.** To name a park of the hills, add it as a landmark: its green is drawn already.
+- **The watershed is in it,** though no one may walk there: the water district's land is most of the green behind Berkeley and Oakland.
+- **A reservoir shows as green,** since the outline of the land round it takes it in, and the maps' water has only the bay and a few lakes.
+- **It is over half of `landmarks.json`,** which `/near` sends to the browser whole. A smaller least size adds the neighborhood parks, and about a third to the file at 2 hectares.
+
 ## Sources
 
 Every source must be one the repo can release as CC0. `sources.json` has those used. Looked at and not used:
