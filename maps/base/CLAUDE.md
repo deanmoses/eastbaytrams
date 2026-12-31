@@ -29,6 +29,7 @@ The aim is that someone who zooms to their neighborhood knows it, not a full map
 - **`named` is a closer level for an area's name alone,** where its outline should show farther out than its name: Treasure Island, the airport and the university have their shape on the map of the whole network and their name one step in.
 - **`name` is what the campaign calls it,** not the source's name, which goes in `census` or `padus`. Leave out accents: Northbrae has none.
 - **`as` is `built` for an area that is no park:** a campus, the airport, Treasure Island. A map fills it in pale khaki, not green, and green lies over it where its land is park or wild. A cemetery is green.
+- **`ring` is an outline set by hand,** for ground no source has the outline of: the racetrack, Alameda Point, the port. Write it as a rough box whose edge on the land follows a street or a freeway of the Census's, and let it run out into the bay: a map draws the water over it. Two that face each other across water must overlap, or bare paper shows between them where one reaches the other's shore. Never trace one from another map.
 - **Try the Census first,** with `census`. Where it lacks a park or draws it badly, use the Geological Survey's inventory, with `padus`.
 - **Say which piece is meant,** since one name can be several parks, or one park in several pieces. `near` is a point inside the piece. For a city's park, `by` is its manager as the Survey writes it, and takes that manager's largest piece.
 - **Where the name reads badly,** `label` moves an area's, `place` puts a point's below it, and `lines` breaks it in two.
@@ -49,15 +50,16 @@ The aim is that someone who zooms to their neighborhood knows it, not a full map
 
 ## Open land
 
-The green that shows where the hills are. It is written to `landmarks.json` as `green`: outlines with no name and no level, which a map of any scale fills. It comes from two sources, drawn in one green:
+The green that shows where the hills are. It is written to `landmarks.json` as `green`: outlines with no name and no level, which a map of any scale fills. It comes from three sources, drawn in one green:
 
-- **Protected land:** every piece of the Survey's inventory of 10 hectares or more.
+- **Protected land:** every piece of the Survey's inventory of 10 hectares or more, and beside the bay of 2 hectares or more. The shore's parks are small and strung out, and together they are the green edge a reader knows the bay by.
+- **Golf courses:** the Census's, of 10 hectares or more.
 - **Wild land:** forest, scrub and grassland from the Survey's 30 m grid of land cover, wherever it is 10 hectares or more in one piece. It fills the slopes between the parks that no one protects.
 
 - **Nothing in `base.json` lists it.** To name a park of the hills, add it as a landmark: its green is drawn already.
 - **The watershed is in it,** though no one may walk there: the water district's land is most of the green behind Berkeley and Oakland.
-- **It is over two thirds of `landmarks.json`,** which `/near` sends to the browser whole: the protected land about 94 kB and the wild land about 44 kB. A smaller least size for protected land adds the neighborhood parks, and about 30 kB at 2 hectares.
-- **Marsh, golf courses and cemeteries are not wild land,** so the shore and the flat land stay plain unless protected. Grassland is: leaving it out bares the hills round Moraga.
+- **It is over two thirds of `landmarks.json`,** which `/near` sends to the browser whole: the protected land about 109 kB and the wild land about 44 kB. A least size of 2 hectares for all the protected land, not the shore's alone, adds the neighborhood parks, and about 15 kB more.
+- **Marsh and cemeteries are not wild land,** so the flat land stays plain unless protected. Grassland is: leaving it out bares the hills round Moraga.
 - **`WILD_SHARE` in `build.py` sets how far the green comes down into the wooded streets** at the hills' edge. At a half, the slopes round Wilder and north of Orinda are green. At four fifths they are mostly plain, and so is more of the hillside above Claremont.
 - **A piece of wild land has `holes`,** the towns it lies round, and its outline is cut straight at the frame's edge.
 - **The land cover server answers with a wider box than it is asked for.** `build.py` reads the grid's place from the file.

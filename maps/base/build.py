@@ -73,6 +73,13 @@ NEAR = 150
 # A piece of open land smaller than this many square metres, 10 hectares, is left out. The hills' parks and watershed
 # are far larger. Smaller ones are the neighborhood parks, which base.json picks by name.
 SMALLEST_OPEN = 100_000
+# Beside the bay a piece of open land is kept from 2 hectares up, and "beside" is within this many metres of its water.
+# The shore's parks are small and strung out, and together they are the green edge a reader knows the bay by.
+SMALLEST_SHORE = 20_000
+SHORE = 400
+# The Census's kinds of water that are the bay and its harbors, and of landmark that is a golf course.
+BAY = "H2051"
+GOLF = "K2561"
 # Open land is thinned to this many metres, more than a street is: its edge is a hillside, which no reader checks
 # against a street, and its outlines are a large part of landmarks.json.
 THIN_OPEN = 20
@@ -202,8 +209,45 @@ def open_land():
         if len(page) < PAGE:
             break
         at += PAGE
-    large = [ring for ring in rings if touches(ring, FRAME) and area(ring) >= SMALLEST_OPEN]
+    beside = by_the_bay()
+    large = [
+        ring
+        for ring in rings
+        if touches(ring, FRAME)
+        and (area(ring) >= SMALLEST_OPEN or (area(ring) >= SMALLEST_SHORE and any(beside(p) for p in ring)))
+    ]
     return sorted(large, key=lambda ring: (-area(ring), ring))
+
+
+def by_the_bay():
+    """A test of whether a point is beside the bay: within SHORE metres, roughly, of the edge of its water."""
+
+    def square(p):
+        x, y = metres(p)
+        return int(x // SHORE), int(y // SHORE)
+
+    shore = set()
+    for county in COUNTIES:
+        for row, parts in layer("AREAWATER", county, "areawater"):
+            if row["MTFCC"] != BAY:
+                continue
+            for part in parts:
+                for a, b in pairwise(part):
+                    steps = int(distance(a, b) // SHORE) + 1
+                    for i in range(steps + 1):
+                        shore.add(square((a[0] + (b[0] - a[0]) * i / steps, a[1] + (b[1] - a[1]) * i / steps)))
+
+    def beside(p):
+        x, y = square(p)
+        return any((x + dx, y + dy) in shore for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+
+    return beside
+
+
+def golf_courses(areas):
+    """The outline of every golf course of the Census's that is large enough for open land, the largest first."""
+    rings = [max(parts, key=area) for row, parts in areas if row["MTFCC"] == GOLF]
+    return sorted((ring for ring in rings if area(ring) >= SMALLEST_OPEN), key=lambda ring: (-area(ring), ring))
 
 
 def land_cover():
@@ -686,7 +730,12 @@ def landmarks(roads, paths, spec):
         if want["kind"] == "area":
             # A campus or a park is filed as several pieces under one name, and a name can be several parks: take the
             # piece at the place given.
-            if "by" in want:
+            if "ring" in want:
+                # A place no source has the outline of, set by hand. Only its edge on the land need be right: the map
+                # draws the water over it.
+                rings = [[tuple(p) for p in want["ring"]]]
+                rings[0].append(rings[0][0])
+            elif "by" in want:
                 # A city's park of a common name: the largest piece of those its manager has under the name.
                 rings = [ring for who, ring in parks[want["padus"]] if who == want["by"]]
                 rings = [max(rings, key=area)] if rings else []
@@ -698,7 +747,7 @@ def landmarks(roads, paths, spec):
             if len(rings) != 1:
                 raise SystemExit(f"{want['name']}: {len(rings)} areas of that name hold the place given")
             made["ring"] = rounded(thin(wound(rings[0])))
-            made["source"] = "usgs-padus" if "padus" in want else "census-arealm"
+            made["source"] = "by-hand" if "ring" in want else "usgs-padus" if "padus" in want else "census-arealm"
         elif want["kind"] == "water":
             # A name only, set on the water the maps draw from their own files: the middle of the Census's outline.
             if waters is None:
@@ -762,6 +811,8 @@ def landmarks(roads, paths, spec):
     # The open land has no name and no level: it is the green that shows where the hills are, on a map of any scale.
     for ring in open_land():
         out.append({"kind": "green", "source": "usgs-padus", "ring": rounded(thin(wound(ring), THIN_OPEN))})
+    for ring in golf_courses(areas):
+        out.append({"kind": "green", "source": "census-arealm", "ring": rounded(thin(wound(ring), THIN_OPEN))})
     # And so is the wild land that no one protects: the slopes between the parks. A park lies over it, and over a gap
     # in it.
     for piece in wild_land():
@@ -810,7 +861,11 @@ def main():
     named = len(marks) - len(green)
     print(f"{len(found)} lines, {named} landmarks, {short} minor streets under {SHORTEST_MINOR} m left out")
     whole = len(lines_of_json(marks)) / 1000
-    for source, what in (("usgs-padus", "protected land"), ("usgs-nlcd", "wild land")):
+    for source, what in (
+        ("usgs-padus", "protected land"),
+        ("census-arealm", "golf courses"),
+        ("usgs-nlcd", "wild land"),
+    ):
         some = [m for m in green if m["source"] == source]
         print(f"{len(some)} pieces of {what}, {len(lines_of_json(some)) / 1000:.0f} kB of landmarks.json's {whole:.0f}")
     report(found)

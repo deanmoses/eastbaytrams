@@ -47,5 +47,12 @@
     "shows": "What covers each 30 m of ground in 2021: forest, scrub, grassland, marsh, water or built land",
     "address": "https://www.mrlc.gov/data/nlcd-2021-land-cover-conus",
     "rights": "Public domain: a work of the US government"
+  },
+  "by-hand": {
+    "title": "Outlines set by hand in base.json",
+    "maker": "The San Francisco East Bay Trams Authors",
+    "shows": "The ground of a few places no source has the outline of, such as the port, bounded by a street or a freeway of the Census's",
+    "address": "https://github.com/deanmoses/eastbaytrams/blob/main/maps/base/base.json",
+    "rights": "CC0, as the rest of the repo's data"
   }
 }
