@@ -12,6 +12,7 @@ section with no data is left off.
     import Notes from '#lib/blocks/Notes.svelte';
     import Notice from '#lib/blocks/Notice.svelte';
     import Passages from '#lib/blocks/Passages.svelte';
+    import Story from '#lib/blocks/Story.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
@@ -256,12 +257,7 @@ section with no data is left off.
         </section>
     {/if}
 
-    {#if service.story.length > 0}
-        <section>
-            <h2>The story</h2>
-            {#each service.story as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
-        </section>
-    {/if}
+    <Story story={service.story} />
 
     {#if service.streets.length > 0}
         <section>

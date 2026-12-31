@@ -13,6 +13,7 @@ sources. Everything on it comes from data, and a section with no data is left of
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import Notes from '#lib/blocks/Notes.svelte';
     import Passages from '#lib/blocks/Passages.svelte';
+    import Story from '#lib/blocks/Story.svelte';
     import Works from '#lib/blocks/Works.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
@@ -124,12 +125,7 @@ sources. Everything on it comes from data, and a section with no data is left of
         </section>
     {/if}
 
-    {#if company.story.length > 0}
-        <section>
-            <h2>The story</h2>
-            {#each company.story as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
-        </section>
-    {/if}
+    <Story story={company.story} />
 
     {#if company.services.length > 0}
         <section>

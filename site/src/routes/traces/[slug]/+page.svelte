@@ -14,7 +14,7 @@ and a section with no data is left off.
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import Notes from '#lib/blocks/Notes.svelte';
-    import Passages from '#lib/blocks/Passages.svelte';
+    import Story from '#lib/blocks/Story.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described } from '#lib/head.ts';
     import { wordsOf } from '#lib/sources/prose.ts';
@@ -88,12 +88,7 @@ and a section with no data is left off.
         </MapFigure>
     {/if}
 
-    {#if trace.story.length > 0}
-        <section>
-            <h2>The story</h2>
-            {#each trace.story as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
-        </section>
-    {/if}
+    <Story story={trace.story} />
 
     {#if trace.parts.length > 0}
         <section>

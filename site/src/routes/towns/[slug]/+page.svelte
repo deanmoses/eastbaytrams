@@ -12,7 +12,7 @@ off.
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
     import Notes from '#lib/blocks/Notes.svelte';
-    import Passages from '#lib/blocks/Passages.svelte';
+    import Story from '#lib/blocks/Story.svelte';
     import Works from '#lib/blocks/Works.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
@@ -181,12 +181,7 @@ off.
         </section>
     {/if}
 
-    {#if town.story.length > 0}
-        <section>
-            <h2>The story</h2>
-            {#each town.story as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
-        </section>
-    {/if}
+    <Story story={town.story} />
 
     {#if town.trams.length > 0 || town.trains.length > 0}
         <section>
