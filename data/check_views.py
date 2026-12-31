@@ -50,7 +50,7 @@ OPENED = {
     "company_dates": "select unnest(page.dates, max_depth := 2) from records.companies",
     "street_names": "select unnest(formerly, max_depth := 2) from records.streets",
     "legs": "select unnest(routings[1].runs[1].legs, max_depth := 2) from records.services",
-    "passages": "select unnest(page.history[1], max_depth := 2) from records.services",
+    "passages": "select unnest(page.story[1], max_depth := 2) from records.services",
 }
 # The questions of the header that may rightly find nothing, each by a few of its words.
 NO_ANSWER = ["from photos where not has_copy"]
@@ -266,7 +266,7 @@ def rows_of_files() -> dict[str, list[tuple]]:
         (kind, name, field, [record["page"][field]] if field == "caveat" else record["page"][field])
         for kind in ("service", "town", "company", "trace")
         for name, record in records[kind].items()
-        for field in ("history", "caveat", "uncertain", "text")
+        for field in ("story", "caveat", "uncertain")
         if field in record.get("page", {})
     ]
     return {

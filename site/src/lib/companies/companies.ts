@@ -207,7 +207,7 @@ export function companyPages(
         const events = (content.dates ?? [])
             .toSorted((a, b) => byDate(a.date, b.date))
             .map((dated) => datedOf(book, dated));
-        const history = proseOf(book, content.history);
+        const story = proseOf(book, content.story);
         const uncertain = proseOf(book, content.uncertain);
         return {
             id: company.id,
@@ -219,7 +219,7 @@ export function companyPages(
             beganWith: content.began,
             ids: [...ids],
             events,
-            history,
+            story,
             uncertain,
             services: (['numbered', 'tram', 'train'] satisfies CompanyService['group'][]).flatMap((group) =>
                 shown.filter((service) => service.group === group),

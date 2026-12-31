@@ -52,7 +52,9 @@ test('every page says who says so, in words', () => {
         assert.ok(one.notes.length > 0, one.id);
         for (const note of one.notes) assert.ok(note.says.length > 0, one.id);
         // The notes its story's numbers lead to come first, in the order the story cites them.
-        const first = one.text.flat().flatMap((passage) => passage.marks.flatMap((mark) => (mark.first ? mark.n : [])));
+        const first = one.story
+            .flat()
+            .flatMap((passage) => passage.marks.flatMap((mark) => (mark.first ? mark.n : [])));
         assert.deepEqual(
             one.notes.flatMap((note) => (note.marked ? note.n : [])),
             first,

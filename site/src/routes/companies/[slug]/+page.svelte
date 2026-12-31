@@ -124,10 +124,10 @@ sources. Everything on it comes from data, and a section with no data is left of
         </section>
     {/if}
 
-    {#if company.history.length > 0}
+    {#if company.story.length > 0}
         <section>
             <h2>The story</h2>
-            {#each company.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
+            {#each company.story as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
         </section>
     {/if}
 

@@ -154,7 +154,7 @@ export interface ServicePage {
     towns: string[];
     otherNames: OtherName[];
     /** Its story, a paragraph to an entry, each as its passages. */
-    history: CitedPassage[][];
+    story: CitedPassage[][];
     type: 'tram' | 'train';
     /** Who ran it, the earliest company first: a tram that outlived the merger of 1912 has two. */
     ranBy: RanBy[];

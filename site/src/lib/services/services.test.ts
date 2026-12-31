@@ -333,7 +333,7 @@ test('a train service comes out as the files have it', () => {
     const claremont = pages.find((candidate) => candidate.id === 'key-claremont');
     assert.equal(claremont?.events.find((event) => event.date === '1906-08-01')?.part, '55th Street');
     assert.deepEqual(berkeley.otherNames, [{ name: 'F' }]);
-    assert.ok(berkeley.history.length > 0);
+    assert.ok(berkeley.story.length > 0);
     assert.notEqual(berkeley.covered, undefined);
 
     const shattuck = pages.find((candidate) => candidate.id === 'sp-shattuck');
@@ -430,7 +430,7 @@ test('a page numbers its notes in the order it cites them, and what its opening 
     for (const candidate of pages) {
         const marks = [
             ...candidate.events.flatMap((event) => event.marks),
-            ...candidate.history.flat().flatMap((passage) => passage.marks),
+            ...candidate.story.flat().flatMap((passage) => passage.marks),
             ...candidate.streets.flatMap((street) => street.marks),
             ...(candidate.caveat ?? []).flatMap((passage) => passage.marks),
         ];

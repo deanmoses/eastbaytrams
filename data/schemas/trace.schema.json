@@ -95,7 +95,7 @@
                     "type": "string",
                     "minLength": 1
                 },
-                "text": {
+                "story": {
                     "description": "The rest of the story, a paragraph to an entry. A passage's claims are among the trace's own.",
                     "type": "array",
                     "items": {

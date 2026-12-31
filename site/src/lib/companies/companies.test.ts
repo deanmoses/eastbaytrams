@@ -257,7 +257,7 @@ test('the companies come out as the records have them', () => {
     // Its dates are numbered first, then its story: the opening day is the first note, in both. The merger's
     // rival day is a note that says otherwise.
     assert.deepEqual(richmond.events[0].marks[0], { n: 1, first: true });
-    assert.deepEqual(richmond.history[0]?.[0]?.marks, [{ n: 1, first: false }]);
+    assert.deepEqual(richmond.story[0]?.[0]?.marks, [{ n: 1, first: false }]);
     assert.ok(richmond.notes.some((note) => note.otherwise));
 });
 

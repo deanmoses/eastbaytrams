@@ -52,7 +52,7 @@ and a section with no data is left off.
     kind="article"
     title={trace.title}
     description={described(
-        [trace.summary, ...trace.text.map((paragraph) => wordsOf(paragraph))].flatMap((paragraph) =>
+        [trace.summary, ...trace.story.map((paragraph) => wordsOf(paragraph))].flatMap((paragraph) =>
             paragraph.split(/(?<=\.) /v),
         ),
     )}
@@ -88,10 +88,10 @@ and a section with no data is left off.
         </MapFigure>
     {/if}
 
-    {#if trace.text.length > 0}
+    {#if trace.story.length > 0}
         <section>
             <h2>The story</h2>
-            {#each trace.text as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
+            {#each trace.story as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
         </section>
     {/if}
 

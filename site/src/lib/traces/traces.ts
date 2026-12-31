@@ -44,7 +44,7 @@ export interface TracePage {
     /** The answer, in a sentence or two. */
     summary: string;
     /** The rest of the story, a paragraph to an entry, each as its passages. */
-    text: CitedPassage[][];
+    story: CitedPassage[][];
     town: string;
     where: string | undefined;
     point: Point | undefined;
@@ -110,7 +110,7 @@ export function tracePages(
         // The story's notes are numbered as it is read. What else the trace rests on carries no number: it backs
         // the one thing the page is about.
         const book = noteBook(claimed, sources, from);
-        const text = proseOf(book, written.text);
+        const story = proseOf(book, written.story);
         book.list(trace.basis.claims ?? [], undefined, trace.basis.against);
         const point = pointOf(trace);
         const linkOf = (other: Trace): TraceLink[] =>
@@ -123,7 +123,7 @@ export function tracePages(
             name: trace.name,
             title: written.title,
             summary: written.summary,
-            text,
+            story,
             town: trace.town,
             where: trace.where,
             point,

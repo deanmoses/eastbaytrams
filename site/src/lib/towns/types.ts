@@ -72,7 +72,7 @@ export interface TownPage {
     first: DatedFact | undefined;
     last: DatedFact | undefined;
     /** Its story, a paragraph to an entry, each as its passages. */
-    history: CitedPassage[][];
+    story: CitedPassage[][];
     /** The tram services that ran here: the numbered ones first. */
     trams: TramHere[];
     trains: TrainHere[];

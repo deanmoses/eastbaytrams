@@ -383,7 +383,7 @@ export function servicePages(
                 when: inWords(entry.date, entry.when),
                 marks: book.cite(entry.claims, entry.against),
             }));
-        const history = proseOf(book, content.history);
+        const story = proseOf(book, content.story);
         const streets = streetsOf(held, rode, numberOf, names, towns, book);
         const caveat = content.caveat === undefined ? undefined : paragraphOf(book, content.caveat);
         // The opening sentence carries no numbers, so what it says is listed after the rest, by name.
@@ -408,7 +408,7 @@ export function servicePages(
                 title: content.title,
                 towns,
                 otherNames: content.otherNames,
-                history,
+                story,
                 drawn: held.drawn,
                 stub: records.services.some((one) => one.id === id && one.stub !== undefined),
                 caveat,

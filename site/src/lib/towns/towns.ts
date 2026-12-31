@@ -187,14 +187,14 @@ export function townPages(
         const book = noteBook(claimOf, sources, `data/rail/towns/${town.slug}.json`);
         const first = town.first === undefined ? undefined : datedOf(book, town.first);
         const last = town.last === undefined ? undefined : datedOf(book, town.last);
-        const history = proseOf(book, town.history);
+        const story = proseOf(book, town.story);
         return {
             name,
             slug: town.slug,
             heading: `The trams of ${name}`,
             first,
             last,
-            history,
+            story,
             trams: [...here.filter((tram) => tram.numbered), ...here.filter((tram) => !tram.numbered), ...unpaged],
             trains,
             streets: streetsOf(name, inside, names, firstOf, services),

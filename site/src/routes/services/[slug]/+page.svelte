@@ -256,10 +256,10 @@ section with no data is left off.
         </section>
     {/if}
 
-    {#if service.history.length > 0}
+    {#if service.story.length > 0}
         <section>
             <h2>The story</h2>
-            {#each service.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
+            {#each service.story as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
         </section>
     {/if}
 

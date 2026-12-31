@@ -68,7 +68,7 @@ export interface CompanyPage {
     /** Its dates, earliest first. */
     events: DatedFact[];
     /** Its story, a paragraph to an entry, each as its passages. */
-    history: CitedPassage[][];
+    story: CitedPassage[][];
     /** What is not known or not settled, an entry to a paragraph. */
     uncertain: CitedPassage[][];
     /** Its services: the numbered trams, then the other trams, then the trains. */

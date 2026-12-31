@@ -9,7 +9,7 @@ paths:
 A trace is something the trams or trains left that is still out in the world today.
 
 - **Look among the rejected traces before adding one.** To reject a trace, set its `status` and give the `rejection`: never delete it. To overturn a rejection, add the new source's claims. A candidate nobody has judged stays in `docs/research/traces.md`.
-- **A place of which nothing is left,** as Idora Park, is no trace. It goes in its town's `history`.
+- **A place of which nothing is left,** as Idora Park, is no trace. It goes in its town's `story`.
 - **A building that only stands where something of the trams was is no trace.** One that kept the name is, as Key Route Lofts, with the `kind` `name`.
 - **Each stair or path is a trace of its own,** since people are attached to the one by their house. It needs a source of its own that ties it to the trams: what is said of a town's stairs as a whole is not enough.
 - **Hearsay is welcome, and labeled** in `hearsay`. Never drop a trace for being hearsay, and never word one as settled.

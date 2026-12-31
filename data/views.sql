@@ -176,12 +176,12 @@ select service, routing, run, leg, unnest(l), r."when" from legs;
 
 create view passages as
 with fields as (
-    select 'service' as kind, id, 'history' as field, page.history as paragraphs from records.services
+    select 'service' as kind, id, 'story' as field, page.story as paragraphs from records.services
     union all select 'service', id, 'caveat', [page.caveat] from records.services where page.caveat is not null
-    union all select 'town', id, 'history', page.history from records.towns
-    union all select 'company', id, 'history', page.history from records.companies
+    union all select 'town', id, 'story', page.story from records.towns
+    union all select 'company', id, 'story', page.story from records.companies
     union all select 'company', id, 'uncertain', page.uncertain from records.companies
-    union all select 'trace', id, 'text', page.text from records.traces
+    union all select 'trace', id, 'story', page.story from records.traces
 ),
 paragraphs as (
     select kind, id as record, field, unnest(paragraphs) as p, generate_subscripts(paragraphs, 1) as paragraph
@@ -268,7 +268,7 @@ comment on column legs."when" is 'The `when` of the routing, which most routings
 comment on view passages is 'The copy of the pages, a row to a passage.';
 comment on column passages.kind is 'The kind of record whose page it is: service, town, company or trace.';
 comment on column passages.record is 'The record''s id.';
-comment on column passages.field is 'Where in the record''s `page` it is: history, caveat, uncertain or text.';
+comment on column passages.field is 'Where in the record''s `page` it is: story, caveat or uncertain.';
 comment on column passages.paragraph is 'Which paragraph of the field, counted from 1.';
 comment on column passages.passage is 'Which passage of the paragraph, counted from 1.';
 

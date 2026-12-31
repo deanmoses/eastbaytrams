@@ -109,7 +109,7 @@ test('a first and a last tram are told in words, with their source', () => {
     // Each has the number of its note, and the story's passages theirs.
     const emeryville = page('Emeryville');
     assert.deepEqual(emeryville.first?.marks, [{ n: 1, first: true }]);
-    const marked = emeryville.history.flat().flatMap((passage) => passage.marks);
+    const marked = emeryville.story.flat().flatMap((passage) => passage.marks);
     assert.ok(marked.length > 0 && marked.every((mark) => emeryville.notes[mark.n - 1]?.marked === true));
 });
 

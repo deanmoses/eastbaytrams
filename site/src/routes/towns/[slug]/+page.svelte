@@ -181,10 +181,10 @@ off.
         </section>
     {/if}
 
-    {#if town.history.length > 0}
+    {#if town.story.length > 0}
         <section>
             <h2>The story</h2>
-            {#each town.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
+            {#each town.story as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
         </section>
     {/if}
 

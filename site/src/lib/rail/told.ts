@@ -55,7 +55,7 @@ interface PageWords {
     photo?: string;
     otherNames: OtherName[];
     /** The service's story, a paragraph to an entry. */
-    history: Paragraph[];
+    story: Paragraph[];
     /** What of the service is not held or not certain, in one to three plain sentences for a visitor. */
     caveat?: Paragraph;
 }
@@ -436,7 +436,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
                                   ? []
                                   : [{ name, ...(from === undefined ? {} : { from: plain(from) }) }];
                           }),
-                          history: page.history ?? [],
+                          story: page.story ?? [],
                           ...(page.caveat === undefined ? {} : { caveat: page.caveat }),
                       },
                   }),
