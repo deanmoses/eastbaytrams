@@ -17,7 +17,8 @@
                     "railroad-commission-volumes/1923-12-27-closed",
                     "oakland-tribune/1923-12-26-southern-pacific-services-end-tonight"
                 ],
-                "reasoning": "The last part of the line to close: the services over the Harrison Street bridge. The service is taken to have ended when cars last ran on any part of it. The Commission's leave to stop on or after that day. The Oakland Tribune of 26 December 1923 has both services ending that night. The track on Webster Street stayed, and the Key System shared it from June 1926."
+                "against": ["bridge-report-1927/webster-st-to-the-foot-of-the-bridge"],
+                "reasoning": "The last part of the line to close: the services over the Harrison Street bridge. The service is taken to have ended when cars last ran on any part of it. The Commission's leave to stop on or after that day. The Oakland Tribune of 26 December 1923 has both services ending that night. The track on Webster Street stayed, and the Key System shared it from June 1926. The map of May 1927 still draws the line to the foot of the bridge among the Southern Pacific's suburban lines. It is taken to show the track that stayed, and the Commission and the newspaper are followed."
             }
         }
     },

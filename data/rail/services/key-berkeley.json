@@ -96,7 +96,11 @@
                                 ]
                             }
                         }
-                    ]
+                    ],
+                    "basis": {
+                        "claims": ["key-system-map-1926/berkeley-line-to-berkeley-station"],
+                        "reasoning": "The map of April 1926 draws the line to its Berkeley station, at University Avenue, and no further."
+                    }
                 }
             ],
             "incomplete": {

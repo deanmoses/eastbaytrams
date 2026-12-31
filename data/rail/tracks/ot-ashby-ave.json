@@ -5,8 +5,8 @@
     "from": "San Pablo Ave",
     "to": "Claremont Ave",
     "basis": {
-        "claims": ["gibbs-hill-1911/ashby-ave"],
-        "reasoning": "The 1911 map draws one red line from San Pablo Avenue to the Claremont Hotel, lettered Ashby near its west end, with a jog of about a block near College Avenue. The 1916 map shows track on it only from about Grove Street to Ellsworth Street and from College Avenue east to Claremont Avenue and Domingo Avenue; between Ellsworth Street and College Avenue, and west of Grove Street, no track could be made out on that soft scan, and Telegraph Avenue names Ashby Avenue only as a cross street. So the middle and the west end rest on the 1911 map alone. A second reading of the maps took the part east of College Avenue for Russell Street; it leaves College Avenue where Ashby Avenue does, one street after Russell."
+        "claims": ["gibbs-hill-1911/ashby-ave", "key-system-map-1926/ashby-avenue-thin-line"],
+        "reasoning": "The 1911 map draws one red line from San Pablo Avenue to the Claremont Hotel, lettered Ashby near its west end, with a jog of about a block near College Avenue. The 1916 map shows track on it only from about Grove Street to Ellsworth Street and from College Avenue east to Claremont Avenue and Domingo Avenue; between Ellsworth Street and College Avenue, and west of Grove Street, no track could be made out on that soft scan, and Telegraph Avenue names Ashby Avenue only as a cross street. The Key System's map of April 1926 draws a thin line, not lettered, from San Pablo Avenue across both train lines at their Ashby Avenue stations to the Claremont line's station at Domingo Avenue, with a step of about a block north on the way. So the middle and the west end rest on the maps of 1911 and 1926. A second reading of the maps took the part east of College Avenue for Russell Street; it leaves College Avenue where Ashby Avenue does, one street after Russell."
     },
     "owners": [
         {
@@ -31,6 +31,16 @@
                     "basis": {
                         "claims": ["oakland-tribune/1909-03-opened"],
                         "reasoning": "Between 28 February, when it was 'soon to begin operation', and 13 March 1909. Nothing was found on the part east of College Avenue."
+                    }
+                },
+                "to": {
+                    "date": "after 1926-04",
+                    "basis": {
+                        "claims": [
+                            "key-system-map-1926/ashby-avenue-thin-line",
+                            "key-system-map-1926/thin-lines-not-lettered"
+                        ],
+                        "reasoning": "The map of April 1926 still draws the line, from San Pablo Avenue to Domingo Avenue. It does not say what its thin lines are: they are taken for the tram lines, since they lie where the trams ran. The last day was not found."
                     }
                 }
             }

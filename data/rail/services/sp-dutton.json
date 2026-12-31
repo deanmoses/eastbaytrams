@@ -2,6 +2,16 @@
     "id": "sp-dutton",
     "type": "train",
     "when": {
+        "from": {
+            "date": "by 1927-05",
+            "basis": {
+                "claims": [
+                    "bridge-report-1927/lines-of-two-companies",
+                    "bridge-report-1927/line-from-seventh-street-to-the-east-edge"
+                ],
+                "reasoning": "The map of May 1927 draws the line as one of the Southern Pacific's suburban lines. When its trains began was not found."
+            }
+        },
         "to": {
             "date": "1941-03-22",
             "basis": {

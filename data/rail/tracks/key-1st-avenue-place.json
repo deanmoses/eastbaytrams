@@ -33,6 +33,13 @@
         {
             "power": "electric",
             "when": {
+                "from": {
+                    "date": "by 1926-04",
+                    "basis": {
+                        "claims": ["key-system-map-1926/12th-street-line-to-east-18th-street"],
+                        "reasoning": "The map of April 1926 ends the 12th Street line at a station lettered E. 18th St. When trains first ran there was not found."
+                    }
+                },
                 "to": {
                     "date": "1946",
                     "basis": {

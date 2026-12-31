@@ -97,8 +97,8 @@ Many questions below end at the same few sources, none of which a session can re
 ### Where did the track on Ashby Avenue jog near College Avenue, and how did it reach the Claremont Hotel?
 
 - **Bears on:** `ot-ashby`.
-- **Known:** the 1911 map shows a jog of about a block near College Avenue and a line on to the hotel. Neither is drawn. The middle of the line, Ellsworth Street to College Avenue, rests on the 1911 map alone.
-- **Looked:** the 1911 and 1916 scans.
+- **Known:** the 1911 map shows a jog of about a block near College Avenue and a line on to the hotel. Neither is drawn. The Key System's map of April 1926 draws the same: a thin line from San Pablo Avenue to the Claremont line's station at Domingo Avenue, with a step of about a block north on the way. It is too small to say which streets the step joins.
+- **Looked:** the 1911 and 1916 scans; the 1926 scan, on 31 December 2026.
 - **Would settle it:** a sharper copy of either map.
 
 ### Streets the second reading has and the data lacks
@@ -119,6 +119,18 @@ Many questions below end at the same few sources, none of which a session can re
 - **Bears on:** the claims marked `unnamed` in `data/evidence/claims/`, and the tracks whose `basis` or `stretches` are marked `inferred`.
 - **Known:** the marks were taken from what the old network data held as read or inferred, on 28 December 2026, and not from the maps. The old data disagreed with itself on 18 pieces of evidence, among them 6th Street in Richmond, Broadway north of College Avenue, College Avenue, Hearst Avenue, Oxford Street and Webster Street on the 1911 map.
 - **Would settle it:** looking at each map again for the street's name along the line.
+
+### Which tram routes ran in the 1920s, by what streets and under what numbers?
+
+- **Bears on:** every tram service. Each holds the path and the number of the list of 5 December 1932 and nothing earlier, and the services that are stubs hold no path at all.
+- **Known:** the two maps of the 1920s that were read do not answer it.
+    - **The Bridge report's map of May 1927** draws the trains of the two companies and no tram.
+    - **The Key System's map of April 1926** draws the trams as thin lines with no name, number or end marked, and no legend. `data/evidence/claims/key-system-map-1926/thin-lines-not-lettered.json` says what it draws, and `data/evidence/claims/key-system-map-1926/thin-lines-in-berkeley.json` the thin lines that could be told apart in Berkeley. They lie where the list of 1932 has routes 1, 3, 4, 5, 6, 24 and 31, and where `ot-ashby-ave` lies. So it shows rails in a street in 1926, and not which cars ran on them.
+    - **One thin line was not placed:** the one north from the Berkeley station, with a narrow loop beside it. At that size Shattuck Avenue and Oxford Street are one line, so it may be `ot-shattuck-ave-north`, or `ot-oxford-st` and the way to Spruce Street.
+    - **The numbers before 1928 were not those of 1932,** by `network-maps.md`. No source read gives a number for any route in the 1920s.
+- **Looked,** on 31 December 2026: both maps, area by area. The scan of the 1926 map is 635 pixels across, on Wikimedia Commons and on the page Commons credits, creosotejournal.com, which has the same file. A web search for a larger copy found none. In downtown Oakland and East Oakland its thin lines are too close together to tell apart, and it letters too few streets there to place one. The kept newspapers hold almost nothing of the 1920s.
+- **Blocked by:** the size of the only scan of the 1926 map, and that no map of the decade online names a route.
+- **Would settle it:** Fred Bain's guide map of the East Bay, in its editions of 1920, 1924 and 1928, held by the Oakland Public Library and by UC Berkeley and not online, which is said to show the car lines; the Berkeley Historical Society's map of Berkeley's transit lines of 1920; a larger copy of the 1926 map, which reads as a plate from a printed report of the Key System Transit Company; a company timetable or route folder of the 1920s; Sappers.
 
 ### Lines known by name and date but not by street
 
@@ -235,7 +247,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked in on 29 December 2026:** the kept texts, for both lines' names, streets and terminals; the East Bay Hills Project's pages "Interurban Routes" and "Unsustainability 1920-1933, Tracks Through the Weeds"; Wikipedia's "Key System"; tundria's list; the Bridge report's map of May 1927; the Tribune of 1905 to 1912; the Railroad Commission's volumes 27 to 31 and decision 28673; The Western Railroader of 1939 to 1956.
 - **Open, on the A:**
     - **When through trains came back to 12th Street.** They began on 11 June 1911, and the large cars were off by 26 June. In late September 1911 Oakland Traction's trains from 13th Avenue met the Key Route's at Poplar Street.
-    - **When it reached 3rd Avenue and East 18th Street.** By May 1927, by the map. The Railroad Commission of 1914 has the line "as far as Mel- rose".
+    - **When it reached 3rd Avenue and East 18th Street.** By April 1926: the Key System's map of that month ends the line at a station lettered E. 18th St. The Railroad Commission of 1914 has the line "as far as Mel- rose".
     - **11th or 12th Street downtown.** tundria has 11th. All else read has 12th, which is drawn.
     - **The way from East 15th Street to East 18th Street.** 1st Avenue Place was its own ground; beyond that the map of 1927 alone shows it, and it is placed by eye.
     - **East Oakland, 1941 to 1950.** Drawn on International Boulevard, 46th Avenue and Bond Street, now Bancroft Avenue, to Havenscourt Boulevard. The weeks to 105th Avenue are not held. tundria has the change at Melrose on 3 April 1941, The Western Railroader on 4 April.

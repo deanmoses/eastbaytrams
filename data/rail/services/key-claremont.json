@@ -101,6 +101,10 @@
                             }
                         }
                     ],
+                    "basis": {
+                        "claims": ["key-system-map-1926/claremont-line-stations"],
+                        "reasoning": "The map of April 1926 draws the line with its stations from Shattuck Avenue to Domingo Avenue. It is too small to place the line on a street."
+                    },
                     "goes on": [
                         {
                             "at": "Ashby Ave",
