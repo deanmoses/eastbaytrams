@@ -48,11 +48,18 @@ The aim is that someone who zooms to their neighborhood knows it, not a full map
 
 ## Open land
 
-The green that shows where the hills are. The build takes every piece of the Survey's inventory of 10 hectares or more, and writes it to `landmarks.json` as a `green`: an outline with no name and no level, which a map of any scale fills.
+The green that shows where the hills are. It is written to `landmarks.json` as `green`: outlines with no name and no level, which a map of any scale fills. It comes from two sources, drawn in one green:
+
+- **Protected land:** every piece of the Survey's inventory of 10 hectares or more.
+- **Wild land:** forest, scrub and grassland from the Survey's 30 m grid of land cover, wherever it is 10 hectares or more in one piece. It fills the slopes between the parks that no one protects.
 
 - **Nothing in `base.json` lists it.** To name a park of the hills, add it as a landmark: its green is drawn already.
 - **The watershed is in it,** though no one may walk there: the water district's land is most of the green behind Berkeley and Oakland.
-- **It is over half of `landmarks.json`,** which `/near` sends to the browser whole. A smaller least size adds the neighborhood parks, and about a third to the file at 2 hectares.
+- **It is over two thirds of `landmarks.json`,** which `/near` sends to the browser whole: the protected land about 94 kB and the wild land about 44 kB. A smaller least size for protected land adds the neighborhood parks, and about 30 kB at 2 hectares.
+- **Marsh, golf courses and cemeteries are not wild land,** so the shore and the flat land stay plain unless protected. Grassland is: leaving it out bares the hills round Moraga.
+- **`WILD_SHARE` in `build.py` sets how far the green comes down into the wooded streets** at the hills' edge. At a half, the slopes round Wilder and north of Orinda are green. At four fifths they are mostly plain, and so is more of the hillside above Claremont.
+- **A piece of wild land has `holes`,** the towns it lies round, and its outline is cut straight at the frame's edge.
+- **The land cover server answers with a wider box than it is asked for.** `build.py` reads the grid's place from the file.
 
 ## Sources
 

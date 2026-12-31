@@ -114,7 +114,9 @@ function drawing(title: string, frame: Frame, names: boolean) {
                 break;
             }
             case 'green': {
-                if (touches(place.ring, frame)) areas += `${path(place.ring, view)}Z`;
+                if (touches(place.ring, frame)) {
+                    areas += [place.ring, ...(place.holes ?? [])].map((ring) => `${path(ring, view)}Z`).join('');
+                }
                 break;
             }
             case 'line': {

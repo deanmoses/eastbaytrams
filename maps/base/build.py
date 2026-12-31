@@ -10,14 +10,17 @@ the two counties whose shore the frame takes in. The Census classes freeways and
 not the other main streets, so base.json lists those by name, by hand. The landmarks are the
 Census's own landmark files, picked by name in base.json, and places worked out from its streets, paths,
 rails and water. A few parks the Census lacks come from the US Geological Survey's inventory of protected areas,
-and so does the open land: every large piece of it, as green with no name.
+and so does the open land: every large piece of it, as green with no name. The wild land that no one protects is green
+too, from the Survey's grid of land cover.
 CLAUDE.md says how to choose a street or a landmark, and which oddities of the result are meant.
 
 Standard library only. Downloads are kept in .cache/, which git ignores. TIGER/Line files are a work
-of the US government and are in the public domain, and the Survey releases its inventory as public domain.
+of the US government and are in the public domain, and the Survey releases its inventory as public domain. Its land
+cover is a work of the US government too.
 """
 
 import hashlib
+import itertools
 import json
 import math
 import struct
@@ -39,6 +42,12 @@ COUNTIES = ["06001", "06013", "06075", "06081"]
 
 # The fee lands of the US Geological Survey's Protected Areas Database of the United States, version 4.1.
 PADUS = "https://edits.nationalmap.gov/arcgis/rest/services/PAD-US/PAD_US_4_1/MapServer/0/query"
+
+# The Survey's National Land Cover Database of 2021: what covers each 30 m of ground.
+NLCD = "https://www.mrlc.gov/geoserver/mrlc_download/NLCD_2021_Land_Cover_L48/wcs"
+# Its classes that are wild land: the three of forest, scrub and grassland. Marsh is left out, since it is no hill, and
+# so is its "developed, open space", which is lawns, golf courses and the gardens of large lots.
+WILD = (41, 42, 43, 52, 71)
 
 # What is written by hand: the two frames, which streets are major and which landmarks are kept.
 SPEC = json.loads((HERE / "base.json").read_text())
@@ -69,6 +78,15 @@ SMALLEST_OPEN = 100_000
 THIN_OPEN = 20
 # The Survey's server gives this many areas to a query, so the open land is asked for in pages.
 PAGE = 500
+# The land cover is blurred over about this many metres, and ground is green where at least this share of what is
+# around it is wild. That rounds the grid's edge into a hillside's, drops a lone wooded lot and fills a lone clearing.
+# A larger share keeps the green off the wooded streets at the edge of the hills, and leaves more hillside plain.
+SMOOTH = 80
+WILD_SHARE = 0.5
+# A gap in the wild land smaller than this many square metres, 5 hectares, is filled in: a few houses up a canyon.
+SMALLEST_GAP = 50_000
+# The land cover is read this far beyond the frame, in degrees, so that the blur at the frame's edge has ground to read.
+BEYOND = 0.01
 
 EARTH = 6371008.8
 MY = EARTH * math.radians(1)  # metres to a degree of latitude
@@ -186,6 +204,200 @@ def open_land():
         at += PAGE
     large = [ring for ring in rings if touches(ring, FRAME) and area(ring) >= SMALLEST_OPEN]
     return sorted(large, key=lambda ring: (-area(ring), ring))
+
+
+def land_cover():
+    """The Survey's grid of land cover over the frame: its rows from the north, each a class to a cell, with the
+    longitude and latitude of its north-west corner and the size of a cell in degrees.
+
+    The server answers with a wider box than it is asked for, so the grid's place is read from the file and never
+    taken from the request.
+    """
+    box = (FRAME[0] - BEYOND, FRAME[1] - BEYOND, FRAME[2] + BEYOND, FRAME[3] + BEYOND)
+    query = {
+        "service": "WCS",
+        "version": "1.0.0",
+        "request": "GetCoverage",
+        "coverage": "NLCD_2021_Land_Cover_L48",
+        "crs": "EPSG:4326",
+        "bbox": ",".join(str(v) for v in box),
+        # About 30 m to a cell, over the wider box the server answers with.
+        "width": 1800,
+        "height": 1650,
+        "format": "GeoTIFF",
+        "interpolation": "nearest neighbor",
+    }
+    url = NLCD + "?" + urllib.parse.urlencode(query)
+    path = CACHE / f"nlcd_{hashlib.sha256(url.encode()).hexdigest()[:16]}.tif"
+    if not path.exists():
+        CACHE.mkdir(exist_ok=True)
+        print("fetching", url)
+        request = urllib.request.Request(url, headers={"User-Agent": "base-map-build"})
+        with urllib.request.urlopen(request) as response:
+            path.write_bytes(response.read())
+    data = path.read_bytes()
+    if data[:2] not in (b"MM", b"II"):
+        path.unlink()
+        raise SystemExit(f"the Survey's server gave no land cover: {data[:200]!r}")
+    rows, west, north, dx, dy = read_tiff(data)
+    # Only the frame and the ground just beyond it.
+    c0, c1 = max(0, int((box[0] - west) / dx)), min(len(rows[0]), int((box[2] - west) / dx) + 1)
+    r0, r1 = max(0, int((box[3] - north) / dy)), min(len(rows), int((box[1] - north) / dy) + 1)
+    return [row[c0:c1] for row in rows[r0:r1]], west + c0 * dx, north + r0 * dy, dx, dy
+
+
+def read_tiff(data):
+    """The rows of a TIFF of one byte to a cell, not compressed, and where it lies: west, north, and a cell's size in
+    degrees, of which the height is negative since the rows run south."""
+    order = ">" if data[:2] == b"MM" else "<"
+    (at,) = struct.unpack(order + "I", data[4:8])
+    (count,) = struct.unpack(order + "H", data[at : at + 2])
+    sizes = {1: "B", 3: "H", 4: "I", 12: "d", 16: "Q"}
+    tags = {}
+    for i in range(count):
+        entry = data[at + 2 + 12 * i : at + 14 + 12 * i]
+        tag, kind, n = struct.unpack(order + "HHI", entry[:8])
+        if kind not in sizes:
+            continue
+        form = order + str(n) + sizes[kind]
+        if struct.calcsize(form) <= 4:
+            tags[tag] = struct.unpack(form, entry[8 : 8 + struct.calcsize(form)])
+        else:
+            (where,) = struct.unpack(order + "I", entry[8:12])
+            tags[tag] = struct.unpack(form, data[where : where + struct.calcsize(form)])
+    wide, high = tags[256][0], tags[257][0]
+    if tags[258] != (8,) or tags[259] != (1,) or 34264 not in tags:
+        raise SystemExit("the land cover is not the plain TIFF this reads: one byte to a cell, not compressed")
+    grid = [bytearray(wide) for _ in range(high)]
+    if 324 in tags:  # in tiles
+        tile_wide, tile_high = tags[322][0], tags[323][0]
+        across = -(-wide // tile_wide)
+        for i, where in enumerate(tags[324]):
+            top, left = (i // across) * tile_high, (i % across) * tile_wide
+            for r in range(min(tile_high, high - top)):
+                n = min(tile_wide, wide - left)
+                grid[top + r][left : left + n] = data[where + r * tile_wide : where + r * tile_wide + n]
+    else:  # in strips
+        per = tags[278][0]
+        for i, where in enumerate(tags[273]):
+            for r in range(min(per, high - i * per)):
+                grid[i * per + r][:] = data[where + r * wide : where + (r + 1) * wide]
+    matrix = tags[34264]
+    return grid, matrix[3], matrix[7], matrix[0], matrix[5]
+
+
+def blurred(rows, sigma):
+    """Rows of numbers blurred along each row, about as a Gaussian of that many cells would: three running means."""
+    ideal = math.sqrt(12 * sigma * sigma / 3 + 1)
+    low = int(ideal) - (int(ideal) % 2 == 0)
+    lows = round((12 * sigma * sigma - 3 * low * low - 12 * low - 9) / (-4 * low - 4))
+    for i in range(3):
+        wide = low if i < lows else low + 2
+        half, out = wide // 2, []
+        for row in rows:
+            sums = [0, *itertools.accumulate([row[0]] * half + list(row) + [row[-1]] * half)]
+            out.append([(b - a) / wide for a, b in zip(sums, sums[wide:])])
+        rows = out
+    return rows
+
+
+def pieces(cells, wide, corners):
+    """The pieces a flat grid of true and false falls into: each true cell's piece, from 1, and each piece's size in
+    cells. Cells that touch at a side are one piece, and with `corners` those that touch at a corner too."""
+    label, sizes = [0] * len(cells), [0]
+    for start, cell in enumerate(cells):
+        if not cell or label[start]:
+            continue
+        sizes.append(0)
+        label[start] = len(sizes) - 1
+        stack = [start]
+        while stack:
+            at = stack.pop()
+            sizes[-1] += 1
+            col = at % wide
+            near = [at - wide, at + wide] + ([at - 1] if col else []) + ([at + 1] if col < wide - 1 else [])
+            if corners:
+                near += [at - wide - 1, at + wide - 1] if col else []
+                near += [at - wide + 1, at + wide + 1] if col < wide - 1 else []
+            for to in near:
+                if 0 <= to < len(cells) and cells[to] and not label[to]:
+                    label[to] = len(sizes) - 1
+                    stack.append(to)
+    return label, sizes
+
+
+def wild_land():
+    """The wild land the frame shows that is 10 hectares or more in one piece, the largest first: each piece its
+    outline and the outlines of the gaps in it, which are the towns and the valleys of houses that the wild land
+    lies round. An outline runs counter-clockwise and a gap's clockwise, which is how a map knows not to fill a gap.
+    """
+    cover, west, north, dx, dy = land_cover()
+    wide, high = len(cover[0]), len(cover)
+    cell_x, cell_y = dx * MX, -dy * MY
+    wild = bytes(1 if c in WILD else 0 for c in range(256))
+    share = blurred([row.translate(wild) for row in cover], SMOOTH / cell_x)
+    # And down each column: the grid is turned on its side, blurred along its rows and turned back.
+    share = zip(*blurred(list(zip(*share)), SMOOTH / cell_y))
+    green = [v > WILD_SHARE for row in share for v in row]
+    # A piece too small goes, and then a gap too small is filled.
+    label, sizes = pieces(green, wide, corners=False)
+    green = [bool(at) and sizes[at] * cell_x * cell_y >= SMALLEST_OPEN for at in label]
+    label, sizes = pieces([not g for g in green], wide, corners=True)
+    green = [g or sizes[at] * cell_x * cell_y < SMALLEST_GAP for g, at in zip(green, label)]
+    # Only what the frame shows: a piece that runs on beyond it is cut straight at its edge.
+    for r in range(high):
+        for c in range(wide):
+            if not within((west + (c + 0.5) * dx, north + (r + 0.5) * dy), FRAME):
+                green[r * wide + c] = False
+    label, _ = pieces(green, wide, corners=False)
+
+    # Each side of a green cell that faces a cell that is not, as a step between two corners of the grid with the
+    # green on its left: from a corner, where the step goes and whose piece it is.
+    steps = defaultdict(list)
+
+    def is_green(r, c):
+        return 0 <= r < high and 0 <= c < wide and green[r * wide + c]
+
+    for r in range(high):
+        for c in range(wide):
+            if not green[r * wide + c]:
+                continue
+            piece = label[r * wide + c]
+            if not is_green(r - 1, c):
+                steps[(c + 1, r)].append(((c, r), piece))
+            if not is_green(r, c - 1):
+                steps[(c, r)].append(((c, r + 1), piece))
+            if not is_green(r + 1, c):
+                steps[(c, r + 1)].append(((c + 1, r + 1), piece))
+            if not is_green(r, c + 1):
+                steps[(c + 1, r + 1)].append(((c + 1, r), piece))
+    found = defaultdict(lambda: {"ring": None, "holes": []})
+    for start in sorted(steps):
+        while steps[start]:
+            to, piece = steps[start].pop()
+            corners, at = [start], start
+            while to != start:
+                corners.append(to)
+                ways = steps[to]
+                # Where two green cells meet at a corner only, turn left: that keeps to the cell this outline is on.
+                left = (to[0] + to[1] - at[1], to[1] - (to[0] - at[0]))
+                turn = next((i for i, (way, _) in enumerate(ways) if way == left), 0)
+                at, (to, _) = to, ways.pop(turn)
+            # The outline goes by the middle of each step, so that the grid's stairs up a slope are one straight line.
+            middles = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in pairwise([*corners, corners[0]])]
+            ring = [(west + c * dx, north + r * dy) for c, r in middles]
+            ring = rounded(thin([*ring, ring[0]], THIN_OPEN))
+            if len(ring) < 4:
+                continue
+            signed = sum(a[0] * b[1] - b[0] * a[1] for a, b in pairwise(ring))
+            if signed > 0:
+                found[piece]["ring"] = ring
+            else:
+                found[piece]["holes"].append(ring)
+    out = [piece for piece in found.values() if piece["ring"]]
+    for piece in out:
+        piece["holes"].sort(key=lambda ring: (-area(ring), ring))
+    return sorted(out, key=lambda piece: (-area(piece["ring"]), piece["ring"]))
 
 
 # ---------------------------------------------------------------- geometry
@@ -550,6 +762,11 @@ def landmarks(roads, paths, spec):
     # The open land has no name and no level: it is the green that shows where the hills are, on a map of any scale.
     for ring in open_land():
         out.append({"kind": "green", "source": "usgs-padus", "ring": rounded(thin(wound(ring), THIN_OPEN))})
+    # And so is the wild land that no one protects: the slopes between the parks. A park lies over it, and over a gap
+    # in it.
+    for piece in wild_land():
+        made = {"kind": "green", "source": "usgs-nlcd", "ring": piece["ring"]}
+        out.append({**made, "holes": piece["holes"]} if piece["holes"] else made)
     return out
 
 
@@ -592,7 +809,10 @@ def main():
     green = [m for m in marks if m["kind"] == "green"]
     named = len(marks) - len(green)
     print(f"{len(found)} lines, {named} landmarks, {short} minor streets under {SHORTEST_MINOR} m left out")
-    print(f"{len(green)} pieces of open land, {len(lines_of_json(green)) / 1000:.0f} kB of landmarks.json")
+    whole = len(lines_of_json(marks)) / 1000
+    for source, what in (("usgs-padus", "protected land"), ("usgs-nlcd", "wild land")):
+        some = [m for m in green if m["source"] == source]
+        print(f"{len(some)} pieces of {what}, {len(lines_of_json(some)) / 1000:.0f} kB of landmarks.json's {whole:.0f}")
     report(found)
 
 

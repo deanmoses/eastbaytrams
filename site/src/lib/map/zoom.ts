@@ -2,7 +2,17 @@
 // world that shows, how heavy the lines are at that scale, which of today's streets are drawn, and the lettering,
 // which is set anew at every scale: the streets' names and the lines' own. `sheetOf()` is all of a drawing that
 // depends on the scale, and a page's still drawing, made at build time by still-map.ts, is set by it too.
-import { LETTER_WIDE, PLACE_LEAD, PLACE_SIZE, chosen, crosses, isStretch, nameOf, projection } from './drawing.ts';
+import {
+    LETTER_WIDE,
+    PLACE_LEAD,
+    PLACE_SIZE,
+    chosen,
+    covers,
+    crosses,
+    isStretch,
+    nameOf,
+    projection,
+} from './drawing.ts';
 import type { View } from './drawing.ts';
 import type {
     Base,
@@ -136,10 +146,11 @@ export function groundIn(
         streets: streets.filter((street) => (close || street.class !== 'minor') && crosses(street.points, frame)),
         landmarks: landmarks
             .filter((place) => {
+                if (place.kind === 'green') return covers(place.ring, frame);
                 const points = landmarkPoints(place);
                 // A point is a line of no length.
                 const inside = crosses(points.length > 1 ? points : [...points, ...points], frame);
-                return inside && (place.kind === 'green' || scale < place.within);
+                return inside && scale < place.within;
             })
             // An area outside the level of its name is its outline alone.
             .map((place) =>

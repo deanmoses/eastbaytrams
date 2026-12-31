@@ -40,5 +40,12 @@
     "shows": "The outlines of parks and other protected land, as the park districts and cities gave them, most of California's by way of the California Protected Areas Database of 2022",
     "address": "https://doi.org/10.5066/P96WBCHS",
     "rights": "Public domain: the data release's own page says \"Rights: Public Domain\""
+  },
+  "usgs-nlcd": {
+    "title": "National Land Cover Database 2021, land cover, for the conterminous United States",
+    "maker": "US Geological Survey, Earth Resources Observation and Science Center",
+    "shows": "What covers each 30 m of ground in 2021: forest, scrub, grassland, marsh, water or built land",
+    "address": "https://www.mrlc.gov/data/nlcd-2021-land-cover-conus",
+    "rights": "Public domain: a work of the US government"
   }
 }

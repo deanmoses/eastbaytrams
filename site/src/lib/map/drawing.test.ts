@@ -226,6 +226,34 @@ test("today's streets and landmarks are cut to a frame and drawn by class", () =
     );
 });
 
+test('open land that lies all round a frame is kept, and drawn with the holes in it', () => {
+    const hills: Base['landmarks'][number] = {
+        kind: 'green',
+        source: 'made-up',
+        ring: [
+            [-122.4, 37.8],
+            [-122.1, 37.8],
+            [-122.1, 38],
+            [-122.4, 38],
+            [-122.4, 37.8],
+        ],
+        holes: [
+            [
+                [-122.27, 37.86],
+                [-122.27, 37.87],
+                [-122.26, 37.87],
+                [-122.26, 37.86],
+                [-122.27, 37.86],
+            ],
+        ],
+    };
+    const frame: Frame = [-122.3, 37.85, -122.24, 37.89];
+    const cut = baseIn({ streets: [], landmarks: [hills] }, frame);
+    assert.equal(cut.landmarks.length, 1);
+    assert.equal(baseDrawing(cut, projection(frame, 800)).areas.split('Z').length - 1, 2);
+    assert.equal(baseIn({ streets: [], landmarks: [hills] }, [-121.9, 37.6, -121.8, 37.7]).landmarks.length, 0);
+});
+
 test('a ferry is named whole on the part of the drawing a reader sees, or not at all', () => {
     const frame: Frame = [-122.4, 37.78, -122.3, 37.83];
     const bay = projection(frame, 800);

@@ -146,6 +146,29 @@ function inFrame(points: Point[], [west, south, east, north]: Frame): boolean {
     );
 }
 
+/** Whether a point is inside a ring. */
+function holds(ring: Point[], [x, y]: Point): boolean {
+    let inside = false;
+    for (const [[fromX, fromY], [toX, toY]] of stretches(ring)) {
+        if (fromY > y !== toY > y && x < fromX + ((y - fromY) * (toX - fromX)) / (toY - fromY)) inside = !inside;
+    }
+    return inside;
+}
+
+/**
+ * Whether a frame shows any of an area: its edge crosses the frame, or the frame is all inside it, as a neighborhood is
+ * inside the wild land of the hills.
+ */
+export function covers(ring: Point[], frame: Frame): boolean {
+    const [west, south, east, north] = frame;
+    return crosses(ring, frame) || holds(ring, [(west + east) / 2, (south + north) / 2]);
+}
+
+/** SVG path data for an area's outline, and for the holes in it. */
+function areaPath(area: { ring: Point[]; holes?: Point[][] }, xy: View['xy']): string {
+    return [area.ring, ...(area.holes ?? [])].map((ring) => `${pathData(ring, xy)}Z`).join('');
+}
+
 /** Whether any of a line lies inside a frame. */
 export function crosses(points: Point[], [west, south, east, north]: Frame): boolean {
     return stretches(points).some(([[x, y], [toX, toY]]) => {
@@ -172,7 +195,10 @@ export function crosses(points: Point[], [west, south, east, north]: Frame): boo
 export function baseIn(base: Base, frame: Frame): Base {
     return {
         streets: base.streets.filter((street) => inFrame(street.points, frame)),
-        landmarks: base.landmarks.filter((landmark) => inFrame(landmarkPoints(landmark), frame)),
+        landmarks: base.landmarks.filter(
+            (landmark) =>
+                inFrame(landmarkPoints(landmark), frame) || (landmark.kind === 'green' && covers(landmark.ring, frame)),
+        ),
     };
 }
 
@@ -458,7 +484,7 @@ export function baseDrawing(
         })),
         areas: base.landmarks
             .flatMap((landmark) =>
-                landmark.kind === 'area' || landmark.kind === 'green' ? [`${pathData(landmark.ring, view.xy)}Z`] : [],
+                landmark.kind === 'area' || landmark.kind === 'green' ? [areaPath(landmark, view.xy)] : [],
             )
             .join(''),
         spans: base.landmarks

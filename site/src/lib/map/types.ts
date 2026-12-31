@@ -274,12 +274,16 @@ export type Place = { name: string; within: number; source: string; note?: strin
 );
 
 /**
- * A large piece of open land: a park of the hills, or the watershed behind them. It has no name and no level, and a map
- * of any scale fills it in the green of an area, which is what shows a reader where the hills are.
+ * A large piece of open land: a park of the hills, the watershed behind them, or wild land that no one protects. It has
+ * no name and no level, and a map of any scale fills it in the green of an area, which is what shows a reader where the
+ * hills are. `holes` are the gaps in a piece of wild land, such as a town it lies round. A ring runs counter-clockwise
+ * and a hole clockwise, so a map must draw every area in one path, filled by the nonzero rule: then a hole is left
+ * plain, and a park that lies in a hole is still green.
  */
 export interface Green {
     kind: 'green';
     ring: Point[];
+    holes?: Point[][];
     source: string;
 }
 
