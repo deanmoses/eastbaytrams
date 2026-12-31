@@ -29,6 +29,7 @@ test('a page of history is an article by the campaign, under its index, about it
             license: { url: 'https://creativecommons.org/licenses/by/2.0/', credit: 'AC Transit' },
         },
         modified: '2026-12-28',
+        published: '2026-12-26',
     });
     assert.deepEqual(types(graph), [
         'WebSite',
@@ -42,7 +43,9 @@ test('a page of history is an article by the campaign, under its index, about it
     const text = JSON.stringify(graph);
     assert.ok(text.includes('"item":"https://eastbaytrams.org/traces"'));
     assert.ok(text.includes('"creditText":"AC Transit"'));
-    assert.ok(text.includes('"dateModified":"2026-12-28"'));
+    assert.ok(text.includes('"datePublished":"2026-12-26","dateModified":"2026-12-28"'));
+    // The credit names the photograph's holder, who may not have made it.
+    assert.ok(!text.includes('"creator"'));
     // It names no person, and uses no type for pages where readers send in answers.
     assert.ok(!/Person|QAPage|FAQPage/v.test(text));
 });

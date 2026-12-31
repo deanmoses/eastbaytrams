@@ -64,6 +64,8 @@ export interface Described {
     items?: Crumb[] | undefined;
     /** The day its record last changed, as `2026-12-28`. */
     modified?: string | undefined;
+    /** The day it was first published, as `2026-12-28`. */
+    published?: string | undefined;
 }
 
 const WEBSITE = `${ORIGIN}/#website`;
@@ -142,8 +144,9 @@ export function graphOf(page: Described): Graph {
                   ...(photo.license === undefined
                       ? {}
                       : {
+                            // The credit is whom the license asks to be named, often the photograph's holder and
+                            // not its maker, so it is never given as the `creator`.
                             creditText: photo.license.credit,
-                            creator: { '@type': 'Organization', name: photo.license.credit },
                             ...(photo.license.url === undefined ? {} : { license: photo.license.url }),
                         }),
               };
@@ -172,6 +175,7 @@ export function graphOf(page: Described): Graph {
         inLanguage: 'en-US',
         primaryImageOfPage: lead,
         ...(breadcrumbs === undefined ? {} : { breadcrumb: { '@id': `${url}#breadcrumbs` } }),
+        ...(page.published === undefined ? {} : { datePublished: page.published }),
         ...(page.modified === undefined ? {} : { dateModified: page.modified }),
     };
     const listed: CollectionPage | undefined =
@@ -217,6 +221,7 @@ export function graphOf(page: Described): Graph {
                   mainEntityOfPage: { '@id': url },
                   isPartOf: { '@id': WEBSITE },
                   inLanguage: 'en-US',
+                  ...(page.published === undefined ? {} : { datePublished: page.published }),
                   ...(page.modified === undefined ? {} : { dateModified: page.modified }),
                   ...(page.about === undefined ? {} : { about: aboutOf(page.about) }),
               }

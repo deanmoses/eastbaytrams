@@ -6,6 +6,8 @@ declare global {
             share?: { picture: string; alt: string } | undefined;
             /** The day the page's record last changed, as `2026-12-28`. */
             modified?: string | undefined;
+            /** The day the page was first published, as `2026-12-28`. */
+            published?: string | undefined;
         }
     }
 }

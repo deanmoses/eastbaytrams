@@ -89,6 +89,7 @@ tag itself, and src/routes/sitemap.xml/+server.ts must leave it out.
             about,
             items,
             modified: page.data.modified,
+            published: page.data.published,
         }),
     );
 </script>
@@ -112,6 +113,9 @@ tag itself, and src/routes/sitemap.xml/+server.ts must leave it out.
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={picture.alt} />
+    {#if kind === 'article' && page.data.published !== undefined}
+        <meta property="article:published_time" content={page.data.published} />
+    {/if}
     {#if kind === 'article' && page.data.modified !== undefined}
         <meta property="article:modified_time" content={page.data.modified} />
     {/if}

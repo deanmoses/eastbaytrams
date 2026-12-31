@@ -1,7 +1,9 @@
-// The day each history page's record last changed, from git: what the sitemap gives as a page's `lastmod` and the
-// page's structured data as its `dateModified`. It is the author's date of the last commit that changed the
-// record the page's words are in, in data/rail/, and never the day of the build: a search engine trusts these
-// dates only while they are true. A page with no record of its own, as an index, has none. Server only.
+// The two days of each history page, from git. The day its record last changed is what the sitemap gives as the
+// page's `lastmod` and its structured data as its `dateModified`: the author's date of the last commit that changed
+// the record the page's words are in, in data/rail/. The day the page was first published is its `datePublished`:
+// the date of the first commit in which that record held a page's words, which is not the record's first where the
+// words came later. Neither is ever the day of the build: a search engine trusts these dates only while they are
+// true. A page with no record of its own, as an index, has neither. Server only.
 import { execFileSync } from 'node:child_process';
 import { pages as companies } from '#lib/companies/built.ts';
 import { towns as townRecords } from '#lib/rail/built.ts';
@@ -31,18 +33,39 @@ function days(): Map<string, string> {
     return found;
 }
 
-const changed = days();
-const of = (kind: string, id: string): string | undefined => changed.get(`data/rail/${kind}/${id}.json`);
+/**
+ * The day of the first commit that gave each record its page, by the record's path from the repo's root. It reads
+ * the commits that added or took out the line that opens a record's `page`, as the formatter writes it.
+ */
+function firstDays(): Map<string, string> {
+    const found = new Map<string, string>();
+    let day = '';
+    // Newest first, so the last day kept for a record is its oldest.
+    for (const line of git('log', '-G^ {4}"page":', '--format=@%as', '--name-only', '--', ...FOLDERS).split('\n')) {
+        if (line.startsWith('@')) day = line.slice(1);
+        else if (line !== '') found.set(line, day);
+    }
+    return found;
+}
 
 type Dated = [page: string, day: string | undefined];
 
+/** A day of every page with a record, by the page's path, from the days of the records. */
+function byPage(recorded: Map<string, string>): Record<string, string | undefined> {
+    const of = (kind: string, id: string): string | undefined => recorded.get(`data/rail/${kind}/${id}.json`);
+    return Object.fromEntries<string | undefined>([
+        ...services.map((page): Dated => [`/services/${page.slug}`, of('services', page.id)]),
+        ...towns.map((page): Dated => [
+            `/towns/${page.slug}`,
+            of('towns', townRecords.find((one) => one.name === page.name)?.id ?? ''),
+        ]),
+        ...companies.map((page): Dated => [`/companies/${page.slug}`, of('companies', page.id)]),
+        ...traces.map((page): Dated => [`/traces/${page.slug}`, of('traces', page.id)]),
+    ]);
+}
+
 /** The day each page's record last changed, by the page's path. A record not yet committed has no day. */
-export const modified: Record<string, string | undefined> = Object.fromEntries<string | undefined>([
-    ...services.map((page): Dated => [`/services/${page.slug}`, of('services', page.id)]),
-    ...towns.map((page): Dated => [
-        `/towns/${page.slug}`,
-        of('towns', townRecords.find((one) => one.name === page.name)?.id ?? ''),
-    ]),
-    ...companies.map((page): Dated => [`/companies/${page.slug}`, of('companies', page.id)]),
-    ...traces.map((page): Dated => [`/traces/${page.slug}`, of('traces', page.id)]),
-]);
+export const modified = byPage(days());
+
+/** The day each page was first published, by the page's path. A record not yet committed has no day. */
+export const published = byPage(firstDays());
