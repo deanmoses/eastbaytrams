@@ -5,8 +5,11 @@
         "from": {
             "date": "1909-02-25",
             "basis": {
-                "claims": ["mshhig/1909-02-25-opened"],
-                "reasoning": "The earliest opening held for any street of the route: the whole route. That the cars there were this service from then is not shown. 'New' in the Oakland Tribune of 14 March 1909, which on 21 February had the work held up by rain."
+                "claims": [
+                    "berkeley-gazette/1909-02-25-cars-over-the-dwight-way-line-this-morning",
+                    "mshhig/1909-02-25-opened"
+                ],
+                "reasoning": "The earliest opening held for any street of the route: the whole route. That the cars there were this service from then is not shown. The Gazette of that day has Oakland Traction begin running cars over the Dwight Way line that morning."
             }
         },
         "to": {
@@ -88,34 +91,51 @@
         "story": [
             [
                 {
-                    "text": "Route 24 crossed [Berkeley](town:berkeley) from west to east: along 6th Street from University Avenue, then along Dwight Way to College Avenue.",
+                    "text": "Route 24 was the first crosstown line in [Berkeley](town:berkeley).",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1909-02-24-first-cross-town-line-in-the-city"]
+                    }
+                },
+                {
+                    "text": "Whereas the city's other lines led to Oakland, this one ran across them, from West Berkeley to College Avenue,",
                     "basis": {
                         "claims": [
+                            "berkeley-gazette/1909-02-25-crossing-the-main-lines-to-oakland",
                             "tundria-1932/route-24",
                             "mshhig/dwight-way-line-from-sixth-and-university-to-college"
                         ]
+                    }
+                },
+                {
+                    "text": "and a rider could change to or from any of the other lines along the way.",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1909-02-25-transfers-with-all-the-intersecting-lines"]
                     }
                 }
             ],
             [
                 {
-                    "text": "The line opened in February 1909,",
+                    "text": "Trams began running on the morning of February 25, 1909,",
                     "basis": {
-                        "claims": ["mshhig/1909-02-25-opened"]
+                        "claims": ["berkeley-gazette/1909-02-25-cars-over-the-dwight-way-line-this-morning"]
                     }
                 },
                 {
-                    "text": "and the Oakland Tribune called it new that March.",
+                    "text": "more than three weeks later than planned: six weeks of rain had held up the building.",
                     "basis": {
-                        "claims": ["oakland-tribune/1909-03-14-new-lines"]
+                        "claims": ["berkeley-gazette/1909-02-25-dwight-way-line-delayed-by-rain"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "A bus took over in February 1938,",
+                    "basis": {
+                        "claims": ["mshhig/1909-02-25-opened", "tundria-1932/1938-02-01-closed"]
                     }
                 },
                 {
-                    "text": "It ran for almost 29 years.",
-                    "basis": {
-                        "claims": ["mshhig/1909-02-25-opened", "tundria-1932/1938-02-01-closed"],
-                        "reasoning": "From February 1909 to February 1938."
-                    }
+                    "text": "the same fate as many rail lines in the East Bay."
                 }
             ]
         ]

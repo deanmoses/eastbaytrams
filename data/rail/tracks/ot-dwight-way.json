@@ -30,11 +30,12 @@
                     "date": "1909-02-25",
                     "basis": {
                         "claims": [
+                            "berkeley-gazette/1909-02-25-cars-over-the-dwight-way-line-this-morning",
                             "mshhig/1909-02-25-opened",
                             "oakland-tribune/1909-02-21-crosstown-lines",
                             "oakland-tribune/1909-03-14-new-lines"
                         ],
-                        "reasoning": "Of: the whole line. The newspaper puts the opening after 20 February and by 14 March, and does not give the day."
+                        "reasoning": "Of: the whole line. The Gazette of that day has Oakland Traction begin running cars over the Dwight Way line that morning."
                     }
                 }
             }

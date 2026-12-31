@@ -104,6 +104,48 @@
     "page": {
         "slug": "5-telegraph",
         "title": "Telegraph",
-        "photo": "broadway-at-12th-street-oakland"
+        "photo": "broadway-at-12th-street-oakland",
+        "story": [
+            [
+                {
+                    "text": "Horse trams joined the two ends of [Berkeley](town:berkeley) along University Avenue until the evening of June 14, 1901, when the last one left West Berkeley at 5 o'clock.",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1901-06-15-last-horse-car-left-west-berkeley"]
+                    }
+                },
+                {
+                    "text": "The horses and rails were sold and the track was torn up.",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1901-06-15-horse-railway-sold-and-track-torn-up"]
+                    }
+                },
+                {
+                    "text": "The electric line that took its place opened on October 30, 1902, with a tram every twelve minutes,",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1902-10-30-cars-to-the-west-end-now-running"]
+                    }
+                },
+                {
+                    "text": "at first only as far east as Shattuck Avenue.",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1902-10-28-cars-only-to-university-and-shattuck-for-the-present"]
+                    }
+                },
+                {
+                    "text": "It was meant to join the San Pablo Avenue and Telegraph Avenue lines in a loop.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1902-09-13-new-line-to-join-san-pablo-and-telegraph-lines-in-a-loop"
+                        ]
+                    }
+                },
+                {
+                    "text": "On May 6, 1904 the trams went on west from San Pablo Avenue to Third Street, where the Southern Pacific's trains ran.",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1904-05-06-first-car-from-san-pablo-avenue-to-third-street"]
+                    }
+                }
+            ]
+        ]
     }
 }

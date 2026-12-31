@@ -9,9 +9,10 @@
             "terminal-railways-1916/hearst-ave",
             "gibbs-hill-1911/hearst-ave",
             "berkeley-gazette/1902-02-18-franchise-by-oxford-street-and-hearst-avenue",
-            "berkeley-gazette/1903-01-02-line-east-on-hearst-avenue-from-oxford-street"
+            "berkeley-gazette/1903-01-02-line-east-on-hearst-avenue-from-oxford-street",
+            "berkeley-gazette/1903-03-13-two-branches-at-oxford-street-and-hearst-avenue"
         ],
-        "reasoning": "The maps of 1911 and 1916 draw the line along Hearst Avenue. Its west end is Oxford Street: the franchise of 1902 comes to Hearst Avenue by Oxford Street from University Avenue, and the Gazette of January 1903 has the line being built run east on Hearst Avenue from Oxford Street. The first reading of the 1911 map brought it from Shattuck Avenue, which no source of the time has."
+        "reasoning": "The maps of 1911 and 1916 draw the line along Hearst Avenue. Its west end is Oxford Street: the franchise of 1902 comes to Hearst Avenue by Oxford Street from University Avenue, and the Gazette of January 1903 has the line being built run east on Hearst Avenue from Oxford Street. In March 1903 the Gazette has the two branches of the line part at Oxford Street and Hearst Avenue. The first reading of the 1911 map brought it from Shattuck Avenue, which no source of the time has."
     },
     "owners": [
         {
@@ -33,10 +34,13 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "after 1902-12-27",
+                    "date": "1903-01-22",
                     "basis": {
-                        "claims": ["oakland-tribune/1902-12-27-hearst-and-euclid"],
-                        "reasoning": "The line was about to be built on that day. The first day was not found. The research reads the paper's route as coming to Hearst Avenue from Oxford Street."
+                        "claims": [
+                            "berkeley-gazette/1903-01-22-new-line-through-scenic-park-running",
+                            "oakland-tribune/1902-12-27-hearst-and-euclid"
+                        ],
+                        "reasoning": "The Gazette of Thursday 22 January 1903 has the first trams on the new branch through the Scenic Park tract that morning. The Tribune of 27 December 1902 has the line about to be built. Its first tram ran off the curve at Hearst Avenue and Oxford Street, so the branch began there."
                     }
                 }
             }

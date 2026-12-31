@@ -27,11 +27,14 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "1912-01-04",
+                    "date": "1912-01-03",
                     "basis": {
-                        "claims": ["oakland-tribune/1912-01-04-opened"],
-                        "against": ["wikipedia/1912-01-03-california-street"],
-                        "reasoning": "A partial service. 3 January by Wikipedia. The newspaper of the day itself is followed."
+                        "claims": [
+                            "berkeley-gazette/1912-01-04-partial-service-on-california-street-yesterday",
+                            "wikipedia/1912-01-03-california-street"
+                        ],
+                        "against": ["oakland-tribune/1912-01-04-opened"],
+                        "reasoning": "Two papers of Thursday 4 January 1912 print the same report of a partial service, the Berkeley Gazette with \"Yesterday\" and the Oakland Tribune with \"Today\". The Gazette, Berkeley's own paper, is followed, as Wikipedia does: a paper that sets \"yesterday\" has changed the word on purpose, and \"today\" is what stands when copy is carried over a day late."
                     }
                 }
             }

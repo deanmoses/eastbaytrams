@@ -119,6 +119,28 @@
     "page": {
         "slug": "4-shattuck",
         "title": "Shattuck",
-        "photo": "broadway-at-14th-street-oakland"
+        "photo": "broadway-at-14th-street-oakland",
+        "story": [
+            [
+                {
+                    "text": "The branch up Hearst and Euclid avenues was built for the Scenic Park tract, north of the university. On its first morning, in January 1903, a tram ran off the curve at Hearst Avenue and Oxford Street and held up the traffic for two hours.",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1903-01-22-new-line-through-scenic-park-running"]
+                    }
+                },
+                {
+                    "text": "No tram line in [Berkeley](town:berkeley) had been built so fast.",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1903-01-22-branch-built-in-the-fastest-time"]
+                    }
+                },
+                {
+                    "text": "That October the company said the Euclid Avenue trams would not run through to Berkeley station: riders were to change at Hearst Avenue and Oxford Street.",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1903-10-30-euclid-avenue-cars-not-to-run-to-berkeley-station"]
+                    }
+                }
+            ]
+        ]
     }
 }

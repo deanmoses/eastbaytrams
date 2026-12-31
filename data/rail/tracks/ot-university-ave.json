@@ -33,18 +33,45 @@
                         "claims": ["mshhig/1891-05-opened"],
                         "reasoning": "The East Berkeley station was at Shattuck Avenue and the West Berkeley station at Third Street."
                     }
+                },
+                "to": {
+                    "date": "1901-06-14",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1901-06-15-last-horse-car-left-west-berkeley",
+                            "berkeley-gazette/1901-06-15-horse-railway-sold-and-track-torn-up"
+                        ],
+                        "reasoning": "The Gazette of Saturday 15 June 1901 has the last car leave West Berkeley at 5 o'clock the evening before, and the track being torn up."
+                    }
                 }
             }
         },
         {
-            "between": ["Shattuck Ave", "University Avenue at Third Street"],
+            "between": ["Shattuck Ave", "San Pablo Ave"],
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "by 1903-05-07",
+                    "date": "1902-10-30",
                     "basis": {
-                        "claims": ["oakland-tribune/1903-05-07-opened"],
-                        "reasoning": "Before that it was a horse line."
+                        "claims": [
+                            "berkeley-gazette/1902-10-30-cars-to-the-west-end-now-running",
+                            "berkeley-gazette/1902-10-28-cars-only-to-university-and-shattuck-for-the-present",
+                            "oakland-tribune/1903-05-07-opened"
+                        ],
+                        "reasoning": "The Gazette of Thursday 30 October 1902 has the electric line to the West End run for the first time that day. Its announcement two days before has the cars go as far as University and Shattuck avenues, from the curve at University and San Pablo avenues, where the line met the one on San Pablo Avenue."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["San Pablo Ave", "University Avenue at Third Street"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1904-05-06",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1904-05-06-first-car-from-san-pablo-avenue-to-third-street"],
+                        "reasoning": "The Gazette of that day has the first car on the extension from San Pablo Avenue to Third Street leave that morning."
                     }
                 }
             }

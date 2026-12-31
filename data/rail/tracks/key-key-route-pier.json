@@ -24,9 +24,10 @@
                     "basis": {
                         "claims": [
                             "wikipedia/key-system-transbay-service-began",
-                            "oakland-tribune/1903-10-24-running-monday"
+                            "oakland-tribune/1903-10-24-running-monday",
+                            "berkeley-gazette/1903-10-28-key-route-running-for-three-days"
                         ],
-                        "reasoning": "The newspaper announced it for this day. No report of the day itself was found."
+                        "reasoning": "The Oakland Tribune announced it for this day, a Monday, and the Berkeley Gazette of the Wednesday has the Key Route running for three days."
                     }
                 }
             }

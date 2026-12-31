@@ -53,10 +53,11 @@
                             "oakland-tribune/1905-04-29-forty-minute-service-to-the-county-line",
                             "oakland-tribune/1905-05-08-bay-view-park",
                             "oakland-tribune/1905-05-09-bay-view-park",
-                            "wikipedia/1905-04-29-to-the-county-line"
+                            "wikipedia/1905-04-29-to-the-county-line",
+                            "berkeley-gazette/1905-05-02-richmond-cars-running-to-the-county-line"
                         ],
                         "against": ["el-cerrito-chronology/1905-opened"],
-                        "reasoning": "The Tribune of 29 April 1905 has a tram every forty minutes between the depot and the county line from 27 April. Wikipedia has 29 April, citing a newspaper that was not seen. Only the month is held, which both fit. The chronology's October 1905 is too late: the Tribune's advertisement has cars running on San Pablo Avenue near Stege by 9 May 1905. The chronology has it south from Macdonald Avenue to the county line, which is taken as this track's south end at Central Avenue."
+                        "reasoning": "The Tribune of 29 April 1905 has a tram every forty minutes between the depot and the county line from 27 April. Wikipedia has 29 April, from the Berkeley Gazette of Tuesday 2 May 1905, which has the trams to the county line begin on the Saturday. Only the month is held, which both fit. The chronology's October 1905 is too late: the Tribune's advertisement has cars running on San Pablo Avenue near Stege by 9 May 1905. The chronology has it south from Macdonald Avenue to the county line, which is taken as this track's south end at Central Avenue."
                     }
                 }
             }

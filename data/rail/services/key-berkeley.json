@@ -5,8 +5,12 @@
         "from": {
             "date": "1903-10-26",
             "basis": {
-                "claims": ["wikipedia/key-system-transbay-service-began"],
-                "reasoning": "The earliest opening held for any part of the line: the whole line. The service is taken to have begun when cars first ran on any part of it. No report of the time could be read."
+                "claims": [
+                    "wikipedia/key-system-transbay-service-began",
+                    "oakland-tribune/1903-10-24-running-monday",
+                    "berkeley-gazette/1903-10-28-key-route-running-for-three-days"
+                ],
+                "reasoning": "The earliest opening held for any part of the line: the whole line. The service is taken to have begun when cars first ran on any part of it. The Oakland Tribune announced it for this day, a Monday, and the Berkeley Gazette of the Wednesday has the Key Route running for three days."
             }
         },
         "to": {

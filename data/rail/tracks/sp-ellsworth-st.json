@@ -32,10 +32,11 @@
                     "basis": {
                         "claims": [
                             "east-bay-hills-project/1911-12-31-opened",
-                            "oakland-tribune/1912-01-01-ellsworth-street"
+                            "oakland-tribune/1912-01-01-ellsworth-street",
+                            "berkeley-gazette/1911-12-28-first-trains-over-ellsworth-street-for-tests"
                         ],
                         "against": ["wikipedia/1912-01-03-ellsworth-street"],
-                        "reasoning": "3 January 1912 by Wikipedia, against the newspaper of 1 January."
+                        "reasoning": "3 January 1912 by Wikipedia, against the newspaper of 1 January. The Berkeley Gazette of 28 December 1911 has trains on trial on the 27th and 28th and regular service expected the next Sunday, the 31st."
                     }
                 }
             }

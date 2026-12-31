@@ -31,10 +31,13 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "after 1902-12-27",
+                    "date": "1903-01-22",
                     "basis": {
-                        "claims": ["oakland-tribune/1902-12-27-hearst-and-euclid"],
-                        "reasoning": "The line was about to be built on that day. The first day was not found."
+                        "claims": [
+                            "berkeley-gazette/1903-01-22-new-line-through-scenic-park-running",
+                            "oakland-tribune/1902-12-27-hearst-and-euclid"
+                        ],
+                        "reasoning": "The Gazette of Thursday 22 January 1903 has the first trams on the new branch through the Scenic Park tract that morning. The Tribune of 27 December 1902 has the line about to be built. The tract lay along Euclid Avenue, and the Gazette of April 1903 calls the line the Euclid Avenue electric line."
                     }
                 }
             }
