@@ -26,7 +26,7 @@ words with no element round it: `Notes.svelte` puts it in a list item and in the
     </a>{where === undefined ? '.' : ','}{/if}{#if where !== undefined}{gap}{note.short === undefined
         ? where
         : note.locator}.{/if}
-{#if note.access === 'subscription'}The link needs a subscription.{/if}
+{#if note.access === 'subscription'}Subscription required.{/if}
 {#if note.otherwise}<i>Says otherwise.</i>{/if}
 {#if note.asOf !== undefined}Shows the lines of <DateInWords date={note.asOf} />.{/if}
 {#each note.says as said (said.words)}
