@@ -54,7 +54,7 @@ The pages of the historic services, towns, companies and traces, their photograp
 
 ## Traces
 
-- **A trace's page links to its town and its services, and their pages do not link back.** Never list traces on a town's page.
+- **A trace's page links to its town, and to its services on its map, and their pages do not link back.** Never list traces on a town's page.
 - **Hearsay is labeled, never left out.** The page shows the words of every claim the trace rests on.
 
 ## Photographs

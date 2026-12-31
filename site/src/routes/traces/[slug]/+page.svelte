@@ -1,9 +1,9 @@
 <!--
 @component
-The page of one trace: the question a neighbor might ask of it and the answer, a label where it is hearsay, its historic
-photographs, its place marked on the map with the lines it belonged to lit, its story, the lines and the town it
-belongs to, the wider trace it is one of or the traces that are part of it, and who says so, in their words. Everything on it comes from data, and a section with no data is left
-off.
+The page of one trace: the question a neighbor might ask of it and the answer, what and where it is, a label where it is
+hearsay, its historic photographs, its place marked on the map with the lines it belonged to lit, its story, the wider
+trace it is one of or the traces that are part of it, and its sources, in their words. Everything on it comes from data,
+and a section with no data is left off.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
@@ -24,10 +24,19 @@ off.
     const trace = $derived(data.page);
 
     const facts: Fact[] = $derived([
-        { label: 'What', text: trace.name },
-        ...(trace.where === undefined ? [] : [{ label: 'Where', text: trace.where }]),
+        // What it is ends with the wider trace it is one of, where there is one: "Rose Walk, one of Berkeley's paths
+        // and stairs".
+        trace.partOf === undefined
+            ? { label: 'What', text: trace.name }
+            : {
+                  label: 'What',
+                  text: `${trace.name}, one of`,
+                  links: [{ text: trace.partOf.name, href: resolve('/traces/[slug]', { slug: trace.partOf.slug }) }],
+              },
+        // Where it is ends with its town, which is a link where the town has a page.
         {
-            label: 'Town',
+            label: 'Where',
+            ...(trace.where === undefined ? {} : { text: `${trace.where},` }),
             links: [
                 {
                     text: trace.town,
@@ -35,33 +44,6 @@ off.
                 },
             ],
         },
-        ...(trace.partOf === undefined
-            ? []
-            : [
-                  {
-                      label: 'One of',
-                      links: [
-                          {
-                              text: trace.partOf.name,
-                              href: resolve('/traces/[slug]', { slug: trace.partOf.slug }),
-                          },
-                      ],
-                  },
-              ]),
-        ...(trace.services.length > 0
-            ? [
-                  {
-                      label: 'Belonged to',
-                      links: trace.services.map((service) => ({
-                          text: service.heading,
-                          href:
-                              service.slug === undefined
-                                  ? undefined
-                                  : resolve('/services/[slug]', { slug: service.slug }),
-                      })),
-                  },
-              ]
-            : []),
     ]);
 </script>
 
@@ -125,7 +107,7 @@ off.
     {/if}
 
     <section>
-        <h2>Who says so</h2>
+        <h2>Sources</h2>
         {#if trace.single}
             <p>This article relies on a single source.</p>
         {/if}
