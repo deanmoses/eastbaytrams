@@ -32,7 +32,7 @@ words with no element round it: `Notes.svelte` puts it in a list item and in the
 {#each note.says as said (said.words)}
     <span class="says">
         {#if said.quoted}&ldquo;{said.words}&rdquo;{:else}{said.words}{/if}
-        {#if said.machineRead}<small>As a machine read the scan.</small>{/if}
+        {#if said.machineRead}<small>Machine-read text, errors uncorrected.</small>{/if}
     </span>
 {/each}
 
@@ -42,5 +42,11 @@ words with no element round it: `Notes.svelte` puts it in a list item and in the
         margin-top: var(--space-2xs);
         padding-inline-start: var(--space-s);
         border-inline-start: 2px solid var(--gold);
+    }
+
+    /* Our note on the quote, not the source's words: on its own line, at the size of a credit. */
+    small {
+        display: block;
+        font-size: var(--size-credit);
     }
 </style>
