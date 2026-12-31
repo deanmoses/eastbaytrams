@@ -106,6 +106,13 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the 1911 and 1916 scans; the 1926 scan, on 31 December 2026.
 - **Would settle it:** a sharper copy of either map.
 
+### Which cars ran on 13th Street in downtown Oakland, and between which streets?
+
+- **Bears on:** a track on 13th Street, which no record holds; the downtown ends of `key-15`, `key-10` and `key-14`.
+- **Known:** the history of the No. 10 line that the History of Piedmont page gives as Sappers' has its cars moved from 12th Street to run both ways on 13th Street on 22 March 1941: `data/evidence/claims/history-of-piedmont/1941-03-22-cars-on-13th-downtown.json`. It names no cross streets. The Western Railroader of March 1948 has routes 14 and 15 both begin at 13th and Jefferson streets. Hanson has the Hayward cars of about 1927 inbound "to 13th Street and Washington". The map at sfstreetcars.co draws routes 8, 10, 11, 14, 15 and 18 on 13th Street from Jefferson Street to Lake Merritt; it names no source for it. So `key-15` is drawn only from East 18th Street outward, and the routings of 1932 keep 12th Street.
+- **Looked:** 31 December 2026, the kept texts from 1938 to 1949 for "No. 15" and for route 10 with Piedmont, Hopkins or MacArthur. Nothing on 13th Street's rails but the above.
+- **Would settle it:** Sappers' _Key System Streetcars_, for the other routes' histories; a Key System map or the Commission's decision of 1941 on the change.
+
 ### Streets the second reading has and the data lacks
 
 - **Bears on:** the `track` layer in West Oakland, downtown Oakland and east of Lake Merritt.
@@ -570,7 +577,6 @@ Many questions below end at the same few sources, none of which a session can re
     - `data/evidence/claims/railroad-commission-volumes/1915-12-15-no-cars-west-of-webster-street.json`: that Alameda west of Webster Street had no tram in 1915, which bears on "The west end of the Alameda lines" above.
 - **Days no record holds:**
     - `data/evidence/claims/hanson-1954/1910-01-10-through-to-downtown.json`: the Leona cars running through to downtown Oakland. `key-16` holds no such change.
-    - `data/evidence/claims/history-of-piedmont/1943-09-26-route-10-split.json`: route 10 split in two, the Hopkins Street half becoming route 15. No service holds route 15.
 - **Street claims the move from the old data wrote, with none of the source's words, and a later change stopped citing:**
     - `data/evidence/claims/tundria-1932/shattuck-ave.json`: the track on Shattuck Avenue cites the list's route 4 for it.
     - `data/evidence/claims/railroad-commission-volumes/kala-bagai-way-unnamed.json`: the two tracks on Kala Bagai Way cite the claims that hold decision 15634's words.

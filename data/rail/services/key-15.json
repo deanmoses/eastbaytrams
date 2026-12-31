@@ -1,0 +1,138 @@
+{
+    "id": "key-15",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "1943-09-26",
+            "basis": {
+                "claims": ["history-of-piedmont/1943-09-26-route-10-split"],
+                "reasoning": "The day route 10 was cut in two. Trams had run on these streets as part of route 10, `key-10`, until then."
+            }
+        },
+        "to": {
+            "date": "1948-03-27",
+            "basis": {
+                "claims": ["western-railroader-news/1948-03-27-closed"],
+                "reasoning": "The last cars ran that Saturday evening."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "15",
+            "name": "Hopkins",
+            "when": {
+                "from": {
+                    "date": "1943-09-26"
+                }
+            },
+            "basis": {
+                "claims": [
+                    "history-of-piedmont/1943-09-26-route-10-split",
+                    "western-railroader-news/1948-03-no-15-line-thirteenth-and-jefferson-to-macarthur"
+                ],
+                "reasoning": "The history calls it the Hopkins line, by the street's earlier name: it was MacArthur Boulevard by then. The number is in the news of 1948 as well. Until July 1932 the number was another service's, on 38th Avenue, which became part of route 11, `key-11`."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1948-03"
+                }
+            },
+            "basis": {
+                "claims": ["western-railroader-news/1948-03-no-15-line-thirteenth-and-jefferson-to-macarthur"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "from": {
+                    "date": "1943-09-26"
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ot-14th-ave",
+                            "between": ["E 18th St", "Macarthur Blvd"]
+                        },
+                        {
+                            "track": "ot-macarthur-blvd",
+                            "between": ["14th Ave", "35th Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1948-03-no-15-line-thirteenth-and-jefferson-to-macarthur",
+                            "history-of-piedmont/1943-09-26-route-10-split",
+                            "tundria-1932/route-10"
+                        ],
+                        "reasoning": "The news names the two ends, and the history says the route was the Hopkins half of route 10. The streets are those of that half in the list of 1932.",
+                        "inferred": true
+                    },
+                    "goes on": [
+                        {
+                            "at": "E 18th St",
+                            "where": "To 13th and Jefferson streets, downtown.",
+                            "basis": {
+                                "claims": [
+                                    "western-railroader-news/1948-03-no-15-line-thirteenth-and-jefferson-to-macarthur",
+                                    "history-of-piedmont/1943-09-26-route-10-split"
+                                ],
+                                "reasoning": "Both sources end the route at 13th and Jefferson streets and name no street between there and 14th Avenue. No record holds track on 13th Street."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "page": {
+        "slug": "15-hopkins",
+        "title": "Hopkins",
+        "story": [
+            [
+                {
+                    "text": "Route 15 was the Hopkins Street half of [Route 10](service:key-10). The two were separated on September 26, 1943, on the order of the Office of Defense Transportation, and the change became permanent.",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1943-09-26-route-10-split"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The order came in wartime, and it reached further than one route. The same day, [Route 11](service:key-11) was split in the same way,",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1943-09-26-route-11-split"]
+                    }
+                },
+                {
+                    "text": " and [Route 1](service:key-1) and [Route 3](service:key-3) were sent down 7th Street to the Moore shipyards.",
+                    "basis": {
+                        "claims": ["western-railroader-news/1943-09-26-lines-1-and-3-to-the-shipyard"]
+                    }
+                },
+                {
+                    "text": " In San Francisco that autumn, the same office put forward a plan to abandon some bus and streetcar lines \"to save equipment and man-hours\".",
+                    "basis": {
+                        "claims": ["western-railroader-news/1943-10-plan-to-revise-san-francisco-transit-lines"]
+                    }
+                }
+            ]
+        ],
+        "caveat": [
+            {
+                "text": "The sources end the route downtown at 13th and Jefferson streets and name no street between there and 14th Avenue, so that part is not drawn.",
+                "basis": {
+                    "claims": ["western-railroader-news/1948-03-no-15-line-thirteenth-and-jefferson-to-macarthur"]
+                }
+            }
+        ]
+    }
+}
