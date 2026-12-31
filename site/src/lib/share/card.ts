@@ -111,6 +111,19 @@ export function framed([west, south, east, north]: Frame, width: number, height:
     return [lon - across / squash / 2, lat - up / 2, lon + across / squash / 2, lat + up / 2];
 }
 
+/** A share of one hex color mixed into another, as CSS's color-mix does in sRGB: the picture's renderer has none. */
+function mixed(color: string, into: string, share: number): string {
+    const parts = (hex: string): number[] => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+    const [from, to] = [parts(color), parts(into)];
+    return `#${from
+        .map((part, at) =>
+            Math.round(part * share + (to[at] ?? 0) * (1 - share))
+                .toString(16)
+                .padStart(2, '0'),
+        )
+        .join('')}`;
+}
+
 /** The map of a card as SVG, to fill a box of this size. */
 function mapOf(kit: Kit, { frame, lit, marks }: CardMap, width: number, height: number): string {
     const { colors } = kit;
@@ -130,9 +143,11 @@ function mapOf(kit: Kit, { frame, lit, marks }: CardMap, width: number, height: 
         );
     return [
         `<rect width="${String(width)}" height="${String(height)}" fill="${colors.paper}"/>`,
+        // The ground as NetworkMap.svelte draws it, in its order and its strengths: built ground, the green over it,
+        // and the water over both, since a shoreline park's outline takes in the water it looks on.
+        `<path d="${ground.built}" fill="${mixed(colors.khaki, colors.paper, 0.28)}"/>`,
+        `<path d="${ground.areas}" fill="${mixed(colors.meadow, colors.paper, 0.35)}"/>`,
         `<path d="${waterPath(kit.water, view)}" fill-rule="evenodd" fill="${colors.teal}" stroke="${colors.teal}" stroke-width="1.5"/>`,
-        `<path d="${ground.built}" fill="${colors.khaki}" fill-opacity="0.28"/>`,
-        `<path d="${ground.areas}" fill="${colors.meadow}" fill-opacity="0.35"/>`,
         ...streets,
         `<g fill="none" stroke-linejoin="round" stroke-linecap="round">`,
         `<path d="${drawn.lines.map((line) => line.d).join('')}" stroke="${colors.paper}" stroke-width="${bright.length > 0 && faint.length > 0 ? '7' : '9'}"/>`,
