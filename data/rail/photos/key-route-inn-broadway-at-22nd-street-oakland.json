@@ -33,6 +33,6 @@
         }
     ],
     "tracks": ["ot-broadway"],
-    "services": ["key-10", "key-18", "key-6", "key-22nd"],
+    "services": ["key-10", "key-18", "key-6", "key-22nd", "key-11"],
     "companies": ["oakland-traction"]
 }

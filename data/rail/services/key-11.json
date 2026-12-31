@@ -72,6 +72,36 @@
                 {
                     "legs": [
                         {
+                            "track": "ot-38th-ave",
+                            "between": ["Macarthur Blvd", "International Blvd"]
+                        },
+                        {
+                            "track": "ot-international-blvd",
+                            "between": ["38th Ave", "1st Ave"]
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["International Blvd", "Lake Merritt Blvd"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["1st Ave", "12th St"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "ot-12th-st",
+                            "between": ["Lake Merritt Blvd", "Broadway"]
+                        },
+                        {
+                            "track": "ot-broadway",
+                            "between": ["12th St", "24th St"]
+                        },
+                        {
                             "track": "ot-24th-st-east",
                             "between": ["Broadway", "Harrison St"]
                         },
@@ -85,7 +115,8 @@
                         }
                     ],
                     "basis": {
-                        "claims": ["tundria-1932/route-11"]
+                        "claims": ["tundria-1932/route-11"],
+                        "reasoning": "One run: the list gives the route as one, from Hopkins Street through downtown to Rio Vista. East 14th Street is now International Boulevard. Assumed: 1st Avenue and the 12th Street dam, now Lake Merritt Boulevard, between East 14th Street and 12th Street. The list has 13th Street one way and 12th Street the other downtown. Only 12th Street is drawn, in both directions: no record holds rails on 13th Street."
                     },
                     "goes on": [
                         {
@@ -97,19 +128,14 @@
                             }
                         }
                     ]
-                },
-                {
-                    "legs": [
-                        {
-                            "track": "ot-38th-ave",
-                            "between": ["Macarthur Blvd", "International Blvd"]
-                        }
-                    ],
-                    "basis": {
-                        "claims": ["tundria-1932/route-11"]
-                    }
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["tundria-1932/route-11"],
+                    "reasoning": "The way by 13th Street is not held: the list names the street and not its ends."
+                }
+            }
         }
     ],
     "page": {
@@ -121,6 +147,19 @@
                 "basis": {
                     "claims": ["tundria-1932/route-11"],
                     "reasoning": "The list of 1932 ends the route with Oakland Avenue, Piedmont Avenue and Rio Vista, and names no street between Oakland Avenue and Piedmont Avenue."
+                }
+            },
+            {
+                "text": "A route list of December 1932 names no street between East 14th Street and 12th Street: the way past the foot of Lake Merritt is a guess.",
+                "basis": {
+                    "claims": ["tundria-1932/route-11"],
+                    "reasoning": "The list goes from 14th Street to 12th Street."
+                }
+            },
+            {
+                "text": "The list has the cars on 13th Street one way downtown, which is not drawn.",
+                "basis": {
+                    "claims": ["tundria-1932/route-11"]
                 }
             }
         ]

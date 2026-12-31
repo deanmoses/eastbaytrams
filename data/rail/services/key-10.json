@@ -73,6 +73,38 @@
                 {
                     "legs": [
                         {
+                            "track": "ot-macarthur-blvd",
+                            "between": ["35th Ave", "14th Ave"]
+                        },
+                        {
+                            "track": "ot-14th-ave",
+                            "between": ["Macarthur Blvd", "E 18th St"]
+                        },
+                        {
+                            "track": "ot-e-18th-st",
+                            "between": ["14th Ave", "1st Ave"]
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["E 18th St", "Lake Merritt Blvd"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-10", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between 12th Street and East 18th Street. This is the way the same list gives route 14, over rails that are held."
+                            }
+                        },
+                        {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["1st Ave", "12th St"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-10", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between 12th Street and East 18th Street. This is the way the same list gives route 14, over rails that are held."
+                            }
+                        },
+                        {
+                            "track": "ot-12th-st",
+                            "between": ["Lake Merritt Blvd", "Broadway"]
+                        },
+                        {
                             "track": "ot-broadway",
                             "between": ["12th St", "Piedmont Ave"]
                         },
@@ -100,26 +132,17 @@
                         }
                     ],
                     "basis": {
-                        "claims": ["tundria-1932/route-10"],
-                        "reasoning": "Runs with route 14 between downtown and 14th Avenue. Hopkins Street is now MacArthur Boulevard. Assumed: Pleasant Valley and Moraga avenues between Piedmont Avenue and Highland Avenue."
-                    }
-                },
-                {
-                    "legs": [
-                        {
-                            "track": "ot-14th-ave",
-                            "between": ["E 18th St", "Macarthur Blvd"]
-                        },
-                        {
-                            "track": "ot-macarthur-blvd",
-                            "between": ["14th Ave", "35th Ave"]
-                        }
-                    ],
-                    "basis": {
-                        "claims": ["tundria-1932/route-10"]
+                        "claims": ["tundria-1932/route-10", "tundria-1932/route-14"],
+                        "reasoning": "One run: the list gives the route as one, from 35th Avenue through downtown to Crocker Avenue. Runs with route 14 between downtown and 14th Avenue. Hopkins Street is now MacArthur Boulevard. Assumed: Pleasant Valley and Moraga avenues between Piedmont Avenue and Highland Avenue. The list names no street between 12th Street and East 18th Street: the 12th Street dam, now Lake Merritt Boulevard, and 1st Avenue are a guess, the way the same list gives route 14. The list has 13th Street one way and 12th Street the other downtown. Only 12th Street is drawn, in both directions: no record holds rails on 13th Street."
                     }
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["tundria-1932/route-10"],
+                    "reasoning": "The way by 13th Street is not held: the list names the street and not its ends."
+                }
+            }
         }
     ],
     "page": {
@@ -139,6 +162,19 @@
                 "basis": {
                     "claims": ["gibbs-hill-1911/pleasant-valley-ave-unnamed", "gibbs-hill-1911/moraga-ave-unnamed"],
                     "reasoning": "A map of 1911 draws a line where these two avenues lie, and letters neither."
+                }
+            },
+            {
+                "text": "A route list of December 1932 names no street between 12th Street and East 18th Street: the way past the foot of Lake Merritt is a guess.",
+                "basis": {
+                    "claims": ["tundria-1932/route-10", "tundria-1932/route-14"],
+                    "reasoning": "The list goes from 12th Street to 18th Street. It gives route 14 between the same two streets by 1st Avenue."
+                }
+            },
+            {
+                "text": "The list has the cars on 13th Street one way downtown, which is not drawn.",
+                "basis": {
+                    "claims": ["tundria-1932/route-10"]
                 }
             }
         ]

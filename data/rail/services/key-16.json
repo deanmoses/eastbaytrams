@@ -67,6 +67,30 @@
                 {
                     "legs": [
                         {
+                            "track": "ot-12th-st",
+                            "between": ["Poplar St", "Lake Merritt Blvd"]
+                        },
+                        {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["12th St", "1st Ave"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-16", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between 12th Street and East 18th Street. This is the way the same list gives route 14, over rails that are held."
+                            }
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["Lake Merritt Blvd", "E 18th St"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-16", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between 12th Street and East 18th Street. This is the way the same list gives route 14, over rails that are held."
+                            }
+                        },
+                        {
+                            "track": "ot-e-18th-st",
+                            "between": ["1st Ave", "14th Ave"]
+                        },
+                        {
                             "track": "ot-14th-ave",
                             "between": ["E 18th St", "International Blvd"]
                         },
@@ -84,7 +108,7 @@
                     ],
                     "basis": {
                         "claims": ["tundria-1932/route-16"],
-                        "reasoning": "Runs with route 14 from 12th and Poplar to 14th Avenue."
+                        "reasoning": "Runs with route 14 from 12th and Poplar to 14th Avenue. The list names no street between 12th Street and East 18th Street: the 12th Street dam, now Lake Merritt Boulevard, and 1st Avenue are a guess, the way the same list gives route 14."
                     },
                     "goes on": [
                         {
@@ -109,6 +133,13 @@
                 "basis": {
                     "claims": ["tundria-1932/route-16"],
                     "reasoning": "The list of 1932 ends the route with High Street and Leona Heights, and names no street between them. The track on High Street is held as far as MacArthur Boulevard."
+                }
+            },
+            {
+                "text": "A route list of December 1932 names no street between 12th Street and East 18th Street: the way past the foot of Lake Merritt is a guess.",
+                "basis": {
+                    "claims": ["tundria-1932/route-16", "tundria-1932/route-14"],
+                    "reasoning": "The list goes from 12th Street to 18th Street. It gives route 14 between the same two streets by 1st Avenue."
                 }
             }
         ]

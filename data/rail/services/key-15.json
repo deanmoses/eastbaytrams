@@ -59,6 +59,30 @@
                 {
                     "legs": [
                         {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["12th St", "1st Ave"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-10", "tundria-1932/route-14"],
+                                "reasoning": "A guess: no source names a street between downtown and 14th Avenue. The list of 1932 has route 10's Hopkins half on 18th Street and 12th Street, and gives route 14 between those two by 1st Avenue."
+                            }
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["Lake Merritt Blvd", "E 18th St"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-10", "tundria-1932/route-14"],
+                                "reasoning": "A guess: no source names a street between downtown and 14th Avenue. The list of 1932 has route 10's Hopkins half on 18th Street and 12th Street, and gives route 14 between those two by 1st Avenue."
+                            }
+                        },
+                        {
+                            "track": "ot-e-18th-st",
+                            "between": ["1st Ave", "14th Ave"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-10", "tundria-1932/route-14"],
+                                "reasoning": "A guess: no source names a street between downtown and 14th Avenue. The list of 1932 has route 10's Hopkins half on 18th Street and 12th Street, and gives route 14 between those two by 1st Avenue."
+                            }
+                        },
+                        {
                             "track": "ot-14th-ave",
                             "between": ["E 18th St", "Macarthur Blvd"]
                         },
@@ -78,14 +102,14 @@
                     },
                     "goes on": [
                         {
-                            "at": "E 18th St",
+                            "at": "12th St",
                             "where": "To 13th and Jefferson streets, downtown.",
                             "basis": {
                                 "claims": [
                                     "western-railroader-news/1948-03-no-15-line-thirteenth-and-jefferson-to-macarthur",
                                     "history-of-piedmont/1943-09-26-route-10-split"
                                 ],
-                                "reasoning": "Both sources end the route at 13th and Jefferson streets and name no street between there and 14th Avenue. No record holds track on 13th Street."
+                                "reasoning": "Both sources end the route at 13th and Jefferson streets and name no street between there and 14th Avenue. No record holds track on 13th Street, so the run stops at the foot of the lake."
                             }
                         }
                     ]
@@ -128,7 +152,7 @@
         ],
         "caveat": [
             {
-                "text": "The sources end the route downtown at 13th and Jefferson streets and name no street between there and 14th Avenue, so that part is not drawn.",
+                "text": "The sources end the route downtown at 13th and Jefferson streets and name no street between there and 14th Avenue: the way by East 18th Street and past the foot of Lake Merritt is a guess, and the part downtown is not drawn.",
                 "basis": {
                     "claims": ["western-railroader-news/1948-03-no-15-line-thirteenth-and-jefferson-to-macarthur"]
                 }

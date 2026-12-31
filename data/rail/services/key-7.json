@@ -55,6 +55,30 @@
                 {
                     "legs": [
                         {
+                            "track": "ot-12th-st",
+                            "between": ["Jefferson St", "Lake Merritt Blvd"]
+                        },
+                        {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["12th St", "1st Ave"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-7", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between 12th Street and East 18th Street. This is the way the same list gives route 14, over rails that are held."
+                            }
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["Lake Merritt Blvd", "E 18th St"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-7", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between 12th Street and East 18th Street. This is the way the same list gives route 14, over rails that are held."
+                            }
+                        },
+                        {
+                            "track": "ot-e-18th-st",
+                            "between": ["1st Ave", "14th Ave"]
+                        },
+                        {
                             "track": "ot-14th-ave",
                             "between": ["E 18th St", "Foothill Blvd"],
                             "basis": {
@@ -79,10 +103,16 @@
                             "tundria-1932/route-7",
                             "railroad-commission-volumes/1926-sixteenth-street-line-to-fleming-avenue"
                         ],
-                        "reasoning": "Runs with route 14 from downtown to 14th Avenue. East 16th Street is now Foothill Boulevard. Assumed: 14th Avenue between East 18th Street and Foothill. The list ends it downtown at Jefferson Street; a Railroad Commission decision of May 1935 has it looping in West Oakland on 12th and 13th streets, and in July 1938 it reached the 16th Street station. A Railroad Commission decision of late 1926 has the line formerly ending at 55th Avenue and by then extended to Fleming Avenue, on a complaint filed in 1921, so that end dates from between 1921 and 1926."
+                        "reasoning": "Runs with route 14 from downtown to 14th Avenue. East 16th Street is now Foothill Boulevard. Assumed: 14th Avenue between East 18th Street and Foothill. The list ends it downtown at Jefferson Street; a Railroad Commission decision of May 1935 has it looping in West Oakland on 12th and 13th streets, and in July 1938 it reached the 16th Street station. A Railroad Commission decision of late 1926 has the line formerly ending at 55th Avenue and by then extended to Fleming Avenue, on a complaint filed in 1921, so that end dates from between 1921 and 1926. The list names no street between 12th Street and East 18th Street: the 12th Street dam, now Lake Merritt Boulevard, and 1st Avenue are a guess, the way the same list gives route 14. The list has 13th Street one way and 12th Street the other downtown. Only 12th Street is drawn, in both directions: no record holds rails on 13th Street."
                     }
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["tundria-1932/route-7"],
+                    "reasoning": "The way by 13th Street is not held: the list names the street and not its ends."
+                }
+            }
         }
     ],
     "page": {
@@ -100,6 +130,19 @@
                 "basis": {
                     "claims": ["railroad-commission/1935-05-13-route-7-loop-on-12th-and-13th-streets"],
                     "reasoning": "Kirkham and Center streets are in West Oakland."
+                }
+            },
+            {
+                "text": "A route list of December 1932 names no street between 12th Street and East 18th Street: the way past the foot of Lake Merritt is a guess.",
+                "basis": {
+                    "claims": ["tundria-1932/route-7", "tundria-1932/route-14"],
+                    "reasoning": "The list goes from 12th Street to 18th Street. It gives route 14 between the same two streets by 1st Avenue."
+                }
+            },
+            {
+                "text": "The list has the cars on 13th Street one way downtown, which is not drawn.",
+                "basis": {
+                    "claims": ["tundria-1932/route-7"]
                 }
             }
         ]

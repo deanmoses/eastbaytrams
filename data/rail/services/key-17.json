@@ -56,6 +56,30 @@
                 {
                     "legs": [
                         {
+                            "track": "ot-12th-st",
+                            "between": ["Jefferson St", "Lake Merritt Blvd"]
+                        },
+                        {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["12th St", "1st Ave"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-17", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between 12th Street and East 18th Street. This is the way the same list gives route 14, over rails that are held."
+                            }
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["Lake Merritt Blvd", "E 18th St"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-17", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between 12th Street and East 18th Street. This is the way the same list gives route 14, over rails that are held."
+                            }
+                        },
+                        {
+                            "track": "ot-e-18th-st",
+                            "between": ["1st Ave", "8th Ave"]
+                        },
+                        {
                             "track": "ot-8th-ave",
                             "between": ["E 18th St", "E 28th St"]
                         },
@@ -66,14 +90,35 @@
                     ],
                     "basis": {
                         "claims": ["tundria-1932/route-17"],
-                        "reasoning": "Runs with route 14 from downtown to 8th Avenue. The list marks it peak hours only. By a Railroad Commission decision of June 1933 the base route, from East 28th Street and 13th Avenue to East 18th Street, ran all day, and only the through trips downtown ran at peak hours."
+                        "reasoning": "Runs with route 14 from downtown to 8th Avenue. The list marks it peak hours only. By a Railroad Commission decision of June 1933 the base route, from East 28th Street and 13th Avenue to East 18th Street, ran all day, and only the through trips downtown ran at peak hours. The list names no street between 12th Street and East 18th Street: the 12th Street dam, now Lake Merritt Boulevard, and 1st Avenue are a guess, the way the same list gives route 14. The list has 13th Street one way and 12th Street the other downtown. Only 12th Street is drawn, in both directions: no record holds rails on 13th Street."
                     }
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["tundria-1932/route-17"],
+                    "reasoning": "The way by 13th Street is not held: the list names the street and not its ends."
+                }
+            }
         }
     ],
     "page": {
         "slug": "17-8th-avenue",
-        "title": "8th Avenue"
+        "title": "8th Avenue",
+        "caveat": [
+            {
+                "text": "A route list of December 1932 names no street between 12th Street and East 18th Street: the way past the foot of Lake Merritt is a guess.",
+                "basis": {
+                    "claims": ["tundria-1932/route-17", "tundria-1932/route-14"],
+                    "reasoning": "The list goes from 12th Street to 18th Street. It gives route 14 between the same two streets by 1st Avenue."
+                }
+            },
+            {
+                "text": "The list has the cars on 13th Street one way downtown, which is not drawn.",
+                "basis": {
+                    "claims": ["tundria-1932/route-17"]
+                }
+            }
+        ]
     }
 }
