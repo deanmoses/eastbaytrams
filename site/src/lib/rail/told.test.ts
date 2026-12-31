@@ -202,6 +202,48 @@ test('cars of another power on rails already there are a change, and a date on e
     );
 });
 
+test('a service that a later routing takes off a street left it that day, and the rails’ later days are not its own', () => {
+    // A route that rode Main Street and Hill Road, and from 1938 Main Street alone, to the day the rails closed.
+    const both = [
+        { track: 'ot-main-st', between: ['5th St', '9th St'] },
+        { track: 'ot-hill-rd', between: ['Main St', 'the quarry'] },
+    ];
+    const cut: Service = {
+        id: 'key-2',
+        type: 'tram',
+        when: { from: day('1906', 'a-paper/1905'), to: day('1948-11-27', 'a-paper/1948') },
+        names: [{ number: '2', name: 'Main', when: on, basis }],
+        operators: [{ company: 'key-system', when: on, basis }],
+        routings: [
+            { when: on, runs: [{ legs: both, basis }] },
+            { when: { from: day('1938-06-01', 'a-paper/1940') }, runs: [{ legs: both.slice(0, 1), basis }] },
+        ],
+    };
+    const riding = ['ot-main', 'key-2'];
+    const [main] = toldOf(
+        { ...records, services: [cut] },
+        {
+            ...map,
+            features: [
+                stretch('Main St', 'ot-main-st', riding, [electric]),
+                stretch('Hill Rd', 'ot-hill-rd', riding, [
+                    { power: 'electric', when: { from: '1905', to: '1940-01-01' } },
+                ]),
+            ],
+        },
+        claims,
+    );
+    assert.deepEqual(main?.left, [{ part: 'Hill Road', date: '1938-06-01', claims: ['a-paper/1940'], against: [] }]);
+    // Hill Road's rails closed in 1940, after the route had left them: its one closing is of what was left.
+    assert.deepEqual(
+        main.closed.map((closing) => [closing.part, closing.date]),
+        [
+            ['the rest of the route', '1948-11-27'],
+            ['the siding at the car barn', '1930'],
+        ],
+    );
+});
+
 test('the real records tell every service, and every date of a service with a page names its source', () => {
     const real = readRecords();
     const told = toldOf(real, readMap(), readClaims());

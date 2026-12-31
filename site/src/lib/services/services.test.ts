@@ -366,6 +366,8 @@ test('a train service comes out as the files have it', () => {
             'Key Route Pier',
             // The Southern Pacific's own days on these rails, from 1876 to 1941, are not this line's.
             'Shattuck Avenue, from Dwight Way to Rose Street, Rose Street, Henry Street, and Sutter Street, from Henry Street to Hopkins Street',
+            // The street it left that day, for the Southern Pacific's track beside it.
+            'Kala Bagai Way',
             'Sutter Street, from Hopkins Street to Solano Avenue and Solano Avenue, from Sutter Street to The Alameda',
             'the rest of the line',
         ],

@@ -123,15 +123,25 @@
         "story": [
             [
                 {
-                    "text": "Route 15 was the Hopkins Street half of [Route 10](service:key-10). The two were separated on September 26, 1943, on the order of the Office of Defense Transportation, and the change became permanent.",
+                    "text": "Route 15 was the Hopkins Street half of [Route 10](service:key-10). The two were separated on September 26, 1943, in wartime, by a federal order, and were never joined again.",
                     "basis": {
-                        "claims": ["history-of-piedmont/1943-09-26-route-10-split"]
+                        "claims": [
+                            "history-of-piedmont/1943-09-26-route-10-split",
+                            "national-archives-guide-rg-219/coordinated-domestic-transportation-in-the-war"
+                        ],
+                        "reasoning": "The history names the Office of Defense Transportation. That it was a federal office of the war is from the National Archives."
                     }
                 }
             ],
             [
                 {
-                    "text": "The order came in wartime, and it reached further than one route. The same day, [Route 11](service:key-11) was split in the same way,",
+                    "text": "The Office of Defense Transportation was the federal office that directed how the country's transport was used during World War II.",
+                    "basis": {
+                        "claims": ["national-archives-guide-rg-219/coordinated-domestic-transportation-in-the-war"]
+                    }
+                },
+                {
+                    "text": " Its order reached further than one route. The same day, [Route 11](service:key-11) was split in the same way,",
                     "basis": {
                         "claims": ["history-of-piedmont/1943-09-26-route-11-split"]
                     }

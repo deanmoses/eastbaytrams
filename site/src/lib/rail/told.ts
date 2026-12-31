@@ -71,6 +71,8 @@ export interface Told {
     drawn: 'all' | 'part';
     opened: Dated[];
     closed: Dated[];
+    /** The streets it stopped running on while it went on elsewhere, each with the day: a later routing lacks them. */
+    left: Dated[];
     /** Where it really ended, by the name of today in that town. An end it only carries on from is left out. */
     ends: string[];
     /** The streets it rode, in order, one list to a run. */
@@ -286,6 +288,49 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         };
     };
 
+    /**
+     * The tracks a service stopped riding while it went on elsewhere, each with the day: those of its earlier routings
+     * that a later routing, with a first day, no longer has. What the rails did after that day was not the service's.
+     */
+    function leftOf(service: Service): Map<string, { date: string; claims: string[] }> {
+        const left = new Map<string, { date: string; claims: string[] }>();
+        const ridden = new Set<string>();
+        for (const routing of service.routings ?? []) {
+            const now = new Set(routing.runs.flatMap((run) => run.legs.map((leg) => leg.track)));
+            const from = routing.when !== undefined && 'from' in routing.when ? routing.when.from : undefined;
+            if (from !== undefined) {
+                for (const track of ridden) {
+                    if (!now.has(track) && !left.has(track)) {
+                        left.set(track, { date: from.date, claims: from.basis?.claims ?? [] });
+                    }
+                }
+            }
+            for (const track of now) ridden.add(track);
+        }
+        return left;
+    }
+
+    /**
+     * The days a service left streets it had ridden, the streets of each day together. A street whose rails closed
+     * that day is told as the closing, and not again here.
+     */
+    function leavingsOf(service: Service): Dated[] {
+        const closings = happenedOn(service).filter((one) => one.what === 'closed');
+        const left = [...leftOf(service)].filter(([track, one]) =>
+            closings.every((closing) => !(closing.track === track && plain(closing.written) === plain(one.date))),
+        );
+        return [...new Set(left.map(([, one]) => one.date))].map((date) => {
+            const then = left.filter(([, one]) => one.date === date);
+            const names = then.flatMap(([track]) => trackOf.get(track)?.name ?? []);
+            return dated(
+                LIST.format([...new Set(names)]),
+                date,
+                then.flatMap(([, one]) => one.claims),
+                [],
+            );
+        });
+    }
+
     /** A service's openings or closings: those of its rails, each once, and its own first or last day. */
     function datesOf(service: Service, what: Happened['what'], whole: string): Dated[] {
         const life = service.when !== undefined && 'on' in service.when ? undefined : service.when;
@@ -294,11 +339,16 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         const began = life?.from?.date;
         const onRails = happenedOn(service).filter((one) => one.what === what);
         // What happened before the service's first day or after its last was other services' doing on the same rails.
-        const happened = onRails.filter(
-            (one) =>
+        // So was what happened on a street after the service had left it.
+        const gone = leftOf(service);
+        const happened = onRails.filter((one) => {
+            const after = gone.get(one.track)?.date;
+            return (
                 (began === undefined || order(plain(one.written), plain(began)) >= 0) &&
-                (last === undefined || order(plain(one.written), plain(last)) <= 0),
-        );
+                (last === undefined || order(plain(one.written), plain(last)) <= 0) &&
+                (after === undefined || order(plain(one.written), plain(after)) <= 0)
+            );
+        });
         const keyOf = (one: Happened): string => `${one.written}|${one.as ?? ''}`;
         const together = [...new Set(happened.map((one) => keyOf(one)))].map((key) => {
             const same = happened.filter((one) => keyOf(one) === key);
@@ -327,7 +377,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
             day.part = whole;
         }
         // On its last day all of a service ended but what had closed before, whichever of its rails have a day held.
-        const closedBefore = what === 'closed' && together.some((one) => one !== day);
+        const closedBefore = what === 'closed' && (together.some((one) => one !== day) || gone.size > 0);
         const left = closedBefore ? whole.replace('whole', 'rest of the') : whole;
         if (what === 'closed' && day !== undefined) day.part = left;
         return [
@@ -447,6 +497,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
             drawn: partly ? 'part' : 'all',
             opened: datesOf(service, 'opened', whole),
             closed: datesOf(service, 'closed', whole),
+            left: leavingsOf(service),
             ...path,
             ends: path.ends.map((end) => endCalled.get(`${service.id} ${end}`) ?? end),
             known: knownOf(service),

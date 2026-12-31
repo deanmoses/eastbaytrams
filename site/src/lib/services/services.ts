@@ -242,8 +242,9 @@ function busesOf(id: string, overlaps: Overlaps): { buses: BusNow[]; covered: nu
  * were already there, so it reads as the change.
  * `mixed` says whether the service ever ran anything but electric cars.
  */
-function didOf(what: 'opened' | 'closed', entry: Dated, mixed: boolean): string {
+function didOf(what: Event['what'], entry: Dated, mixed: boolean): string {
     if (what === 'closed') return 'Closed';
+    if (what === 'left') return 'Left';
     if (entry.as === undefined) return 'Opened';
     const power = `${entry.as === 'electric' ? 'an' : 'a'} ${entry.as} line`;
     if (entry.from !== undefined) return `Became ${power}`;
@@ -399,6 +400,7 @@ export function servicePages(
         const dated = [
             ...held.opened.map((entry) => ({ what: 'opened' as const, entry })),
             ...held.closed.map((entry) => ({ what: 'closed' as const, entry })),
+            ...held.left.map((entry) => ({ what: 'left' as const, entry })),
         ];
         const frame = frameOf(rode);
         const events = dated

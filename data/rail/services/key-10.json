@@ -143,12 +143,144 @@
                     "reasoning": "The way by 13th Street is not held: the list names the street and not its ends."
                 }
             }
+        },
+        {
+            "when": {
+                "from": {
+                    "date": "1943-09-26",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1943-09-26-route-10-split"]
+                    }
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ot-broadway",
+                            "between": ["12th St", "Piedmont Ave"]
+                        },
+                        {
+                            "track": "ot-piedmont-ave",
+                            "between": ["Broadway", "Pleasant Valley Ave"]
+                        },
+                        {
+                            "track": "ot-pleasant-valley-ave",
+                            "between": ["Piedmont Ave", "Moraga Ave"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "ot-moraga-ave",
+                            "between": ["Pleasant Valley Ave", "Highland Ave"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "ot-highland-ave",
+                            "between": ["Moraga Ave", "Highland Avenue near Crocker Avenue"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": ["history-of-piedmont/1943-09-26-route-10-split", "tundria-1932/route-10"],
+                        "reasoning": "The history has route 10 keep the Piedmont line when the Hopkins line was taken from it. The streets are those of that half in the list of 1932. Its loop downtown by 9th, Franklin and 8th streets is not held.",
+                        "inferred": true
+                    }
+                }
+            ]
         }
     ],
     "page": {
         "slug": "10-piedmont-and-hopkins",
         "title": "Piedmont and Hopkins",
         "photo": "key-route-inn-broadway-at-22nd-street-oakland",
+        "story": [
+            [
+                {
+                    "text": "Route 10 was one of the oldest lines in the East Bay.",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1876-opened", "chicagorailfan/hopkins-street-row"],
+                        "reasoning": "Both of its halves had horse cars in the 1870s, by sources that differ on the year. Of the tram lines the records hold, only the one on Telegraph Avenue began sooner."
+                    }
+                },
+                {
+                    "text": " [Piedmont](town:piedmont), the town at the top of the line, started life as a streetcar suburb.",
+                    "basis": {
+                        "claims": ["history-of-piedmont/piedmont-originated-as-a-streetcar-suburb"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "For its first fifty years it was two separate lines: one from downtown Oakland up Piedmont Avenue into Piedmont, and one out Hopkins Street, today's MacArthur Boulevard, in East Oakland.",
+                    "basis": {
+                        "claims": [
+                            "history-of-piedmont/1925-10-15-piedmont-and-hopkins-lines-consolidated",
+                            "tundria-1932/route-10"
+                        ],
+                        "reasoning": "The history names the two lines. Where each ran is from the list of 1932."
+                    }
+                },
+                {
+                    "text": " They were joined on October 15, 1925,",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1925-10-15-piedmont-and-hopkins-lines-consolidated"]
+                    }
+                },
+                {
+                    "text": " and the joined line was given the number 10 on June 4, 1928.",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1928-06-04-designation-changed-from-a-to-no-10"]
+                    }
+                },
+                {
+                    "text": " Above Pleasant Valley Avenue the Piedmont line left the streets and ran on ground of its own, more of it than any other line had.",
+                    "basis": {
+                        "claims": ["history-of-piedmont/most-private-right-of-way-of-any-line"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "On September 26, 1943, in wartime, a federal order separated the two lines again. Route 10 kept the Piedmont line, and the Hopkins Street line became [Route 15](service:key-15). They were never joined again.",
+                    "basis": {
+                        "claims": [
+                            "history-of-piedmont/1943-09-26-route-10-split",
+                            "national-archives-guide-rg-219/coordinated-domestic-transportation-in-the-war"
+                        ],
+                        "reasoning": "The history names the Office of Defense Transportation. That it was a federal office of the war is from the National Archives."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The Office of Defense Transportation was the federal office that directed how the country's transport was used during World War II.",
+                    "basis": {
+                        "claims": ["national-archives-guide-rg-219/coordinated-domestic-transportation-in-the-war"]
+                    }
+                },
+                {
+                    "text": " Its order reached further than one route. The same day, [Route 11](service:key-11) was split in the same way,",
+                    "basis": {
+                        "claims": ["history-of-piedmont/1943-09-26-route-11-split"]
+                    }
+                },
+                {
+                    "text": " and [Route 1](service:key-1) and [Route 3](service:key-3) were sent down 7th Street to the Moore shipyards.",
+                    "basis": {
+                        "claims": ["western-railroader-news/1943-09-26-lines-1-and-3-to-the-shipyard"]
+                    }
+                },
+                {
+                    "text": " In San Francisco that autumn, the same office put forward a plan to abandon some bus and streetcar lines \"to save equipment and man-hours\".",
+                    "basis": {
+                        "claims": ["western-railroader-news/1943-10-plan-to-revise-san-francisco-transit-lines"]
+                    }
+                }
+            ]
+        ],
         "caveat": [
             {
                 "text": "The sources do not name the streets between Piedmont Avenue and Highland Avenue.",

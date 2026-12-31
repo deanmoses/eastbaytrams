@@ -34,6 +34,7 @@ The pages of the historic services, towns, companies and traces, their photograp
 ## Services
 
 - **A page's openings and closings are those of the rails its service rode,** so a date on a page changes when a track's `use` does, and one track's date shows on the page of every service that rode it.
+- **A service that a later routing takes off a street is told as having left it that day,** in "Key dates", and what the rails did after is not on its page. So when a route is cut back or split, give it a routing from that day, with the day's claims on the routing's `from`.
 - **A train's page says "train" and never "tram".**
 - **No page is of a lettered service.** A letter is told only as another of a service's `names`, where the research ties that line to it.
 - **No page's copy gives the date of the 1932 list.** A reader has no interest in it. A page's sources name the list.

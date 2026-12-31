@@ -63,9 +63,9 @@ export interface FormerName {
     until: string | undefined;
 }
 
-/** An opening or closing, in words for a page. */
+/** An opening, a closing, or the service leaving streets it went on without, in words for a page. */
 export interface Event {
-    what: 'opened' | 'closed';
+    what: 'opened' | 'closed' | 'left';
     part: string;
     /** Whether it holds for the whole service. */
     whole: boolean;
@@ -77,7 +77,8 @@ export interface Event {
     change: boolean;
     /**
      * What happened, in words: `Opened`, `Closed`, or for a service that ever ran anything but electric cars,
-     * `Opened as a horse line` and then `Became an electric line` for the same part.
+     * `Opened as a horse line` and then `Became an electric line` for the same part. `Left` where the service
+     * stopped running there and went on elsewhere.
      */
     did: string;
     /** The notes the date rests on. A date with none is a guess. */
