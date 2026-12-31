@@ -11,6 +11,7 @@ off.
     import LineName from '#lib/blocks/LineName.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import SmallPrint from '#lib/blocks/SmallPrint.svelte';
+    import StreetRow from '#lib/blocks/StreetRow.svelte';
     import Notes from '#lib/blocks/Notes.svelte';
     import Story from '#lib/blocks/Story.svelte';
     import Works from '#lib/blocks/Works.svelte';
@@ -18,9 +19,10 @@ off.
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import type { TramHere } from '#lib/towns/types.ts';
+    import { alongOf, descriptionOf, eraOf, scaleOf, trainsOf } from '#lib/towns/wording.ts';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
-    import { described, townTitle } from '#lib/head.ts';
-    import { capital, counted, inMiles, inWords, joiner, milesOf, spelled, wasCalled, yearWords } from '#lib/words.ts';
+    import { townTitle } from '#lib/head.ts';
+    import { capital, counted, joiner, milesOf } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -28,12 +30,6 @@ off.
 
     const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
     const ran = { tram: 'Trams', key: 'Key Route trains', sp: 'Southern Pacific trains' };
-    /** The answer to "were there trams here?", in a sentence. */
-    const answer = $derived(
-        town.metres.tram > 0
-            ? `Trams ran along ${inMiles(town.metres.tram)} miles of ${town.name}\u{2019}s streets.`
-            : `No tram line is drawn inside ${town.name}\u{2019}s limits of today.`,
-    );
     /** The first and the last tram, where a source gives them. */
     const events = $derived([
         ...(town.first === undefined ? [] : [{ ...town.first, label: 'First tram' }]),
@@ -45,64 +41,13 @@ off.
     const single = $derived(town.trams.length === 1);
     /** The companies that ran the town's trams, and not only its trains. */
     const tramFirms = $derived(data.companies.filter((company) => company.trams));
-    /** Where a single tram line ran: its street or two by name, and nothing for more, which a sentence cannot hold. */
-    const along = $derived.by(() => {
-        const streets = town.streets.filter((street) => street.kinds.includes('tram')).map((street) => street.name);
-        return streets.length > 0 && streets.length <= 2 ? ` along ${list.format(streets)}` : '';
-    });
-    /**
-     * When trams ran here, in a sentence: the years where a source gives both, and the answer alone where none ran.
-     * A town with more than one tram line was "a city of trams", and one with a single line "a tram town".
-     */
-    const era = $derived.by(() => {
-        if (town.metres.tram === 0) return answer;
-        const was = `${town.name} was ${single ? 'a tram town' : 'a city of trams'}`;
-        if (town.first === undefined || town.last === undefined) return `${was}.`;
-        const [from, to] = [town.first.date.slice(0, 4), town.last.date.slice(0, 4)];
-        // A first tram known only as running by a day gives no count of years.
-        return town.first.when === inWords(town.first.date)
-            ? `For ${Number(to) - Number(from)} years, from ${from} to ${to}, ${was}.`
-            : `${capital(yearWords(town.first))} ${was}, and it stayed one until ${to}.`;
-    });
-    /** A single tram line's trains, in a sentence: "Two train lines served the city as well." */
-    const also = $derived(
-        town.trains.length > 0
-            ? `${capital(counted(town.trains.length, 'train line', 'train lines', true))} served the city as well.`
-            : undefined,
-    );
-    /** How much rail the town had, in a sentence: its tram lines, its train lines and how many streets carried them. */
-    const scale = $derived.by(() => {
-        const lines = [
-            ...(town.trams.length > 0 ? [[town.trams.length, 'tram line'] as const] : []),
-            ...(town.trains.length > 0 ? [[town.trains.length, 'train line'] as const] : []),
-        ].map(([count, noun], at) => counted(count, noun, `${noun}s`, at === 0));
-        if (lines.length === 0) return undefined;
-        const streets = town.streets.length;
-        const over =
-            streets > 0
-                ? ` over ${streets <= 12 ? spelled(streets) : String(streets)} of the city\u{2019}s streets`
-                : '';
-        return `${capital(list.format(lines))} carried passengers${over}.`;
-    });
-    /** The years of the first and the last tram, where a source gives both. */
-    const years = $derived(
-        town.first === undefined || town.last === undefined
-            ? []
-            : [`The first ran in ${town.first.date.slice(0, 4)} and the last in ${town.last.date.slice(0, 4)}.`],
-    );
-    const description = $derived(
-        described([
-            `${town.metres.tram > 0 ? 'Yes. ' : ''}${answer}`,
-            ...years,
-            'The map, every line and street, and what became of them.',
-        ]),
-    );
+    const along = $derived(alongOf(town));
 </script>
 
 <PageHead
     kind="article"
     title={townTitle(town.name)}
-    {description}
+    description={descriptionOf(town)}
     trail={[
         { name: 'East Bay Historic Rail Network', path: resolve('/history') },
         { name: 'Tram towns', path: resolve('/towns') },
@@ -128,7 +73,7 @@ off.
         ]}
     >
         <p>
-            {era}
+            {eraOf(town)}
             {#snippet firms(these: typeof data.companies)}
                 {#each these as company, at (company.slug)}
                     <a href={resolve('/companies/[slug]', { slug: company.slug })}>{company.name}</a>{joiner(
@@ -155,9 +100,9 @@ off.
                 {:else}
                     It was part of <a href={resolve('/history')}>the East Bay’s tram network</a>.
                 {/if}
-                {also}
+                {trainsOf(town)}
             {:else}
-                {scale}
+                {scaleOf(town)}
                 {#if data.companies.length > 0}
                     {capital(counted(data.companies.length, 'company', 'companies', true))}
                     ran this network: {@render firms(data.companies)}.
@@ -239,8 +184,7 @@ off.
                 </thead>
                 <tbody>
                     {#each town.streets as street (street.name)}
-                        <tr>
-                            <th scope="row">{street.name}</th>
+                        <StreetRow name={street.name} formerly={street.formerly} columns={3}>
                             <td>{milesOf(street.metres)}</td>
                             <td>
                                 {#each street.lines as line, at (line.slug)}
@@ -251,12 +195,7 @@ off.
                                     {list.format(street.kinds.map((kind) => ran[kind]))}
                                 {/each}
                             </td>
-                        </tr>
-                        {#each street.formerly as old (old.name + old.where)}
-                            <tr class="formerly">
-                                <td colspan="3">{wasCalled(old)}</td>
-                            </tr>
-                        {/each}
+                        </StreetRow>
                     {/each}
                 </tbody>
             </table>
@@ -272,17 +211,3 @@ off.
         </section>
     {/if}
 </main>
-
-<style>
-    /* A street's old name has a row of its own under the street's, so that it is no part of the street's name as a
-       screen reader says it with each cell. No rule is drawn between the two rows, and the note sits close under the
-       street. */
-    tr:has(+ .formerly) > * {
-        border-bottom: 0;
-        padding-bottom: 0;
-    }
-
-    .formerly td {
-        padding-top: 0;
-    }
-</style>

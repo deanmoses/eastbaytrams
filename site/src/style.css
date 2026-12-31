@@ -141,6 +141,28 @@ textarea {
     color: inherit;
 }
 
+/* A field to type in. The dropdown beside one is Dropdown.svelte. One that cannot be used yet stays in its place, so
+   the form does not jump, but looks set aside: a dashed border, and a hint in it that says what to do first. */
+input[type='text'] {
+    width: 100%;
+    padding: var(--space-xs);
+    border: 1px solid var(--green);
+    border-radius: 0;
+    background: var(--paper);
+}
+
+input[type='text']:disabled {
+    border-style: dashed;
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+input[type='text']:disabled::placeholder {
+    opacity: 1;
+    color: inherit;
+    font-style: italic;
+}
+
 :focus-visible {
     outline: 2px solid var(--green);
     outline-offset: 0.15em;
@@ -249,10 +271,11 @@ table {
     font-variant-numeric: lining-nums tabular-nums;
 }
 
+/* StreetRow.svelte sets --row-rule and --row-foot, to join a row to the one under it. */
 th,
 td {
-    padding: var(--space-xs) var(--space-s) var(--space-xs) 0;
-    border-bottom: 1px solid var(--khaki);
+    padding: var(--space-xs) var(--space-s) var(--row-foot, var(--space-xs)) 0;
+    border-bottom: var(--row-rule, 1px solid var(--khaki));
     text-align: start;
     vertical-align: top;
 }

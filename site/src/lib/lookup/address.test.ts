@@ -7,7 +7,7 @@ import { networkOf } from '../map/network.ts';
 import { readMap, readRecords } from '../rail/read-records.ts';
 import { allCalled } from '../rail/records.ts';
 import type { Point } from '../map/types.ts';
-import { corners, house, isAddresses } from './address.ts';
+import { corners, house, isAddresses, suggestions } from './address.ts';
 import type { Addresses, Block } from './address.ts';
 import { servicesNear } from './near.ts';
 
@@ -125,4 +125,17 @@ test('a corner the historic lines met at is on those lines', () => {
     assert.ok(quiet);
     const [nearest] = servicesNear(read, quiet, called);
     assert.ok(nearest && nearest.metres > 100 && nearest.metres < 500, `${String(nearest?.metres)} m`);
+});
+
+test('a street is suggested by how it starts, then by a later word, eight at most', () => {
+    const names = ['Alcatraz Ave', 'Park Blvd', 'San Pablo Ave', 'South Park Dr'];
+    assert.deepEqual(suggestions(names, ' PARK'), ['Park Blvd', 'South Park Dr']);
+    assert.deepEqual(suggestions(names, ''), []);
+    assert.equal(
+        suggestions(
+            Array.from({ length: 20 }, (_, at) => `Oak ${String(at)}`),
+            'oak',
+        ).length,
+        8,
+    );
 });

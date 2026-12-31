@@ -5,6 +5,7 @@ It is a plain form, so it works with no script.
 -->
 <script lang="ts">
     import { resolve } from '$app/paths';
+    import Dropdown from './Dropdown.svelte';
 
     interface Props {
         /** Each place the lookup covers, with the name `/near` knows it by in its address. */
@@ -16,13 +17,13 @@ It is a plain form, so it works with no script.
 
 <form action={resolve('/near')}>
     <label for="town">Your town</label>
-    <span class="pick">
-        <select id="town" name="place" required>
+    <span class="town">
+        <Dropdown id="town" name="place" required>
             <option value="">Choose one</option>
             {#each places as { name, place } (place)}
                 <option value={place}>{name}</option>
             {/each}
-        </select>
+        </Dropdown>
     </span>
     <button type="submit">Find my street</button>
 </form>
@@ -49,39 +50,15 @@ It is a plain form, so it works with no script.
         font-size: var(--size-small);
     }
 
-    .pick {
-        position: relative;
+    .town {
         flex: 1 1 12rem;
-    }
-
-    .pick::after {
-        content: '';
-        position: absolute;
-        top: 50%;
-        right: var(--space-s);
-        width: 0.7em;
-        height: 0.45em;
-        background: var(--green);
-        translate: 0 -50%;
-        clip-path: polygon(0 0, 100% 0, 50% 100%);
-        pointer-events: none;
-    }
-
-    select,
-    button {
-        padding: var(--space-xs) var(--space-s);
-        border: 1px solid var(--green);
-        border-radius: 0;
-    }
-
-    select {
-        width: 100%;
-        background: var(--paper);
-        appearance: none;
     }
 
     button {
         flex: 1 1 auto;
+        padding: var(--space-xs) var(--space-s);
+        border: 1px solid var(--green);
+        border-radius: 0;
         background: var(--green);
         color: var(--paper);
         cursor: pointer;

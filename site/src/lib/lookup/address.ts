@@ -158,3 +158,17 @@ export function crossings({ streets }: Addresses): Map<string, string[]> {
         ]),
     );
 }
+
+// The list under the street field shows this many streets at most.
+const SUGGESTED = 8;
+
+/** The streets the letters typed could mean: those that start with them, then those with a word that does. */
+export function suggestions(names: string[], typed: string): string[] {
+    const letters = typed.trim().toLowerCase();
+    if (letters === '') return [];
+    const starts = names.filter((name) => name.toLowerCase().startsWith(letters));
+    const holds = names.filter(
+        (name) => !name.toLowerCase().startsWith(letters) && name.toLowerCase().includes(` ${letters}`),
+    );
+    return [...starts, ...holds].slice(0, SUGGESTED);
+}

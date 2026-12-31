@@ -10,13 +10,16 @@ the place's streets are fetched as a file, and what is typed goes nowhere.
     import { page as here } from '$app/state';
     import { onMount } from 'svelte';
     import CellNote from '#lib/blocks/CellNote.svelte';
+    import Dropdown from '#lib/blocks/Dropdown.svelte';
     import MapFigure from '#lib/blocks/MapFigure.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
-    import { corners, crossings, house, isAddresses } from '#lib/lookup/address.ts';
+    import { corners, crossings, house, isAddresses, suggestions } from '#lib/lookup/address.ts';
     import type { Addresses } from '#lib/lookup/address.ts';
+    import { far, linesNear, minutes } from '#lib/lookup/answer.ts';
     import { WALK, servicesNear, told, within } from '#lib/lookup/near.ts';
     import type { Near } from '#lib/lookup/near.ts';
+    import StreetSearch from '#lib/lookup/StreetSearch.svelte';
     import ZoomMap from '#lib/map/ZoomMap.svelte';
     import { BOUNDS, streetsOfToday } from '#lib/map/today.ts';
     import type { Base, Frame, Point, Street } from '#lib/map/types.ts';
@@ -30,8 +33,6 @@ the place's streets are fetched as a file, and what is typed goes nowhere.
     // The map shows this far from the spot to each side and up and down, in metres: the walk, and a little more.
     const ACROSS = 1300;
     const UP = 1000;
-    // A walker covers this many metres in a minute.
-    const PACE = 80;
 
     const ran = { tram: 'Tram', key: 'Key Route train', sp: 'Southern Pacific train' };
 
@@ -94,69 +95,17 @@ the place's streets are fetched as a file, and what is typed goes nowhere.
     const met = $derived(fetched === undefined ? new Map<string, string[]>() : crossings(fetched.addresses));
     /** The street typed, as the file names it: a visitor need not match its capitals. */
     const chosen = $derived(names.find((name) => name.toLowerCase() === street.trim().toLowerCase()));
-
-    // The list under the street field shows this many streets at most.
-    const SUGGESTED = 8;
-    /** Whether the street field has the keyboard. */
-    let listening = $state(false);
-    /** Which street of the list the arrow keys are on. */
-    let active = $state(0);
-    /** The streets the letters typed could mean: those that start with them, then those with a word that does. */
-    const suggested = $derived.by(() => {
-        const letters = street.trim().toLowerCase();
-        if (letters === '') return [];
-        const starts = names.filter((name) => name.toLowerCase().startsWith(letters));
-        const holds = names.filter(
-            (name) => !name.toLowerCase().startsWith(letters) && name.toLowerCase().includes(` ${letters}`),
-        );
-        return [...starts, ...holds].slice(0, SUGGESTED);
-    });
-    /** The list shows while the field has the keyboard and what is typed is not yet one street and no other. */
-    const open = $derived(listening && suggested.length > 0 && !(suggested.length === 1 && suggested[0] === chosen));
-
-    function typed(): void {
-        cross = '';
-        active = 0;
-    }
-
-    function pick(name: string): void {
-        street = name;
-        cross = '';
-        active = 0;
-    }
-
-    /** The arrow keys move through the list, Enter takes the street they are on, and Escape closes it. */
-    function keyed(event: KeyboardEvent): void {
-        if (!open) return;
-        switch (event.key) {
-            case 'ArrowDown':
-            case 'ArrowUp': {
-                event.preventDefault();
-                const step = event.key === 'ArrowDown' ? 1 : suggested.length - 1;
-                active = (active + step) % suggested.length;
-                break;
-            }
-            case 'Enter': {
-                event.preventDefault();
-                const name = suggested[active];
-                if (name !== undefined) pick(name);
-                break;
-            }
-            case 'Escape': {
-                listening = false;
-                break;
-            }
-            default:
-        }
-    }
+    const suggested = $derived(suggestions(names, street));
 
     /** What the empty street field says once it can be used. Before that it says nothing. */
     const streetHint = $derived.by(() => {
         if (file === '') return '';
         return fetched === undefined ? 'Loading\u{2026}' : 'Start typing, then pick';
     });
+    /** A house number does in place of a cross street, so the list closes once one is typed. */
+    const crossClosed = $derived(chosen === undefined || number.trim() !== '');
     /** What the cross street list says before one is chosen. While it cannot be used it says nothing. */
-    const crossHint = $derived(chosen === undefined || number.trim() !== '' ? '' : 'Choose one');
+    const crossHint = $derived(crossClosed ? '' : 'Choose one');
     const blocks = $derived(chosen === undefined ? [] : (streets[chosen] ?? []));
     const crossStreets = $derived(chosen === undefined ? [] : (met.get(chosen) ?? []));
 
@@ -177,37 +126,6 @@ the place's streets are fetched as a file, and what is typed goes nowhere.
     const found = $derived(spot === undefined ? [] : told(servicesNear(data.network, spot.at, data.called)));
     const near = $derived(within(found));
     const inWalk = $derived(near.filter((service) => service.metres <= WALK));
-    const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
-
-    /** A distance as a visitor would say it: feet up to a tenth of a mile, then miles. */
-    function far(metres: number): string {
-        const feet = metres * 3.28084;
-        if (feet < 75) return 'on the street itself';
-        if (feet < 528) return `${String(Math.round(feet / 50) * 50)} feet`;
-        return `${(metres / 1609.344).toFixed(1)} miles`;
-    }
-    const minutes = (metres: number): number => Math.max(1, Math.round(metres / PACE));
-
-    const NUMBERS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
-    /** A count as the first word of a sentence: a word up to twelve, and figures beyond. */
-    const opening = (count: number): string => NUMBERS[count - 1] ?? String(count);
-
-    /** How many lines of each kind, in words: "Two tram lines and 1 Southern Pacific train line". */
-    function counted(services: Near[]): string {
-        const kinds = [
-            { kind: 'tram', one: 'tram line', many: 'tram lines' },
-            { kind: 'key', one: 'Key Route train line', many: 'Key Route train lines' },
-            { kind: 'sp', one: 'Southern Pacific train line', many: 'Southern Pacific train lines' },
-        ];
-        const counts = kinds.flatMap(({ kind, one, many }) => {
-            const count = services.filter((service) => service.kind === kind).length;
-            return count === 0 ? [] : [{ count, words: count === 1 ? one : many }];
-        });
-        // The first number opens the sentence, so it is a word, with a capital.
-        return list.format(
-            counts.map(({ count, words }, index) => `${index === 0 ? opening(count) : String(count)} ${words}`),
-        );
-    }
 
     const pageOf = (service: Near) => data.pages.find((page) => page.id === service.id);
     /** A row of the answer: a line with its page, where it has one. */
@@ -304,64 +222,28 @@ the place's streets are fetched as a file, and what is typed goes nowhere.
             event.preventDefault();
         }}
     >
-        <label>
+        <label class="field">
             <span class="name">Town</span>
-            <span class="pick">
-                <select bind:value={file} onchange={choosePlace}>
-                    <option value="">Choose one</option>
-                    {#each data.places as option (option.file)}
-                        <option value={option.file}>{option.name}</option>
-                    {/each}
-                </select>
-            </span>
+            <Dropdown bind:value={file} onchange={choosePlace}>
+                <option value="">Choose one</option>
+                {#each data.places as option (option.file)}
+                    <option value={option.file}>{option.name}</option>
+                {/each}
+            </Dropdown>
         </label>
-        <div class="field">
-            <label for="street">Street</label>
-            <input
+        <div class={['field', { waiting: fetched === undefined }]}>
+            <label class="name" for="street">Street</label>
+            <StreetSearch
                 id="street"
-                type="text"
-                role="combobox"
-                aria-autocomplete="list"
-                aria-expanded={open}
-                aria-controls="street-list"
-                aria-activedescendant={open && suggested[active] !== undefined ? `street-${String(active)}` : undefined}
-                autocomplete="off"
-                data-1p-ignore
-                data-lpignore="true"
-                data-bwignore
-                data-form-type="other"
-                autocapitalize="words"
-                spellcheck="false"
+                {suggested}
+                {chosen}
                 placeholder={streetHint}
                 disabled={fetched === undefined}
                 bind:value={street}
-                oninput={typed}
-                onfocus={() => (listening = true)}
-                onblur={() => (listening = false)}
-                onkeydown={keyed}
+                onchange={() => (cross = '')}
             />
-            {#if open}
-                <ul id="street-list" role="listbox" aria-label="Streets">
-                    {#each suggested as name, index (name)}
-                        <!-- The keyboard reaches an option through the field: the arrow keys and Enter, in `keyed`. -->
-                        <li
-                            id="street-{index}"
-                            role="option"
-                            aria-selected={index === active}
-                            class={{ active: index === active }}
-                            onpointerdown={(event) => {
-                                // Keeps the field from losing its place before the street is taken.
-                                event.preventDefault();
-                                pick(name);
-                            }}
-                        >
-                            {name}
-                        </li>
-                    {/each}
-                </ul>
-            {/if}
         </div>
-        <label>
+        <label class={['field', { waiting: chosen === undefined }]}>
             <span class="name">House number</span>
             <input
                 type="text"
@@ -375,16 +257,14 @@ the place's streets are fetched as a file, and what is typed goes nowhere.
                 bind:value={number}
             />
         </label>
-        <label>
+        <label class={['field', { waiting: crossClosed }]}>
             <span class="name">or cross street</span>
-            <span class="pick">
-                <select disabled={chosen === undefined || number.trim() !== ''} bind:value={cross}>
-                    <option value="">{crossHint}</option>
-                    {#each crossStreets as name (name)}
-                        <option value={name}>{name}</option>
-                    {/each}
-                </select>
-            </span>
+            <Dropdown disabled={crossClosed} bind:value={cross}>
+                <option value="">{crossHint}</option>
+                {#each crossStreets as name (name)}
+                    <option value={name}>{name}</option>
+                {/each}
+            </Dropdown>
         </label>
     </form>
 
@@ -405,7 +285,7 @@ the place's streets are fetched as a file, and what is typed goes nowhere.
         {:else if spot !== undefined}
             {#if inWalk.length > 0}
                 <p class="answer">
-                    {counted(inWalk)} ran within a ten-minute walk of {spot.words}.
+                    {linesNear(inWalk)} ran within a ten-minute walk of {spot.words}.
                 </p>
             {:else}
                 <p class="answer">
@@ -503,104 +383,19 @@ the place's streets are fetched as a file, and what is typed goes nowhere.
         margin-top: var(--space-xl);
     }
 
-    label:has(.name),
     .field {
         display: grid;
         gap: var(--space-2xs);
     }
 
-    .field {
-        position: relative;
-    }
-
-    ul {
-        position: absolute;
-        z-index: 1;
-        top: 100%;
-        right: 0;
-        left: 0;
-        margin: 0;
-        padding: 0;
-        border: 1px solid var(--green);
-        border-top: 0;
-        background: var(--paper);
-        list-style: none;
-    }
-
-    li {
-        padding: var(--space-xs);
-        cursor: pointer;
-    }
-
-    li.active {
-        background: var(--green);
-        color: var(--paper);
-    }
-
-    .field label,
     .name {
         font-family: var(--display);
         font-weight: 700;
         font-size: var(--size-small);
     }
 
-    input,
-    select {
-        width: 100%;
-        padding: var(--space-xs);
-        border: 1px solid var(--green);
-        border-radius: 0;
-        background: var(--paper);
-    }
-
-    /* A dropdown's own arrow is the browser's, thin and hard against the border. This one is the page's: a solid
-       triangle in the ink, set in from the edge. */
-    select {
-        padding-right: calc(var(--space-s) * 2 + 0.7em);
-        appearance: none;
-    }
-
-    .pick {
-        position: relative;
-        display: block;
-    }
-
-    .pick::after {
-        content: '';
-        position: absolute;
-        top: 50%;
-        right: var(--space-s);
-        width: 0.7em;
-        height: 0.45em;
-        background: var(--green);
-        translate: 0 -50%;
-        clip-path: polygon(0 0, 100% 0, 50% 100%);
-        pointer-events: none;
-        print-color-adjust: exact;
-    }
-
-    /* A field that cannot be used yet stays in its place, so the form does not jump, but looks set aside: a dashed
-       border, its name and arrow faded, and a hint in it that says what to do first. */
-    input:disabled,
-    select:disabled {
-        border-style: dashed;
-        opacity: 0.65;
-        cursor: not-allowed;
-    }
-
-    input:disabled::placeholder {
-        opacity: 1;
-        color: inherit;
-        font-style: italic;
-    }
-
-    select:disabled {
-        font-style: italic;
-    }
-
-    label:has(:disabled) .name,
-    .field:has(:disabled) label,
-    .pick:has(select:disabled)::after {
+    /* The name of a field that cannot be used yet is faded, as the field is. */
+    .waiting .name {
         opacity: 0.45;
     }
 
