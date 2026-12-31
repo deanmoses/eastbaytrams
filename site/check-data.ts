@@ -23,7 +23,7 @@
 
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { DATA, isRecord, validator } from './data-schemas.ts';
+import { DATA, isRecord, refusals, validator } from './data-schemas.ts';
 import { addressesOf, faultsOf, partsOf, strayIn } from './src/lib/links/links.ts';
 import { plain } from './src/lib/rail/records.ts';
 
@@ -137,9 +137,7 @@ for (const [folder, schema] of Object.entries(FOLDERS)) {
         const where = `data/${folder}/${file}`;
         const record = read(path.join(DATA, folder, file));
         if (fits(record) !== true) {
-            problems.push(
-                ...(fits.errors ?? []).map((error) => `${where}: ${error.instancePath} ${error.message ?? ''}`),
-            );
+            problems.push(...refusals(fits.errors).map((line) => `${where}: ${line}`));
         }
         if (!isRecord(record)) continue;
         problems.push(...outOfOrder(record, fits.schema, schema).map((found) => `${where}: ${found}`));
@@ -455,9 +453,7 @@ if (fitsImages === undefined) throw new Error('data/schemas/photo-images.schema.
 const IMAGES = 'photos/images.json';
 const images = read(path.join(DATA, '..', IMAGES));
 if (fitsImages(images) !== true) {
-    problems.push(
-        ...(fitsImages.errors ?? []).map((error) => `${IMAGES}: ${error.instancePath} ${error.message ?? ''}`),
-    );
+    problems.push(...refusals(fitsImages.errors).map((line) => `${IMAGES}: ${line}`));
 }
 for (const id of Object.keys(isRecord(images) ? images : {})) {
     if (!photos.has(id)) problems.push(`${IMAGES}: no photograph ${id} in data/rail/photos/`);
@@ -624,7 +620,7 @@ if (fitsMap === undefined) throw new Error('data/schemas/network-map.schema.json
 const MAP = 'maps/network/data/network.geojson';
 const map = read(path.join(DATA, '..', MAP));
 if (fitsMap(map) !== true) {
-    problems.push(...(fitsMap.errors ?? []).map((error) => `${MAP}: ${error.instancePath} ${error.message ?? ''}`));
+    problems.push(...refusals(fitsMap.errors).map((line) => `${MAP}: ${line}`));
 }
 const strays = new Set<string>();
 const named = { track: new Set<string>(), service: new Set<string>(), claim: new Set<string>() };

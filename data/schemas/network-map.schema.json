@@ -256,6 +256,7 @@
                 }
             },
             "then": {
+                "description": "A guess rests on no source, so it names none.",
                 "properties": {
                     "source": false,
                     "as of": false,
@@ -263,6 +264,7 @@
                 }
             },
             "else": {
+                "description": "What is read or inferred names its `source` and its `claims`.",
                 "required": ["source", "claims"]
             }
         },

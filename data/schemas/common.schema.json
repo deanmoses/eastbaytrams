@@ -201,6 +201,7 @@
                 }
             },
             "else": {
+                "description": "Every reason but `in copyright` needs `evidence`.",
                 "required": ["evidence"],
                 "if": {
                     "properties": {
@@ -210,6 +211,7 @@
                     }
                 },
                 "then": {
+                    "description": "A `free license` needs `license` and `license url`.",
                     "required": ["license", "license url"],
                     "if": {
                         "properties": {
@@ -219,6 +221,7 @@
                         }
                     },
                     "else": {
+                        "description": "Every license but `CC0 1.0` asks for a `credit`.",
                         "required": ["credit"]
                     }
                 }

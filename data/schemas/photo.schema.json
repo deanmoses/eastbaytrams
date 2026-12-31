@@ -166,6 +166,7 @@
                 }
             },
             "else": {
+                "description": "Only a place that is `sure` to the `corner` has a `point`.",
                 "properties": {
                     "point": false
                 }
@@ -267,6 +268,7 @@
         "required": ["weak"]
     },
     "then": {
+        "description": "A `repeat` names the better copy in `repeat of`.",
         "required": ["repeat of"]
     }
 }

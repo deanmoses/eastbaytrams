@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import type { Service } from '../../built/schemas/service.d.ts';
-import { DATA, isRecord, validator } from '../../../data-schemas.ts';
+import { DATA, isRecord, refusals, validator } from '../../../data-schemas.ts';
 import { plain, readAs } from './records.ts';
 
 const ajv = validator();
@@ -14,7 +14,7 @@ const isService = ajv.compile<Service>({ $ref: 'service.schema.json' });
 
 test('route 4 fits the schema of a service, and reads as its type', () => {
     const record: unknown = JSON.parse(readFileSync(path.join(DATA, 'rail', 'services', 'key-4.json'), 'utf8'));
-    if (!isService(record)) assert.fail(ajv.errorsText(isService.errors));
+    if (!isService(record)) assert.fail(refusals(isService.errors).join('; '));
     assert.equal(record.type, 'tram');
     assert.equal(record.names?.[0]?.number, '4');
     assert.deepEqual(

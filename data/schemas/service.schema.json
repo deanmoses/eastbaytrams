@@ -46,6 +46,7 @@
                     }
                 },
                 "then": {
+                    "description": "A name has a `number`, a `name` or both.",
                     "required": ["name"]
                 }
             }
@@ -207,6 +208,7 @@
         "required": ["stub"]
     },
     "then": {
+        "description": "A stub is known only from its rails, so it has no `when`, `names` or `routings`.",
         "properties": {
             "when": false,
             "names": false,
@@ -214,6 +216,7 @@
         }
     },
     "else": {
+        "description": "A service that is no `stub` has `routings`.",
         "required": ["routings"]
     }
 }

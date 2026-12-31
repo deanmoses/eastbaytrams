@@ -62,6 +62,7 @@
         }
     },
     "then": {
+        "description": "A claim has a `quote`, a `statement` or both.",
         "required": ["statement"]
     }
 }

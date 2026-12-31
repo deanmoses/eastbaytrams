@@ -119,15 +119,18 @@
             "status": {
                 "const": "rejected"
             }
-        }
+        },
+        "required": ["status"]
     },
     "then": {
+        "description": "A rejected trace has a `rejection` and no `page`.",
         "properties": {
             "page": false
         },
         "required": ["rejection"]
     },
     "else": {
+        "description": "A trace that is not `rejected` has a `page` and no `rejection`.",
         "properties": {
             "rejection": false
         },
