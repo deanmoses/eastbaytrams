@@ -8,6 +8,7 @@ import { formerNames, numbered, spelledOut } from '../words.ts';
 import { frameOf, lengthOf } from '../map/measure.ts';
 import type { Claim, Told } from '../rail/told.ts';
 import { noteBook } from '../sources/notes.ts';
+import type { Addresses } from '../links/links.ts';
 import { datedOf, proseOf, worksOf } from '../sources/prose.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
 import type { Limits, TownPage, TramHere, StreetHere, Town, TrainHere } from './types.ts';
@@ -85,6 +86,7 @@ export function townPages(
     services: ServicePage[],
     sources: Sources,
     claims: Claim[],
+    links: Addresses,
 ): TownPage[] {
     const claimOf = new Map(claims.map((claim) => [claim.id, claim]));
     checked(towns, limits, services);
@@ -187,7 +189,7 @@ export function townPages(
         const book = noteBook(claimOf, sources, `data/rail/towns/${town.slug}.json`);
         const first = town.first === undefined ? undefined : datedOf(book, town.first);
         const last = town.last === undefined ? undefined : datedOf(book, town.last);
-        const story = proseOf(book, town.story);
+        const story = proseOf(book, town.story, links);
         return {
             name,
             slug: town.slug,

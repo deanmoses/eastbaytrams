@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { isStretch, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
-import { readClaims, readMap, readRecords, readTowns, readNames } from '../rail/read-records.ts';
+import { readClaims, readMap, readRecords, readTowns, readNames, readAddresses } from '../rail/read-records.ts';
 import { calledOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { servicePages } from '../services/services.ts';
@@ -21,6 +21,7 @@ const towns = read('maps/network/data/towns.json') as Limits[];
 const file = readMap();
 const names = readNames();
 const records = readRecords();
+const links = readAddresses();
 const network = networkOf(file, records.services);
 const sources = readSources();
 const claims = readClaims();
@@ -33,9 +34,10 @@ const services = servicePages(
     read('maps/buses/overlaps.json') as Overlaps,
     sources,
     claims,
+    links,
 );
 
-const pages = townPages(contents, towns, told, network, names, records, services, sources, claims);
+const pages = townPages(contents, towns, told, network, names, records, services, sources, claims, links);
 const page = (name: string) => {
     const found = pages.find((candidate) => candidate.name === name);
     assert.ok(found, `no page for ${name}`);

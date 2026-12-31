@@ -3,6 +3,7 @@
 // The service pages and their index both read it. .claude/rules/site-history-pages.md says more.
 import { resolve } from '$app/paths';
 import overlaps from '#buses/overlaps.json';
+import { addresses } from '#lib/links/built.ts';
 import { file, network } from '#lib/map/built.ts';
 import type { Card } from '#lib/map/types.ts';
 import { claims, names, records } from '#lib/rail/built.ts';
@@ -15,7 +16,7 @@ import { sources } from '#lib/sources/built.ts';
 export const told = toldOf(records, file, claims);
 
 /** Every service's page: the numbered trams, then the trams with no number, then the trains. */
-export const pages = servicePages(told, network, names, records, overlaps, sources, claims);
+export const pages = servicePages(told, network, names, records, overlaps, sources, claims, addresses);
 
 /** Every service of the records, with a page or without: what the index lists. */
 export const list = listOf(told, network, records, pages);

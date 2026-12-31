@@ -27,7 +27,7 @@
         "story": [
             [
                 {
-                    "text": "The East Shore and Suburban Railway began running trams on July 28, 1904.",
+                    "text": "The [East Shore and Suburban Railway](company:east-shore-and-suburban) began running trams on July 28, 1904.",
                     "basis": {
                         "claims": ["oakland-tribune/1904-07-28-opened"]
                     }
@@ -44,7 +44,7 @@
             ],
             [
                 {
-                    "text": "From January 1943 to September 1945 the Key System's Shipyard Railway carried workers between Oakland and the Kaiser shipyards in Richmond.",
+                    "text": "From January 1943 to September 1945 the [Key System](company:key-system)'s Shipyard Railway carried workers between Oakland and the Kaiser shipyards in Richmond.",
                     "basis": {
                         "claims": [
                             "western-railway-museum/shipyard-railway-1943-to-1945",

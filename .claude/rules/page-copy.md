@@ -17,6 +17,16 @@ A record's `page` is copy for the website, cited like any fact: its words name t
 - **Never write that a company ran a line after it was merged away.** Oakland Traction, the Key Route and the East Shore and Suburban merged on 21 March 1912. Tell a later line as one "the railway had built", or as part of what became the Key System.
 - **Write dates in prose month first:** February 1, 1938.
 
+## Linking it
+
+A passage's `text` may link its words to another record's page. The schema of a passage says how a link is written.
+
+- **Link a service, a company, a town or a trace where the copy first names it,** and not again in the same story.
+- **Link only a record that has a page.** A town that is no city has none, nor has a rejected trace. `site/check-data.ts` refuses the link.
+- **The words in the link are the copy's own,** as `the railway` or `Oakland Traction`: write the sentence first, then mark the words.
+- **A link never crosses from one passage to the next.** Cut the passage elsewhere, or link fewer words.
+- **Link to a page elsewhere only where a reader gains by leaving:** a source is cited by its claim, never by a link in the copy.
+
 ## Citing it
 
 - **A paragraph is a list of passages.** Cut it where the claims change: a passage is the words that rest on one set of claims, a sentence or several, or a clause where one sentence joins facts from different places. The page sets the notes' numbers after each passage, so end one at a comma or a full stop.

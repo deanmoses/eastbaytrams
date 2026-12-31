@@ -1,5 +1,6 @@
 // Every trace's page, made once at build time from the records in data/rail/traces/, the claims they rest on and the
 // sources of those. The trace pages and their index read it. .claude/rules/site-history-pages.md says more.
+import { addresses } from '#lib/links/built.ts';
 import { claims, records } from '#lib/rail/built.ts';
 import { pages as services } from '#lib/services/built.ts';
 import { sources } from '#lib/sources/built.ts';
@@ -17,4 +18,5 @@ export const pages = tracePages(
     services,
     records,
     limits.map((town) => town.name),
+    addresses,
 );

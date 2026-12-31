@@ -6,7 +6,7 @@ import { townPages } from '../towns/towns.ts';
 import type { Limits } from '../towns/types.ts';
 import { isStretch, strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
-import { readClaims, readMap, readRecords, readTowns, readNames } from '../rail/read-records.ts';
+import { readClaims, readMap, readRecords, readTowns, readNames, readAddresses } from '../rail/read-records.ts';
 import { kindOf, ranOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { servicePages } from '../services/services.ts';
@@ -20,6 +20,7 @@ const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, re
 const file = readMap();
 const names = readNames();
 const records = readRecords();
+const links = readAddresses();
 const network = networkOf(file, records.services);
 const sources = readSources();
 const claims = readClaims();
@@ -32,6 +33,7 @@ const services = servicePages(
     read('maps/buses/overlaps.json') as Overlaps,
     sources,
     claims,
+    links,
 );
 const towns = townPages(
     readTowns(),
@@ -43,9 +45,10 @@ const towns = townPages(
     services,
     sources,
     claims,
+    links,
 );
 
-const pages = companyPages(told, network, records, services, towns, sources, claims);
+const pages = companyPages(told, network, records, services, towns, sources, claims, links);
 const page = (slug: string) => {
     const found = pages.find((candidate) => candidate.slug === slug);
     assert.ok(found, `no page at ${slug}`);
@@ -103,7 +106,7 @@ test('a company that operated a service and has no page stops the build', () => 
             company.id === 'southern-pacific' ? { id: company.id, name: company.name } : company,
         ),
     };
-    assert.throws(() => companyPages(told, network, short, services, towns, sources, claims), /has no page/v);
+    assert.throws(() => companyPages(told, network, short, services, towns, sources, claims, links), /has no page/v);
 });
 
 test('every company has services, towns, a length and a map, and its dates in order', () => {

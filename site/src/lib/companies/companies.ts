@@ -8,6 +8,7 @@ import { byDate, calledOf, kindOf, ranOf, sourcesOf } from '../rail/records.ts';
 import type { Company, Records } from '../rail/records.ts';
 import type { Claim, Dated, Told } from '../rail/told.ts';
 import { noteBook } from '../sources/notes.ts';
+import type { Addresses } from '../links/links.ts';
 import { datedOf, proseOf, worksOf } from '../sources/prose.ts';
 import { numbered } from '../words.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
@@ -78,6 +79,7 @@ export function companyPages(
     towns: { name: string; slug: string }[],
     sources: Sources,
     claims: Claim[],
+    links: Addresses,
 ): CompanyPage[] {
     const claimOf = new Map(claims.map((claim) => [claim.id, claim]));
     // What the records tell of a service: the years it opened and closed.
@@ -207,8 +209,8 @@ export function companyPages(
         const events = (content.dates ?? [])
             .toSorted((a, b) => byDate(a.date, b.date))
             .map((dated) => datedOf(book, dated));
-        const story = proseOf(book, content.story);
-        const uncertain = proseOf(book, content.uncertain);
+        const story = proseOf(book, content.story, links);
+        const uncertain = proseOf(book, content.uncertain, links);
         return {
             id: company.id,
             slug: content.slug,

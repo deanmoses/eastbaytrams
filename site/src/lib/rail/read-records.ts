@@ -8,6 +8,8 @@ import type { PhotoImages } from '../../built/schemas/photo-images.d.ts';
 import type { Photograph } from '../../built/schemas/photo.d.ts';
 import type { Street } from '../../built/schemas/street.d.ts';
 import type { Trace } from '../../built/schemas/trace.d.ts';
+import { addressesOf } from '../links/links.ts';
+import type { Addresses } from '../links/links.ts';
 import { DATA, validator } from '../../../data-schemas.ts';
 import type { Town } from '../towns/types.ts';
 import { withImages } from '../photos/photos.ts';
@@ -49,6 +51,12 @@ export function readNames(): FormerNames {
 /** Every town's record. */
 export function readTowns(): Town[] {
     return folder<Town>('rail/towns', 'town.schema.json');
+}
+
+/** Where every record's page is, for the links in a page's copy. */
+export function readAddresses(): Addresses {
+    const { services, companies } = readRecords();
+    return addressesOf({ service: services, company: companies, town: readTowns(), trace: readTraces() });
 }
 
 /** Every claim of data/evidence/claims/. */

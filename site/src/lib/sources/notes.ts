@@ -68,6 +68,8 @@ const keyOf = (claim: Claim, id: string): string =>
 
 /** A page's notes, numbered in the order its facts first cite them. */
 export interface NoteBook {
+    /** The page's record, for an error. */
+    from: string;
     /**
      * The marks of a fact that rests on these claims, by id. A claim cited before keeps its number, and so does one
      * with no words to show that was read in the same place as another: the two would be the same note twice.
@@ -140,6 +142,7 @@ export function noteBook(claims: Map<string, Claim>, sources: Sources, from: str
             return [{ n, first: true }];
         });
     return {
+        from,
         notes,
         cited,
         // A fact's marks read in order, whichever of its claims was numbered first.

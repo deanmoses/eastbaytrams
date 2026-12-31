@@ -2,6 +2,9 @@
 // notes it rests on. Every history page's copy goes through here, so that a service's, a town's, a company's and a
 // trace's words are cited the same way. It reads no file itself.
 import type { Basis, Dated, Paragraph } from '../../built/schemas/company.d.ts';
+import { plainOf, runsOf } from '../links/links.ts';
+import type { Addresses, Run } from '../links/links.ts';
+import { curlyQuotes } from '../quotes.ts';
 import { plain } from '../rail/records.ts';
 import { dateWords } from '../words.ts';
 import type { Mark, NoteBook } from './notes.ts';
@@ -10,7 +13,10 @@ import type { Citation, Sources } from './sources.ts';
 
 /** A run of a page's words, and the numbers of its notes, which the page sets after it. */
 export interface CitedPassage {
+    /** The words alone, as a reader sees them. */
     text: string;
+    /** The same words as the page draws them: each run plain, or a link. */
+    runs: Run[];
     /** None for words of our own, as that a date was not found. */
     marks: Mark[];
 }
@@ -31,16 +37,23 @@ export interface DatedFact {
 const marksOf = (book: NoteBook, basis: Basis | undefined): Mark[] =>
     book.cite(basis?.claims ?? [], basis?.against ?? []);
 
-/** A paragraph of a record as a page shows it. */
-export const paragraphOf = (book: NoteBook, written: Paragraph): CitedPassage[] =>
-    written.map((passage) => ({ text: passage.text, marks: marksOf(book, passage.basis) }));
+/**
+ * A paragraph of a record as a page shows it. `links` has the address of every record's page, for the links in
+ * its words. The words' quotation marks are made curly here and not left to `curled()`, which takes each text by
+ * itself: it would open a quotation at the apostrophe of "'s" where those two letters follow a link.
+ */
+export const paragraphOf = (book: NoteBook, written: Paragraph, links: Addresses): CitedPassage[] =>
+    written.map((passage) => {
+        const text = curlyQuotes(plainOf(passage.text));
+        return { text, runs: runsOf(passage.text, text, links, book.from), marks: marksOf(book, passage.basis) };
+    });
 
 /** A paragraph's words alone, for a page's description. */
 export const wordsOf = (paragraph: CitedPassage[]): string => paragraph.map((passage) => passage.text).join(' ');
 
 /** The paragraphs of a record, in order: its notes are numbered as it is read. */
-export const proseOf = (book: NoteBook, written: Paragraph[] = []): CitedPassage[][] =>
-    written.map((paragraph) => paragraphOf(book, paragraph));
+export const proseOf = (book: NoteBook, written: Paragraph[] | undefined, links: Addresses): CitedPassage[][] =>
+    (written ?? []).map((paragraph) => paragraphOf(book, paragraph, links));
 
 /** A dated fact of a record as a page shows it. */
 export const datedOf = (book: NoteBook, dated: Dated): DatedFact => ({

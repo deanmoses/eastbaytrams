@@ -10,6 +10,7 @@ import type { FormerNames, Records } from '../rail/records.ts';
 import type { Claim, Dated, Told } from '../rail/told.ts';
 import { noteBook } from '../sources/notes.ts';
 import type { NoteBook } from '../sources/notes.ts';
+import type { Addresses } from '../links/links.ts';
 import { paragraphOf, proseOf } from '../sources/prose.ts';
 import { formerNames, inWords, spelledOut } from '../words.ts';
 import type {
@@ -279,6 +280,7 @@ export function servicePages(
     overlaps: Overlaps,
     sources: Sources,
     claims: Claim[],
+    links: Addresses,
 ): ServicePage[] {
     checked(told);
     const stretches = network.features.filter((feature) => isStretch(feature));
@@ -383,9 +385,9 @@ export function servicePages(
                 when: inWords(entry.date, entry.when),
                 marks: book.cite(entry.claims, entry.against),
             }));
-        const story = proseOf(book, content.story);
+        const story = proseOf(book, content.story, links);
         const streets = streetsOf(held, rode, numberOf, names, towns, book);
-        const caveat = content.caveat === undefined ? undefined : paragraphOf(book, content.caveat);
+        const caveat = content.caveat === undefined ? undefined : paragraphOf(book, content.caveat, links);
         // The opening sentence carries no numbers, so what it says is listed after the rest, by name.
         book.list(
             [...runs.flatMap((run) => run.basis?.claims ?? []), ...(record?.stub?.basis.claims ?? [])],

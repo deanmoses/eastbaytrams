@@ -13,6 +13,8 @@
 //   print, a repeat names another photograph, and photos/images.json fits its schema and holds only photographs.
 // - Claims: every claim is cited by a record or named in docs/research/, a trace's page cites only the trace's own
 //   claims, and no page's copy cites a claim whose source was not opened.
+// - Links: a link in a page's copy leads to a record that has a page or to an address on the web, never to its own
+//   page, and no field of a page holds a bracket, asterisk or backtick but those that make a link in a `text`.
 //
 // It lives in site/ because that is the repo's one Node project, whose lint and type check cover it. scripts/lint.sh
 // runs it.
@@ -22,6 +24,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { DATA, isRecord, validator } from './data-schemas.ts';
+import { addressesOf, faultsOf, partsOf, strayIn } from './src/lib/links/links.ts';
 import { plain } from './src/lib/rail/records.ts';
 
 /** Each folder of records under data/, and the schema its files fit. */
@@ -63,6 +66,14 @@ function held(value: unknown, key: string): unknown[] {
     if (Array.isArray(value)) return value.flatMap((item) => held(item, key));
     if (!isRecord(value)) return [];
     return Object.entries(value).flatMap(([name, inner]) => [...(name === key ? [inner] : []), ...held(inner, key)]);
+}
+
+/** Every text held at any depth, with the name of the field it is in. */
+function wordsIn(value: unknown, field = ''): [field: string, words: string][] {
+    if (typeof value === 'string') return [[field, value]];
+    if (Array.isArray(value)) return value.flatMap((item) => wordsIn(item, field));
+    if (!isRecord(value)) return [];
+    return Object.entries(value).flatMap(([name, inner]) => wordsIn(inner, name));
 }
 
 const ajv = validator();
@@ -499,6 +510,44 @@ for (const [kind, all] of [
             if (claims.get(claim)?.['medium'] === 'not opened') {
                 problems.push(`${kind} ${id}: its page cites ${claim}, whose source was not opened. Read it first`);
             }
+        }
+    }
+}
+// A link in a page's copy leads to a record that has a page, or to an address on the web, and never to its own
+// page. A bracket or an asterisk that is part of no link would show on the page as typed.
+const paged = (all: Map<string, Json>): { id: string; page?: { slug: string } }[] =>
+    [...all].map(([id, record]) => {
+        const slug = isRecord(record['page']) ? record['page']['slug'] : undefined;
+        return typeof slug === 'string' ? { id, page: { slug } } : { id };
+    });
+const addresses = addressesOf({
+    service: paged(services),
+    company: paged(companies),
+    town: paged(places),
+    trace: paged(traces),
+});
+for (const [kind, all] of [
+    ['service', services],
+    ['town', places],
+    ['company', companies],
+    ['trace', traces],
+] as const) {
+    for (const [id, record] of all) {
+        const page = isRecord(record['page']) ? record['page'] : {};
+        for (const text of held(page, 'text').map((one) => textOf(one))) {
+            const faults = [
+                ...faultsOf(text, addresses),
+                ...(partsOf(text).some((part) => part.to === `${kind}:${id}`) ? ['links to its own page'] : []),
+            ];
+            problems.push(...faults.map((fault) => `${kind} ${id}: "${text}" ${fault}`));
+        }
+        // Only a passage's `text` takes a link: a page draws every other field as it is typed.
+        for (const [field, words] of wordsIn(page)) {
+            const stray = field === 'text' ? undefined : strayIn(words);
+            if (stray !== undefined)
+                problems.push(
+                    `${kind} ${id}: its \`${field}\`, "${words}", has a ${stray}, and only a \`text\` takes a link`,
+                );
         }
     }
 }

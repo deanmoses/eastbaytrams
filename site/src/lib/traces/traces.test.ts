@@ -5,7 +5,15 @@ import { test } from 'node:test';
 import type { Limits } from '../towns/types.ts';
 import { networkOf } from '../map/network.ts';
 import { photosAt } from '../photos/photos.ts';
-import { readClaims, readMap, readPhotos, readRecords, readTraces, readNames } from '../rail/read-records.ts';
+import {
+    readClaims,
+    readMap,
+    readPhotos,
+    readRecords,
+    readTraces,
+    readNames,
+    readAddresses,
+} from '../rail/read-records.ts';
 import { toldOf } from '../rail/told.ts';
 import { servicePages } from '../services/services.ts';
 import type { Overlaps } from '../services/types.ts';
@@ -17,6 +25,7 @@ const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, re
 
 const file = readMap();
 const records = readRecords();
+const links = readAddresses();
 const claims = readClaims();
 const sources = readSources();
 const network = networkOf(file, records.services);
@@ -28,10 +37,11 @@ const services = servicePages(
     read('maps/buses/overlaps.json') as Overlaps,
     sources,
     claims,
+    links,
 );
 const towns = (read('maps/network/data/towns.json') as Limits[]).map((town) => town.name);
 const traces = readTraces();
-const pages = tracePages(traces, claims, sources, services, records, towns);
+const pages = tracePages(traces, claims, sources, services, records, towns, links);
 const page = (id: string) => {
     const found = pages.find((candidate) => candidate.id === id);
     assert.ok(found, `no page for ${id}`);

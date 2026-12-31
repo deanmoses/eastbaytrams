@@ -25,16 +25,20 @@ const book = () => noteBook(new Map([claim('opened'), claim('closed'), claim('la
 
 test('a passage has the numbers of its notes, and words of our own have none', () => {
     const notes = book();
-    const prose = proseOf(notes, [
+    const prose = proseOf(
+        notes,
         [
-            { text: 'It opened.', basis: { claims: ['a-paper/opened'] } },
-            { text: 'The day it shut was not found.' },
-            {
-                text: 'It closed.',
-                basis: { claims: ['a-paper/closed'], against: ['a-paper/later'], reasoning: 'One against one.' },
-            },
+            [
+                { text: 'It opened.', basis: { claims: ['a-paper/opened'] } },
+                { text: 'The day it shut was not found.' },
+                {
+                    text: 'It closed.',
+                    basis: { claims: ['a-paper/closed'], against: ['a-paper/later'], reasoning: 'One against one.' },
+                },
+            ],
         ],
-    ]);
+        new Map(),
+    );
     assert.deepEqual(
         prose.map((paragraph) => paragraph.map((passage) => passage.marks.map((mark) => mark.n))),
         [[[1], [], [2, 3]]],
@@ -59,5 +63,26 @@ test('the works under the notes are each named once, and never one a note cites'
     assert.deepEqual(
         worksOf(notes, sources, ['a-paper', 'a-map', 'a-map']).map((work) => work.url),
         ['https://example.org/a-map'],
+    );
+});
+
+test('a passage has its links, and its words alone for where no link can go', () => {
+    const links = new Map([['company:hill-line', '/companies/hill-line']]);
+    const written = [
+        [{ text: 'The [Hill Line](company:hill-line)\'s cars, in a ["map"](https://example.org/map) of 1911.' }],
+    ];
+    const [[passage] = []] = proseOf(book(), written, links);
+    assert.ok(passage);
+    assert.equal(passage.text, 'The Hill Line\u{2019}s cars, in a \u{201C}map\u{201D} of 1911.');
+    assert.deepEqual(passage.runs, [
+        { text: 'The ' },
+        { text: 'Hill Line', href: '/companies/hill-line' },
+        { text: '\u{2019}s cars, in a ' },
+        { text: '\u{201C}map\u{201D}', href: 'https://example.org/map' },
+        { text: ' of 1911.' },
+    ]);
+    assert.throws(
+        () => proseOf(book(), [[{ text: 'The [Dale Line](company:dale-line).' }]], links),
+        /a record: .*no record/v,
     );
 });

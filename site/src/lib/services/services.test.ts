@@ -5,7 +5,9 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { strands } from '../map/drawing.ts';
 import { networkOf } from '../map/network.ts';
-import { readClaims, readMap, readRecords, readNames } from '../rail/read-records.ts';
+import { plainOf } from '../links/links.ts';
+import { curlyQuotes } from '../quotes.ts';
+import { readClaims, readMap, readRecords, readNames, readAddresses } from '../rail/read-records.ts';
 import { calledOf, companyOf } from '../rail/records.ts';
 import { toldOf } from '../rail/told.ts';
 import { inMiles, inWords, spelledOut, wasCalled } from '../words.ts';
@@ -21,13 +23,14 @@ const read = (file: string): unknown => JSON.parse(readFileSync(new URL(file, re
 
 const file = readMap();
 const records = readRecords();
+const links = readAddresses();
 const claims = readClaims();
 const told = toldOf(records, file, claims);
 const network = networkOf(file, records.services);
 const overlaps = read('maps/buses/overlaps.json') as Overlaps;
 const sources = readSources();
 
-const pages = servicePages(told, network, readNames(), records, overlaps, sources, claims);
+const pages = servicePages(told, network, readNames(), records, overlaps, sources, claims, links);
 /** The page of the tram with a number. */
 const page = (number: string) => {
     const found = pages.find((candidate) => candidate.number === number);
@@ -58,7 +61,7 @@ test('every service with a number has one page, at an address of its own', () =>
     const [first, second] = told.flatMap((service) => (service.page === undefined ? [] : [service.page]));
     assert.ok(first !== undefined && second !== undefined);
     const twice = told.map((service) => (service.page === second ? { ...service, page: first } : service));
-    assert.throws(() => servicePages(twice, network, {}, records, overlaps, sources, claims), /the address/v);
+    assert.throws(() => servicePages(twice, network, {}, records, overlaps, sources, claims, links), /the address/v);
 });
 
 test('every service with a page is drawn and has a map, but for the ones known not to be', () => {
@@ -280,13 +283,13 @@ test('every train service has a page of its own, named with its company', () => 
         assert.ok(train.heading.startsWith(`The ${company}\u{2019}s `), train.heading);
         assert.ok(train.slug.startsWith(company === 'Key Route' ? 'key-route-' : 'southern-pacific-'));
         assert.deepEqual(train.lit, { ids: [service.id] });
-        // The data's own words on what is not certain, and nothing where it has none.
+        // The data's own words on what is not certain, as a page sets them, and nothing where it has none.
         const written = service.page?.caveat;
         assert.equal(
             train.caveat === undefined ? undefined : wordsOf(train.caveat),
             typeof written === 'string' || written === undefined
                 ? written
-                : written.map((passage) => passage.text).join(' '),
+                : written.map((passage) => curlyQuotes(plainOf(passage.text))).join(' '),
         );
     }
 });

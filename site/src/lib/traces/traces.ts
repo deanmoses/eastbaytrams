@@ -8,6 +8,7 @@ import type { Claim } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
 import { noteBook } from '../sources/notes.ts';
 import type { Note } from '../sources/notes.ts';
+import type { Addresses } from '../links/links.ts';
 import { proseOf } from '../sources/prose.ts';
 import type { CitedPassage } from '../sources/prose.ts';
 
@@ -94,6 +95,7 @@ export function tracePages(
     services: ServicePage[],
     records: Records,
     towns: string[],
+    links: Addresses,
 ): TracePage[] {
     const claimed = new Map(claims.map((claim) => [claim.id, claim]));
     const pages = traces.flatMap((trace): TracePage[] => {
@@ -110,7 +112,7 @@ export function tracePages(
         // The story's notes are numbered as it is read. What else the trace rests on carries no number: it backs
         // the one thing the page is about.
         const book = noteBook(claimed, sources, from);
-        const story = proseOf(book, written.story);
+        const story = proseOf(book, written.story, links);
         book.list(trace.basis.claims ?? [], undefined, trace.basis.against);
         const point = pointOf(trace);
         const linkOf = (other: Trace): TraceLink[] =>
