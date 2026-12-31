@@ -72,5 +72,29 @@
             37.7735
         ],
         "reason": "A real corner drawn by a straight link. Ygnacio Avenue and Foothill Boulevard run side by side here and do not meet, and no record names the street the cars crossed by, so the build joins them where they come nearest, across about 90 m. docs/research/open-questions.md has the question, under the corners where today's streets stand apart. Looked at on 29 December 2026."
+    },
+    {
+        "fault": "step",
+        "street": "Fairview Ave",
+        "kinds": [
+            "tram"
+        ],
+        "at": [
+            -122.2428,
+            37.8206
+        ],
+        "reason": "The street itself swings out. Fairview Avenue divides into two roadways on the hill, up to about 30 m apart, and this is where they part. The build keeps the eastern roadway, in the Census's own line, with no point of its own. Which roadway the rails lay in is not known. Looked at on 31 December 2026."
+    },
+    {
+        "fault": "step",
+        "street": "Fairview Ave",
+        "kinds": [
+            "tram"
+        ],
+        "at": [
+            -122.2416,
+            37.8219
+        ],
+        "reason": "The street itself swings back. Fairview Avenue divides into two roadways on the hill, up to about 30 m apart, and this is just below where they meet again. The build keeps the eastern roadway, in the Census's own line, with no point of its own. Which roadway the rails lay in is not known. Looked at on 31 December 2026."
     }
 ]

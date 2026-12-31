@@ -33,7 +33,7 @@ The comments in `build.py` say how it works, and `data/schemas/network-map.schem
 
 - **A service's id never changes** and is never given to another, whatever happens to its name or number. The buses, the photographs and the website's pages join on it. If its streets turn out wrong, change its routings and keep the id.
 - **Its form** is an operator and the earliest known name or number: `key-6` for a Key System route of 1932, `key-claremont` for a Key Route train, `sp-ellsworth` for the Southern Pacific, `ess-sixth` for the East Shore and Suburban, `ot-ashby` for Oakland Traction.
-- **Never use again:** `ot-alameda`, `ot-east-oakland`, `ot-hopkins` and `ot-west-oakland`.
+- **Never use again:** `ot-alameda`, `ot-east-oakland`, `ot-grand-avenue`, `ot-hopkins` and `ot-west-oakland`.
 
 ## When a line comes out wrong
 

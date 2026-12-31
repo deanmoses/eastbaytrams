@@ -15,6 +15,7 @@
                 "claims": [
                     "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
                     "railroad-commission/1948-05-25-buses-on-route-10",
+                    "railroad-commission/1948-05-25-grand-and-fairview-tracks",
                     "history-of-piedmont/1948-06-27-no-12-abandoned"
                 ],
                 "reasoning": "The last part of the route to close: Grand Avenue. The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June. The day is not settled, so the month is held, which all of these fit."
@@ -100,22 +101,31 @@
                         },
                         {
                             "track": "ot-grand-ave",
-                            "between": ["Webster St", "Harrison St"]
+                            "between": ["Webster St", "Fairview Ave"],
+                            "basis": {
+                                "claims": [
+                                    "tundria-1932/route-12",
+                                    "railroad-commission/1948-05-25-route-12-streets",
+                                    "terminal-railways-1916/fairview-ave-unnamed"
+                                ],
+                                "reasoning": "The 1932 list has Grand Avenue and then Oakland Avenue, and not where the cars left the one for the other. The decision of 1948 has them go by Fairview Avenue, and the map of 1916 already draws the line there."
+                            }
+                        },
+                        {
+                            "track": "key-fairview-ave",
+                            "between": ["Grand Ave", "Oakland Ave"],
+                            "basis": {
+                                "claims": [
+                                    "railroad-commission/1948-05-25-route-12-streets",
+                                    "terminal-railways-1916/fairview-ave-unnamed"
+                                ],
+                                "reasoning": "The 1932 list does not name Fairview Avenue. The map of 1916 and the decision of 1948 both have the line there, so that the cars went this way in 1932 is inferred."
+                            }
                         }
                     ],
                     "basis": {
                         "claims": ["tundria-1932/route-12"]
-                    },
-                    "goes on": [
-                        {
-                            "at": "Harrison St",
-                            "where": "On Oakland Avenue, with route 11.",
-                            "basis": {
-                                "claims": ["tundria-1932/route-12"],
-                                "reasoning": "The 1932 list ends the route with Grand Avenue and Oakland Avenue, so the cars went on from Grand Avenue at Harrison Street up Oakland Avenue. How far is not known, and the run is stopped here."
-                            }
-                        }
-                    ]
+                    }
                 }
             ]
         }
@@ -123,15 +133,6 @@
     "page": {
         "slug": "12-grand-and-hollis",
         "title": "Grand and Hollis",
-        "photo": "broadway-at-14th-street-oakland",
-        "caveat": [
-            {
-                "text": "The end on Oakland Avenue is not drawn.",
-                "basis": {
-                    "claims": ["tundria-1932/route-12"],
-                    "reasoning": "The list of 1932 ends the route with Grand Avenue and Oakland Avenue, and does not say how far up Oakland Avenue the cars went."
-                }
-            }
-        ]
+        "photo": "broadway-at-14th-street-oakland"
     }
 }

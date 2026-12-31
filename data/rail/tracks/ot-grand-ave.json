@@ -3,11 +3,23 @@
     "name": "Grand Avenue",
     "street": "Grand Ave",
     "from": "Broadway",
-    "to": "Wildwood Ave",
+    "to": "Fairview Ave",
     "basis": {
-        "claims": ["gibbs-hill-1911/grand-ave"],
-        "reasoning": "The 1911 map stops the line at the Piedmont boundary; Wildwood Avenue stands in for that."
+        "claims": ["gibbs-hill-1911/grand-ave", "railroad-commission/1948-05-25-route-12-streets"],
+        "reasoning": "The 1911 map stops the line at the Piedmont boundary, which Wildwood Avenue stands in for."
     },
+    "stretches": [
+        {
+            "between": ["Wildwood Ave", "Fairview Ave"],
+            "basis": {
+                "claims": [
+                    "railroad-commission/1948-05-25-grand-and-fairview-tracks",
+                    "history-of-piedmont/1915-02-15-grand-avenue-to-fairview",
+                    "terminal-railways-1916/fairview-ave-unnamed"
+                ]
+            }
+        }
+    ],
     "owners": [
         {
             "company": "oakland-traction",
@@ -24,6 +36,7 @@
     ],
     "use": [
         {
+            "between": ["Broadway", "Wildwood Ave"],
             "power": "electric",
             "when": {
                 "from": {
@@ -40,6 +53,22 @@
             }
         },
         {
+            "between": ["Wildwood Ave", "Fairview Ave"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1915-02-15",
+                    "basis": {
+                        "claims": [
+                            "history-of-piedmont/1915-02-15-grand-avenue-to-fairview",
+                            "terminal-railways-1916/fairview-ave-unnamed"
+                        ],
+                        "reasoning": "No report of the time was seen. The map of April 1916 has the line there."
+                    }
+                }
+            }
+        },
+        {
             "when": {
                 "to": {
                     "date": "1948-06",
@@ -47,6 +76,7 @@
                         "claims": [
                             "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
                             "railroad-commission/1948-05-25-buses-on-route-10",
+                            "railroad-commission/1948-05-25-grand-and-fairview-tracks",
                             "history-of-piedmont/1948-06-27-no-12-abandoned"
                         ],
                         "reasoning": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June. The day is not settled, so the month is held, which all of these fit."

@@ -1,0 +1,61 @@
+{
+    "id": "key-fairview-ave",
+    "name": "Fairview Avenue",
+    "street": "Fairview Ave",
+    "from": "Grand Ave",
+    "to": "Oakland Ave",
+    "basis": {
+        "claims": [
+            "railroad-commission/1948-05-25-grand-and-fairview-tracks",
+            "railroad-commission/1948-05-25-route-12-streets",
+            "terminal-railways-1916/fairview-ave-unnamed"
+        ]
+    },
+    "owners": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1948-05-25"
+                }
+            },
+            "basis": {
+                "claims": ["railroad-commission/1948-05-25-grand-and-fairview-tracks"],
+                "reasoning": "The Key System asked to abandon the tracks, so they were its own."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1916-04",
+                    "basis": {
+                        "claims": [
+                            "terminal-railways-1916/fairview-ave-unnamed",
+                            "history-of-piedmont/1915-02-15-grand-avenue-to-fairview"
+                        ],
+                        "reasoning": "The map of April 1916 draws the line as far as Oakland Avenue. History of Piedmont has Grand Avenue \"extended to Fairview\" on 15 February 1915, and does not say whether the cars went up Fairview Avenue from that day."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1948-06",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                            "railroad-commission/1948-05-25-buses-on-route-10",
+                            "railroad-commission/1948-05-25-grand-and-fairview-tracks",
+                            "history-of-piedmont/1948-06-27-no-12-abandoned"
+                        ],
+                        "reasoning": "The Railroad Commission allowed it on 25 May 1948, in decision 41652. Buses were announced for 20 June; History of Piedmont and chicagorailfan give 27 June. The day is not settled, so the month is held, which all of these fit."
+                    }
+                }
+            }
+        }
+    ]
+}
