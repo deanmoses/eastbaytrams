@@ -1,0 +1,60 @@
+# Streetcar suburbs
+
+What the term means, where it comes from, which East Bay places a source calls one, and what sources say such a place is like. Read on 31 December 2026 for a page of the site that defines the term and leads to the pages of the neighborhoods the trams built. Neither is built.
+
+## How the site uses the term
+
+- **"Streetcar suburb" is a term to define, not the site's word for these places.** It belongs in the title and the address of the one page that defines it, since it is what people search for. Everywhere else the site says "neighborhood" and "tram".
+- **Never say how many there were.** No source counts them, and the count turns on whether a town, a neighborhood or a tract is meant.
+- **Call a place one only where a source does,** or where a source says the trams made its shopping street. The list below is those sources.
+- **The page need not say where the term comes from.** A reader wants what such a place is like. The origin is here so that nobody has to look for it again.
+
+## What it means
+
+- **A suburb named for what carried people to it.** The National Park Service's guide to historic suburbs: "Each successive generation of suburb has been named for the predominant mode of transportation that spawned it—“railroad suburb,” “streetcar suburb,” “automobile suburb,” and “freeway suburb.”" `data/evidence/claims/national-register-bulletin-2002/suburbs-named-for-their-transport.json`.
+- **Its years** are 1888 to 1928 in the same guide, from the first electric streetcars, in Richmond, Virginia, in 1887, to the automobile. The guide says the dates are a frame and not fixed.
+- **Wikipedia's first sentence,** for comparison: "a residential community in the United States or Canada whose growth and development was strongly shaped by the use of streetcar lines as a primary means of transportation". Its article carries a warning that it may hold original research. Cite the guide, not Wikipedia.
+
+## Where the term comes from
+
+- **Sam Bass Warner, Jr.'s book of 1962,** "Streetcar Suburbs: The Process of Growth in Boston, 1870-1900", from Harvard University Press. `data/evidence/claims/warner-1962/the-book-of-1962.json`. It is about Roxbury, West Roxbury and Dorchester. The book was not read: the Internet Archive lends it only to an account.
+- **Do not write that Warner coined it.** No source read says so, and Google Books' count of phrases by year has "streetcar suburbs" in print in the 1940s and 1950s, thinly, and rising steeply only after 1962. So the book is where the term is known from, which is all the Park Service's guide and the catalogs show.
+- **The publisher's page** says of the book: "The street railway created this division of the metropolis into an inner city of commerce and slums and an outer city of commuters' suburbs." That is Boston's story and a darker one than the campaign tells: leave it out of copy.
+
+## East Bay places a source calls a streetcar suburb
+
+| Place                                              | Who says so                                                                                        | Claim                                                                                                                                                                                                                         |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Piedmont                                           | The City of Piedmont, in its General Plan                                                          | `data/evidence/claims/piedmont-general-plan/developed-as-a-streetcar-suburb.json`                                                                                                                                             |
+| Ashby Station, in south Berkeley                   | The Berkeley Architectural Heritage Association, in an essay of 2004 titled for it                 | `data/evidence/claims/berkeley-architectural-heritage/ashby-station-in-the-heyday-of-the-streetcar-suburb.json`, `data/evidence/claims/berkeley-architectural-heritage/ashby-station-a-classic-streetcar-suburb-by-1911.json` |
+| Ashby Station "and other subdivisions of Berkeley" | A consultant's survey of 2024, put before Berkeley's Landmarks Preservation Commission             | `data/evidence/claims/esa-st-paul-terrace-2024/berkeley-subdivisions-became-streetcar-suburbs.json`                                                                                                                           |
+| Elmwood, in Berkeley                               | A planning scholar, in the Journal of the American Planning Association, 1997                      | `data/evidence/claims/southworth-1997/elmwood-a-streetcar-suburb.json`                                                                                                                                                        |
+| Elmwood's shops on College Avenue                  | Those who asked Berkeley in 2026 to make them a historic district                                  | `data/evidence/claims/elmwood-district-addendum-2026/elmwood-the-classic-streetcar-suburb.json`                                                                                                                               |
+| The hills of Oakland and Berkeley                  | The East Bay Express, 2015, which goes on to name Northbrae, Crocker Highlands and Upper Rockridge | `data/evidence/claims/east-bay-express-secret-staircases/streetcar-suburbs-spread-into-the-hills.json`                                                                                                                        |
+
+- **Piedmont's document was read at the city's own site.** The chapter there is the one updated in 2024, and it has the same two sentences as the copy of 2011 that History of Piedmont links to. The town's record still cites History of Piedmont's quotation of it, `history-of-piedmont/piedmont-originated-as-a-streetcar-suburb`: cite the city's own claim when that record is next changed.
+- **The Express does not call the three neighborhoods streetcar suburbs in so many words.** It has the "emerging trend" send the two towns into the hills, then names the three as hills neighborhoods of those years. Northbrae's own sources are in `neighborhoods.md`.
+- **Rockridge, Grand Lake and Piedmont Avenue** have no source read that uses the term. They have KQED's sentence that the tram lines created their shopping streets, `kqed-2026/commercial-districts-along-the-streetcar-lines`, which is what makes a neighborhood of a set of houses, and is enough to call them neighborhoods the trams built.
+- **Wikipedia's category "Streetcar suburbs"** holds sixteen East Bay articles: Claremont, the Dimond District, Elmhurst, Elmwood, Glenview, Laurel, the Lorin District, Maxwell Park, Millsmont, Oakmore, Piedmont Avenue, Rockridge, South Berkeley, Thousand Oaks, Trestle Glen and Westbrae. A category is an editor's label with no source, and only the article on Elmwood cites one for it, the paper of 1997. Use the list as places to look into, never as a source.
+
+## What such a place is like
+
+The campaign's case for these pages is that trams made pleasant, walkable neighborhoods with a shared shopping street. These are the sources' own words for it.
+
+- **Houses a short walk from the line.** "Because the streetcar made numerous stops spaced at short intervals, developers platted rectilinear subdivisions where homes, generally on small lots, were built within a five- or 10-minute walk of the streetcar line." `data/evidence/claims/national-register-bulletin-2002/homes-within-a-walk-of-the-line.json`.
+- **Shops where the lines met.** "Neighborhood oriented commercial facilities, such as grocery stores, bakeries, and drugstores, clustered at the intersections of streetcar lines or along the more heavily traveled routes." `data/evidence/claims/national-register-bulletin-2002/shops-where-the-lines-met.json`. The next sentence has apartment houses of several stories built at the same corners.
+- **A strip, not a dot.** The same guide: "Unlike railroad suburbs which grew in nodes around rail stations, streetcar suburbs formed continuous corridors." That is why the East Bay's are streets of shops, as College Avenue and Piedmont Avenue, and not a square by a station.
+- **The line first, then the land.** "In many places the development of real estate closely followed the introduction of streetcar lines, sometimes being financed by a single operator or developer." `data/evidence/claims/national-register-bulletin-2002/land-followed-the-lines.json`. The East Bay's case of it, the Realty Syndicate, is under "Trams and land" in `bay-area-history.md`.
+- **In Berkeley, in so many words.** "Residential development was planned for ease of pedestrian traffic, and shops and services were established in storefronts along Adeline Street to serve the needs of nearby residents." `data/evidence/claims/esa-st-paul-terrace-2024/planned-for-walking-with-shops-on-adeline-street.json`. The same report has, with no source of its own, "by 1912 trains were so numerous that no one was more than three blocks away from some form of public transportation in the city of Berkeley".
+- **In Elmwood:** "a thriving residential district supported by a localized commercial core", where "transit access generated walkable neighborhood retail". The claim is in the table above. These are an advocate's words.
+- **Who lived there.** The guide has streetcar suburbs draw "a wide range of people from the working to upper-middle class, with the great majority being middle class". It says so in the same breath as low fares and cheap land, which is the argument from cost the campaign leaves alone.
+- **A tram went three times as far as a walk.** The guide has the electric streetcar let people "travel in 10 minutes as far they could walk in 30 minutes". The PDF's text has "io" for the 10, so read the page before quoting it.
+
+## Not found, and not read
+
+- **Who first used the term.** Looked for on 31 December 2026 in web searches, Wikipedia's articles on the term and on Warner, and the publisher's page. Nothing read names a first use.
+- **Mitchell Schwarzer's "Hella Town" (2021).** Not read. Its first chapter is "Streetcar Stratification". Whether it calls any Oakland neighborhood a streetcar suburb is not known: Google Books' search refused, having met its daily limit.
+- **The paper of 1997 on Elmwood, beyond its abstract.** What it found of Elmwood's walking and shops would be the best single source for the page. The working paper of 1995 is open at <https://escholarship.org/uc/item/9gp6x681> as a scan with no text, and its cover asks that it not be cited or quoted.
+- **A city or a historical society calling an Oakland, Alameda, Albany, El Cerrito, Richmond, San Leandro or Hayward neighborhood a streetcar suburb.** Web searches of 31 December 2026 found none. Oakland's own surveys of its neighborhoods were not found online.
+- **Whether Berkeley made Elmwood's shops a historic district.** A search result has the commission turn it down in 2026. The decision was not read.
+- **Pages a search engine's summary of the term rests on, none read:** Strong Towns, "In Praise of Streetcar Suburbs" (2020); Planetizen's definition; Governing, on the rise and fall of streetcar suburbs; the Encyclopedia of Greater Philadelphia's essay; and the Encyclopedia of American Urban History's entry, which asks for a sign-in past its first lines. The summary has mixed housing among the marks of such a place, duplexes and small apartment buildings beside houses. Of the sources read, only the guide's sentence on apartment houses bears on that.

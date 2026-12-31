@@ -604,6 +604,14 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** on 31 December 2026. The kept texts with `scripts/search_sources.py` for Northbrae in the Oakland Tribune of 1907 to 1924, and with it for restrictions, a school, stores, the capitol and the Grove Street line's extension of 1907 and 1908, which found no report of the extension. The Berkeley Historical Plaque Project's page, the planners' page, Wikipedia on Northbrae, Thousand Oaks and Westbrae, the East Bay Hills Project's "1912-1920 – The Road to Northbrae", the Daily Californian of 6 October 2011 and Berkeleyside of 12 March 2019. Wikimedia Commons for "Northbrae" and for the Circle. The Berkeley Architectural Heritage Association's site sent its front page for both addresses tried, the Friends of the Fountain and Walk's site did not answer, and Wollenberg's "Berkeley: A City in History" has gone from the public library's site.
 - **Would settle it:** the Berkeley Gazette of April 1907 to March 1908 at Newspapers.com for the tram's first day; Mason-McDuffie's brochure "Northbrae" of 1907 and a deed, at the Berkeley Architectural Heritage Association or the Bancroft Library, for the owner, the tracts and the restrictions; Lorey's paper; the Tribune of November 1908 for the vote; a postcard of the Circle or the station with a publisher's imprint from before 1931.
 
+### Which East Bay places does a source call a streetcar suburb?
+
+- **Bears on:** the page that defines the term and the pages of the neighborhoods the trams built, none of them built, and the page of `piedmont`.
+- **Known:** `streetcar-suburbs.md` has the sources read, with a claim for each: Piedmont, Ashby Station and Elmwood are each called one, and the hills of Oakland and Berkeley as a whole. No record cites those claims yet. No source read uses the term of Rockridge, Grand Lake or Piedmont Avenue.
+- **Looked:** on 31 December 2026, the kept texts with `scripts/search_sources.py` for "streetcar suburb", and the web for the term with each town's name and with Oakland's and Berkeley's neighborhoods by name. `streetcar-suburbs.md` lists what was not found and what was not read.
+- **Blocked by:** Mitchell Schwarzer's _Hella Town_ (2021) and the paper of 1997 on Elmwood, neither of which could be opened.
+- **Would settle it:** those two; Oakland's own surveys of its neighborhoods; the historical societies of Alameda, Albany and El Cerrito.
+
 ### Claims no record cites yet
 
 - **Bears on:** the claims in `data/evidence/claims/` that support or dispute no fact a record holds. Each is something to read when the thing it tells of is taken up. `site/check-data.ts` refuses a claim that no record cites and no file here names, so a claim leaves this list when a record cites it.
