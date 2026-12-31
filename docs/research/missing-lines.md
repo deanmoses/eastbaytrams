@@ -121,7 +121,7 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
 
 ### Shattuck Avenue between University Avenue and Center Street: which side each company was on
 
-- **Bears on:** `sp-shattuck`, `key-berkeley`, `ot-shattuck-south`, `ot-oxford-bancroft`, `key-3`, `key-4`.
+- **Bears on:** the tracks `ot-shattuck-ave-south`, `key-shattuck-ave`, `sp-shattuck-ave`, `ot-kala-bagai-way`, `key-kala-bagai-way` and `ot-bancroft-way`, and the services `sp-shattuck`, `key-berkeley`, `key-3`, `key-4`.
 - **What the source settles:**
     - The block in the middle was the Southern Pacific's station grounds, about 100 feet wide.
     - **The Southern Pacific's two tracks were on the west side,** west of the station grounds. `read`.
@@ -211,7 +211,7 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
 
 ### Foothill Boulevard and Courtland Avenue
 
-- **Bears on:** `key-7` and the East 16th Street stretch of `ot-east-oakland`.
+- **Bears on:** `key-7`, the track `ot-foothill-blvd`, which was East 16th Street, and `key-55th-ave`, which holds the end at Fleming Avenue.
 - **What the source says:** in October 1912 the company had a franchise for double track "on Foot- hill boulevard and Courtland avenue", and leave to cross the Leona Heights line's track where the two streets meet. `read`. Courtland Avenue is not in the data.
 - **By late 1926** the East 16th Street line had been extended from 55th Avenue to Fleming Avenue "in Maxwell Park north of Trask street and west of Fiftv-fifth avenue". `read`. This agrees with the data's end at Fleming Avenue and dates it: after 1921, when the complaint was filed, and by 1926.
 - **Sources say:**
@@ -230,13 +230,13 @@ The table at `https://chicagorailfan.com/bcoakrte.html` was read whole as a web 
 
 ### Euclid Avenue and Eunice Street
 
-- **Bears on:** `ot-euclid`, `key-4`.
+- **Bears on:** `ot-euclid-ave`, `key-4`.
 - **What the source says:** Berkeley's ordinance 193 of 6 August 1912 and the county's ordinance 129 of 24 June 1912 gave the right to track "along and upon certain portions of Euclid avenue and Eunice street". `read`. This is the extension north of the city boundary of the time toward Regal Road. Eunice Street is not in the data. Whether track was laid on it is not said.
 - **Sources say:** volume 1, pages 992 to 993, decision of 10 December 1912, application 315, in the words above.
 
 ### Smaller points
 
-- **The Arlington line crossed the Southern Pacific at The Alameda and Solano Avenue** on the level, by leave of 6 July 1912. Volume 1, application 106: "to construct its tracks at grade across the tracks of the Southern Pacifie Company at the intersection of the Alameda and Solano avenue". Bears on `ot-arlington`, and dates that track north of Solano Avenue to 1912 or later.
+- **The Arlington line crossed the Southern Pacific at The Alameda and Solano Avenue** on the level, by leave of 6 July 1912. Volume 1, application 106: "to construct its tracks at grade across the tracks of the Southern Pacifie Company at the intersection of the Alameda and Solano avenue". Bears on the Arlington line, `ot-arlington-ave`. The crossing itself is on no track: `ot-the-alameda` ends at Marin Avenue, south of it, and the branch that the 1916 map shows going on north is not in the data. It dates the track north of Solano Avenue to 1912 or later.
 - **The Dwight Way line ended at University Avenue and Sixth Street in 1923.** Volume 23, pages 100 to 101, decision 11674 of 16 February 1923: "from its present terminus at the southerly intersection of University avenue with Sixth street". An extension north on Sixth Street was asked for. Bears on `key-24`.
 - **Shattuck Avenue trams in 1927** ran with the Telegraph Avenue trams as far as 49th Street, and a short line called Alcatraz Avenue ran "between Alcatraz avenue and Water street". Volume 29, decision 17925. Water Street is beyond 1st Street, at the foot of Broadway.
 - **Key Route names in 1914:** the North Brae line, the Albany branch "which leaves the North Brae Key Route line a short distance above University avenue", the Twenty-second Street line and the Twelfth Street line "as far as Mel- rose". Volume 5, pages 560 to 561. The data has held both since 29 December 2026, as `key-westbrae` and `key-12th`.

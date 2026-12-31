@@ -24,6 +24,18 @@ Many questions below end at the same few sources, none of which a session can re
 - **The David Rumsey collection:** one web search for a map of car lines of 1912 to 1925 found none, only maps of 1878 and 1884 and the Key System's aerial maps of 1947. The collection's own search was not tried, nor Calisphere.
 - **Wikipedia's article on the East Shore and Suburban:** a few lines, with the dates the research has. It cites newspapers of 1904, 1905, 1909 and 1933 that were not opened.
 - **Sanborn fire insurance maps,** at the Library of Congress: **no use for track in a street.** Two sheets were read as scans. Berkeley, 1911, volume one, sheet 73, draws the railway tracks beside the station on Shattuck Avenue and letters their owners, but no tram track on University Avenue or Shattuck Avenue, where trams ran. Oakland, 1912, volume one, sheet 50, `https://www.loc.gov/item/sanborn00727_005/`, covers 20th and 21st streets at Brush Street, where the San Francisco Call of March 1912 puts a Southern Pacific track in each street; the sheet draws water pipes in both streets and no track. So the maps draw a railway on its own land and not rails in a street. They may still help with a station, a car barn or a private right of way. The Oakland volumes are items `sanborn00727_002` to `_021`, of 1902 to 1951; Alameda's and Richmond's were not opened. The site is slow and a page often has to be waited for.
+- **Sites that refused an automated fetch** on 27 December 2026. A person with a browser may get through:
+    - **newspapers.com,** which holds the Oakland Tribune and Post-Enquirer clippings that Wikipedia and Oakland LocalWiki cite: HTTP 403.
+    - **The Library of Congress's Chronicling America,** for the San Francisco Call of 1890 to 1913: the search answered at first, then throttled every request. No article text was read.
+    - **The Commission's old decisions** at files.cpuc.ca.gov: every single file answered "not found". The Wayback Machine has some.
+    - **HathiTrust's full-text search,** which has the Commission's bound volumes after 1928: HTTP 403.
+    - **Google Books' search inside** the Rice and Echeverria book, and the Internet Archive's search inside its lending copies of Demoro and Walker.
+    - **Berkeley Public Library, "Berkeley Street Nomenclature"** (W. W. Ferrier, Berkeley Daily Gazette, 37 articles, 1923-25), index at <https://www.berkeleypubliclibrary.org/taxonomy/term/4474> . The index opens, but every scan link points to a storage bucket that now answers "no such website". The titles alone confirm "Audubon Street - Now College Avenue" and "Choate Street and Telegraph Avenue".
+    - **sfgenealogy.org directory scans** (`library.sfgenealogy.org/directory/alameda-county-directory/...`, 1878-1930, including the 1904 and 1905 editions missing from the Internet Archive): HTTP 403. These would narrow the brackets of 1903 to 1906 in `street-names.md`.
+    - **web.archive.org:** the fetch tool could not reach it that day. Do not skip it for that: the Commission's decisions kept in `reference/research-sources/` were fetched from it.
+    - **AARoads Route 93 guide, hmdb.org marker 28907, Hayward Area Historical Society's photo catalogue:** HTTP 403. The society's "Historic City Hall" PDF and the City of Albany's Solano Avenue study came back as unreadable binary.
+    - **Ferrier, "Berkeley, California: the story of the evolution of a hamlet..." (1933):** on the Internet Archive but lending-only; text not readable.
+    - **The California Digital Newspaper Collection** refused too, and opens in a browser: the entry above says how it is read.
 - **The books on the Internet Archive's lending library:** Sappers, Demoro, Walker. Not read. They need the owner signed in.
 
 ## Where a line ran
@@ -61,7 +73,7 @@ Many questions below end at the same few sources, none of which a session can re
 
 ### What ran on each side of the block in the middle of Shattuck Avenue, south of University Avenue?
 
-- **Bears on:** `ot-shattuck-south`, `ot-oxford-bancroft`, `sp-shattuck`, `key-berkeley`, `key-3`, `key-4`, and the shape fault listed for Shattuck Avenue at 37.8706 north.
+- **Bears on:** the tracks `ot-shattuck-ave-south`, `key-shattuck-ave`, `sp-shattuck-ave`, `ot-kala-bagai-way`, `key-kala-bagai-way` and `ot-bancroft-way`, the services `sp-shattuck`, `key-berkeley`, `key-3`, `key-4`, and the shape fault listed for Shattuck Avenue at 37.8706 north.
 - **Known:** Shattuck Avenue divides south of University Avenue round a block in its middle. The build draws the east roadway alone, with trams, Key Route trains and Southern Pacific trains all on it. Three rows of `line-dates-evidence.md` bear on it: a franchise of April 1900 routes the Telegraph Avenue trams by "Bancroft to Shattuck, Stanford Place, University", which reads as though Stanford Place was a street of its own beside Shattuck Avenue; and Hanson has that line ending at "Berkeley Station at Center St" and the Spruce Street line starting from Berkeley Station.
 - **A hypothesis, half borne out:** the block held a station or depot, and cars going out passed it on one side and cars coming in on the other. If so, the two roadways are two lines, and each kind may belong on a different one.
 - **Looked,** on 27 December 2026:
@@ -72,7 +84,7 @@ Many questions below end at the same few sources, none of which a session can re
     - **The Sanborn fire insurance map of Berkeley of 1911,** sheet 73, at the Library of Congress, read as a scan. It letters the track west of the station "S. P. R. R." and the line east of the block "K. R. L. (ELECTRIC)", and draws no tram track of its own.
 - **Settled:** the Southern Pacific on the west roadway, the Key Route trains on the east. The data was changed to this on 27 December 2026: the Southern Pacific on Shattuck Avenue, and the Key Route and the trams on the east roadway, written as Kala Bagai Way.
 - **Still open:** which roadway the tram track was on. The decision does not say. The franchise of 1900 routes the trams by Stanford Place, which is the east side, so the east is the likely answer.
-- **Would settle the rest:** a Sanborn fire insurance map of downtown Berkeley; a photograph of the station, such as the one of 1900 with trams in it that the Berkeley Historical Society's online catalog lists.
+- **Would settle it:** a Sanborn fire insurance map of downtown Berkeley; a photograph of the station, such as the one of 1900 with trams in it that the Berkeley Historical Society's online catalog lists.
 
 ### Which cross street joined the track on Oxford Street and Spruce Street?
 
@@ -98,13 +110,13 @@ Many questions below end at the same few sources, none of which a session can re
 
 ### Streets in the layer of about 1916 that rest on the 1932 list alone
 
-- **Bears on:** `ot-24th-market`, `ot-east-oakland`.
+- **Bears on:** the tracks `ot-market-st`, `ot-24th-st-west`, `ot-adeline-st`, `ot-26th-ave`, `ot-e-27th-st` and `ot-e-28th-st`.
 - **Known:** Market Street, 24th Street and Adeline Street as a tram line, and 26th Avenue, East 27th Street and East 28th Street, are in no map read. The second reading did not find them.
 - **Would settle it:** the opening dates of those stretches, which would say whether they were there in 1916.
 
 ### Which streets does each map name, and which does it only draw a line along?
 
-- **Bears on:** the 50 claims marked `unnamed` in `data/evidence/claims/`, and the tracks whose `basis` or `stretches` are marked `inferred`.
+- **Bears on:** the claims marked `unnamed` in `data/evidence/claims/`, and the tracks whose `basis` or `stretches` are marked `inferred`.
 - **Known:** the marks were taken from what the old network data held as read or inferred, on 28 December 2026, and not from the maps. The old data disagreed with itself on 18 pieces of evidence, among them 6th Street in Richmond, Broadway north of College Avenue, College Avenue, Hearst Avenue, Oxford Street and Webster Street on the 1911 map.
 - **Would settle it:** looking at each map again for the street's name along the line.
 
@@ -190,14 +202,14 @@ Many questions below end at the same few sources, none of which a session can re
 
 ### How did the rails get from 23rd Avenue to the Park Street bridge?
 
-- **Bears on:** `key-9`, `ot-park-street`, the track `ot-29th-ave`.
+- **Bears on:** `key-9`, and the tracks `ot-park-st` and `ot-29th-ave`.
 - **Known:** the track on 29th Avenue runs from 23rd Avenue to Park Street. In the Census's files both streets reach 29th Avenue at one spot, at the foot of the bridge, so the track has no length. Both avenues are assumed there: the 1932 list names two streets that do not meet. `data/legs-accepted.json` lets the track stand.
-- **Looked:** the notes of `key-9` and `ot-park-street` in the old data, on 28 December 2026. No map was read for it.
+- **Looked:** the notes of `key-9` and of the Park Street line in the old data, on 28 December 2026. No map was read for it.
 - **Would settle it:** the 1911 or 1916 map read at the foot of 23rd Avenue; a Sanborn fire insurance map of the bridge's approach.
 
 ### At which end of Walavista Avenue did route 18 stop?
 
-- **Bears on:** `key-18`, `ot-lakeshore`, the track `ot-lakeshore-ave`.
+- **Bears on:** `key-18`, and the track `ot-lakeshore-ave`.
 - **Known:** the 1932 list ends route 18 at "Lakeshore Av., Walavista Av." Walavista Avenue meets Lakeshore Avenue twice, about 720 m apart along it. The map build draws the line to the nearer meeting, and the check of legs takes the same one. `line-dates.md` has the extension to Walavista Avenue as not dated.
 - **Looked:** the repo's research, on 28 December 2026.
 - **Would settle it:** Sappers; the 1927 map read at the head of Lakeshore Avenue.
@@ -267,7 +279,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** on 29 December 2026: the 1932 list; the notes of the first reading, in git history, in the network file that the records replaced; `line-dates.md`, `missing-lines.md` and `network-maps.md`. The map of 1911 was looked at as a scan 2,497 pixels wide, where the numbered avenues cannot be told apart. No newspaper was searched.
 - **Would settle it:** the map of 1916 read at those two corners; Sappers; the Commission's decision of June 1933 on routes 17 and 23.
 
-### What the other 41 ends marked as going on rest on
+### What the other ends marked as going on rest on
 
 - **Bears on:** every `goes on` of a track or a run.
 - **Known:** on 29 December 2026 each got a basis, from the first reading's notes checked against the claims and, for the maps of 1911 and 1927, against the scans. Three rest on something weaker than a source that shows the rails or cars going on. East 27th Street at Fruitvale Avenue is held as going on because another track lies in Fruitvale Avenue, and whether route 14's cars rode it is not known. Broadway Terrace at Clarewood Drive is a guess at where the 1916 map's end of track is. The 18th Street line's end at 14th and Franklin streets was the trains' end in 1912: it is marked because the company's trams, and from 1926 by Wikipedia the line itself, went on along Webster Street.
@@ -284,7 +296,7 @@ Many questions below end at the same few sources, none of which a session can re
 ### Corners where today's streets stand apart
 
 - **Bears on:** routes 7, 14, 17 and 18, the Southern Pacific's California Street and Shattuck Avenue lines, and the tracks under them.
-- **Known:** at ten corners a track ends at, or a route turns into, a street that today comes no nearer than 61 m to 158 m, by the Census's files: Ygnacio Avenue at Foothill Boulevard and at 55th Avenue, 1st Avenue at East 18th Street, 8th Avenue at East 28th Street, Lakeshore Avenue at Grand Avenue, Euclid Avenue at Regal Road and at Rose Street, California Street at Stanford Avenue, Sutter Street at Solano Avenue, and Macdonald Avenue at Richmond's 18th Street. `data/legs-accepted.json` gives what is known of each. Some are streets since cut or rebuilt, some a line on its own ground, and for Ygnacio Avenue and 8th Avenue the cause is not known.
+- **Known:** `data/legs-accepted.json` lists each corner where a track ends at, or a route turns into, a street that today does not reach it, by the Census's files, with how far apart the two are and what is known of each. Some are streets since cut or rebuilt, some a line on its own ground, and for Ygnacio Avenue and 8th Avenue the cause is not known.
 - **Looked:** the address files in `maps/addresses/data/`, on 28 December 2026. No map of the time was read for any of them.
 - **Would settle it:** the 1916 map at each corner, which names every cross street.
 
@@ -292,8 +304,8 @@ Many questions below end at the same few sources, none of which a session can re
 
 ### The last day of each route closed in the 1930s
 
-- **Bears on:** most closings from 1933 to 1937.
-- **Known:** the 1932 list gives a day. For most, the Railroad Commission's leave was found, a few weeks before. The last day in a source of the time was found for only four.
+- **Bears on:** most closings from 1933 to 1938. The record of each track closed in those years says where its last day was not found in a source of the time.
+- **Known:** the 1932 list gives a day. For most, the Railroad Commission's leave was found, a few weeks before. The last day in a source of the time was found for only four: route 7, route 9, Hayward and Richmond. The Oakland Tribune of those years is not on the Internet Archive.
 - **Looked:** the Commission's decisions; The Western Railroader, which begins in 1938; the East Bay Labor Journal as snippets.
 - **Would settle it:** Tribune notices on the days themselves; Sappers.
 
@@ -373,10 +385,64 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** on 30 December 2026, the kept texts with `scripts/search_sources.py`: The Western Railroader of 1939 to 1943 for the pier, the fair, the tunnel and Hopkins; the Oakland Tribune of 6 to 8 May 1907, fetched that day and kept. `line-dates-evidence.md` has the Tribune of 1 and 2 August 1906, 10 and 11 May 1910 and 19 and 20 July 1919 searched with nothing found.
 - **Would settle it:** Demoro; the scan of The Western Railroader of August and September 1941 read by eye for the day; the Berkeley Gazette of December 1942.
 
-### Closings and openings not found
+### Days not found: the trams of Berkeley and North Oakland
 
-- **Known:** `line-dates.md` lists them under "Not found", and `line-dates-evidence.md` under its three "Not found" sections and under "Leads not followed", "Other places to look" and "Looked for and not found". They were written on 27 December 2026 and are not repeated here. Among them: the closings of the Ohio Street, Stege and Pullman lines and of San Jose Avenue; the first days of College Avenue, Euclid Avenue and The Alameda; and a document for the Hollis Street closing of 20 October 1935, which rests on an announcement that does not name the street.
-- **When one of them is worked on,** give it a question of its own here and take it out of those lists.
+- **Bears on:** the days of the track or service named in each item.
+- **Known:** `line-dates-evidence.md` has what was found of each line, under "Evidence: tram lines of Berkeley, Albany, Kensington, Emeryville and North Oakland". A day that a track's own record says was not found is not repeated here. Not found, on 27 December 2026:
+    - **Telegraph Ave,** `ot-telegraph-ave`: nothing of the time for 1869–73.
+    - **San Pablo Ave,** `ot-san-pablo-ave`: opening of the horse and cable lines; when the line reached University Ave and the county line; start of through cars to Richmond; a period source for the 1933 cut-back.
+    - **Grove St,** `ot-martin-luther-king-jr-way`: regauging (only "1904" from one page); the extension north of University Ave; when the Oxford–Hearst–Arch/Spruce end was cut.
+    - **Shattuck Ave tram line,** `ot-shattuck-ave-south` and `ot-shattuck-ave-north`: rebuilding or rerouting after 1891; track north of University Ave to Rose St (who built it, when it closed).
+    - **Spruce St,** `ot-spruce-st`: confirmation of the 1900 loop; the 1911–13 extension; closing.
+    - **Euclid Ave,** `ot-euclid-ave`: opening of the Hilgard–Rose stretch (1910–12).
+    - **Northbrae / The Alameda,** `ot-the-alameda` and `ot-marin-ave`: dates it reached the Circle and Solano Ave from a period source.
+    - **Arlington Ave,** `ot-arlington-ave`: where the first terminal was; any extension to the county line.
+    - **College Ave,** `ot-college-ave`: route north of Bancroft.
+    - **Park Ave in Emeryville,** `key-park-ave`: who built it.
+    - **Hollis St,** which no track holds: its opening. `line-dates.md` has 1893, and the line running by 23 September 1905.
+    - **Cemetery line,** `key-27`: changes after 1895.
+    - **Route 2's fate in 1948,** `key-2`. The Western Railroader of November 1948 has "3" for the San Pablo Avenue line among the last four, where its issue of June has 2: the row "All lines" of `line-dates-evidence.md` has both.
+- **Found and not read:** the Oakland Tribune of 26 Nov 1906 (Dwight Way cross-town line); 16 May 1905 (College Ave franchise sale); 27 Feb, 5 Apr and 3 May 1906 (College Ave cars).
+- **Blocked:** `files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/` returned 404 for every file on 27 Dec 2026, and its folders listed empty. A search index still lists these, by file name `D<number>_<date>_<application>.pdf`: D24302 (1931-12-14, A17790), D25471 (1932-12-19, A17790), D26059 (1933-06-12), D26425 and D26438 (1933-10-16), D27963 (1935-05-13), D28472 (1935-12-27), D28615 (1936-03-02), D28703 (1936-04-06), D29430 (1937-01-04, A19502), D29557 (1937-02-19, A19502), D30512 (1938-01-10, A19502), D30981 (1938-06-13, A19502), D41385 (1948-03-30, A29173, the No. 7 line), D42199 (1948-11-04, A29174). Try again later: they are the best source for the closures. "Looked for and not found" in `line-dates-evidence.md` has more of them.
+- **Would settle it:** for a day up to about 1931, the Oakland Tribune in the California Digital Newspaper Collection, and up to about 1913 the San Francisco Call there; for a closing after that, the Commission's decisions listed above, and Sappers.
+
+### Days not found: the trams of Oakland, Alameda, San Leandro and Hayward
+
+- **Bears on:** the days of the track or service named in each item.
+- **Known:** `line-dates-evidence.md` has what was found of each line, under "Evidence: tram lines of Oakland, Piedmont, Alameda, San Leandro and Hayward". A day that a track's own record says was not found is not repeated here. Not found, on 27 December 2026:
+    - **Openings:**
+        - 23rd Ave (1893), `ot-23rd-ave`: no day
+        - Broadway Terrace (1907), `ot-broadway-ter`: no day
+    - **Extensions not dated:**
+        - Park Blvd line beyond Trestle Glen to Oakmore over the Leimert Bridge, `ot-park-blvd`. A search result (East Bay Hills Project, page not opened) says 1926.
+        - Piedmont line to Highland Ave and Crocker Ave, `ot-highland-ave`: 1904 for the link, no date for the Crocker Ave end
+        - East 16th St line from 55th Ave to Fleming Ave, `key-55th-ave`: done by 11 Dec 1926, day not found
+        - When line 7 or its forerunner first ran west to the SP 16th St station, `key-7` and `ot-16th-st`
+    - **Closings not dated or not confirmed:**
+        - When the Grand Ave track from Perry St to the Piedmont boundary closed, `ot-grand-ave`
+        - West Oakland, `ot-14th-st`, `key-wood-st` and `key-14`: when the W 14th St line and the Wood St and Peralta St track closed; what became of the west part of line 14 on 26 Sept 1943
+        - Oakland Ave & Linda Ave link, `ot-linda-ave`: what the 1 May 1935 change did to it is unclear
+        - Broadway Terrace, `ot-broadway-ter`: the Commission decisions of 1927-28 are listed in the index but not printed; the final day (29 Jan 1928) is from chicagorailfan only
+        - Other East Oakland lines dropped between 1916 and 1932: only the closings of E 8th St-5th Ave, `ot-e-8th-st`, and of 90th Ave, `ot-90th-ave`, were found
+        - Alameda, `ot-san-jose-ave` and `ot-high-st`: the closing of San Jose Ave; the Alameda horsecar company's own dates; the exact day in 1928 the San Jose Ave & High St line was suspended and restored
+- **Would settle it:** for a day up to about 1931, the Oakland Tribune in the California Digital Newspaper Collection, and up to about 1913 the San Francisco Call there; for a closing after that, the Commission's decisions, which the question above lists, and Sappers.
+
+### Days not found: the trains and Richmond
+
+- **Bears on:** the days of the track or service named in each item.
+- **Known:** `line-dates-evidence.md` has what was found of each line, under "Evidence: the Key System's transbay trains, the Southern Pacific and Richmond". "The Key System's A and G", "Days of the Key Route's trains that rest on Wikipedia alone", "Smaller doubts on the train lines' days" and "What the Key System's and the Southern Pacific's pages say on Wikipedia alone" hold the rest of the trains' days, and are not repeated here. Not found, on 27 December 2026:
+    - **The Key System:**
+        - The day the **K line**, `key-31`, began as a Key train connection, and the day in 1934 it changed from G to K.
+        - When the **E line**, `key-claremont`, was cut back, if it was, and any change to the **B line**, `key-22nd`, after 1920.
+        - The opening and later history of the **Transbay Terminal** beyond the first day of trains. No record holds it.
+    - **The Southern Pacific:**
+        - The **Railroad Commission's and Interstate Commerce Commission's decisions** on its lines themselves. Only the company's summary of them was read.
+    - **Richmond:**
+        - Which year the **Macdonald Avenue subway**, on `ess-macdonald-ave`, opened: 1908 or 1909.
+        - The day in 1910 **through cars** began between Oakland and Richmond, by `ess-san-pablo-ave`.
+        - Closing dates for the **Pullman / Cutting**, **Ohio Street**, **Stege** and **San Pablo town** lines by name: `ess-pullman`, `ess-ohio`, `ess-stege` and `ess-san-pablo-north`. The chronology gives only the 6th Street, East Richmond / 23rd Street and ferry shuttle closings before the main line's.
+- **Looked:** the Richmond Museum and the Point Richmond History Association's newsletters: none found online in a form that could be read.
+- **Would settle it:** Demoro and Walker for the Key System's trains; a Southern Pacific timetable; a Richmond paper; Hanson's book of 1961.
 
 ### When did cars first run on Oxford and Rose streets?
 
@@ -416,6 +482,7 @@ Many questions below end at the same few sources, none of which a session can re
 
 ### Dates the Oakland Tribune on the Internet Archive does not answer
 
+- **Bears on:** the first days of the tracks on the streets named.
 - **Known:** what follows was searched as OCR text on 28 December 2026 and gave no opening. The Internet Archive has the Tribune for 1874 to 1877, 1889 to 1891 and 1895 to 1924, with 71 issues of 1894 and **none of 1892 or 1893**, so none of the dates of those two years, about 25, can be found there, nor a closing after 1924.
     - Oakland Avenue and Harrison Street, electric on 11 June 1896: the issues of 4 to 13 June 1896.
     - Park Boulevard, 4 July 1896: the issues of 2 to 7 July; those of the 4th and 5th are missing. An advertisement of 3 July has a "Grand Summer Opening July 5th" at Trestle Glen and names no car line.
@@ -424,7 +491,7 @@ Many questions below end at the same few sources, none of which a session can re
     - 55th Street, 1 August 1906: the issues of 30 July to 4 August. An advertisement of 11 August calls the line new.
     - Potrero Avenue, Carlson Boulevard and 23rd Street in Richmond, 1906 and April 1909: the issues of 8 to 13 April 1909 and those of December 1905 to July 1906 and March to December 1909 in the cache.
     - Broadway Terrace, 1907: advertisements of December 1906 to March 1908 speak only of cars a block or two away.
-- **Would settle them:** the San Francisco Call at the California Digital Newspaper Collection, for 1892 to 1913, and the Tribune there for 1917 to 1931.
+- **Would settle it:** the San Francisco Call at the California Digital Newspaper Collection, for 1892 to 1913, and the Tribune there for 1917 to 1931.
 
 ### Smaller doubts on the train lines' days
 
@@ -473,13 +540,13 @@ Many questions below end at the same few sources, none of which a session can re
     - **The colors:** dark green and cream, then orange, for the trams, after Sappers with no page; orange and silver for the trains, and National City Lines' yellow and green, with no source. KQED's report of 2026 also calls the trains orange and silver. No source read says the silver was the top of the car.
     - **The steam railroads' first years:** Seventh Street in September 1862, Lincoln Avenue in 1864, the Berkeley Branch on August 16, 1876. The El Cerrito chronology has September 2, 1863 for Seventh Street. For Encinal Avenue the page's June 1, 1878 is the day in the information box of "Alameda Mole", and "South Pacific Coast Railroad" has that railroad's Alameda terminal open on March 20, 1878. No source read gives a first day for trains on Encinal Avenue itself.
     - **The 18th Street line's end in March 1933:** "Terminated after March 31, 1933", after the Oakland Post Enquirer of March 25, 1933, not seen. The East Bay Hills Project has March 26 for the California Street and Ellsworth Street lines and says nothing of 18th Street.
-    - **The Southern Pacific's trams from 1912, to 1926 or 1930:** three sentences of "East Bay Electric Lines", two of them marked as needing a citation. The Western Railroader of May 1956 has the twelve streetcars built in 1912 and 1913 and sold to the Key System in August 1930. The newspapers read have the crosstown trams begin on August 1, 1913 and the services over the Harrison Street bridge end on December 26, 1923, which `sp-webster` holds.
+    - **The Southern Pacific's trams from 1912, to 1926 or 1930:** three sentences of "East Bay Electric Lines", two of them marked as needing a citation. The Western Railroader of May 1956 has the twelve streetcars built in 1912 and 1913 and sold to the Key System in August 1930. The newspapers read have the crosstown trams begin on August 1, 1913 and the services over the Harrison Street bridge end on December 26, 1923, which `sp-webster` holds. No source calls them the "Dinky".
 - **Looked:** on 30 December 2026. The first Key Route train of October 26, 1903: the Oakland Tribune of October 23 to 27, 1903 as OCR text, which has the announcement of the 23rd and no report of the day found; Wikipedia cites the Berkeley Gazette of October 28, 1903 on newspapers.com, which refused the request. The steam years: Wikipedia cites the Southern Pacific's "Historical Outline" of 1933, page 30, at `digital.library.umsl.edu`, which answered with a check for robots, and a search of the Internet Archive by its title found no copy. The California Digital Newspaper Collection answered with a check for robots that day. The kept texts were searched with `scripts/search_sources.py` for the names, the colors, "silver" and the trams.
 - **Would settle it:** Demoro, Walker and Sappers; the "Historical Outline"; the Oakland Tribune or the Oakland Post Enquirer of late March 1933; a newspaper of 1926 and of August 1930 on the Southern Pacific's streetcars.
 
 ### Claims no record cites yet
 
-- **Bears on:** eleven claims in `data/evidence/claims/` that support or dispute no fact a record holds. Each is something to read when the thing it tells of is taken up. `site/check-data.ts` refuses a claim that no record cites and no file here names, so a claim leaves this list when a record cites it.
+- **Bears on:** the claims in `data/evidence/claims/` that support or dispute no fact a record holds. Each is something to read when the thing it tells of is taken up. `site/check-data.ts` refuses a claim that no record cites and no file here names, so a claim leaves this list when a record cites it.
 - **Lines and track no record holds:**
     - `data/evidence/claims/railroad-commission/1935-09-03-portions-of-lines.json` and `data/evidence/claims/tundria-1932/1935-09-09-closed.json`: the Thousand Oaks branch of route 6, which `key-6` marks as left out. The decision's streets were not seen, so that it is this branch is only a fit of the days.
     - `data/evidence/claims/railroad-commission-volumes/1912-10-29-foothill-boulevard-and-courtland-avenue.json`: track on Courtland Avenue. `missing-lines.md` has it under "Foothill Boulevard and Courtland Avenue".

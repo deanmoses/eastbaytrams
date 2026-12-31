@@ -236,6 +236,8 @@ Checked means the name appears unchanged, with no "former" or "see" cross-refere
 
 ## Not found
 
+No renaming after 1924 could be checked in the Oakland Tribune: the Internet Archive's run of it covers 1874-77 and 1889-1924 only.
+
 ### Not found: Oakland, Piedmont and Emeryville
 
 - **East 16th St → Foothill Blvd (2nd to 23rd Ave):** the ordinance and exact date. Bracketed to 1926–27 by directories. Oakland Tribune issues after 1924 are not on archive.org.
@@ -276,17 +278,3 @@ The table was researched from the map data as it stood on the morning of 27 Dece
 - **Covered above:** Lincoln Avenue, Encinal Avenue and Santa Clara Avenue in Alameda, Fernside Boulevard (nothing found) and 23rd Street in Richmond (no change found).
 - **Not researched:** Atlantic Avenue, Bancroft Avenue, Church Lane, Dutton Avenue, Grand Street, Havenscourt Boulevard, Rheem Avenue, Sherman Street and Tilden Way.
 - **Richmond names met on the way,** from the El Cerrito Historical Society's chronology, `secondary` and not checked: Park Avenue is now McBryde Avenue, and Railroad Avenue, later Pullman Avenue, is now Carlson Boulevard.
-
-## Sources that could not be read
-
-So that nobody tries them the same way again. Each refused an automated fetch on 27 December 2026; a person with a browser may get through.
-
-- **newspapers.com clippings,** where the Oakland Tribune articles that Oakland LocalWiki cites are kept: HTTP 403.
-- **The Internet Archive's run of the Oakland Tribune** covers 1874-77 and 1889-1924 only, so no renaming after 1924 could be checked in it.
-- **Berkeley Public Library, "Berkeley Street Nomenclature"** (W. W. Ferrier, Berkeley Daily Gazette, 37 articles, 1923-25), index at <https://www.berkeleypubliclibrary.org/taxonomy/term/4474> . The index opens, but every scan link points to a storage bucket that now answers "no such website". The titles alone confirm "Audubon Street - Now College Avenue" and "Choate Street and Telegraph Avenue".
-- **sfgenealogy.org directory scans** (`library.sfgenealogy.org/directory/alameda-county-directory/...`, 1878-1930, including the 1904 and 1905 editions missing from the Internet Archive): HTTP 403. These would narrow the 1903-1906 brackets.
-- **California Digital Newspaper Collection** (cdnc.ucr.edu): HTTP 403.
-- **Library of Congress Chronicling America** (San Francisco Call, 1890-1913): the search answered at first, then throttled every request; no article text was read.
-- **web.archive.org**: not reachable from the fetch tool.
-- **AARoads Route 93 guide, hmdb.org marker 28907, Hayward Area Historical Society's photo catalogue**: HTTP 403. The society's "Historic City Hall" PDF and the City of Albany's Solano Avenue study came back as unreadable binary.
-- **Ferrier, "Berkeley, California: the story of the evolution of a hamlet..." (1933)**: on the Internet Archive but lending-only; text not readable.

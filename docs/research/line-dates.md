@@ -11,6 +11,7 @@ Dates for the historic East Bay network: the Key System's tram routes of 1932, t
 - **Last cars and first buses differ by a day.** Cars made their last runs on a Saturday evening and buses began on the Sunday. Sources that disagree by one day usually mean the same event.
 - **Old newspapers were read as OCR text.** A digit can be wrong. The rows say where that matters.
 - **The texts that were read are kept in `reference/research-sources/`,** which git ignores, so the folder may be missing. Its `README.md` says what is where. Everything in it can be fetched again from the addresses given here.
+- **What was not found** is in `open-questions.md`, under "When", with the sources that could not be reached.
 - **Street names in this file are those the source uses,** which are mostly the names of the time. `street-names.md` gives today's.
 
 ## Sources that carry most of the weight
@@ -200,24 +201,3 @@ The list stops in 1944. The last conversions, from _The Western Railroader_'s ne
 | 14, 15, 18    | Evening of Saturday 27 March 1948                                             | `period`                                                                         |
 | 7, 10, 11, 12 | June 1948: buses announced for the 20th; other sources give 1, 26 and 27 June | `period`, announced                                                              |
 | 1, 2, 4, 5    | Evening of Saturday 27 November 1948; buses from the 28th                     | `period`, announced; Hanson gives the last car on route 1 at 8:06 pm on the 27th |
-
-## Not found
-
-Each section of `line-dates-evidence.md` ends with its own list. The main gaps:
-
-- **Every tram closing of 1933 to 1938 lacks its last day in a period source,** except route 7, route 9, Hayward and Richmond. The Oakland Tribune of those years is not on the Internet Archive, and the newspaper sites that have it refused automated reading.
-- **Opening days known only as a year:** Grand Avenue (1905, by 23 September), Lakeshore Avenue (after 1 July 1907), 38th Avenue (1907, by 10 November), 23rd Avenue (1893), Broadway Terrace (1907), Park Avenue in Emeryville.
-- **Openings not found at all:** College Avenue's first day, Euclid Avenue's first day, The Alameda's first day, Ashby Avenue east of College, Shattuck Avenue north of University.
-- **Extensions not dated:** Park Boulevard over the Leimert bridge, Lakeshore to Walavista Avenue, Hopkins Street to 35th Avenue, Highland Avenue to Crocker Avenue, East 16th Street to Fleming Avenue (by December 1926).
-- **Richmond:** the closing of the Ohio Street, Stege and Pullman lines.
-- **The Commission's decisions of 1931 to 1947 that could not be opened.** They are the best source left. Listed by number under "The 1932 list: evidence" in `line-dates-evidence.md`.
-
-## Sources that could not be read
-
-Each refused an automated fetch on 27 December 2026. A person with a browser, or a library login, may get through.
-
-- **newspapers.com,** which holds the Oakland Tribune and Post-Enquirer clippings that Wikipedia and Oakland LocalWiki cite.
-- **The California Digital Newspaper Collection,** cdnc.ucr.edu, and the Library of Congress's newspaper site.
-- **The Commission's old decisions** at files.cpuc.ca.gov: every single file answered "not found". The Wayback Machine has some.
-- **HathiTrust's full-text search,** which has the Commission's bound volumes after 1928.
-- **Google Books' search inside** the Rice and Echeverria book, and the Internet Archive's search inside its lending copies of Demoro and Walker.

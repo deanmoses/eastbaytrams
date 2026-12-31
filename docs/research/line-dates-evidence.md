@@ -17,7 +17,7 @@ The last two columns of each table were added on 27 December 2026, after the own
     - `not opened` means the source could not be reached, and why is in the words column.
 - A source that a web page cites, such as a newspaper behind a Wikipedia sentence, was still not seen: the words are the web page's.
 
-This file is long. Its sections: the tram lines of Berkeley and North Oakland; the tram lines of Oakland and the towns south; the trains and Richmond; the 1932 list.
+What was looked for and not found is in `open-questions.md`, under "When". This file is long. Its sections: the tram lines of Berkeley and North Oakland; the tram lines of Oakland and the towns south; the trains and Richmond; the 1932 list.
 
 ## Evidence: tram lines of Berkeley, Albany, Kensington, Emeryville and North Oakland
 
@@ -88,30 +88,6 @@ Tribune items are at `https://archive.org/details/oakland-tribune-YYYY-MM-DD`; a
 | Broadway Terrace                                           | franchise        | applied 7 Oct 1907; ordinance published 24 Dec 1907                       | Oakland Traction Co., county franchise over Broadway Terrace tract streets and private way through the Rock Ridge tract                                                                                                                                                     | Oakland Tribune, 24 Dec 1907                                                                                                                             | period              | Opening and closing not found                                                                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                               |          |
 | Line numbers                                               | assigned         | June–July 1928; Jan 1929                                                  | Lines 10, 11, 12, 14, 16 were A, B, C, H, K before 1928; 22–27, 32, 33 numbered in 1929                                                                                                                                                                                     | Wikipedia, "Key System", citing Oakland Tribune 19 and 29 June 1928 and Oakland Post Enquirer 1 Jan 1929 (not seen)                                      | web                 |                                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                                                                               |          |
 | All lines                                                  | end of service   | 28 Nov 1948                                                               | Buses from Sunday 28 Nov on "all remaining streetcar lines": 1 East Fourteenth St, "3" San Pablo Ave, 4 Shattuck Ave, 5 Telegraph Ave–Grove St                                                                                                                              | Western Railroader, Nov 1948, issue id `1948-11_12_1` (reprinting a press item)                                                                          | period              | The June 1948 issue lists the pending lines as 1, 2, 4 and 5, so "3" for San Pablo may be a misprint for 2. AC Transit's 1960 booklet (issue id `1960-10_23_supplement`) says the last scheduled car, No. 980, ran in early on 28 Nov 1948. Wikipedia cites Oakland Tribune 28 Nov 1948 (not seen) | "service would be established Sunday, November 28." The end of a sentence that begins "Key System officials said the bus". A press item reprinted; an announcement.                                                                                                                                                                                                                                                           | OCR text |
-
-### Not found: Berkeley and North Oakland tram lines
-
-- **Telegraph Ave:** nothing of the time for 1869–73.
-- **San Pablo Ave:** opening of the horse and cable lines; when the line reached University Ave and the county line; start of through cars to Richmond; a period source for the 1933 cut-back.
-- **Grove St:** regauging (only "1904" from one page); the extension north of University Ave; when the Oxford–Hearst–Arch/Spruce end was cut.
-- **Shattuck Ave tram line:** rebuilding or rerouting after 1891; track north of University Ave to Rose St (who built it, when it closed).
-- **Spruce St:** confirmation of the 1900 loop; the 1911–13 extension; closing.
-- **Euclid Ave:** first day (1903–06); opening of the Hilgard–Rose stretch (1910–12).
-- **Northbrae / The Alameda:** first day (before 15 Mar 1908); dates it reached the Circle and Solano Ave from a period source.
-- **Arlington Ave:** exact first day in 1912; where the first terminal was; any extension to the county line.
-- **Dwight Way and Sixth St:** first day from a period source.
-- **Ashby Ave:** first day; its ends; everything about the part east of College to Claremont.
-- **College Ave:** first day; route north of Bancroft.
-- **Alcatraz Ave:** opening east of Telegraph to College.
-- **Hollis St, Park Ave Emeryville, Broadway Terrace:** opening dates; builder of Park Ave; closing of Broadway Terrace.
-- **Cemetery line:** changes after 1895.
-- **Every closing date of 1933–38** from a period source.
-- **Route 2's fate in 1948** (see the "3"/2 doubt above).
-
-### Leads not followed
-
-- **State commission decisions:** `files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions/Decisions/` returned 404 for every file on 27 Dec 2026, and its folders listed empty. A search index still lists these, by file name `D<number>_<date>_<application>.pdf`: D24302 (1931-12-14, A17790), D25471 (1932-12-19, A17790), D26059 (1933-06-12), D26425 and D26438 (1933-10-16), D27963 (1935-05-13), D28472 (1935-12-27), D28615 (1936-03-02), D28703 (1936-04-06), D29430 (1937-01-04, A19502), D29557 (1937-02-19, A19502), D30512 (1938-01-10, A19502), D30981 (1938-06-13, A19502), D41385 (1948-03-30, A29173, the No. 7 line), D42199 (1948-11-04, A29174). Try again later: they are the best source for the closures.
-- **Unread Tribune leads:** 26 Nov 1906 (Dwight Way cross-town line); 16 May 1905 (College Ave franchise sale); 27 Feb, 5 Apr and 3 May 1906 (College Ave cars).
 
 ## Evidence: tram lines of Oakland, Piedmont, Alameda, San Leandro and Hayward
 
@@ -340,36 +316,6 @@ Tribune items are at `https://archive.org/details/oakland-tribune-YYYY-MM-DD`; a
 - W 8th St: 1892 (chicagorailfan) against 11 Mar 1893 (Hanson). W 16th St: Nov 1892 (Hanson) against 1893 (chicagorailfan).
 - Realty Syndicate takeover of the Piedmont lines: 14 July 1897 (Hanson) against 2 July 1898 (Sappers by way of History of Piedmont).
 
-### Not found: Oakland and southern tram lines
-
-Opening dates with no source better than a bare year on chicagorailfan:
-
-- Grand Ave (1905), and when the Grand Ave track from Perry St to the Piedmont boundary closed
-- Lakeshore Ave streetcar (after 1 July 1907), and its extension to Wala Vista Ave
-- 38th Ave (1907)
-- Broadway Terrace (1907)
-- 23rd Ave (1893): no day
-- Chestnut St: under way June 1918, opening day not found
-- 90th Ave (1911)
-
-Extensions not dated:
-
-- Park Blvd line beyond Trestle Glen to Oakmore over the Leimert Bridge. A search result (East Bay Hills Project, page not opened) says 1926.
-- Hopkins St line east to 35th Ave
-- Piedmont line to Highland Ave and Crocker Ave: 1904 for the link, no date for the Crocker Ave end
-- East 16th St line from 55th Ave to Fleming Ave: done by 11 Dec 1926, day not found
-- When line 7 or its forerunner first ran west to the SP 16th St station
-
-Closings not dated or not confirmed:
-
-- End of streetcars inside San Leandro: only Hanson (Durant Ave in 1936, 105th Ave on 1 Feb 1937)
-- Period confirmation for routes 9, 17, 23, CS, 16, 22, 25 and 27
-- West Oakland: when the W 14th St line and the Wood St and Peralta St track closed; what became of the west part of line 14 on 26 Sept 1943
-- Oakland Ave & Linda Ave link: opened between May and 23 September 1905 (Tribune); closing date not found, and what the 1 May 1935 change did to it is unclear
-- Broadway Terrace: the Commission decisions of 1927-28 are listed in the index but not printed; the final day (29 Jan 1928) is from chicagorailfan only
-- Other East Oakland lines dropped between 1916 and 1932: only E 8th St-5th Ave (9 Mar 1931) and 90th Ave (15 Jan 1932) found, both chicagorailfan
-- Alameda: the Alameda horsecar company's own dates, and the exact day in 1928 the San Jose Ave & High St line was suspended and restored
-
 ## Evidence: the Key System's transbay trains, the Southern Pacific and Richmond
 
 Short names used in these three tables:
@@ -571,35 +517,6 @@ Called the East Bay Electric Lines; run by the Interurban Electric Railway for t
 | Standard Oil to the ferry                              | closed               | 1 Oct 1932      | Shuttle changed to buses. About then the San Pablo Ave. and Hayward lines were joined as one                                                                 | ECHS                                                      | secondary       |                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                  |          |
 | San Pablo Ave. main line (route 1 north of Ashby Ave.) | closed               | 7 Nov 1933      | "last local streetcar service north of Ashby Avenue"                                                                                                         | ECHS; tundria                                             | secondary / web | WP ES&S: last line in November 1933, citing Oakland Tribune 6 and 7 Nov 1933 (not seen), headline "Bus Service To Richmond Will Start Tomorrow" in the 6 Nov issue. That would make 6 Nov the last day and 7 Nov the first day of buses |                                                                                                                                                                                                                                                  |          |
 
-### Not found: trains and Richmond
-
-The Key System:
-
-- The day the **12th Street line**'s through trains (later A) came back after June 1911, and the day the line reached 3rd Avenue and East 18th Street. It was there by May 1927.
-- A period source for the **Berkeley line's** opening on 26 October 1903, for the **Claremont line** (1906, 1907, 1910), for the **Wesley, Underhills and Piedmont extensions** (1919, 1920, 1924) and for the **F line through the tunnel** (6 December 1942).
-- The day the **K line** began as a Key train connection, and the day in 1934 it changed from G to K.
-- Whether the **letters** date from November 1934 or from January 1939. tundria alone has November 1934, the East Bay Hills Project has 1934 for the A and B lines, and Wikipedia, citing Demoro, has 1939. None is from the time before 1939.
-- The day in 1946 the **A-1** service ended.
-- When the **E line** was cut back, if it was, and any change to the **B line** after 1920.
-- A period source for the last day in **April 1958**, and whether it was 19 or 20 April line by line.
-- The opening and later history of the **Transbay Terminal** beyond the first day of trains.
-
-The Southern Pacific:
-
-- The day the **Lincoln Avenue line** went electric. The **horseshoe line** was "in full operation" on 19 December 1911, which may be its first day.
-- The first and last days of the **SP trams**, and whether they ended in 1926 or 1930. No source calls them the "Dinky".
-- When track first reached **Dutton Avenue**, and the opening of each stretch east of Melrose. Work east of Melrose had begun by 27 July 1912, with trains to 55th Avenue.
-- The exact last day of the **California, Ellsworth and 18th Street lines**: 26 or 31 March 1933.
-- The **Railroad Commission's and Interstate Commerce Commission's decisions** themselves. Only the company's summary of them was read.
-
-Richmond:
-
-- Which month the line reached the **county line**: April or October 1905.
-- Which year the **Macdonald Avenue subway** opened: 1908 or 1909.
-- The day in 1910 **through cars** began between Oakland and Richmond.
-- Closing dates for the **Pullman / Cutting**, **Ohio Street**, **Stege** and **San Pablo town** lines by name. The chronology gives only the 6th Street, East Richmond / 23rd Street and ferry shuttle closings before the main line's.
-- Hanson's book and article, the Richmond Museum, and the Point Richmond History Association's newsletters: none found online in a form that could be read.
-
 ## The 1932 list: evidence
 
 - **CPUC-W** = a decision of the California Railroad Commission (from 1946 the Public Utilities Commission), read in full as the scanned PDF in the Wayback Machine. URL pattern:
@@ -715,6 +632,6 @@ Earlier applications seen on the way: Dec. 1947 to Jan. 1948, reports that the 1
 - **Decisions of the Railroad Commission, bound volumes 36–48**: archive.org has volumes 1–31 only (to June 1928), as `california-railroad-commission-decisions_<n>`. HathiTrust full-text search returned 403.
 - **CPUC legacy decisions site** (files.cpuc.ca.gov/LegacyCPUCDecisionsAndResolutions): single decisions as PDFs, named by number, date and application. On the day every live PDF returned 404 and the folders listed empty. The Wayback Machine has a folder listing from Dec. 2022 and some of the PDFs. Key application numbers: **19502** (East Bay Street Railways / East Bay Transit / Key System, 1934–1949, over 110 supplements), 18915, 18684, 19129, 19578, 19918, 19919, 20288, 20290, 20291, 29172, 29173, 29174. Decisions found by search but **not readable**: D26438, D27696, D28206, D28462, D28472, D28615, D29430, D29451, D29473, D30212, D30213, D30512, D30981, D41306, D41385, D42199, D42223. Not looked at: decisions of 1939–1947 under 19502 (e.g. D36195, D37724, D39743, D40380), which may hold the 1943 and 1946 changes.
 - **No document found** for: Thousand Oaks branch 9 Sept. 1935 (only an unspecific decision); Hollis section 20 Oct. 1935; Fruitvale Av. last day; Dwight Way last day; Cemetery last day; anything on line 14 in Sept. 1943; Alcatraz Av. line 31 becoming G then K in Nov. 1934; route 8's name; routes of 2, 5, 6, 10, 11, 18 as of 1932.
-- **Newspapers**: _Oakland Tribune_ on archive.org stops at 1924. newspapers.com clippings cited by Wikipedia returned a Cloudflare block (fetch and browser). CDNC (cdnc.ucr.edu) returned 403. _Richmond Record-Herald_ 1933 and _East Bay Labor Journal_ 1933–1948 (819 issues) are on archive.org but stream-only: full-text search snippets work, text download does not. Not tried: Berkeley Public Library's _Berkeley Daily Gazette_, _Hayward Review_, Chronicling America, Google News Archive.
-- **Company maps and guides 1926–1941**: none found with a route list. Leads not opened: Calisphere item `ark:/13030/kt5j49r0qd` (map Richmond to Hayward with rail and motor coach routes; the page came back empty and its date is unknown); David Rumsey has Thomas Bros. maps of Oakland-Berkeley of 1935 and 1938 (archive.org `dr_new-map-of-oakland-berkeley-alameda-san-leandro-piedmont-emeryville-a-3669003` and `dr_map-of-oakland-berkeley-alameda-san-leandro-piedmont-emeryville-alban-0994015`), not examined for car line numbers; archive.org `key-system-timetable-1939` (exposition timetable, not opened); OAC "Key System Newspaper Clippings, 1941–1960" finding aid (<https://oac.cdlib.org/findaid/ark:/13030/kt5199r139>), a paper collection.
+- **Newspapers**: _Oakland Tribune_ on archive.org stops at 1924. newspapers.com clippings cited by Wikipedia returned a Cloudflare block (fetch and browser). CDNC (cdnc.ucr.edu) returned 403 to an automated fetch; it opens in a browser, and `missing-lines.md` says how it is read. _Richmond Record-Herald_ 1933 and _East Bay Labor Journal_ 1933–1948 (819 issues) are on archive.org but stream-only: full-text search snippets work, text download does not. Not tried: Berkeley Public Library's _Berkeley Daily Gazette_, _Hayward Review_, Chronicling America, Google News Archive.
+- **Company maps and guides 1926–1941**: none found with a route list. Leads not opened: Calisphere item `ark:/13030/kt5j49r0qd` (map Richmond to Hayward with rail and motor coach routes; the page came back empty and its date is unknown); David Rumsey has Thomas Bros. maps of Oakland-Berkeley of 1935 and 1938 (archive.org `dr_new-map-of-oakland-berkeley-alameda-san-leandro-piedmont-emeryville-a-3669003` and `dr_map-of-oakland-berkeley-alameda-san-leandro-piedmont-emeryville-alban-0994015`), not examined for car line numbers; <https://archive.org/details/key-system-timetable-1939> (exposition timetable, not opened); OAC "Key System Newspaper Clippings, 1941–1960" finding aid (<https://oac.cdlib.org/findaid/ark:/13030/kt5199r139>), a paper collection.
 - _Electric Railway Journal_ / _Transit Journal_ on archive.org (`transit-journal-1932_...`): hits seen only for the 1920s; not searched for 1930–1938.

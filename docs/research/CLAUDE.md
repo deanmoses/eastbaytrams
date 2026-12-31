@@ -45,7 +45,11 @@ About 1.2 GB of old newspapers, city directories, Railroad Commission decisions,
 
 `open-questions.md` lists what is not known or not settled, each with what bears on it, what is known, where it was looked for, what blocks it and what would settle it.
 
-- **Before searching for something, look there,** and in the "Not found" sections of `line-dates.md` and `line-dates-evidence.md`, which are older and not yet moved over.
+- **Before searching for something, look there, and read the record's own `reasoning`:** a doubt may be written only in the record. For a track's days, `select event, date, basis.reasoning from track_dates where track = 'ot-euclid-ave'` with `data/views.sql`. `street-names.md` and `photographs.md` keep their own lists of names and photographs not found.
 - **After searching, write down where you looked and what you found,** with the day, even when it was nothing. A dead end not written down will be walked again.
+- **A question that is a list shrinks.** When one item of it is worked on, give the item a question of its own, or write what was found into its record, and take it out of the list.
 - **When a question is settled,** move it to "Settled" with what settled it, and change the records.
-- **A doubt in a record's reasoning or a page's `caveat`** should have a question here too.
+- **A gap is written in one place.** A doubt that a record's `reasoning` or a page's `caveat` states gets a question only where there is more to say than the record does: where it was looked for, what blocks it, what would settle it.
+- **Never write a count or a list of records that a query gives,** as how many claims are `unnamed`: it is wrong within days. Ask `data/views.sql`. A judgment about them stays, as which ends rest on weak ground and why.
+- **Every question has a `Bears on` line and a `Would settle it` line,** written so. The lint refuses one without.
+- **An id in backticks has to be a record's.** When a record is renamed, split or taken out, change the questions that name it: the lint refuses an id that is no record's.

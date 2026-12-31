@@ -11,6 +11,14 @@
 //   `static/built/`. A built file git ignores counts as there when the doc names its folder.
 // - the `paths` of a rule in .claude/rules/, each of which has to match a file, or the rule would never load.
 // - `npm run <script>`, which has to be a script of site/package.json.
+// - in docs/research/, the id of a record in backticks: a word that starts with a company's code, as `ot-telegraph-ave`
+//   or `key-4`, anywhere, and any word with a hyphen on a question's `Bears on` line, where a trace or a company is
+//   named too. It has to be the id of a record under data/rail/ or of a source. A record that is renamed, split or
+//   taken out leaves its old id behind in the research, which sends a session to look for what is not there. So does
+//   a claim: a source's id, a slash and a few words, as `wikipedia/e-line-a-shuttle-at-first`, has to be a claim's.
+// - in docs/research/open-questions.md, each question above "Settled": it has to have a `Bears on` line and a
+//   `Would settle it` line, each with words after it, so that a session can tell what a question touches and when
+//   to stop looking.
 // In any other file: the path of a doc from the root, such as docs/domain-model.md.
 //
 // Usage: node site/check-docs.ts
@@ -116,6 +124,57 @@ function missingPaths(text: string, doc: string): string[] {
     return [...quoted, ...linked].filter((name) => !isThere(name, text, doc)).map((name) => `no such file: ${name}`);
 }
 
+/** The ids of the records under data/rail/ and of the sources, each of which is its file's name. */
+const recordIds = new Set(
+    files
+        .filter((file) => /^data\/(?:rail\/[\w\-]+|evidence\/sources)\/[\w\-]+\.json$/v.test(file))
+        .map((file) => path.basename(file, '.json')),
+);
+
+/** The ids of the sources, with which a claim's id begins. */
+const sourceIds = new Set(
+    files
+        .filter((file) => /^data\/evidence\/sources\/[\w\-]+\.json$/v.test(file))
+        .map((file) => path.basename(file, '.json')),
+);
+
+/** The ids the research names that are no record's: see the head of this file for what counts as one. */
+function missingRecords(text: string): string[] {
+    const coded = [...text.matchAll(/`(?<id>(?:ess|key|ot|sp)-[a-z\d\-]+)`/gv)];
+    const bearsOn = text
+        .split('\n')
+        .filter((line) => line.includes('**Bears on:**'))
+        .flatMap((line) => [...line.matchAll(/`(?<id>[a-z\d]+(?:-[a-z\d]+)+)`/gv)]);
+    const records = [...coded, ...bearsOn]
+        .map(({ groups }) => groups?.['id'] ?? '')
+        .filter((id) => !recordIds.has(id))
+        .map((id) => `no such record: ${id}`);
+    const claims = [...text.matchAll(/`(?<source>[a-z\d\-]+)\/(?<words>[a-z\d\-]+)`/gv)]
+        .map(({ groups }) => [groups?.['source'] ?? '', groups?.['words'] ?? ''] as const)
+        .filter(([source]) => sourceIds.has(source))
+        .filter(([source, words]) => !files.includes(`data/evidence/claims/${source}/${words}.json`))
+        .map(([source, words]) => `no such claim: ${source}/${words}`);
+    return [...records, ...claims];
+}
+
+/** The lines every open question has, as the file writes them. */
+const QUESTION_LINES = ['**Bears on:**', '**Would settle it:**'];
+
+/** The questions of open-questions.md, above "Settled", that lack a line every question has. */
+function unfinishedQuestions(text: string): string[] {
+    const [open = ''] = text.split('\n## Settled', 1);
+    return open
+        .split('\n### ')
+        .slice(1)
+        .flatMap((question) => {
+            const [heading = ''] = question.split('\n', 1);
+            // The words follow on the line, or as a list under it.
+            return QUESTION_LINES.filter(
+                (line) => !question.includes(`${line} `) && !question.includes(`${line}\n    - `),
+            ).map((line) => `the question "${heading}" has no ${line.replaceAll('*', '')} line`);
+        });
+}
+
 function missingScripts(text: string): string[] {
     return [...text.matchAll(/npm run (?<script>[\w:\-]+)/gv)]
         .map(({ groups }) => groups?.['script'] ?? '')
@@ -139,7 +198,13 @@ const problems = files
     .flatMap((file) => {
         const text = readFileSync(path.join(ROOT, file), 'utf8');
         const found = file.endsWith('.md')
-            ? [...missingPaths(text, file), ...missingScripts(text), ...idlePatterns(text)]
+            ? [
+                  ...missingPaths(text, file),
+                  ...missingScripts(text),
+                  ...idlePatterns(text),
+                  ...(file.startsWith('docs/research/') ? missingRecords(text) : []),
+                  ...(file === 'docs/research/open-questions.md' ? unfinishedQuestions(text) : []),
+              ]
             : missingDocs(text);
         return [...new Set(found)].map((problem) => `${file}: ${problem}`);
     });
