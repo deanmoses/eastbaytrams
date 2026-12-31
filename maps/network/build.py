@@ -766,6 +766,13 @@ class Network:
         self.tracks = folder("rail", "tracks")
         self.services = folder("rail", "services")
         self.companies = folder("rail", "companies")
+        # What a street is called today in a town that does not use its tracks' name for it, by street and town.
+        self.called = {
+            (record["street"], town): entry["name"]
+            for record in folder("rail", "streets").values()
+            for entry in record.get("today", [])
+            for town in entry["towns"]
+        }
         self.claims = folder("evidence", "claims")
         self.sources = folder("evidence", "sources")
         self.towns = Towns(json.loads((HERE / "data" / "towns.json").read_text()))
@@ -1069,10 +1076,12 @@ class Network:
                     key = onward[0] if len(at[node]) == 2 and onward else None
                 for town, piece in towns.cut(points):
                     street, *rest = properties.items()
+                    called = self.called.get((properties["street"], town))
+                    here = [*([("called", called)] if called else []), *([("town", town)] if town else [])]
                     features.append(
                         {
                             "type": "Feature",
-                            "properties": dict([street, *([("town", town)] if town else []), *rest]),
+                            "properties": dict([street, *here, *rest]),
                             "geometry": {"type": "LineString", "coordinates": [list(p) for p in piece]},
                         }
                     )
@@ -1086,6 +1095,8 @@ class Network:
             # A point where one line really ended and another carried on is a real end.
             end = self.ends.get(point) or self.carried_on[point]
             properties = {"end": end["at"]}
+            if called := self.called.get((end["at"], towns.at(point))):
+                properties["called"] = called
             for which in ("tracks", "services"):
                 if end[which]:
                     properties[which] = sorted(end[which])

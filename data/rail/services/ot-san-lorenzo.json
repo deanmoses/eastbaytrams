@@ -32,9 +32,16 @@
         "story": [
             [
                 {
-                    "text": "The branch left the line to [Hayward](town:hayward) at East 14th Street and ran along what was then called Telegraph Road to San Lorenzo.",
+                    "text": "The branch left the line to [Hayward](town:hayward) at East 14th Street and ran down Telegraph Road, today's Hesperian Boulevard, to San Lorenzo.",
                     "basis": {
-                        "claims": ["railroad-commission-volumes/1927-10-14-san-lorenzo-branch-on-telegraph-road"]
+                        "claims": [
+                            "railroad-commission-volumes/1927-10-14-san-lorenzo-branch-on-telegraph-road",
+                            "terminal-railways-1916/san-lorenzo-branch-on-telegraph-road",
+                            "oakland-tribune/1903-03-05-telegraph-road-from-san-lorenzo-to-mount-eden",
+                            "oakland-tribune/1912-07-09-telegraph-road-from-san-lorenzo-to-san-leandro"
+                        ],
+                        "against": ["hayward-area-historical-society-san-lorenzo/line-down-lewelling"],
+                        "reasoning": "Hesperian Boulevard is the road from San Leandro through San Lorenzo to Mount Eden, which the two deeds call Telegraph Road."
                     }
                 },
                 {
@@ -56,14 +63,6 @@
                     }
                 }
             ]
-        ],
-        "caveat": [
-            {
-                "text": "The source calls the street Telegraph Road. That this is today's Hesperian Boulevard is our reading, not the source's. The end of the line is placed by the length the source gives, 1.49 miles.",
-                "basis": {
-                    "claims": ["railroad-commission-volumes/1927-10-14-san-lorenzo-branch-on-telegraph-road"]
-                }
-            }
         ]
     }
 }

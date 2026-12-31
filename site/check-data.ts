@@ -386,7 +386,9 @@ for (const [id, street] of streets) {
             `street ${id}: no track in data/rail/tracks/ has its \`street\` and its \`town\`, so no cars ran on it`,
         );
     }
-    for (const town of records(street['formerly']).flatMap((entry) => strings(entry['towns']))) {
+    const today = records(street['today']).flatMap((entry) => strings(entry['towns']));
+    if (new Set(today).size < today.length) problems.push(`street ${id}: a town is in two entries of its \`today\``);
+    for (const town of [...today, ...records(street['formerly']).flatMap((entry) => strings(entry['towns']))]) {
         if (noTown(town)) problems.push(`street ${id}: a name of it is in ${town}, no town of data/rail/towns/`);
     }
 }

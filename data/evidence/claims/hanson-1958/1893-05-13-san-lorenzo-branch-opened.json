@@ -2,7 +2,8 @@
     "id": "hanson-1958/1893-05-13-san-lorenzo-branch-opened",
     "source": "hanson-1958",
     "url": "https://archive.org/details/wr-1958-05",
-    "statement": "The history has the branch from the Hayward line to San Lorenzo opened on 13 May 1893.",
-    "medium": "not opened",
-    "context": "Reported by a note of the old network data, on the San Lorenzo branch. docs/research/line-dates-evidence.md has it in the row \"San Lorenzo branch, opened, 13 May 1893\", with none of the source's words. The session that wrote this claim did not open the source."
+    "quote": "On May 13, 1893, the line to San Lorenzo was officially opened and car No. 2 made the first trip loaded with officials and notables of the day.",
+    "medium": "OCR text",
+    "accessed": "2026-12-31",
+    "context": "The sentence before has it run \"via private right-of-way to the San Lorenzo Hotel, a distance of 1.58 miles\". The words are joined where the column breaks them."
 }

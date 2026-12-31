@@ -106,6 +106,7 @@ export function networkOf(file: NetworkMap, services: Service[]): Network {
             },
             properties: {
                 street: properties.street,
+                ...(properties.called === undefined ? {} : { called: properties.called }),
                 ...(properties.town === undefined ? {} : { town: properties.town }),
                 kinds: sorted(here.map(({ kind }) => kind)),
                 services: here,

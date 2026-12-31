@@ -1,6 +1,6 @@
 // Joins the files a town page is made from into the facts each page shows. It reads no file itself: built.ts hands it
 // their contents, and towns.test.ts does the same from disk. .claude/rules/site-history-pages.md says more.
-import { isStretch } from '../map/drawing.ts';
+import { isStretch, nameOf } from '../map/drawing.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
 import { calledOf, kindOf, sourcesOf } from '../rail/records.ts';
 import type { FormerNames, Records } from '../rail/records.ts';
@@ -54,7 +54,7 @@ function streetsOf(
             const first = stretches.flatMap((stretch) => firstOf(stretch) ?? []).toSorted()[0];
             const riding = new Set(stretches.flatMap((stretch) => stretch.properties.services.map((use) => use.id)));
             return {
-                name: spelledOut(street),
+                name: spelledOut(stretches[0] === undefined ? street : nameOf(stretches[0])),
                 metres: total(stretches),
                 kinds: (['tram', 'key', 'sp'] satisfies Kind[]).filter((kind) => kinds.has(kind)),
                 lines: services

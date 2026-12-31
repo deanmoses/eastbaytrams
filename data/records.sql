@@ -90,6 +90,7 @@ from read_json('data/rail/streets/*.json', columns = {
     "id": 'VARCHAR',
     "street": 'VARCHAR',
     "town": 'VARCHAR',
+    "today": 'STRUCT("name" VARCHAR, "towns" VARCHAR[], "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))[]',
     "formerly": 'STRUCT("names" VARCHAR[], "towns" VARCHAR[], "between" VARCHAR[], "where" VARCHAR, "until" STRUCT("date" VARCHAR, "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN)), "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))[]'
 });
 

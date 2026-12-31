@@ -73,7 +73,7 @@ The second source is newspapers of the time at the California Digital Newspaper 
 
 - **Company:** Oakland, San Leandro and Haywards Electric Railway; by 1927 the Key System Transit Company.
 - **Streets:** from the Hayward line at East 14th Street and Telegraph Road, south-east along Telegraph Road to the end of track in San Lorenzo, 1.49 miles. `read`.
-- **Today's names:** East 14th Street is there still, in San Leandro. Telegraph Road is probably Hesperian Boulevard, which leaves East 14th Street to the south-east and reaches San Lorenzo. No source says so in those words, but a paper of 1928 has Telegraph Road running through the middle of San Lorenzo from the Mount Eden road up to East 14th Street, which is Hesperian Boulevard's course: `inferred`. `street-names.md` has a different Telegraph Road, in Oakland.
+- **Today's names:** East 14th Street is there still, in San Leandro. Telegraph Road is Hesperian Boulevard: `open-questions.md`, under "Settled", says what shows it. `street-names.md` has a different Telegraph Road, in Oakland.
 - **Years:** built under county ordinances of 1890, 1893 and 1914. Leave to close on 14 October 1927. `line-dates.md` has the last day as 3 November 1927. By 31 December 1927 the line was gone and the town was asking for a bus.
 - **Sources say:**
     - Volume 30, pages 476 to 480, decision 18919 of 14 October 1927, application 18833 as the OCR has it: "The braneh line, herein proposed to be abandoned, extends from a junetion with the Hayward line of applieant at East Fourteenth street and Telegraph road, southeasterly over and along Telegraph road to the end of track in San Lorenzo, a distance of 1.49 miles".
@@ -82,7 +82,9 @@ The second source is newspapers of the time at the California Digital Newspaper 
     - The same, the order: leave "to discontinue the maintenance and operation of its San Lorenzo branch street ear line; between the junction of said branch line with the Oakland-Hayward line and the end of the track in San Lorenzo".
     - Oakland Tribune, 28 July 1927, page 31, id `OT19270728.1.31`, the Commission's notice of a hearing on 5 August 1927 at San Lorenzo: "its San Lorenzo Branch street car service now operating- between San "Lorenzo Junction and East - Fourteenth Street", and "Application No. 13833", where the volume's OCR has 18833.
     - Oakland Tribune, 1 January 1928, page 65, id `OT19280101.1.65`, dated San Lorenzo, 31 December: residents want "an auto bus serv ice along Telegraph road, which j travelSjthrough the heart of this community", a "transit problem, which was - Intensified with eradication of the Key System Transit company street car line." The bus "wduld "travel from the Mt. Etlen highway, up Telegraph road to the East Fourteenth street highway."
-- **Not known:** where in San Lorenzo the track ended. 1.49 miles along the road from the junction would place it.
+    - The company's map of April 1916: "LOOP TRACK" from Telegraph Road by Sycamore Street, and "END OF TRACK" just past Davis Street.
+    - Hanson, 1958: "During 1915 a large pavilion was built near San Lorenzo Hotel and tracks were routed in a loop to the building."
+- **Not drawn:** the loop. Sycamore Street was not found on today's map.
 
 ### The Oakland, Antioch and Eastern's trains over the Key Route
 

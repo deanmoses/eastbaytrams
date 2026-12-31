@@ -140,16 +140,14 @@ Many questions below end at the same few sources, none of which a session can re
 ### Lines known by name and date but not by street
 
 - **Bears on:** nothing drawn.
-- **Known:** the 90th Avenue line, 1911 to 15 January 1932; the East 8th Street and 5th Avenue line, closed 9 March 1931, which may be the line drawn as `ot-east-12th`; the San Lorenzo branch, 13 May 1893 to 3 November 1927. The 1911 map draws the San Lorenzo branch but it could not be placed.
+- **Known:** the 90th Avenue line, 1911 to 15 January 1932; the East 8th Street and 5th Avenue line, closed 9 March 1931, which may be the line drawn as `ot-east-12th`.
 - **Looked:** chicagorailfan, which gives names and dates only; Hanson's history of 1958. On 27 December 2026, the Railroad Commission's printed volumes:
-    - **San Lorenzo: found.** Decision 18919 gives the branch as East 14th Street and Telegraph Road, then Telegraph Road for 1.49 miles to San Lorenzo. `missing-lines.md` has the words. Still open: today's name for Telegraph Road, which is probably Hesperian Boulevard, and the spot where the track ended.
     - **East 8th Street and 5th Avenue: half found.** Decision 3425 of 16 June 1916 let the company give up 5th Avenue north of East 14th Street, so the line that closed in 1931 was south of there. East 8th Street's ends were not found.
     - **90th Avenue: nothing.** The volumes stop in June 1928, before it closed, and no decision on its building is printed.
 - **Looked again,** the same day, in the California Digital Newspaper Collection:
     - **90th Avenue: found.** The San Francisco Call of 13 June 1911 has the new line "in Ninetieth avenue, formerly Grand avenue, Elmhurst", from East 14th Street to "the boulevard", and by 23 September 1911 it ran to Toler Heights. Still open: that the boulevard is Foothill Boulevard, which is inferred, and the first day.
     - **East 8th Street and 5th Avenue: one end found.** The Oakland Tribune of 20 February 1931 has the company giving up "the Fifth avenue and East Eighth street line" as far as East 14th Street. The other end is "Franklin" in the OCR, which may be a misreading; the scan was not read.
-    - **San Lorenzo: borne out.** The Tribune of 1 January 1928 has Telegraph Road running through San Lorenzo from the Mount Eden road to East 14th Street, which is Hesperian Boulevard's course, and the line gone by then.
-- **Found and not read,** in the same collection: the San Francisco Call of 16 June 1912, "TROLLEY PATRONS OBJECT TO ROUTE", on a change of route of "the Eighth avenue car line", which may bear on East 8th Street; and the Oakland Tribune of 3 August 1927, page 23, `OT19270803.1.23`, a second notice on the San Lorenzo branch.
+- **Found and not read,** in the same collection: the San Francisco Call of 16 June 1912, "TROLLEY PATRONS OBJECT TO ROUTE", on a change of route of "the Eighth avenue car line", which may bear on East 8th Street.
 - **Would settle it:** the scan of the Tribune's page 42 of 20 February 1931; Sappers; an Oakland street map of the 1920s that shows car lines.
 - **Drawn on 27 December 2026:** the 90th Avenue line as `ot-90th`, from International Boulevard to MacArthur Boulevard, the upper end inferred; and on `ot-east-12th`, 5th Avenue from East 8th Street to East 18th Street with East 8th Street west to where today's street ends, with the leave of 16 June 1916 and the closing of 9 March 1931. Still open: East 8th Street's west end and the way downtown from it, the 90th Avenue line's exact upper end, and whether the East 12th Street line's run on Foothill Boulevard from 5th Avenue to 14th Avenue is right.
 
@@ -591,6 +589,15 @@ Many questions below end at the same few sources, none of which a session can re
 - **Would settle it:** Woody Minor's articles of 1993 at the Alameda Museum for the stations; the Electric Railway Journal, volume 34, of 1909, for the photograph of the subway; a walk along Encinal Avenue.
 
 ## Settled
+
+### Which road did the San Lorenzo branch run on, and where did it end?
+
+- **Settled on 31 December 2026:** Telegraph Road, today's Hesperian Boulevard, as `ot-hesperian-blvd` has it. The end is 1.49 miles from East 14th Street.
+- **What settled it:** the company's system map of April 1916, `terminal-railways-1916`, which nobody had read east of San Leandro. It letters Telegraph Road along the branch, with the junction north-west of Ashland Avenue, a loop track by Sycamore Street and "END OF TRACK" just past Davis Street. By its scale that is about a mile and a half, the Railroad Commission's length. Deeds in the Oakland Tribune of 5 March 1903 and 9 July 1912 call the county road from San Lorenzo to Mount Eden, and from San Lorenzo to San Leandro, Telegraph Road.
+- **Lewelling Boulevard is not it.** The Hayward Area Historical Society's sheet says so, in its text and in a photograph's caption, and names no source. The 1916 map has that road, as San Lorenzo Road, for a cross street with no track. The 1911 map and the sketch map in Hanson's history also have the branch leave the Hayward line well north-west of it. The photograph was not seen: it may be of the end of the line, where the two roads cross.
+- **Looked:** the saved texts, for San Lorenzo with car, branch, electric, trolley, pavilion, cemetery and grove, San Lorenzo Junction, Junction House, Telegraph Road, Lewelling and Hesperian; the 1911 and 1916 maps; Hanson's history and its map. The web was not needed.
+- **San Lorenzo has no town record, and is not to get one for this branch.** By the measured length the track stopped about 40 m short of the area the Census Bureau calls San Lorenzo today, which begins at the creek. The end of the line lies in what the Census calls Ashland.
+- **Still not known:** where Davis, Sycamore and Main streets were on today's ground; the loop's course, so it is not drawn; and when Telegraph Road took its name of today. The telephone directory of May 1928 still has Telegraph Road.
 
 ### Did the Key Route's Sacramento Street line open on 11 or 15 November 1911?
 

@@ -98,6 +98,9 @@ const fixed = (value: number): string => String(Math.round(value * 10) / 10);
 /** Whether a feature of the network is a stretch of street, and not an end. */
 export const isStretch = (feature: Stretch | End): feature is Stretch => feature.geometry.type === 'LineString';
 
+/** What a stretch's street is called today in its town: `E 14th St` in San Leandro, on Oakland's International Blvd. */
+export const nameOf = ({ properties }: Stretch): string => properties.called ?? properties.street;
+
 /** Whether two points are the same place. A point that is missing is no place. */
 function same(a: Point | undefined, b: Point | undefined): boolean {
     if (!a || !b) return false;

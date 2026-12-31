@@ -46,8 +46,10 @@ export interface ServiceHere {
 export interface Stretch {
     geometry: { type: 'LineString'; coordinates: Point[] };
     properties: {
-        /** Today's name of the street. */
+        /** The street, by the name its tracks give it: what tells one street from another. */
         street: string;
+        /** Its name of today in this town, where that is not `street`. `nameOf()` gives what to show a reader. */
+        called?: string;
         /** The town whose limits of today it lies in. Nothing outside every town. */
         town?: string;
         /** Every kind of line that ran there: the kinds of its services. */

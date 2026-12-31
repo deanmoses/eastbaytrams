@@ -1,0 +1,19 @@
+{
+    "id": "hesperian-blvd",
+    "street": "Hesperian Blvd",
+    "formerly": [
+        {
+            "names": ["Telegraph Rd"],
+            "towns": ["San Leandro", "Ashland"],
+            "where": "from East 14th Street to San Lorenzo",
+            "basis": {
+                "claims": [
+                    "terminal-railways-1916/san-lorenzo-branch-on-telegraph-road",
+                    "railroad-commission-volumes/1927-10-14-san-lorenzo-branch-on-telegraph-road",
+                    "oakland-tribune/1912-07-09-telegraph-road-from-san-lorenzo-to-san-leandro"
+                ],
+                "reasoning": "Still Telegraph Road when the cars stopped in 1927. When the name went was not found."
+            }
+        }
+    ]
+}

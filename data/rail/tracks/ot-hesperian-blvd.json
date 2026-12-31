@@ -6,13 +6,16 @@
     "to": "Hesperian Boulevard south of Lewelling Boulevard",
     "basis": {
         "claims": [
-            "railroad-commission-volumes/hesperian-blvd-unnamed",
-            "gibbs-hill-1911/hesperian-blvd-unnamed",
+            "terminal-railways-1916/san-lorenzo-branch-on-telegraph-road",
             "railroad-commission-volumes/1927-10-14-san-lorenzo-branch-on-telegraph-road",
-            "hanson-1958/1893-05-13-san-lorenzo-branch-opened",
-            "hanson-1958/1927-11-03-san-lorenzo-branch-abandoned"
+            "terminal-railways-1916/san-lorenzo-road-has-no-track",
+            "oakland-tribune/1903-03-05-telegraph-road-from-san-lorenzo-to-mount-eden",
+            "oakland-tribune/1912-07-09-telegraph-road-from-san-lorenzo-to-san-leandro",
+            "oakland-tribune/1920-11-07-san-lorenzo-junction-right-turn",
+            "gibbs-hill-1911/hesperian-blvd-unnamed"
         ],
-        "reasoning": "The Railroad Commission's decision 18919 of 14 October 1927 has the San Lorenzo branch leave the Hayward line at East 14th Street and Telegraph Road and run south-east along Telegraph Road for 1.49 miles to the end of track in San Lorenzo. That Telegraph Road is today's Hesperian Boulevard is a guess, from no source; the end is put 1.49 miles along it. The 1911 map draws the branch, too small to place. A history of 1958 has it opened on 13 May 1893 and abandoned on 3 November 1927."
+        "against": ["hayward-area-historical-society-san-lorenzo/line-down-lewelling"],
+        "reasoning": "The company's map and the Railroad Commission both have the branch on Telegraph Road. That was the county road from San Leandro through San Lorenzo to Mount Eden, which is today's Hesperian Boulevard. The Hayward Area Historical Society's sheet has it come down Lewelling Boulevard from Mission Boulevard, but the map of 1916 has the road there, San Lorenzo Road, as a cross street with no track, and the branch leaving the Hayward line far north-west of it. The end is put 1.49 miles along, the Commission's length. The map of 1916 gives the same by its scale, just past Davis Street."
     },
     "owners": [
         {
@@ -30,12 +33,22 @@
     ],
     "use": [
         {
+            "power": "electric",
             "when": {
-                "to": {
-                    "date": "after 1927-10-14",
+                "from": {
+                    "date": "1893-05-13",
                     "basis": {
-                        "claims": ["railroad-commission-volumes/1927-10-14-closed"],
-                        "reasoning": "The Commission's leave to close. A history of 1958 has the branch abandoned on 3 November 1927."
+                        "claims": ["hanson-1958/1893-05-13-san-lorenzo-branch-opened"]
+                    }
+                },
+                "to": {
+                    "date": "1927-11-03",
+                    "basis": {
+                        "claims": [
+                            "hanson-1958/1927-11-03-san-lorenzo-branch-abandoned",
+                            "railroad-commission-volumes/1927-10-14-closed"
+                        ],
+                        "reasoning": "The Railroad Commission gave leave to close on 14 October 1927. The day itself is Hanson's alone."
                     }
                 }
             }

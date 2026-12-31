@@ -137,7 +137,12 @@
                     "type": "object",
                     "properties": {
                         "street": {
-                            "description": "The street, by today's name.",
+                            "description": "The street, by the name its tracks give as their `street`: join on this. It is today's name too, unless `called` is here.",
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "called": {
+                            "description": "What the street is called today in this town, where that is not its `street`: `E 14th St` in San Leandro, on `International Blvd`. From `today` in the street's record. A reader is shown this name.",
                             "type": "string",
                             "minLength": 1
                         },
@@ -314,6 +319,11 @@
                     "properties": {
                         "end": {
                             "description": "The cross street or place.",
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "called": {
+                            "description": "What the cross street is called today in the town the point lies in, where that is not `end`. A reader is shown this name.",
                             "type": "string",
                             "minLength": 1
                         },

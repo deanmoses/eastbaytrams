@@ -73,7 +73,7 @@ export interface Told {
     drawn: 'all' | 'part';
     opened: Dated[];
     closed: Dated[];
-    /** Where it really ended, as the records write it. An end it only carries on from is left out. */
+    /** Where it really ended, by the name of today in that town. An end it only carries on from is left out. */
     ends: string[];
     /** The streets it rode, in order, one list to a run. */
     runs: string[][];
@@ -138,7 +138,13 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
     const claimOf = new Map(claims.map((claim) => [claim.id, claim]));
     // Each track as the map file has it, stretch by stretch.
     const laid = new Map<string, TrackHere[]>();
+    // What a cross street a service ended at is called today in the town of that end, by service and cross street.
+    const endCalled = new Map<string, string>();
     for (const feature of map.features) {
+        if ('end' in feature.properties) {
+            const { end, called, services = [] } = feature.properties;
+            if (called !== undefined) for (const id of services) endCalled.set(`${id} ${end}`, called);
+        }
         if (!('tracks' in feature.properties)) continue;
         for (const here of feature.properties.tracks ?? []) {
             if (typeof here !== 'string') laid.set(here.id, [...(laid.get(here.id) ?? []), here]);
@@ -415,6 +421,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         const called = calledOf(records, service);
         const whole = called.number === undefined ? 'the whole line' : 'the whole route';
         const { page } = service;
+        const path = service.stub === undefined ? pathOf(service) : stubOf(service);
         const partly = (service.routings ?? []).some(
             (routing) => routing.incomplete !== undefined || routing.runs.some((run) => run['goes on'] !== undefined),
         );
@@ -443,7 +450,8 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
             drawn: partly ? 'part' : 'all',
             opened: datesOf(service, 'opened', whole),
             closed: datesOf(service, 'closed', whole),
-            ...(service.stub === undefined ? pathOf(service) : stubOf(service)),
+            ...path,
+            ends: path.ends.map((end) => endCalled.get(`${service.id} ${end}`) ?? end),
             known: knownOf(service),
         };
     });

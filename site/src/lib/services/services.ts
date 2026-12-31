@@ -1,7 +1,7 @@
 // Joins what a service's page is made from into the facts each page shows: what the records tell of each service, the
 // map and the buses. It reads no file itself: built.ts hands it their contents, and services.test.ts does the same
 // from disk. .claude/rules/site-history-pages.md says more.
-import { isStretch } from '../map/drawing.ts';
+import { isStretch, nameOf } from '../map/drawing.ts';
 import { between, frameOf, lengthOf, flat, segments, span } from '../map/measure.ts';
 import type { Flat } from '../map/measure.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
@@ -106,20 +106,38 @@ function streetsOf(
     const ridden = listed.runs.flat();
     // A street the runs name twice is told once, and one they do not name is told last.
     const inOrder = [...new Set([...ridden.filter((street) => drawn.has(street)), ...drawn])];
-    return inOrder.map((street) => {
-        const stretches = rode.filter((stretch) => stretch.properties.street === street);
+    // A street that towns call by different names today is told once under each, in the order the towns come.
+    const place = (stretch: Stretch): number => {
+        const at = towns.indexOf(stretch.properties.town ?? '');
+        return at === -1 ? towns.length : at;
+    };
+    const named = inOrder.flatMap((street) => {
+        const along = rode
+            .filter((stretch) => stretch.properties.street === street)
+            .toSorted((a, b) => place(a) - place(b));
+        return [...new Set(along.map((stretch) => nameOf(stretch)))].map((name) => ({
+            street,
+            name,
+            stretches: along.filter((stretch) => nameOf(stretch) === name),
+            only: along.every((stretch) => nameOf(stretch) === name),
+        }));
+    });
+    return named.map(({ street, name, stretches, only }) => {
+        const here = new Set(stretches.flatMap((stretch) => stretch.properties.town ?? []));
         const others = stretches
             .flatMap((stretch) => servicesOn(stretch))
             .flatMap((id) => (id === listed.id ? [] : (numberOf.get(id) ?? [])));
         return {
-            name: spelledOut(street),
+            name: spelledOut(name),
             metres: Math.round(stretches.reduce((sum, stretch) => sum + lengthOf(stretch), 0)),
             shared: [...new Set(others)].toSorted(byNumber),
             // A street runs through several towns under one name today. Where the service's towns are known, only
             // their historic names are told.
             formerly: formerNames(
                 names[street],
-                (named) => towns.length === 0 || named.some((town) => towns.includes(town)),
+                (used) =>
+                    (towns.length === 0 || used.some((town) => towns.includes(town))) &&
+                    (only || used.some((town) => here.has(town))),
                 first,
             ),
             marks: book.cite(listed.known[street]?.claims ?? []),

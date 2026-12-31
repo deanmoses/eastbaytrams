@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "street.schema.json",
     "title": "Street",
-    "description": "A street the rails lay in, and what it was called while cars ran on it, where that differs from today's name. A street has a record only where it had another name then: a name that went before any rails is left in docs/research/street-names.md.",
+    "description": "A street the rails lay in, and what it was called while cars ran on it, where that differs from today's name. `today` says where one town's name of today is not the next's. A street has a record only where it had another name then: a name that went before any rails is left in docs/research/street-names.md.",
     "type": "object",
     "properties": {
         "id": {
@@ -17,6 +17,36 @@
             "description": "The town the street is in, by today's limits, where its tracks give one: a street of the same name in another town is another street.",
             "type": "string",
             "minLength": 1
+        },
+        "today": {
+            "description": "The names the street has today in towns that do not call it by its `street`, one entry for each name, as East 14th Street, which only Oakland made International Boulevard. Its tracks give the `street` all the same, since the rails are one track. The map and the pages use the name here in the towns listed.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "The name of today as the Census spells it: `E 14th St`.",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "towns": {
+                        "description": "The towns, by today's limits, that call the whole street this. A town is in one entry only.",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                    },
+                    "basis": {
+                        "$ref": "common.schema.json#/$defs/basis"
+                    }
+                },
+                "required": ["name", "towns", "basis"],
+                "additionalProperties": false
+            }
         },
         "formerly": {
             "description": "The names the street had, one entry for each name on each stretch. `until` is when the name went, and is left out where the date was not found. `basis` says why the name is held for that stretch.",

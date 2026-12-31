@@ -440,8 +440,8 @@ class Check:
         for record in self.named:
             street = self.streets.lay(record["street"], record.get("town"))
             where = f"`{record['street']}`" + (f" in {record['town']}" if "town" in record else "")
-            for entry in record["formerly"]:
-                whose = f"street {record['id']}: its name `{entry['names'][0]}`"
+            for entry in record.get("today", []) + record["formerly"]:
+                whose = f"street {record['id']}: its name `{entry.get('name') or entry['names'][0]}`"
                 for town in entry["towns"]:
                     if not self.streets.of(record["street"], town):
                         self.say(f"{whose} is in {town}, where maps/addresses/data/ has no {where}")

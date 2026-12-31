@@ -104,6 +104,17 @@ test('Berkeley comes out as the files have it', () => {
     );
 });
 
+test('a street is told by the name it has today in that town', () => {
+    const streets = (name: string) => page(name).streets.map((street) => street.name);
+    for (const town of ['San Leandro', 'Ashland']) {
+        assert.ok(streets(town).includes('East 14th Street'), town);
+        assert.ok(!streets(town).includes('International Boulevard'), town);
+    }
+    assert.ok(streets('Oakland').includes('International Boulevard'));
+    assert.ok(!streets('Oakland').includes('East 14th Street'));
+    assert.equal(services.find((service) => service.slug === 'san-lorenzo')?.ends[0], 'East 14th Street');
+});
+
 test('a first and a last tram are told in words, with their source', () => {
     const hayward = page('Hayward');
     assert.equal(hayward.first?.when, 'May 7, 1892');

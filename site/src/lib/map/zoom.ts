@@ -2,7 +2,7 @@
 // world that shows, how heavy the lines are at that scale, which of today's streets are drawn, and the lettering,
 // which is set anew at every scale: the streets' names and the lines' own. `sheetOf()` is all of a drawing that
 // depends on the scale, and a page's still drawing, made at build time by still-map.ts, is set by it too.
-import { LETTER_WIDE, PLACE_LEAD, PLACE_SIZE, chosen, crosses, isStretch, projection } from './drawing.ts';
+import { LETTER_WIDE, PLACE_LEAD, PLACE_SIZE, chosen, crosses, isStretch, nameOf, projection } from './drawing.ts';
 import type { View } from './drawing.ts';
 import type {
     Base,
@@ -397,7 +397,7 @@ export function lettering(
             own: lit !== undefined && stretch.properties.kinds.some((kind) => chosen(stretch, kind, lit)),
         }))
         .toSorted((a, b) => Number(b.own) - Number(a.own) || b.run.length - a.run.length);
-    const railStreets = new Set(stretches.map(({ stretch }) => stretch.properties.street));
+    const railStreets = new Set(stretches.flatMap(({ stretch }) => [stretch.properties.street, nameOf(stretch)]));
     /** How close the reader must be for a stretch's lines to be named: the page's own from farther, the rest closer. */
     const linesWithin = (own: boolean): number => {
         if (own) return LINES_WITHIN * OWN_FARTHER;
@@ -411,7 +411,7 @@ export function lettering(
     if (scale < RAIL_STREETS_WITHIN) {
         const done = new Set<string>();
         for (const { run, stretch, own } of stretches) {
-            const { street } = stretch.properties;
+            const street = nameOf(stretch);
             if (!own || done.has(street)) continue;
             const name = { text: lettered(street), size: OWN_STREET_SIZE, bold: true, side: 'above' as const };
             const placed = SLIDES.some((slide) =>
@@ -448,7 +448,7 @@ export function lettering(
                 set(run, { ...line, text: trains, ink: 'train' }, trams === undefined ? 0.5 : 0.22, false);
         }
         if (scale < RAIL_STREETS_WITHIN) {
-            const text = lettered(stretch.properties.street);
+            const text = lettered(nameOf(stretch));
             const size = own ? OWN_STREET_SIZE : RAIL_STREET_SIZE;
             set(run, { text, size, bold: true, side: 'above', off }, 0.5, false);
         }

@@ -249,12 +249,16 @@ def old_lines():
     join end to end are put together again here, so a bus is matched along the whole of the street the service rode.
     """
     found, ends = {}, {}
+    # What a street is called today where that is not its `street`, by the two points of each of its segments.
+    called = {}
     for feature in json.loads(NETWORK.read_text())["features"]:
         if feature["geometry"]["type"] != "LineString":
             for service in feature["properties"].get("services", []):
                 ends.setdefault(service, {})[feature["properties"]["end"]] = tuple(feature["geometry"]["coordinates"])
             continue
         points = [tuple(point) for point in feature["geometry"]["coordinates"]]
+        if "called" in feature["properties"]:
+            called.update((frozenset(two), feature["properties"]["called"]) for two in itertools.pairwise(points))
         riders = {service["id"] for track in feature["properties"]["tracks"] for service in track["services"]}
         for service in riders:
             found.setdefault(service, {}).setdefault(feature["properties"]["street"], []).append(points)
@@ -287,7 +291,13 @@ def old_lines():
         streets = []
         for street, whole in in_order(joined, order, ends.get(service, {})):
             points = [metres(lon, lat) for lon, lat in whole]
-            streets.append({"street": street, "points": points, "pieces": cut(points)})
+            pieces = cut(points)
+            # Each piece's name of today: a street can change its name at a town's limit, and is matched whole.
+            names, far = [], 0.0
+            for two, (a, b) in zip(itertools.pairwise(whole), itertools.pairwise(points)):
+                far += math.dist(a, b)
+                names += [called.get(frozenset(two), street)] * (sum(p.at <= far for p in pieces) - len(names))
+            streets.append({"street": street, "points": points, "pieces": pieces, "names": names})
         lines.append({"id": service, "streets": streets})
     return lines
 
@@ -692,10 +702,14 @@ def result(lines, routes):
                 street = line["streets"][s]
                 pieces = street["pieces"][i : j + 1]
                 run = sum(p.length for p in pieces)
+                # The name most of the stretch goes by.
+                lengths = {}
+                for piece, name in zip(pieces, street["names"][i : j + 1]):
+                    lengths[name] = lengths.get(name, 0) + piece.length
                 both = sum(p.length for p, ways in zip(pieces, street["followed"][number][i : j + 1]) if ways == 3)
                 shared.append(
                     {
-                        "street": street["street"],
+                        "street": max(lengths, key=lengths.get),
                         "from": cross_street(street, pieces[0].at),
                         "to": cross_street(street, pieces[-1].at),
                         "metres": round(run),

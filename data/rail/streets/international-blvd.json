@@ -1,6 +1,16 @@
 {
     "id": "international-blvd",
     "street": "International Blvd",
+    "today": [
+        {
+            "name": "E 14th St",
+            "towns": ["San Leandro", "Ashland"],
+            "basis": {
+                "claims": ["localwiki/east-14th-street-became-international-boulevard"],
+                "reasoning": "The renaming of 1996 was Oakland's alone. The Census Bureau's streets of 2024 have East 14th Street in both places."
+            }
+        }
+    ],
     "formerly": [
         {
             "names": ["East 14th St"],
@@ -14,7 +24,7 @@
                     "localwiki/east-14th-street-became-international-boulevard",
                     "wikipedia/east-14th-street-renamed-1996"
                 ],
-                "reasoning": "In San Leandro the street is still East 14th Street. Wikipedia's article on Fruitvale says the name lasted until 1995."
+                "reasoning": "Wikipedia's article on Fruitvale says the name lasted until 1995."
             }
         },
         {
