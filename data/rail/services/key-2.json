@@ -72,8 +72,11 @@
                         }
                     ],
                     "basis": {
-                        "claims": ["tundria-1932/route-2"],
-                        "reasoning": "Ashby Avenue is left out, because it is not settled whether the route ran along it. The 1932 list ends the route with 'San Pablo Av., Ashby Av.', and it ends other routes sometimes with the last street ridden and sometimes with the cross street where they stop. The research in docs/research/line-dates.md took Ashby Avenue as part of the route, on the list alone, and gave it the route's last day, 27 November 1948; no source seen says which route's cars ran on Ashby Avenue. The track there is held as ot-ashby-ave, opened about March 1909."
+                        "claims": [
+                            "tundria-1932/route-2",
+                            "railroad-commission-volumes/1928-04-14-ashby-avenue-cars-to-hotel-claremont"
+                        ],
+                        "reasoning": "The 1932 list ends the route with 'San Pablo Av., Ashby Av.', and it ends other routes sometimes with the last street ridden and sometimes with the cross street where they stop. Here it is the cross street: the cars on Ashby Avenue, held as ot-ashby, were given up by the Railroad Commission's leave of 14 April 1928."
                     },
                     "goes on": [
                         {

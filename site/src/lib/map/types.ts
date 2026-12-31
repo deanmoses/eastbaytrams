@@ -199,7 +199,8 @@ export interface Selection {
      */
     tracks?: string[];
     /**
-     * Lines a service rode by a routing with a day: the numbered tram routes of the 1932 list. A service known only
+     * Lines a service rode by a routing with a day: the numbered tram routes of the 1932 list, and a line whose streets
+     * a source of another day names. A service known only
      * from its rails does not count.
      */
     routed?: true;

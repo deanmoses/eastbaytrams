@@ -176,7 +176,7 @@ The network map component, drawing the historic network in several ways. A devel
                 Draw
                 <select bind:value={drawn}>
                     <option value="">everything</option>
-                    <option value="routed">the routes of 1932</option>
+                    <option value="routed">the lines with a known route</option>
                     {#each dates as option (option)}<option value={option}>
                             what the source of {option} shows
                         </option>{/each}

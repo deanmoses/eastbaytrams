@@ -50,7 +50,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         /** The drawing's width in px. Its height follows from the frame. On a page it shrinks to fit. */
         width?: number;
         /**
-         * Which lines to draw: `{ routed: true }` is the tram routes of 1932, `{ date: '1911' }` what the 1911 map
+         * Which lines to draw: `{ routed: true }` is the lines whose route a source names, `{ date: '1911' }` what the 1911 map
          * shows. Left out, the whole network is drawn.
          */
         show?: Selection | undefined;

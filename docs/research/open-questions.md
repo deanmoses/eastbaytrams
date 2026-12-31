@@ -8,7 +8,7 @@ Each question says what would settle it, where it has been looked for, and what 
 
 Many questions below end at the same few sources, none of which a session can reach online.
 
-- **Vernon Sappers, _Key System Streetcars_ (2007).** Not read. The Berkeley Public Library has one copy, in the Berkeley History Room of the Central Library at 388.46 Sa69k, to read there only. Web pages that quote it give route histories with days. It would likely settle the routes' closings in the 1930s, route 2 and Ashby Avenue, route 8's end and the 40th Street trams.
+- **Vernon Sappers, _Key System Streetcars_ (2007).** Not read. The Berkeley Public Library has one copy, in the Berkeley History Room of the Central Library at 388.46 Sa69k, to read there only. Web pages that quote it give route histories with days. It would likely settle the routes' closings in the 1930s, route 8's end and the 40th Street trams.
 - **Harre Demoro, _The Key Route_ (1985), and Jim Walker, _Key System Album_ (1978).** Not read. `line-dates.md` says both are on the Internet Archive for lending, which needs an account. They would bear on the Key Route trains' dates and the last day of trains in 1958.
 - **Maps and timetables of the 1920s on paper,** found in the libraries' catalogs on 31 December 2026 and none of them seen or online at a size to read:
     - **The company's own map of its lines,** "Map showing the lines of the Key System Transit Co. in Oakland and vicinity", "Apr. 1, 1915. rev. Apr. 15, 1927", in color, 21 by 68 cm, Richmond to Oakland: UC Berkeley's Earth Sciences and Map Library, Map Case D, G4363.A3P1 1927 .K4. The same case has a reprint of 1983 of an edition the catalog dates "1921?", Richmond to Hayward, 16 by 51 cm, at G4364.O2P3 1921 .K4. The small map of April 1926 that was read may be a revision between the two: not compared.
@@ -45,12 +45,12 @@ Many questions below end at the same few sources, none of which a session can re
 
 ## Where a line ran
 
-### Did route 2 run along Ashby Avenue?
+### What was the last day of the Ashby Avenue cars?
 
-- **Bears on:** `key-2`, `ot-ashby`.
-- **Known:** the 1932 list ends route 2 with "San Pablo Av., Ashby Av.", which may name a street ridden or the cross street where it stopped. The route is drawn on San Pablo Avenue only.
-- **Looked:** the 1932 list; `line-dates.md`, which took Ashby Avenue as part of the route on the list alone. No source seen says which route's cars ran on Ashby Avenue.
-- **Would settle it:** Sappers; a timetable or route guide of 1932.
+- **Bears on:** `ot-ashby`, `ot-ashby-ave`, `ot-hillegass-ave`, `ot-russell-st`.
+- **Known:** the Railroad Commission's leave is of 14 April 1928, decision 19614, and the bus was to start within sixty days, with notices in the cars for five days before. The decision gives no day.
+- **Looked on 31 December 2026:** the decision, whole; the saved texts for Ashby Avenue with abandon, discontinue, bus and motor coach from 1924 on. The Internet Archive has the Oakland Tribune's text only to 1924, so no paper of 1928 was read. Also not found: the day cars first ran on Hillegass Avenue and Russell Street, held as by July 1911.
+- **Would settle it:** the Berkeley Daily Gazette or the Oakland Tribune of April to June 1928; Sappers.
 
 ### Where did route 8 end in December 1932?
 
@@ -98,13 +98,6 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the 1916 scan, twice.
 - **Would settle it:** a sharper copy of the 1916 map; a Sanborn fire insurance map of north Berkeley.
 - **A new doubt, 30 December 2026:** `ot-shattuck-north` may be the same line read twice. North of University Avenue the 1911 map draws, beside the Euclid Avenue line, only one red line, which runs north from the west side of the university grounds and ends in a narrow loop. `ot-shattuck-north` takes it for Shattuck Avenue from University Avenue to Rose Street, and `ot-spruce` takes the same loop for Oxford, Rose and Spruce streets. The Southern Pacific's line, lettered S.P.R.R., is the one the map draws on Shattuck Avenue there, and the 1932 list has no tram on Shattuck Avenue north of University Avenue. Looked: the 1911 scan enlarged five and fourteen times. Would settle it: the 1916 map read along Shattuck Avenue north of University Avenue.
-
-### Where did the track on Ashby Avenue jog near College Avenue, and how did it reach the Claremont Hotel?
-
-- **Bears on:** `ot-ashby`.
-- **Known:** the 1911 map shows a jog of about a block near College Avenue and a line on to the hotel. Neither is drawn. The Key System's map of April 1926 draws the same: a thin line from San Pablo Avenue to the Claremont line's station at Domingo Avenue, with a step of about a block north on the way. It is too small to say which streets the step joins.
-- **Looked:** the 1911 and 1916 scans; the 1926 scan, on 31 December 2026.
-- **Would settle it:** a sharper copy of either map.
 
 ### Which cars ran on 13th Street in downtown Oakland, and between which streets?
 
@@ -595,6 +588,13 @@ Many questions below end at the same few sources, none of which a session can re
 - **Would settle it:** Woody Minor's articles of 1993 at the Alameda Museum for the stations; the Electric Railway Journal, volume 34, of 1909, for the photograph of the subway; a walk along Encinal Avenue.
 
 ## Settled
+
+### Where did the Ashby Avenue line jog, how did it reach the Claremont Hotel, and did route 2 run along it?
+
+- **Settled on 31 December 2026:** the cars ran on Ashby Avenue from San Pablo Avenue to Hillegass Avenue, up Hillegass Avenue to Russell Street, and along Russell Street to the hotel, as `ot-ashby` has it. They were given up in 1928, so the "Ashby Av." that ends route 2 in the list of December 1932 is the cross street where `key-2` stopped.
+- **What settled it:** Railroad Commission decision 19614 of 14 April 1928, on application 14592, which names every street. Volume 31 of the printed decisions lists it on page 902, in a table printed sideways whose OCR text is unreadable: read the scan. The whole decision is on the Commission's site, and its text is saved as `chk/cpuc/D19614_19280414_A14592.txt`. The Oakland Tribune of 26 and 27 November 1906 has the company asking for the same streets.
+- **Ashby Avenue east of Hillegass Avenue had no cars of this line.** The record held the track there until this day, on the maps of 1911 and 1926 alone.
+- **Still not known:** the last day, which has its own question above; and where on the hotel's side of Russell Street the track stopped.
 
 ### Which road did the San Lorenzo branch run on, and where did it end?
 

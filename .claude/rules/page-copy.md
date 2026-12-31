@@ -16,6 +16,7 @@ A record's `page` is copy for the website, cited like any fact: its words name t
 - **A train's `slug` starts with its company and its `title` does not:** `southern-pacific-ninth-street`, `Ninth Street`. The slug would otherwise pass for the tram's on the same street, and the page adds the company to the title.
 - **Never write that a company ran a line after it was merged away.** Oakland Traction, the Key Route and the East Shore and Suburban merged on 21 March 1912. Tell a later line as one "the railway had built", or as part of what became the Key System.
 - **Write dates in prose month first:** February 1, 1938.
+- **Never name the source in the copy,** as "the Oakland Tribune reported that" or "a Berkeley history remembers". State the fact: the note beside it names the source.
 
 ## Linking it
 

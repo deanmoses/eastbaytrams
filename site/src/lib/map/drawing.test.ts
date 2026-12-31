@@ -116,8 +116,18 @@ test('a date finds the kinds a source of it shows, and those a service rode on i
     }
     // The map of 1911 shows trams and both companies' trains, so some of its streets are shared.
     assert.ok(strands(network, { date: '1911' }).some((strand) => strand.offset !== 0));
-    // Every numbered route rode its streets in 1932.
-    const routed = new Set(strands(network, { routed: true }).map((strand) => strand.stretch));
+    // Every route whose routing is of 1932 rode its streets that year. A line closed earlier, as Ashby Avenue's
+    // in 1928, has a routing of its own day.
+    const routed = new Set(
+        strands(network, { routed: true })
+            .filter((strand) =>
+                strand.stretch.properties.services.some(
+                    (service) => service.kind === 'tram' && service.when?.startsWith('1932') === true,
+                ),
+            )
+            .map((strand) => strand.stretch),
+    );
+    assert.ok(routed.size > 0);
     const dated = new Set(strands(network, { date: '1932', kinds: ['tram'] }).map((strand) => strand.stretch));
     assert.ok([...routed].every((stretch) => dated.has(stretch)));
 });

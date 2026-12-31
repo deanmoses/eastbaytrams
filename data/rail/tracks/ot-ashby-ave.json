@@ -3,10 +3,14 @@
     "name": "Ashby Avenue",
     "street": "Ashby Ave",
     "from": "San Pablo Ave",
-    "to": "Claremont Ave",
+    "to": "Hillegass Ave",
     "basis": {
-        "claims": ["gibbs-hill-1911/ashby-ave", "key-system-map-1926/ashby-avenue-thin-line"],
-        "reasoning": "The 1911 map draws one red line from San Pablo Avenue to the Claremont Hotel, lettered Ashby near its west end, with a jog of about a block near College Avenue. The 1916 map shows track on it only from about Grove Street to Ellsworth Street and from College Avenue east to Claremont Avenue and Domingo Avenue; between Ellsworth Street and College Avenue, and west of Grove Street, no track could be made out on that soft scan, and Telegraph Avenue names Ashby Avenue only as a cross street. The Key System's map of April 1926 draws a thin line, not lettered, from San Pablo Avenue across both train lines at their Ashby Avenue stations to the Claremont line's station at Domingo Avenue, with a step of about a block north on the way. So the middle and the west end rest on the maps of 1911 and 1926. A second reading of the maps took the part east of College Avenue for Russell Street; it leaves College Avenue where Ashby Avenue does, one street after Russell."
+        "claims": [
+            "railroad-commission-volumes/1928-04-14-ashby-avenue-cars-to-hotel-claremont",
+            "gibbs-hill-1911/ashby-ave",
+            "key-system-map-1926/ashby-avenue-thin-line"
+        ],
+        "reasoning": "The Railroad Commission's order of April 1928 names the street and both ends: street cars on Ashby Avenue from San Pablo Avenue to Hillegass Avenue, where the line turned for Russell Street. The 1911 map draws one red line from San Pablo Avenue to the Claremont Hotel, lettered Ashby near its west end, with a jog of about a block short of College Avenue: the jog is Hillegass Avenue. The Key System's map of April 1926 draws the same, as a thin line with a step of about a block north. On the soft scan of the 1916 map no track could be made out between Ellsworth Street and College Avenue or west of Grove Street."
     },
     "owners": [
         {
@@ -29,18 +33,21 @@
                 "from": {
                     "date": "about 1909-03",
                     "basis": {
-                        "claims": ["oakland-tribune/1909-03-opened"],
-                        "reasoning": "Between 28 February, when it was 'soon to begin operation', and 13 March 1909. Nothing was found on the part east of College Avenue."
+                        "claims": [
+                            "oakland-tribune/1909-02-21-crosstown-lines",
+                            "oakland-tribune/1909-03-14-new-lines"
+                        ],
+                        "reasoning": "Not finished on 21 February 1909, and running as a new line by 14 March. docs/research/line-dates-evidence.md has it 'soon to begin operation' on 28 February."
                     }
                 },
                 "to": {
-                    "date": "after 1926-04",
+                    "date": "after 1928-04-14",
                     "basis": {
                         "claims": [
-                            "key-system-map-1926/ashby-avenue-thin-line",
-                            "key-system-map-1926/thin-lines-not-lettered"
+                            "railroad-commission-volumes/1928-04-14-ashby-avenue-cars-to-hotel-claremont",
+                            "railroad-commission/1928-04-14-ashby-avenue-bus-within-sixty-days"
                         ],
-                        "reasoning": "The map of April 1926 still draws the line, from San Pablo Avenue to Domingo Avenue. It does not say what its thin lines are: they are taken for the tram lines, since they lie where the trams ran. The last day was not found."
+                        "reasoning": "The Railroad Commission's leave to take the cars off is of 14 April 1928 and held from that day, with the bus to start within sixty days. The last day a car ran was not found."
                     }
                 }
             }

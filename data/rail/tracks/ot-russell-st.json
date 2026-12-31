@@ -1,0 +1,53 @@
+{
+    "id": "ot-russell-st",
+    "name": "Russell Street",
+    "street": "Russell St",
+    "from": "Hillegass Ave",
+    "to": "Domingo Ave",
+    "basis": {
+        "claims": [
+            "railroad-commission-volumes/1928-04-14-ashby-avenue-cars-to-hotel-claremont",
+            "oakland-tribune/1906-11-26-line-from-the-claremont-hotel-down-russell-street",
+            "gibbs-hill-1911/ashby-avenue-line-to-the-claremont-hotel"
+        ],
+        "reasoning": "The Railroad Commission's order of April 1928 has the Ashby Avenue cars run from Hillegass Avenue along Russell Street to the Hotel Claremont, the way the company had asked for in November 1906. It names no cross street at the east end: the track is held to Domingo Avenue, where Russell Street ends below the hotel's grounds. A second reading of the 1916 map took the track east of College Avenue for Russell Street."
+    },
+    "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1911-07",
+                    "basis": {
+                        "claims": ["gibbs-hill-1911/ashby-avenue-line-to-the-claremont-hotel"],
+                        "reasoning": "The Tribune of 4 May 1912 has the Ashby Avenue car line end by Claremont, and the map of July 1911 draws it through to the Claremont Hotel with the jog. The day cars first ran east of Ashby Avenue was not found: the line on Ashby Avenue opened about March 1909."
+                    }
+                },
+                "to": {
+                    "date": "after 1928-04-14",
+                    "basis": {
+                        "claims": [
+                            "railroad-commission-volumes/1928-04-14-ashby-avenue-cars-to-hotel-claremont",
+                            "railroad-commission/1928-04-14-ashby-avenue-bus-within-sixty-days"
+                        ],
+                        "reasoning": "The Railroad Commission's leave to take the cars off is of 14 April 1928 and held from that day, with the bus to start within sixty days. The last day a car ran was not found."
+                    }
+                }
+            }
+        }
+    ]
+}
