@@ -27,10 +27,14 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "about 1912-06",
+                    "date": "1912-06-15",
                     "basis": {
-                        "claims": ["oakland-tribune/1912-06-opened"],
-                        "reasoning": "Of: Arlington Avenue. Track laying began in the week of 26 May 1912, and the line was 'now in operation' on 23 June."
+                        "claims": [
+                            "oakland-tribune/1912-06-15-regular-service-to-kensington-park",
+                            "oakland-tribune/1912-06-opened"
+                        ],
+                        "against": ["oakland-tribune/1912-06-16-arlington-service-within-the-next-few-days"],
+                        "reasoning": "Of: Arlington Avenue. Track laying began in the week of 26 May 1912. The newspaper of June 23 gives June 15 as the first day of regular service. An advertisement in the issue of June 16 still has it a few days off. The report made after the event is followed, since an advertisement may have been written days before it was printed."
                     }
                 }
             }

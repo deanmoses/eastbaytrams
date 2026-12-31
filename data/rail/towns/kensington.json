@@ -5,14 +5,15 @@
     "page": {
         "slug": "kensington",
         "first": {
-            "date": "about 1912-06",
-            "what": "The tram line on Arlington Avenue opened, to its end at the gates of Kensington Park. It was running by June 23, and the day it opened was not found.",
+            "date": "1912-06-15",
+            "what": "The tram line on Arlington Avenue opened, to its end at the gates of Kensington Park. Regular service began on June 15.",
             "basis": {
                 "claims": [
-                    "oakland-tribune/1912-06-opened",
+                    "oakland-tribune/1912-06-15-regular-service-to-kensington-park",
                     "oakland-tribune/1912-06-23-car-line-running-to-the-gates-of-kensington-park"
                 ],
-                "reasoning": "The newspaper of June 23, 1912 has the line in operation and does not name its first day. That the gates, at the end of the track, are inside Kensington is from the map, by today's limits.",
+                "against": ["oakland-tribune/1912-06-16-arlington-service-within-the-next-few-days"],
+                "reasoning": "The newspaper of June 23 gives June 15 as the first day of regular service. An advertisement in the issue of June 16 still has it a few days off. The report made after the event is followed, since an advertisement may have been written days before it was printed. That the gates, at the end of the track, are inside Kensington is from the map, by today's limits.",
                 "inferred": true
             }
         },
