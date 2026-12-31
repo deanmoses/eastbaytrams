@@ -21,7 +21,7 @@
         "story": [
             [
                 {
-                    "text": "The strip of grass and trees runs for two blocks, from High Street to Fernside Boulevard. The avenue has none anywhere else.",
+                    "text": "The strip of grass and trees runs for two blocks, from High Street to [Fernside Boulevard](trace:fernside-boulevard). The avenue has none anywhere else.",
                     "basis": {
                         "claims": ["alameda-museum-quarterly-2022/encinal-median-was-the-rail-yard"],
                         "reasoning": "The source gives the strip its two ends. That those are two blocks apart, and that the avenue has no median elsewhere, is our reading of today’s map.",
@@ -37,7 +37,7 @@
                     }
                 },
                 {
-                    "text": "The red electric trains kept the station at High Street as the place where both their lines started and finished.",
+                    "text": "The [red electric trains](company:southern-pacific) kept the station at High Street as the place where both their lines started and finished.",
                     "basis": {
                         "claims": ["alameda-post/high-street-station-start-and-end-of-the-lines"]
                     }

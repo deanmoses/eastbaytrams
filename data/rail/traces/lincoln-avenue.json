@@ -29,7 +29,7 @@
                     }
                 },
                 {
-                    "text": "The railroad stayed: the Southern Pacific’s electric trains ran west along it as far as Fifth Street.",
+                    "text": "The railroad stayed: the [Southern Pacific](company:southern-pacific)’s electric trains ran west along it as far as Fifth Street.",
                     "basis": {
                         "claims": ["alameda-museum-quarterly-2022/lincoln-avenue-line-by-marshall-way"]
                     }

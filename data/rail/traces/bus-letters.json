@@ -26,7 +26,7 @@
         "story": [
             [
                 {
-                    "text": "The Key System lettered its lines when its trains began to cross the Bay Bridge.",
+                    "text": "The [Key System](company:key-system) lettered its lines when its trains began to cross the Bay Bridge.",
                     "basis": {
                         "claims": [
                             "wikipedia/key-system-letters-for-its-transbay-routes",
@@ -49,7 +49,7 @@
             ],
             [
                 {
-                    "text": "By 1963 the F bus was running through the Northbrae Tunnel, where the F train had run.",
+                    "text": "By 1963 the F bus was running through the [Northbrae Tunnel](trace:northbrae-tunnel), where the [F train](service:key-berkeley) had run.",
                     "basis": {
                         "claims": ["california-highways-1963/f-bus-through-the-tunnel"]
                     }

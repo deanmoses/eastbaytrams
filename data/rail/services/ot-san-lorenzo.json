@@ -32,13 +32,13 @@
         "story": [
             [
                 {
-                    "text": "The branch left the line to Hayward at East 14th Street and ran along what was then called Telegraph Road to San Lorenzo.",
+                    "text": "The branch left the line to [Hayward](town:hayward) at East 14th Street and ran along what was then called Telegraph Road to San Lorenzo.",
                     "basis": {
                         "claims": ["railroad-commission-volumes/1927-10-14-san-lorenzo-branch-on-telegraph-road"]
                     }
                 },
                 {
-                    "text": "In 1927, when the Key System Transit Company asked the Railroad Commission for leave to close it, one car worked by one man ran over it every twenty minutes.",
+                    "text": "In 1927, when the [Key System Transit Company](company:key-system) asked the Railroad Commission for leave to close it, one car worked by one man ran over it every twenty minutes.",
                     "basis": {
                         "claims": [
                             "railroad-commission-volumes/1927-10-14-san-lorenzo-branch-one-man-car-every-twenty-minutes",

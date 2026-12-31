@@ -42,7 +42,7 @@
         "title": "Santa Clara Avenue",
         "caveat": [
             {
-                "text": "The bridge over the estuary between Oakland and Alameda is not drawn.",
+                "text": "The bridge over the estuary between [Oakland](town:oakland) and [Alameda](town:alameda) is not drawn.",
                 "basis": {
                     "claims": [
                         "gibbs-hill-1911/webster-street-across-the-harbor",

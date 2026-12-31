@@ -23,7 +23,7 @@
         "story": [
             [
                 {
-                    "text": "The cable ran from downtown past this spot, the middle of the line, and straight up today’s Oakland Avenue into Piedmont.",
+                    "text": "The cable ran from downtown past this spot, the middle of the line, and straight up today’s Oakland Avenue into [Piedmont](town:piedmont).",
                     "basis": {
                         "claims": ["localwiki/cox-cadillac-showroom-was-the-cable-powerhouse"]
                     }

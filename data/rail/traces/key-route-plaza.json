@@ -35,7 +35,7 @@
                     }
                 },
                 {
-                    "text": "The Key Route’s second line opened to here, and in later years it was the C train.",
+                    "text": "The [Key Route](company:key-system)’s second line opened to here, and in later years it was the [C train](service:key-piedmont).",
                     "basis": {
                         "claims": [
                             "east-bay-hills-project/1904-06-01-piedmont-line-opening-day",

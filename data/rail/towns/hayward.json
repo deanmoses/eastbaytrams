@@ -26,7 +26,7 @@
         "story": [
             [
                 {
-                    "text": "With its branch to San Lorenzo the line of 1892 was 20 miles long. The Hayward Area Historical Society says that made it the longest electric railroad in the country at the time.",
+                    "text": "With its [branch to San Lorenzo](service:ot-san-lorenzo) the line of 1892 was 20 miles long. The Hayward Area Historical Society says that made it the longest electric railroad in the country at the time.",
                     "basis": {
                         "claims": ["hayward-area-historical-society/20-miles-with-the-san-lorenzo-line"]
                     }

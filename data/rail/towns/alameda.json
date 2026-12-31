@@ -30,7 +30,7 @@
         "story": [
             [
                 {
-                    "text": "On May 6, 1893 the Alameda, Oakland and Piedmont Electric Railway began running an electric tram line between Oakland and Alameda.",
+                    "text": "On May 6, 1893 the Alameda, Oakland and Piedmont Electric Railway began running an electric tram line between [Oakland](town:oakland) and Alameda.",
                     "basis": {
                         "claims": [
                             "alameda-post/1893-05-06-electric-streetcar-line-began",
@@ -47,7 +47,7 @@
             ],
             [
                 {
-                    "text": "From 1911 the Southern Pacific's red electric trains ran on Encinal, Central and Lincoln avenues and Fernside Boulevard.",
+                    "text": "From 1911 the [Southern Pacific](company:southern-pacific)'s red electric trains ran on Encinal, Central and Lincoln avenues and [Fernside Boulevard](trace:fernside-boulevard).",
                     "basis": {
                         "claims": [
                             "alameda-post/big-reds-began-running-in-alameda-in-1911",

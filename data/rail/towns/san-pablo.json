@@ -29,7 +29,7 @@
         "story": [
             [
                 {
-                    "text": "The East Shore and Suburban Railway ran trams in Richmond, San Pablo and El Cerrito.",
+                    "text": "The [East Shore and Suburban Railway](company:east-shore-and-suburban) ran trams in [Richmond](town:richmond), San Pablo and [El Cerrito](town:el-cerrito).",
                     "basis": {
                         "claims": [
                             "wikipedia/east-shore-and-suburban-ran-in-richmond-san-pablo-and-el-cerrito",

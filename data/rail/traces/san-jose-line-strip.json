@@ -20,7 +20,7 @@
         "story": [
             [
                 {
-                    "text": "The company that became the Key System began as the San Francisco, Oakland and San Jose Railway.",
+                    "text": "The company that became the [Key System](company:key-system) began as the San Francisco, Oakland and San Jose Railway.",
                     "basis": {
                         "claims": ["east-bay-hills-project/1904-06-01-piedmont-line-opening-day"],
                         "reasoning": "The railway whose second line opened on June 1, 1904 is the one whose trains were the Key Route's, later the Key System's."

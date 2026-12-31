@@ -32,7 +32,7 @@
             ],
             [
                 {
-                    "text": "The Key Route wanted a line through Richmond to compete with the East Shore and Suburban Railway, whose trams ran there.",
+                    "text": "The [Key Route](company:key-system) wanted a line through [Richmond](town:richmond) to compete with the [East Shore and Suburban Railway](company:east-shore-and-suburban), whose trams ran there.",
                     "basis": {
                         "claims": ["east-bay-times-2008/key-route-proposed-a-line-through-richmond"]
                     }

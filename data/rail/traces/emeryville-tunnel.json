@@ -24,7 +24,7 @@
         "story": [
             [
                 {
-                    "text": "On their way to the ferry pier, and later to the Bay Bridge, the Key Route’s trains passed under the Southern Pacific’s main line.",
+                    "text": "On their way to the ferry pier, and later to the Bay Bridge, the [Key Route](company:key-system)’s trains passed under the Southern Pacific’s main line.",
                     "basis": {
                         "claims": [
                             "oakland-tribune/1903-01-14-subway-the-approach-to-the-new-ferry",

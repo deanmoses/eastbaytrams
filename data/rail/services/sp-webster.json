@@ -208,7 +208,7 @@
         "story": [
             [
                 {
-                    "text": "The Southern Pacific ran two services along Webster Street and over the Harrison Street bridge to Alameda.",
+                    "text": "The [Southern Pacific](company:southern-pacific) ran two services along Webster Street and over the Harrison Street bridge to [Alameda](town:alameda).",
                     "basis": {
                         "claims": [
                             "railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"
@@ -241,7 +241,7 @@
                     }
                 },
                 {
-                    "text": "In July 1913 the Call reported that from August 1 a crosstown service, stopping at every crossing, would run from the 16th Street station by the 18th Street line to 14th Street and Franklin Street, along Webster Street and over the bridge, and round Alameda by Lincoln Avenue, Encinal Avenue and Eighth Street.",
+                    "text": "In July 1913 the Call reported that from August 1 a crosstown service, stopping at every crossing, would run from the 16th Street station by the [18th Street line](service:sp-18th) to 14th Street and Franklin Street, along Webster Street and over the bridge, and round Alameda by Lincoln Avenue, Encinal Avenue and Eighth Street.",
                     "basis": {
                         "claims": [
                             "san-francisco-call/1913-08-01-opened",
@@ -258,7 +258,7 @@
                     }
                 },
                 {
-                    "text": "The track on Webster Street stayed, and in June 1926 the Railroad Commission let the Key System share it from 6th Street to 20th Street.",
+                    "text": "The track on Webster Street stayed, and in June 1926 the Railroad Commission let the [Key System](company:key-system) share it from 6th Street to 20th Street.",
                     "basis": {
                         "claims": ["railroad-commission-volumes/1926-joint-use-of-webster-street"],
                         "reasoning": "That the track stayed is from the Commission's leave of June 1926 for the two companies to use it together."
@@ -268,10 +268,10 @@
         ],
         "caveat": [
             {
-                "text": "In Alameda only the trams’ own track is drawn as theirs, from the Harrison Street bridge to Central Avenue."
+                "text": "In [Alameda](town:alameda) only the trams’ own track is drawn as theirs, from the Harrison Street bridge to Central Avenue."
             },
             {
-                "text": "They also went round the town on the track of the Lincoln Avenue and Encinal Avenue lines.",
+                "text": "They also went round the town on the track of the [Lincoln Avenue](service:sp-lincoln) and [Encinal Avenue](service:sp-encinal) lines.",
                 "basis": {
                     "claims": [
                         "san-francisco-call/1913-07-25-crosstown-route",
@@ -291,7 +291,7 @@
                 }
             },
             {
-                "text": "The Southern Pacific ran both a train and a tram over this line.",
+                "text": "The [Southern Pacific](company:southern-pacific) ran both a train and a tram over this line.",
                 "basis": {
                     "claims": ["railroad-commission-volumes/1923-12-07-two-services-over-the-harrison-street-bridge"]
                 }

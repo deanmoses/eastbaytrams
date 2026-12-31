@@ -28,7 +28,7 @@
         "story": [
             [
                 {
-                    "text": "The electric line of 1892 from Oakland to Hayward ran through San Leandro, and stopped at the Estudillo Hotel.",
+                    "text": "The electric line of 1892 from [Oakland](town:oakland) to [Hayward](town:hayward) ran through San Leandro, and stopped at the Estudillo Hotel.",
                     "basis": {
                         "claims": [
                             "hanson-1958/1892-05-07-opened",

@@ -30,7 +30,7 @@
                     }
                 },
                 {
-                    "text": "Steam trains ran on it first, and then the Southern Pacific’s electric trains, with the Key Route’s beside them.",
+                    "text": "Steam trains ran on it first, and then the [Southern Pacific](company:southern-pacific)’s electric trains, with the [Key Route](company:key-system)’s beside them.",
                     "basis": {
                         "claims": [
                             "berkeley-architectural-heritage/1876-stanford-and-shattuck-bought-the-right-of-way",
@@ -41,7 +41,7 @@
             ],
             [
                 {
-                    "text": "Two of the first four stations in Berkeley were on Adeline Street: Lorin, at Alcatraz Avenue, and Newbury, just south of Ashby Avenue.",
+                    "text": "Two of the first four stations in [Berkeley](town:berkeley) were on Adeline Street: Lorin, at Alcatraz Avenue, and Newbury, just south of Ashby Avenue.",
                     "basis": {
                         "claims": ["berkeley-architectural-heritage/four-stations-on-the-steam-route"]
                     }

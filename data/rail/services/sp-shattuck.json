@@ -170,7 +170,7 @@
                     }
                 },
                 {
-                    "text": "The line now ran on from Vine Street through the Northbrae tunnel to Thousand Oaks, and the paper had the first train stop in the tunnel the afternoon before.",
+                    "text": "The line now ran on from Vine Street through the [Northbrae tunnel](trace:northbrae-tunnel) to Thousand Oaks, and the paper had the first train stop in the tunnel the afternoon before.",
                     "basis": {
                         "claims": [
                             "oakland-tribune/1912-01-04-shattuck-avenue-extended-north-of-berryman",
@@ -224,7 +224,7 @@
                     }
                 },
                 {
-                    "text": "The Key System’s F trains then took over the track on Shattuck Avenue, as far as Hopkins Street from August 6, 1941 and through the tunnel from December 6, 1942.",
+                    "text": "The [Key System](company:key-system)’s [F trains](service:key-berkeley) then took over the track on Shattuck Avenue, as far as Hopkins Street from August 6, 1941 and through the tunnel from December 6, 1942.",
                     "basis": {
                         "claims": [
                             "western-railroader-1956/1941-08-06-key-f-line-to-hopkins-street",

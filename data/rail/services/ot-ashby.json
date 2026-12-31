@@ -31,7 +31,7 @@
         "title": "Ashby Avenue",
         "caveat": [
             {
-                "text": "A map of 1911 shows this line running on to the Claremont Hotel, with a jog of about a block near College Avenue.",
+                "text": "A map of 1911 shows this line running on to the [Claremont Hotel](trace:claremont-hotel), with a jog of about a block near College Avenue.",
                 "basis": {
                     "claims": ["gibbs-hill-1911/ashby-avenue-line-to-the-claremont-hotel"],
                     "reasoning": "The map does not name the line the jog is beside. It is taken for the one on College Avenue, from where it lies.",

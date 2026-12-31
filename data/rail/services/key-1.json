@@ -156,7 +156,7 @@
         "photo": "streetcar-on-castro-street-hayward",
         "caveat": [
             {
-                "text": "The end at the San Rafael ferry, west of Garrard Boulevard in Richmond, is not drawn.",
+                "text": "The end at the San Rafael ferry, west of Garrard Boulevard in [Richmond](town:richmond), is not drawn.",
                 "basis": {
                     "claims": [
                         "tundria-1932/route-1",
@@ -167,7 +167,7 @@
                 }
             },
             {
-                "text": "The sources do not name the streets through Richmond, past Lake Merritt or at the Hayward end: those are drawn on a best reading. Nor do they name the streets that joined San Pablo Avenue to 12th Street in downtown Oakland: Broadway is a guess.",
+                "text": "The sources do not name the streets through Richmond, past Lake Merritt or at the [Hayward](town:hayward) end: those are drawn on a best reading. Nor do they name the streets that joined San Pablo Avenue to 12th Street in downtown [Oakland](town:oakland): Broadway is a guess.",
                 "basis": {
                     "claims": ["tundria-1932/route-1", "hanson-1958/1932-10-01-through-service-hayward-to-richmond"],
                     "reasoning": "The list of 1932 gives the way only as Richmond, San Pablo Avenue, 11th, 12th and 14th streets, Melrose, San Leandro and Hayward, and the history of 1958 names no street."

@@ -33,7 +33,7 @@
                     "text": "Berkeley's rails are gone, but the town still has their shape."
                 },
                 {
-                    "text": "In 1876 Leland Stanford and Francis Kittredge Shattuck bought a right of way for a steam train from the main line up what are now Stanford Avenue and Adeline Street.",
+                    "text": "In 1876 Leland Stanford and Francis Kittredge Shattuck bought a right of way for a steam train from the main line up what are now Stanford Avenue and [Adeline Street](trace:adeline-street).",
                     "basis": {
                         "claims": ["berkeley-architectural-heritage/1876-stanford-and-shattuck-bought-the-right-of-way"]
                     }
@@ -51,7 +51,7 @@
                     }
                 },
                 {
-                    "text": "and Shattuck Square and Berkeley Square stand on the station's ground today.",
+                    "text": "and [Shattuck Square and Berkeley Square](trace:shattuck-square) stand on the station's ground today.",
                     "basis": {
                         "claims": ["wikipedia/berkeley-station-tract-now-the-squares"]
                     }
@@ -59,7 +59,7 @@
             ],
             [
                 {
-                    "text": "Electric trams came on May 12, 1891, from Oakland up Grove Street, now Martin Luther King Jr. Way.",
+                    "text": "Electric trams came on May 12, 1891, from [Oakland](town:oakland) up Grove Street, now Martin Luther King Jr. Way.",
                     "basis": {
                         "claims": ["localwiki/1891-05-12-grove-street-line-and-its-car-barn"]
                     }
@@ -94,7 +94,7 @@
             ],
             [
                 {
-                    "text": "On Monday, October 26, 1903, the first Key Route train left University and Shattuck avenues for the pier and the ferry to San Francisco.",
+                    "text": "On Monday, October 26, 1903, the first [Key Route](company:key-system) train left University and Shattuck avenues for the pier and the ferry to San Francisco.",
                     "basis": {
                         "claims": [
                             "el-cerrito-chronology/1903-10-26-first-transbay-train",
@@ -123,22 +123,22 @@
             ],
             [
                 {
-                    "text": "The Southern Pacific answered with electric trains of its own, and in the winter of 1911 the two railroads opened one line after another across Berkeley."
+                    "text": "The [Southern Pacific](company:southern-pacific) answered with electric trains of its own, and in the winter of 1911 the two railroads opened one line after another across Berkeley."
                 },
                 {
-                    "text": "The Key Route's Sacramento Street line began running on November 15.",
+                    "text": "The Key Route's [Sacramento Street line](service:key-sacramento) began running on November 15.",
                     "basis": {
                         "claims": ["oakland-tribune/1911-11-15-sacramento-street"]
                     }
                 },
                 {
-                    "text": "The Southern Pacific's first electric train on Shattuck Avenue ran on December 22. Many of the townspeople boarded it at Center Street, and on the way back it was stopped in the new tunnel under the Northbrae hills to be photographed.",
+                    "text": "The Southern Pacific's first electric train on Shattuck Avenue ran on December 22. Many of the townspeople boarded it at Center Street, and on the way back it was stopped in the [new tunnel under the Northbrae hills](trace:northbrae-tunnel) to be photographed.",
                     "basis": {
                         "claims": ["oakland-tribune/1911-12-22-first-train-halted-in-the-tunnel"]
                     }
                 },
                 {
-                    "text": "Its Ellsworth Street line opened on December 31,",
+                    "text": "Its [Ellsworth Street line](service:sp-ellsworth) opened on December 31,",
                     "basis": {
                         "claims": ["oakland-tribune/1912-01-01-ellsworth-street"]
                     }
@@ -158,7 +158,7 @@
             ],
             [
                 {
-                    "text": "In the hills, buyers of lots in the new subdivisions needed a short way down to the cars, so a network of paths was built through the long blocks.",
+                    "text": "In the hills, buyers of lots in the new subdivisions needed a short way down to the cars, so a [network of paths](trace:berkeley-paths) was built through the long blocks.",
                     "basis": {
                         "claims": [
                             "berkeley-path-wanderers/pathways-built-for-access-to-the-rail-lines",
@@ -167,7 +167,7 @@
                     }
                 },
                 {
-                    "text": "Rose Walk, finished in 1913 to Bernard Maybeck's design,",
+                    "text": "[Rose Walk](trace:rose-walk), finished in 1913 to Bernard Maybeck's design,",
                     "basis": {
                         "claims": ["berkeley-path-wanderers/rose-walk-completed-1913-to-maybeck-design"]
                     }
@@ -213,13 +213,13 @@
             ],
             [
                 {
-                    "text": "The North Berkeley BART station stands on the ground where the Key Route's Westbrae line left Sacramento Street.",
+                    "text": "The North Berkeley BART station stands on the ground where the Key Route's [Westbrae line](service:key-westbrae) left Sacramento Street.",
                     "basis": {
                         "claims": ["east-bay-hills-project/westbrae-ground-became-north-berkeley-bart"]
                     }
                 },
                 {
-                    "text": "AC Transit's G and H buses to San Francisco still carry the letters of the Key System's trains.",
+                    "text": "AC Transit's G and H buses to San Francisco still carry [the letters](trace:bus-letters) of the Key System's trains.",
                     "basis": {
                         "claims": ["wikipedia/bus-letters-inherited-from-the-key-system"]
                     }

@@ -32,7 +32,7 @@
         "story": [
             [
                 {
-                    "text": "The Southern Pacific wanted its electric trains to reach Solano Avenue, and the lie of the land near Marin Avenue was against it. So its engineers designed a 464-foot tunnel for two tracks, to join Sutter Street to a right of way of its own that led to Solano Avenue at The Alameda.",
+                    "text": "The [Southern Pacific](company:southern-pacific) wanted its electric trains to reach Solano Avenue, and the lie of the land near Marin Avenue was against it. So its engineers designed a 464-foot tunnel for two tracks, to join Sutter Street to a right of way of its own that led to Solano Avenue at The Alameda.",
                     "basis": {
                         "claims": ["california-highways-1963/northbrae-tunnel-designed"]
                     }
@@ -57,7 +57,7 @@
             ],
             [
                 {
-                    "text": "Later the tracks were made available to the Key System, which ran its F train through the tunnel to a new end of the line at Solano Avenue and The Alameda.",
+                    "text": "Later the tracks were made available to the [Key System](company:key-system), which ran its [F train](service:key-berkeley) through the tunnel to a new end of the line at Solano Avenue and The Alameda.",
                     "basis": {
                         "claims": ["wikipedia/northbrae-tunnel-key-system-1942", "sfgate-2023/northbrae-tunnel-f-line"]
                     }

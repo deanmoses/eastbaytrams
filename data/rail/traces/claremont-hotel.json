@@ -34,7 +34,7 @@
             ],
             [
                 {
-                    "text": "The men behind the Key Route often put something at the end of a line to draw riders who might then buy land nearby: an amusement park, for one. The form that put the hotel on the National Register calls it “an especially grand example of that practice”.",
+                    "text": "The men behind the [Key Route](company:key-system) often put something at the end of a line to draw riders who might then buy land nearby: an amusement park, for one. The form that put the hotel on the National Register calls it “an especially grand example of that practice”.",
                     "basis": {
                         "claims": ["claremont-hotel-register-form-2003/a-grand-example-of-the-practice"]
                     }
@@ -42,7 +42,7 @@
             ],
             [
                 {
-                    "text": "The E train stopped between the tennis courts below the hotel.",
+                    "text": "The [E train](service:key-claremont) stopped between the tennis courts below the hotel.",
                     "basis": {
                         "claims": [
                             "claremont-resort/trains-stopped-between-the-tennis-courts",

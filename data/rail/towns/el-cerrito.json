@@ -30,7 +30,7 @@
         "story": [
             [
                 {
-                    "text": "About 1906 the trams from Oakland stopped at a small building at County Line, on San Pablo Avenue at Cerrito Creek, where the track ended. Riders walked to the far side of it, where another car waited to take them on to Richmond.",
+                    "text": "About 1906 the trams from [Oakland](town:oakland) stopped at a small building at County Line, on San Pablo Avenue at Cerrito Creek, where the track ended. Riders walked to the far side of it, where another car waited to take them on to [Richmond](town:richmond).",
                     "basis": {
                         "claims": [
                             "el-cerrito-historical-society/streetcars-from-oakland-ended-at-the-county-line",
@@ -47,7 +47,7 @@
             ],
             [
                 {
-                    "text": "Stege Junction, at San Pablo and Potrero avenues, is where the line to Stege left the main line.",
+                    "text": "[Stege Junction](trace:stege-junction), at San Pablo and Potrero avenues, is where the [line to Stege](service:ess-stege) left the main line.",
                     "basis": {
                         "claims": ["el-cerrito-historical-society/stege-junction-named-for-the-streetcar-line"]
                     }

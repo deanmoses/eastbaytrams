@@ -103,7 +103,7 @@
         "photo": "broadway-at-12th-street-oakland",
         "caveat": [
             {
-                "text": "A route list of December 1932 calls this route Arlington and runs it to Hayward.",
+                "text": "A route list of December 1932 calls this route Arlington and runs it to [Hayward](town:hayward).",
                 "basis": {
                     "claims": ["tundria-1932/route-8-named-arlington", "tundria-1932/route-8"]
                 }

@@ -23,7 +23,7 @@
         "story": [
             [
                 {
-                    "text": "It was built for the Southern Pacific’s electric trains, which began crossing the Bay Bridge in 1939.",
+                    "text": "It was built for the [Southern Pacific](company:southern-pacific)’s electric trains, which began crossing the Bay Bridge in 1939.",
                     "basis": {
                         "claims": [
                             "haer-ca-164/bridge-yard-shop-of-1938",
@@ -43,7 +43,7 @@
             ],
             [
                 {
-                    "text": "The state restored it, and since 2017 it has been the hall of the shoreline park. The park stands where the Key System’s trains ran out over the water on a trestle from 1903 to 1958.",
+                    "text": "The state restored it, and since 2017 it has been the hall of the shoreline park. The park stands where the [Key System](company:key-system)’s trains ran out over the water on a trestle from 1903 to 1958.",
                     "basis": {
                         "claims": ["east-bay-regional-park-district/bridge-yard-building-was-the-trains-shop"]
                     }

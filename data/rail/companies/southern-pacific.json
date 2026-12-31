@@ -178,7 +178,7 @@
         "story": [
             [
                 {
-                    "text": "Several of the lines were steam railroads first: Seventh Street in Oakland from the 1860s,",
+                    "text": "Several of the lines were steam railroads first: [Seventh Street](service:sp-seventh) in [Oakland](town:oakland) from the 1860s,",
                     "basis": {
                         "claims": [
                             "wikipedia/1862-opened",
@@ -188,13 +188,13 @@
                     }
                 },
                 {
-                    "text": "Lincoln Avenue in Alameda from 1864,",
+                    "text": "[Lincoln Avenue](service:sp-lincoln) in [Alameda](town:alameda) from 1864,",
                     "basis": {
                         "claims": ["wikipedia/1864-opened", "wikipedia/lincoln-avenue-line-originally-a-steam-line"]
                     }
                 },
                 {
-                    "text": "Shattuck Avenue in Berkeley from August 16, 1876,",
+                    "text": "[Shattuck Avenue](service:sp-shattuck) in [Berkeley](town:berkeley) from August 16, 1876,",
                     "basis": {
                         "claims": [
                             "wikipedia/1876-08-16-opened",
@@ -205,7 +205,7 @@
                     }
                 },
                 {
-                    "text": "and Encinal Avenue in Alameda from June 1, 1878.",
+                    "text": "and [Encinal Avenue](service:sp-encinal) in Alameda from June 1, 1878.",
                     "basis": {
                         "claims": [
                             "wikipedia/1878-06-01-opened",
@@ -233,7 +233,7 @@
                     }
                 },
                 {
-                    "text": "The lines on California Street, Ninth Street and Ellsworth Street in Berkeley were built new for the electric trains.",
+                    "text": "The lines on [California Street](service:sp-california), [Ninth Street](service:sp-ninth) and [Ellsworth Street](service:sp-ellsworth) in Berkeley were built new for the electric trains.",
                     "basis": {
                         "claims": [
                             "oakland-tribune/1912-01-04-opened",
@@ -267,7 +267,7 @@
             ],
             [
                 {
-                    "text": "The Key System's trains took over some of the track. They ran on the California Street line from 1933 or 1934,",
+                    "text": "The [Key System](company:key-system)'s trains took over some of the track. They ran on the California Street line from 1933 or 1934,",
                     "basis": {
                         "claims": [
                             "wikipedia/h-line-on-the-california-street-line-1933",
@@ -287,7 +287,7 @@
                     }
                 },
                 {
-                    "text": "and through the Northbrae tunnel from December 1942 until April 1958.",
+                    "text": "and through the [Northbrae tunnel](trace:northbrae-tunnel) from December 1942 until April 1958.",
                     "basis": {
                         "claims": [
                             "wikipedia/northbrae-tunnel-key-system-1942",
@@ -328,7 +328,7 @@
             ],
             [
                 {
-                    "text": "No report of the time was found for the day electric trains began on the Lincoln Avenue line."
+                    "text": "No report of the time was found for the day electric trains began on the [Lincoln Avenue line](service:sp-lincoln)."
                 },
                 {
                     "text": "A museum's history of 2022 has August 1, 1911,",
@@ -345,7 +345,7 @@
             ],
             [
                 {
-                    "text": "No opening date was found for the Dutton Avenue line."
+                    "text": "No opening date was found for the [Dutton Avenue line](service:sp-dutton)."
                 }
             ],
             [
@@ -374,7 +374,7 @@
             ],
             [
                 {
-                    "text": "When the Key System's trains began to use the California Street track is given as March 1933, as after 1933 and as by 1934.",
+                    "text": "When the [Key System](company:key-system)'s trains began to use the California Street track is given as March 1933, as after 1933 and as by 1934.",
                     "basis": {
                         "claims": [
                             "wikipedia/h-line-on-the-california-street-line-1933",

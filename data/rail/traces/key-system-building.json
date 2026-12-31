@@ -20,7 +20,7 @@
         "story": [
             [
                 {
-                    "text": "The building went up for a bank, and in 1943 the Key System made it its headquarters.",
+                    "text": "The building went up for a bank, and in 1943 the [Key System](company:key-system) made it its headquarters.",
                     "basis": {
                         "claims": [
                             "localwiki/key-system-building-headquarters-from-1943",

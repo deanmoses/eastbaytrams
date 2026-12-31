@@ -122,7 +122,7 @@
                     }
                 },
                 {
-                    "text": "It ran from Thousand Oaks by Solano Avenue, Jackson Street and Ninth Street, and on through Emeryville.",
+                    "text": "It ran from Thousand Oaks by Solano Avenue, Jackson Street and Ninth Street, and on through [Emeryville](town:emeryville).",
                     "basis": {
                         "claims": [
                             "wikipedia/ninth-street-line-streets",
@@ -131,7 +131,7 @@
                     }
                 },
                 {
-                    "text": "Between Albany and Berkeley, and for much of the way through Emeryville, the tracks were on ground of their own.",
+                    "text": "Between [Albany](town:albany) and [Berkeley](town:berkeley), and for much of the way through Emeryville, the tracks were on ground of their own.",
                     "basis": {
                         "claims": [
                             "wikipedia/ninth-street-line-streets",

@@ -251,7 +251,7 @@
                     }
                 },
                 {
-                    "text": "A branch left Sacramento Street for Albany: the Westbrae shuttle, later the G.",
+                    "text": "A branch left Sacramento Street for [Albany](town:albany): the [Westbrae shuttle](service:key-westbrae), later the G.",
                     "basis": {
                         "claims": [
                             "oakland-tribune/1911-11-15-branch-to-albany",
@@ -263,7 +263,7 @@
             ],
             [
                 {
-                    "text": "The Southern Pacific’s California Street line closed in March 1933, and the trains moved onto its north end: from about Ada Street up Monterey Avenue to Colusa Avenue.",
+                    "text": "The [Southern Pacific](company:southern-pacific)’s [California Street line](service:sp-california) closed in March 1933, and the trains moved onto its north end: from about Ada Street up Monterey Avenue to Colusa Avenue.",
                     "basis": {
                         "claims": [
                             "east-bay-hills-project/1933-03-26-california-street",
@@ -323,7 +323,7 @@
             ],
             [
                 {
-                    "text": "The Western Railroader of July 1941 announced that the H and the G would be given up together, to free cars for the F line’s extension to University Avenue, and that buses would take their place.",
+                    "text": "The Western Railroader of July 1941 announced that the H and the G would be given up together, to free cars for the [F line](service:key-berkeley)’s extension to University Avenue, and that buses would take their place.",
                     "basis": {
                         "claims": [
                             "western-railroader-news/1941-07-25-closed",

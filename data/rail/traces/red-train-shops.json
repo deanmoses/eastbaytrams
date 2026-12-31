@@ -28,7 +28,7 @@
             ],
             [
                 {
-                    "text": "The trains of Berkeley and Oakland came here too, as well as Alameda’s.",
+                    "text": "The trains of [Berkeley](town:berkeley) and [Oakland](town:oakland) came here too, as well as [Alameda](town:alameda)’s.",
                     "basis": {
                         "claims": ["haer-ca-295/shops-built-in-1911-for-the-electric-cars"],
                         "reasoning": "The record says the yard was for the electric cars of the Southern Pacific's East Bay lines, which ran in Berkeley and Oakland as well as Alameda.",

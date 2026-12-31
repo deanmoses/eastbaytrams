@@ -63,7 +63,7 @@
                 "text": "When trams began running on 40th Street is not known."
             },
             {
-                "text": "They shared the track of the Key Route's Piedmont trains.",
+                "text": "They shared the track of the [Key Route](company:key-system)'s [Piedmont trains](service:key-piedmont).",
                 "basis": {
                     "claims": [
                         "electric-railway-journal-1931/east-bay-street-railways-may-stop-the-40th-street-cars",

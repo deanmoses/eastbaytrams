@@ -108,13 +108,13 @@
                     }
                 },
                 {
-                    "text": "Lines followed along Sixth Street to North Richmond and along Ohio Street in January 1905,",
+                    "text": "Lines followed along [Sixth Street](service:ess-sixth) to North Richmond and along [Ohio Street](service:ess-ohio) in January 1905,",
                     "basis": {
                         "claims": ["el-cerrito-chronology/1905-01-opened", "el-cerrito-chronology/1905-01-opened-2"]
                     }
                 },
                 {
-                    "text": "along 23rd Street to San Pablo in February 1906,",
+                    "text": "along [23rd Street](service:ess-23rd) to [San Pablo](town:san-pablo) in February 1906,",
                     "basis": {
                         "claims": [
                             "el-cerrito-chronology/1906-02-opened",
@@ -123,13 +123,13 @@
                     }
                 },
                 {
-                    "text": "to Pullman on April 10, 1909,",
+                    "text": "to [Pullman](service:ess-pullman) on April 10, 1909,",
                     "basis": {
                         "claims": ["el-cerrito-chronology/1909-04-10-opened"]
                     }
                 },
                 {
-                    "text": "and to Grand Canyon Park, today's Alvarado Park, in June 1909.",
+                    "text": "and to [Grand Canyon Park](service:ess-grand-canyon), today's Alvarado Park, in June 1909.",
                     "basis": {
                         "claims": ["el-cerrito-chronology/1909-06-opened"]
                     }
@@ -137,13 +137,13 @@
             ],
             [
                 {
-                    "text": "Oakland Traction gained control of the company in 1910.",
+                    "text": "[Oakland Traction](company:oakland-traction) gained control of the company in 1910.",
                     "basis": {
                         "claims": ["el-cerrito-chronology/1910-oakland-traction-gains-control"]
                     }
                 },
                 {
-                    "text": "On March 21, 1912 it was merged into the San Francisco-Oakland Terminal Railways, and from then on its lines were part of what became the Key System.",
+                    "text": "On March 21, 1912 it was merged into the San Francisco-Oakland Terminal Railways, and from then on its lines were part of what became the [Key System](company:key-system).",
                     "basis": {
                         "claims": ["el-cerrito-chronology/1912-03-21-consolidated"]
                     }
@@ -185,7 +185,7 @@
             ],
             [
                 {
-                    "text": "AC Transit's bus yard in Richmond was the trams' Northern Carhouse.",
+                    "text": "AC Transit's [bus yard](trace:richmond-bus-yard) in [Richmond](town:richmond) was the trams' Northern Carhouse.",
                     "basis": {
                         "claims": [
                             "wikipedia/northern-carhouse-in-richmond",
@@ -203,7 +203,7 @@
             ],
             [
                 {
-                    "text": "When the lines on Ohio Street, to Pullman and to East Shore Park closed was not found."
+                    "text": "When the lines on [Ohio Street](service:ess-ohio), to [Pullman](service:ess-pullman) and to [East Shore Park](service:ess-stege) closed was not found."
                 }
             ],
             [

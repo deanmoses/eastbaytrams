@@ -101,7 +101,7 @@
         "story": [
             [
                 {
-                    "text": "This was a branch of the Sacramento Street line, and opened with it on the morning of November 15, 1911.",
+                    "text": "This was a branch of the [Sacramento Street line](service:key-sacramento), and opened with it on the morning of November 15, 1911.",
                     "basis": {
                         "claims": [
                             "oakland-tribune/1911-11-15-branch-to-albany",
@@ -137,7 +137,7 @@
                     }
                 },
                 {
-                    "text": "and ran north beside the Santa Fe Railway's track to Santa Fe Avenue, about a block short of Albany.",
+                    "text": "and ran north beside the Santa Fe Railway's track to Santa Fe Avenue, about a block short of [Albany](town:albany).",
                     "basis": {
                         "claims": [
                             "railroad-commission-volumes/1928-westbrae-line-beside-the-santa-fe",
@@ -171,7 +171,7 @@
                     }
                 },
                 {
-                    "text": "Key Route Boulevard in Albany was laid out for the line to go on north, but it never did.",
+                    "text": "[Key Route Boulevard](trace:key-route-boulevard) in Albany was laid out for the line to go on north, but it never did.",
                     "basis": {
                         "claims": [
                             "east-bay-times-2008/key-route-boulevard-laid-out-and-not-built",

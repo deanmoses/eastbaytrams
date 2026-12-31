@@ -22,7 +22,7 @@
         "story": [
             [
                 {
-                    "text": "The East Shore and Suburban Railway bought four acres beside the railroad tracks on Macdonald Avenue and built what AC Transit calls the region’s first fully equipped car barn.",
+                    "text": "The [East Shore and Suburban Railway](company:east-shore-and-suburban) bought four acres beside the railroad tracks on Macdonald Avenue and built what AC Transit calls the region’s first fully equipped car barn.",
                     "basis": {
                         "claims": ["ac-transit-2017/car-barn-on-macdonald-avenue"]
                     }
@@ -57,7 +57,7 @@
                     }
                 },
                 {
-                    "text": "What is left is the use: this is where Richmond has kept its trams and buses for more than a century.",
+                    "text": "What is left is the use: this is where [Richmond](town:richmond) has kept its trams and buses for more than a century.",
                     "basis": {
                         "claims": [
                             "ac-transit-2017/car-barn-on-macdonald-avenue",

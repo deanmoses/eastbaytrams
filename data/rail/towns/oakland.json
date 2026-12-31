@@ -41,7 +41,7 @@
             ],
             [
                 {
-                    "text": "The electric line up Grove Street, now Martin Luther King Jr. Way, to Berkeley began running on May 12, 1891.",
+                    "text": "The electric line up Grove Street, now Martin Luther King Jr. Way, to [Berkeley](town:berkeley) began running on May 12, 1891.",
                     "basis": {
                         "claims": ["localwiki/1891-05-12-grove-street-line-and-its-car-barn"]
                     }

@@ -24,7 +24,7 @@
         "story": [
             [
                 {
-                    "text": "Grand Station, Bay Station, Caroline Station, Morton Station, Chestnut Station, Versailles Station, High Street Station: each is a small cluster of shops among streets of houses, and each was a stop of the red electric trains.",
+                    "text": "Grand Station, Bay Station, Caroline Station, Morton Station, Chestnut Station, Versailles Station, High Street Station: each is a small cluster of shops among streets of houses, and each was a stop of the [red electric trains](company:southern-pacific).",
                     "basis": {
                         "claims": [
                             "alameda-museum-catalog/red-train-stations-series-of-1993",

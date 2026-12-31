@@ -25,7 +25,7 @@
         "story": [
             [
                 {
-                    "text": "From 1876 the whole island between Center Street and University Avenue was the end of the railroad’s line to Berkeley. The landowners had given the railroad a free strip along Shattuck Avenue, and 20 acres for a station and a yard.",
+                    "text": "From 1876 the whole island between Center Street and University Avenue was the end of the railroad’s line to [Berkeley](town:berkeley). The landowners had given the railroad a free strip along Shattuck Avenue, and 20 acres for a station and a yard.",
                     "basis": {
                         "claims": [
                             "berkeley-architectural-heritage/island-was-the-railroad-terminus-since-1876",
@@ -36,7 +36,7 @@
             ],
             [
                 {
-                    "text": "The Southern Pacific opened a new station here in April 1908,",
+                    "text": "The [Southern Pacific](company:southern-pacific) opened a new station here in April 1908,",
                     "basis": {
                         "claims": ["berkeley-architectural-heritage/station-of-1908-and-buildings-of-1926"]
                     }

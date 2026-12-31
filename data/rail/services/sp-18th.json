@@ -203,7 +203,7 @@
                     }
                 },
                 {
-                    "text": "They joined at 18th Street and Market Street, and the line went on by 18th Street to the Southern Pacific’s station at 16th Street and Wood Street.",
+                    "text": "They joined at 18th Street and Market Street, and the line went on by 18th Street to the [Southern Pacific](company:southern-pacific)’s station at 16th Street and Wood Street.",
                     "basis": {
                         "claims": [
                             "san-francisco-call/1912-03-12-two-tracks-from-franklin-to-market",
@@ -214,7 +214,7 @@
             ],
             [
                 {
-                    "text": "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other.",
+                    "text": "It closed under an agreement of March 1933 between the Southern Pacific and the [Key System](company:key-system) to end lines that doubled each other.",
                     "basis": {
                         "claims": [
                             "wikipedia/1933-03-agreement-to-abandon-duplicating-lines",

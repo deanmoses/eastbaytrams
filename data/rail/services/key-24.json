@@ -88,7 +88,7 @@
         "story": [
             [
                 {
-                    "text": "Route 24 crossed Berkeley from west to east: along 6th Street from University Avenue, then along Dwight Way to College Avenue.",
+                    "text": "Route 24 crossed [Berkeley](town:berkeley) from west to east: along 6th Street from University Avenue, then along Dwight Way to College Avenue.",
                     "basis": {
                         "claims": [
                             "tundria-1932/route-24",

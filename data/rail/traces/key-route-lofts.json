@@ -31,7 +31,7 @@
                     }
                 },
                 {
-                    "text": "But the Emeryville Historical Society calls this corner “one of the most important junctions” of the Key System,",
+                    "text": "But the Emeryville Historical Society calls this corner “one of the most important junctions” of the [Key System](company:key-system),",
                     "basis": {
                         "claims": ["emeryville-historical-society/junction-at-adeline-and-yerba-buena"]
                     }

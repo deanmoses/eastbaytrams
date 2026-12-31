@@ -73,7 +73,7 @@
         "story": [
             [
                 {
-                    "text": "This was the far end of the Southern Pacific’s Seventh Street line, whose trains ran through East Oakland to Dutton Avenue in San Leandro.",
+                    "text": "This was the far end of the [Southern Pacific](company:southern-pacific)’s [Seventh Street line](service:sp-seventh), whose trains ran through East Oakland to Dutton Avenue in [San Leandro](town:san-leandro).",
                     "basis": {
                         "claims": [
                             "wikipedia/seventh-street-line-from-dutton-avenue",

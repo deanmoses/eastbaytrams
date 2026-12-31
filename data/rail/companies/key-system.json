@@ -205,7 +205,7 @@
         "story": [
             [
                 {
-                    "text": "Nearly ten companies once ran trams in the East Bay. Over time they were bought up or merged, until only two were left: the Southern Pacific and the Key System.",
+                    "text": "Nearly ten companies once ran trams in the East Bay. Over time they were bought up or merged, until only two were left: the [Southern Pacific](company:southern-pacific) and the Key System.",
                     "basis": {
                         "claims": [
                             "from-horses-to-hybrid/nearly-ten-companies-gave-way-to-two",
@@ -222,7 +222,7 @@
                     }
                 },
                 {
-                    "text": "which became Oakland Traction.",
+                    "text": "which became [Oakland Traction](company:oakland-traction).",
                     "basis": {
                         "claims": ["el-cerrito-chronology/1910-oakland-traction-gains-control"],
                         "reasoning": "The chronology calls Oakland Traction Smith's company in 1910. That the tram companies he bought from the 1890s are the ones that became it is the page's reading: no claim held follows each company into it.",
@@ -262,7 +262,7 @@
                     }
                 },
                 {
-                    "text": "By 1912, more than 50,000 house lots had been made close to tram routes in Oakland.",
+                    "text": "By 1912, more than 50,000 house lots had been made close to tram routes in [Oakland](town:oakland).",
                     "basis": {
                         "claims": ["kqed-2026/50000-lots-by-1912"],
                         "reasoning": "The article gives the figure from a study of Oakland's development, and does not say outright that every lot was in Oakland."
@@ -322,25 +322,25 @@
                     }
                 },
                 {
-                    "text": "The Berkeley line became the F,",
+                    "text": "The [Berkeley line](service:key-berkeley) became the F,",
                     "basis": {
                         "claims": ["tundria-1932/route-f"]
                     }
                 },
                 {
-                    "text": "the Piedmont line the C,",
+                    "text": "the [Piedmont line](service:key-piedmont) the C,",
                     "basis": {
                         "claims": ["wikipedia/key-system-letters-for-its-transbay-routes", "tundria-1932/route-c"]
                     }
                 },
                 {
-                    "text": "the Claremont line the E,",
+                    "text": "the [Claremont line](service:key-claremont) the E,",
                     "basis": {
                         "claims": ["tundria-1932/route-e"]
                     }
                 },
                 {
-                    "text": "the Sacramento Street line the H and the 22nd Street line the B.",
+                    "text": "the [Sacramento Street line](service:key-sacramento) the H and the [22nd Street line](service:key-22nd) the B.",
                     "basis": {
                         "claims": [
                             "wikipedia/originally-the-sacramento-street-line",
@@ -351,7 +351,7 @@
                     }
                 },
                 {
-                    "text": "The line along 12th Street in Oakland became the A,",
+                    "text": "The [line along 12th Street](service:key-12th) in Oakland became the A,",
                     "basis": {
                         "claims": [
                             "east-bay-hills-project/a-line-was-the-poplar-street-line",
@@ -362,7 +362,7 @@
                     }
                 },
                 {
-                    "text": "and the shuttle at Westbrae the G.",
+                    "text": "and the [shuttle at Westbrae](service:key-westbrae) the G.",
                     "basis": {
                         "claims": ["east-bay-hills-project/westbrae-letter-g-from-1934", "tundria-1932/route-g"]
                     }
@@ -379,7 +379,7 @@
             ],
             [
                 {
-                    "text": "From January 1943 to September 1945 the Key System's Shipyard Railway carried workers between Oakland and the Kaiser shipyards in Richmond.",
+                    "text": "From January 1943 to September 1945 the Key System's Shipyard Railway carried workers between Oakland and the Kaiser shipyards in [Richmond](town:richmond).",
                     "basis": {
                         "claims": [
                             "western-railway-museum/shipyard-railway-1943-to-1945",

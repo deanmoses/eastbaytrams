@@ -218,7 +218,7 @@
         "story": [
             [
                 {
-                    "text": "This was the Key Route’s first line.",
+                    "text": "This was the [Key Route](company:key-system)’s first line.",
                     "basis": {
                         "claims": [
                             "shadows-of-our-forgotten-railways-1983/first-train-from-shattuck-and-university-1903",
@@ -228,7 +228,7 @@
                     }
                 },
                 {
-                    "text": "Its first train left Shattuck Avenue and University Avenue in Berkeley for the company’s pier in the bay, where the ferry Yerba Buena took its riders on to San Francisco.",
+                    "text": "Its first train left Shattuck Avenue and University Avenue in [Berkeley](town:berkeley) for the company’s pier in the bay, where the ferry Yerba Buena took its riders on to San Francisco.",
                     "basis": {
                         "claims": [
                             "shadows-of-our-forgotten-railways-1983/first-train-from-shattuck-and-university-1903",
@@ -271,7 +271,7 @@
             ],
             [
                 {
-                    "text": "When the Southern Pacific gave up its own trains on Shattuck Avenue in July 1941, the F took their place.",
+                    "text": "When the [Southern Pacific](company:southern-pacific) gave up its own [trains on Shattuck Avenue](service:sp-shattuck) in July 1941, the F took their place.",
                     "basis": {
                         "claims": [
                             "western-railroader-news/1941-07-25-closed-2",
@@ -293,7 +293,7 @@
                     }
                 },
                 {
-                    "text": "and from December 6, 1942 on through the Northbrae tunnel to Solano Avenue and The Alameda.",
+                    "text": "and from December 6, 1942 on through the [Northbrae tunnel](trace:northbrae-tunnel) to Solano Avenue and The Alameda.",
                     "basis": {
                         "claims": [
                             "wikipedia/northbrae-tunnel-key-system-1942",

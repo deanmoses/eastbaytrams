@@ -130,7 +130,7 @@
         "story": [
             [
                 {
-                    "text": "The line began as a shuttle on 55th Street, from the Berkeley line to Telegraph Avenue.",
+                    "text": "The line began as a shuttle on 55th Street, from the [Berkeley line](service:key-berkeley) to Telegraph Avenue.",
                     "basis": {
                         "claims": [
                             "wikipedia/1906-08-01-opened",
@@ -140,7 +140,7 @@
                     }
                 },
                 {
-                    "text": "In September 1907 it was carried on down Claremont Avenue to College Avenue, and that December to the grounds of the Claremont Hotel.",
+                    "text": "In September 1907 it was carried on down Claremont Avenue to College Avenue, and that December to the grounds of the [Claremont Hotel](trace:claremont-hotel).",
                     "basis": {
                         "claims": ["wikipedia/e-line-down-claremont-avenue-1907"]
                     }
@@ -186,7 +186,7 @@
             ],
             [
                 {
-                    "text": "Sources give the last day of the Key System’s trains as April 20, 1958.",
+                    "text": "Sources give the last day of the [Key System](company:key-system)’s trains as April 20, 1958.",
                     "basis": {
                         "claims": ["wikipedia/1958-04-20-closed", "gadsdon-flickr/last-bridge-unit-1958-04-20"]
                     }

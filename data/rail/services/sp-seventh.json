@@ -118,7 +118,7 @@
             ],
             [
                 {
-                    "text": "Oakland held a celebration in the street on the night of December 30, 1911, for what the Oakland Tribune called the epoch of electricity on 7th Street.",
+                    "text": "[Oakland](town:oakland) held a celebration in the street on the night of December 30, 1911, for what the Oakland Tribune called the epoch of electricity on 7th Street.",
                     "basis": {
                         "claims": [
                             "oakland-tribune/1911-12-30-epoch-of-electricity",
@@ -133,7 +133,7 @@
                     }
                 },
                 {
-                    "text": "In July 1912 it had them running as far as 55th Avenue, with work begun to carry the line on to San Leandro.",
+                    "text": "In July 1912 it had them running as far as 55th Avenue, with work begun to carry the line on to [San Leandro](town:san-leandro).",
                     "basis": {
                         "claims": ["oakland-tribune/1912-07-27-trains-to-fifty-fifth-avenue"]
                     }
@@ -170,7 +170,7 @@
             ],
             [
                 {
-                    "text": "When the line closed, the Key System’s A trains were sent out East 14th Street in its place, and from April 4, 1941 they ran over its former track from Melrose to Havenscourt.",
+                    "text": "When the line closed, the [Key System](company:key-system)’s [A trains](service:key-12th) were sent out East 14th Street in its place, and from April 4, 1941 they ran over its former track from Melrose to Havenscourt.",
                     "basis": {
                         "claims": [
                             "western-railroader-news/1941-04-04-to-havenscourt",
@@ -181,7 +181,7 @@
                     }
                 },
                 {
-                    "text": "From September 26, 1943 the Key System’s trams of routes 1 and 3 used 7th Street from Broadway to Pine Street, to reach the Moore shipyard.",
+                    "text": "From September 26, 1943 the Key System’s trams of routes [1](service:key-1) and [3](service:key-3) used 7th Street from Broadway to Pine Street, to reach the Moore shipyard.",
                     "basis": {
                         "claims": [
                             "western-railroader-news/1943-09-26-lines-1-and-3-to-the-shipyard",

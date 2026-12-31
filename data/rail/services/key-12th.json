@@ -216,7 +216,7 @@
         "story": [
             [
                 {
-                    "text": "By August 1909 a single car ran along 12th Street from Broadway to Poplar Street, where its riders changed to the Key Route's trains.",
+                    "text": "By August 1909 a single car ran along 12th Street from Broadway to Poplar Street, where its riders changed to the [Key Route](company:key-system)'s trains.",
                     "basis": {
                         "claims": ["oakland-tribune/1909-08-05-single-car-to-poplar-street"]
                     }
@@ -228,7 +228,7 @@
                     }
                 },
                 {
-                    "text": "They left the pier joined to the 22nd Street train, and parted from it at 32nd Street.",
+                    "text": "They left the pier joined to the [22nd Street train](service:key-22nd), and parted from it at 32nd Street.",
                     "basis": {
                         "claims": ["oakland-tribune/1911-06-12-poplar-street-route"]
                     }
@@ -290,7 +290,7 @@
             ],
             [
                 {
-                    "text": "When the Southern Pacific gave up its trains to East Oakland, the A took their place. From March 22, 1941 it ran out East 14th Street, now International Boulevard, to 105th Avenue, and from April 4 it turned off in Melrose onto the Southern Pacific's track to Havenscourt.",
+                    "text": "When the [Southern Pacific](company:southern-pacific) gave up its trains to East Oakland, the A took their place. From March 22, 1941 it ran out East 14th Street, now International Boulevard, to 105th Avenue, and from April 4 it turned off in Melrose onto the Southern Pacific's track to Havenscourt.",
                     "basis": {
                         "claims": [
                             "western-railroader-news/1941-04-04-to-havenscourt",
@@ -338,7 +338,7 @@
                 }
             },
             {
-                "text": "One list has the line on 11th Street in downtown Oakland; every other source read has it on 12th Street.",
+                "text": "One list has the line on 11th Street in downtown [Oakland](town:oakland); every other source read has it on 12th Street.",
                 "basis": {
                     "claims": [
                         "east-bay-hills-project/a-line-by-poplar-and-12th-streets",
