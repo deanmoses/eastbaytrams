@@ -22,6 +22,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         spotsOfLettering,
         waterPath,
     } from './drawing.ts';
+    import Ground from './Ground.svelte';
+    import { cssColor, groundLayers } from './ground.ts';
     import type {
         Base,
         Frame,
@@ -236,6 +238,15 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
             network.ferries,
         );
     });
+    // The ground under everything else. The water is drawn with or without today's streets.
+    const floor = $derived(
+        groundLayers(
+            { built: ground?.built, green: ground?.areas, water: sea, piers, streets: ground?.streets },
+            'page',
+            cssColor,
+            weight,
+        ),
+    );
 </script>
 
 {#snippet lettering(label: ReturnType<typeof placed>)}
@@ -278,16 +289,10 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     <clipPath id="{id}-frame"><rect width={view.width} height={view.height} /></clipPath>
     <g clip-path="url(#{id}-frame)">
         <rect class="paper" width={view.width} height={view.height} />
-        <!-- The areas lie under the water: a shoreline park's outline takes in the water it looks on. -->
-        <!-- Built ground lies under the green, which is not see-through: a campus's land in the hills is green. -->
-        {#if ground}<path class="built" d={ground.built} /><path class="area" d={ground.areas} />{/if}
-        <!-- The thin edge in the same color closes the hairline seams between neighboring bodies of water. -->
-        <path class="water" fill-rule="evenodd" d={sea} />
-        <!-- A pier lies over the water it stood in, and over the land that has since been filled round it. -->
-        {#if piers}<path class="pier" d={piers} />{/if}
+        <!-- Built ground, green, water, piers and streets, in the order and strengths of ground.ts. -->
+        <Ground layers={floor} />
 
         {#if ground}
-            {#each ground.streets as street (street.class)}<path class={['street', street.class]} d={street.d} />{/each}
             <path class="span green" d={ground.greens} />
             <path class="span" d={ground.spans} />
             <!-- eslint-disable-next-line svelte/require-each-key -- a dot has nothing that names it -->
@@ -414,18 +419,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         --map-train: var(--color-landscape-bay-blue);
         --map-on-water: var(--cream);
         --map-band: var(--gold);
-        --map-freeway: var(--khaki);
         --map-park: var(--color-landscape-meadow-green);
     }
 
     .paper {
         fill: var(--map-paper);
-    }
-
-    .water {
-        fill: var(--map-water);
-        stroke: var(--map-water);
-        stroke-width: 1.5;
     }
 
     /* A dash of no length with a round end is a dot. */
@@ -440,13 +438,6 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     .ferry.rim {
         stroke: var(--map-water);
         stroke-width: 7;
-    }
-
-    .pier {
-        fill: color-mix(in srgb, var(--map-freeway) 45%, var(--map-paper));
-        stroke: var(--map-freeway);
-        stroke-width: 1.5;
-        stroke-linejoin: round;
     }
 
     .casing,
@@ -601,39 +592,12 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         fill-opacity: 0.2;
     }
 
-    /* Today's East Bay, in the colors of the checking page, /dev/base-map: brick is left for the tram lines. */
-    .area {
-        fill: color-mix(in srgb, var(--map-park) 35%, var(--map-paper));
-    }
-
-    .built {
-        fill: color-mix(in srgb, var(--map-freeway) 28%, var(--map-paper));
-    }
-
-    .street,
+    /* Today's landmarks, over the ground, which Ground.svelte draws from ground.ts. */
     .span {
         fill: none;
         stroke: var(--map-ink);
         stroke-linejoin: round;
         stroke-linecap: round;
-    }
-
-    .street.minor {
-        stroke-width: 0.8;
-        stroke-opacity: 0.3;
-    }
-
-    .street.freeway {
-        stroke: var(--map-freeway);
-        stroke-width: 5;
-    }
-
-    .street.major {
-        stroke-width: 1.8;
-        stroke-opacity: 0.6;
-    }
-
-    .span {
         stroke-width: 3;
     }
 
@@ -705,8 +669,9 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     }
 
     /*
-     * A map with a weight draws its lines and today's streets that many times their usual width: ZoomMap.svelte
-     * sets one for each scale. These rules repeat the widths above as sums, and apply to no other map.
+     * A map with a weight draws its lines that many times their usual width: ZoomMap.svelte sets one for each
+     * scale. These rules repeat the widths above as sums, and apply to no other map. Ground.svelte is handed the
+     * weight for the streets.
      */
     .weighted .casing,
     .weighted .line {
@@ -736,17 +701,5 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
     .weighted .end {
         stroke-width: calc(3px * min(var(--weight, 1), 1));
-    }
-
-    .weighted .street.minor {
-        stroke-width: calc(0.8px * var(--weight, 1));
-    }
-
-    .weighted .street.freeway {
-        stroke-width: calc(5px * var(--weight, 1));
-    }
-
-    .weighted .street.major {
-        stroke-width: calc(1.8px * var(--weight, 1));
     }
 </style>

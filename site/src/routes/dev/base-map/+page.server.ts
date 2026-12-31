@@ -1,10 +1,12 @@
 // Today's streets and landmarks, read at build time from maps/base/data/, which builds and commits them, and drawn
-// here as path data, so that the page holds two drawings and not the 5,000 lines of the streets file.
+// here as path data, so that the page holds two drawings and not the 5,000 lines of the streets file. The ground is
+// drawn as the site's maps draw theirs, from #lib/map/ground.ts. The landmarks' lines, dots and names are this page's own.
 import spec from '#base/base.json';
 import landmarks from '#base/data/landmarks.json';
 import streets from '#base/data/streets.json';
 import water from '#maps/data/water.json';
-import { projection, waterPath, type View } from '#lib/map/drawing.ts';
+import { baseDrawing, baseIn, projection, waterPath, type View } from '#lib/map/drawing.ts';
+import { cssColor, groundLayers } from '#lib/map/ground.ts';
 import type { Frame, Pixel, Point, Street } from '#lib/map/types.ts';
 import type { PageServerLoad } from './$types';
 
@@ -93,14 +95,8 @@ function streetNames(shown: Street[], view: View): Letters[] {
 function drawing(title: string, frame: Frame, names: boolean) {
     const view = projection(frame, WIDTH);
     const shown = streets.filter((street) => touches(street.points, frame));
-    const of = (kind: Street['class']): string =>
-        shown
-            .filter((street) => street.class === kind)
-            .map((street) => path(street.points, view))
-            .join('');
+    const ground = baseDrawing(baseIn({ streets: shown, landmarks }, frame), view);
 
-    let areas = '';
-    let built = '';
     const spans: string[] = [];
     const dots: Pixel[] = [];
     const letters: Letters[] = names ? streetNames(shown, view) : [];
@@ -108,17 +104,13 @@ function drawing(title: string, frame: Frame, names: boolean) {
         switch (place.kind) {
             case 'area': {
                 if (!touches(place.ring, frame)) break;
-                if (place.as === 'built') built += `${path(place.ring, view)}Z`;
-                else areas += `${path(place.ring, view)}Z`;
                 const lines = place.lines ?? [place.name];
                 const down = HALF_CAPITAL - (LEAD / 2) * (lines.length - 1);
                 letters.push(...named(place.label ?? centre(place.ring), lines, down, 'middle', view));
                 break;
             }
             case 'green': {
-                if (touches(place.ring, frame)) {
-                    areas += [place.ring, ...(place.holes ?? [])].map((ring) => `${path(ring, view)}Z`).join('');
-                }
+                // Open land has no name, and the ground draws its shape.
                 break;
             }
             case 'line': {
@@ -154,12 +146,11 @@ function drawing(title: string, frame: Frame, names: boolean) {
         title,
         width: view.width,
         height: view.height,
-        water: waterPath(water, view),
-        areas,
-        built,
-        minor: of('minor'),
-        freeway: of('freeway'),
-        major: of('major'),
+        ground: groundLayers(
+            { built: ground.built, green: ground.areas, water: waterPath(water, view), streets: ground.streets },
+            'check',
+            cssColor,
+        ),
         spans,
         dots,
         letters,

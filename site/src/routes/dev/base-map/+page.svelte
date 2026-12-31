@@ -5,6 +5,7 @@ streets are classed as freeway, major or minor, and where each landmark is. The 
 under the historic lines. A development page: the build leaves it out.
 -->
 <script lang="ts">
+    import Ground from '#lib/map/Ground.svelte';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -35,14 +36,7 @@ under the historic lines. A development page: the build leaves it out.
             aria-label="Today's streets and landmarks: {drawing.title}"
         >
             <rect class="paper" width={drawing.width} height={drawing.height} />
-            <!-- The areas lie under the water: a shoreline park's outline takes in the water it looks on. -->
-            <path class="built" d={drawing.built} />
-            <path class="area" d={drawing.areas} />
-            <!-- The Census cuts the bay along the county lines. An edge of the water's own color hides the seams. -->
-            <path class="water" fill-rule="evenodd" d={drawing.water} />
-            <path class="street minor" d={drawing.minor} />
-            <path class="street freeway" d={drawing.freeway} />
-            <path class="street major" d={drawing.major} />
+            <Ground layers={drawing.ground} />
             {#each drawing.spans as span (span)}<path class="span" d={span} />{/each}
             {#each drawing.dots as [x, y] (`${x} ${y}`)}<circle class="dot" cx={x} cy={y} r="4" />{/each}
             <!-- eslint-disable-next-line svelte/require-each-key -- two streets may share a name, and none moves -->
@@ -78,43 +72,9 @@ under the historic lines. A development page: the build leaves it out.
         fill: var(--paper);
     }
 
-    .water {
-        fill: var(--teal);
-        stroke: var(--teal);
-        stroke-width: 1.5;
-    }
-
-    .area {
-        fill: color-mix(in srgb, var(--color-landscape-meadow-green) 35%, var(--paper));
-    }
-
-    .built {
-        fill: color-mix(in srgb, var(--khaki) 28%, var(--paper));
-    }
-
-    /* Brick is left for the tram lines, so the streets are the ink thinned out and the freeways khaki. */
-    .street,
     .span {
         fill: none;
         stroke: var(--green);
-    }
-
-    .street.minor {
-        stroke-width: 0.5;
-        stroke-opacity: 0.3;
-    }
-
-    .street.freeway {
-        stroke: var(--khaki);
-        stroke-width: 4;
-    }
-
-    .street.major {
-        stroke-width: 1.3;
-        stroke-opacity: 0.6;
-    }
-
-    .span {
         stroke-width: 3;
     }
 

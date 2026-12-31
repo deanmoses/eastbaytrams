@@ -7,21 +7,36 @@ import type { Font } from 'opentype.js';
 import sharp from 'sharp';
 import type { OverlayOptions } from 'sharp';
 import { baseDrawing, drawing, projection, waterPath } from '../map/drawing.ts';
+import { groundLayers, groundSvg, hexColor } from '../map/ground.ts';
 import type { Base, Frame, Network, Point, Selection, Water } from '../map/types.ts';
 
 /** The size link previews expect, in px. */
 const CARD = { width: 1200, height: 630 };
 
-/** The colors a card is drawn in, each a hex value from style/colors.tokens.json. */
-export interface Palette {
-    paper: string;
-    green: string;
-    khaki: string;
-    brick: string;
-    gold: string;
-    teal: string;
-    blue: string;
-    meadow: string;
+/** The colors a card is drawn in, each by its token in style/colors.tokens.json. The map's ground names its own. */
+const TOKENS = {
+    paper: 'lettering-paper',
+    green: 'lettering-letter-green',
+    khaki: 'lettering-outline-khaki',
+    brick: 'lettering-brick-square',
+    gold: 'lettering-border-gold',
+    blue: 'landscape-bay-blue',
+    meadow: 'landscape-meadow-green',
+} as const;
+
+type Palette = Record<keyof typeof TOKENS, string>;
+
+/** The card's colors as hex values. */
+function paletteOf(hex: Kit['hex']): Palette {
+    return {
+        paper: hex(TOKENS.paper),
+        green: hex(TOKENS.green),
+        khaki: hex(TOKENS.khaki),
+        brick: hex(TOKENS.brick),
+        gold: hex(TOKENS.gold),
+        blue: hex(TOKENS.blue),
+        meadow: hex(TOKENS.meadow),
+    };
 }
 
 /** A page's map on its card. */
@@ -40,7 +55,8 @@ export type CardPicture =
 /** What every card is drawn with. */
 export interface Kit {
     font: Font;
-    colors: Palette;
+    /** A color's hex value, by the name of its token's CSS variable without `--color-`. */
+    hex: (token: string) => string;
     /** The tram's side drawing, as SVG. */
     tram: string;
     network: Network;
@@ -111,22 +127,9 @@ export function framed([west, south, east, north]: Frame, width: number, height:
     return [lon - across / squash / 2, lat - up / 2, lon + across / squash / 2, lat + up / 2];
 }
 
-/** A share of one hex color mixed into another, as CSS's color-mix does in sRGB: the picture's renderer has none. */
-function mixed(color: string, into: string, share: number): string {
-    const parts = (hex: string): number[] => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
-    const [from, to] = [parts(color), parts(into)];
-    return `#${from
-        .map((part, at) =>
-            Math.round(part * share + (to[at] ?? 0) * (1 - share))
-                .toString(16)
-                .padStart(2, '0'),
-        )
-        .join('')}`;
-}
-
 /** The map of a card as SVG, to fill a box of this size. */
 function mapOf(kit: Kit, { frame, lit, marks }: CardMap, width: number, height: number): string {
-    const { colors } = kit;
+    const colors = paletteOf(kit.hex);
     const shown = framed(frame, width, height);
     const view = projection(shown, width);
     const drawn = drawing(kit.network, view, undefined, lit);
@@ -135,20 +138,14 @@ function mapOf(kit: Kit, { frame, lit, marks }: CardMap, width: number, height: 
     const dash = (kind: string): string => (kind === 'key' ? ' stroke-dasharray="11 6" stroke-linecap="butt"' : '');
     const faint = drawn.lines.filter((line) => !line.lit);
     const bright = drawn.lines.filter((line) => line.lit);
-    const streets = ground.streets
-        .filter((street) => street.class !== 'minor')
-        .map(
-            (street) =>
-                `<path d="${street.d}" fill="none" stroke="${street.class === 'freeway' ? colors.khaki : colors.green}" stroke-width="${street.class === 'freeway' ? '5' : '1.6'}" stroke-opacity="${street.class === 'freeway' ? '1' : '0.4'}"/>`,
-        );
+    const under = groundLayers(
+        { built: ground.built, green: ground.areas, water: waterPath(kit.water, view), streets: ground.streets },
+        'card',
+        hexColor(kit.hex),
+    );
     return [
         `<rect width="${String(width)}" height="${String(height)}" fill="${colors.paper}"/>`,
-        // The ground as NetworkMap.svelte draws it, in its order and its strengths: built ground, the green over it,
-        // and the water over both, since a shoreline park's outline takes in the water it looks on.
-        `<path d="${ground.built}" fill="${mixed(colors.khaki, colors.paper, 0.28)}"/>`,
-        `<path d="${ground.areas}" fill="${mixed(colors.meadow, colors.paper, 0.35)}"/>`,
-        `<path d="${waterPath(kit.water, view)}" fill-rule="evenodd" fill="${colors.teal}" stroke="${colors.teal}" stroke-width="1.5"/>`,
-        ...streets,
+        groundSvg(under),
         `<g fill="none" stroke-linejoin="round" stroke-linecap="round">`,
         `<path d="${drawn.lines.map((line) => line.d).join('')}" stroke="${colors.paper}" stroke-width="${bright.length > 0 && faint.length > 0 ? '7' : '9'}"/>`,
         ...faint.map(
@@ -197,12 +194,14 @@ function titleOf(
             }),
         )
         .join('');
-    return `<path d="${d}" fill="${kit.colors.green}" stroke="${kit.colors.khaki}" stroke-width="${String(Math.max(3, size * OUTLINE * 2))}" stroke-linejoin="round" paint-order="stroke"/>`;
+    const colors = paletteOf(kit.hex);
+    return `<path d="${d}" fill="${colors.green}" stroke="${colors.khaki}" stroke-width="${String(Math.max(3, size * OUTLINE * 2))}" stroke-linejoin="round" paint-order="stroke"/>`;
 }
 
 /** The card as a JPEG. */
 export async function cardOf(kit: Kit, title: string, picture: CardPicture): Promise<Buffer> {
-    const { colors, font } = kit;
+    const { font } = kit;
+    const colors = paletteOf(kit.hex);
     const { width, height } = CARD;
     const inner = { left: BAND, top: BAND, width: width - 2 * BAND, height: height - 2 * BAND };
     const head = (x: number, anchor: 'start' | 'middle'): string =>

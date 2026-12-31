@@ -21,6 +21,7 @@ paths:
 
 - **Never edit `maps/network/` from the site's code.** The site reads it through the `#maps` alias.
 - **Change lettering and line weights in `sheetOf()`** of `site/src/lib/map/zoom.ts`. It sets both the built drawing and the live map that takes its place, which should be hard to tell apart on a wide screen: look at a page before and after its map goes live.
+- **Change the ground in `site/src/lib/map/ground.ts`:** the order of built ground, green, water, piers and streets, and each one's color and strength. The site's maps, the share pictures and `/dev/base-map` all draw from it, so never set a ground color or a street's weight in one of them.
 - **To add a landmark, or change when one shows,** change `maps/base/base.json` and rebuild there. `zoom.ts` has no rule of its own for landmarks.
 - **After an upgrade of Svelte, open a built page with a map and click a line.** In the browser `StillPickMap.svelte` counts on Svelte to keep the markup the build wrote, which it does only while the component gives some other string and not an empty one. If the map goes blank, this is why.
 - **Nothing tests the SVG.** Look at `/dev/maps` after a change, and at the town pages and the indexes after moving a town's name, whose place was set by eye.

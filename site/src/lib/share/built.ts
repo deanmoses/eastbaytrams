@@ -20,7 +20,7 @@ import { pages as towns } from '#lib/towns/built.ts';
 import { pages as traces } from '#lib/traces/built.ts';
 import colorsCss from '../../built/colors.css?raw';
 import { cardOf, drawable } from './card.ts';
-import type { CardMap, Kit, Palette } from './card.ts';
+import type { CardMap, Kit } from './card.ts';
 
 /** A page's share picture: whose it is, what it says and what it shows. */
 export interface Share {
@@ -124,24 +124,13 @@ function color(name: string): string {
     return found;
 }
 
-const colors: Palette = {
-    paper: color('lettering-paper'),
-    green: color('lettering-letter-green'),
-    khaki: color('lettering-outline-khaki'),
-    brick: color('lettering-brick-square'),
-    gold: color('lettering-border-gold'),
-    teal: color('livery-bay-teal'),
-    blue: color('landscape-bay-blue'),
-    meadow: color('landscape-meadow-green'),
-};
-
 let made: Kit | undefined;
 
 /** What every card is drawn with, read once. The build runs in site/, so the paths start there. */
 function kit(): Kit {
     made ??= {
         font: opentype.parse(readFileSync(path.resolve('../fonts/northbrae/fonts/Northbrae-Bold.otf'))),
-        colors,
+        hex: color,
         tram: readFileSync(path.resolve('../models/tram_car/drawings/tram-bowtie.svg'), 'utf8'),
         network,
         water,
