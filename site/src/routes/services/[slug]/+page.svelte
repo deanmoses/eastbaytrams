@@ -18,7 +18,7 @@ section with no data is left off.
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
     import { described, listed } from '#lib/head.ts';
-    import { inMiles, inWords, routeNamed, wasCalled } from '#lib/words.ts';
+    import { capital, counted, inMiles, routeNamed, wasCalled } from '#lib/words.ts';
     import { busesInWords } from '#lib/services/buses.ts';
     import type { StreetRidden } from '#lib/services/types.ts';
     import type { PageProps } from './$types';
@@ -66,6 +66,28 @@ section with no data is left off.
     });
     /** The page's name as the subject of its opening sentence: one with a comma in it closes with another. */
     const opening = $derived(service.heading.includes(',') ? `${service.heading},` : service.heading);
+    /**
+     * How the opening begins: how long it ran, and that it carried passengers. A train line's name does not say it was
+     * one, so its trains are the subject: "the trains of the Key Route's Berkeley line".
+     */
+    const era = $derived.by(() => {
+        const [from, to] = service.span.map((fact) => fact.date.slice(0, 4));
+        const who = train ? `the trains of ${lower(opening)}` : lower(opening);
+        if (from === undefined) return `${train ? capital(who) : opening} carried passengers`;
+        if (to !== undefined)
+            return `For ${Number(to) - Number(from)} years, from ${from} to ${to}, ${who} carried passengers`;
+        return `${service.span[0]?.label.includes('losed') === true ? 'Until' : 'From'} ${from}, ${who} carried passengers`;
+    });
+    /** Its longest streets, in a sentence: all of them where there are three or fewer. */
+    const along = $derived.by(() => {
+        const streets = service.streets.toSorted((x, y) => y.metres - x.metres).map((street) => street.name);
+        if (streets.length === 0) return '';
+        const more = streets.length - 3;
+        const told = more > 0 ? [...streets.slice(0, 3), counted(more, 'other street')] : streets;
+        return `${train ? 'They' : 'Its trams'} ran along ${list.format(told)}.`;
+    });
+    /** A heading inside a sentence: "the Shattuck Avenue line", and "Route 4" as it is. */
+    const lower = (words: string): string => words.replace(/^The /v, 'the ');
     /** Where it ran from and to. A service can branch or be drawn in part, so it may have one end or three. */
     const between = $derived.by(() => {
         if (service.ends.length === 2) return ` between ${list.format(service.ends)}`;
@@ -85,11 +107,28 @@ section with no data is left off.
         return service.towns.length > 2 ? ', and ' : ' and ';
     }
 
-    const names = $derived(
-        list.format(
-            service.otherNames.map(({ name, from }) => (from === undefined ? name : `${name} (from ${inWords(from)})`)),
-        ),
-    );
+    /**
+     * Its other names, in sentences. A letter came later, with the transbay services, and is told as a line: "It was
+     * later known as the F line." Any other name is one it had alongside its own.
+     */
+    const names = $derived.by(() => {
+        const worded = (found: typeof service.otherNames, end: string): string =>
+            list.format(found.map(({ name }) => `the ${name}${end}`));
+        const letters = service.otherNames.filter((other) => /^[A-Z]$/v.test(other.name));
+        const others = service.otherNames.filter((other) => !letters.includes(other));
+        // Where the line had one letter and a bus with that letter runs along it today, the letter lives on. The
+        // bus is read from today's timetables, so the words go when the bus does.
+        const [letter] = letters;
+        const bus = letters.length === 1 ? service.buses.find((each) => each.route === letter?.name) : undefined;
+        const carried =
+            bus === undefined ? '' : `, the letter today\u{2019}s ${bus.operator} ${bus.route} bus still carries`;
+        return [
+            others.length > 0 ? `Also known as ${worded(others, '')}.` : '',
+            letters.length > 0 ? `It was later known as ${worded(letters, ' line')}${carried}.` : '',
+        ]
+            .filter((sentence) => sentence !== '')
+            .join(' ');
+    });
 
     /** The page of each numbered tram this one met, by its number. */
     const pageOf = $derived(
@@ -119,6 +158,25 @@ section with no data is left off.
     const busWords = $derived(busesInWords(service.buses, service.streets));
 </script>
 
+{#snippet townLinks()}
+    {#each service.towns as town, at (town)}
+        {#if data.towns[town] === undefined}{town}{:else}<a href={resolve('/towns/[slug]', { slug: data.towns[town] })}>
+                {town}
+            </a>{/if}{after(at)}
+    {/each}
+{/snippet}
+
+<!-- The companies that ran it, in order: "Oakland Traction and then the Key System". -->
+{#snippet firms()}
+    {#each data.ranBy as ran, at (ran.company)}
+        {at > 0 ? ' and then ' : ''}{#if ran.slug === undefined}{ran.name}{:else}<a
+                href={resolve('/companies/[slug]', { slug: ran.slug })}
+            >
+                {ran.name}
+            </a>{/if}
+    {/each}
+{/snippet}
+
 <PageHead
     kind="article"
     title={service.heading}
@@ -140,23 +198,20 @@ section with no data is left off.
         ]}
     >
         <p class="lead">
-            {#if service.stub}Rails lay here{:else}{opening} was a {train ? 'train' : 'tram'}
-                {thing} that ran{/if}{length}{between}{service.towns.length > 0 ? ' through' : '.'}
-            {#each service.towns as town, at (town)}
-                {#if data.towns[town] === undefined}{town}{:else}<a
-                        href={resolve('/towns/[slug]', { slug: data.towns[town] })}
-                    >
-                        {town}
-                    </a>{/if}{after(at)}
-            {/each}
-            {service.stub ? 'The rails were owned by' : 'It was run by'}
-            {#each data.ranBy as ran, at (ran.company)}
-                {at > 0 ? ' and ' : ''}
-                {#if ran.slug === undefined}{ran.name}{:else}<a href={resolve('/companies/[slug]', { slug: ran.slug })}>
-                        {ran.name}
-                    </a>{/if}{ran.when === undefined ? '' : ` ${ran.when}`}{at === data.ranBy.length - 1 ? '.' : ''}
-            {/each}
-            {#if service.otherNames.length > 0}Also known as {names}.{/if}
+            {#if service.stub}
+                Rails lay here{length}{between}{service.towns.length > 0 ? ' through' : '.'}
+                {@render townLinks()}
+                The rails were owned by
+                {@render firms()}.
+            {:else}
+                {era}{service.towns.length > 0 ? ' through' : '.'}
+                {@render townLinks()}
+                {#if along !== ''}{along}{/if}
+                {train ? 'The line' : 'It'} was run by
+                {@render firms()}, as part of
+                <a href={resolve('/history')}>the East Bay&rsquo;s {train ? 'rail' : 'tram'} network</a>.
+            {/if}
+            {names}
         </p>
     </PageTitle>
 
@@ -175,16 +230,9 @@ section with no data is left off.
 
     <Photographs photos={data.photos} />
 
-    {#if service.history.length > 0}
-        <section>
-            <h2>The story</h2>
-            {#each service.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
-        </section>
-    {/if}
-
     {#if service.events.length > 0}
         <section>
-            <h2>Opened and closed</h2>
+            <h2>Key dates</h2>
             <table>
                 <thead>
                     <tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Where</th></tr>
@@ -208,6 +256,13 @@ section with no data is left off.
         </section>
     {/if}
 
+    {#if service.history.length > 0}
+        <section>
+            <h2>The story</h2>
+            {#each service.history as paragraph, at (at)}<p><Passages passages={paragraph} /></p>{/each}
+        </section>
+    {/if}
+
     {#if service.streets.length > 0}
         <section>
             <h2>Along the line</h2>
@@ -228,7 +283,7 @@ section with no data is left off.
                         {#if anyShared}
                             <th scope="col">{train ? 'Tram routes on the street' : 'Shared with'}</th>
                         {/if}
-                        <th scope="col">Known from</th>
+                        <th scope="col">Sources</th>
                     </tr>
                 </thead>
                 <tbody>

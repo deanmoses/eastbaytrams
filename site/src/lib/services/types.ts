@@ -184,7 +184,7 @@ export interface ServicePage {
     /** The part of the world a map of it shows, and nothing where no part of it is drawn. */
     frame: Frame | undefined;
     /**
-     * Every note the page cites, in the order it first cites them: its story, its days, its streets, what is not
+     * Every note the page cites, in the order it first cites them: its days, its story, its streets, what is not
      * certain, and last what its opening sentence says, which carries no numbers.
      */
     notes: Note[];

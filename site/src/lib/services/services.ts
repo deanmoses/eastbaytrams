@@ -361,10 +361,9 @@ export function servicePages(
         const towns = townsOf(held, rode);
         const record = records.services.find((service) => service.id === id);
         const runs = (record?.routings ?? []).flatMap((routing) => routing.runs);
-        // The notes are numbered in the order the page cites them: its story, its days, its streets, then what is
+        // The notes are numbered in the order the page cites them: its days, its story, its streets, then what is
         // not certain.
         const book = noteBook(claimOf, sources, `data/rail/services/${id}.json`);
-        const history = proseOf(book, content.history);
         const mixed = held.opened.some((entry) => entry.as !== undefined && entry.as !== 'electric');
         const dated = [
             ...held.opened.map((entry) => ({ what: 'opened' as const, entry })),
@@ -384,6 +383,7 @@ export function servicePages(
                 when: inWords(entry.date, entry.when),
                 marks: book.cite(entry.claims, entry.against),
             }));
+        const history = proseOf(book, content.history);
         const streets = streetsOf(held, rode, numberOf, names, towns, book);
         const caveat = content.caveat === undefined ? undefined : paragraphOf(book, content.caveat);
         // The opening sentence carries no numbers, so what it says is listed after the rest, by name.

@@ -429,8 +429,8 @@ test('the buses on a service\u{2019}s streets are told in a sentence, each on th
 test('a page numbers its notes in the order it cites them, and what its opening sentence says is listed last', () => {
     for (const candidate of pages) {
         const marks = [
-            ...candidate.history.flat().flatMap((passage) => passage.marks),
             ...candidate.events.flatMap((event) => event.marks),
+            ...candidate.history.flat().flatMap((passage) => passage.marks),
             ...candidate.streets.flatMap((street) => street.marks),
             ...(candidate.caveat ?? []).flatMap((passage) => passage.marks),
         ];
