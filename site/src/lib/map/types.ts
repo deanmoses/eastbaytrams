@@ -124,7 +124,8 @@ interface Lettering {
     /**
      * Left out where it would lie on lettering that does not give way, or that gives way and comes before it in
      * the list. One not set along a street also keeps off the lines at full strength, and of several that read the
-     * same the first with a clear place is set: a town's name, given more than one place.
+     * same the first with a clear place is set: a town's name, given more than one place. None is set where
+     * lettering that does not give way reads the same.
      */
     yields?: boolean;
     /** Where the lettering leads when clicked, such as a town's page. */

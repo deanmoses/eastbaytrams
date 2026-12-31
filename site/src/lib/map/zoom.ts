@@ -379,7 +379,8 @@ export function lettering(
     for (const town of given) {
         const wide = town.text.length * town.size * (LETTER_WIDE + (town.spacing ?? 0));
         const [x, y] = town.at === undefined ? town.px : view.xy(town.at);
-        const middle: Pixel = [town.anchor === 'end' ? x - wide / 2 : x, y - town.size * 0.35];
+        const along = { start: wide / 2, middle: 0, end: -wide / 2 }[town.anchor ?? 'middle'];
+        const middle: Pixel = [x + along, y - town.size * 0.35];
         taken.add(discsOf(middle, 0, wide, town.size));
     }
     /** A name set at a distance along a line, if it fits there and is clear. */

@@ -206,7 +206,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     const litSpots = $derived(drawn.lit.flatMap((line) => spotsAlong(line)));
     // Lettering that yields is left out where it would lie on lettering already set: all that does not yield, and
     // what yields and comes before it. A name that is not set along a street yields to a line at full strength too,
-    // and where it is given more than one place it takes the first that is clear.
+    // and where it is given more than one place it takes the first that is clear. It is left out too where the page
+    // has set the same name itself, as the map of the whole network sets San Pablo's.
     const lettered = $derived.by(() => {
         const all = labels.map((label) => placed(label));
         const kept = all.filter((label) => label.yields !== true);
@@ -216,7 +217,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
         for (const label of all) {
             if (label.yields !== true) continue;
             if (label.beside === undefined) {
-                if (kept.some((other) => other.yields === true && other.text === label.text)) continue;
+                if (kept.some((other) => other.under !== true && other.text === label.text)) continue;
                 if (within(label.spots, litSpots, 8)) continue;
             }
             if (within(label.spots, taken, 12)) continue;

@@ -2,7 +2,7 @@
 // as on the front page's candidate map. Every town of data/rail/towns/ with a page has its name here. Each has places
 // for a close map, among its own lines. A city has one more for a map of the whole network, where the lines are too
 // thick to set a name among and it goes out to the side: a place that is no city is left off that map, which has
-// no room for it.
+// no room for it. A close map falls back on that place when none among the lines is clear.
 import type { Frame, Label, Point } from '#lib/map/types.ts';
 
 interface Town {
@@ -11,10 +11,14 @@ interface Town {
     near: Point[];
     /** Its place on a map of the whole network. A town with none is not named on one. */
     far?: Point;
-    /** On a map of the whole network: set on the bay, in the lettering's color for water. */
+    /** At its place on a map of the whole network: set on the bay, in the lettering's color for water. */
     onWater?: boolean;
-    /** On such a map: set to end at its place, not about it. */
+    /**
+     * At that place: set to end there, or to start there, not about it. A name is a size on the screen, so it covers
+     * more ground on a phone's map: one beside the lines keeps to its side of them at any width only by this.
+     */
     ends?: boolean;
+    starts?: boolean;
 }
 
 const TOWNS: Town[] = [
@@ -56,7 +60,9 @@ const TOWNS: Town[] = [
             [-122.25, 37.851],
             [-122.27, 37.86],
         ],
-        far: [-122.206, 37.869],
+        // Level with the campus and just east of the lines that end at it.
+        far: [-122.244, 37.87],
+        starts: true,
     },
     {
         name: 'Emeryville',
@@ -128,10 +134,14 @@ export const narrow = (width: number): boolean => width < NARROW;
 /** How much smaller level lettering is on a narrow map. */
 export const NARROWER = SIZE_NARROW / SIZE;
 
-/** Where a town's name may go: its one place on a map of the whole network, where it has one, or its places close in. */
-const placesOf = (town: Town, wide: boolean): Point[] => {
-    if (!wide) return town.near;
-    return town.far === undefined ? [] : [town.far];
+/**
+ * Where a town's name may go, the best first. On a map of the whole network that is its one place there, where it
+ * has one. Closer in it is its places among its lines, and after them its place on the whole network: on a map that
+ * is close but still shows many towns the lines are too thick for a name among them, and it goes out to the side.
+ */
+const placesOf = (town: Town, wide: boolean): { at: Point; far: boolean }[] => {
+    const far = town.far === undefined ? [] : [{ at: town.far, far: true }];
+    return wide ? far : [...town.near.map((at) => ({ at, far: false })), ...far];
 };
 
 export function townNames([west, south, east, north]: Frame, width = 1200): Label[] {
@@ -143,14 +153,16 @@ export function townNames([west, south, east, north]: Frame, width = 1200): Labe
     const lat = (north - south) * 0.04;
     const half = (name: string): number => ((name.length * size * (0.62 + SPACING)) / (2 * width)) * (east - west);
     return TOWNS.flatMap((town) =>
-        placesOf(town, wide).map((at) => ({
-            ...town,
+        placesOf(town, wide).map(({ at, far }) => ({
+            name: town.name,
             at,
-            ends: wide && town.ends === true,
+            onWater: far && town.onWater === true,
+            ends: far && town.ends === true,
+            starts: far && town.starts === true,
         })),
     )
-        .filter(({ name, at, ends }) => {
-            const middle = at[0] - (ends ? half(name) : 0);
+        .filter(({ name, at, ends, starts }) => {
+            const middle = at[0] + (starts ? half(name) : 0) - (ends ? half(name) : 0);
             return (
                 west + lon < middle - half(name) &&
                 middle + half(name) < east - lon &&
@@ -158,7 +170,7 @@ export function townNames([west, south, east, north]: Frame, width = 1200): Labe
                 at[1] < north - lat
             );
         })
-        .map(({ name, at, onWater, ends }) => ({
+        .map(({ name, at, onWater, ends, starts }) => ({
             text: name.toUpperCase(),
             style: 'Bold',
             size,
@@ -167,7 +179,8 @@ export function townNames([west, south, east, north]: Frame, width = 1200): Labe
             // On a narrow map of many towns the lines leave no room, and a name lies over them on its paper edge.
             // Closer in a town has several places, and yielding is what picks the first that is clear.
             yields: !(wide && narrow(width)),
-            ...(wide && onWater === true ? { ink: 'water' } : { halo: true }),
+            ...(onWater ? { ink: 'water' } : { halo: true }),
             ...(ends ? { anchor: 'end' } : {}),
+            ...(starts ? { anchor: 'start' } : {}),
         }));
 }
