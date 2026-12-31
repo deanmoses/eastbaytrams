@@ -11,6 +11,7 @@
             "kensington-paths-2025/paths-created-in-1910",
             "polk-husted-directory/1917-ardmore-road-steps-to-arlington-avenue",
             "terminal-railways-1916/arlington-ave",
+            "oakland-tribune/1912-06-15-regular-service-to-kensington-park",
             "oakland-tribune/1912-06-23-car-line-running-to-the-gates-of-kensington-park",
             "step-it-up-2020/ardmore-path-from-coventry-to-arlington"
         ],
@@ -29,7 +30,7 @@
                     }
                 },
                 {
-                    "text": "The Berkeley Path Wanderers Association says their purpose “was to make it easier to get to streetcar stops”.",
+                    "text": "They were made so that people could easily walk to the tram stops.",
                     "basis": {
                         "claims": ["kensington-paths-2025/paths-made-to-reach-streetcar-stops"]
                     }
@@ -37,19 +38,22 @@
             ],
             [
                 {
-                    "text": "By June 23, 1912, [the trams](service:key-6) ran up Arlington Avenue to the gates of Kensington Park.",
+                    "text": "From June 15, 1912, [the trams](service:key-6) ran up Arlington Avenue to the gates of Kensington Park.",
                     "basis": {
-                        "claims": ["oakland-tribune/1912-06-23-car-line-running-to-the-gates-of-kensington-park"]
+                        "claims": [
+                            "oakland-tribune/1912-06-15-regular-service-to-kensington-park",
+                            "oakland-tribune/1912-06-23-car-line-running-to-the-gates-of-kensington-park"
+                        ]
                     }
                 },
                 {
-                    "text": "A street guide of 1917 lists steps from Ardmore Road to Arlington Avenue, and more steps down to Coventry Road.",
+                    "text": "Steps led from Ardmore Road to Arlington Avenue, and more steps led down to Coventry Road.",
                     "basis": {
                         "claims": ["polk-husted-directory/1917-ardmore-road-steps-to-arlington-avenue"]
                     }
                 },
                 {
-                    "text": "You can still walk that way. Ardmore Path climbs from Coventry Road, crosses Ardmore Road and comes out on Arlington Avenue.",
+                    "text": "You can still walk that way: Ardmore Path climbs from Coventry Road, crosses Ardmore Road and comes out on Arlington Avenue.",
                     "basis": {
                         "claims": [
                             "step-it-up-2020/ardmore-path-from-coventry-to-arlington",
