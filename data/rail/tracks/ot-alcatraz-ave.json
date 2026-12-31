@@ -40,10 +40,14 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "by 1906-10-02",
+                    "date": "1904-05-05",
                     "basis": {
-                        "claims": ["oakland-tribune/1906-10-02-opened"],
-                        "reasoning": "The paper names the line and no streets. The branch of 1892 ended at Telegraph Avenue, so the newer part is taken as the rest of the track."
+                        "claims": [
+                            "berkeley-gazette/1904-05-06-college-avenue-line-started-running-yesterday",
+                            "berkeley-gazette/1904-05-06-college-avenue-line-by-alcatraz-college-and-bancroft",
+                            "oakland-tribune/1906-10-02-opened"
+                        ],
+                        "reasoning": "The Gazette of Friday 6 May 1904 has the new College Avenue line start running the day before, up Alcatraz Avenue from Telegraph Avenue to College Avenue. The Tribune has a car on the Alcatraz Avenue line in October 1906."
                     }
                 }
             }

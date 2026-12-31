@@ -3,10 +3,14 @@
     "type": "tram",
     "when": {
         "from": {
-            "date": "about 1909-03",
+            "date": "1909-03-10",
             "basis": {
-                "claims": ["oakland-tribune/1909-02-21-crosstown-lines", "oakland-tribune/1909-03-14-new-lines"],
-                "reasoning": "Not finished on 21 February 1909, and running as a new line by 14 March. Whether cars ran through to the Claremont Hotel from the first is not known."
+                "claims": [
+                    "berkeley-gazette/1909-03-11-ashby-car-line-put-into-operation",
+                    "oakland-tribune/1909-02-21-crosstown-lines",
+                    "oakland-tribune/1909-03-14-new-lines"
+                ],
+                "reasoning": "The Gazette of Thursday 11 March 1909 has the line put into operation the day before. The Tribune has it not finished on 21 February and running as a new line by 14 March. Whether cars ran through to the Claremont Hotel from the first is not known."
             }
         },
         "to": {
@@ -110,7 +114,19 @@
                     }
                 },
                 {
-                    "text": "By March 1909 the trams were running, and business on the new line was growing fast.",
+                    "text": "The trams began running on March 10, 1909, as the sister line to [the one on Dwight Way](service:key-24),",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1909-03-11-ashby-car-line-put-into-operation"]
+                    }
+                },
+                {
+                    "text": "and riders could change to every Oakland Traction line they crossed.",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1909-03-11-ashby-cars-transfer-to-oakland-traction-cars"]
+                    }
+                },
+                {
+                    "text": "Within days, business on the new line was growing fast.",
                     "basis": {
                         "claims": ["oakland-tribune/1909-03-14-new-lines"]
                     }

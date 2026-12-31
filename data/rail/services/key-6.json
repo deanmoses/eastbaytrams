@@ -3,10 +3,13 @@
     "type": "tram",
     "when": {
         "from": {
-            "date": "by 1905-11-11",
+            "date": "1904-05-05",
             "basis": {
-                "claims": ["oakland-tribune/1905-11-11-college-avenue-car"],
-                "reasoning": "The earliest opening held for any street of the route: College Avenue. That the cars there were this service from then is not shown. The first mention of a College Avenue car. The franchise was sold in May 1905."
+                "claims": [
+                    "berkeley-gazette/1904-05-06-college-avenue-line-started-running-yesterday",
+                    "berkeley-gazette/1905-09-21-through-service-to-oakland-by-college-avenue-and-broadway"
+                ],
+                "reasoning": "The earliest opening held for College Avenue, the street the route was named for: north of Alcatraz Avenue, as a loop off the Telegraph Avenue line. That the cars there were this service from then is not shown. Through trams to Oakland by College Avenue and Broadway, the shape of the later route, began on 20 September 1905."
             }
         },
         "to": {
@@ -134,6 +137,30 @@
         "slug": "6-college",
         "title": "College",
         "photo": "broadway-oakland-1906",
+        "story": [
+            [
+                {
+                    "text": "Trams first ran on College Avenue on May 5, 1904, every fifteen minutes,",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1904-05-06-college-avenue-line-started-running-yesterday"]
+                    }
+                },
+                {
+                    "text": "as a loop off the Telegraph Avenue line: up Alcatraz Avenue, along College Avenue and back by Bancroft Way.",
+                    "basis": {
+                        "claims": ["berkeley-gazette/1904-05-06-college-avenue-line-by-alcatraz-college-and-bancroft"]
+                    }
+                },
+                {
+                    "text": "On September 20, 1905 through trams began to Oakland by College Avenue and Broadway, the first direct line between Oakland and the southeast of [Berkeley](town:berkeley).",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1905-09-21-through-service-to-oakland-by-college-avenue-and-broadway"
+                        ]
+                    }
+                }
+            ]
+        ],
         "caveat": [
             {
                 "text": "The Thousand Oaks branch is not drawn.",

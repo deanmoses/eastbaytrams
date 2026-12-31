@@ -13,12 +13,16 @@
             "company": "oakland-traction",
             "when": {
                 "on": {
-                    "date": "1908-03"
+                    "date": "1909-05"
                 }
             },
             "basis": {
-                "claims": ["oakland-tribune/1908-03-15-opened"],
-                "reasoning": "An advertisement for the Northbrae tract says the Oakland Traction Company's cars already ran to the centre of the tract, which the research reads as this street. The map of 1911 draws a red line on north from the end of the Grove Street line, which may be this track: the street could not be told."
+                "claims": [
+                    "oakland-tribune/1908-03-15-opened",
+                    "berkeley-gazette/1909-05-31-northbrae-car-line-extended-to-berkeley-heights"
+                ],
+                "reasoning": "The Tribune's advertisement of March 1908 has the Oakland Traction Company's cars run to the Northbrae tract, and the Gazette of 31 May 1909 has the Northbrae car line extended. That the same company ran the extension is taken from the two: the Gazette says only that the new line ran under the franchise granted to Duncan McDuffie. The map of 1911 draws a red line on north from the end of the Grove Street line, which may be this track: the street could not be told.",
+                "inferred": true
             }
         }
     ],
@@ -27,10 +31,16 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "by 1908-03-15",
+                    "date": "by 1909-05-31",
                     "basis": {
-                        "claims": ["oakland-tribune/1908-03-15-opened"],
-                        "reasoning": "The advertisement names no street. That the centre of the tract is The Alameda as far as Marin Avenue is the research's reading."
+                        "claims": [
+                            "berkeley-gazette/1909-05-31-northbrae-car-line-extended-to-berkeley-heights",
+                            "berkeley-gazette/1909-05-28-excursions-for-the-first-car-service-into-the-berkeley-hills",
+                            "berkeley-gazette/1908-11-12-grove-street-line-ends-on-monterey-avenue"
+                        ],
+                        "against": ["oakland-tribune/1908-03-15-opened"],
+                        "reasoning": "The Gazette of 12 November 1908 has the line still end on Monterey Avenue, at the foot of this street, with a franchise asked to take it north by The Alameda. That of 31 May 1909 has the Northbrae line extended to the Berkeley Heights tract, and an advertisement of 28 May has excursions over those three days to mark the start of the service. That the extension lay in The Alameda as far as Marin Avenue is read from the franchise asked for: neither report of May names a street. The Tribune's advertisement of March 1908 has cars run to the centre of the Northbrae tract, which was read as this street. It is not followed: the Gazette's report of the franchise is the closer source, and has the line stop short of it eight months later.",
+                        "inferred": true
                     }
                 }
             }

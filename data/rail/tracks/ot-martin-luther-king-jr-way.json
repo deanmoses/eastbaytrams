@@ -41,10 +41,14 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "by 1908-03-15",
+                    "date": "by 1908-03-10",
                     "basis": {
-                        "claims": ["oakland-tribune/1908-03-15-opened"],
-                        "reasoning": "The advertisement names no street. That the cars came by Grove Street north of University Avenue is the research's reading."
+                        "claims": [
+                            "berkeley-gazette/1908-03-10-cars-on-north-grove-street-to-turn-on-university-avenue",
+                            "berkeley-gazette/1908-11-12-grove-street-line-ends-on-monterey-avenue",
+                            "oakland-tribune/1908-03-15-opened"
+                        ],
+                        "reasoning": "The Gazette of 10 March 1908 has cars running on North Grove Street, north of University Avenue. That of 12 November 1908 has the Grove Street line end on Monterey Avenue, which meets Grove Street at Hopkins Street. The Tribune's advertisements of that March have the cars run to the Northbrae tract. The first day was not found: the company promised the extension in January 1907."
                     }
                 }
             }

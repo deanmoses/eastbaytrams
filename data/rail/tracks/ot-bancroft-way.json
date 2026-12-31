@@ -39,6 +39,22 @@
                     }
                 }
             }
+        },
+        {
+            "between": ["Telegraph Ave", "College Ave"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1904-05-05",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1904-05-06-college-avenue-line-started-running-yesterday",
+                            "berkeley-gazette/1904-05-06-college-avenue-line-by-alcatraz-college-and-bancroft"
+                        ],
+                        "reasoning": "The Gazette of Friday 6 May 1904 has the new College Avenue line start running the day before, along College Avenue to Bancroft Way and from there back into Telegraph Avenue."
+                    }
+                }
+            }
         }
     ]
 }
