@@ -92,7 +92,7 @@ export function townPages(
     checked(towns, limits, services);
     const ordered = limits.flatMap((drawn) => {
         const town = towns.find((one) => one.name === drawn.name);
-        return town?.page === undefined ? [] : [{ name: town.name, page: town.page }];
+        return town?.page === undefined ? [] : [{ name: town.name, type: town.type, page: town.page }];
     });
     const stretches = network.features.filter((feature) => isStretch(feature));
     // Which towns have a line that ends at each point. A line is cut at a town limit, so two towns share the point
@@ -112,7 +112,7 @@ export function townPages(
     );
     const firstOf = (stretch: Stretch): string | undefined =>
         stretch.properties.services.flatMap((use) => opened.get(use.id) ?? []).toSorted()[0];
-    return ordered.map(({ name, page: town }): TownPage => {
+    return ordered.map(({ name, type, page: town }): TownPage => {
         const inside = stretches.filter((stretch) => stretch.properties.town === name);
         const ids = (stretch: Stretch): string[] => [...new Set(stretch.properties.services.map((use) => use.id))];
         // A train line's page is linked from the trains, below.
@@ -192,6 +192,7 @@ export function townPages(
         const story = proseOf(book, town.story, links);
         return {
             name,
+            type,
             slug: town.slug,
             heading: `The trams of ${name}`,
             first,

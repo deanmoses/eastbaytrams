@@ -1,7 +1,7 @@
 // Checks the words the history pages make from the records: run by `npm test`.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { counted, inWords, joiner, milesOf, numbered, spelled, yearWords, yearsRan } from './words.ts';
+import { counted, inWords, joiner, lengthWords, milesOf, numbered, spelled, yearWords, yearsRan } from './words.ts';
 
 test('a count is in words where it is small or begins a sentence', () => {
     assert.equal(spelled(41), 'forty-one');
@@ -48,4 +48,7 @@ test('only a numbered tram has its number over its name', () => {
 test('a length too short for a tenth of a mile says so', () => {
     assert.equal(milesOf(1609.344), '1.0');
     assert.equal(milesOf(50), 'under 0.1');
+    assert.equal(lengthWords(1609.344), '1.0 miles');
+    assert.equal(lengthWords(65), 'about 200 feet');
+    assert.equal(lengthWords(5), 'about 50 feet');
 });

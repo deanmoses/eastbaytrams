@@ -299,6 +299,18 @@ test('a page cites what shows its service on its streets, though the rails rest 
     assert.ok(page('18').notes.some((note) => note.citation.url === sources.sources['tundria-1932']?.url));
 });
 
+test('a service counts in a town whose every rail it rode, however little', () => {
+    // Route 6 ended at the gates of Kensington, a few yards in. Route 18 has as little in Piedmont, along its limit.
+    assert.deepEqual(pages.find((candidate) => candidate.slug === '6-college')?.towns, [
+        'Oakland',
+        'Berkeley',
+        'Kensington',
+    ]);
+    assert.deepEqual(pages.find((candidate) => candidate.slug === '18-park-boulevard-and-lakeshore')?.towns, [
+        'Oakland',
+    ]);
+});
+
 test('a train service comes out as the files have it', () => {
     const berkeley = pages.find((candidate) => candidate.id === 'key-berkeley');
     assert.equal(berkeley?.heading, 'The Key Route\u{2019}s Berkeley line');

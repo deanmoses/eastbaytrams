@@ -1,5 +1,32 @@
 {
     "id": "kensington",
     "name": "Kensington",
-    "type": "unincorporated"
+    "type": "unincorporated",
+    "page": {
+        "slug": "kensington",
+        "first": {
+            "date": "about 1912-06",
+            "what": "The tram line on Arlington Avenue opened, to its end at the gates of Kensington Park. It was running by June 23, and the day it opened was not found.",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1912-06-opened",
+                    "oakland-tribune/1912-06-23-car-line-running-to-the-gates-of-kensington-park"
+                ],
+                "reasoning": "The newspaper of June 23, 1912 has the line in operation and does not name its first day. That the gates, at the end of the track, are inside Kensington is from the map, by today's limits.",
+                "inferred": true
+            }
+        },
+        "last": {
+            "date": "1948-06-20",
+            "what": "Buses replaced the trams on Arlington Avenue.",
+            "basis": {
+                "claims": [
+                    "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                    "western-railroader-news/1942-route-7-over-the-former-6-line-to-the-arlington-terminus"
+                ],
+                "reasoning": "The announcement of 1948 names route 7 and no street. The news of early 1942 has the new route 7 run over the former 6 line to the Arlington terminus. June 20 is the day announced for the buses, and other sources give 1, 26 and 27 June.",
+                "inferred": true
+            }
+        }
+    }
 }

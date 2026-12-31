@@ -7,6 +7,8 @@ import type { Note } from '../sources/notes.ts';
 import type { DatedFact, CitedPassage } from '../sources/prose.ts';
 import type { Citation } from '../sources/sources.ts';
 
+import type { Town } from '../../built/schemas/town.d.ts';
+
 export type { Town } from '../../built/schemas/town.d.ts';
 
 /** A town's limits of today: an entry of `maps/network/data/towns.json`. */
@@ -65,6 +67,8 @@ export interface TownLink {
 /** Everything a town's page shows, joined from the files. */
 export interface TownPage {
     name: string;
+    /** Whether it is a city or a place that belongs to none: the `type` of its record. */
+    type: Town['type'];
     slug: string;
     /** The page's heading: "The trams of Berkeley". */
     heading: string;

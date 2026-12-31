@@ -245,7 +245,7 @@ test('the companies come out as the records have them', () => {
     // Its towns are those its own services are drawn in, north to south.
     assert.deepEqual(
         richmond.towns.map((town) => town.name),
-        ['San Pablo', 'Richmond', 'El Cerrito'],
+        ['San Pablo', 'Richmond', 'East Richmond Heights', 'El Cerrito'],
     );
     // Its first service, on Macdonald Avenue, is a stub of its own on the rails the Key System's route 1 later ran
     // on, so the avenue is lit on this company's map though route 1 is not its service.

@@ -105,6 +105,9 @@ export const routeNamed = (number: string | undefined): string =>
 
 export const inMiles = (metres: number): string => (metres / 1609.344).toFixed(1);
 
+/** A length under this many metres would show as 0.0 miles. */
+const SHORT = 80;
+
 const UNITS = [
     'one',
     'two',
@@ -172,8 +175,17 @@ export function numbered(
     return { route, line: route === undefined || page === undefined ? heading : `The ${page.title} line` };
 }
 
+/**
+ * A length for a sentence: "2.1 miles", and for one too short to show as a tenth of a mile, "about 200 feet", to
+ * the nearest fifty. A line is cut at a town's limit to within a few metres, so a short length is not exact.
+ */
+export const lengthWords = (metres: number): string =>
+    metres < SHORT
+        ? `about ${String(Math.max(50, Math.round(metres / 0.3048 / 50) * 50))} feet`
+        : `${inMiles(metres)} miles`;
+
 /** A length for a table, in miles: one too short to show as a tenth of a mile says so. */
-export const milesOf = (metres: number): string => (metres < 80 ? 'under 0.1' : inMiles(metres));
+export const milesOf = (metres: number): string => (metres < SHORT ? 'under 0.1' : inMiles(metres));
 
 /** Words with a capital first letter, to begin a sentence. */
 export const capital = (words: string): string => words.charAt(0).toUpperCase() + words.slice(1);

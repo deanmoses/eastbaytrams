@@ -371,7 +371,7 @@ Many questions below end at the same few sources, none of which a session can re
 ### Which routes' cars ran on Grove Street north of University Avenue in June 1948?
 
 - **Bears on:** `ot-martin-luther-king-jr-way`, `ot-the-alameda`, `ot-arlington-ave`, `ot-marin-ave`.
-- **Known:** these tracks are closed on 20 June 1948, the day announced for buses on routes 7, 10, 11 and 12. The announcement names no streets. `line-dates.md` has the Arlington Avenue line, route 6 of the 1932 list, part of a new route 7 by early 1942, from the Western Railroader's news. No claim holds those words.
+- **Known:** these tracks are closed on 20 June 1948, the day announced for buses on routes 7, 10, 11 and 12. The announcement names no streets. `line-dates.md` has the Arlington Avenue line, route 6 of the 1932 list, part of a new route 7 by early 1942, from the Western Railroader's news, which the claim `western-railroader-news/1942-route-7-over-the-former-6-line-to-the-arlington-terminus` holds.
 - **Looked:** on 29 December 2026, `line-dates.md` and `line-dates-evidence.md` only. The issue was not opened.
 - **Would settle it:** the Western Railroader's news of early 1942, read and made a claim.
 

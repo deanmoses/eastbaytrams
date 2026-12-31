@@ -20,7 +20,10 @@ reader might come with.
 
 <PageHead
     title="The East Bay Historic Rail Network"
-    description="Trams ran in eleven East Bay towns, from Richmond to Hayward. Look up your street, your town or a historic line, and see what the trams left behind."
+    description="Trams ran in {counted(
+        data.towns.length,
+        'East Bay town',
+    )}, from Richmond to Hayward. Look up your street, your town or a historic line, and see what the trams left behind."
 />
 
 <main>

@@ -1,5 +1,32 @@
 {
     "id": "east-richmond-heights",
     "name": "East Richmond Heights",
-    "type": "unincorporated"
+    "type": "unincorporated",
+    "page": {
+        "slug": "east-richmond-heights",
+        "first": {
+            "date": "1909-06",
+            "what": "The line to Grand Canyon Park, today's Alvarado Park, opened.",
+            "basis": {
+                "claims": [
+                    "el-cerrito-chronology/1909-06-opened",
+                    "el-cerrito-chronology/1909-06-grand-canyon-line-by-san-pablo-avenue-and-park-avenue"
+                ],
+                "reasoning": "The chronology has the line run east on McBryde Avenue to the park's entrance and does not name East Richmond Heights. The last of that way is in it, by today's limits.",
+                "inferred": true
+            }
+        },
+        "last": {
+            "date": "1928-02-01",
+            "what": "The line was cut back to San Pablo Avenue, and no tram ran on McBryde Avenue after.",
+            "basis": {
+                "claims": [
+                    "el-cerrito-chronology/1928-02-01-alvarado-park-line-cut-back",
+                    "railroad-commission-volumes/1927-12-23-grand-canyon-line"
+                ],
+                "reasoning": "The chronology has the line end at McBryde and San Pablo avenues from that day, and does not name East Richmond Heights. The stretch of McBryde Avenue it gave up runs into it, by today's limits. The Railroad Commission's decision of 23 December 1927 is on the same stretch.",
+                "inferred": true
+            }
+        }
+    }
 }

@@ -129,14 +129,19 @@ function streetsOf(
     });
 }
 
-/** A service counts as running through a town that holds this much of it, in metres. */
+/**
+ * A service counts as running through a town that holds this much of it, in metres. A street along a town's limit
+ * is given to one town or the other piece by piece, so less than this may be no more than that.
+ */
 const IN_TOWN = 150;
 
 /**
- * The towns a service ran through, in the order it ran: the towns the map puts enough of it in. A street's
- * stretches are taken from the end the service came onto it by, which is the end nearest the street before.
+ * The towns a service ran through, in the order it ran: the towns the map puts enough of it in, and a town whose
+ * every rail it rode, however little lies there, as route 6 rode all that Kensington had. `rails` is how many
+ * stretches the map draws in each town. A street's stretches are taken from the end the service came onto it by,
+ * which is the end nearest the street before.
  */
-function townsOf(listed: Told, rode: Stretch[]): string[] {
+function townsOf(listed: Told, rode: Stretch[], rails: Map<string, number>): string[] {
     const metres = new Map<string, number>();
     for (const stretch of rode) {
         const { town } = stretch.properties;
@@ -147,6 +152,9 @@ function townsOf(listed: Told, rode: Stretch[]): string[] {
             point === undefined ? [] : [flat(point)],
         );
     const nearest = (from: Flat, places: Flat[]): number => Math.min(...places.map((place) => span(from, place)));
+    const counts = (town: string): boolean =>
+        (metres.get(town) ?? 0) >= IN_TOWN ||
+        rode.filter((stretch) => stretch.properties.town === town).length === rails.get(town);
     const towns: string[] = [];
     for (const run of listed.runs) {
         const ridden = run.map((street) => rode.filter((stretch) => stretch.properties.street === street));
@@ -163,12 +171,12 @@ function townsOf(listed: Told, rode: Stretch[]): string[] {
                     : own.toSorted((a, b) => nearest(start, endsOfStretch(a)) - nearest(start, endsOfStretch(b)));
             for (const stretch of inOrder) {
                 const { town } = stretch.properties;
-                if (town !== undefined && (metres.get(town) ?? 0) >= IN_TOWN && !towns.includes(town)) towns.push(town);
+                if (town !== undefined && counts(town) && !towns.includes(town)) towns.push(town);
             }
         }
     }
     // A service with no run has no order to tell its towns in: they are told as the map file has them.
-    if (listed.runs.length === 0) return [...metres].filter(([, held]) => held >= IN_TOWN).map(([town]) => town);
+    if (listed.runs.length === 0) return [...metres.keys()].filter((town) => counts(town));
     return towns;
 }
 
@@ -353,6 +361,9 @@ export function servicePages(
     }
 
     const paged = [...contentOf.keys()].toSorted(inOrder);
+    const rails = new Map<string, number>();
+    for (const { properties } of stretches)
+        if (properties.town !== undefined) rails.set(properties.town, (rails.get(properties.town) ?? 0) + 1);
     const claimOf = new Map(claims.map((claim) => [claim.id, claim]));
     return paged.flatMap((id): ServicePage[] => {
         const content = contentOf.get(id);
@@ -360,7 +371,7 @@ export function servicePages(
         const held = toldOf.get(id);
         if (content === undefined || facts === undefined || held === undefined) return [];
         const rode = stretchesOf.get(id) ?? [];
-        const towns = townsOf(held, rode);
+        const towns = townsOf(held, rode, rails);
         const record = records.services.find((service) => service.id === id);
         const runs = (record?.routings ?? []).flatMap((routing) => routing.runs);
         // The notes are numbered in the order the page cites them: its days, its story, its streets, then what is

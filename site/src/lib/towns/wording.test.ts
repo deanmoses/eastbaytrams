@@ -12,6 +12,7 @@ const dated = (date: string, when: string) => ({ date, when, label: undefined, w
 /** A made-up town with one tram line on one street. */
 const town: TownPage = {
     name: 'Albany',
+    type: 'city',
     slug: 'albany',
     heading: 'The trams of Albany',
     first: dated('1892-05-07', 'May 7, 1892'),
@@ -33,9 +34,24 @@ test('the opening counts the years, and calls a town with one line a tram town',
     assert.equal(eraOf({ ...town, last: undefined, trams: [tram, tram] }), 'Albany was a city of trams.');
 });
 
+test('a place that is no city is never called a city, however many lines it had', () => {
+    const place: TownPage = { ...town, type: 'unincorporated', last: undefined, trams: [tram, tram] };
+    assert.equal(eraOf(place), 'Albany was a tram town.');
+});
+
+test('a length too short for a tenth of a mile is told in feet', () => {
+    const short = { ...town, metres: { tram: 65, train: 0 } };
+    assert.equal(descriptionOf(short).startsWith('Yes. Trams ran along about 200 feet of Albany'), true);
+});
+
 test('a first tram known only by a day gives no count of years', () => {
     const first = dated('1908', 'by 1908');
     assert.equal(eraOf({ ...town, first }), 'By 1908 Albany was a tram town, and it stayed one until 1938.');
+});
+
+test('a first tram dated about a month counts about as many years', () => {
+    const first = dated('1912-06', 'about June 1912');
+    assert.equal(eraOf({ ...town, first }), 'For about 26 years, from 1912 to 1938, Albany was a tram town.');
 });
 
 test('a town with no tram line says so', () => {
@@ -52,9 +68,9 @@ test('one or two streets are named, and more are not', () => {
 
 test('the lines are counted in a sentence', () => {
     assert.equal(trainsOf(town), undefined);
-    assert.equal(trainsOf({ ...town, trains: [train] }), 'One train line served the city as well.');
+    assert.equal(trainsOf({ ...town, trains: [train] }), 'One train line served the town as well.');
     assert.equal(
         scaleOf({ ...town, trams: [tram, tram], trains: [train] }),
-        'Two tram lines and one train line carried passengers over one of the city\u{2019}s streets.',
+        'Two tram lines and one train line carried passengers over one of the town\u{2019}s streets.',
     );
 });

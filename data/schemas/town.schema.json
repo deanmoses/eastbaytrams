@@ -18,7 +18,7 @@
             "enum": ["city", "unincorporated"]
         },
         "page": {
-            "description": "What the website's page about the town says that no build can work out. Only a city has one. `first` and `last` are the first and the last day a tram ran in the town, left out where no source gives one. No build can work them out: a track's dates are for parts of it told in words, and Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram. A train of the Key Route or the Southern Pacific is not a tram: its dates go in `story`.",
+            "description": "What the website's page about the town says that no build can work out. `first` and `last` are the first and the last day a tram ran in the town, left out where no source gives one. No build can work them out: a track's dates are for parts of it told in words, and Telegraph Avenue's 1869 is Oakland's horse car, not Berkeley's first tram. A train of the Key Route or the Southern Pacific is not a tram: its dates go in `story`.",
             "type": "object",
             "properties": {
                 "slug": {

@@ -44,7 +44,9 @@ The pages of the historic services, towns, companies and traces, their photograp
 
 ## Towns
 
-- **Only a city has a page, and it is today's limits.** A place that is no city, as Kensington, has a record and no page, and is named without a link.
+- **A town is a city or a place that belongs to no city, as Kensington, and both get the same page.** "Town" is the word for either. "City" is said only of a city, as in "a city of trams".
+- **A town is the ground inside its limits of today.** A place that is no city has only the limits the Census Bureau draws for its counts, and its page says so.
+- **A new town's page needs its name placed by hand in `site/src/lib/map/towns.ts`,** or no map letters it.
 - **Never give a count of the numbered routes alone.** Those are the routes of the 1932 list, which was not the network's peak.
 
 ## Companies

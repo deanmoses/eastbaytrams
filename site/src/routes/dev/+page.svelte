@@ -32,7 +32,7 @@ build publishes it.
                 {
                     href: resolve('/towns'),
                     name: 'Towns',
-                    shows: 'A page for each of the 11 towns: whether trams ran there and when, its lines and its streets.',
+                    shows: 'A page for each town: whether trams ran there and when, its lines and its streets.',
                 },
                 {
                     href: resolve('/companies'),

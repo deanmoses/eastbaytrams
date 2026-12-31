@@ -1,14 +1,16 @@
 // The towns' names for a map: all one size, dark on a paper edge, each set beside its tram lines and never on them,
-// as on the front page's candidate map. The towns are the campaign's eleven, from
-// docs/research/bay-area-history.md. Each has places for a close map, among its own lines, and one for a map of the whole
-// network, where the lines are too thick to set a name among and it goes out to the side.
+// as on the front page's candidate map. Every town of data/rail/towns/ with a page has its name here. Each has places
+// for a close map, among its own lines. A city has one more for a map of the whole network, where the lines are too
+// thick to set a name among and it goes out to the side: a place that is no city is left off that map, which has
+// no room for it.
 import type { Frame, Label, Point } from '#lib/map/types.ts';
 
 interface Town {
     name: string;
     /** Its places on a close map, the best first: the first that is clear of the lines and the street names is used. */
     near: Point[];
-    far: Point;
+    /** Its place on a map of the whole network. A town with none is not named on one. */
+    far?: Point;
     /** On a map of the whole network: set on the bay, in the lettering's color for water. */
     onWater?: boolean;
     /** On such a map: set to end at its place, not about it. */
@@ -25,7 +27,15 @@ const TOWNS: Town[] = [
         far: [-122.345, 37.962],
     },
     { name: 'Richmond', near: [[-122.337, 37.944]], far: [-122.37, 37.923] },
+    {
+        name: 'East Richmond Heights',
+        near: [
+            [-122.3135, 37.9462],
+            [-122.316, 37.9535],
+        ],
+    },
     { name: 'El Cerrito', near: [[-122.298, 37.922]], far: [-122.283, 37.92] },
+    { name: 'Kensington', near: [[-122.2725, 37.9085]] },
     {
         name: 'Albany',
         near: [
@@ -87,6 +97,15 @@ const TOWNS: Town[] = [
         onWater: true,
     },
     { name: 'San Leandro', near: [[-122.16, 37.717]], far: [-122.112, 37.73] },
+    { name: 'Ashland', near: [[-122.117, 37.691]] },
+    {
+        name: 'Cherryland',
+        near: [
+            [-122.104, 37.68],
+            [-122.1, 37.6795],
+            [-122.094, 37.6845],
+        ],
+    },
     { name: 'Hayward', near: [[-122.0835, 37.68]], far: [-122.125, 37.668] },
 ];
 
@@ -109,6 +128,12 @@ export const narrow = (width: number): boolean => width < NARROW;
 /** How much smaller level lettering is on a narrow map. */
 export const NARROWER = SIZE_NARROW / SIZE;
 
+/** Where a town's name may go: its one place on a map of the whole network, where it has one, or its places close in. */
+const placesOf = (town: Town, wide: boolean): Point[] => {
+    if (!wide) return town.near;
+    return town.far === undefined ? [] : [town.far];
+};
+
 export function townNames([west, south, east, north]: Frame, width = 1200): Label[] {
     const wide = east - west > WIDE;
     const size = narrow(width) ? SIZE_NARROW : SIZE;
@@ -118,7 +143,11 @@ export function townNames([west, south, east, north]: Frame, width = 1200): Labe
     const lat = (north - south) * 0.04;
     const half = (name: string): number => ((name.length * size * (0.62 + SPACING)) / (2 * width)) * (east - west);
     return TOWNS.flatMap((town) =>
-        (wide ? [town.far] : town.near).map((at) => ({ ...town, at, ends: wide && town.ends === true })),
+        placesOf(town, wide).map((at) => ({
+            ...town,
+            at,
+            ends: wide && town.ends === true,
+        })),
     )
         .filter(({ name, at, ends }) => {
             const middle = at[0] - (ends ? half(name) : 0);

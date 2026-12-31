@@ -37,6 +37,20 @@
                     }
                 }
             }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1928-02-01",
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1928-02-01-alvarado-park-line-cut-back",
+                            "railroad-commission-volumes/1927-12-23-grand-canyon-line"
+                        ],
+                        "reasoning": "The chronology has the line end at McBryde and San Pablo avenues from that day, so no car ran on McBryde Avenue after. The Railroad Commission's decision of 23 December 1927 is on this stretch."
+                    }
+                }
+            }
         }
     ]
 }

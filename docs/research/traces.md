@@ -621,7 +621,7 @@ What follows was read on 28 December 2026 for stairs and paths one at a time, in
 - **Idora Park,** nothing left; **the Central car barn** at Second Avenue, a shopping center since 1948; **the car barn at 51st Street and Telegraph Avenue,** "finally torn down" by the essay of 1983; **the Key Route Inn,** gone.
 - **The shopping streets** that grew at tram stops, Grand Lake, Rockridge and Piedmont Avenue, are in `bay-area-history.md`.
 - **The switchman's tower at Middle Harbor Shoreline Park,** which the East Bay Express names, is from the Southern Pacific's Oakland pier. It was not looked into.
-- **The Bay Bridge.** Not in any of the eleven cities' streets, but SFGate lists "Escape alcoves in the south wall of the Yerba Buena Tunnel on the Bay Bridge's lower deck", and a museum curator told the East Bay Times in 2008 that a metal plate down the middle of the lower deck's ceiling "is where the wires for the electric train used to be". Hearsay: the east span he spoke of was replaced in 2013.
+- **The Bay Bridge.** Not in any town's streets, but SFGate lists "Escape alcoves in the south wall of the Yerba Buena Tunnel on the Bay Bridge's lower deck", and a museum curator told the East Bay Times in 2008 that a metal plate down the middle of the lower deck's ceiling "is where the wires for the electric train used to be". Hearsay: the east span he spoke of was replaced in 2013.
 
 ## Piedmont
 
@@ -878,7 +878,7 @@ Read on 28 December 2026 for a source that ties one stair or path to the trams. 
     - **Jacque Ensign Way,** by the tunnel: a founder of the association remembers that "The engineer on the red Southern Pacific train would always wave to us" as children walked it. A memory of the trains beside the path, not a path to them.
     - **Oakland:** the Oakmore stairs 3 and 4, at Oakview Drive; the Merriewood stairs; the stairs of Thornhill in Montclair; Locarno Path in Rockridge; the Cleveland Cascade, which is a fountain's steps; and the first stair off Lakeshore Avenue above Mandana Boulevard, where a walk's leader spoke of the Key System in general.
     - **Piedmont:** the Highland-Guilford steps, which the city calls a park path.
-- **Outside the eleven cities:** Kensington's paths. The Berkeley association in 2025: "The original purpose of the paths was to make it easier to get to streetcar stops for rail transportation of the Key System."
+- **Kensington's paths.** The Berkeley association in 2025: "The original purpose of the paths was to make it easier to get to streetcar stops for rail transportation of the Key System."
 - **Not read:**
     - **"Secret Stairs: East Bay"** by Charles Fleming, 2011 and 2020. No text of it is on the web. It is the likeliest source for more stairs, and a library has it.
     - **The City of Oakland's words** on stairs "mostly constructed between 1915 and 1940 when the Key Route system was expanding". A web search reports them from the city's page on the Eastmont Hills stairs, and twice the page as fetched showed only its menus.

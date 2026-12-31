@@ -9,7 +9,7 @@ The index of the town pages: the map of the whole historic network, and a row fo
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
     import StillPickMap from '#lib/map/StillPickMap.svelte';
-    import { inMiles } from '#lib/words.ts';
+    import { milesOf } from '#lib/words.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -59,7 +59,7 @@ The index of the town pages: the map of the whole historic network, and a row fo
                             <a href={resolve('/towns/[slug]', { slug: town.slug })}>{town.name}</a>
                         </th>
                         <td>{town.trams}</td>
-                        <td>{inMiles(town.metres.tram)}</td>
+                        <td>{milesOf(town.metres.tram)}</td>
                         <td>{ran(town)}</td>
                     </tr>
                 {/each}

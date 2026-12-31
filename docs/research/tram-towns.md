@@ -61,7 +61,7 @@ Town by town, north to south: each town's trams, the cars a museum keeps, and th
 
 ## First and last tram, city by city
 
-For the website's city pages, which take them from the towns' records in `data/rail/towns/`. A city is today's city limits. Each date is one already in `line-dates.md` or `line-dates-evidence.md`, which give the source for it, unless a source is named here. A tram here is any car on street rails: horse, cable or electric. The Key Route's and the Southern Pacific's trains are not counted.
+For the website's town pages, which take them from the towns' records in `data/rail/towns/`. A city is today's city limits. Each date is one already in `line-dates.md` or `line-dates-evidence.md`, which give the source for it, unless a source is named here. A tram here is any car on street rails: horse, cable or electric. The Key Route's and the Southern Pacific's trains are not counted.
 
 | City        | First                                                                                          | Last                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -84,4 +84,8 @@ What these rest on, and where they are weak:
 - **Albany's first tram** was not found. The city's own history page says nothing of trams. The El Cerrito Historical Society has cars from Oakland ending at the county line about 1906, and electric cars ran from San Pablo Avenue along University Avenue by 7 May 1903, so the track north of University Avenue was laid between those.
 - **Piedmont's first** assumes the upper end of Oakland Avenue, where the cable line ran in 1890, is inside today's Piedmont. The source says the line ran "to Piedmont".
 - **Berkeley's first** assumes the university's campus of 1873 is inside today's Berkeley, as it is.
+- **The four places that are no city** have their dates in their records, each from a line that crossed them, by today's limits:
+    - **Ashland and Cherryland:** the line of 7 May 1892 from Hayward to Oakland, and its closing between Dutton Avenue and Hayward on 10 March 1935. No source read names either place.
+    - **East Richmond Heights:** the Grand Canyon Park line on McBryde Avenue, June 1909 to 1 February 1928, from the El Cerrito chronology.
+    - **Kensington:** the Arlington Avenue line, which ended at the gates of Kensington Park, a few yards over the county line. It opened between 26 May and 23 June 1912, and buses were announced for 20 June 1948. No photograph and nothing left to see was found for any of the four; `traces.md` has what a walking association says of Kensington's paths.
 - **Looked for in December 2026 and not found:** anything left to see in San Pablo or San Leandro. The Hayward line's shops and powerhouse were at Elmhurst, in Oakland.

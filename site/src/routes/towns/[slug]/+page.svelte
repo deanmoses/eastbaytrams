@@ -199,7 +199,14 @@ off.
                     {/each}
                 </tbody>
             </table>
-            <SmallPrint>{town.name} is the ground inside its limits of today.</SmallPrint>
+            <SmallPrint>
+                {#if town.type === 'city'}
+                    {town.name} is the ground inside its limits of today.
+                {:else}
+                    {town.name} belongs to no city, so no law fixes its limits. It is the ground the Census Bureau counts
+                    as {town.name} today.
+                {/if}
+            </SmallPrint>
         </section>
     {/if}
 

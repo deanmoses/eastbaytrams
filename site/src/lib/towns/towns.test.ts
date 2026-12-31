@@ -95,7 +95,7 @@ test('Berkeley comes out as the files have it', () => {
     assert.ok(berkeley.trains.some((train) => train.slug === 'key-route-berkeley'));
     assert.deepEqual(
         berkeley.neighbors.map((other) => other.name),
-        ['Albany', 'Emeryville', 'Oakland'],
+        ['Kensington', 'Albany', 'Emeryville', 'Oakland'],
     );
     const grove = berkeley.streets.find((street) => street.name === 'Martin Luther King Jr Way');
     assert.equal(
@@ -158,5 +158,6 @@ test('two towns whose lines meet each name the other', () => {
                 `${other.name} does not name ${town.name}`,
             );
     }
-    assert.deepEqual(page('Hayward').neighbors, []);
+    // A place that is no city is a neighbor as a city is.
+    assert.deepEqual(page('Hayward').neighbors, [{ name: 'Cherryland', slug: 'cherryland' }]);
 });
