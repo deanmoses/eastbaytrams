@@ -613,7 +613,7 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
     .place {
         font-family: var(--display);
-        font-weight: 700;
+        font-weight: 400;
         paint-order: stroke;
         fill: var(--map-ink);
         stroke: var(--map-paper);

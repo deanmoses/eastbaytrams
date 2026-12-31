@@ -193,7 +193,7 @@
       "kind": "area",
       "census": "Claremont Canyon Regional Preserve",
       "near": [-122.236, 37.866],
-      "within": 32
+      "within": 24
     },
     {
       "name": "Mountain View Cemetery",
@@ -201,7 +201,8 @@
       "census": "Mtn View Cmtry",
       "near": [-122.238, 37.835],
       "lines": ["Mountain View", "Cemetery"],
-      "within": 48
+      "within": 48,
+      "named": 24
     },
     {
       "name": "Joaquin Miller Park",
@@ -217,7 +218,7 @@
       "near": [-122.16, 37.81],
       "within": 24
     },
-    { "name": "Mills College", "kind": "area", "census": "Mills Colg", "near": [-122.183, 37.78], "within": 32, "as": "built" },
+    { "name": "Mills College", "kind": "area", "census": "Mills Colg", "near": [-122.183, 37.78], "within": 32, "named": 24, "as": "built" },
     { "name": "Knowland Park", "kind": "area", "census": "Knowland Park", "near": [-122.14, 37.75], "within": 24 },
     {
       "name": "Oakland Airport",
@@ -309,7 +310,8 @@
       "kind": "area",
       "census": "Yerba Buena Is",
       "near": [-122.365, 37.81],
-      "within": 48
+      "within": 48,
+      "named": 24
     },
     {
       "name": "Bay Bridge",
@@ -367,9 +369,9 @@
       "place": "below",
       "within": 18
     },
-    { "name": "Grizzly Peak", "kind": "point", "census": "Grizzly Peak", "within": 32 },
-    { "name": "Round Top", "kind": "point", "census": "Round Top", "within": 32 },
-    { "name": "Redwood Peak", "kind": "point", "census": "Redwood Peak", "within": 32 },
+    { "name": "Grizzly Peak", "kind": "point", "census": "Grizzly Peak", "within": 24 },
+    { "name": "Round Top", "kind": "point", "census": "Round Top", "within": 24 },
+    { "name": "Redwood Peak", "kind": "point", "census": "Redwood Peak", "within": 24 },
     {
       "name": "Lake Merritt",
       "kind": "water",

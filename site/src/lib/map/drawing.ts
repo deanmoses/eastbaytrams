@@ -220,8 +220,8 @@ export interface PlaceName {
 }
 
 // The size of a landmark's name, and the gap between its lines, in px.
-export const PLACE_SIZE = 17;
-export const PLACE_LEAD = 18;
+export const PLACE_SIZE = 15;
+export const PLACE_LEAD = 16;
 // A letter of Northbrae is about this share of its size wide, before any space between letters.
 export const LETTER_WIDE = 0.62;
 
