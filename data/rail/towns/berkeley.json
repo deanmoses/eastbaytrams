@@ -123,7 +123,15 @@
             ],
             [
                 {
-                    "text": "The [Southern Pacific](company:southern-pacific) answered with electric trains of its own, and in the winter of 1911 the two railroads opened one line after another across Berkeley."
+                    "text": "The [Southern Pacific](company:southern-pacific) fought the Key Route for the town's commuters with electric trains of its own, and in the winter of 1911 the two railroads opened one line after another across Berkeley.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1912-01-04-commuter-fight-in-berkeley",
+                            "oakland-tribune/1912-01-04-two-new-lines",
+                            "oakland-tribune/1911-11-15-sacramento-street"
+                        ],
+                        "reasoning": "The Oakland Tribune of January 4, 1912 has the two companies fighting for Berkeley's commuters, both building new lines, and names three of the Southern Pacific's that had opened by then. The Key Route's opened on November 15, 1911."
+                    }
                 },
                 {
                     "text": "The Key Route's [Sacramento Street line](service:key-sacramento) began running on November 15.",

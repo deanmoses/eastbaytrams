@@ -198,7 +198,21 @@
         "uncertain": [
             [
                 {
-                    "text": "The streets of five of the lines are from a local history society's chronology of 2012, not from a map of the time."
+                    "text": "The streets of five of the lines are from a local history society's chronology of 2012, not from a map of the time.",
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1905-01-opened",
+                            "el-cerrito-chronology/1905-01-sixth-street-line-by-barrett-avenue-and-8th-street",
+                            "el-cerrito-chronology/1905-01-opened-2",
+                            "el-cerrito-chronology/1905-12-ohio-street-line-to-potrero-avenue",
+                            "el-cerrito-chronology/1905-12-sixth-street-line-south-to-the-ohio-street-line",
+                            "el-cerrito-chronology/1906-02-17-line-west-on-potrero-avenue-to-about-49th-street",
+                            "el-cerrito-chronology/1909-04-10-pullman-line-by-23rd-street-and-railroad-avenue",
+                            "el-cerrito-chronology/1909-06-opened",
+                            "el-cerrito-chronology/1909-06-grand-canyon-line-by-san-pablo-avenue-and-park-avenue"
+                        ],
+                        "reasoning": "The five are the lines along Sixth Street and Ohio Street and to East Shore Park, Pullman and Grand Canyon Park. These are the chronology's words for the streets of each."
+                    }
                 }
             ],
             [

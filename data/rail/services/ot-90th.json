@@ -37,7 +37,12 @@
                 }
             },
             {
-                "text": "That the boulevard is the one now called MacArthur Boulevard, then Foothill Boulevard, is our reading, so the upper end is not certain."
+                "text": "That the boulevard is the one now called MacArthur Boulevard, then Foothill Boulevard, is our reading, so the upper end is not certain.",
+                "basis": {
+                    "claims": ["san-francisco-call/1911-06-13-new-line-in-ninetieth-avenue"],
+                    "reasoning": "The Call does not say which boulevard. It is taken to be the Foothill Boulevard of 1911, which at 90th Avenue is today's MacArthur Boulevard.",
+                    "inferred": true
+                }
             }
         ]
     }

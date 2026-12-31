@@ -110,7 +110,11 @@
                 }
             },
             {
-                "text": "It is drawn on 23rd and 29th avenues, on a best reading."
+                "text": "It is drawn on 23rd and 29th avenues, on a best reading.",
+                "basis": {
+                    "claims": ["gibbs-hill-1911/23rd-ave-unnamed", "gibbs-hill-1911/29th-ave-unnamed"],
+                    "reasoning": "A map of 1911 draws a line where these two avenues lie, and letters neither."
+                }
             }
         ]
     }

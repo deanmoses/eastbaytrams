@@ -135,7 +135,11 @@
                 }
             },
             {
-                "text": "It is drawn on Pleasant Valley and Moraga avenues, on a best reading."
+                "text": "It is drawn on Pleasant Valley and Moraga avenues, on a best reading.",
+                "basis": {
+                    "claims": ["gibbs-hill-1911/pleasant-valley-ave-unnamed", "gibbs-hill-1911/moraga-ave-unnamed"],
+                    "reasoning": "A map of 1911 draws a line where these two avenues lie, and letters neither."
+                }
             }
         ]
     }
