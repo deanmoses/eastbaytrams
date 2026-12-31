@@ -1,0 +1,13 @@
+{
+    "id": "berkeley-gazette",
+    "type": "newspaper",
+    "primary": true,
+    "title": "Berkeley Daily Gazette",
+    "creator": "Berkeley Daily Gazette",
+    "url": "https://www.newspapers.com/paper/the-berkeley-gazette/21933/",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "Read only in the issues of 1900 to 1912."
+    },
+    "reliability": "Berkeley's daily paper, read as scans of the pages at Newspapers.com, which asks for a paid account and has the issues of 1894 to 1912 and 1946 to 1983 only. It reports the town's trams and its council closely. A plan it reports is not always what was built."
+}

@@ -5,8 +5,12 @@
     "from": "Oxford St",
     "to": "Spruce St",
     "basis": {
-        "claims": ["hanson-1959-03/oxford-and-spruce-loop"],
-        "reasoning": "No map was read for this street. The 1900 loop went by Cedar, Spruce, Rose and Oxford streets."
+        "claims": [
+            "hanson-1959-03/oxford-and-spruce-loop",
+            "berkeley-gazette/1900-04-17-extension-to-north-berkeley",
+            "oakland-tribune/1931-12-16-spruce-street-line-to-be-abandoned"
+        ],
+        "reasoning": "No map was read for this street. The Gazette of 1900 has the extension go along Rose Street from Oxford Street to Spruce Street, and the order of 1931 lets the company give up its track on Rose Street between the two."
     },
     "owners": [
         {
@@ -27,13 +31,28 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "about 1900-06",
+                    "date": "1900-12-03",
                     "basis": {
                         "claims": [
-                            "hanson-1959-03/oxford-and-spruce-loop",
-                            "oakland-tribune/1900-06-20-berkeley-station"
+                            "berkeley-gazette/1900-12-04-cars-to-north-berkeley",
+                            "berkeley-gazette/1900-09-03-waiting-for-power"
                         ],
-                        "reasoning": "June or July 1900. In doubt: on 20 June 1900 the newspaper has the line north of Berkeley Station still to be finished in July."
+                        "against": ["hanson-1959-03/oxford-and-spruce-loop"],
+                        "reasoning": "Regular trips began on the evening of 3 December 1900. The track was laid that summer and stood unused for want of electric power, which is why a history of 1959 has June and July."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1932-05-23",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1932-05-17-no-3-line-north-of-hearst-avenue-to-end-monday",
+                            "oakland-tribune/1931-12-16-spruce-street-line-to-be-abandoned"
+                        ],
+                        "reasoning": "The Tribune of Tuesday 17 May 1932 has the trams north of Hearst Avenue stop on the Monday, which is the 23rd, so the last ran on the 22nd. No report from after the day was read."
                     }
                 }
             }

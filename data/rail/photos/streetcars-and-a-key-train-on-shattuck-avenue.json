@@ -42,7 +42,7 @@
             "service": "key-berkeley"
         }
     ],
-    "tracks": ["key-shattuck-ave", "ot-shattuck-ave-north", "ot-shattuck-ave-south", "sp-shattuck-ave"],
+    "tracks": ["key-shattuck-ave", "ot-shattuck-ave-south", "sp-shattuck-ave"],
     "services": ["key-berkeley", "sp-shattuck", "key-4"],
     "companies": ["key-system", "oakland-traction"]
 }

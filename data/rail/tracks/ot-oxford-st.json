@@ -9,9 +9,11 @@
             "gibbs-hill-1911/oxford-st",
             "terminal-railways-1916/oxford-st",
             "hanson-1959-03/oxford-and-spruce-loop",
-            "tundria-1932/oxford-st"
+            "tundria-1932/oxford-st",
+            "berkeley-gazette/1900-04-17-extension-to-north-berkeley",
+            "oakland-tribune/1931-12-16-spruce-street-line-to-be-abandoned"
         ],
-        "reasoning": "The 1911 map shows a jog round the west side of the campus, which Oxford Street fits. The 1916 map letters Oxford Street north from Hearst Avenue. Between University Avenue and Hearst Avenue no map was read for it: it rests on the 1900 extension, which went by Oxford Street from University Avenue to Cedar Street. The route list of 1932 names Oxford Street."
+        "reasoning": "The 1911 map shows a jog round the west side of the campus, which Oxford Street fits. The 1916 map letters Oxford Street north from Hearst Avenue. Between University Avenue and Hearst Avenue no map was read for it: it rests on the extension of 1900, which the Gazette has go by University Avenue to Oxford Street and north on it, and on the order of 1931, which starts the track given up at Oxford Street and Hearst Avenue. The route list of 1932 names Oxford Street."
     },
     "stretches": [
         {
@@ -48,13 +50,29 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "about 1900-06",
+                    "date": "1900-12-03",
                     "basis": {
                         "claims": [
-                            "hanson-1959-03/oxford-and-spruce-loop",
-                            "oakland-tribune/1900-06-20-berkeley-station"
+                            "berkeley-gazette/1900-12-04-cars-to-north-berkeley",
+                            "berkeley-gazette/1900-09-03-waiting-for-power"
                         ],
-                        "reasoning": "June or July 1900. In doubt: on 20 June 1900 the newspaper has the line north of Berkeley Station still to be finished in July. The loop came back down Oxford Street from Rose Street."
+                        "against": ["hanson-1959-03/oxford-and-spruce-loop"],
+                        "reasoning": "Regular trips began on the evening of 3 December 1900. The track was laid that summer and stood unused for want of electric power, which is why a history of 1959 has June and July."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Hearst Ave", "Rose St"],
+            "when": {
+                "to": {
+                    "date": "1932-05-23",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1932-05-17-no-3-line-north-of-hearst-avenue-to-end-monday",
+                            "oakland-tribune/1931-12-16-spruce-street-line-to-be-abandoned"
+                        ],
+                        "reasoning": "The Tribune of Tuesday 17 May 1932 has the trams north of Hearst Avenue stop on the Monday, which is the 23rd, so the last ran on the 22nd. No report from after the day was read."
                     }
                 }
             }

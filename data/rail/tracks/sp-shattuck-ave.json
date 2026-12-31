@@ -105,5 +105,5 @@
             "services": ["key-berkeley"]
         }
     ],
-    "beside": ["key-shattuck-ave", "ot-shattuck-ave-north", "ot-shattuck-ave-south"]
+    "beside": ["key-shattuck-ave", "ot-shattuck-ave-south"]
 }

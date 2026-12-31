@@ -2,13 +2,32 @@
     "id": "ot-spruce-st",
     "name": "Spruce Street",
     "street": "Spruce St",
-    "from": "Rose St",
+    "from": "Cedar St",
     "to": "Arch St",
     "basis": {
-        "claims": ["terminal-railways-1916/spruce-st"],
-        "reasoning": "The 1916 map marks the end of track where Arch Street meets Spruce, and letters Spruce Street from there south to about Cedar Street. Which cross street joined it to the Oxford Street track could not be made out: Rose Street is taken: it is where the Oxford Street track starts, and the second reading chose it too. The map letters the Oxford Street and Spruce Street tracks side by side for some three blocks."
+        "claims": [
+            "terminal-railways-1916/spruce-st",
+            "berkeley-gazette/1900-04-17-extension-to-north-berkeley",
+            "berkeley-gazette/1912-08-31-car-track-on-spruce-street-between-vine-and-cedar",
+            "oakland-tribune/1931-12-16-spruce-street-line-to-be-abandoned",
+            "berkeley-gazette/1911-06-20-oakland-traction-bid-for-spruce-street-franchise"
+        ],
+        "against": ["berkeley-gazette/1900-12-04-one-car-over-the-loop"],
+        "reasoning": "The 1916 map marks the end of track where Arch Street meets Spruce Street, which is by Los Angeles Avenue, and letters Spruce Street from there south to about Cedar Street. South of Rose Street the track was one side of the loop of 1900: the Gazette of April 1900 has the loop go by Spruce Street from Rose Street to Cedar Street, a car track lay on Spruce Street between Vine and Cedar streets in 1912, and the order of 1931 gives up track on Spruce Street and on Cedar Street between Spruce and Oxford streets. The Gazette's report of the first trips, in December 1900, has the loop go by Arch Street, one block east. It is alone in that, and Spruce Street is held. North of Rose Street the track is the extension of 1911, for which Oakland Traction bid."
     },
     "owners": [
+        {
+            "company": "oakland-traction",
+            "when": {
+                "on": {
+                    "date": "1911-06-20"
+                }
+            },
+            "basis": {
+                "claims": ["berkeley-gazette/1911-06-20-oakland-traction-bid-for-spruce-street-franchise"],
+                "reasoning": "The city accepted Oakland Traction's bid for the franchise north of Rose Street on that day."
+            }
+        },
         {
             "company": "key-system",
             "when": {
@@ -19,6 +38,56 @@
             "basis": {
                 "claims": ["terminal-railways-1916/spruce-st"],
                 "reasoning": "The map of 1916 is the San Francisco-Oakland Terminal Railways' map of its own lines, and that company is the Key System under an earlier name. It letters this street along track. The map of 1911 shows the loop to the south and no line north of it, so nothing says whose these rails were before."
+            }
+        }
+    ],
+    "use": [
+        {
+            "between": ["Cedar St", "Rose St"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1900-12-03",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1900-12-04-cars-to-north-berkeley",
+                            "berkeley-gazette/1900-09-03-waiting-for-power"
+                        ],
+                        "against": ["hanson-1959-03/oxford-and-spruce-loop"],
+                        "reasoning": "Regular trips began on the evening of 3 December 1900. The track was laid that summer and stood unused for want of electric power, which is why a history of 1959 has June and July."
+                    }
+                }
+            }
+        },
+        {
+            "between": ["Rose St", "Arch St"],
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "by 1911-12-22",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1911-12-22-new-line-on-spruce-street",
+                            "berkeley-gazette/1911-09-20-work-on-spruce-street-extension-begun"
+                        ],
+                        "reasoning": "Work began on 19 September 1911, and an advertisement of 22 December calls the line on Spruce Street new. The first day was not found.",
+                        "inferred": true
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1932-05-23",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1932-05-17-no-3-line-north-of-hearst-avenue-to-end-monday",
+                            "oakland-tribune/1931-12-16-spruce-street-line-to-be-abandoned"
+                        ],
+                        "reasoning": "The Tribune of Tuesday 17 May 1932 has the trams north of Hearst Avenue stop on the Monday, which is the 23rd, so the last ran on the 22nd. No report from after the day was read."
+                    }
+                }
             }
         }
     ]

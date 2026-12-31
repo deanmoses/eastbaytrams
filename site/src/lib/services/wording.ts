@@ -63,7 +63,7 @@ export function eraOf(service: Pick<ServicePage, 'type' | 'heading' | 'span'>): 
     return `${onlyClosed(service) ? 'Until' : 'From'} ${from}, ${who} carried passengers`;
 }
 
-/** Its longest streets, in a sentence: all of them where there are three or fewer. */
+/** Its longest streets, in a sentence: all of them where there are four or fewer, since "one other street" is as long as its name. */
 export function alongOf(service: {
     type: ServicePage['type'];
     streets: Pick<StreetRidden, 'name' | 'metres'>[];
@@ -71,7 +71,7 @@ export function alongOf(service: {
     const streets = service.streets.toSorted((x, y) => y.metres - x.metres).map((street) => street.name);
     if (streets.length === 0) return '';
     const more = streets.length - 3;
-    const told = more > 0 ? [...streets.slice(0, 3), counted(more, 'other street')] : streets;
+    const told = more > 1 ? [...streets.slice(0, 3), counted(more, 'other street')] : streets;
     return `${service.type === 'train' ? 'They' : 'Its trams'} ran along ${list.format(told)}.`;
 }
 

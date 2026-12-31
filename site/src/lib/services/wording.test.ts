@@ -28,6 +28,7 @@ test('the longest three streets are named, and the rest counted', () => {
     const streets = ['A', 'B', 'C', 'D', 'E'].map((name, at) => ({ name, metres: 100 * (at + 1) }));
     assert.equal(alongOf({ type: 'tram', streets }), 'Its trams ran along E, D, C, and two other streets.');
     assert.equal(alongOf({ type: 'train', streets: streets.slice(0, 2) }), 'They ran along B and A.');
+    assert.equal(alongOf({ type: 'tram', streets: streets.slice(0, 4) }), 'Its trams ran along D, C, B, and A.');
     assert.equal(alongOf({ type: 'tram', streets: [] }), '');
 });
 

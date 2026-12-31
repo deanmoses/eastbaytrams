@@ -2,11 +2,16 @@
     "id": "ot-hearst-ave",
     "name": "Hearst Avenue",
     "street": "Hearst Ave",
-    "from": "Shattuck Ave",
+    "from": "Oxford St",
     "to": "Euclid Ave",
     "basis": {
-        "claims": ["terminal-railways-1916/hearst-ave", "gibbs-hill-1911/hearst-ave"],
-        "reasoning": "The 1911 map brings the line along Hearst Avenue from Shattuck Avenue."
+        "claims": [
+            "terminal-railways-1916/hearst-ave",
+            "gibbs-hill-1911/hearst-ave",
+            "berkeley-gazette/1902-02-18-franchise-by-oxford-street-and-hearst-avenue",
+            "berkeley-gazette/1903-01-02-line-east-on-hearst-avenue-from-oxford-street"
+        ],
+        "reasoning": "The maps of 1911 and 1916 draw the line along Hearst Avenue. Its west end is Oxford Street: the franchise of 1902 comes to Hearst Avenue by Oxford Street from University Avenue, and the Gazette of January 1903 has the line being built run east on Hearst Avenue from Oxford Street. The first reading of the 1911 map brought it from Shattuck Avenue, which no source of the time has."
     },
     "owners": [
         {
