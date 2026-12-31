@@ -1,0 +1,12 @@
+{
+    "id": "berkeley-historical-plaque-project",
+    "type": "website",
+    "primary": false,
+    "title": "Berkeley Historical Plaque Project",
+    "creator": "Berkeley Historical Society and Museum",
+    "url": "https://berkeleyplaques.org/",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "The words of the plaques that stand at Berkeley's landmarks, with a page for each. Written long after by people who know the town's history. A page names no sources."
+}
