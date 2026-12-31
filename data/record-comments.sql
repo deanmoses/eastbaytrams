@@ -5,7 +5,9 @@ comment on view claims is 'What one source says about one thing. It holds nothin
 comment on column claims."id" is 'A claim''s id: its source''s id, a slash, and a few words for what it says. It is the claim''s path under data/evidence/claims/, without .json.';
 comment on column claims."source" is 'The source it was read in, by id: a record in data/evidence/sources/.';
 comment on column claims."url" is 'The page where the claim can be checked: the issue, the article or the sheet, not the source as a whole.';
+comment on column claims."access" is 'What the page at `url` asks of a reader before it shows the source. Left out where anyone can open it. It is the claim''s and not the source''s, since one paper is read at several archives.';
 comment on column claims."issued" is 'The date of the issue it was read in, where the source is a run of issues.';
+comment on column claims."headline" is 'The heading the item is printed under, as printed, without its closing full stop. Left out where it has none of its own, as a council''s report, a notice or an advertisement.';
 comment on column claims."locator" is 'Where in the source it is: the page, the sheet, the volume or the decision''s number, as `volume 27, pages 191 to 200`.';
 comment on column claims."quote" is 'The source''s own words, copied exactly and kept to a sentence or two. Words read as OCR keep the OCR''s misread letters. Left out where the source has no words to copy, as a line drawn on a map.';
 comment on column claims."statement" is 'What the source says, in our plain words, and no more than it says. Needed where there is no quote, as for a line drawn on a map. Left out where the quote says it plainly enough, or where nobody has yet put it in plain words.';

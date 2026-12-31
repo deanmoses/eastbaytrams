@@ -31,6 +31,8 @@ export interface Note {
     citation: Citation;
     /** Where in the source it is: the page, the sheet or the volume. */
     locator: string | undefined;
+    /** What the page it was read on asks of a reader before it shows the source. None where anyone can open it. */
+    access: Claim['access'];
     /**
      * What the source says there. A note a number leads to says one thing. One that is only listed gathers all that
      * was read in the same place, so a work quoted four times is cited once.
@@ -132,6 +134,7 @@ export function noteBook(claims: Map<string, Claim>, sources: Sources, from: str
                 n,
                 citation,
                 locator: claim.locator,
+                access: claim.access,
                 says: saidBy(claim),
                 asOf: source['as of'],
                 marked,

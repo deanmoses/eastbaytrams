@@ -2,10 +2,12 @@
     "id": "berkeley-gazette/1900-06-19-track-to-north-berkeley-by-july",
     "source": "berkeley-gazette",
     "url": "https://www.newspapers.com/image/608444377/",
+    "access": "subscription",
     "issued": "1900-06-19",
+    "headline": "First Car Today",
     "locator": "page 1",
     "quote": "The track to North Berkeley will be finished by July 26, after which date car service will begin on it.",
     "medium": "scan",
     "accessed": "2026-12-31",
-    "context": "Under the heading \"First Car Today.\", of the first car over the extension to Berkeley station that afternoon."
+    "context": "It is of the first car over the extension to Berkeley station that afternoon."
 }

@@ -12,7 +12,8 @@
 // - Photographs: nothing free as published before 1931 is dated later, a printed photograph is no younger than its
 //   print, a repeat names another photograph, and photos/images.json fits its schema and holds only photographs.
 // - Claims: every claim is cited by a record or named in docs/research/, a trace's page cites only the trace's own
-//   claims, and no page's copy cites a claim whose source was not opened.
+//   claims, no page's copy cites a claim whose source was not opened, and the claims read at one site agree on
+//   whether its links ask for a subscription.
 // - Links: a link in a page's copy leads to a record that has a page or to an address on the web, never to its own
 //   page, and no field of a page holds a bracket, asterisk or backtick but those that make a link in a `text`.
 //
@@ -164,6 +165,19 @@ for (const [id, claim] of claims) {
     if (typeof source !== 'string') continue;
     if (!sources.has(source)) problems.push(`claim ${id}: no source ${source} in data/evidence/sources/`);
     if (!id.startsWith(`${source}/`)) problems.push(`claim ${id}: its id has to start with its source, ${source}`);
+}
+
+// A site asks every reader for a subscription or none: a claim that leaves `access` out beside one that has it was
+// forgotten, and its note would send a reader to a wall unwarned.
+const walled = new Map<string, string>();
+for (const [id, claim] of claims) {
+    if (claim['access'] !== undefined) walled.set(new URL(textOf(claim['url'])).host, id);
+}
+for (const [id, claim] of claims) {
+    const like = walled.get(new URL(textOf(claim['url'])).host);
+    if (like !== undefined && claim['access'] === undefined) {
+        problems.push(`claim ${id}: it has no access, and ${like}, read at the same site, has one`);
+    }
 }
 
 // A claim has to be cited by a record, in `claims` or `against`, or named in the research, where it is something to read.

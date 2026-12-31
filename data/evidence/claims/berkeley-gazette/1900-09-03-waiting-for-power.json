@@ -2,11 +2,13 @@
     "id": "berkeley-gazette/1900-09-03-waiting-for-power",
     "source": "berkeley-gazette",
     "url": "https://www.newspapers.com/image/608454773/",
+    "access": "subscription",
     "issued": "1900-09-03",
+    "headline": "Waiting for Power",
     "locator": "page 5",
     "quote": "It is probable that the North Berkeley electric car extension will not be operated until next January. The delay is due to the scarcity of electric power with which to run the cars.",
     "statement": "The North Berkeley extension was built but not run, for want of electric power.",
     "medium": "scan",
     "accessed": "2026-12-31",
-    "context": "Under the heading \"Waiting for Power.\" It goes on that the engines supplying the Telegraph avenue line are taxed to their utmost capacity. The rest of the item was not read."
+    "context": "It goes on that the engines supplying the Telegraph avenue line are taxed to their utmost capacity. The rest of the item was not read."
 }

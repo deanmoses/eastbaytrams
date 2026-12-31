@@ -161,3 +161,20 @@ test('a claim that says otherwise than a fact with no number is listed after it,
         ],
     );
 });
+
+test('a note has the heading its claim was printed under, and what its link asks of a reader', () => {
+    const read = claim('headed', {
+        quote: 'Regular trips began.',
+        headline: 'Cars to North Berkeley',
+        access: 'subscription',
+    });
+    const notes = noteBook(new Map([[read.id, read], ...claims]), sources, 'a record');
+    notes.cite([read.id, 'a-paper/opened']);
+    assert.deepEqual(
+        notes.notes.map((note) => [note.citation.headline, note.access]),
+        [
+            ['Cars to North Berkeley', 'subscription'],
+            [undefined, undefined],
+        ],
+    );
+});

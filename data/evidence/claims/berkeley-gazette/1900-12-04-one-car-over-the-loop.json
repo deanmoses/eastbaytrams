@@ -2,11 +2,13 @@
     "id": "berkeley-gazette/1900-12-04-one-car-over-the-loop",
     "source": "berkeley-gazette",
     "url": "https://www.newspapers.com/image/608456890/",
+    "access": "subscription",
     "issued": "1900-12-04",
+    "headline": "Cars to North Berkeley",
     "locator": "page 5",
     "quote": "At present but one car is run over the loop which extends as follows: Along Stanford place to University avenue, along University avenue to Oxford street; along Oxford street to Cedar street; along Cedar street to Arch street; along Arch street to Rose street; along Rose street to Oxford street; along Oxford street to the starting point. At the present time the trips are from 12 to 15 minutes apart",
     "statement": "One car ran round the loop, every twelve to fifteen minutes. The item has the loop go by Arch Street.",
     "medium": "scan",
     "accessed": "2026-12-31",
-    "context": "Under the heading \"Cars to North Berkeley.\" Arch Street is one block east of Spruce Street."
+    "context": "Arch Street is one block east of Spruce Street."
 }

@@ -16,9 +16,19 @@
             "description": "The page where the claim can be checked: the issue, the article or the sheet, not the source as a whole.",
             "$ref": "common.schema.json#/$defs/url"
         },
+        "access": {
+            "description": "What the page at `url` asks of a reader before it shows the source. Left out where anyone can open it. It is the claim's and not the source's, since one paper is read at several archives.",
+            "enum": ["subscription"]
+        },
         "issued": {
             "description": "The date of the issue it was read in, where the source is a run of issues.",
             "$ref": "common.schema.json#/$defs/date"
+        },
+        "headline": {
+            "description": "The heading the item is printed under, as printed, without its closing full stop. Left out where it has none of its own, as a council's report, a notice or an advertisement.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "[^.]$"
         },
         "locator": {
             "description": "Where in the source it is: the page, the sheet, the volume or the decision's number, as `volume 27, pages 191 to 200`.",

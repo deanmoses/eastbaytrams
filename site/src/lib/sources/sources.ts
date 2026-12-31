@@ -19,6 +19,8 @@ export interface Citation {
     /** Who wrote it or issued it. Left out where the title or the publication already names them. */
     author: string | undefined;
     title: string;
+    /** The heading the piece was printed under, where the work is a run of issues and the claim gives one. */
+    headline: string | undefined;
     /** Whether the title is of one piece in a larger work, and so goes in quotation marks. */
     piece: boolean;
     /** The publication it appeared in. */
@@ -37,7 +39,10 @@ const within = (whole: string | undefined, part: string): boolean =>
  * creator who is the work itself, as a newspaper is its own, or who is only a site's address, is no author. A date the
  * title or the publication already gives is not said twice.
  */
-export function citationOf(source: Source, read?: { url: string; issued?: string | undefined }): Citation {
+export function citationOf(
+    source: Source,
+    read?: { url: string; issued?: string | undefined; headline?: string | undefined },
+): Citation {
     const { creator, title, 'part of': partOf } = source;
     const issued = source.issued ?? read?.issued;
     const year = issued?.slice(0, 4);
@@ -45,6 +50,7 @@ export function citationOf(source: Source, read?: { url: string; issued?: string
     return {
         author: named || /\.[a-z]{2,}$/v.test(creator) ? undefined : creator,
         title,
+        headline: read?.headline,
         piece: partOf !== undefined,
         publication: partOf,
         issued: year !== undefined && (within(title, year) || within(partOf, year)) ? undefined : issued,

@@ -1,6 +1,6 @@
 <!--
 @component
-What one note says: the source as it was read, where in it, and its words. Words a
+What one note says: the source as it was read, where in it, what its link asks of a reader, and its words. Words a
 machine read from a scan are shown as it read them, and say so. It is a run of
 words with no element round it: `Notes.svelte` puts it in a list item and in the card beside a number.
 -->
@@ -26,6 +26,7 @@ words with no element round it: `Notes.svelte` puts it in a list item and in the
     </a>{where === undefined ? '.' : ','}{/if}{#if where !== undefined}{gap}{note.short === undefined
         ? where
         : note.locator}.{/if}
+{#if note.access === 'subscription'}The link needs a subscription.{/if}
 {#if note.otherwise}<i>Says otherwise.</i>{/if}
 {#if note.asOf !== undefined}Shows the lines of <DateInWords date={note.asOf} />.{/if}
 {#each note.says as said (said.words)}

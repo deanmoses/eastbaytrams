@@ -2,10 +2,12 @@
     "id": "berkeley-gazette/1903-01-02-line-east-on-hearst-avenue-from-oxford-street",
     "source": "berkeley-gazette",
     "url": "https://www.newspapers.com/image/608420664/",
+    "access": "subscription",
     "issued": "1903-01-02",
+    "headline": "New Car Line Being Constructed",
     "locator": "page 1",
     "quote": "The line will run east along Hearst avenue from Oxford street to Euclid avenue and along Euclid to Hilgard avenue.",
     "medium": "scan",
     "accessed": "2026-12-31",
-    "context": "Under the heading \"New Car Line Being Constructed\", of the Scenic Park addition to the Oakland Transit Company's line."
+    "context": "It is of the Scenic Park addition to the Oakland Transit Company's line."
 }
