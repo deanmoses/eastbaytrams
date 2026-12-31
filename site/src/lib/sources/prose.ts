@@ -2,7 +2,8 @@
 // notes it rests on. Every history page's copy goes through here, so that a service's, a town's, a company's and a
 // trace's words are cited the same way. It reads no file itself.
 import type { Basis, Dated, Paragraph } from '../../built/schemas/company.d.ts';
-import { inWords } from '../words.ts';
+import { plain } from '../rail/records.ts';
+import { dateWords } from '../words.ts';
 import type { Mark, NoteBook } from './notes.ts';
 import { citationOf } from './sources.ts';
 import type { Citation, Sources } from './sources.ts';
@@ -43,8 +44,8 @@ export const proseOf = (book: NoteBook, written: Paragraph[] = []): CitedPassage
 
 /** A dated fact of a record as a page shows it. */
 export const datedOf = (book: NoteBook, dated: Dated): DatedFact => ({
-    date: dated.date,
-    when: inWords(dated.date, dated.when),
+    date: plain(dated.date),
+    when: dateWords(dated.date),
     label: dated.label,
     what: dated.what,
     marks: marksOf(book, dated.basis),

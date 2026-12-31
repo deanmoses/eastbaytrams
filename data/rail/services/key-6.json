@@ -56,20 +56,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "6-college",
-        "title": "College",
-        "photo": "broadway-oakland-1906",
-        "caveat": [
-            {
-                "text": "The Thousand Oaks branch is not drawn.",
-                "basis": {
-                    "claims": ["tundria-1932/route-6"],
-                    "reasoning": "The list of 1932 ends the route at Kensington and Thousand Oaks, and names no street of the branch."
-                }
-            }
-        ]
-    },
     "routings": [
         {
             "when": {
@@ -143,5 +129,19 @@
                 }
             }
         }
-    ]
+    ],
+    "page": {
+        "slug": "6-college",
+        "title": "College",
+        "photo": "broadway-oakland-1906",
+        "caveat": [
+            {
+                "text": "The Thousand Oaks branch is not drawn.",
+                "basis": {
+                    "claims": ["tundria-1932/route-6"],
+                    "reasoning": "The list of 1932 ends the route at Kensington and Thousand Oaks, and names no street of the branch."
+                }
+            }
+        ]
+    }
 }

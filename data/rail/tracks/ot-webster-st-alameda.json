@@ -29,8 +29,8 @@
                     "gibbs-hill-1911/webster-street-line-back-to-santa-clara-avenue",
                     "gibbs-hill-1911/webster-st"
                 ],
-                "inferred": true,
-                "reasoning": "A Railroad Commission decision of 15 December 1915 counts the houses between Buena Vista Avenue and Central Avenue as served by the company's tram line on Webster Street, so the track ran at least as far as Central Avenue. The 1911 map draws the line on down Webster Street past Santa Clara Avenue. How far the rails went is inferred."
+                "reasoning": "A Railroad Commission decision of 15 December 1915 counts the houses between Buena Vista Avenue and Central Avenue as served by the company's tram line on Webster Street, so the track ran at least as far as Central Avenue. The 1911 map draws the line on down Webster Street past Santa Clara Avenue. How far the rails went is inferred.",
+                "inferred": true
             }
         }
     ],
@@ -50,8 +50,8 @@
     ],
     "use": [
         {
-            "power": "electric",
             "between": ["Atlantic Ave", "Santa Clara Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1893-05-07",
@@ -75,8 +75,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["Santa Clara Ave", "Central Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1893-05-07",

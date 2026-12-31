@@ -57,10 +57,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "22-fruitvale-avenue",
-        "title": "Fruitvale Avenue"
-    },
     "routings": [
         {
             "when": {
@@ -84,5 +80,9 @@
                 }
             ]
         }
-    ]
+    ],
+    "page": {
+        "slug": "22-fruitvale-avenue",
+        "title": "Fruitvale Avenue"
+    }
 }

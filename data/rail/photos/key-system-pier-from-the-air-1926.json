@@ -9,14 +9,13 @@
         "issued": "1926-07-10",
         "locator": "no. 2, p. 53"
     },
-    "page": "https://archive.org/details/transit-journal-1932_1926-07-10_68_2/page/n4",
+    "url": "https://archive.org/details/transit-journal-1932_1926-07-10_68_2/page/n4",
     "file": "https://archive.org/download/transit-journal-1932_1926-07-10_68_2/page/n4.jpg",
     "whole page": true,
     "crop": [0.0192, 0.2926, 0.8901, 0.5901],
     "quality": "good; about 2250 px wide; grey camera scan of a halftone",
     "holder": "Internet Archive",
-    "date": "1926-07",
-    "when": "by",
+    "date": "by 1926-07",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. 68, no. 2, July 10 1926",

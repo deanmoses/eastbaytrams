@@ -4,7 +4,7 @@
     "primary": false,
     "title": "Richmond street art murals refurbished",
     "creator": "Richmond Confidential",
-    "isPartOf": "Richmond Confidential",
+    "part of": "Richmond Confidential",
     "issued": "2023-10-10",
     "url": "https://richmondconfidential.org/2023/10/10/richmond-street-art-murals-refurbished/",
     "rights": {

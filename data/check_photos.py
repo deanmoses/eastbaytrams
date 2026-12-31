@@ -33,8 +33,6 @@ LICENSES = (
     "CC BY-SA 3.0",
     "CC BY-SA 4.0",
 )
-# The East Bay, with room to spare: a point outside it is a slip of the hand.
-WEST, SOUTH, EAST, NORTH = -122.45, 37.55, -121.95, 38.05
 # How near a corner's point a track has to pass to be one of the corner's, in meters. A judgment: wide enough for both
 # sides of a broad street, and too narrow to reach the next block.
 NEAR = 60
@@ -144,9 +142,7 @@ def faults() -> list[str]:
             east, north = place["point"]
             if place["sure"] != "corner":
                 fault("has a point, and its place is not known to the corner")
-            if not (WEST < east < EAST and SOUTH < north < NORTH):
-                fault(f"its point {place['point']} is not in the East Bay")
-            elif (east, north) not in crossings:
+            if (east, north) not in crossings:
                 fault(f"its point {place['point']} is no corner of two streets in maps/addresses/data/")
             # A corner's services are worked out, so that one drawn later is not left off.
             here = set()

@@ -8,6 +8,18 @@
         "claims": ["railroad-commission-volumes/yerba-buena-ave", "gibbs-hill-1911/yerba-buena-ave-unnamed"],
         "reasoning": "The street is the one that fits where the line lies. The Oakland, Antioch and Eastern's trains, later the San Francisco-Sacramento Railroad's, ran over this track to the pier under an agreement of 30 January 1911: a Railroad Commission decision of December 1924 gives their way as 40th Street to Spring Street, across Adeline Street, a right of way across San Pablo Avenue, and Yerba Buena Avenue."
     },
+    "stretches": [
+        {
+            "between": ["Key Route Pier", "Yerba Buena Avenue at Hollis Street"],
+            "basis": {
+                "claims": [
+                    "usgs-oakland-west-1949/key-system-yards",
+                    "city-of-emeryville/subway-used-by-the-water-district"
+                ],
+                "reasoning": "Through the company's yards, where there is no street today."
+            }
+        }
+    ],
     "owners": [
         {
             "company": "key-system",
@@ -50,17 +62,5 @@
             }
         }
     ],
-    "beside": ["ot-yerba-buena-ave"],
-    "stretches": [
-        {
-            "between": ["Key Route Pier", "Yerba Buena Avenue at Hollis Street"],
-            "basis": {
-                "claims": [
-                    "usgs-oakland-west-1949/key-system-yards",
-                    "city-of-emeryville/subway-used-by-the-water-district"
-                ],
-                "reasoning": "Through the company's yards, where there is no street today."
-            }
-        }
-    ]
+    "beside": ["ot-yerba-buena-ave"]
 }

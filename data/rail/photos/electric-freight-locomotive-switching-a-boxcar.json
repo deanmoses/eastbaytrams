@@ -7,14 +7,13 @@
         "source": "alameda-county-ideal-place-1915",
         "locator": "p. 45"
     },
-    "page": "https://archive.org/details/cu31924014115806/page/n176",
+    "url": "https://archive.org/details/cu31924014115806/page/n176",
     "file": "https://archive.org/download/cu31924014115806/page/n176.jpg",
     "whole page": true,
     "crop": [0.0974, 0.0681, 0.8726, 0.3798],
     "quality": "good, hard contrast; about 1300 px wide on the 1487 px page",
     "holder": "Cornell University Library",
-    "date": "1915",
-    "when": "by",
+    "date": "by 1915",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Alameda County, the Ideal Place for Your California Home, Oakland: Board of Supervisors, 1915",

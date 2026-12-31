@@ -3,7 +3,7 @@
     "title": "City Hall, Oakland, 1923 postcard",
     "shows": "The tall City Hall seen from above across its triangular plaza. In the street along the left a single streetcar runs among parked and moving automobiles, with the H.C. Capwell Co. sign on a building behind.",
     "weak": "nothing to see",
-    "page": "https://www.loc.gov/pictures/item/2018645166/",
+    "url": "https://www.loc.gov/pictures/item/2018645166/",
     "file": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/55300/55324u.tif",
     "holder": "Library of Congress, Prints & Photographs Division, Postcard collection, PCRD 1 - California - Oakland, no. 3b; LC-DIG-ppmsca-55324",
     "maker": "Bardell (souvenir viewbook \"Bardell Fototone Miniatures - Oakland\")",
@@ -18,8 +18,8 @@
     "place": {
         "where": "City Hall plaza, 14th Street and San Pablo Avenue, Oakland",
         "town": "Oakland",
-        "point": [-122.27114, 37.80431],
         "sure": "corner",
+        "point": [-122.27114, 37.80431],
         "from": "reading"
     },
     "cars": [

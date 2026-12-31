@@ -26,7 +26,7 @@ const entry = (id: string, more: Partial<PhotoEntry>): PhotoEntry => ({
     id,
     title: id,
     shows: id,
-    page: 'https://example.org',
+    url: 'https://example.org',
     holder: 'A library',
     date: '1908',
     rights: { reason: 'published before 1931' },
@@ -69,9 +69,9 @@ test("a photograph whose every car is another service's is left out, and the emp
 test('a photograph surely taken before a service began or after it ended is left out', () => {
     const made: PhotoEntry[] = [
         entry('before', { date: '1902' }),
-        entry('long-before', { date: '1895', when: 'about' }),
-        entry('maybe-before', { date: '1903', when: 'about' }),
-        entry('by-a-later-year', { date: '1930', when: 'by' }),
+        entry('long-before', { date: 'about 1895' }),
+        entry('maybe-before', { date: 'about 1903' }),
+        entry('by-a-later-year', { date: 'by 1930' }),
         entry('during', { date: '1920' }),
         entry('after', { date: '1950' }),
     ];

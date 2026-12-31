@@ -23,8 +23,8 @@
             "between": ["San Pablo Ave", "Telegraph Ave"],
             "basis": {
                 "claims": ["san-francisco-call/1912-03-12-twenty-first-street-line", "san-francisco-call/21st-st"],
-                "inferred": true,
-                "reasoning": "The San Francisco Call of 12 March 1912 has Jones Street here, between Telegraph Avenue and San Pablo Avenue. Jones Street is taken to be today's 21st Street there, which is a guess."
+                "reasoning": "The San Francisco Call of 12 March 1912 has Jones Street here, between Telegraph Avenue and San Pablo Avenue. Jones Street is taken to be today's 21st Street there, which is a guess.",
+                "inferred": true
             }
         }
     ],
@@ -47,8 +47,8 @@
     ],
     "use": [
         {
-            "power": "electric",
             "between": ["Curtis St", "San Pablo Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1912-03-21",
@@ -77,8 +77,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["San Pablo Ave", "Telegraph Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1912-03-21",

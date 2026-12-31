@@ -30,7 +30,7 @@ The network map component, drawing the historic network in several ways. A devel
     const dates = $derived(
         [
             ...new Set(
-                stretches.flatMap((stretch) => stretch.properties.evidence.flatMap((claim) => claim.shows ?? [])),
+                stretches.flatMap((stretch) => stretch.properties.evidence.flatMap((claim) => claim.asOf ?? [])),
             ),
         ].toSorted((a, b) => a.localeCompare(b)),
     );

@@ -24,8 +24,8 @@
     ],
     "use": [
         {
-            "power": "horse",
             "part": "Market Street, 24th Street, Adeline Street and Hollis Street",
+            "power": "horse",
             "when": {
                 "from": {
                     "date": "1881",

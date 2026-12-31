@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import type { NetworkMap } from '../../built/schemas/network-map.d.ts';
 import { readMap, readRecords } from '../rail/read-records.ts';
 import type { Service } from '../rail/records.ts';
-import { bestBasis, isStretch } from './drawing.ts';
+import { surest, isStretch } from './drawing.ts';
 import { isNetworkMap, networkOf } from './network.ts';
 
 const tram = { id: 'key-1', type: 'tram', company: 'key-system' } as const;
@@ -30,7 +30,9 @@ const made: NetworkMap = {
                 tracks: [
                     {
                         id: 'ot-shared-st',
-                        evidence: [{ basis: 'read', source: 'a-list', shows: '1932-12-05', claims: ['a-list/shared'] }],
+                        evidence: [
+                            { certainty: 'read', source: 'a-list', 'as of': '1932-12-05', claims: ['a-list/shared'] },
+                        ],
                         // One service by two routings, and by one of them twice over.
                         services: [
                             { ...tram, when: { on: '1932-12-05' } },
@@ -40,7 +42,9 @@ const made: NetworkMap = {
                     },
                     {
                         id: 'key-shared-st',
-                        evidence: [{ basis: 'inferred', source: 'a-map', shows: '1911-07', claims: ['a-map/shared'] }],
+                        evidence: [
+                            { certainty: 'inferred', source: 'a-map', 'as of': '1911-07', claims: ['a-map/shared'] },
+                        ],
                         use: [{ power: 'electric', when: { from: '1903' }, claims: ['a-map/opened'] }],
                         services: [{ id: 'key-train', type: 'train', company: 'key-system' }],
                     },
@@ -61,7 +65,7 @@ const made: NetworkMap = {
                 tracks: [
                     {
                         id: 'ot-own-st',
-                        evidence: [{ basis: 'guessed' }],
+                        evidence: [{ certainty: 'guessed' }],
                         services: [
                             { ...tram, when: { from: '1905', to: '1948' } },
                             { id: 'ot-own', type: 'tram', company: 'oakland-traction' },
@@ -84,7 +88,7 @@ const made: NetworkMap = {
                 tracks: [
                     {
                         id: 'sp-far-st',
-                        evidence: [{ basis: 'read', source: 'a-map', claims: ['a-map/far'] }],
+                        evidence: [{ certainty: 'read', source: 'a-map', claims: ['a-map/far'] }],
                         services: [{ id: 'sp-train', type: 'train', company: 'southern-pacific' }],
                     },
                 ],
@@ -98,8 +102,7 @@ const made: NetworkMap = {
         {
             type: 'Feature',
             geometry: { type: 'Point', coordinates: [-122.25, 37.87] },
-            // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the map file gives it
-            properties: { end: 'B St', tracks: ['ot-own-st'], goes_on: true },
+            properties: { end: 'B St', tracks: ['ot-own-st'], 'goes on': true },
         },
         {
             type: 'Feature',
@@ -134,13 +137,13 @@ test('a stretch has the kinds of the services on all its tracks, each once for e
 test("on a shared street each track's evidence counts for the kinds of its own services, and no other", () => {
     assert.ok(shared && own);
     assert.deepEqual(shared.properties.evidence, [
-        { kind: 'tram', basis: 'read', source: 'a-list', shows: '1932-12-05' },
-        { kind: 'key', basis: 'inferred', source: 'a-map', shows: '1911-07' },
+        { kind: 'tram', certainty: 'read', source: 'a-list', asOf: '1932-12-05' },
+        { kind: 'key', certainty: 'inferred', source: 'a-map', asOf: '1911-07' },
     ]);
-    assert.equal(bestBasis(shared, 'tram'), 'read');
-    assert.equal(bestBasis(shared, 'key'), 'inferred');
+    assert.equal(surest(shared, 'tram'), 'read');
+    assert.equal(surest(shared, 'key'), 'inferred');
     // Two services of one kind on one track give its evidence once.
-    assert.deepEqual(own.properties.evidence, [{ kind: 'tram', basis: 'guessed' }]);
+    assert.deepEqual(own.properties.evidence, [{ kind: 'tram', certainty: 'guessed' }]);
 });
 
 test('what no page reads stays in the file: a track’s dated use, and the claims', () => {
@@ -156,8 +159,7 @@ test('an end has the kinds of the services that end there and of those on the tr
         ends.map((end) => end.properties),
         [
             { end: 'A St', kinds: ['tram', 'key'], last: true },
-            // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the map file gives it
-            { end: 'B St', kinds: ['tram'], goes_on: true },
+            { end: 'B St', kinds: ['tram'], goesOn: true },
             { end: 'Far St', kinds: ['sp'], last: false },
         ],
     );
@@ -184,7 +186,7 @@ test('a train of a company the site draws no line for stops the build', () => {
             tracks: [
                 {
                     id: 'ess-odd-st',
-                    evidence: [{ basis: 'guessed' }],
+                    evidence: [{ certainty: 'guessed' }],
                     services: [{ id: 'ess-train', type: 'train', company: 'east-shore-and-suburban' }],
                 },
             ],
@@ -227,7 +229,7 @@ test('the real file comes out feature for feature, each stretch with a kind and 
         const { street, kinds, services } = stretch.properties;
         assert.ok(kinds.length > 0, street);
         assert.deepEqual(new Set(services.map((service) => service.kind)), new Set(kinds), street);
-        for (const kind of kinds) assert.notEqual(bestBasis(stretch, kind), undefined, `${kind} on ${street}`);
+        for (const kind of kinds) assert.notEqual(surest(stretch, kind), undefined, `${kind} on ${street}`);
     }
     for (const end of network.features) {
         if (!isStretch(end)) assert.ok(end.properties.kinds.length > 0, end.properties.end);
@@ -239,8 +241,8 @@ test('Kala Bagai Way holds two companies’ rails, and each kind there has the e
     assert.ok(way);
     assert.deepEqual(way.properties.kinds, ['tram', 'key']);
     // The Key Route's rails are read from two sources, and the tram's are worked out from one.
-    assert.equal(bestBasis(way, 'key'), 'read');
-    assert.equal(bestBasis(way, 'tram'), 'inferred');
+    assert.equal(surest(way, 'key'), 'read');
+    assert.equal(surest(way, 'tram'), 'inferred');
 });
 
 test('every service of the map has the kind its record gives it, and a numbered route has its day', () => {

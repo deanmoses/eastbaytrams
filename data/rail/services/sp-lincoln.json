@@ -40,6 +40,61 @@
             }
         }
     ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "sp-lincoln-ave",
+                            "between": ["Tilden Way", "Marshall Way"]
+                        },
+                        {
+                            "track": "sp-marshall-way",
+                            "between": ["Lincoln Ave", "Pacific Ave"]
+                        },
+                        {
+                            "track": "sp-pacific-ave",
+                            "between": ["Marshall Way", "Main St"]
+                        },
+                        {
+                            "track": "sp-main-st",
+                            "between": ["Pacific Ave", "Alameda Pier"]
+                        },
+                        {
+                            "track": "sp-alameda-pier",
+                            "between": ["Main St", "the Alameda ferry slips"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "alameda-post/lincoln-avenue-line-to-the-pier",
+                            "wikipedia/lincoln-avenue-line-streets"
+                        ]
+                    },
+                    "goes on": [
+                        {
+                            "at": "Tilden Way",
+                            "where": "Round the loop on Fernside Boulevard to Encinal Avenue, as an Encinal Avenue train.",
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/lincoln-avenue-line-from-high-street-south",
+                                    "wikipedia/encinal-trains-became-lincoln-trains"
+                                ],
+                                "reasoning": "Wikipedia has the Lincoln Avenue trains begin at High Street South and come by Fernside and a private right of way to Lincoln Avenue, and the trains that came out by Lincoln Avenue go back as Encinal Avenue trains. The run holds Lincoln Avenue and west of it alone."
+                            }
+                        }
+                    ]
+                }
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["sp-bulletin/1939-01-15-last-boat-to-the-alameda-pier"],
+                    "reasoning": "From 15 January 1939 the trains ran by the Fruitvale bridge and the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
+        }
+    ],
     "page": {
         "slug": "southern-pacific-lincoln-avenue",
         "title": "Lincoln Avenue",
@@ -112,60 +167,5 @@
                 }
             ]
         ]
-    },
-    "routings": [
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "sp-lincoln-ave",
-                            "between": ["Tilden Way", "Marshall Way"]
-                        },
-                        {
-                            "track": "sp-marshall-way",
-                            "between": ["Lincoln Ave", "Pacific Ave"]
-                        },
-                        {
-                            "track": "sp-pacific-ave",
-                            "between": ["Marshall Way", "Main St"]
-                        },
-                        {
-                            "track": "sp-main-st",
-                            "between": ["Pacific Ave", "Alameda Pier"]
-                        },
-                        {
-                            "track": "sp-alameda-pier",
-                            "between": ["Main St", "the Alameda ferry slips"]
-                        }
-                    ],
-                    "basis": {
-                        "claims": [
-                            "alameda-post/lincoln-avenue-line-to-the-pier",
-                            "wikipedia/lincoln-avenue-line-streets"
-                        ]
-                    },
-                    "goes on": [
-                        {
-                            "at": "Tilden Way",
-                            "where": "Round the loop on Fernside Boulevard to Encinal Avenue, as an Encinal Avenue train.",
-                            "basis": {
-                                "claims": [
-                                    "wikipedia/lincoln-avenue-line-from-high-street-south",
-                                    "wikipedia/encinal-trains-became-lincoln-trains"
-                                ],
-                                "reasoning": "Wikipedia has the Lincoln Avenue trains begin at High Street South and come by Fernside and a private right of way to Lincoln Avenue, and the trains that came out by Lincoln Avenue go back as Encinal Avenue trains. The run holds Lincoln Avenue and west of it alone."
-                            }
-                        }
-                    ]
-                }
-            ],
-            "incomplete": {
-                "basis": {
-                    "claims": ["sp-bulletin/1939-01-15-last-boat-to-the-alameda-pier"],
-                    "reasoning": "From 15 January 1939 the trains ran by the Fruitvale bridge and the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
-                }
-            }
-        }
-    ]
+    }
 }

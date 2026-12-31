@@ -15,6 +15,18 @@
             }
         }
     ],
+    "stub": {
+        "tracks": [
+            {
+                "track": "ess-23rd-st",
+                "between": ["Rheem Ave", "Macdonald Ave"]
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+        }
+    },
     "page": {
         "slug": "richmond-23rd-street",
         "title": "Richmond 23rd Street",
@@ -41,17 +53,5 @@
                 "text": "The north end is not drawn."
             }
         ]
-    },
-    "stub": {
-        "tracks": [
-            {
-                "track": "ess-23rd-st",
-                "between": ["Rheem Ave", "Macdonald Ave"]
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
-        }
     }
 }

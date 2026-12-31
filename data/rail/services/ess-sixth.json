@@ -19,22 +19,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "richmond-sixth-street",
-        "title": "Richmond Sixth Street",
-        "photo": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue",
-        "caveat": [
-            {
-                "text": "The streets are from a local history society's chronology of 2012, not from a map of the time. It ends the line at about Lincoln Avenue, so the north end is approximate.",
-                "basis": {
-                    "claims": [
-                        "el-cerrito-chronology/1905-01-opened",
-                        "el-cerrito-chronology/1905-01-sixth-street-line-by-barrett-avenue-and-8th-street"
-                    ]
-                }
-            }
-        ]
-    },
     "stub": {
         "tracks": [
             {
@@ -52,5 +36,21 @@
             "claims": ["gibbs-hill-1911/lines-of-three-companies"],
             "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
         }
+    },
+    "page": {
+        "slug": "richmond-sixth-street",
+        "title": "Richmond Sixth Street",
+        "photo": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue",
+        "caveat": [
+            {
+                "text": "The streets are from a local history society's chronology of 2012, not from a map of the time. It ends the line at about Lincoln Avenue, so the north end is approximate.",
+                "basis": {
+                    "claims": [
+                        "el-cerrito-chronology/1905-01-opened",
+                        "el-cerrito-chronology/1905-01-sixth-street-line-by-barrett-avenue-and-8th-street"
+                    ]
+                }
+            }
+        ]
     }
 }

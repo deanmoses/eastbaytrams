@@ -40,7 +40,7 @@ const street = (name: string, north: number, services: ServiceHere[], town?: str
         ...(town === undefined ? {} : { town }),
         kinds: [...new Set(services.map((service) => service.kind))],
         services,
-        evidence: [{ kind: 'tram', basis: 'read', source: 'a-map', shows: '1932-12-05' }],
+        evidence: [{ kind: 'tram', certainty: 'read', source: 'a-map', asOf: '1932-12-05' }],
     },
 });
 
@@ -69,13 +69,13 @@ test('each service is given once, nearest first, by the stretch that comes neare
     assert.ok(about(last.metres, 2000), `${last.metres} m`);
     assert.equal(first.town, 'Berkeley');
     assert.equal(first.number, '1');
-    assert.equal(first.basis, 'read');
+    assert.equal(first.certainty, 'read');
     assert.equal(first.name, 'Route 1');
     // A train line has no number, and no evidence of its own kind in this made-up stretch.
     assert.equal(third.kind, 'sp');
     assert.equal(third.name, 'Far line');
     assert.equal(third.number, undefined);
-    assert.equal(third.basis, undefined);
+    assert.equal(third.certainty, undefined);
 });
 
 test('the nearest place is on the line, straight across from the point', () => {

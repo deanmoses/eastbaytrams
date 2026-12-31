@@ -39,7 +39,6 @@ TEXTS = {
     "id": "made-up",
     "claimId": "made-up/claim",
     "date": "1905-03-07",
-    "exactDate": "1905-03-07",
     "day": "2026-12-28",
 }
 

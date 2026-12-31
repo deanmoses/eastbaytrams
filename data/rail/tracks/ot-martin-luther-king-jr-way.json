@@ -24,8 +24,8 @@
     ],
     "use": [
         {
-            "power": "electric",
             "between": ["Center St", "San Pablo Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1891-05-12",
@@ -37,8 +37,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["Hopkins St", "University Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "by 1908-03-15",

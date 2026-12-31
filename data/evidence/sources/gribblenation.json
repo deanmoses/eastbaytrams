@@ -4,7 +4,7 @@
     "primary": false,
     "title": "Northbrae Tunnel",
     "creator": "Challenger Tom",
-    "isPartOf": "Gribblenation",
+    "part of": "Gribblenation",
     "issued": "2023-12-05",
     "url": "https://www.gribblenation.org/2023/12/northbrae-tunnel.html",
     "rights": {

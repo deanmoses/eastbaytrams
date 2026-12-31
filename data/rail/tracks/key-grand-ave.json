@@ -8,6 +8,14 @@
         "claims": ["gibbs-hill-1911/grand-ave"],
         "reasoning": "22nd Street is today's West Grand Avenue."
     },
+    "stretches": [
+        {
+            "between": ["Poplar St", "Adeline St"],
+            "basis": {
+                "claims": ["east-bay-hills-project/b-line-left-poplar-street-at-22nd"]
+            }
+        }
+    ],
     "owners": [
         {
             "company": "key-system",
@@ -43,14 +51,6 @@
                         "reasoning": "19 April 1958 by some sources. No source of the time was seen."
                     }
                 }
-            }
-        }
-    ],
-    "stretches": [
-        {
-            "between": ["Poplar St", "Adeline St"],
-            "basis": {
-                "claims": ["east-bay-hills-project/b-line-left-poplar-street-at-22nd"]
             }
         }
     ]

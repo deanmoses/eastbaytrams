@@ -112,7 +112,7 @@ page is built, so none of it is written here. A development page: the build leav
                         water={data.water}
                         frame={data.frame}
                         width={wide}
-                        lit={{ basis: [section.id === 'rails-guessed' ? 'guessed' : 'inferred'] }}
+                        lit={{ certainty: [section.id === 'rails-guessed' ? 'guessed' : 'inferred'] }}
                         alt={section.id === 'rails-guessed'
                             ? 'The whole historic rail network, with the guessed lines at full strength and the rest faint.'
                             : 'The whole historic rail network, with the fitted lines at full strength and the rest faint.'}

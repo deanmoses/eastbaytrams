@@ -1,5 +1,6 @@
 // Picks the historic photographs a page shows from the records in data/rail/photos/. It reads no file, so a page and the
 // test both hand it the photographs. .claude/rules/site-history-pages.md says more.
+import { byDate, plain, readAs } from '../rail/records.ts';
 import { inWords } from '../words.ts';
 import type { Car, Fleet, Photo, PhotoEntry, PhotoImages, Photograph, Ran } from './types.ts';
 
@@ -8,8 +9,9 @@ export const PHOTO_HOST = 'https://photos.eastbaytrams.org';
 
 /** The date in words. `by` is said as "or earlier", since "by 1911" reads as a credit. */
 function dated(entry: PhotoEntry): string {
-    if (entry.when === 'by') return `${inWords(entry.date)} or earlier`;
-    return inWords(entry.date, entry.when === 'about' || entry.when === 'after' ? entry.when : undefined);
+    const how = readAs(entry.date);
+    if (how === 'by') return `${inWords(plain(entry.date))} or earlier`;
+    return inWords(plain(entry.date), how);
 }
 
 function shown(entry: PhotoEntry): Photo | undefined {
@@ -27,10 +29,10 @@ function shown(entry: PhotoEntry): Photo | undefined {
         srcset: image.widths.map((wide) => `${copy(wide)} ${String(wide)}w`).join(', '),
         width,
         height,
-        date: entry.date,
+        date: plain(entry.date),
         when: dated(entry),
         where: entry.place?.where,
-        source: entry.page,
+        source: entry.url,
         license:
             rights.license === undefined
                 ? undefined
@@ -64,8 +66,9 @@ const ABOUT_SERVICE = 1;
 
 /** The earliest and latest a date can be, in years: `by 1906` is any time to the end of 1906. */
 function span(text: string, about: number): [number, number] {
-    const [, how, year, month] = /^(about|by|after)? ?(\d{4})(?:-(\d{2}))?/v.exec(text) ?? [];
-    if (year === undefined) return [-Infinity, Infinity];
+    const how = readAs(text);
+    const [year, month] = plain(text).split('-', 2);
+    if (year === undefined || year === '') return [-Infinity, Infinity];
     const start = Number(year) + (month === undefined ? 0 : (Number(month) - 1) / 12);
     const end = start + (month === undefined ? 1 : 1 / 12);
     if (how === 'by') return [-Infinity, end];
@@ -75,7 +78,7 @@ function span(text: string, about: number): [number, number] {
 
 /** Whether the photograph was surely taken before the service or company began or after it ended. */
 function outside(entry: PhotoEntry, service: Pick<Ran, 'from' | 'to'>): boolean {
-    const [earliest, latest] = span(`${entry.when ?? ''} ${entry.date}`.trim(), ABOUT_PHOTO);
+    const [earliest, latest] = span(entry.date, ABOUT_PHOTO);
     const [began] = service.from === undefined ? [-Infinity] : span(service.from, ABOUT_SERVICE);
     const [, ended] = service.to === undefined ? [0, Infinity] : span(service.to, ABOUT_SERVICE);
     return latest < began || earliest > ended;
@@ -134,7 +137,7 @@ export function photosOf(file: PhotoEntry[], service: Ran, lead?: string): Photo
             (a, b) =>
                 rank(a, service) - rank(b, service) ||
                 (a.services?.length ?? 0) - (b.services?.length ?? 0) ||
-                a.date.localeCompare(b.date) ||
+                byDate(a.date, b.date) ||
                 a.id.localeCompare(b.id),
         );
     return led(
@@ -146,7 +149,7 @@ export function photosOf(file: PhotoEntry[], service: Ran, lead?: string): Photo
 }
 
 /** Oldest first, which is how a town's page and a company's page show theirs. */
-const oldestFirst = (a: PhotoEntry, b: PhotoEntry): number => a.date.localeCompare(b.date) || a.id.localeCompare(b.id);
+const oldestFirst = (a: PhotoEntry, b: PhotoEntry): number => byDate(a.date, b.date) || a.id.localeCompare(b.id);
 
 /**
  * The photographs taken in a town, by its name, and only those with copies for the web. Every year and every car

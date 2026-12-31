@@ -2,11 +2,10 @@
     "id": "key-route-train-at-berkeley",
     "title": "Key Route train at Berkeley",
     "shows": "A wooden Key Route train with a large roller pantograph and a 'BERKELEY' sign on its front stands in the street, passengers boarding at its side. A small streetcar waits behind on the right and a turreted building stands behind an iron fence on the left. Sepia card captioned '1804 - Key Route Train, Berkeley, California'.",
-    "page": "https://commons.wikimedia.org/wiki/File:Key_Route_train_at_Berkeley_postcard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Key_Route_train_at_Berkeley_postcard.jpg",
     "file": "https://upload.wikimedia.org/wikipedia/commons/3/38/Key_Route_train_at_Berkeley_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "holder": "eBay auction listing (scan of the card), as the Commons page states",
-    "date": "1907",
-    "when": "after",
+    "date": "after 1907",
     "date from": "source",
     "rights": {
         "reason": "published before 1931",
@@ -17,8 +16,8 @@
     "place": {
         "where": "Key Route terminus by Berkeley station, Shattuck Avenue, Berkeley",
         "town": "Berkeley",
-        "point": [-122.2678, 37.87037],
         "sure": "corner",
+        "point": [-122.2678, 37.87037],
         "from": "source"
     },
     "cars": [

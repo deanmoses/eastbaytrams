@@ -40,6 +40,82 @@
             }
         }
     ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "sp-fernside-blvd",
+                            "between": ["Tilden Way", "Encinal Ave"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/fernside-blvd"]
+                            }
+                        },
+                        {
+                            "track": "sp-encinal-ave",
+                            "between": ["Fernside Blvd", "Sherman St"],
+                            "basis": {
+                                "claims": [
+                                    "alameda-post/encinal-avenue-line-to-the-pier",
+                                    "wikipedia/encinal-avenue-line-streets"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-central-ave",
+                            "between": ["Sherman St", "Main St"],
+                            "basis": {
+                                "claims": [
+                                    "alameda-post/encinal-avenue-line-to-the-pier",
+                                    "wikipedia/encinal-avenue-line-streets"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-main-st",
+                            "between": ["Central Ave", "Alameda Pier"],
+                            "basis": {
+                                "claims": [
+                                    "alameda-post/encinal-avenue-line-to-the-pier",
+                                    "wikipedia/encinal-avenue-line-streets"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "sp-alameda-pier",
+                            "between": ["Main St", "the Alameda ferry slips"],
+                            "basis": {
+                                "claims": [
+                                    "alameda-post/encinal-avenue-line-to-the-pier",
+                                    "wikipedia/encinal-avenue-line-streets"
+                                ]
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Tilden Way",
+                            "where": "Round the loop to Lincoln Avenue, as a Lincoln Avenue train.",
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/encinal-trains-became-lincoln-trains",
+                                    "bridge-report-1927/loop-round-the-east-end-of-alameda"
+                                ],
+                                "reasoning": "Wikipedia has the trains that came out by Encinal Avenue go back as Lincoln Avenue trains, and the map of May 1927 draws the loop joined to the line on Lincoln Avenue."
+                            }
+                        }
+                    ]
+                }
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["sp-bulletin/1939-01-15-last-boat-to-the-alameda-pier"],
+                    "reasoning": "From 15 January 1939 the trains ran by the Fruitvale bridge and the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
+        }
+    ],
     "page": {
         "slug": "southern-pacific-encinal-avenue",
         "title": "Encinal Avenue",
@@ -116,81 +192,5 @@
                 }
             ]
         ]
-    },
-    "routings": [
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "sp-fernside-blvd",
-                            "between": ["Tilden Way", "Encinal Ave"],
-                            "basis": {
-                                "claims": ["bridge-report-1927/fernside-blvd"]
-                            }
-                        },
-                        {
-                            "track": "sp-encinal-ave",
-                            "between": ["Fernside Blvd", "Sherman St"],
-                            "basis": {
-                                "claims": [
-                                    "alameda-post/encinal-avenue-line-to-the-pier",
-                                    "wikipedia/encinal-avenue-line-streets"
-                                ]
-                            }
-                        },
-                        {
-                            "track": "sp-central-ave",
-                            "between": ["Sherman St", "Main St"],
-                            "basis": {
-                                "claims": [
-                                    "alameda-post/encinal-avenue-line-to-the-pier",
-                                    "wikipedia/encinal-avenue-line-streets"
-                                ]
-                            }
-                        },
-                        {
-                            "track": "sp-main-st",
-                            "between": ["Central Ave", "Alameda Pier"],
-                            "basis": {
-                                "claims": [
-                                    "alameda-post/encinal-avenue-line-to-the-pier",
-                                    "wikipedia/encinal-avenue-line-streets"
-                                ]
-                            }
-                        },
-                        {
-                            "track": "sp-alameda-pier",
-                            "between": ["Main St", "the Alameda ferry slips"],
-                            "basis": {
-                                "claims": [
-                                    "alameda-post/encinal-avenue-line-to-the-pier",
-                                    "wikipedia/encinal-avenue-line-streets"
-                                ]
-                            }
-                        }
-                    ],
-                    "goes on": [
-                        {
-                            "at": "Tilden Way",
-                            "where": "Round the loop to Lincoln Avenue, as a Lincoln Avenue train.",
-                            "basis": {
-                                "claims": [
-                                    "wikipedia/encinal-trains-became-lincoln-trains",
-                                    "bridge-report-1927/loop-round-the-east-end-of-alameda"
-                                ],
-                                "reasoning": "Wikipedia has the trains that came out by Encinal Avenue go back as Lincoln Avenue trains, and the map of May 1927 draws the loop joined to the line on Lincoln Avenue."
-                            }
-                        }
-                    ]
-                }
-            ],
-            "incomplete": {
-                "basis": {
-                    "claims": ["sp-bulletin/1939-01-15-last-boat-to-the-alameda-pier"],
-                    "reasoning": "From 15 January 1939 the trains ran by the Fruitvale bridge and the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
-                }
-            }
-        }
-    ]
+    }
 }

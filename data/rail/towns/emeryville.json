@@ -6,8 +6,7 @@
         "slug": "emeryville",
         "photo": "key-route-station-at-san-pablo-avenue-1904",
         "first": {
-            "date": "1886-11-19",
-            "when": "by",
+            "date": "by 1886-11-19",
             "what": "A cable car line opened along San Pablo Avenue from Oakland to Emeryville.",
             "basis": {
                 "claims": ["wikipedia/1886-11-19-opened"]

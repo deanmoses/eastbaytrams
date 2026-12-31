@@ -7,14 +7,13 @@
         "source": "munro-fraser-1926",
         "locator": "unnumbered plate, upper photograph"
     },
-    "page": "https://archive.org/details/historyofcontra00munr/page/n111",
+    "url": "https://archive.org/details/historyofcontra00munr/page/n111",
     "file": "https://archive.org/download/historyofcontra00munr/page/n111.jpg",
     "whole page": true,
     "crop": [0.0411, 0.0877, 0.9752, 0.4851],
     "quality": "good; upper photograph on the leaf, about 2000 px wide",
     "holder": "San Francisco Public Library",
-    "date": "1926",
-    "when": "by",
+    "date": "by 1926",
     "rights": {
         "reason": "published before 1931",
         "evidence": "History of Contra Costa County, California, Los Angeles: Historic Record Co., 1926",

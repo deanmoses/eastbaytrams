@@ -12,6 +12,18 @@
             "bridge-report-1927/poplar-st-unnamed"
         ]
     },
+    "stretches": [
+        {
+            "between": ["Grand Ave", "12th St"],
+            "basis": {
+                "claims": [
+                    "east-bay-hills-project/a-line-by-poplar-and-12th-streets",
+                    "oakland-tribune/1911-06-12-poplar-street-route",
+                    "bridge-report-1927/poplar-st-unnamed"
+                ]
+            }
+        }
+    ],
     "owners": [
         {
             "company": "key-system",
@@ -22,6 +34,7 @@
     ],
     "use": [
         {
+            "between": ["Peralta St", "Grand Ave"],
             "power": "electric",
             "when": {
                 "from": {
@@ -30,8 +43,7 @@
                         "claims": ["oakland-tribune/1906-05-16-key-route-company"]
                     }
                 }
-            },
-            "between": ["Peralta St", "Grand Ave"]
+            }
         },
         {
             "when": {
@@ -45,8 +57,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["Grand Ave", "12th St"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "by 1909-08-05",
@@ -55,18 +67,6 @@
                         "reasoning": "The newspaper has the car on Poplar Street running before this, and gives no day."
                     }
                 }
-            }
-        }
-    ],
-    "stretches": [
-        {
-            "between": ["Grand Ave", "12th St"],
-            "basis": {
-                "claims": [
-                    "east-bay-hills-project/a-line-by-poplar-and-12th-streets",
-                    "oakland-tribune/1911-06-12-poplar-street-route",
-                    "bridge-report-1927/poplar-st-unnamed"
-                ]
             }
         }
     ]

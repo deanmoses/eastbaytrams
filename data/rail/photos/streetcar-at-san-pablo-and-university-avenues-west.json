@@ -7,15 +7,14 @@
         "source": "berkeley-california-1912",
         "locator": "p. 54"
     },
-    "page": "https://archive.org/details/berkeleycaliforn00drur/page/n55",
+    "url": "https://archive.org/details/berkeleycaliforn00drur/page/n55",
     "file": "https://archive.org/download/berkeleycaliforn00drur/page/n55.jpg",
     "whole page": true,
     "crop": [0.1549, 0.0927, 0.8883, 0.9034],
     "turn": 90,
     "quality": "good; about 2950 px wide (plate printed sideways; rotate a quarter turn)",
     "holder": "The Library of Congress",
-    "date": "1912",
-    "when": "by",
+    "date": "by 1912",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Berkeley, California, San Francisco: Sunset Magazine Homeseekers' Bureau for the Berkeley Chamber of Commerce, 1912",
@@ -25,8 +24,8 @@
     "place": {
         "where": "San Pablo Avenue at University Avenue",
         "town": "Berkeley",
-        "point": [-122.29223, 37.86904],
         "sure": "corner",
+        "point": [-122.29223, 37.86904],
         "from": "source"
     },
     "cars": [

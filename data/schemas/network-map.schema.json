@@ -224,16 +224,16 @@
         "evidence": {
             "type": "object",
             "properties": {
-                "basis": {
-                    "description": "`read` where the source names the street, `inferred` where it shows a line and the street is our fit, `guessed` where no source shows the stretch.",
+                "certainty": {
+                    "description": "How the street was arrived at, best first: `read` where the source names the street, `inferred` where it shows a line and the street is our fit, `guessed` where no source shows the stretch. It grades the reading and not the source: a street read from a weak source is still `read`.",
                     "enum": ["read", "inferred", "guessed"]
                 },
                 "source": {
                     "description": "The source, in `data/evidence/sources/`. A guess has none.",
                     "$ref": "common.schema.json#/$defs/id"
                 },
-                "shows": {
-                    "description": "The date of the network that source shows, from its record. So a track with no day of its own can still be put on a dated map.",
+                "as of": {
+                    "description": "The date of the network that source depicts, its `as of`. So a track with no day of its own can still be put on a dated map.",
                     "$ref": "common.schema.json#/$defs/date"
                 },
                 "claims": {
@@ -246,11 +246,11 @@
                     "uniqueItems": true
                 }
             },
-            "required": ["basis"],
+            "required": ["certainty"],
             "additionalProperties": false,
             "if": {
                 "properties": {
-                    "basis": {
+                    "certainty": {
                         "const": "guessed"
                     }
                 }
@@ -258,15 +258,11 @@
             "then": {
                 "properties": {
                     "source": false,
-                    "shows": false,
+                    "as of": false,
                     "claims": false
                 }
             },
             "else": {
-                "properties": {
-                    "source": true,
-                    "claims": true
-                },
                 "required": ["source", "claims"]
             }
         },
@@ -335,13 +331,13 @@
                             "uniqueItems": true,
                             "description": "The services a run of which ends here."
                         },
-                        "goes_on": {
+                        "goes on": {
                             "description": "Held where the end is no end of the rails: a `goes on` of a track or a run says they carried on, off the map or along a part not drawn. Never draw a dot on one.",
                             "type": "boolean",
                             "const": true
                         },
                         "last": {
-                            "description": "Whether nothing drawn goes on from the point. Left out with `goes_on`.",
+                            "description": "Whether nothing drawn goes on from the point. Left out with `goes on`.",
                             "type": "boolean"
                         }
                     },

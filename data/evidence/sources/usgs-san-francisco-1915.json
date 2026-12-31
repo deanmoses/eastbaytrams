@@ -5,7 +5,7 @@
     "title": "San Francisco, 1:62,500, topographic map",
     "creator": "US Geological Survey",
     "issued": "1915-06",
-    "temporal": "1914",
+    "as of": "1914",
     "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_San%20Francisco_298898_1915_62500_geo.tif",
     "rights": {
         "reason": "US government work",

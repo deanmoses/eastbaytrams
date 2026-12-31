@@ -45,8 +45,9 @@
                     "$ref": "common.schema.json#/$defs/id"
                 },
                 "issued": {
-                    "description": "The day of the issue, as 1904-02-13, where the work is a run of issues.",
-                    "$ref": "common.schema.json#/$defs/day"
+                    "description": "The day of the issue, as 1904-02-13, or its month where it has no day, as 1904-02. Only where the work is a run of issues.",
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?$"
                 },
                 "locator": {
                     "description": "Where in the work it is: the issue's number, the page or the plate, and the article where it is named, as `no. 7, p. 247`.",
@@ -57,7 +58,7 @@
             "required": ["source", "locator"],
             "additionalProperties": false
         },
-        "page": {
+        "url": {
             "description": "Where the holder shows it.",
             "type": "string",
             "pattern": "^https://"
@@ -103,19 +104,25 @@
             "minLength": 1
         },
         "date": {
-            "description": "When it was taken.",
-            "$ref": "common.schema.json#/$defs/exactDate"
-        },
-        "when": {
-            "description": "How to read the date where it is not outright. A photograph in a book of 1915 is `by` 1915, whatever year its caption claims.",
-            "enum": ["by", "after", "about"]
+            "description": "When it was taken. A photograph in a book of 1915 is `by 1915`, whatever year its caption claims.",
+            "$ref": "common.schema.json#/$defs/date"
         },
         "date from": {
             "description": "Whose date it is: the `source`'s, a `postmark`'s, or a session's own `reading` of the picture.",
             "enum": ["source", "postmark", "reading"]
         },
         "rights": {
-            "$ref": "common.schema.json#/$defs/rights"
+            "description": "Why it may be published, and the day that was checked. A photograph in copyright gets no record.",
+            "$ref": "common.schema.json#/$defs/rights",
+            "type": "object",
+            "properties": {
+                "reason": {
+                    "not": {
+                        "const": "in copyright"
+                    }
+                }
+            },
+            "required": ["checked"]
         },
         "place": {
             "title": "PhotoPlace",
@@ -233,7 +240,7 @@
             "uniqueItems": true
         }
     },
-    "required": ["id", "title", "shows", "page", "holder", "date", "rights"],
+    "required": ["id", "title", "shows", "url", "holder", "date", "rights"],
     "additionalProperties": false,
     "dependentRequired": {
         "caption": ["printed in"],
@@ -260,9 +267,6 @@
         "required": ["weak"]
     },
     "then": {
-        "properties": {
-            "repeat of": true
-        },
         "required": ["repeat of"]
     }
 }

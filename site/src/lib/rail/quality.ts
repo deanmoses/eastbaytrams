@@ -5,8 +5,8 @@
 // What no record can hold, such as a line nobody has found, is in docs/research/open-questions.md and
 // docs/research/missing-lines.md.
 import type { NetworkMap } from '../../built/schemas/network-map.d.ts';
-import { inMiles, inWords, spelledOut } from '../words.ts';
-import { calledOf, companyOf, plain, tracksOf } from './records.ts';
+import { dateWords, inMiles, spelledOut } from '../words.ts';
+import { calledOf, companyOf, tracksOf } from './records.ts';
 import type { Company, Records, Service, Track } from './records.ts';
 import type { Claim } from './told.ts';
 
@@ -104,12 +104,6 @@ function lengthOf(points: number[][]): number {
     return metres;
 }
 
-/** A date as a record writes it, in words: `about 1891-05-12` is about May 12, 1891. */
-function dayOf(written: string): string {
-    const word = written.includes(' ') ? written.slice(0, written.indexOf(' ')) : undefined;
-    return inWords(plain(written), word === 'by' || word === 'after' || word === 'about' ? word : undefined);
-}
-
 /** Two cross streets in words: `from Broadway to Bancroft Way`. */
 const span = (between: readonly string[]): string =>
     `from ${spelledOut(between[0] ?? '')} to ${spelledOut(between[1] ?? '')}`;
@@ -190,10 +184,10 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
         const metres = lengthOf(feature.geometry.coordinates);
         for (const here of feature.properties.tracks ?? []) {
             if (typeof here === 'string') continue;
-            const bases = new Set(here.evidence.map((evidence) => evidence.basis));
+            const sure = new Set(here.evidence.map((evidence) => evidence.certainty));
             let grade: Grade = 'guess';
-            if (bases.has('read')) grade = 'read';
-            else if (bases.has('inferred')) grade = 'fit';
+            if (sure.has('read')) grade = 'read';
+            else if (sure.has('inferred')) grade = 'fit';
             const use = here.use ?? [];
             laid.set(here.id, [
                 ...(laid.get(here.id) ?? []),
@@ -349,7 +343,7 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
                     subject: track(one),
                     where: use.part,
                     says: days.flatMap(({ moment, words }) => [
-                        `${words}: ${dayOf(moment.date)}.`,
+                        `${words}: ${dateWords(moment.date)}.`,
                         ...(moment.basis?.reasoning === undefined ? [] : [moment.basis.reasoning]),
                     ]),
                     ...ridden(one),
@@ -374,7 +368,7 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
             facts.push({
                 subject,
                 riders: named,
-                what: `${words}, ${dayOf(moment.date)}`,
+                what: `${words}, ${dateWords(moment.date)}`,
                 kind: 'day',
                 basis: moment.basis,
             });
@@ -486,7 +480,7 @@ export function qualityOf(records: Records, map: NetworkMap, claims: Claim[], ti
         return [
             {
                 subject: {
-                    text: `${titleOf(claim.source)}${claim.issued === undefined ? '' : `, ${dayOf(claim.issued)}`}`,
+                    text: `${titleOf(claim.source)}${claim.issued === undefined ? '' : `, ${dateWords(claim.issued)}`}`,
                     url: claim.url,
                 },
                 where: how,

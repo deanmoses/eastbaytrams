@@ -4,7 +4,7 @@
     "primary": false,
     "title": "The Big Red Cars",
     "creator": "The Western Railroader",
-    "isPartOf": "The Western Railroader",
+    "part of": "The Western Railroader",
     "issued": "1956-05",
     "url": "https://archive.org/details/sim_western-railroader-the-western-railfan_1956-05_19_7",
     "rights": {

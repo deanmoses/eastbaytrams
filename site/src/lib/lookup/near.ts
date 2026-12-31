@@ -1,7 +1,7 @@
 // Street lookup's measuring: which historic services ran near a place, and how far off. It reads the historic network
 // and what each service is called, and runs in the browser.
-import { bestBasis, isStretch } from '../map/drawing.ts';
-import type { Basis, Kind, Network, Point } from '../map/types.ts';
+import { isStretch, surest } from '../map/drawing.ts';
+import type { Certainty, Kind, Network, Point } from '../map/types.ts';
 import type { Called } from '../rail/records.ts';
 
 const M_PER_DEG = 111_320;
@@ -34,7 +34,7 @@ export interface Near {
     /** The town that stretch lies in, where it lies in one. */
     town?: string;
     /** The best evidence that the service ran along that stretch. */
-    basis?: Basis;
+    certainty?: Certainty;
 }
 
 /** The place on a line nearest to a point, and how far off it is in metres. */
@@ -74,7 +74,7 @@ export function servicesNear(network: Network, point: Point, called: Record<stri
         for (const { id, kind } of services) {
             const before = found.get(id);
             if (before && before.metres <= spot.metres) continue;
-            const basis = bestBasis(feature, kind);
+            const certainty = surest(feature, kind);
             const name = called[id];
             found.set(id, {
                 id,
@@ -86,7 +86,7 @@ export function servicesNear(network: Network, point: Point, called: Record<stri
                 ...spot,
                 street,
                 ...(town === undefined ? {} : { town }),
-                ...(basis === undefined ? {} : { basis }),
+                ...(certainty === undefined ? {} : { certainty }),
             });
         }
     }

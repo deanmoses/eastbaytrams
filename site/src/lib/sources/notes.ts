@@ -37,7 +37,7 @@ export interface Note {
      */
     says: Said[];
     /** The date of the network the source shows, where it records one moment. */
-    shows: string | undefined;
+    asOf: string | undefined;
     /** Whether a number in the text leads to it. One that none leads to has no link back. */
     marked: boolean;
     /**
@@ -131,7 +131,7 @@ export function noteBook(claims: Map<string, Claim>, sources: Sources, from: str
                 citation,
                 locator: claim.locator,
                 says: saidBy(claim),
-                shows: source.temporal,
+                asOf: source['as of'],
                 marked,
                 about,
                 otherwise,

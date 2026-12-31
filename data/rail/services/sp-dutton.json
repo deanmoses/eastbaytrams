@@ -36,6 +36,37 @@
             }
         }
     ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "sp-bancroft-ave",
+                            "between": ["46th Ave", "Dutton Ave"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/bancroft-ave-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "46th Ave",
+                            "where": "West to Fruitvale, on the line's own right of way, and by the main line and 7th Street to the Oakland pier.",
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/seventh-street-line-from-seminary-avenue-to-the-pier",
+                                    "bridge-report-1927/line-from-seventh-street-to-the-east-edge"
+                                ],
+                                "reasoning": "Wikipedia has the line come from Seminary Avenue by Bond Street and a private right of way through Melrose to the main line at Fruitvale, and the map of May 1927 draws it curving north from Fruitvale before it runs straight east. No record holds the track west of 46th Avenue."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
     "page": {
         "slug": "southern-pacific-dutton-avenue",
         "title": "Dutton Avenue",
@@ -85,36 +116,5 @@
                 }
             ]
         ]
-    },
-    "routings": [
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "sp-bancroft-ave",
-                            "between": ["46th Ave", "Dutton Ave"],
-                            "basis": {
-                                "claims": ["bridge-report-1927/bancroft-ave-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        }
-                    ],
-                    "goes on": [
-                        {
-                            "at": "46th Ave",
-                            "where": "West to Fruitvale, on the line's own right of way, and by the main line and 7th Street to the Oakland pier.",
-                            "basis": {
-                                "claims": [
-                                    "wikipedia/seventh-street-line-from-seminary-avenue-to-the-pier",
-                                    "bridge-report-1927/line-from-seventh-street-to-the-east-edge"
-                                ],
-                                "reasoning": "Wikipedia has the line come from Seminary Avenue by Bond Street and a private right of way through Melrose to the main line at Fruitvale, and the map of May 1927 draws it curving north from Fruitvale before it runs straight east. No record holds the track west of 46th Avenue."
-                            }
-                        }
-                    ]
-                }
-            ]
-        }
-    ]
+    }
 }

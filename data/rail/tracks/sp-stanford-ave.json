@@ -12,6 +12,15 @@
         ],
         "reasoning": "The junction with the Ninth Street line was at Peladeau Street."
     },
+    "stretches": [
+        {
+            "between": ["Hollis St", "Adeline St"],
+            "basis": {
+                "claims": ["bridge-report-1927/stanford-ave-unnamed"],
+                "reasoning": "The street is the one that fits where the line lies."
+            }
+        }
+    ],
     "owners": [
         {
             "company": "southern-pacific",
@@ -51,15 +60,6 @@
                         "reasoning": "The last runs were on the evening of 25 July. The company's magazine has service discontinued on 26 July, which is taken as the first day without trains, so the two agree."
                     }
                 }
-            }
-        }
-    ],
-    "stretches": [
-        {
-            "between": ["Hollis St", "Adeline St"],
-            "basis": {
-                "claims": ["bridge-report-1927/stanford-ave-unnamed"],
-                "reasoning": "The street is the one that fits where the line lies."
             }
         }
     ]

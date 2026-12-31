@@ -15,17 +15,17 @@ export type Frame = [west: number, south: number, east: number, north: number];
 /** A tram line, a Key Route train or a Southern Pacific train. */
 export type Kind = 'tram' | 'key' | 'sp';
 
-/** How a claim that rails lay along a street was come by: the map file's schema says, under `evidence`. */
-export type Basis = 'read' | 'inferred' | 'guessed';
+/** How sure a claim that rails lay along a street is: the map file's schema says, under `evidence`. */
+export type Certainty = 'read' | 'inferred' | 'guessed';
 
 /** One claim that a kind of line ran along a street: what the rails rest on there, for each kind that rode them. */
 interface Claim {
     kind: Kind;
-    basis: Basis;
+    certainty: Certainty;
     /** The id of the source, in `data/evidence/sources/`. A guess has none. */
     source?: string;
     /** The date of the network that source shows, such as `1911-07` or `1932-12-05`. A guess has none. */
-    shows?: string;
+    asOf?: string;
 }
 
 /** A service that rode a stretch of street. */
@@ -74,8 +74,7 @@ export interface End {
          * along a part not drawn. Such a point marks where the drawing stops, not where the rails did, so it gets
          * no dot.
          */
-        // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the map file gives it
-        goes_on?: boolean;
+        goesOn?: boolean;
     };
 }
 
@@ -210,10 +209,10 @@ export interface Selection {
      */
     date?: string;
     /**
-     * Lines whose best evidence has one of these bases, where `read` is better than `inferred` and that better than
+     * Lines whose best evidence is one of these, where `read` is better than `inferred` and that better than
      * `guessed`. So `['guessed']` is the lines that no source shows or implies.
      */
-    basis?: Basis[];
+    certainty?: Certainty[];
 }
 
 /** A service that the map makes a link of. */

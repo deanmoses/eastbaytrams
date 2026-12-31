@@ -43,6 +43,101 @@
             }
         }
     ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "sp-oakland-pier",
+                            "between": ["the Oakland ferry slips", "7th St"],
+                            "basis": {
+                                "claims": ["wikipedia/shattuck-avenue-line-streets"]
+                            }
+                        },
+                        {
+                            "track": "sp-shore-line",
+                            "between": ["7th St", "Stanford Ave"],
+                            "basis": {
+                                "claims": ["wikipedia/shattuck-avenue-line-streets"]
+                            }
+                        },
+                        {
+                            "track": "sp-stanford-ave",
+                            "between": ["Shore Line", "Adeline St"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/ninth-street-junction",
+                                    "bridge-report-1927/stanford-ave-unnamed"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies, and the junction with the Ninth Street line was at Peladeau Street."
+                            }
+                        },
+                        {
+                            "track": "sp-adeline-st",
+                            "between": ["Stanford Ave", "Shattuck Ave"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/adeline-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "sp-shattuck-ave",
+                            "between": ["Adeline St", "Rose St"],
+                            "basis": {
+                                "claims": [
+                                    "bridge-report-1927/shattuck-ave-unnamed",
+                                    "railroad-commission-volumes/shattuck-ave",
+                                    "sanborn-berkeley-1911/shattuck-ave"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "sp-rose-st",
+                            "between": ["Shattuck Ave", "Henry St"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "sp-henry-st",
+                            "between": ["Rose St", "Sutter St"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/henry-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "sp-sutter-st",
+                            "between": ["Henry St", "Solano Ave"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/sutter-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "sp-solano-ave",
+                            "between": ["Sutter St", "Colusa Ave"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/shattuck-avenue-line-streets",
+                                    "oakland-tribune/1912-01-04-northern-terminal",
+                                    "bridge-report-1927/solano-ave-unnamed"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
+        }
+    ],
     "page": {
         "slug": "southern-pacific-shattuck-avenue",
         "title": "Shattuck Avenue",
@@ -143,100 +238,5 @@
                 }
             ]
         ]
-    },
-    "routings": [
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "sp-oakland-pier",
-                            "between": ["the Oakland ferry slips", "7th St"],
-                            "basis": {
-                                "claims": ["wikipedia/shattuck-avenue-line-streets"]
-                            }
-                        },
-                        {
-                            "track": "sp-shore-line",
-                            "between": ["7th St", "Stanford Ave"],
-                            "basis": {
-                                "claims": ["wikipedia/shattuck-avenue-line-streets"]
-                            }
-                        },
-                        {
-                            "track": "sp-stanford-ave",
-                            "between": ["Shore Line", "Adeline St"],
-                            "basis": {
-                                "claims": [
-                                    "east-bay-hills-project/ninth-street-junction",
-                                    "bridge-report-1927/stanford-ave-unnamed"
-                                ],
-                                "reasoning": "The street is the one that fits where the line lies, and the junction with the Ninth Street line was at Peladeau Street."
-                            }
-                        },
-                        {
-                            "track": "sp-adeline-st",
-                            "between": ["Stanford Ave", "Shattuck Ave"],
-                            "basis": {
-                                "claims": ["bridge-report-1927/adeline-st-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "sp-shattuck-ave",
-                            "between": ["Adeline St", "Rose St"],
-                            "basis": {
-                                "claims": [
-                                    "bridge-report-1927/shattuck-ave-unnamed",
-                                    "railroad-commission-volumes/shattuck-ave",
-                                    "sanborn-berkeley-1911/shattuck-ave"
-                                ],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "sp-rose-st",
-                            "between": ["Shattuck Ave", "Henry St"],
-                            "basis": {
-                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
-                            }
-                        },
-                        {
-                            "track": "sp-henry-st",
-                            "between": ["Rose St", "Sutter St"],
-                            "basis": {
-                                "claims": ["bridge-report-1927/henry-st-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "sp-sutter-st",
-                            "between": ["Henry St", "Solano Ave"],
-                            "basis": {
-                                "claims": ["bridge-report-1927/sutter-st-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "sp-solano-ave",
-                            "between": ["Sutter St", "Colusa Ave"],
-                            "basis": {
-                                "claims": [
-                                    "wikipedia/shattuck-avenue-line-streets",
-                                    "oakland-tribune/1912-01-04-northern-terminal",
-                                    "bridge-report-1927/solano-ave-unnamed"
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-            "incomplete": {
-                "basis": {
-                    "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
-                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
-                }
-            }
-        }
-    ]
+    }
 }

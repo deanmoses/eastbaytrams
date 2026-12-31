@@ -73,10 +73,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "31-alcatraz-avenue",
-        "title": "Alcatraz Avenue"
-    },
     "routings": [
         {
             "when": {
@@ -106,5 +102,9 @@
                 }
             ]
         }
-    ]
+    ],
+    "page": {
+        "slug": "31-alcatraz-avenue",
+        "title": "Alcatraz Avenue"
+    }
 }

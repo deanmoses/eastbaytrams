@@ -2,12 +2,11 @@
     "id": "old-oakland-city-hall-with-a-streetcar",
     "title": "Old Oakland City Hall with a streetcar at 14th Street and San Pablo Avenue",
     "shows": "High view of the old towered City Hall behind trees, with flags hung along the streets. Double streetcar tracks run up 14th Street on the left and San Pablo Avenue on the right; an electric streetcar stands in the foreground and another is further up San Pablo Avenue.",
-    "page": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990013895760205115&vid=01CSL_INST:CSL",
+    "url": "https://csl.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990013895760205115&vid=01CSL_INST:CSL",
     "file": "https://na-img02.ext.exlibrisgroup.com/iiif/2/eyJyZWdpb24iOiJ1cy1lYXN0LTEiLCJidWNrZXQiOiJuYS1zdDAxLmV4dC5leGxpYnJpc2dyb3VwLmNvbSIsImtleSI6IjAxQ1NMX0lOU1Qvc3RvcmFnZS9hbG1hLzNGL0Q4LzI4LzBCLzY5LzIxLzM5LzBELzNGL0FCL0IyL0Q0LzY2L0VDLzkxLzYyLzIwMDgtMTI5OC5qcGciLCJyZXBfaWQiOiIxMjEzNTc3OTY1MDAwNTExNSIsImluc3RhbmNlIjoibmEwNCIsImluc3RpdHV0aW9uIjoiMDFDU0xfSU5TVCIsIndpZHRoIjoiIiwiaGVpZ2h0IjoiIiwid21LZXkiOm51bGwsIndtV2lkdGgiOm51bGwsIndtSGVpZ2h0IjpudWxsLCJ3bVBvc2l0aW9uIjpudWxsLCJ3bVJlcGVhdCI6ZmFsc2UsIm5hOTEiOm51bGx9/full/full/0/default.jpg",
     "crop": [0.05, 0.04, 0.96, 0.93],
     "holder": "California State Library, California History Room, Picture Collection; PHOTO: ALAMEDA CO.: OAKLAND: BUILDINGS: CITY HALL, 2008-1298 (MMS 990013895760205115)",
-    "date": "1900",
-    "when": "about",
+    "date": "about 1900",
     "date from": "source",
     "rights": {
         "reason": "unpublished, made before 1906, maker unknown",
@@ -17,8 +16,8 @@
     "place": {
         "where": "14th Street and San Pablo Avenue at Broadway, Oakland",
         "town": "Oakland",
-        "point": [-122.27114, 37.80431],
         "sure": "corner",
+        "point": [-122.27114, 37.80431],
         "facing": "northwest",
         "from": "source"
     },

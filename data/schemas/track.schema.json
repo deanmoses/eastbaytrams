@@ -45,13 +45,7 @@
                 "properties": {
                     "between": {
                         "description": "The two cross streets, or places, of the track that the stretch lies between, in the order of `from` and `to`.",
-                        "type": "array",
-                        "items": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "minItems": 2,
-                        "maxItems": 2
+                        "$ref": "common.schema.json#/$defs/between"
                     },
                     "basis": {
                         "$ref": "common.schema.json#/$defs/basis"
@@ -91,13 +85,7 @@
                 "properties": {
                     "between": {
                         "description": "The two cross streets, or places, of the track that the entry holds between, in the order of `from` and `to`. Left out, with `part`, where it holds for the whole track.",
-                        "type": "array",
-                        "items": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "minItems": 2,
-                        "maxItems": 2
+                        "$ref": "common.schema.json#/$defs/between"
                     },
                     "part": {
                         "description": "The part of the track the entry holds for, in words, where its ends are not known. Place it with `between` when a source gives them.",

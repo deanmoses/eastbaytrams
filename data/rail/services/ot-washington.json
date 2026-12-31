@@ -15,6 +15,17 @@
             }
         }
     ],
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-washington-st"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+        }
+    },
     "page": {
         "slug": "washington-street",
         "title": "Washington Street",
@@ -31,16 +42,5 @@
                 "text": "It is drawn from 14th Street to 2nd Street, on a best reading."
             }
         ]
-    },
-    "stub": {
-        "tracks": [
-            {
-                "track": "ot-washington-st"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
-        }
     }
 }

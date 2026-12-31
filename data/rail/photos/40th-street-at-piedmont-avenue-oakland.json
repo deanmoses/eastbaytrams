@@ -2,27 +2,26 @@
     "id": "40th-street-at-piedmont-avenue-oakland",
     "title": "40th Street at Piedmont Avenue, Oakland",
     "shows": "A single streetcar track curves across an unpaved junction in the foreground; at the left an electric train with roof collectors stands beside sheds, and two-storey shops line the far side. The print is lettered '40th St at PIEDMONT AVE.'",
-    "page": "https://www.flickr.com/photos/rideact/14989801144/",
+    "url": "https://www.flickr.com/photos/rideact/14989801144/",
     "file": "https://live.staticflickr.com/3935/14989801144_af17b7d152_b.jpg",
     "quality": "The file is the largest Flickr serves without signing in. The original is 3247 by 2319 pixels and needs a Flickr sign-in to fetch.",
     "holder": "AC Transit, on Flickr, ACT1030",
-    "date": "1908",
-    "when": "about",
+    "date": "about 1908",
     "date from": "reading",
     "rights": {
         "reason": "free license",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
+        "holder says": "Some rights reserved",
         "license": "CC BY 2.0",
         "license url": "https://creativecommons.org/licenses/by/2.0/",
         "credit": "AC Transit",
-        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy of a commercial street view with caption lettered in the negative, one of a numbered-style series from about 1905-1912 by an unnamed photographer. AC Transit holds a copy print; nothing shows it or the Key System made the picture. Probably public domain by age whatever the licence.",
-        "holder says": "Some rights reserved",
         "checked": "2026-12-27"
     },
     "place": {
         "where": "40th Street at Piedmont Avenue, Oakland",
         "town": "Oakland",
-        "point": [-122.25344, 37.82572],
         "sure": "corner",
+        "point": [-122.25344, 37.82572],
         "from": "source"
     },
     "cars": [

@@ -8,15 +8,14 @@
         "source": "greater-oakland-1911",
         "locator": "p. 55"
     },
-    "page": "https://archive.org/details/greateroakland1901blak/page/n70",
+    "url": "https://archive.org/details/greateroakland1901blak/page/n70",
     "file": "https://archive.org/download/greateroakland1901blak/page/n70.jpg",
     "whole page": true,
     "crop": [0.1322, 0.3377, 0.8015, 0.6585],
     "quality": "good; photograph about 1600 px wide",
     "holder": "The Library of Congress",
     "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
-    "date": "1911",
-    "when": "by",
+    "date": "by 1911",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",

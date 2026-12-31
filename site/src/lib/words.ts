@@ -1,6 +1,6 @@
 // How a page puts the data in words: a street's name spelled out, a date, a length, and what a street was called in
 // the cars' time.
-import { plain } from './rail/records.ts';
+import { plain, readAs } from './rail/records.ts';
 import type { FormerNames } from './rail/records.ts';
 
 const WORDS = new Map([
@@ -56,6 +56,9 @@ export function inWords(date: string, when?: 'by' | 'after' | 'about'): string {
     return when === undefined ? words : `${when} ${words}`;
 }
 
+/** A date as a record writes it, in words: `about 1891-05-12` is about May 12, 1891. */
+export const dateWords = (date: string): string => inWords(plain(date), readAs(date));
+
 /** When a street's historic name went, in words: `until 1996`, `until about 1911`, `until 1921 or earlier`. */
 function untilOf(date: string, when?: 'by' | 'after' | 'about'): string {
     if (when === 'by') return `until ${inWords(date)} or earlier`;
@@ -70,12 +73,6 @@ export function wasCalled(old: { name: string; where: string; until: string | un
     const until = old.until === undefined ? '' : ` ${old.until}`;
     const where = old.where === '' ? '' : `: ${old.where}`;
     return `Was ${old.name}${until}${where}.`;
-}
-
-/** How a date is to be read, where it starts with the word: `by 1907` is 1907 or earlier. */
-function readAs(date: string): 'by' | 'after' | 'about' | undefined {
-    const [when] = date.split(' ', 1);
-    return when === 'by' || when === 'after' || when === 'about' ? when : undefined;
 }
 
 /**

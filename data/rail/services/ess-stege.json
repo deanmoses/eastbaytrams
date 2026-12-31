@@ -15,6 +15,18 @@
             }
         }
     ],
+    "stub": {
+        "tracks": [
+            {
+                "track": "ess-potrero-ave",
+                "between": ["49th St", "San Pablo Ave"]
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+        }
+    },
     "page": {
         "slug": "east-shore-park",
         "title": "East Shore Park",
@@ -32,17 +44,5 @@
                 }
             }
         ]
-    },
-    "stub": {
-        "tracks": [
-            {
-                "track": "ess-potrero-ave",
-                "between": ["49th St", "San Pablo Ave"]
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
-        }
     }
 }

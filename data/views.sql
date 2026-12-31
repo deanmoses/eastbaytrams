@@ -26,7 +26,7 @@
 -- Every service that rode a track:
 --   select distinct service from legs where track = 'ot-telegraph'
 -- Photographs taken on a track's street, oldest first:
---   select id, date, place, sure from photos where list_contains(tracks, 'ot-telegraph-ave') order by date
+--   select id, date, place, sure from photos where list_contains(tracks, 'ot-telegraph-ave') order by coalesce(earliest, latest)
 -- Copy that names no claim, a page at a time:
 --   select kind, record, field, paragraph, passage, text from passages where len(claims) = 0 order by all
 -- Photographs no page can show, for want of a copy:
@@ -110,8 +110,8 @@ from raw.claims;
 create view staging.sources as
 select
     record->>'$.id' as id, record->>'$.type' as type, (record->>'$.primary')::boolean as is_primary,
-    record->>'$.title' as title, record->>'$.creator' as creator, record->>'$.isPartOf' as part_of,
-    record->>'$.issued' as issued, record->>'$.temporal' as shows_time, record->>'$.url' as url,
+    record->>'$.title' as title, record->>'$.creator' as creator, record->>'$."part of"' as part_of,
+    record->>'$.issued' as issued, record->>'$."as of"' as as_of, record->>'$.url' as url,
     record->>'$.rights.reason' as rights, record->>'$.reliability' as reliability
 from raw.sources;
 
@@ -123,10 +123,10 @@ select
     record->>'$.successor.company' as successor
 from raw.companies;
 
--- A `dated` of the schemas: something a page tells with its date. `when` is `by`, `after` or `about` where the date
--- is not outright.
+-- A `dated` of the schemas: something a page tells with its date.
 create macro staging.dated(j) as {
-    'date': j->>'$.date', 'when': j->>'$.when', 'label': j->>'$.label', 'what': j->>'$.what',
+    'date': j->>'$.date', 'earliest': staging.earliest(j->>'$.date'), 'latest': staging.latest(j->>'$.date'),
+    'label': j->>'$.label', 'what': j->>'$.what',
     'claims': coalesce(j->>'$.basis.claims[*]', []), 'against': coalesce(j->>'$.basis.against[*]', []),
     'reasoning': j->>'$.basis.reasoning'
 };
@@ -248,7 +248,7 @@ select
     record->>'$.id' as id, record->>'$.status' as status, record->>'$.name' as name, record->>'$.kind' as kind,
     record->>'$.town' as town, record->>'$.rejection.rule' as rejected_by,
     record->>'$.rejection.reasoning' as rejection, record->>'$.rejection.reopen' as reopen,
-    record->>'$.partOf' as part_of, record->>'$.where' as place, (record->>'$.point[0]')::double as longitude,
+    record->>'$."part of"' as part_of, record->>'$.where' as place, (record->>'$.point[0]')::double as longitude,
     (record->>'$.point[1]')::double as latitude, coalesce(record->>'$.services[*]', []) as services,
     record->>'$.hearsay' as hearsay, coalesce(record->>'$.basis.claims[*]', []) as claims,
     coalesce(record->>'$.basis.against[*]', []) as against, record->>'$.basis.reasoning' as reasoning,
@@ -257,18 +257,19 @@ select
     coalesce(record->>'$.page.text[*]', []) as story, record->>'$.page.photo' as photo
 from raw.traces;
 
--- A photograph's `date` is plain, and `when` is `by`, `after` or `about` where it is not outright. `printed_in` is a
--- source's id.
+-- A photograph's `date` may start with `by`, `after` or `about`, so it does not sort. `earliest` and `latest` are the
+-- first and last day it can mean: order by `coalesce(earliest, latest)`. `printed_in` is a source's id.
 create view staging.photos as
 select
     record->>'$.id' as id, record->>'$.title' as title, record->>'$.shows' as shows, record->>'$.kind' as kind,
     record->>'$.weak' as weak, record->>'$."repeat of"' as repeat_of, record->>'$.caption' as caption,
-    record->>'$."printed in".source' as printed_in, try_cast(record->>'$."printed in".issued' as date) as printed_issued,
-    record->>'$."printed in".locator' as printed_locator, record->>'$.page' as page, record->>'$.file' as file,
+    record->>'$."printed in".source' as printed_in, record->>'$."printed in".issued' as printed_issued,
+    record->>'$."printed in".locator' as printed_locator, record->>'$.url' as url, record->>'$.file' as file,
     coalesce((record->>'$."whole page"')::boolean, false) as is_whole_page,
     case when (record->'$.crop') is not null then (record->>'$.crop[*]')::double[] end as crop, (record->>'$.turn')::integer as turn,
     record->>'$.quality' as quality, record->>'$.holder' as holder, record->>'$.maker' as maker,
-    record->>'$.date' as date, record->>'$.when' as "when", record->>'$."date from"' as date_from,
+    record->>'$.date' as date, staging.earliest(record->>'$.date') as earliest,
+    staging.latest(record->>'$.date') as latest, record->>'$."date from"' as date_from,
     record->>'$.rights.reason' as rights, record->>'$.rights.evidence' as rights_evidence,
     record->>'$.rights."holder says"' as holder_says, record->>'$.rights.license' as license,
     record->>'$.rights."license url"' as license_url, record->>'$.rights.credit' as credit,

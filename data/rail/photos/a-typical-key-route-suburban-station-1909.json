@@ -9,14 +9,13 @@
         "issued": "1909-10-02",
         "locator": "no. 14, plate XXXVII (article on the Oakland electric railways)"
     },
-    "page": "https://archive.org/details/electricrailway341909newy/page/n620",
+    "url": "https://archive.org/details/electricrailway341909newy/page/n620",
     "file": "https://archive.org/download/electricrailway341909newy/page/n620.jpg",
     "whole page": true,
     "crop": [0.5186, 0.3556, 0.9419, 0.498],
     "quality": "fair; small, about 1200 px wide",
     "holder": "Smithsonian Libraries",
-    "date": "1909-10",
-    "when": "by",
+    "date": "by 1909-10",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., October 2 1909",
@@ -26,8 +25,8 @@
     "place": {
         "where": "Key Route Piedmont station, 40th Street at Piedmont Avenue, Oakland",
         "town": "Oakland",
-        "point": [-122.25344, 37.82572],
         "sure": "corner",
+        "point": [-122.25344, 37.82572],
         "from": "reading"
     },
     "cars": [

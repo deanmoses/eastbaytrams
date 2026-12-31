@@ -8,14 +8,13 @@
         "issued": "1904-02-13",
         "locator": "no. 7, p. 251 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")"
     },
-    "page": "https://archive.org/details/streetrailwayjo231904newy/page/n266",
+    "url": "https://archive.org/details/streetrailwayjo231904newy/page/n266",
     "file": "https://archive.org/download/streetrailwayjo231904newy/page/n266.jpg",
     "whole page": true,
     "crop": [0.3945, 0.5912, 0.921, 0.8171],
     "quality": "fair to good; about 1560 px wide",
     "holder": "Smithsonian Libraries",
-    "date": "1904-02",
-    "when": "by",
+    "date": "by 1904-02",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 13 1904",
@@ -25,8 +24,8 @@
     "place": {
         "where": "Key Route station at San Pablo Avenue",
         "town": "Emeryville",
-        "point": [-122.28, 37.83107],
         "sure": "corner",
+        "point": [-122.28, 37.83107],
         "from": "source"
     },
     "cars": [

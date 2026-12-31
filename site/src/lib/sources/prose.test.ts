@@ -46,8 +46,7 @@ test('a passage has the numbers of its notes, and words of our own have none', (
 test('a dated fact has its date in words and its notes', () => {
     const notes = book();
     const cut = datedOf(notes, {
-        date: '1904-07',
-        when: 'by',
+        date: 'by 1904-07',
         what: 'It opened.',
         basis: { claims: ['a-paper/opened'] },
     });

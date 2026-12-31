@@ -4,7 +4,7 @@
 
 import type {
     Base,
-    Basis,
+    Certainty,
     End,
     Ferry,
     Frame,
@@ -567,28 +567,28 @@ function cornerClearOf(
     return free.length > 0 ? best(all, free) : best(own, CORNERS);
 }
 
-// The bases of evidence, best first.
-const BASES: Basis[] = ['read', 'inferred', 'guessed'];
+// How sure evidence can be, surest first.
+const SUREST_FIRST: Certainty[] = ['read', 'inferred', 'guessed'];
 
-/** The best basis any evidence gives a kind of line on a stretch of street. */
-export function bestBasis(stretch: Stretch, kind: Kind): Basis | undefined {
+/** How sure the surest evidence is of a kind of line on a stretch of street. */
+export function surest(stretch: Stretch, kind: Kind): Certainty | undefined {
     const given = new Set(
-        stretch.properties.evidence.filter((claim) => claim.kind === kind).map((claim) => claim.basis),
+        stretch.properties.evidence.filter((claim) => claim.kind === kind).map((claim) => claim.certainty),
     );
-    return BASES.find((basis) => given.has(basis));
+    return SUREST_FIRST.find((one) => given.has(one));
 }
 
 /** Whether a kind of line on a stretch of street is among those chosen. */
 export function chosen(
     stretch: Stretch,
     kind: Kind,
-    { kinds, ids, tracks, routed, towns, date, basis }: Selection = {},
+    { kinds, ids, tracks, routed, towns, date, certainty }: Selection = {},
 ): boolean {
     if (kinds && !kinds.includes(kind)) return false;
     if (towns && (stretch.properties.town === undefined || !towns.includes(stretch.properties.town))) return false;
-    if (basis) {
-        const best = bestBasis(stretch, kind);
-        if (!best || !basis.includes(best)) return false;
+    if (certainty) {
+        const best = surest(stretch, kind);
+        if (!best || !certainty.includes(best)) return false;
     }
     // The services of this kind on the stretch: a tram service says nothing of a train on the same street.
     const here = stretch.properties.services.filter((service) => service.kind === kind);
@@ -598,7 +598,7 @@ export function chosen(
     if (tracks && picked.every((service) => !tracks.includes(service.track))) return false;
     if (date === undefined) return true;
     return (
-        stretch.properties.evidence.some((claim) => claim.kind === kind && claim.shows?.startsWith(date) === true) ||
+        stretch.properties.evidence.some((claim) => claim.kind === kind && claim.asOf?.startsWith(date) === true) ||
         here.some((service) => service.when?.startsWith(date) === true)
     );
 }
@@ -1077,7 +1077,7 @@ function joined(pieces: Pixel[][]): Pixel[][] {
  * With the whole network drawn, they are the points the file marks `last`: nothing goes on from them. With only
  * some of it drawn, `last` no longer answers, because a line may end where one that is not drawn went on. Then a
  * dot goes at each point of the file where just one drawn stretch of street ends and no other comes within CLEAR
- * metres. A point the file marks `goes_on` never gets one.
+ * metres. A point marked `goesOn` never gets one.
  */
 function dots(network: Network, all: Strand[], whole: boolean): { at: Point; kind: Kind; lit: boolean }[] {
     const drawn = new Map<Stretch, Strand[]>();
@@ -1086,7 +1086,7 @@ function dots(network: Network, all: Strand[], whole: boolean): { at: Point; kin
     for (const end of network.features) {
         if (isStretch(end)) continue;
         // Where the line went on beyond the drawing, the rails did not end.
-        if (end.properties.goes_on === true) continue;
+        if (end.properties.goesOn === true) continue;
         const at = end.geometry.coordinates;
         const ending = [...drawn.keys()].filter((stretch) => tips(stretch).some((tip) => same(tip, at)));
         if (whole) {

@@ -15,6 +15,17 @@
             }
         }
     ],
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-hesperian-blvd"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+        }
+    },
     "page": {
         "slug": "san-lorenzo",
         "title": "San Lorenzo",
@@ -54,16 +65,5 @@
                 }
             }
         ]
-    },
-    "stub": {
-        "tracks": [
-            {
-                "track": "ot-hesperian-blvd"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
-        }
     }
 }

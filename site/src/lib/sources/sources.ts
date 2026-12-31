@@ -38,16 +38,16 @@ const within = (whole: string | undefined, part: string): boolean =>
  * title or the publication already gives is not said twice.
  */
 export function citationOf(source: Source, read?: { url: string; issued?: string | undefined }): Citation {
-    const { creator, title, isPartOf } = source;
+    const { creator, title, 'part of': partOf } = source;
     const issued = source.issued ?? read?.issued;
     const year = issued?.slice(0, 4);
-    const named = within(title, creator) || within(creator, title) || within(isPartOf, creator);
+    const named = within(title, creator) || within(creator, title) || within(partOf, creator);
     return {
         author: named || /\.[a-z]{2,}$/v.test(creator) ? undefined : creator,
         title,
-        piece: isPartOf !== undefined,
-        publication: isPartOf,
-        issued: year !== undefined && (within(title, year) || within(isPartOf, year)) ? undefined : issued,
+        piece: partOf !== undefined,
+        publication: partOf,
+        issued: year !== undefined && (within(title, year) || within(partOf, year)) ? undefined : issued,
         url: read?.url ?? source.url,
     };
 }

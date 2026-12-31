@@ -8,14 +8,13 @@
         "source": "merritt-1928",
         "locator": "unnumbered plate near p. 139"
     },
-    "page": "https://archive.org/details/historyofalameda01merr/page/n144",
+    "url": "https://archive.org/details/historyofalameda01merr/page/n144",
     "file": "https://archive.org/download/historyofalameda01merr/page/n144.jpg",
     "whole page": true,
     "crop": [0.0208, 0.0529, 0.8465, 0.4188],
     "quality": "fair, dark; about 1750 px wide",
     "holder": "San Francisco Public Library",
-    "date": "1928",
-    "when": "by",
+    "date": "by 1928",
     "rights": {
         "reason": "published before 1931",
         "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",
@@ -24,8 +23,8 @@
     "place": {
         "where": "Telegraph Avenue at Broadway",
         "town": "Oakland",
-        "point": [-122.2707, 37.80522],
         "sure": "corner",
+        "point": [-122.2707, 37.80522],
         "facing": "south",
         "from": "source"
     },

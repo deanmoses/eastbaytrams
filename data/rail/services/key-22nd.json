@@ -49,107 +49,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "key-route-22nd-street",
-        "title": "22nd Street",
-        "history": [
-            [
-                {
-                    "text": "The Oakland Tribune of May 16, 1906 reported the line open as far as what it called New Broadway, with cars running to schedule and a depot being built at 22nd Street and Broadway.",
-                    "basis": {
-                        "claims": [
-                            "oakland-tribune/1906-05-16-key-route-company",
-                            "oakland-tribune/1906-05-16-depot-at-22nd-and-broadway"
-                        ]
-                    }
-                },
-                {
-                    "text": "The Key Route Inn opened there in May 1907, as the line’s end.",
-                    "basis": {
-                        "claims": [
-                            "oakland-tribune/1907-05-08-key-route-inn-opened",
-                            "east-bay-hills-project/b-line-only-as-far-as-the-key-route-inn",
-                            "wikipedia/key-route-inn-the-end-of-the-22nd-street-line"
-                        ]
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "On July 19, 1919 the line was carried on from Broadway along Grand Avenue and Lakeshore Avenue to Wesley Avenue,",
-                    "basis": {
-                        "claims": [
-                            "east-bay-hills-project/22nd-street-line-to-wesley-1919",
-                            "wikipedia/b-line-to-wesley-way-1919"
-                        ]
-                    }
-                },
-                {
-                    "text": "and on November 8, 1920 along its own right of way to Underhills Road.",
-                    "basis": {
-                        "claims": [
-                            "east-bay-hills-project/22nd-street-line-to-underhills-1920",
-                            "wikipedia/b-line-to-underhills-road-1920"
-                        ]
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "When the transbay lines were given letters, this one became the B. Sources give 1934 or 1939 for that.",
-                    "basis": {
-                        "claims": [
-                            "east-bay-hills-project/a-line-was-the-poplar-street-line",
-                            "wikipedia/no-letters-until-the-bridge-railway"
-                        ]
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
-                    "basis": {
-                        "claims": [
-                            "western-railroader-news/1939-01-15-bridge-service-opened",
-                            "sp-bulletin/1939-01-15-ferries-out-of-commuter-service"
-                        ]
-                    }
-                },
-                {
-                    "text": "Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
-                    "basis": {
-                        "claims": [
-                            "wikipedia/key-route-pier-last-trains",
-                            "western-railroader-news/1939-03-x-line-to-the-fair-boats"
-                        ]
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "Sources give the last day of the trains as April 20, 1958.",
-                    "basis": {
-                        "claims": ["wikipedia/1958-04-20-closed", "gadsdon-flickr/last-bridge-unit-1958-04-20"]
-                    }
-                },
-                {
-                    "text": "No report of the time has been read."
-                }
-            ]
-        ],
-        "caveat": [
-            {
-                "text": "Behind Trestle Glen Road the line is placed from a map of 1927 and today's lots, so it may be some 25 meters out.",
-                "basis": {
-                    "claims": [
-                        "bridge-report-1927/electric-railway-in-trestle-glen",
-                        "east-bay-hills-project/b-line-behind-trestle-glen-road"
-                    ],
-                    "reasoning": "The map letters the railway along a strip behind the lots and draws no more of it. The page has the line on its own ground behind the houses."
-                }
-            }
-        ]
-    },
     "routings": [
         {
             "runs": [
@@ -257,5 +156,106 @@
                 }
             }
         }
-    ]
+    ],
+    "page": {
+        "slug": "key-route-22nd-street",
+        "title": "22nd Street",
+        "history": [
+            [
+                {
+                    "text": "The Oakland Tribune of May 16, 1906 reported the line open as far as what it called New Broadway, with cars running to schedule and a depot being built at 22nd Street and Broadway.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1906-05-16-key-route-company",
+                            "oakland-tribune/1906-05-16-depot-at-22nd-and-broadway"
+                        ]
+                    }
+                },
+                {
+                    "text": "The Key Route Inn opened there in May 1907, as the line’s end.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1907-05-08-key-route-inn-opened",
+                            "east-bay-hills-project/b-line-only-as-far-as-the-key-route-inn",
+                            "wikipedia/key-route-inn-the-end-of-the-22nd-street-line"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "On July 19, 1919 the line was carried on from Broadway along Grand Avenue and Lakeshore Avenue to Wesley Avenue,",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/22nd-street-line-to-wesley-1919",
+                            "wikipedia/b-line-to-wesley-way-1919"
+                        ]
+                    }
+                },
+                {
+                    "text": "and on November 8, 1920 along its own right of way to Underhills Road.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/22nd-street-line-to-underhills-1920",
+                            "wikipedia/b-line-to-underhills-road-1920"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When the transbay lines were given letters, this one became the B. Sources give 1934 or 1939 for that.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/a-line-was-the-poplar-street-line",
+                            "wikipedia/no-letters-until-the-bridge-railway"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1939-01-15-bridge-service-opened",
+                            "sp-bulletin/1939-01-15-ferries-out-of-commuter-service"
+                        ]
+                    }
+                },
+                {
+                    "text": "Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/key-route-pier-last-trains",
+                            "western-railroader-news/1939-03-x-line-to-the-fair-boats"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Sources give the last day of the trains as April 20, 1958.",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed", "gadsdon-flickr/last-bridge-unit-1958-04-20"]
+                    }
+                },
+                {
+                    "text": "No report of the time has been read."
+                }
+            ]
+        ],
+        "caveat": [
+            {
+                "text": "Behind Trestle Glen Road the line is placed from a map of 1927 and today's lots, so it may be some 25 meters out.",
+                "basis": {
+                    "claims": [
+                        "bridge-report-1927/electric-railway-in-trestle-glen",
+                        "east-bay-hills-project/b-line-behind-trestle-glen-road"
+                    ],
+                    "reasoning": "The map letters the railway along a strip behind the lots and draws no more of it. The page has the line on its own ground behind the houses."
+                }
+            }
+        ]
+    }
 }

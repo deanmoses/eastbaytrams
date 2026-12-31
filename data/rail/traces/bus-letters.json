@@ -16,8 +16,8 @@
             "california-highways-1963/northbrae-tunnel-donated-1958",
             "ac-transit/lines-e-f-and-g-transbay"
         ],
-        "reasoning": "A name in every town, filed under Berkeley, where the F runs. That an E, an F and a G run today is from AC Transit's timetable feed, valid from 9 August 2026, as maps/buses/overlaps.json holds it: it has no C, B or H among the routes it matched, and Wikipedia's H \"to this day\" was not found there, so the page names only the three. The F is the Key Route's Berkeley line and the E its Claremont line, as the services' records name them. The numbers some local buses keep rest on one undated source and are left out.",
-        "against": ["tundria-1932/letters-adopted-in-november-1934"]
+        "against": ["tundria-1932/letters-adopted-in-november-1934"],
+        "reasoning": "A name in every town, filed under Berkeley, where the F runs. That an E, an F and a G run today is from AC Transit's timetable feed, valid from 9 August 2026, as maps/buses/overlaps.json holds it: it has no C, B or H among the routes it matched, and Wikipedia's H \"to this day\" was not found there, so the page names only the three. The F is the Key Route's Berkeley line and the E its Claremont line, as the services' records name them. The numbers some local buses keep rest on one undated source and are left out."
     },
     "page": {
         "slug": "bus-letters",

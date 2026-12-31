@@ -928,13 +928,13 @@ class Network:
             held[1].append(claim)
         return [
             {
-                "basis": "read" if named else "inferred",
+                "certainty": "read" if named else "inferred",
                 "source": source,
-                **({"shows": self.sources[source]["temporal"]} if "temporal" in self.sources[source] else {}),
+                **({"as of": self.sources[source]["as of"]} if "as of" in self.sources[source] else {}),
                 "claims": claims,
             }
             for source, (named, claims) in sorted(found.items())
-        ] or [{"basis": "guessed"}]
+        ] or [{"certainty": "guessed"}]
 
     def passed_to(self, company, last):
         """Whether a company's services passed to another, by one `successor` or a line of them."""
@@ -1089,7 +1089,7 @@ class Network:
             for which in ("tracks", "services"):
                 if end[which]:
                     properties[which] = sorted(end[which])
-            properties |= {"last": touching.get(point, 0) <= 1} if point in self.ends else {"goes_on": True}
+            properties |= {"last": touching.get(point, 0) <= 1} if point in self.ends else {"goes on": True}
             features.append(
                 {"type": "Feature", "properties": properties, "geometry": {"type": "Point", "coordinates": list(point)}}
             )

@@ -27,7 +27,7 @@ words with no element round it: `Notes.svelte` puts it in a list item and in the
         ? where
         : note.locator}.{/if}
 {#if note.otherwise}<i>Says otherwise.</i>{/if}
-{#if note.shows !== undefined}Shows the lines of <DateInWords date={note.shows} />.{/if}
+{#if note.asOf !== undefined}Shows the lines of <DateInWords date={note.asOf} />.{/if}
 {#each note.says as said (said.words)}
     <span class="says">
         {#if said.quoted}&ldquo;{said.words}&rdquo;{:else}{said.words}{/if}

@@ -1,15 +1,28 @@
-// Fails when a record under data/ that has a schema does not fit it, or points at something that is not there, and
-// when the built map file, maps/network/data/network.geojson, does not fit its schema or names a track, a service or
-// a claim that is no record. The schemas in data/schemas/ say what each record may hold. This adds what a schema cannot say: that a record's id is its
-// file's name, that a track's id is made of its street and town, that nothing free as published before 1931 is dated later, that a printed photograph is no younger than its print, that a street's id is its name and town and a track lies in it, that a trace's town and services exist, that every town a track, a photograph or the built map names is a record, that every service, track, trace, company, source and photograph a photograph names is a record, that a page's photograph is one, that a photograph's rights let it be published and a repeat names another photograph, that photos/images.json fits its schema and holds only photographs, that every claim, company and source it names exists, that every claim is cited by a record or named in docs/research/, that a trace's page cites only the trace's own claims, that no page's copy cites a claim whose source was not opened, that every street of a run has a basis,
-// and that a service's routing rides only streets some track has rails on. It lives in site/ because that is the
-// repo's one Node project, whose lint and type check cover it. scripts/lint.sh runs it.
+// Fails when a record under data/ that has a schema does not fit it, or when the built map file,
+// maps/network/data/network.geojson, does not fit its own. The schemas in data/schemas/ hold every rule about one
+// record's own fields. This holds the rules that need another record, a file's name or a doc:
+//
+// - Order: a record's fields, at every depth, go in the order its schema lists them.
+// - Ids: a record's id is its file's name, a track's is made of its street and town, and a street's of its name and
+//   town.
+// - Names of other records: every town, service, track, trace, company, source, claim and photograph that a record,
+//   photos/images.json or the built map names is a record.
+// - Tracks and services: a track lies in a street of its town, every street of a run has a basis, and a routing
+//   rides only streets some track has rails on.
+// - Photographs: nothing free as published before 1931 is dated later, a printed photograph is no younger than its
+//   print, a repeat names another photograph, and photos/images.json fits its schema and holds only photographs.
+// - Claims: every claim is cited by a record or named in docs/research/, a trace's page cites only the trace's own
+//   claims, and no page's copy cites a claim whose source was not opened.
+//
+// It lives in site/ because that is the repo's one Node project, whose lint and type check cover it. scripts/lint.sh
+// runs it.
 //
 // Usage: node site/check-data.ts
 
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { DATA, validator } from './data-schemas.ts';
+import { DATA, isRecord, validator } from './data-schemas.ts';
+import { plain } from './src/lib/rail/records.ts';
 
 /** Each folder of records under data/, and the schema its files fit. */
 const FOLDERS = {
@@ -25,10 +38,6 @@ const FOLDERS = {
 } as const;
 
 type Json = Record<string, unknown>;
-
-function isRecord(value: unknown): value is Json {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
 
 function read(file: string): unknown {
     return JSON.parse(readFileSync(file, 'utf8'));
@@ -58,6 +67,45 @@ function held(value: unknown, key: string): unknown[] {
 
 const ajv = validator();
 
+/** The schema a `$ref` leads to, as `common.schema.json#/$defs/when` or `#/$defs/place`, and the file it is in. */
+function resolved(node: unknown, file: string): [node: unknown, file: string] {
+    if (!isRecord(node) || typeof node['$ref'] !== 'string') return [node, file];
+    const [from = '', pointer = ''] = node['$ref'].split('#', 2);
+    const home = from === '' ? file : from;
+    let found: unknown = ajv.getSchema(home)?.schema;
+    for (const step of pointer.split('/').slice(1)) found = isRecord(found) ? found[step] : undefined;
+    return resolved(found, home);
+}
+
+/**
+ * Where a value's fields, at any depth, are not in the order its schema lists them. A field the schema does not list
+ * is the schema's check's to refuse. Of a `oneOf`, the shape that has all the value's fields is the one it is held to.
+ * It follows `properties`, `items`, `$ref` and `oneOf`, which is all a record's schema uses: teach it any other keyword
+ * that comes to hold an object, or what is under it goes unchecked.
+ */
+function outOfOrder(value: unknown, schema: unknown, file: string, at = ''): string[] {
+    const [node, home] = resolved(schema, file);
+    if (!isRecord(node)) return [];
+    if (Array.isArray(value)) {
+        return value.flatMap((item, index) => outOfOrder(item, node['items'], home, `${at}[${String(index)}]`));
+    }
+    if (!isRecord(value)) return [];
+    const keys = Object.keys(value);
+    const fields = (shape: unknown): Json =>
+        isRecord(shape) && isRecord(shape['properties']) ? shape['properties'] : {};
+    const shapes = Array.isArray(node['oneOf']) ? node['oneOf'].map((one) => resolved(one, home)) : [];
+    const [shape, from] = shapes.find(([one]) => keys.every((key) => Object.hasOwn(fields(one), key))) ?? [node, home];
+    const listed = fields(shape);
+    const sorted = Object.keys(listed).filter((key) => keys.includes(key));
+    const wrong = keys.length === sorted.length && keys.some((key, index) => key !== sorted[index]);
+    return [
+        ...(wrong
+            ? [`${at === '' ? 'its fields' : `the fields of ${at}`} go in the schema's order: ${sorted.join(', ')}`]
+            : []),
+        ...keys.flatMap((key) => outOfOrder(value[key], listed[key], from, at === '' ? key : `${at}.${key}`)),
+    ];
+}
+
 const problems: string[] = [];
 const loaded = new Map<string, Map<string, Json>>();
 
@@ -83,6 +131,7 @@ for (const [folder, schema] of Object.entries(FOLDERS)) {
             );
         }
         if (!isRecord(record)) continue;
+        problems.push(...outOfOrder(record, fits.schema, schema).map((found) => `${where}: ${found}`));
         const id = file.slice(0, -'.json'.length);
         if (record['id'] !== id) problems.push(`${where}: its id has to be ${id}, the file's name`);
         byId.set(id, record);
@@ -366,7 +415,7 @@ for (const [id, photo] of photos) {
             problems.push(`photo ${id}: \`printed in\` gives \`issued\` for a run of issues, and for no other work`);
         }
         const out = textOf(printed['issued'] ?? work['issued']);
-        const taken = String(photo['date']);
+        const taken = plain(String(photo['date']));
         const length = Math.min(out.length, taken.length);
         if (taken.slice(0, length) > out.slice(0, length)) {
             problems.push(`photo ${id}: it is dated ${taken}, after ${out}, when it was printed`);
@@ -376,10 +425,6 @@ for (const [id, photo] of photos) {
     if (typeof better === 'string' && (!photos.has(better) || better === id)) {
         problems.push(`photo ${id}: it is a repeat of ${better}, which is no other photograph`);
     }
-    // The campaign publishes it, so its rights are never copyright, and say when they were looked at.
-    const rights = isRecord(photo['rights']) ? photo['rights'] : {};
-    if (rights['reason'] === 'in copyright') problems.push(`photo ${id}: a photograph in copyright gets no record`);
-    if (rights['checked'] === undefined) problems.push(`photo ${id}: its rights do not say when they were checked`);
 }
 for (const [kind, all] of [
     ['service', services],
@@ -415,9 +460,9 @@ for (const [id, trace] of traces) {
     for (const service of strings(trace['services'])) {
         if (!services.has(service)) problems.push(`trace ${id}: no service ${service} in data/rail/services/`);
     }
-    const partOf = typeof trace['partOf'] === 'string' ? trace['partOf'] : undefined;
+    const partOf = typeof trace['part of'] === 'string' ? trace['part of'] : undefined;
     const whole = partOf === undefined ? undefined : traces.get(partOf);
-    if (partOf !== undefined && (whole === undefined || whole['partOf'] !== undefined)) {
+    if (partOf !== undefined && (whole === undefined || whole['part of'] !== undefined)) {
         problems.push(`trace ${id}: it is part of ${partOf}, which is no trace or is a part itself`);
     }
     if (whole !== undefined && (whole['status'] !== trace['status'] || whole['kind'] !== trace['kind'])) {

@@ -8,14 +8,13 @@
         "source": "oakland-park-system-1910",
         "locator": "unnumbered plate"
     },
-    "page": "https://archive.org/details/C104717443/page/n44",
+    "url": "https://archive.org/details/C104717443/page/n44",
     "file": "https://archive.org/download/C104717443/page/n44.jpg",
     "whole page": true,
     "crop": [0.1248, 0.2225, 0.8835, 0.9242],
     "quality": "good; photograph about 2300 px wide",
     "holder": "Institute of Governmental Studies Library, University of California, Berkeley",
-    "date": "1910",
-    "when": "by",
+    "date": "by 1910",
     "rights": {
         "reason": "published before 1931",
         "evidence": "The Park System of Oakland, California, Oakland Park Commission, fiscal year ending June 30 1910",

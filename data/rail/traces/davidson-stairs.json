@@ -6,7 +6,7 @@
     "town": "Oakland",
     "where": "From Grand Avenue up to Walker Avenue, and on to Vermont Street",
     "point": [-122.2445, 37.8148],
-    "partOf": "oakland-stairs",
+    "part of": "oakland-stairs",
     "hearsay": "Oakland LocalWiki says so in one line, with no source of its own. It names no stop.",
     "basis": {
         "claims": ["localwiki/davidson-stairs-built-for-the-streetcars"],

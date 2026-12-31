@@ -56,22 +56,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "9-east-alameda",
-        "title": "East Alameda",
-        "caveat": [
-            {
-                "text": "The sources do not name the streets from East 14th Street, now International Boulevard, to the Park Street bridge.",
-                "basis": {
-                    "claims": ["tundria-1932/route-9", "railroad-commission/1933-05-02-closed"],
-                    "reasoning": "The list of 1932 goes from 14th Street to Park Street in Alameda, and a decision of 1933 says only that the line crossed the Park Street bridge."
-                }
-            },
-            {
-                "text": "It is drawn on 23rd and 29th avenues, on a best reading."
-            }
-        ]
-    },
     "routings": [
         {
             "when": {
@@ -113,5 +97,21 @@
                 }
             }
         }
-    ]
+    ],
+    "page": {
+        "slug": "9-east-alameda",
+        "title": "East Alameda",
+        "caveat": [
+            {
+                "text": "The sources do not name the streets from East 14th Street, now International Boulevard, to the Park Street bridge.",
+                "basis": {
+                    "claims": ["tundria-1932/route-9", "railroad-commission/1933-05-02-closed"],
+                    "reasoning": "The list of 1932 goes from 14th Street to Park Street in Alameda, and a decision of 1933 says only that the line crossed the Park Street bridge."
+                }
+            },
+            {
+                "text": "It is drawn on 23rd and 29th avenues, on a best reading."
+            }
+        ]
+    }
 }

@@ -6,7 +6,7 @@
     "town": "Oakland",
     "where": "Between Park Boulevard and Trestle Glen Road",
     "point": [-122.22321, 37.80763],
-    "partOf": "oakland-stairs",
+    "part of": "oakland-stairs",
     "hearsay": "Oakland LocalWiki says so in one line, with no source of its own. It names no stop and no line.",
     "basis": {
         "claims": ["localwiki/trestle-glen-stairs-built-for-the-streetcars"],

@@ -2,12 +2,11 @@
     "id": "street-scene-berkeley-steam-train-and-streetcar-tracks",
     "title": "Street scene, Berkeley: steam train and streetcar tracks",
     "shows": "Streetcar tracks curve across the paved foreground toward a steam locomotive numbered 2142 standing with its train at the left, beside a wagon and waiting figures. A five-storey brick building and a row of bay-windowed stores, one signed 'Studio Grand Restaurant', fill the right. A message is written across the bottom.",
-    "page": "https://commons.wikimedia.org/wiki/File:Street_Scene,_Berkeley,_California.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Street_Scene,_Berkeley,_California.jpg",
     "file": "https://upload.wikimedia.org/wikipedia/commons/2/20/Street_Scene%2C_Berkeley%2C_California.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "holder": "Greg Henderson's postcard collection (as stated)",
     "maker": "Newman Post Card Co. (as stated)",
-    "date": "1907",
-    "when": "about",
+    "date": "about 1907",
     "date from": "source",
     "rights": {
         "reason": "published before 1931",
@@ -18,8 +17,8 @@
     "place": {
         "where": "Shattuck Avenue by the Southern Pacific station, Berkeley",
         "town": "Berkeley",
-        "point": [-122.2678, 37.87037],
         "sure": "corner",
+        "point": [-122.2678, 37.87037],
         "from": "reading"
     },
     "cars": [

@@ -61,19 +61,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "11-oakland-and-38th",
-        "title": "Oakland and 38th",
-        "caveat": [
-            {
-                "text": "The end from Oakland Avenue to Piedmont Avenue at Rio Vista is not drawn, because its streets are not known.",
-                "basis": {
-                    "claims": ["tundria-1932/route-11"],
-                    "reasoning": "The list of 1932 ends the route with Oakland Avenue, Piedmont Avenue and Rio Vista, and names no street between Oakland Avenue and Piedmont Avenue."
-                }
-            }
-        ]
-    },
     "routings": [
         {
             "when": {
@@ -124,5 +111,18 @@
                 }
             ]
         }
-    ]
+    ],
+    "page": {
+        "slug": "11-oakland-and-38th",
+        "title": "Oakland and 38th",
+        "caveat": [
+            {
+                "text": "The end from Oakland Avenue to Piedmont Avenue at Rio Vista is not drawn, because its streets are not known.",
+                "basis": {
+                    "claims": ["tundria-1932/route-11"],
+                    "reasoning": "The list of 1932 ends the route with Oakland Avenue, Piedmont Avenue and Rio Vista, and names no street between Oakland Avenue and Piedmont Avenue."
+                }
+            }
+        ]
+    }
 }

@@ -385,9 +385,9 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
     // How sure the map file is of a stretch of rails: by the best of what it rests on there.
     const WORSE = { read: undefined, inferred: 'inferred', guessed: 'guessed' } as const;
     const best = (here: TrackHere): Unsure | undefined => {
-        const bases = new Set(here.evidence.map((evidence) => evidence.basis));
-        if (bases.has('read')) return WORSE.read;
-        return bases.has('inferred') ? WORSE.inferred : WORSE.guessed;
+        const sure = new Set(here.evidence.map((evidence) => evidence.certainty));
+        if (sure.has('read')) return WORSE.read;
+        return sure.has('inferred') ? WORSE.inferred : WORSE.guessed;
     };
 
     /** What each street a service rode is known from: its legs' own bases, and the rails' where it rode them. */

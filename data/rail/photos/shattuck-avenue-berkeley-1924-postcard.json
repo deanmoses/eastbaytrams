@@ -2,7 +2,7 @@
     "id": "shattuck-avenue-berkeley-1924-postcard",
     "title": "Shattuck Avenue, Berkeley, 1924 postcard",
     "shows": "Elevated view along a very wide Shattuck Avenue past a large white hotel with awnings. A two-car electric train with pantographs runs down the middle of the avenue on one of several tracks, with more cars in the distance, poles and overhead wire.",
-    "page": "https://www.loc.gov/pictures/item/2025662132/",
+    "url": "https://www.loc.gov/pictures/item/2025662132/",
     "file": "https://tile.loc.gov/storage-services/master/pnp/pcrd/1a00000/1a00000/1a00400/1a00496u.tif",
     "crop": [0.065, 0.075, 0.942, 0.918],
     "holder": "Library of Congress, Prints & Photographs Division, Postcard collection, PCRD 1 - California - Berkeley, no. 9m; LC-DIG-pcrd-1a00496",
@@ -18,8 +18,8 @@
     "place": {
         "where": "Shattuck Avenue at the Hotel Shattuck, downtown Berkeley",
         "town": "Berkeley",
-        "point": [-122.26789, 37.86942],
         "sure": "corner",
+        "point": [-122.26789, 37.86942],
         "from": "reading"
     },
     "cars": [

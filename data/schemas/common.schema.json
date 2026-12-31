@@ -24,14 +24,9 @@
             "pattern": "^https?://"
         },
         "date": {
-            "description": "A year, a month or a day, as 1905, 1909-03 or 1891-05-12. Where the date is not known outright it starts with `about`, `by` for no later than, or `after` for no earlier than: `by 1903-05-07`.",
+            "description": "A year, a month or a day, as 1905, 1909-03 or 1891-05-12, written only as closely as it is known: never a first of the month or of the year to stand for a month or a year. Where the date is not known outright it starts with `by` for no later than, `after` for no earlier than, or `about` for near it: `by 1903-05-07`.",
             "type": "string",
             "pattern": "^(about |by |after )?[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"
-        },
-        "exactDate": {
-            "description": "A year, a month or a day with nothing before it, as `1908`, `1908-05` or `1908-05-24`. Where it is not known outright, a field beside it says how to read it.",
-            "type": "string",
-            "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"
         },
         "day": {
             "description": "A day, as 2026-12-28.",
@@ -206,9 +201,6 @@
                 }
             },
             "else": {
-                "properties": {
-                    "evidence": true
-                },
                 "required": ["evidence"],
                 "if": {
                     "properties": {
@@ -218,10 +210,6 @@
                     }
                 },
                 "then": {
-                    "properties": {
-                        "license": true,
-                        "license url": true
-                    },
                     "required": ["license", "license url"],
                     "if": {
                         "properties": {
@@ -231,9 +219,6 @@
                         }
                     },
                     "else": {
-                        "properties": {
-                            "credit": true
-                        },
                         "required": ["credit"]
                     }
                 }
@@ -296,11 +281,7 @@
             "type": "object",
             "properties": {
                 "date": {
-                    "$ref": "#/$defs/exactDate"
-                },
-                "when": {
-                    "description": "How to read the date where the source does not give it outright.",
-                    "enum": ["by", "after", "about"]
+                    "$ref": "#/$defs/date"
                 },
                 "label": {
                     "description": "On a company's page, what the date is called among the facts at its head, such as `Last tram`. Most have none.",
@@ -318,6 +299,16 @@
             },
             "required": ["date", "what", "basis"],
             "additionalProperties": false
+        },
+        "between": {
+            "description": "Two cross streets or places that a stretch of a track or of a street lies between.",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
         }
     }
 }

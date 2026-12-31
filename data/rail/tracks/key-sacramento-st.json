@@ -13,6 +13,15 @@
         ],
         "reasoning": "The street is the one that fits where the line lies. A table of routes on the web has local trams, route 33, on this track from 1926 to 28 February 1932; which part of it they ran on is not said."
     },
+    "stretches": [
+        {
+            "between": ["Alcatraz Ave", "Lowell St"],
+            "basis": {
+                "claims": ["east-bay-hills-project/h-line-tracks-filled-lowell-street"],
+                "reasoning": "The street from Alcatraz Avenue was Lowell Street then. Its north end is Sacramento Street today."
+            }
+        }
+    ],
     "owners": [
         {
             "company": "key-system",
@@ -52,15 +61,6 @@
                         "reasoning": "Of: the whole line. The last day."
                     }
                 }
-            }
-        }
-    ],
-    "stretches": [
-        {
-            "between": ["Alcatraz Ave", "Lowell St"],
-            "basis": {
-                "claims": ["east-bay-hills-project/h-line-tracks-filled-lowell-street"],
-                "reasoning": "The street from Alcatraz Avenue was Lowell Street then. Its north end is Sacramento Street today."
             }
         }
     ]

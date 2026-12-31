@@ -95,8 +95,8 @@ check() {
     report "$?" "$output"
 }
 
-# Prettier's config and its Svelte plugin are the site's, so it runs from site/ on paths that lead back out, and is
-# told of the config, which it would otherwise look for beside each file.
+# Prettier is installed in site/, so it runs from there on paths that lead back out. It finds the repo's config,
+# .prettierrc.json, above each file.
 prettier_from_site() {
     local paths=()
     local file
@@ -106,7 +106,7 @@ prettier_from_site() {
         *) paths+=("../$file") ;;
         esac
     done
-    (cd site && prettier --config prettier.config.ts --log-level warn "${paths[@]}")
+    (cd site && prettier --log-level warn "${paths[@]}")
 }
 
 # The site's own files are the site's lint's, which formats them with the same config.

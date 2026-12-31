@@ -4,7 +4,7 @@
     "primary": false,
     "title": "Key System was the Bay Area's original BART, and then it vanished. Here's how to find it.",
     "creator": "SFGate",
-    "isPartOf": "SFGate",
+    "part of": "SFGate",
     "issued": "2023-07",
     "url": "https://www.sfgate.com/travel/article/bay-area-key-system-transit-remembered-18214791.php",
     "rights": {

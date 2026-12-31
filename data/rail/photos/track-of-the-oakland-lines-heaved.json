@@ -8,14 +8,13 @@
         "issued": "1906-05-05",
         "locator": "no. 18, p. 727"
     },
-    "page": "https://archive.org/details/streetrailwayjo271906newy/page/n218",
+    "url": "https://archive.org/details/streetrailwayjo271906newy/page/n218",
     "file": "https://archive.org/download/streetrailwayjo271906newy/page/n218.jpg",
     "whole page": true,
     "crop": [0.518, 0.139, 0.925, 0.352],
     "quality": "good; each photograph about 1180 px wide on the 2855 px page",
     "holder": "Smithsonian Libraries",
-    "date": "1906-05",
-    "when": "by",
+    "date": "by 1906-05",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Street Railway Journal, New York: McGraw Publishing Co., May 5 1906",

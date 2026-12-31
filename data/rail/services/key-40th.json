@@ -37,6 +37,24 @@
             }
         }
     ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "key-40th-st",
+                            "between": ["San Pablo Ave", "Piedmont Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": ["electric-railway-journal-1931/40th-st"],
+                        "reasoning": "The journal has streetcars on 40th Street and the right of way from 41st and Piedmont to 40th and San Pablo. When they began is not known, so the service has no first day."
+                    }
+                }
+            ]
+        }
+    ],
     "page": {
         "slug": "40th-street",
         "title": "40th Street",
@@ -57,23 +75,5 @@
                 }
             }
         ]
-    },
-    "routings": [
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "key-40th-st",
-                            "between": ["San Pablo Ave", "Piedmont Ave"]
-                        }
-                    ],
-                    "basis": {
-                        "claims": ["electric-railway-journal-1931/40th-st"],
-                        "reasoning": "The journal has streetcars on 40th Street and the right of way from 41st and Piedmont to 40th and San Pablo. When they began is not known, so the service has no first day."
-                    }
-                }
-            ]
-        }
-    ]
+    }
 }

@@ -6,7 +6,7 @@ import images from '#photos/images.json';
 import { photoNamed, photosAt, photosBy, photosIn, photosOf, withImages } from '#lib/photos/photos.ts';
 import type { Photo, Photograph, Ran } from '#lib/photos/types.ts';
 import { records, towns } from '#lib/rail/built.ts';
-import { plain, spanOf } from '#lib/rail/records.ts';
+import { byDate, spanOf } from '#lib/rail/records.ts';
 import type { Service } from '#lib/rail/records.ts';
 import type { CompanyPage } from '#lib/companies/types.ts';
 
@@ -53,12 +53,11 @@ function railDays(service: Service): { from: string | undefined; to: string | un
             )
             .map((entry) => spanOf(entry.when)),
     );
-    const by = (a: string, b: string): number => plain(a).localeCompare(plain(b));
     return {
-        from: spans.flatMap((span) => span.from ?? []).toSorted(by)[0],
+        from: spans.flatMap((span) => span.from ?? []).toSorted(byDate)[0],
         to: spans
             .flatMap((span) => span.to ?? [])
-            .toSorted(by)
+            .toSorted(byDate)
             .at(-1),
     };
 }
@@ -90,24 +89,20 @@ export const photographsAt = (trace: string, lead: string | undefined): Photo[] 
 /** One photograph, by its id, for a page written by hand. */
 export const photograph = (id: string): Photo => photoNamed(file, id);
 
-/** A date as a service's record writes it, from one of a company's page: `about 1862`. */
-const written = (dated: { date: string; when?: string } | undefined): string | undefined =>
-    dated === undefined ? undefined : `${dated.when ?? ''} ${dated.date}`.trim();
-
 /**
  * The photographs of a company, the one that leads its page first. The company ran from the first of its page's
  * dates to the last.
  */
 export function photographsBy(company: CompanyPage): Photo[] {
     const content = companies.find((one) => one.id === company.id)?.page;
-    const dates = (content?.dates ?? []).toSorted((a, b) => a.date.localeCompare(b.date));
+    const dates = (content?.dates ?? []).toSorted((a, b) => byDate(a.date, b.date));
     return photosBy(
         file,
         {
             company: company.id,
             types: [...new Set(company.services.map((service) => (service.kind === 'tram' ? 'tram' : 'train')))],
-            from: written(dates[0]),
-            to: written(dates.at(-1)),
+            from: dates[0]?.date,
+            to: dates.at(-1)?.date,
         },
         content?.photo,
     );

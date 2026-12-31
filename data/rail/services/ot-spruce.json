@@ -15,6 +15,24 @@
             }
         }
     ],
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-oxford-st",
+                "between": ["Hearst Ave", "Rose St"]
+            },
+            {
+                "track": "ot-rose-st"
+            },
+            {
+                "track": "ot-spruce-st"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
+        }
+    },
     "page": {
         "slug": "spruce-street",
         "title": "Spruce Street",
@@ -33,23 +51,5 @@
                 }
             }
         ]
-    },
-    "stub": {
-        "tracks": [
-            {
-                "track": "ot-oxford-st",
-                "between": ["Hearst Ave", "Rose St"]
-            },
-            {
-                "track": "ot-rose-st"
-            },
-            {
-                "track": "ot-spruce-st"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
-        }
     }
 }

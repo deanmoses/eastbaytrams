@@ -101,7 +101,7 @@ test('a date finds the kinds a source of it shows, and those a service rode on i
                 stretch.properties.kinds.filter(
                     (kind) =>
                         stretch.properties.evidence.some(
-                            (claim) => claim.kind === kind && claim.shows?.startsWith(date) === true,
+                            (claim) => claim.kind === kind && claim.asOf?.startsWith(date) === true,
                         ) ||
                         stretch.properties.services.some(
                             (service) => service.kind === kind && service.when?.startsWith(date) === true,

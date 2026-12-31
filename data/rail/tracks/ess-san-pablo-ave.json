@@ -31,8 +31,8 @@
     ],
     "use": [
         {
-            "power": "electric",
             "between": ["Macdonald Ave", "McBryde Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1909-06",
@@ -43,8 +43,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["Central Ave", "Macdonald Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1905",

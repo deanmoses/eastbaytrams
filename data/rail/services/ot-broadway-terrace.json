@@ -15,6 +15,21 @@
             }
         }
     ],
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-broadway",
+                "between": ["College Ave", "Broadway Ter"]
+            },
+            {
+                "track": "ot-broadway-ter"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
+        }
+    },
     "page": {
         "slug": "broadway-terrace",
         "title": "Broadway Terrace",
@@ -45,20 +60,5 @@
                 "text": "and today's name for McAdam Street is not known."
             }
         ]
-    },
-    "stub": {
-        "tracks": [
-            {
-                "track": "ot-broadway",
-                "between": ["College Ave", "Broadway Ter"]
-            },
-            {
-                "track": "ot-broadway-ter"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
-        }
     }
 }

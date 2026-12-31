@@ -34,8 +34,21 @@ export interface Records {
 /** When a fact held, as every record writes it. */
 type When = NonNullable<Service['when']>;
 
-/** A date without the `about`, `by` or `after` before it, to put dates in order. */
+// A date of the records is text that may start with a word: `1905`, `by 1903-05-07`, `about 1911-07`. These three are
+// the one place that takes the word off. Never sort, slice or compare a record's date as it is written: `by 1880` sorts
+// after `1950`.
+
+/** A date without the `about`, `by` or `after` before it. */
 export const plain = (date: string): string => date.slice(date.lastIndexOf(' ') + 1);
+
+/** How a date is to be read, where it starts with the word: `by 1907` is 1907 or earlier. */
+export function readAs(date: string): 'by' | 'after' | 'about' | undefined {
+    const [how] = date.split(' ', 1);
+    return how === 'by' || how === 'after' || how === 'about' ? how : undefined;
+}
+
+/** Two dates as the records write them in order, oldest first, whatever word either starts with. */
+export const byDate = (a: string, b: string): number => plain(a).localeCompare(plain(b));
 
 /** The first and last day of a span, as written. A fact known only `on` a day has neither. */
 export function spanOf(when: When | undefined): { from: string | undefined; to: string | undefined } {

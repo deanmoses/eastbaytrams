@@ -41,6 +41,57 @@
             }
         }
     ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "sp-oakland-pier",
+                            "between": ["the Oakland ferry slips", "7th St"],
+                            "basis": {
+                                "claims": ["wikipedia/seventh-street-line-to-the-pier"]
+                            }
+                        },
+                        {
+                            "track": "sp-7th-st",
+                            "between": ["Oakland Pier", "Pine St"],
+                            "basis": {
+                                "claims": ["wikipedia/seventh-street-line-to-the-pier"]
+                            }
+                        },
+                        {
+                            "track": "sp-7th-st",
+                            "between": ["Pine St", "Fallon St"],
+                            "basis": {
+                                "claims": ["bridge-report-1927/7th-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        }
+                    ],
+                    "goes on": [
+                        {
+                            "at": "Fallon St",
+                            "where": "East along the Southern Pacific's main line to Fruitvale and East Oakland.",
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/seventh-street-line-from-seminary-avenue-to-the-pier",
+                                    "bridge-report-1927/line-from-seventh-street-to-the-east-edge"
+                                ],
+                                "reasoning": "Wikipedia has the trains come along the Southern Pacific's main line through Fruitvale to 7th Street, and the map of May 1927 draws the line on east from 7th Street along the harbor. No record holds the track on the main line."
+                            }
+                        }
+                    ]
+                }
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
+        }
+    ],
     "page": {
         "slug": "southern-pacific-seventh-street",
         "title": "Seventh Street",
@@ -141,56 +192,5 @@
                 }
             ]
         ]
-    },
-    "routings": [
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "sp-oakland-pier",
-                            "between": ["the Oakland ferry slips", "7th St"],
-                            "basis": {
-                                "claims": ["wikipedia/seventh-street-line-to-the-pier"]
-                            }
-                        },
-                        {
-                            "track": "sp-7th-st",
-                            "between": ["Oakland Pier", "Pine St"],
-                            "basis": {
-                                "claims": ["wikipedia/seventh-street-line-to-the-pier"]
-                            }
-                        },
-                        {
-                            "track": "sp-7th-st",
-                            "between": ["Pine St", "Fallon St"],
-                            "basis": {
-                                "claims": ["bridge-report-1927/7th-st-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        }
-                    ],
-                    "goes on": [
-                        {
-                            "at": "Fallon St",
-                            "where": "East along the Southern Pacific's main line to Fruitvale and East Oakland.",
-                            "basis": {
-                                "claims": [
-                                    "wikipedia/seventh-street-line-from-seminary-avenue-to-the-pier",
-                                    "bridge-report-1927/line-from-seventh-street-to-the-east-edge"
-                                ],
-                                "reasoning": "Wikipedia has the trains come along the Southern Pacific's main line through Fruitvale to 7th Street, and the map of May 1927 draws the line on east from 7th Street along the harbor. No record holds the track on the main line."
-                            }
-                        }
-                    ]
-                }
-            ],
-            "incomplete": {
-                "basis": {
-                    "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
-                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
-                }
-            }
-        }
-    ]
+    }
 }

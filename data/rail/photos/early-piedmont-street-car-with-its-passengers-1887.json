@@ -7,14 +7,13 @@
         "source": "merritt-1928",
         "locator": "unnumbered plate facing p. 535"
     },
-    "page": "https://archive.org/details/historyofalameda01merr/page/n540",
+    "url": "https://archive.org/details/historyofalameda01merr/page/n540",
     "file": "https://archive.org/download/historyofalameda01merr/page/n540.jpg",
     "whole page": true,
     "crop": [0.1924, 0.0305, 0.6938, 0.4585],
     "quality": "fair, coarse halftone; about 1080 px wide",
     "holder": "San Francisco Public Library",
-    "date": "1928",
-    "when": "by",
+    "date": "by 1928",
     "rights": {
         "reason": "published before 1931",
         "evidence": "History of Alameda County, California, vol. 1, Chicago: S. J. Clarke Publishing Co., 1928",

@@ -7,14 +7,13 @@
         "source": "alameda-county-illustrated-1898",
         "locator": "p. 60"
     },
-    "page": "https://archive.org/details/cafrwtm_001846/page/n63",
+    "url": "https://archive.org/details/cafrwtm_001846/page/n63",
     "file": "https://archive.org/download/cafrwtm_001846/page/n63.jpg",
     "whole page": true,
     "crop": [0.1542, 0.4905, 0.6378, 0.7839],
     "quality": "good; lower photograph on the page, about 2600 px wide on the 600 ppi scan",
     "holder": "Washington Township Museum of Local History, through California Revealed",
-    "date": "1898",
-    "when": "by",
+    "date": "by 1898",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Alameda County, the Eden of the Pacific, Oakland: Oakland Tribune, 1898",

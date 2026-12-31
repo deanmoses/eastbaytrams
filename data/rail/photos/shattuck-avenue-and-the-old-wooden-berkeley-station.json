@@ -2,12 +2,11 @@
     "id": "shattuck-avenue-and-the-old-wooden-berkeley-station",
     "title": "Shattuck Avenue and the old wooden Berkeley station",
     "shows": "Tracks cross a broad open strip in the foreground; behind are the low wooden station signed 'Berkeley', horse cabs, and three- and four-storey bay-windowed buildings hung with bunting, with the hills beyond.",
-    "page": "https://commons.wikimedia.org/wiki/File:Berkeley_wooden_station_postcard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Berkeley_wooden_station_postcard.jpg",
     "file": "https://upload.wikimedia.org/wikipedia/commons/9/99/Berkeley_wooden_station_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "holder": "eBay auction listing (scan of the card), as the Commons page states",
     "maker": "Richard Behrendt, Publisher, San Francisco; card no. 116, printed in Germany (on the card)",
-    "date": "1908",
-    "when": "by",
+    "date": "by 1908",
     "date from": "source",
     "rights": {
         "reason": "published before 1931",
@@ -18,8 +17,8 @@
     "place": {
         "where": "Shattuck Avenue at the Southern Pacific station, Berkeley",
         "town": "Berkeley",
-        "point": [-122.2678, 37.87037],
         "sure": "corner",
+        "point": [-122.2678, 37.87037],
         "facing": "east",
         "from": "reading"
     },

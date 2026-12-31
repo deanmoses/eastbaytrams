@@ -2,7 +2,7 @@
     "id": "first-day-of-the-oakland-san-leandro",
     "title": "First day of the Oakland, San Leandro and Haywards line, San Leandro",
     "shows": "Four small electric cars stand in a row in front of two-storey wooden buildings while a crowd of men poses around them, seen from above across a curved lawn. A typed strip on the print says it is the first day of service of the Oakland, San Leandro & Haywards Electric Railroad Co., taken in San Leandro on May 7, 1892.",
-    "page": "https://www.flickr.com/photos/rideact/15424585267/",
+    "url": "https://www.flickr.com/photos/rideact/15424585267/",
     "file": "https://live.staticflickr.com/5613/15424585267_b0b95b3c21_b.jpg",
     "crop": [0.01, 0.01, 0.99, 0.89],
     "quality": "The file is the largest Flickr serves without signing in. The original is 3000 by 2400 pixels and needs a Flickr sign-in to fetch.",
@@ -11,11 +11,11 @@
     "date from": "source",
     "rights": {
         "reason": "free license",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
+        "holder says": "Some rights reserved",
         "license": "CC BY 2.0",
         "license url": "https://creativecommons.org/licenses/by/2.0/",
         "credit": "AC Transit",
-        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print of a photograph made decades before AC Transit (1960) and before the Key System itself; photographer unknown. AC Transit holds a print, which is not the same as holding the rights. Probably public domain by age whatever the licence.",
-        "holder says": "Some rights reserved",
         "checked": "2026-12-27"
     },
     "place": {

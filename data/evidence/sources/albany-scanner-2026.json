@@ -4,7 +4,7 @@
     "primary": false,
     "title": "The trains that helped build Albany",
     "creator": "The Albany Scanner",
-    "isPartOf": "The Albany Scanner",
+    "part of": "The Albany Scanner",
     "issued": "2026-12-24",
     "url": "https://www.albanyscanner.com/2026/12/24/community/albany-california-history-trains-streetcars/",
     "rights": {

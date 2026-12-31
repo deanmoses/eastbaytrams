@@ -56,11 +56,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "4-shattuck",
-        "title": "Shattuck",
-        "photo": "broadway-at-14th-street-oakland"
-    },
     "routings": [
         {
             "when": {
@@ -120,5 +115,10 @@
                 }
             ]
         }
-    ]
+    ],
+    "page": {
+        "slug": "4-shattuck",
+        "title": "Shattuck",
+        "photo": "broadway-at-14th-street-oakland"
+    }
 }

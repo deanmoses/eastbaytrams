@@ -35,7 +35,7 @@
             "description": "Where it is, as longitude and latitude. For a corner it is the corner's point in maps/addresses/data/. Left out where no source places it.",
             "$ref": "common.schema.json#/$defs/point"
         },
-        "partOf": {
+        "part of": {
             "description": "The wider trace it is one of, by its id: a stair is part of its town's stairs and paths. The wider trace's page lists its parts, and holds what sources say of them all. A part's own `basis` holds what is said of it alone.",
             "$ref": "common.schema.json#/$defs/id"
         },
@@ -123,15 +123,13 @@
     },
     "then": {
         "properties": {
-            "page": false,
-            "rejection": true
+            "page": false
         },
         "required": ["rejection"]
     },
     "else": {
         "properties": {
-            "rejection": false,
-            "page": true
+            "rejection": false
         },
         "required": ["page"]
     }

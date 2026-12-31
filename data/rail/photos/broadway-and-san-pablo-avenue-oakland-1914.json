@@ -7,14 +7,13 @@
         "source": "hegemann-1915",
         "locator": "p. 9"
     },
-    "page": "https://archive.org/details/reportoncityplan00hegerich/page/n14",
+    "url": "https://archive.org/details/reportoncityplan00hegerich/page/n14",
     "file": "https://archive.org/download/reportoncityplan00hegerich/page/n14.jpg",
     "whole page": true,
     "crop": [0.0848, 0.1094, 0.9058, 0.3634],
     "quality": "good; about 2200 px wide",
     "holder": "Prelinger Library",
-    "date": "1915",
-    "when": "by",
+    "date": "by 1915",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Report on a City Plan for the Municipalities of Oakland & Berkeley, Oakland: Kelley-Davis Co., printers, 1915",
@@ -24,8 +23,8 @@
     "place": {
         "where": "Broadway at San Pablo Avenue and 14th Street",
         "town": "Oakland",
-        "point": [-122.27114, 37.80431],
         "sure": "corner",
+        "point": [-122.27114, 37.80431],
         "facing": "north",
         "from": "source"
     },

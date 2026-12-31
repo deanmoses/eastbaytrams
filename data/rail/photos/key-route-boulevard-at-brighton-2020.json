@@ -2,7 +2,7 @@
     "id": "key-route-boulevard-at-brighton-2020",
     "title": "Key Route Boulevard at Brighton Avenue, July 2020",
     "shows": "A broad grass median with tall cypress trees divides a quiet street of houses. The curb is painted red, and hills show in the distance.",
-    "page": "https://commons.wikimedia.org/wiki/File:Key_Route_Boulevard_at_Brighton_Avenue,_July_2020.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Key_Route_Boulevard_at_Brighton_Avenue,_July_2020.JPG",
     "file": "https://upload.wikimedia.org/wikipedia/commons/7/72/Key_Route_Boulevard_at_Brighton_Avenue%2C_July_2020.JPG",
     "holder": "Wikimedia Commons",
     "maker": "Pi.1415926535",
@@ -10,10 +10,10 @@
     "date from": "source",
     "rights": {
         "reason": "free license",
+        "evidence": "The photograph's page on Wikimedia Commons, read through its API on 28 December 2026, gives the license as CC BY-SA 3.0 and the author as Pi.1415926535.",
         "license": "CC BY-SA 3.0",
         "license url": "https://creativecommons.org/licenses/by-sa/3.0",
         "credit": "Pi.1415926535",
-        "evidence": "The photograph's page on Wikimedia Commons, read through its API on 28 December 2026, gives the license as CC BY-SA 3.0 and the author as Pi.1415926535.",
         "checked": "2026-12-28"
     },
     "traces": ["key-route-boulevard"]

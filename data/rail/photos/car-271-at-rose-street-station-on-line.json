@@ -2,27 +2,26 @@
     "id": "car-271-at-rose-street-station-on-line",
     "title": "Car 271 at Rose Street station on line H",
     "shows": "Car 271, showing 'Special', with a large roller collector on its roof, stands on a single weedy track beside a small wooden shelter; a sign on the lamp post reads 'Key System / Rose Street Station / Line H' and low hills rise behind.",
-    "page": "https://www.flickr.com/photos/rideact/15424953970/",
+    "url": "https://www.flickr.com/photos/rideact/15424953970/",
     "file": "https://live.staticflickr.com/3945/15424953970_9ca0dd8e5d_b.jpg",
     "quality": "The file is the largest Flickr serves without signing in. The original is 3991 by 2170 pixels and needs a Flickr sign-in to fetch.",
     "holder": "AC Transit, on Flickr, ACT1036",
-    "date": "1940",
-    "when": "about",
+    "date": "about 1940",
     "date from": "reading",
     "rights": {
         "reason": "free license",
+        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
+        "holder says": "Some rights reserved",
         "license": "CC BY 2.0",
         "license url": "https://creativecommons.org/licenses/by/2.0/",
         "credit": "AC Transit",
-        "evidence": "AC Transit's page on Flickr, read on 27 December 2026, links 'Some rights reserved' to the CC BY 2.0 terms. Copy print with no maker named; cannot tell whether a Key System staff photographer, a newspaper or an enthusiast took it. If it was not company work, the licence is not AC Transit's to give.",
-        "holder says": "Some rights reserved",
         "checked": "2026-12-27"
     },
     "place": {
         "where": "Rose Street station, Key System line H",
         "town": "Berkeley",
-        "point": [-122.283, 37.8789],
         "sure": "corner",
+        "point": [-122.283, 37.8789],
         "from": "source"
     },
     "cars": [

@@ -46,6 +46,88 @@
             }
         }
     ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "key-key-route-pier",
+                            "between": ["the Key Route ferry slips", "Yerba Buena Ave"],
+                            "basis": {
+                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
+                            }
+                        },
+                        {
+                            "track": "key-yerba-buena-ave",
+                            "between": ["Key Route Pier", "Adeline St"],
+                            "basis": {
+                                "claims": [
+                                    "railroad-commission-volumes/yerba-buena-ave",
+                                    "gibbs-hill-1911/yerba-buena-ave-unnamed",
+                                    "usgs-oakland-west-1949/key-system-yards"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-adeline-st",
+                            "between": ["Yerba Buena Ave", "40th St"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-40th-st",
+                            "between": ["Adeline St", "Piedmont Ave"],
+                            "basis": {
+                                "claims": ["railroad-commission-volumes/40th-st", "gibbs-hill-1911/40th-st"]
+                            }
+                        },
+                        {
+                            "track": "ot-piedmont-ave",
+                            "between": ["40th St", "Pleasant Valley Ave"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/c-line-to-oakland-avenue-1924",
+                                    "key-system-map-1926/piedmont-line-to-piedmont"
+                                ],
+                                "reasoning": "From 21 November 1924."
+                            }
+                        },
+                        {
+                            "track": "ot-pleasant-valley-ave",
+                            "between": ["Piedmont Ave", "Piedmont Strip"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/c-line-to-oakland-avenue-1924",
+                                    "key-system-map-1926/piedmont-line-to-piedmont"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-piedmont-strip",
+                            "between": ["Pleasant Valley Ave", "Oakland Ave"],
+                            "basis": {
+                                "claims": [
+                                    "wikipedia/c-line-to-oakland-avenue-1924",
+                                    "key-system-map-1926/piedmont-line-to-piedmont",
+                                    "wikipedia/c-line-between-york-and-ricardo"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["wikipedia/key-route-pier-last-trains"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
+        }
+    ],
     "page": {
         "slug": "key-route-piedmont",
         "title": "Piedmont",
@@ -142,87 +224,5 @@
                 }
             }
         ]
-    },
-    "routings": [
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "key-key-route-pier",
-                            "between": ["the Key Route ferry slips", "Yerba Buena Ave"],
-                            "basis": {
-                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
-                            }
-                        },
-                        {
-                            "track": "key-yerba-buena-ave",
-                            "between": ["Key Route Pier", "Adeline St"],
-                            "basis": {
-                                "claims": [
-                                    "railroad-commission-volumes/yerba-buena-ave",
-                                    "gibbs-hill-1911/yerba-buena-ave-unnamed",
-                                    "usgs-oakland-west-1949/key-system-yards"
-                                ],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "key-adeline-st",
-                            "between": ["Yerba Buena Ave", "40th St"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "key-40th-st",
-                            "between": ["Adeline St", "Piedmont Ave"],
-                            "basis": {
-                                "claims": ["railroad-commission-volumes/40th-st", "gibbs-hill-1911/40th-st"]
-                            }
-                        },
-                        {
-                            "track": "ot-piedmont-ave",
-                            "between": ["40th St", "Pleasant Valley Ave"],
-                            "basis": {
-                                "claims": [
-                                    "wikipedia/c-line-to-oakland-avenue-1924",
-                                    "key-system-map-1926/piedmont-line-to-piedmont"
-                                ],
-                                "reasoning": "From 21 November 1924."
-                            }
-                        },
-                        {
-                            "track": "ot-pleasant-valley-ave",
-                            "between": ["Piedmont Ave", "Piedmont Strip"],
-                            "basis": {
-                                "claims": [
-                                    "wikipedia/c-line-to-oakland-avenue-1924",
-                                    "key-system-map-1926/piedmont-line-to-piedmont"
-                                ]
-                            }
-                        },
-                        {
-                            "track": "key-piedmont-strip",
-                            "between": ["Pleasant Valley Ave", "Oakland Ave"],
-                            "basis": {
-                                "claims": [
-                                    "wikipedia/c-line-to-oakland-avenue-1924",
-                                    "key-system-map-1926/piedmont-line-to-piedmont",
-                                    "wikipedia/c-line-between-york-and-ricardo"
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-            "incomplete": {
-                "basis": {
-                    "claims": ["wikipedia/key-route-pier-last-trains"],
-                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
-                }
-            }
-        }
-    ]
+    }
 }

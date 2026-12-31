@@ -55,8 +55,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["Broadway", "Lake Park Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1919-07-19",

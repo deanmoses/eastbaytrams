@@ -7,14 +7,13 @@
         "source": "alameda-california-1911",
         "locator": "p. 39"
     },
-    "page": "https://archive.org/details/alamedacaliforni00irvi/page/n41",
+    "url": "https://archive.org/details/alamedacaliforni00irvi/page/n41",
     "file": "https://archive.org/download/alamedacaliforni00irvi/page/n41.jpg",
     "whole page": true,
     "crop": [0.0461, 0.0787, 0.8727, 0.41],
     "quality": "good; about 2150 px wide",
     "holder": "Harold B. Lee Library",
-    "date": "1911",
-    "when": "by",
+    "date": "by 1911",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Alameda, California, San Francisco: Sunset Magazine Homeseekers' Bureau, 1911",

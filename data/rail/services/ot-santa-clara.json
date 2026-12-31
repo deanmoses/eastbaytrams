@@ -15,6 +15,28 @@
             }
         }
     ],
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-webster-st-alameda",
+                "between": ["Atlantic Ave", "Santa Clara Ave"]
+            },
+            {
+                "track": "ot-santa-clara-ave"
+            },
+            {
+                "track": "ot-webster-st-alameda",
+                "between": ["Santa Clara Ave", "Central Ave"]
+            },
+            {
+                "track": "ot-webster-st-oakland"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
+        }
+    },
     "page": {
         "slug": "santa-clara-avenue",
         "title": "Santa Clara Avenue",
@@ -48,27 +70,5 @@
                 }
             }
         ]
-    },
-    "stub": {
-        "tracks": [
-            {
-                "track": "ot-webster-st-alameda",
-                "between": ["Atlantic Ave", "Santa Clara Ave"]
-            },
-            {
-                "track": "ot-santa-clara-ave"
-            },
-            {
-                "track": "ot-webster-st-alameda",
-                "between": ["Santa Clara Ave", "Central Ave"]
-            },
-            {
-                "track": "ot-webster-st-oakland"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
-        }
     }
 }

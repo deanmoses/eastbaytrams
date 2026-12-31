@@ -4,7 +4,7 @@
     "primary": false,
     "title": "Shadows of Our Forgotten Railways",
     "creator": "East Bay Express",
-    "isPartOf": "East Bay Express",
+    "part of": "East Bay Express",
     "issued": "1983-04",
     "url": "https://people.well.com/user/mareev/publications/essays/Key_System.html",
     "rights": {

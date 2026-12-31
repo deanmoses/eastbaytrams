@@ -4,7 +4,7 @@
     "primary": false,
     "title": "The history and beauty of Piedmont's Hall Fenway",
     "creator": "Piedmont Exedra",
-    "isPartOf": "Piedmont Exedra",
+    "part of": "Piedmont Exedra",
     "issued": "2025-01",
     "url": "https://piedmontexedra.com/2025/01/the-history-and-beauty-of-piedmonts-hall-fenway",
     "rights": {

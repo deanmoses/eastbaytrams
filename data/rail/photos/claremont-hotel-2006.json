@@ -2,7 +2,7 @@
     "id": "claremont-hotel-2006",
     "title": "The Claremont Hotel, March 2006",
     "shows": "A wide view of a large white hotel with a tall central tower and a flag, on a slope planted with palms, with a drive curving up to it.",
-    "page": "https://commons.wikimedia.org/wiki/File:Claremonthotel03192006.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Claremonthotel03192006.JPG",
     "file": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Claremonthotel03192006.JPG",
     "holder": "Wikimedia Commons",
     "maker": "David Corby",
@@ -10,10 +10,10 @@
     "date from": "source",
     "rights": {
         "reason": "free license",
+        "evidence": "The photograph's page on Wikimedia Commons, read through its API on 28 December 2026, gives the license as CC BY 2.5. The API names no author: the credit is the one the page shows, as docs/research/traces.md read it.",
         "license": "CC BY 2.5",
         "license url": "https://creativecommons.org/licenses/by/2.5",
         "credit": "David Corby",
-        "evidence": "The photograph's page on Wikimedia Commons, read through its API on 28 December 2026, gives the license as CC BY 2.5. The API names no author: the credit is the one the page shows, as docs/research/traces.md read it.",
         "checked": "2026-12-28"
     },
     "traces": ["claremont-hotel"]

@@ -88,12 +88,12 @@ export function networkOf(file: NetworkMap, services: Service[]): Network {
                 });
             }
             for (const kind of sorted(kinds)) {
-                for (const { basis, source, shows } of track.evidence) {
-                    evidence.set(`${kind} ${basis} ${source ?? ''} ${shows ?? ''}`, {
+                for (const { certainty, source, 'as of': asOf } of track.evidence) {
+                    evidence.set(`${kind} ${certainty} ${source ?? ''} ${asOf ?? ''}`, {
                         kind,
-                        basis,
+                        certainty,
                         ...(source === undefined ? {} : { source }),
-                        ...(shows === undefined ? {} : { shows }),
+                        ...(asOf === undefined ? {} : { asOf }),
                     });
                 }
             }
@@ -123,8 +123,7 @@ export function networkOf(file: NetworkMap, services: Service[]): Network {
                 ...(properties.tracks ?? []).flatMap((track) => [...(kindsOnTrack.get(track) ?? [])]),
             ]),
             ...(properties.last === undefined ? {} : { last: properties.last }),
-            // eslint-disable-next-line @typescript-eslint/naming-convention -- the name the map file gives it
-            ...(properties.goes_on === undefined ? {} : { goes_on: properties.goes_on }),
+            ...(properties['goes on'] === undefined ? {} : { goesOn: properties['goes on'] }),
         },
     });
 

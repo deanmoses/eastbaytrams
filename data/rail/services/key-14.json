@@ -56,11 +56,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "14-east-18th-and-west-16th",
-        "title": "East 18th and West 16th",
-        "photo": "broadway-at-12th-street-oakland"
-    },
     "routings": [
         {
             "when": {
@@ -129,5 +124,10 @@
                 }
             ]
         }
-    ]
+    ],
+    "page": {
+        "slug": "14-east-18th-and-west-16th",
+        "title": "East 18th and West 16th",
+        "photo": "broadway-at-12th-street-oakland"
+    }
 }

@@ -8,14 +8,13 @@
         "issued": "1904-02-20",
         "locator": "no. 8, p. 281 (article \"The San Francisco, Oakland & San Jose Railway—'The Key Route'\")"
     },
-    "page": "https://archive.org/details/streetrailwayjo231904newy/page/n296",
+    "url": "https://archive.org/details/streetrailwayjo231904newy/page/n296",
     "file": "https://archive.org/download/streetrailwayjo231904newy/page/n296.jpg",
     "whole page": true,
     "crop": [0.094, 0.1109, 0.6222, 0.274],
     "quality": "good; about 1500 px wide",
     "holder": "Smithsonian Libraries",
-    "date": "1904-02",
-    "when": "by",
+    "date": "by 1904-02",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Street Railway Journal, New York: McGraw Publishing Co., February 20 1904",

@@ -65,146 +65,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "key-route-12th-street",
-        "title": "12th Street",
-        "history": [
-            [
-                {
-                    "text": "By August 1909 a single car ran along 12th Street from Broadway to Poplar Street, where its riders changed to the Key Route's trains.",
-                    "basis": {
-                        "claims": ["oakland-tribune/1909-08-05-single-car-to-poplar-street"]
-                    }
-                },
-                {
-                    "text": "On June 11, 1911 the change was done away with: trains ran through from Broadway to the company's pier in the bay.",
-                    "basis": {
-                        "claims": ["oakland-tribune/1911-06-12-through-trains-on-twelfth-street"]
-                    }
-                },
-                {
-                    "text": "They left the pier joined to the 22nd Street train, and parted from it at 32nd Street.",
-                    "basis": {
-                        "claims": ["oakland-tribune/1911-06-12-poplar-street-route"]
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "That did not last at first. By June 26, 1911 the Key Route had taken the large cars off 12th Street again, though it still ran the line.",
-                    "basis": {
-                        "claims": ["oakland-tribune/1911-06-26-large-cars-off-twelfth-street"]
-                    }
-                },
-                {
-                    "text": "The day the through trains came back has not been found."
-                }
-            ],
-            [
-                {
-                    "text": "By 1927 the line went on past Broadway, over the 12th Street dam at the foot of Lake Merritt, to a last stop at 3rd Avenue and East 18th Street.",
-                    "basis": {
-                        "claims": [
-                            "bridge-report-1927/12th-st-unnamed",
-                            "bridge-report-1927/lake-merritt-blvd-unnamed",
-                            "bridge-report-1927/1st-avenue-place-unnamed",
-                            "east-bay-hills-project/a-1-trains-to-3rd-avenue-and-east-18th-street"
-                        ],
-                        "reasoning": "The map of 1927 draws the line and letters none of its streets. The corner it ends at is named by a later source.",
-                        "inferred": true
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "When the transbay lines were given letters, this one became the A. Sources give 1934 or 1939 for that.",
-                    "basis": {
-                        "claims": [
-                            "east-bay-hills-project/a-line-was-the-poplar-street-line",
-                            "wikipedia/no-letters-until-the-bridge-railway"
-                        ]
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
-                    "basis": {
-                        "claims": [
-                            "western-railroader-news/1939-01-15-bridge-service-opened",
-                            "sp-bulletin/1939-01-15-ferries-out-of-commuter-service"
-                        ]
-                    }
-                },
-                {
-                    "text": "Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
-                    "basis": {
-                        "claims": ["wikipedia/key-route-pier-last-trains"]
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "When the Southern Pacific gave up its trains to East Oakland, the A took their place. From March 22, 1941 it ran out East 14th Street, now International Boulevard, to 105th Avenue, and from April 4 it turned off in Melrose onto the Southern Pacific's track to Havenscourt.",
-                    "basis": {
-                        "claims": [
-                            "western-railroader-news/1941-04-04-to-havenscourt",
-                            "east-bay-hills-project/a-line-by-46th-avenue-to-bond-street-1941"
-                        ]
-                    }
-                },
-                {
-                    "text": "Some trains still ran to 3rd Avenue and East 18th Street, as the A-1, until 1946.",
-                    "basis": {
-                        "claims": [
-                            "east-bay-hills-project/a-1-trains-to-3rd-avenue-and-east-18th-street",
-                            "east-bay-hills-project/a-1-abandoned-1946"
-                        ]
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "In October 1950 the line was cut back to 12th and Oak streets.",
-                    "basis": {
-                        "claims": [
-                            "east-bay-hills-project/a-line-cut-back-to-oak-street-1950",
-                            "western-railroader-news/1950-10-28-a-line-to-the-courthouse"
-                        ]
-                    }
-                },
-                {
-                    "text": "Sources give the last day of the trains as April 20, 1958.",
-                    "basis": {
-                        "claims": ["wikipedia/1958-04-20-closed", "gadsdon-flickr/last-bridge-unit-1958-04-20"]
-                    }
-                },
-                {
-                    "text": "No report of the time has been read."
-                }
-            ]
-        ],
-        "caveat": [
-            {
-                "text": "Between East 15th Street and East 18th Street the line is placed by eye from a map of 1927.",
-                "basis": {
-                    "claims": ["bridge-report-1927/1st-avenue-place-unnamed"],
-                    "reasoning": "The map draws the line through the blocks there and letters no street for it."
-                }
-            },
-            {
-                "text": "One list has the line on 11th Street in downtown Oakland; every other source read has it on 12th Street.",
-                "basis": {
-                    "claims": [
-                        "east-bay-hills-project/a-line-by-poplar-and-12th-streets",
-                        "oakland-tribune/1911-06-12-poplar-street-route"
-                    ],
-                    "against": ["tundria-1932/route-a"],
-                    "reasoning": "The list is one against several, and one of those is a newspaper of the time."
-                }
-            }
-        ]
-    },
     "routings": [
         {
             "runs": [
@@ -349,5 +209,145 @@
                 }
             }
         }
-    ]
+    ],
+    "page": {
+        "slug": "key-route-12th-street",
+        "title": "12th Street",
+        "history": [
+            [
+                {
+                    "text": "By August 1909 a single car ran along 12th Street from Broadway to Poplar Street, where its riders changed to the Key Route's trains.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1909-08-05-single-car-to-poplar-street"]
+                    }
+                },
+                {
+                    "text": "On June 11, 1911 the change was done away with: trains ran through from Broadway to the company's pier in the bay.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-06-12-through-trains-on-twelfth-street"]
+                    }
+                },
+                {
+                    "text": "They left the pier joined to the 22nd Street train, and parted from it at 32nd Street.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-06-12-poplar-street-route"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "That did not last at first. By June 26, 1911 the Key Route had taken the large cars off 12th Street again, though it still ran the line.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-06-26-large-cars-off-twelfth-street"]
+                    }
+                },
+                {
+                    "text": "The day the through trains came back has not been found."
+                }
+            ],
+            [
+                {
+                    "text": "By 1927 the line went on past Broadway, over the 12th Street dam at the foot of Lake Merritt, to a last stop at 3rd Avenue and East 18th Street.",
+                    "basis": {
+                        "claims": [
+                            "bridge-report-1927/12th-st-unnamed",
+                            "bridge-report-1927/lake-merritt-blvd-unnamed",
+                            "bridge-report-1927/1st-avenue-place-unnamed",
+                            "east-bay-hills-project/a-1-trains-to-3rd-avenue-and-east-18th-street"
+                        ],
+                        "reasoning": "The map of 1927 draws the line and letters none of its streets. The corner it ends at is named by a later source.",
+                        "inferred": true
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When the transbay lines were given letters, this one became the A. Sources give 1934 or 1939 for that.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/a-line-was-the-poplar-street-line",
+                            "wikipedia/no-letters-until-the-bridge-railway"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From January 15, 1939 the trains crossed the Bay Bridge to San Francisco, and the ferries from the pier to San Francisco ended.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1939-01-15-bridge-service-opened",
+                            "sp-bulletin/1939-01-15-ferries-out-of-commuter-service"
+                        ]
+                    }
+                },
+                {
+                    "text": "Trains still ran to the pier for the fair on Treasure Island, until October 29, 1939.",
+                    "basis": {
+                        "claims": ["wikipedia/key-route-pier-last-trains"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When the Southern Pacific gave up its trains to East Oakland, the A took their place. From March 22, 1941 it ran out East 14th Street, now International Boulevard, to 105th Avenue, and from April 4 it turned off in Melrose onto the Southern Pacific's track to Havenscourt.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1941-04-04-to-havenscourt",
+                            "east-bay-hills-project/a-line-by-46th-avenue-to-bond-street-1941"
+                        ]
+                    }
+                },
+                {
+                    "text": "Some trains still ran to 3rd Avenue and East 18th Street, as the A-1, until 1946.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/a-1-trains-to-3rd-avenue-and-east-18th-street",
+                            "east-bay-hills-project/a-1-abandoned-1946"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "In October 1950 the line was cut back to 12th and Oak streets.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/a-line-cut-back-to-oak-street-1950",
+                            "western-railroader-news/1950-10-28-a-line-to-the-courthouse"
+                        ]
+                    }
+                },
+                {
+                    "text": "Sources give the last day of the trains as April 20, 1958.",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed", "gadsdon-flickr/last-bridge-unit-1958-04-20"]
+                    }
+                },
+                {
+                    "text": "No report of the time has been read."
+                }
+            ]
+        ],
+        "caveat": [
+            {
+                "text": "Between East 15th Street and East 18th Street the line is placed by eye from a map of 1927.",
+                "basis": {
+                    "claims": ["bridge-report-1927/1st-avenue-place-unnamed"],
+                    "reasoning": "The map draws the line through the blocks there and letters no street for it."
+                }
+            },
+            {
+                "text": "One list has the line on 11th Street in downtown Oakland; every other source read has it on 12th Street.",
+                "basis": {
+                    "claims": [
+                        "east-bay-hills-project/a-line-by-poplar-and-12th-streets",
+                        "oakland-tribune/1911-06-12-poplar-street-route"
+                    ],
+                    "against": ["tundria-1932/route-a"],
+                    "reasoning": "The list is one against several, and one of those is a newspaper of the time."
+                }
+            }
+        ]
+    }
 }

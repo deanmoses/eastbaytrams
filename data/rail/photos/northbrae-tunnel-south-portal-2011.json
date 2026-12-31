@@ -2,7 +2,7 @@
     "id": "northbrae-tunnel-south-portal-2011",
     "title": "The Northbrae Tunnel’s south portal, September 2011",
     "shows": "A two-lane road runs into the dark arch of a concrete tunnel under a wooded hill. Lights line the tunnel’s roof. A stair climbs the bank at the right, beside a traffic signal and a sign for Del Norte Street.",
-    "page": "https://commons.wikimedia.org/wiki/File:Northbrae_Tunnel.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Northbrae_Tunnel.jpg",
     "file": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Northbrae_Tunnel.jpg",
     "holder": "Wikimedia Commons",
     "maker": "Maplebed",
@@ -10,10 +10,10 @@
     "date from": "source",
     "rights": {
         "reason": "free license",
+        "evidence": "The photograph's page on Wikimedia Commons, read through its API on 28 December 2026, gives the license as CC BY-SA 3.0 and the author as Maplebed.",
         "license": "CC BY-SA 3.0",
         "license url": "https://creativecommons.org/licenses/by-sa/3.0",
         "credit": "Maplebed",
-        "evidence": "The photograph's page on Wikimedia Commons, read through its API on 28 December 2026, gives the license as CC BY-SA 3.0 and the author as Maplebed.",
         "checked": "2026-12-28"
     },
     "traces": ["northbrae-tunnel"]

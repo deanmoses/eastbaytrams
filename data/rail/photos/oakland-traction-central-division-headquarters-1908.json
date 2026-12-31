@@ -9,14 +9,13 @@
         "issued": "1908-08-22",
         "locator": "no. 12, p. 509 (article \"Central Division Station of the Oakland Traction Company\")"
     },
-    "page": "https://archive.org/details/electricrailway321908newy/page/n524",
+    "url": "https://archive.org/details/electricrailway321908newy/page/n524",
     "file": "https://archive.org/download/electricrailway321908newy/page/n524.jpg",
     "whole page": true,
     "crop": [0.0506, 0.6995, 0.9259, 0.884],
     "quality": "good; lower of two photographs on the page, about 2400 px wide",
     "holder": "Smithsonian Libraries",
-    "date": "1908-08",
-    "when": "by",
+    "date": "by 1908-08",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., August 22 1908",

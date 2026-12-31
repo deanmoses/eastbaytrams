@@ -6,7 +6,7 @@
     "town": "Oakland",
     "where": "From Leimert Boulevard up to Arden Place, by way of Bridgeview Drive",
     "point": [-122.21127, 37.81219],
-    "partOf": "oakland-stairs",
+    "part of": "oakland-stairs",
     "services": ["key-18"],
     "hearsay": "One magazine’s list of stairs says so and names no source. The neighborhood association’s page on the stairs has no word of trams.",
     "basis": {
@@ -14,8 +14,8 @@
             "the-bold-italic/oakmore-staircase-built-for-the-streetcar",
             "oakmore-homes-association/leimert-bridge-built-to-carry-streetcars"
         ],
-        "reasoning": "Route 18 is the service the research names for the Park Boulevard trams. The association's other reasons are told on the page from its own words, which stand against the magazine's.",
-        "against": ["oakmore-homes-association/stairs-for-convenience-and-safety"]
+        "against": ["oakmore-homes-association/stairs-for-convenience-and-safety"],
+        "reasoning": "Route 18 is the service the research names for the Park Boulevard trams. The association's other reasons are told on the page from its own words, which stand against the magazine's."
     },
     "page": {
         "slug": "oakmore-stairs",

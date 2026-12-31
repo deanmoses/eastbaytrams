@@ -110,7 +110,7 @@ function stretch(street: string, id: string, riding: string[], use: { power?: 'h
             tracks: [
                 {
                     id,
-                    evidence: [{ basis: 'guessed' as const }],
+                    evidence: [{ certainty: 'guessed' as const }],
                     use,
                     services: riding.map((service) => ({ id: service, type: 'tram' as const })),
                 },

@@ -15,6 +15,17 @@
             }
         }
     ],
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-90th-ave"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+        }
+    },
     "page": {
         "slug": "90th-avenue",
         "title": "90th Avenue",
@@ -29,16 +40,5 @@
                 "text": "That the boulevard is the one now called MacArthur Boulevard, then Foothill Boulevard, is our reading, so the upper end is not certain."
             }
         ]
-    },
-    "stub": {
-        "tracks": [
-            {
-                "track": "ot-90th-ave"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
-        }
     }
 }

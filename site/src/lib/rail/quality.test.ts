@@ -134,11 +134,11 @@ const map = {
     features: [
         stretch(
             'ot-main-st',
-            [{ basis: 'read', source: 'a-map', claims: ['a-map/main-st'] }],
+            [{ certainty: 'read', source: 'a-map', claims: ['a-map/main-st'] }],
             [{ when: { from: 'about 1893-05' } }],
         ),
-        stretch('ot-main-st', [{ basis: 'guessed' }]),
-        stretch('ot-hill-rd', [{ basis: 'inferred', source: 'a-map', claims: ['a-map/hill-rd'] }]),
+        stretch('ot-main-st', [{ certainty: 'guessed' }]),
+        stretch('ot-hill-rd', [{ certainty: 'inferred', source: 'a-map', claims: ['a-map/hill-rd'] }]),
     ],
 } as NetworkMap;
 

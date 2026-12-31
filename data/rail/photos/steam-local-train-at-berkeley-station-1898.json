@@ -7,15 +7,14 @@
         "source": "berkeley-california-1898",
         "locator": "unnumbered plate"
     },
-    "page": "https://archive.org/details/berkeleycaliforn00berk/page/n12",
+    "url": "https://archive.org/details/berkeleycaliforn00berk/page/n12",
     "file": "https://archive.org/download/berkeleycaliforn00berk/page/n12.jpg",
     "whole page": true,
     "crop": [0.1244, 0.0991, 0.9459, 0.8706],
     "quality": "good; about 2200 px wide",
     "holder": "The Library of Congress",
     "maker": "O. V. Lange",
-    "date": "1898",
-    "when": "by",
+    "date": "by 1898",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Berkeley, California, Berkeley, 1898",
@@ -25,8 +24,8 @@
     "place": {
         "where": "Berkeley station, Shattuck Avenue",
         "town": "Berkeley",
-        "point": [-122.2678, 37.87037],
         "sure": "corner",
+        "point": [-122.2678, 37.87037],
         "facing": "north",
         "from": "source"
     },

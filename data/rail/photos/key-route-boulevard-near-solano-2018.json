@@ -2,7 +2,7 @@
     "id": "key-route-boulevard-near-solano-2018",
     "title": "Key Route Boulevard near Solano Avenue, May 2018",
     "shows": "A wide lawn planted with a row of young trees runs down the middle of a street of houses, edged with a brick walk. Cars are parked along both roadways.",
-    "page": "https://commons.wikimedia.org/wiki/File:Key_Route_Boulevard_near_Solano_Avenue,_May_2018.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Key_Route_Boulevard_near_Solano_Avenue,_May_2018.JPG",
     "file": "https://upload.wikimedia.org/wikipedia/commons/d/db/Key_Route_Boulevard_near_Solano_Avenue%2C_May_2018.JPG",
     "holder": "Wikimedia Commons",
     "maker": "Pi.1415926535",
@@ -10,10 +10,10 @@
     "date from": "source",
     "rights": {
         "reason": "free license",
+        "evidence": "The photograph's page on Wikimedia Commons, read through its API on 28 December 2026, gives the license as CC BY-SA 3.0 and the author as Pi.1415926535.",
         "license": "CC BY-SA 3.0",
         "license url": "https://creativecommons.org/licenses/by-sa/3.0",
         "credit": "Pi.1415926535",
-        "evidence": "The photograph's page on Wikimedia Commons, read through its API on 28 December 2026, gives the license as CC BY-SA 3.0 and the author as Pi.1415926535.",
         "checked": "2026-12-28"
     },
     "traces": ["key-route-boulevard"]

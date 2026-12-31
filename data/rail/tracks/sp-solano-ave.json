@@ -42,8 +42,8 @@
     ],
     "use": [
         {
-            "power": "electric",
             "between": ["Colusa Ave", "Jackson St"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1912-02-07",
@@ -74,8 +74,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["Sutter St", "Colusa Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1911-12-23",
@@ -102,8 +102,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["Sutter St", "The Alameda"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1942-12-06",

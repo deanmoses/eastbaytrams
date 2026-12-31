@@ -59,61 +59,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "1-hayward-richmond",
-        "title": "Hayward to Richmond",
-        "photo": "streetcar-on-castro-street-hayward",
-        "caveat": [
-            {
-                "text": "The end at the San Rafael ferry, west of Garrard Boulevard in Richmond, is not drawn.",
-                "basis": {
-                    "claims": [
-                        "tundria-1932/route-1",
-                        "hanson-1958/1932-10-01-through-service-hayward-to-richmond",
-                        "el-cerrito-chronology/1924-09-02-line-to-point-castro"
-                    ],
-                    "reasoning": "The list of 1932 begins the route at the San Rafael ferry, and a history of 1958 has through cars to the Richmond-San Rafael ferry. A chronology of 2012 puts that ferry's terminal at Point Castro, which is west of Garrard Boulevard."
-                }
-            },
-            {
-                "text": "The sources do not name the streets through Richmond, past Lake Merritt or at the Hayward end: those are drawn on a best reading. Nor do they name the streets that joined San Pablo Avenue to 12th Street in downtown Oakland: Broadway is a guess.",
-                "basis": {
-                    "claims": ["tundria-1932/route-1", "hanson-1958/1932-10-01-through-service-hayward-to-richmond"],
-                    "reasoning": "The list of 1932 gives the way only as Richmond, San Pablo Avenue, 11th, 12th and 14th streets, Melrose, San Leandro and Hayward, and the history of 1958 names no street."
-                }
-            },
-            {
-                "text": "A route list of December 1932 has the cars going east on 11th Street, which is not drawn.",
-                "basis": {
-                    "claims": ["tundria-1932/route-1"],
-                    "reasoning": "The list runs from the ferry to Hayward, with 11th Street on the way out and 12th Street on the way back."
-                }
-            },
-            {
-                "text": "Between Potrero Avenue and Macdonald Avenue the trams on San Pablo Avenue were stopped from October 1916, and in 1921 for ten years more,",
-                "basis": {
-                    "claims": [
-                        "railroad-commission-volumes/1916-10-19-san-pablo-avenue-suspended-for-five-years",
-                        "railroad-commission-volumes/1921-12-31-stretch-from-richmonds-boundary-near-macdonald-avenue",
-                        "railroad-commission-volumes/1921-12-31-san-pablo-avenue-suspended-for-ten-years-more",
-                        "el-cerrito-chronology/1918-san-pablo-avenue-between-macdonald-and-potrero-abandoned"
-                    ],
-                    "reasoning": "The Railroad Commission's decisions name the stretch from Richmond's south boundary, about 440 feet south of Macdonald Avenue, to Potrero Avenue. A chronology of 2012 names it as between Macdonald Avenue and Potrero Avenue, and has it abandoned in 1918."
-                }
-            },
-            {
-                "text": "so the route of 1932 may have gone by Potrero Avenue, Carlson Boulevard and 23rd Street; it is drawn as a route list of December 1932 gives it.",
-                "basis": {
-                    "claims": [
-                        "railroad-commission-volumes/1916-10-19-by-potrero-pullman-and-twenty-third",
-                        "tundria-1932/route-1"
-                    ],
-                    "reasoning": "The decision of 1916 has cars still running by Potrero Avenue, Pullman Avenue, now Carlson Boulevard, and Twenty-third avenue, taken to be 23rd Street. That route 1 went that way in 1932 is a guess: the list puts it on San Pablo Avenue.",
-                    "inferred": true
-                }
-            }
-        ]
-    },
     "routings": [
         {
             "when": {
@@ -204,5 +149,60 @@
                 }
             }
         }
-    ]
+    ],
+    "page": {
+        "slug": "1-hayward-richmond",
+        "title": "Hayward to Richmond",
+        "photo": "streetcar-on-castro-street-hayward",
+        "caveat": [
+            {
+                "text": "The end at the San Rafael ferry, west of Garrard Boulevard in Richmond, is not drawn.",
+                "basis": {
+                    "claims": [
+                        "tundria-1932/route-1",
+                        "hanson-1958/1932-10-01-through-service-hayward-to-richmond",
+                        "el-cerrito-chronology/1924-09-02-line-to-point-castro"
+                    ],
+                    "reasoning": "The list of 1932 begins the route at the San Rafael ferry, and a history of 1958 has through cars to the Richmond-San Rafael ferry. A chronology of 2012 puts that ferry's terminal at Point Castro, which is west of Garrard Boulevard."
+                }
+            },
+            {
+                "text": "The sources do not name the streets through Richmond, past Lake Merritt or at the Hayward end: those are drawn on a best reading. Nor do they name the streets that joined San Pablo Avenue to 12th Street in downtown Oakland: Broadway is a guess.",
+                "basis": {
+                    "claims": ["tundria-1932/route-1", "hanson-1958/1932-10-01-through-service-hayward-to-richmond"],
+                    "reasoning": "The list of 1932 gives the way only as Richmond, San Pablo Avenue, 11th, 12th and 14th streets, Melrose, San Leandro and Hayward, and the history of 1958 names no street."
+                }
+            },
+            {
+                "text": "A route list of December 1932 has the cars going east on 11th Street, which is not drawn.",
+                "basis": {
+                    "claims": ["tundria-1932/route-1"],
+                    "reasoning": "The list runs from the ferry to Hayward, with 11th Street on the way out and 12th Street on the way back."
+                }
+            },
+            {
+                "text": "Between Potrero Avenue and Macdonald Avenue the trams on San Pablo Avenue were stopped from October 1916, and in 1921 for ten years more,",
+                "basis": {
+                    "claims": [
+                        "railroad-commission-volumes/1916-10-19-san-pablo-avenue-suspended-for-five-years",
+                        "railroad-commission-volumes/1921-12-31-stretch-from-richmonds-boundary-near-macdonald-avenue",
+                        "railroad-commission-volumes/1921-12-31-san-pablo-avenue-suspended-for-ten-years-more",
+                        "el-cerrito-chronology/1918-san-pablo-avenue-between-macdonald-and-potrero-abandoned"
+                    ],
+                    "reasoning": "The Railroad Commission's decisions name the stretch from Richmond's south boundary, about 440 feet south of Macdonald Avenue, to Potrero Avenue. A chronology of 2012 names it as between Macdonald Avenue and Potrero Avenue, and has it abandoned in 1918."
+                }
+            },
+            {
+                "text": "so the route of 1932 may have gone by Potrero Avenue, Carlson Boulevard and 23rd Street; it is drawn as a route list of December 1932 gives it.",
+                "basis": {
+                    "claims": [
+                        "railroad-commission-volumes/1916-10-19-by-potrero-pullman-and-twenty-third",
+                        "tundria-1932/route-1"
+                    ],
+                    "reasoning": "The decision of 1916 has cars still running by Potrero Avenue, Pullman Avenue, now Carlson Boulevard, and Twenty-third avenue, taken to be 23rd Street. That route 1 went that way in 1932 is a guess: the list puts it on San Pablo Avenue.",
+                    "inferred": true
+                }
+            }
+        ]
+    }
 }

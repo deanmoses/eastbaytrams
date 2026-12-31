@@ -43,6 +43,73 @@
             }
         }
     ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "sp-solano-ave",
+                            "between": ["Colusa Ave", "Jackson St"]
+                        },
+                        {
+                            "track": "sp-jackson-st",
+                            "between": ["Solano Ave", "Gill Tract"]
+                        },
+                        {
+                            "track": "sp-gill-tract",
+                            "between": ["Jackson St", "9th St"]
+                        },
+                        {
+                            "track": "sp-9th-st",
+                            "between": ["Gill Tract", "9th Street Greenway"]
+                        },
+                        {
+                            "track": "sp-9th-street-greenway",
+                            "between": ["9th St", "Emeryville Greenway"]
+                        },
+                        {
+                            "track": "sp-emeryville-greenway-north",
+                            "between": ["9th Street Greenway", "Ocean Ave"]
+                        },
+                        {
+                            "track": "sp-doyle-st",
+                            "between": ["Ocean Ave", "61st St"]
+                        },
+                        {
+                            "track": "sp-emeryville-greenway-south",
+                            "between": ["61st St", "Stanford Ave"]
+                        },
+                        {
+                            "track": "sp-shore-line",
+                            "between": ["Stanford Ave", "7th St"]
+                        },
+                        {
+                            "track": "sp-oakland-pier",
+                            "between": ["7th St", "the Oakland ferry slips"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "wikipedia/ninth-street-line-streets",
+                            "albany-scanner-2026/red-trains-turned-south-at-jackson-street",
+                            "east-bay-hills-project/ninth-street-line-in-the-gill-tract",
+                            "east-bay-hills-project/greenway-is-the-ninth-street-line",
+                            "east-bay-hills-project/ninth-street-line-on-doyle-street",
+                            "oakland-tribune/1912-01-04-northern-terminal"
+                        ],
+                        "reasoning": "The line began at Thousand Oaks station, at Colusa Avenue, and not at The Alameda, where only the Shattuck Avenue trains ran."
+                    }
+                }
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
+        }
+    ],
     "page": {
         "slug": "southern-pacific-ninth-street",
         "title": "Ninth Street",
@@ -122,72 +189,5 @@
                 }
             ]
         ]
-    },
-    "routings": [
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "sp-solano-ave",
-                            "between": ["Colusa Ave", "Jackson St"]
-                        },
-                        {
-                            "track": "sp-jackson-st",
-                            "between": ["Solano Ave", "Gill Tract"]
-                        },
-                        {
-                            "track": "sp-gill-tract",
-                            "between": ["Jackson St", "9th St"]
-                        },
-                        {
-                            "track": "sp-9th-st",
-                            "between": ["Gill Tract", "9th Street Greenway"]
-                        },
-                        {
-                            "track": "sp-9th-street-greenway",
-                            "between": ["9th St", "Emeryville Greenway"]
-                        },
-                        {
-                            "track": "sp-emeryville-greenway-north",
-                            "between": ["9th Street Greenway", "Ocean Ave"]
-                        },
-                        {
-                            "track": "sp-doyle-st",
-                            "between": ["Ocean Ave", "61st St"]
-                        },
-                        {
-                            "track": "sp-emeryville-greenway-south",
-                            "between": ["61st St", "Stanford Ave"]
-                        },
-                        {
-                            "track": "sp-shore-line",
-                            "between": ["Stanford Ave", "7th St"]
-                        },
-                        {
-                            "track": "sp-oakland-pier",
-                            "between": ["7th St", "the Oakland ferry slips"]
-                        }
-                    ],
-                    "basis": {
-                        "claims": [
-                            "wikipedia/ninth-street-line-streets",
-                            "albany-scanner-2026/red-trains-turned-south-at-jackson-street",
-                            "east-bay-hills-project/ninth-street-line-in-the-gill-tract",
-                            "east-bay-hills-project/greenway-is-the-ninth-street-line",
-                            "east-bay-hills-project/ninth-street-line-on-doyle-street",
-                            "oakland-tribune/1912-01-04-northern-terminal"
-                        ],
-                        "reasoning": "The line began at Thousand Oaks station, at Colusa Avenue, and not at The Alameda, where only the Shattuck Avenue trains ran."
-                    }
-                }
-            ],
-            "incomplete": {
-                "basis": {
-                    "claims": ["sp-bulletin/1939-01-15-trains-leave-the-pier"],
-                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
-                }
-            }
-        }
-    ]
+    }
 }

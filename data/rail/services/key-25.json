@@ -44,10 +44,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "25-park-avenue-emeryville",
-        "title": "Park Avenue"
-    },
     "routings": [
         {
             "when": {
@@ -69,5 +65,9 @@
                 }
             ]
         }
-    ]
+    ],
+    "page": {
+        "slug": "25-park-avenue-emeryville",
+        "title": "Park Avenue"
+    }
 }

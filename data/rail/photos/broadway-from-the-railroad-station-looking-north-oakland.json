@@ -2,13 +2,12 @@
     "id": "broadway-from-the-railroad-station-looking-north-oakland",
     "title": "Broadway from the railroad station, looking north, Oakland",
     "shows": "One half of a stereograph, looking up a wide unpaved Broadway lined with two-storey wooden buildings with verandas. A railway track runs up the middle of the street toward the trees in the distance, and wagons stand at the kerb.",
-    "page": "https://www.loc.gov/pictures/item/2003653086/",
+    "url": "https://www.loc.gov/pictures/item/2003653086/",
     "file": "https://tile.loc.gov/storage-services/master/pnp/cph/3c30000/3c33000/3c33100/3c33169u.tif",
     "crop": [0.118, 0.33, 0.497, 0.725],
     "holder": "Library of Congress, Prints & Photographs Division, LOT 13235, no. 7; LC-USZ62-133169",
     "maker": "Thomas Houseworth & Co., San Francisco (publisher), no. 1409",
-    "date": "1870",
-    "when": "about",
+    "date": "about 1870",
     "date from": "source",
     "rights": {
         "reason": "published before 1931",
@@ -19,8 +18,8 @@
     "place": {
         "where": "Broadway at Seventh Street, Oakland",
         "town": "Oakland",
-        "point": [-122.27427, 37.79954],
         "sure": "corner",
+        "point": [-122.27427, 37.79954],
         "facing": "north",
         "from": "source"
     },

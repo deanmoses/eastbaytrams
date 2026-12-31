@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "source.schema.json",
     "title": "Source",
-    "description": "A work that claims are read from: a map, a newspaper, an article, a website. It describes the work and says nothing of what the work says, which is in the claims. Where a field has a Dublin Core term, it takes that term's name.",
+    "description": "A work that claims are read from: a map, a newspaper, an article, a website. It describes the work and says nothing of what the work says, which is in the claims.",
     "type": "object",
     "properties": {
         "id": {
@@ -36,7 +36,7 @@
             "type": "string",
             "minLength": 1
         },
-        "isPartOf": {
+        "part of": {
             "description": "The publication it appeared in, where it is one piece of a larger work.",
             "type": "string",
             "minLength": 1
@@ -45,7 +45,7 @@
             "description": "When it was published. Left out for a run of issues, where each claim gives its own issue's date.",
             "$ref": "common.schema.json#/$defs/date"
         },
-        "temporal": {
+        "as of": {
             "description": "The date of the state of things it depicts, not the date it was made: a map of the lines as they stood in July 1911 has `1911-07`. Only for a work that records one moment, as a map or a list of routes.",
             "$ref": "common.schema.json#/$defs/date"
         },

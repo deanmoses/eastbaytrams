@@ -7,15 +7,14 @@
         "source": "greater-oakland-1911",
         "locator": "p. 39"
     },
-    "page": "https://archive.org/details/greateroakland1901blak/page/n54",
+    "url": "https://archive.org/details/greateroakland1901blak/page/n54",
     "file": "https://archive.org/download/greateroakland1901blak/page/n54.jpg",
     "whole page": true,
     "crop": [0.0538, 0.1152, 0.8955, 0.4379],
     "quality": "good; photograph about 2000 px wide on the 2373 px page",
     "holder": "The Library of Congress",
     "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
-    "date": "1911",
-    "when": "by",
+    "date": "by 1911",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
@@ -25,8 +24,8 @@
     "place": {
         "where": "Key Route main line at San Pablo Avenue, where the Berkeley and Claremont lines join it",
         "town": "Emeryville",
-        "point": [-122.28, 37.83107],
         "sure": "corner",
+        "point": [-122.28, 37.83107],
         "from": "source"
     },
     "cars": [

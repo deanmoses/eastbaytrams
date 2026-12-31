@@ -7,7 +7,7 @@
         "source": "greater-oakland-1911",
         "locator": "p. 291"
     },
-    "page": "https://archive.org/details/greateroakland1901blak/page/n306",
+    "url": "https://archive.org/details/greateroakland1901blak/page/n306",
     "file": "https://archive.org/download/greateroakland1901blak/page/n306.jpg",
     "whole page": true,
     "crop": [0.1495, 0.1587, 0.7943, 0.801],
@@ -15,8 +15,7 @@
     "quality": "fair; printed sideways on the page (turn 90 degrees), photograph about 1250 px wide",
     "holder": "The Library of Congress",
     "maker": "Morton & Ketchum, named on the title leaf as the book's official views artists",
-    "date": "1911",
-    "when": "by",
+    "date": "by 1911",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Greater Oakland, 1911, Oakland: Pacific Publishing Co., 1911",
@@ -26,8 +25,8 @@
     "place": {
         "where": "22nd Street at Broadway",
         "town": "Oakland",
-        "point": [-122.26717, 37.81094],
         "sure": "corner",
+        "point": [-122.26717, 37.81094],
         "from": "source"
     },
     "cars": [],

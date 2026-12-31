@@ -8,14 +8,13 @@
         "issued": "1910-01-15",
         "locator": "no. 3, p. 98"
     },
-    "page": "https://archive.org/details/transit-journal-1932_1910-01-15_35_3/page/n5",
+    "url": "https://archive.org/details/transit-journal-1932_1910-01-15_35_3/page/n5",
     "file": "https://archive.org/download/transit-journal-1932_1910-01-15_35_3/page/n5.jpg",
     "whole page": true,
     "crop": [0.1016, 0.6462, 0.9506, 0.8396],
     "quality": "fair to good; about 2450 px wide; grey camera scan of a halftone",
     "holder": "Internet Archive",
-    "date": "1910-01",
-    "when": "by",
+    "date": "by 1910-01",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. XXXV, no. 3, January 15 1910",

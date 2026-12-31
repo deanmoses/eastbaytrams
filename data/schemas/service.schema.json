@@ -42,16 +42,10 @@
                 "additionalProperties": false,
                 "if": {
                     "not": {
-                        "properties": {
-                            "number": true
-                        },
                         "required": ["number"]
                     }
                 },
                 "then": {
-                    "properties": {
-                        "name": true
-                    },
                     "required": ["name"]
                 }
             }
@@ -105,13 +99,7 @@
                                             },
                                             "between": {
                                                 "description": "The two cross streets, or places, the service rode the track between, in the order the car ran.",
-                                                "type": "array",
-                                                "items": {
-                                                    "type": "string",
-                                                    "minLength": 1
-                                                },
-                                                "minItems": 2,
-                                                "maxItems": 2
+                                                "$ref": "common.schema.json#/$defs/between"
                                             },
                                             "basis": {
                                                 "$ref": "common.schema.json#/$defs/basis"
@@ -166,13 +154,7 @@
                             },
                             "between": {
                                 "description": "The two cross streets, or places, of the track it is known between, where that is less than the whole track.",
-                                "type": "array",
-                                "items": {
-                                    "type": "string",
-                                    "minLength": 1
-                                },
-                                "minItems": 2,
-                                "maxItems": 2
+                                "$ref": "common.schema.json#/$defs/between"
                             }
                         },
                         "required": ["track"],
@@ -222,9 +204,6 @@
     "required": ["id", "type"],
     "additionalProperties": false,
     "if": {
-        "properties": {
-            "stub": true
-        },
         "required": ["stub"]
     },
     "then": {
@@ -235,9 +214,6 @@
         }
     },
     "else": {
-        "properties": {
-            "routings": true
-        },
         "required": ["routings"]
     }
 }

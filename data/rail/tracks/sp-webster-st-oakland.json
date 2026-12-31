@@ -14,6 +14,20 @@
         ],
         "reasoning": "A Railroad Commission decision of 1926 gives the Southern Pacific's Webster Street track as from Sixth Street to Twentieth Street. A decision of December 1923 has two of its services on it and over the Harrison Street bridge: a suburban train between the station at 14th and Franklin streets and the Alameda pier, and a tram from the 16th Street station into Alameda. Oakland Traction's trams ran on Webster Street too, and whether on the same rails before 1926 is not known."
     },
+    "stretches": [
+        {
+            "between": ["6th St", "Harrison Street Bridge"],
+            "basis": {
+                "claims": [
+                    "wikipedia/webster-street-line-to-the-pier",
+                    "wikipedia/webster-street-track-from-2nd-street",
+                    "usgs-san-francisco-1915/harrison-street-bridge",
+                    "bridge-report-1927/webster-st-to-the-foot-of-the-bridge"
+                ],
+                "reasoning": "The decision of 1926 gives the track from 6th Street. The trains came on down the street to the bridge, and the map of 1915 has them leave it at 2nd Street."
+            }
+        }
+    ],
     "owners": [
         {
             "company": "southern-pacific",
@@ -33,8 +47,8 @@
     ],
     "use": [
         {
-            "power": "electric",
             "part": "the train from 14th and Franklin streets to the Alameda pier",
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1911-06-27",
@@ -47,8 +61,8 @@
             }
         },
         {
-            "power": "electric",
             "part": "the tram from the 16th Street station to Alameda",
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "about 1913-08-01",
@@ -90,20 +104,6 @@
                     "railroad-commission-volumes/1926-joint-use-of-webster-street"
                 ],
                 "reasoning": "A Railroad Commission decision of 1926 gives the track as far north as 20th Street, and Wikipedia has the 18th Street line's cars, from 1926, come up Webster Street and turn onto 20th Street for Franklin Street. No record holds the block of 20th Street between Webster and Franklin streets."
-            }
-        }
-    ],
-    "stretches": [
-        {
-            "between": ["6th St", "Harrison Street Bridge"],
-            "basis": {
-                "claims": [
-                    "wikipedia/webster-street-line-to-the-pier",
-                    "wikipedia/webster-street-track-from-2nd-street",
-                    "usgs-san-francisco-1915/harrison-street-bridge",
-                    "bridge-report-1927/webster-st-to-the-foot-of-the-bridge"
-                ],
-                "reasoning": "The decision of 1926 gives the track from 6th Street. The trains came on down the street to the bridge, and the map of 1915 has them leave it at 2nd Street."
             }
         }
     ]

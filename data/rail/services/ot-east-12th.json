@@ -15,6 +15,36 @@
             }
         }
     ],
+    "stub": {
+        "tracks": [
+            {
+                "track": "ot-e-12th-st"
+            },
+            {
+                "track": "ot-5th-ave",
+                "between": ["Foothill Blvd", "E 12th St"]
+            },
+            {
+                "track": "ot-foothill-blvd",
+                "between": ["5th Ave", "14th Ave"]
+            },
+            {
+                "track": "ot-5th-ave",
+                "between": ["E 18th St", "Foothill Blvd"]
+            },
+            {
+                "track": "ot-5th-ave",
+                "between": ["E 12th St", "E 8th St"]
+            },
+            {
+                "track": "ot-e-8th-st"
+            }
+        ],
+        "basis": {
+            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
+        }
+    },
     "page": {
         "slug": "east-12th-street",
         "title": "East 12th Street",
@@ -59,35 +89,5 @@
                 }
             }
         ]
-    },
-    "stub": {
-        "tracks": [
-            {
-                "track": "ot-e-12th-st"
-            },
-            {
-                "track": "ot-5th-ave",
-                "between": ["Foothill Blvd", "E 12th St"]
-            },
-            {
-                "track": "ot-foothill-blvd",
-                "between": ["5th Ave", "14th Ave"]
-            },
-            {
-                "track": "ot-5th-ave",
-                "between": ["E 18th St", "Foothill Blvd"]
-            },
-            {
-                "track": "ot-5th-ave",
-                "between": ["E 12th St", "E 8th St"]
-            },
-            {
-                "track": "ot-e-8th-st"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
-        }
     }
 }

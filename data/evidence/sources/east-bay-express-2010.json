@@ -4,7 +4,7 @@
     "primary": false,
     "title": "Best Public Transportation System, Retired: The Key System",
     "creator": "East Bay Express",
-    "isPartOf": "East Bay Express",
+    "part of": "East Bay Express",
     "issued": "2010-07-14",
     "url": "https://eastbayexpress.com/?p=67447",
     "rights": {

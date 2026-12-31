@@ -68,6 +68,33 @@
             }
         }
     ],
+    "routings": [
+        {
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "key-sacramento-st",
+                            "between": ["University Ave", "Ohlone Greenway"],
+                            "basis": {
+                                "claims": ["east-bay-hills-project/westbrae-train-at-university-avenue"]
+                            }
+                        },
+                        {
+                            "track": "key-ohlone-greenway",
+                            "between": ["Sacramento St", "Santa Fe Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/westbrae-line-from-delaware-to-santa-fe-avenue",
+                            "railroad-commission-volumes/1928-westbrae-line-ends-at-santa-fe-avenue"
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
     "page": {
         "slug": "key-route-westbrae",
         "title": "Westbrae",
@@ -188,32 +215,5 @@
                 }
             }
         ]
-    },
-    "routings": [
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "key-sacramento-st",
-                            "between": ["University Ave", "Ohlone Greenway"],
-                            "basis": {
-                                "claims": ["east-bay-hills-project/westbrae-train-at-university-avenue"]
-                            }
-                        },
-                        {
-                            "track": "key-ohlone-greenway",
-                            "between": ["Sacramento St", "Santa Fe Ave"]
-                        }
-                    ],
-                    "basis": {
-                        "claims": [
-                            "east-bay-hills-project/westbrae-line-from-delaware-to-santa-fe-avenue",
-                            "railroad-commission-volumes/1928-westbrae-line-ends-at-santa-fe-avenue"
-                        ]
-                    }
-                }
-            ]
-        }
-    ]
+    }
 }

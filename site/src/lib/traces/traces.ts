@@ -138,9 +138,9 @@ export function tracePages(
             }),
             frame: point === undefined ? undefined : frameAround(point),
             photo: written.photo,
-            partOf: traces.filter((other) => other.id === trace.partOf).flatMap(linkOf)[0],
+            partOf: traces.filter((other) => other.id === trace['part of']).flatMap(linkOf)[0],
             parts: traces
-                .filter((other) => other.partOf === trace.id)
+                .filter((other) => other['part of'] === trace.id)
                 .flatMap(linkOf)
                 .toSorted((a, b) => a.name.localeCompare(b.name)),
             notes: book.notes,

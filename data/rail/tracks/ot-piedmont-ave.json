@@ -94,8 +94,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["40th St", "Pleasant Valley Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1924-11-21",

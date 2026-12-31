@@ -4,7 +4,7 @@
 import { isStretch } from '../map/drawing.ts';
 import { frameOf, lengthOf } from '../map/measure.ts';
 import type { Kind, Stretch, Network } from '../map/types.ts';
-import { calledOf, kindOf, ranOf, sourcesOf } from '../rail/records.ts';
+import { byDate, calledOf, kindOf, ranOf, sourcesOf } from '../rail/records.ts';
 import type { Company, Records } from '../rail/records.ts';
 import type { Claim, Dated, Told } from '../rail/told.ts';
 import { noteBook } from '../sources/notes.ts';
@@ -205,7 +205,7 @@ export function companyPages(
         // The notes are numbered in the order the page cites them: its dates, its story, then what is not certain.
         const book = noteBook(claimOf, sources, `data/rail/companies/${company.id}.json`);
         const events = (content.dates ?? [])
-            .toSorted((a, b) => a.date.localeCompare(b.date))
+            .toSorted((a, b) => byDate(a.date, b.date))
             .map((dated) => datedOf(book, dated));
         const history = proseOf(book, content.history);
         const uncertain = proseOf(book, content.uncertain);

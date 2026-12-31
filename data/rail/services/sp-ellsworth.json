@@ -41,68 +41,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "southern-pacific-ellsworth-street",
-        "title": "Ellsworth Street",
-        "history": [
-            [
-                {
-                    "text": "The Oakland Tribune of January 4, 1912 calls this a new line.",
-                    "basis": {
-                        "claims": ["oakland-tribune/1912-01-04-two-new-lines"]
-                    }
-                },
-                {
-                    "text": "It ran from Ellsworth Street and Allston Way by Ellsworth Street, Woolsey Street and Adeline Street.",
-                    "basis": {
-                        "claims": [
-                            "wikipedia/ellsworth-street-line-streets",
-                            "east-bay-hills-project/ellsworth-line-down-ellsworth-street-to-allston-way",
-                            "east-bay-hills-project/ellsworth-line-by-woolsey-and-halcyon-court"
-                        ]
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "The East Bay Hills Project writes that it was opened with reluctance, a day before the grant of its right of way ran out.",
-                    "basis": {
-                        "claims": [
-                            "east-bay-hills-project/1911-12-31-opened",
-                            "east-bay-hills-project/ellsworth-line-opened-a-day-before-the-grant-expired"
-                        ]
-                    }
-                },
-                {
-                    "text": "Wikipedia has its first electric trains three days later, on January 3, 1912, and the Oakland Tribune of January 4 has its service begun since the first of the year.",
-                    "basis": {
-                        "claims": ["wikipedia/1912-01-03-ellsworth-street", "oakland-tribune/1912-01-04-two-new-lines"]
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "In 1931 it was cut back to Bancroft Way.",
-                    "basis": {
-                        "claims": [
-                            "east-bay-hills-project/1931-ellsworth-line-cut-back-to-bancroft-way",
-                            "wikipedia/1931-ellsworth-street-line-shortened-to-bancroft-way"
-                        ]
-                    }
-                },
-                {
-                    "text": "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other.",
-                    "basis": {
-                        "claims": [
-                            "wikipedia/1933-03-agreement-to-abandon-duplicating-lines",
-                            "east-bay-hills-project/1933-ellsworth-line-eliminated-for-the-key-system",
-                            "wikipedia/1933-03-closed"
-                        ]
-                    }
-                }
-            ]
-        ]
-    },
     "routings": [
         {
             "runs": [
@@ -165,5 +103,67 @@
                 }
             ]
         }
-    ]
+    ],
+    "page": {
+        "slug": "southern-pacific-ellsworth-street",
+        "title": "Ellsworth Street",
+        "history": [
+            [
+                {
+                    "text": "The Oakland Tribune of January 4, 1912 calls this a new line.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-01-04-two-new-lines"]
+                    }
+                },
+                {
+                    "text": "It ran from Ellsworth Street and Allston Way by Ellsworth Street, Woolsey Street and Adeline Street.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/ellsworth-street-line-streets",
+                            "east-bay-hills-project/ellsworth-line-down-ellsworth-street-to-allston-way",
+                            "east-bay-hills-project/ellsworth-line-by-woolsey-and-halcyon-court"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The East Bay Hills Project writes that it was opened with reluctance, a day before the grant of its right of way ran out.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/1911-12-31-opened",
+                            "east-bay-hills-project/ellsworth-line-opened-a-day-before-the-grant-expired"
+                        ]
+                    }
+                },
+                {
+                    "text": "Wikipedia has its first electric trains three days later, on January 3, 1912, and the Oakland Tribune of January 4 has its service begun since the first of the year.",
+                    "basis": {
+                        "claims": ["wikipedia/1912-01-03-ellsworth-street", "oakland-tribune/1912-01-04-two-new-lines"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "In 1931 it was cut back to Bancroft Way.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/1931-ellsworth-line-cut-back-to-bancroft-way",
+                            "wikipedia/1931-ellsworth-street-line-shortened-to-bancroft-way"
+                        ]
+                    }
+                },
+                {
+                    "text": "It closed under an agreement of March 1933 between the Southern Pacific and the Key System to end lines that doubled each other.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/1933-03-agreement-to-abandon-duplicating-lines",
+                            "east-bay-hills-project/1933-ellsworth-line-eliminated-for-the-key-system",
+                            "wikipedia/1933-03-closed"
+                        ]
+                    }
+                }
+            ]
+        ]
+    }
 }

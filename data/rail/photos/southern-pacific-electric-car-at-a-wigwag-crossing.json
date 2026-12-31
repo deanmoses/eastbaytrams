@@ -9,14 +9,13 @@
         "issued": "1915-09-18",
         "locator": "annual convention number, p. 545"
     },
-    "page": "https://archive.org/details/transit-journal-1932_1915-09-18_46_annual-convention/page/n74",
+    "url": "https://archive.org/details/transit-journal-1932_1915-09-18_46_annual-convention/page/n74",
     "file": "https://archive.org/download/transit-journal-1932_1915-09-18_46_annual-convention/page/n74.jpg",
     "whole page": true,
     "crop": [0.0659, 0.6275, 0.8837, 0.8985],
     "quality": "good; about 2100 px wide; grey camera scan of a halftone",
     "holder": "Internet Archive",
-    "date": "1915-09",
-    "when": "by",
+    "date": "by 1915-09",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Electric Railway Journal, New York: McGraw Publishing Co. (later McGraw-Hill), vol. XLVI, annual convention number, September 18 1915",

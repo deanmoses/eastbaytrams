@@ -2,11 +2,10 @@
     "id": "key-route-inn-station-rear-view",
     "title": "Key Route Inn station, rear view",
     "shows": "Two tracks run down an unpaved street and through an arched iron train shed built into the back of the half-timbered Key Route Inn, with a car visible inside. Wooden houses stand on the right. Titled 'Key Route Station (rear view), Oakland, Cal.'",
-    "page": "https://commons.wikimedia.org/wiki/File:Key_Route_Inn_1912_postcard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Key_Route_Inn_1912_postcard.jpg",
     "file": "https://upload.wikimedia.org/wikipedia/commons/5/50/Key_Route_Inn_1912_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "holder": "eBay auction listing (scan of the card), as the Commons page states",
-    "date": "1912",
-    "when": "by",
+    "date": "by 1912",
     "date from": "postmark",
     "rights": {
         "reason": "published before 1931",
@@ -17,8 +16,8 @@
     "place": {
         "where": "Key Route Inn station, Oakland",
         "town": "Oakland",
-        "point": [-122.26677, 37.81155],
         "sure": "corner",
+        "point": [-122.26677, 37.81155],
         "from": "source"
     },
     "cars": [

@@ -46,6 +46,195 @@
             }
         }
     ],
+    "routings": [
+        {
+            "when": {
+                "to": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/originally-the-sacramento-street-line", "wikipedia/1933-03-closed"],
+                        "reasoning": "The trains moved to the Southern Pacific's track once its own trains had stopped, which was in March 1933. The day is not known."
+                    }
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "key-hopkins-st",
+                            "between": ["Sutter St", "Rose Street Strip"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/northbrae-line-the-alameda-to-sutter",
+                                    "east-bay-hills-project/northbrae-line-reached-hopkins-before-mcgee",
+                                    "bridge-report-1927/hopkins-st-from-sacramento-street",
+                                    "key-system-map-1926/sacramento-street-line-to-northbrae"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-rose-street-strip",
+                            "between": ["Hopkins St", "Sacramento St"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/northbrae-line-reached-hopkins-before-mcgee",
+                                    "bridge-report-1927/hopkins-st-from-sacramento-street",
+                                    "key-system-map-1926/sacramento-street-line-to-northbrae"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-sacramento-st",
+                            "between": ["Rose Street Strip", "Lowell St"],
+                            "basis": {
+                                "claims": [
+                                    "terminal-railways-1916/sacramento-st",
+                                    "gibbs-hill-1911/sacramento-st-unnamed",
+                                    "east-bay-hills-project/h-line-tracks-filled-lowell-street"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-lowell-st",
+                            "between": ["Sacramento St", "Adeline St"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/h-line-tracks-filled-lowell-street",
+                                    "east-bay-hills-project/lowell-street-from-adeline"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-adeline-st",
+                            "between": ["Lowell St", "Yerba Buena Ave"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-yerba-buena-ave",
+                            "between": ["Adeline St", "Key Route Pier"],
+                            "basis": {
+                                "claims": [
+                                    "railroad-commission-volumes/yerba-buena-ave",
+                                    "gibbs-hill-1911/yerba-buena-ave-unnamed",
+                                    "usgs-oakland-west-1949/key-system-yards"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-key-route-pier",
+                            "between": ["Yerba Buena Ave", "the Key Route ferry slips"],
+                            "basis": {
+                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "when": {
+                "from": {
+                    "date": "1933-03",
+                    "basis": {
+                        "claims": ["wikipedia/originally-the-sacramento-street-line", "wikipedia/1933-03-closed"],
+                        "reasoning": "The trains moved to the Southern Pacific's track once its own trains had stopped, which was in March 1933. The day is not known."
+                    }
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "sp-monterey-ave",
+                            "between": ["Colusa Ave", "California St"],
+                            "basis": {
+                                "claims": ["wikipedia/originally-the-sacramento-street-line"]
+                            }
+                        },
+                        {
+                            "track": "sp-california-st",
+                            "between": ["Monterey Ave", "Rose Street Strip"],
+                            "basis": {
+                                "claims": ["wikipedia/originally-the-sacramento-street-line"],
+                                "reasoning": "The research has the trains join the Southern Pacific's track at about Ada Street, where the two lines crossed."
+                            }
+                        },
+                        {
+                            "track": "key-rose-street-strip",
+                            "between": ["California St", "Sacramento St"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/northbrae-line-reached-hopkins-before-mcgee",
+                                    "bridge-report-1927/hopkins-st-from-sacramento-street",
+                                    "key-system-map-1926/sacramento-street-line-to-northbrae"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-sacramento-st",
+                            "between": ["Rose Street Strip", "Lowell St"],
+                            "basis": {
+                                "claims": [
+                                    "terminal-railways-1916/sacramento-st",
+                                    "gibbs-hill-1911/sacramento-st-unnamed",
+                                    "east-bay-hills-project/h-line-tracks-filled-lowell-street"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-lowell-st",
+                            "between": ["Sacramento St", "Adeline St"],
+                            "basis": {
+                                "claims": [
+                                    "east-bay-hills-project/h-line-tracks-filled-lowell-street",
+                                    "east-bay-hills-project/lowell-street-from-adeline"
+                                ]
+                            }
+                        },
+                        {
+                            "track": "key-adeline-st",
+                            "between": ["Lowell St", "Yerba Buena Ave"],
+                            "basis": {
+                                "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-yerba-buena-ave",
+                            "between": ["Adeline St", "Key Route Pier"],
+                            "basis": {
+                                "claims": [
+                                    "railroad-commission-volumes/yerba-buena-ave",
+                                    "gibbs-hill-1911/yerba-buena-ave-unnamed",
+                                    "usgs-oakland-west-1949/key-system-yards"
+                                ],
+                                "reasoning": "The street is the one that fits where the line lies."
+                            }
+                        },
+                        {
+                            "track": "key-key-route-pier",
+                            "between": ["Yerba Buena Ave", "the Key Route ferry slips"],
+                            "basis": {
+                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["wikipedia/key-route-pier-last-trains"],
+                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
+                }
+            }
+        }
+    ],
     "page": {
         "slug": "key-route-sacramento-street",
         "title": "Sacramento Street",
@@ -153,194 +342,5 @@
                 }
             }
         ]
-    },
-    "routings": [
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "key-hopkins-st",
-                            "between": ["Sutter St", "Rose Street Strip"],
-                            "basis": {
-                                "claims": [
-                                    "east-bay-hills-project/northbrae-line-the-alameda-to-sutter",
-                                    "east-bay-hills-project/northbrae-line-reached-hopkins-before-mcgee",
-                                    "bridge-report-1927/hopkins-st-from-sacramento-street",
-                                    "key-system-map-1926/sacramento-street-line-to-northbrae"
-                                ]
-                            }
-                        },
-                        {
-                            "track": "key-rose-street-strip",
-                            "between": ["Hopkins St", "Sacramento St"],
-                            "basis": {
-                                "claims": [
-                                    "east-bay-hills-project/northbrae-line-reached-hopkins-before-mcgee",
-                                    "bridge-report-1927/hopkins-st-from-sacramento-street",
-                                    "key-system-map-1926/sacramento-street-line-to-northbrae"
-                                ]
-                            }
-                        },
-                        {
-                            "track": "key-sacramento-st",
-                            "between": ["Rose Street Strip", "Lowell St"],
-                            "basis": {
-                                "claims": [
-                                    "terminal-railways-1916/sacramento-st",
-                                    "gibbs-hill-1911/sacramento-st-unnamed",
-                                    "east-bay-hills-project/h-line-tracks-filled-lowell-street"
-                                ],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "key-lowell-st",
-                            "between": ["Sacramento St", "Adeline St"],
-                            "basis": {
-                                "claims": [
-                                    "east-bay-hills-project/h-line-tracks-filled-lowell-street",
-                                    "east-bay-hills-project/lowell-street-from-adeline"
-                                ]
-                            }
-                        },
-                        {
-                            "track": "key-adeline-st",
-                            "between": ["Lowell St", "Yerba Buena Ave"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "key-yerba-buena-ave",
-                            "between": ["Adeline St", "Key Route Pier"],
-                            "basis": {
-                                "claims": [
-                                    "railroad-commission-volumes/yerba-buena-ave",
-                                    "gibbs-hill-1911/yerba-buena-ave-unnamed",
-                                    "usgs-oakland-west-1949/key-system-yards"
-                                ],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "key-key-route-pier",
-                            "between": ["Yerba Buena Ave", "the Key Route ferry slips"],
-                            "basis": {
-                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
-                            }
-                        }
-                    ]
-                }
-            ],
-            "when": {
-                "to": {
-                    "date": "1933-03",
-                    "basis": {
-                        "claims": ["wikipedia/originally-the-sacramento-street-line", "wikipedia/1933-03-closed"],
-                        "reasoning": "The trains moved to the Southern Pacific's track once its own trains had stopped, which was in March 1933. The day is not known."
-                    }
-                }
-            }
-        },
-        {
-            "runs": [
-                {
-                    "legs": [
-                        {
-                            "track": "sp-monterey-ave",
-                            "between": ["Colusa Ave", "California St"],
-                            "basis": {
-                                "claims": ["wikipedia/originally-the-sacramento-street-line"]
-                            }
-                        },
-                        {
-                            "track": "sp-california-st",
-                            "between": ["Monterey Ave", "Rose Street Strip"],
-                            "basis": {
-                                "claims": ["wikipedia/originally-the-sacramento-street-line"],
-                                "reasoning": "The research has the trains join the Southern Pacific's track at about Ada Street, where the two lines crossed."
-                            }
-                        },
-                        {
-                            "track": "key-rose-street-strip",
-                            "between": ["California St", "Sacramento St"],
-                            "basis": {
-                                "claims": [
-                                    "east-bay-hills-project/northbrae-line-reached-hopkins-before-mcgee",
-                                    "bridge-report-1927/hopkins-st-from-sacramento-street",
-                                    "key-system-map-1926/sacramento-street-line-to-northbrae"
-                                ]
-                            }
-                        },
-                        {
-                            "track": "key-sacramento-st",
-                            "between": ["Rose Street Strip", "Lowell St"],
-                            "basis": {
-                                "claims": [
-                                    "terminal-railways-1916/sacramento-st",
-                                    "gibbs-hill-1911/sacramento-st-unnamed",
-                                    "east-bay-hills-project/h-line-tracks-filled-lowell-street"
-                                ],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "key-lowell-st",
-                            "between": ["Sacramento St", "Adeline St"],
-                            "basis": {
-                                "claims": [
-                                    "east-bay-hills-project/h-line-tracks-filled-lowell-street",
-                                    "east-bay-hills-project/lowell-street-from-adeline"
-                                ]
-                            }
-                        },
-                        {
-                            "track": "key-adeline-st",
-                            "between": ["Lowell St", "Yerba Buena Ave"],
-                            "basis": {
-                                "claims": ["gibbs-hill-1911/adeline-st-unnamed"],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "key-yerba-buena-ave",
-                            "between": ["Adeline St", "Key Route Pier"],
-                            "basis": {
-                                "claims": [
-                                    "railroad-commission-volumes/yerba-buena-ave",
-                                    "gibbs-hill-1911/yerba-buena-ave-unnamed",
-                                    "usgs-oakland-west-1949/key-system-yards"
-                                ],
-                                "reasoning": "The street is the one that fits where the line lies."
-                            }
-                        },
-                        {
-                            "track": "key-key-route-pier",
-                            "between": ["Yerba Buena Ave", "the Key Route ferry slips"],
-                            "basis": {
-                                "claims": ["usgs-san-francisco-1915/key-route-pier"]
-                            }
-                        }
-                    ]
-                }
-            ],
-            "incomplete": {
-                "basis": {
-                    "claims": ["wikipedia/key-route-pier-last-trains"],
-                    "reasoning": "From 15 January 1939 the trains ran over the Bay Bridge to San Francisco and not to the pier. That way is not held yet."
-                }
-            },
-            "when": {
-                "from": {
-                    "date": "1933-03",
-                    "basis": {
-                        "claims": ["wikipedia/originally-the-sacramento-street-line", "wikipedia/1933-03-closed"],
-                        "reasoning": "The trains moved to the Southern Pacific's track once its own trains had stopped, which was in March 1933. The day is not known."
-                    }
-                }
-            }
-        }
-    ]
+    }
 }

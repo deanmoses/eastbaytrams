@@ -9,14 +9,13 @@
         "issued": "1909-10-02",
         "locator": "no. 14, plate XXXV (article on the Oakland electric railways)"
     },
-    "page": "https://archive.org/details/electricrailway341909newy/page/n618",
+    "url": "https://archive.org/details/electricrailway341909newy/page/n618",
     "file": "https://archive.org/download/electricrailway341909newy/page/n618.jpg",
     "whole page": true,
     "crop": [0.065, 0.4806, 0.9426, 0.6378],
     "quality": "good; third of four photographs on the plate, a wide strip about 2450 px wide",
     "holder": "Smithsonian Libraries",
-    "date": "1909-10",
-    "when": "by",
+    "date": "by 1909-10",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Electric Railway Journal, New York: McGraw Publishing Co., October 2 1909",

@@ -8,6 +8,14 @@
         "claims": ["bridge-report-1927/7th-st-unnamed"],
         "reasoning": "The street is the one that fits where the line lies. East of Fallon Street the trains ran along the main line to East Oakland."
     },
+    "stretches": [
+        {
+            "between": ["Oakland Pier", "Pine St"],
+            "basis": {
+                "claims": ["wikipedia/seventh-street-line-to-the-pier"]
+            }
+        }
+    ],
     "owners": [
         {
             "company": "southern-pacific",
@@ -73,14 +81,6 @@
                     "bridge-report-1927/line-from-seventh-street-to-the-east-edge"
                 ],
                 "reasoning": "Wikipedia has the trains come along the Southern Pacific's main line through Fruitvale to 7th Street, and the map of May 1927 draws the line on east from 7th Street along the harbor. No record holds the track on the main line."
-            }
-        }
-    ],
-    "stretches": [
-        {
-            "between": ["Oakland Pier", "Pine St"],
-            "basis": {
-                "claims": ["wikipedia/seventh-street-line-to-the-pier"]
             }
         }
     ]

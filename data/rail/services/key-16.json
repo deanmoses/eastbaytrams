@@ -56,19 +56,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "16-leona-heights",
-        "title": "Leona Heights",
-        "caveat": [
-            {
-                "text": "The climb from MacArthur Boulevard to Leona Heights is not drawn, because its streets are not known.",
-                "basis": {
-                    "claims": ["tundria-1932/route-16"],
-                    "reasoning": "The list of 1932 ends the route with High Street and Leona Heights, and names no street between them. The track on High Street is held as far as MacArthur Boulevard."
-                }
-            }
-        ]
-    },
     "routings": [
         {
             "when": {
@@ -112,5 +99,18 @@
                 }
             ]
         }
-    ]
+    ],
+    "page": {
+        "slug": "16-leona-heights",
+        "title": "Leona Heights",
+        "caveat": [
+            {
+                "text": "The climb from MacArthur Boulevard to Leona Heights is not drawn, because its streets are not known.",
+                "basis": {
+                    "claims": ["tundria-1932/route-16"],
+                    "reasoning": "The list of 1932 ends the route with High Street and Leona Heights, and names no street between them. The track on High Street is held as far as MacArthur Boulevard."
+                }
+            }
+        ]
+    }
 }

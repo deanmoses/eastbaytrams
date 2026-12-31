@@ -60,8 +60,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["Ada St", "Monterey Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1933-03",

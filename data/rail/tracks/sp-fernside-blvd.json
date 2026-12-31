@@ -34,8 +34,8 @@
                             "alameda-museum-quarterly-2022/the-loop-is-fernside-boulevard",
                             "alameda-post/fernside-boulevard-laid-out-for-the-electric-trains"
                         ],
-                        "inferred": true,
-                        "reasoning": "The company laid the loop out from 1909 for its electric trains, so no steam train of 1878 ran on it. The loop service with Lincoln Avenue began on this day. The first electric trains, on 1 June 1911, ran only from High Street."
+                        "reasoning": "The company laid the loop out from 1909 for its electric trains, so no steam train of 1878 ran on it. The loop service with Lincoln Avenue began on this day. The first electric trains, on 1 June 1911, ran only from High Street.",
+                        "inferred": true
                     }
                 }
             }

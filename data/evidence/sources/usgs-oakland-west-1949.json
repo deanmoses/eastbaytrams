@@ -5,7 +5,7 @@
     "title": "Oakland West, 1:24,000, topographic map",
     "creator": "US Geological Survey",
     "issued": "1949",
-    "temporal": "1946",
+    "as of": "1946",
     "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CA/CA_Oakland%20West_293623_1949_24000_geo.tif",
     "rights": {
         "reason": "US government work",

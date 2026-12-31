@@ -2,12 +2,11 @@
     "id": "southern-pacific-station-and-berkeley-square-from-above",
     "title": "Southern Pacific station and Berkeley Square, from above",
     "shows": "Seen from an upper floor, a steam locomotive numbered 2122 with dark passenger cars stands beside the tile-roofed, arcaded Southern Pacific station. Beyond it are the paved square with a palm and a small kiosk, streetcar tracks in the street, early automobiles and wagons, and four- and five-storey buildings with the hills behind.",
-    "page": "https://commons.wikimedia.org/wiki/File:Berkeley_station_postcard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Berkeley_station_postcard.jpg",
     "file": "https://upload.wikimedia.org/wikipedia/commons/5/52/Berkeley_station_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "holder": "eBay auction listing (scan of the card), as the Commons page states",
     "maker": "Edward H. Mitchell, San Francisco; card no. 2261 (as stated)",
-    "date": "1908",
-    "when": "after",
+    "date": "after 1908",
     "date from": "source",
     "rights": {
         "reason": "published before 1931",
@@ -18,8 +17,8 @@
     "place": {
         "where": "Southern Pacific Berkeley station, Shattuck Avenue, Berkeley",
         "town": "Berkeley",
-        "point": [-122.2678, 37.87037],
         "sure": "corner",
+        "point": [-122.2678, 37.87037],
         "facing": "east",
         "from": "reading"
     },

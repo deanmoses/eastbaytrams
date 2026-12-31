@@ -15,18 +15,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "pullman",
-        "title": "Pullman",
-        "caveat": [
-            {
-                "text": "The streets are from a local history society's chronology of 2012, not from a map of the time. Carlson Boulevard was Railroad Avenue and then Pullman Avenue.",
-                "basis": {
-                    "claims": ["el-cerrito-chronology/1909-04-10-pullman-line-by-23rd-street-and-railroad-avenue"]
-                }
-            }
-        ]
-    },
     "stub": {
         "tracks": [
             {
@@ -44,5 +32,17 @@
             "claims": ["gibbs-hill-1911/lines-of-three-companies"],
             "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
         }
+    },
+    "page": {
+        "slug": "pullman",
+        "title": "Pullman",
+        "caveat": [
+            {
+                "text": "The streets are from a local history society's chronology of 2012, not from a map of the time. Carlson Boulevard was Railroad Avenue and then Pullman Avenue.",
+                "basis": {
+                    "claims": ["el-cerrito-chronology/1909-04-10-pullman-line-by-23rd-street-and-railroad-avenue"]
+                }
+            }
+        ]
     }
 }

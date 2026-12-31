@@ -44,25 +44,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "chestnut-street",
-        "title": "Chestnut Street",
-        "caveat": [
-            {
-                "text": "The last 100 m or so at the south end, to First Street, is not drawn: Chestnut Street no longer runs there.",
-                "basis": {
-                    "claims": ["tundria-1932/route-cs", "railroad-commission-volumes/1925-04-17-chestnut-street-track"],
-                    "reasoning": "Both end the line at First Street. Today's Chestnut Street stops about 100 m short of it."
-                }
-            },
-            {
-                "text": "A state decision of 1925 gives the track as 2,176 feet from 8th Street to First Street.",
-                "basis": {
-                    "claims": ["railroad-commission-volumes/1925-04-17-chestnut-street-track"]
-                }
-            }
-        ]
-    },
     "routings": [
         {
             "when": {
@@ -104,5 +85,24 @@
                 }
             ]
         }
-    ]
+    ],
+    "page": {
+        "slug": "chestnut-street",
+        "title": "Chestnut Street",
+        "caveat": [
+            {
+                "text": "The last 100 m or so at the south end, to First Street, is not drawn: Chestnut Street no longer runs there.",
+                "basis": {
+                    "claims": ["tundria-1932/route-cs", "railroad-commission-volumes/1925-04-17-chestnut-street-track"],
+                    "reasoning": "Both end the line at First Street. Today's Chestnut Street stops about 100 m short of it."
+                }
+            },
+            {
+                "text": "A state decision of 1925 gives the track as 2,176 feet from 8th Street to First Street.",
+                "basis": {
+                    "claims": ["railroad-commission-volumes/1925-04-17-chestnut-street-track"]
+                }
+            }
+        ]
+    }
 }

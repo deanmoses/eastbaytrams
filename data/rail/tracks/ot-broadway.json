@@ -22,8 +22,8 @@
             "between": ["College Ave", "Broadway Ter"],
             "basis": {
                 "claims": ["gibbs-hill-1911/broadway"],
-                "inferred": true,
-                "reasoning": "North of College Avenue the 1911 map draws a line that Broadway fits and does not letter the street there."
+                "reasoning": "North of College Avenue the 1911 map draws a line that Broadway fits and does not letter the street there.",
+                "inferred": true
             }
         }
     ],

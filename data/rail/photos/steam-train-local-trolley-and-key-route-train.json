@@ -2,7 +2,7 @@
     "id": "steam-train-local-trolley-and-key-route-train",
     "title": "Steam train, local trolley and Key Route train at Berkeley station, 1904",
     "shows": "From above: an open-sided Oakland streetcar stands on the near track beside a Key Route electric train, with a Southern Pacific steam train and a boxcar beyond them at the old wooden station. A horse cab waits at right, and wooden hotels and stores line Shattuck Avenue behind.",
-    "page": "https://commons.wikimedia.org/wiki/File:The_Street_railway_journal_(1904)_(14737015516).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Street_railway_journal_(1904)_(14737015516).jpg",
     "file": "https://upload.wikimedia.org/wikipedia/commons/3/31/The_Street_railway_journal_%281904%29_%2814737015516%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "holder": "Smithsonian Libraries, via Internet Archive Book Images on Flickr",
     "maker": "Street Railway Journal (McGraw Publishing Co., New York)",
@@ -17,8 +17,8 @@
     "place": {
         "where": "Southern Pacific station, Shattuck Avenue, Berkeley",
         "town": "Berkeley",
-        "point": [-122.2678, 37.87037],
         "sure": "corner",
+        "point": [-122.2678, 37.87037],
         "from": "source"
     },
     "cars": [

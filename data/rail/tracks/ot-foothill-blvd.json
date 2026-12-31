@@ -38,8 +38,8 @@
     ],
     "use": [
         {
-            "power": "electric",
             "part": "East 16th Street, now Foothill Boulevard, to 55th Avenue",
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "by 1912-12-27",

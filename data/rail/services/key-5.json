@@ -56,11 +56,6 @@
             }
         }
     ],
-    "page": {
-        "slug": "5-telegraph",
-        "title": "Telegraph",
-        "photo": "broadway-at-12th-street-oakland"
-    },
     "routings": [
         {
             "when": {
@@ -105,5 +100,10 @@
                 }
             ]
         }
-    ]
+    ],
+    "page": {
+        "slug": "5-telegraph",
+        "title": "Telegraph",
+        "photo": "broadway-at-12th-street-oakland"
+    }
 }

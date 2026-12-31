@@ -28,8 +28,8 @@
     ],
     "use": [
         {
-            "power": "electric",
             "between": ["Garrard Blvd", "18th St"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1904-07-28",
@@ -41,8 +41,8 @@
             }
         },
         {
-            "power": "electric",
             "between": ["18th St", "San Pablo Ave"],
+            "power": "electric",
             "when": {
                 "from": {
                     "date": "1905",

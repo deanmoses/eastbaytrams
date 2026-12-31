@@ -7,14 +7,13 @@
         "source": "richmond-pittsburg-of-the-west-1907",
         "locator": "unnumbered page"
     },
-    "page": "https://archive.org/details/cua_000422/page/n52",
+    "url": "https://archive.org/details/cua_000422/page/n52",
     "file": "https://archive.org/download/cua_000422/page/n52.jpg",
     "whole page": true,
     "crop": [0.1097, 0.0911, 0.8636, 0.3878],
     "quality": "fair, pale; about 1500 px wide",
     "holder": "UC Davis Library, Special Collections (California Revealed)",
-    "date": "1907",
-    "when": "by",
+    "date": "by 1907",
     "rights": {
         "reason": "published before 1931",
         "evidence": "Richmond, the Pittsburg of the West, Richmond Chamber of Commerce, 1907",
