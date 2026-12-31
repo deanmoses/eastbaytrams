@@ -5,6 +5,7 @@ and when. It is a run of words with no element round it, so the place that uses 
 `<footer>`, a list item.
 -->
 <script lang="ts">
+    import { stopAfter } from '#lib/sources/sources.ts';
     import type { Citation } from '#lib/sources/sources.ts';
     import DateInWords from './DateInWords.svelte';
 
@@ -16,19 +17,11 @@ and when. It is a run of words with no element round it, so the place that uses 
     let { citation }: Props = $props();
 
     const author = $derived(citation.author === undefined ? '' : `${citation.author}, `);
-    const later = $derived(
-        citation.headline !== undefined || citation.publication !== undefined || citation.issued !== undefined,
-    );
     const dated = $derived(citation.publication !== undefined || citation.issued !== undefined);
-    /** What ends the headline, inside its quotation marks: nothing where it ends in a mark of its own. */
-    const own = $derived(/[?!]$/v.test(citation.headline ?? ''));
-    const close = $derived(dated ? ',' : '.');
-    const headed = $derived(own ? '' : close);
     const gap = ' ';
-    /** What ends the title: nothing where it ends in a stop of its own. */
-    const ended = $derived(/[.?!]$/v.test(citation.title));
-    const mark = $derived(later ? ',' : '.');
-    const stop = $derived(ended ? '' : mark);
+    const stop = $derived(stopAfter(citation.title, dated || citation.headline !== undefined));
+    /** The headline's mark goes inside its quotation marks. */
+    const headed = $derived(stopAfter(citation.headline ?? '', dated));
 </script>
 
 {author}{#if citation.piece}&ldquo;<a href={citation.url}>{citation.title}</a>{stop}&rdquo;{:else}<cite>

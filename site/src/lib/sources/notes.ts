@@ -66,7 +66,9 @@ const MACHINE_READ = new Set<Claim['medium']>(['OCR text', "reader's OCR text", 
 
 /** What tells one note from another: the claim, or where it was read for a claim with no words to show. */
 const keyOf = (claim: Claim, id: string): string =>
-    claim.quote !== undefined || claim.statement !== undefined ? id : `${claim.url} ${claim.locator ?? ''}`;
+    claim.quote !== undefined || claim.statement !== undefined
+        ? id
+        : `${claim.url} ${claim.locator ?? ''} ${claim.headline ?? ''}`;
 
 /** A page's notes, numbered in the order its facts first cite them. */
 export interface NoteBook {
@@ -163,12 +165,14 @@ export function noteBook(claims: Map<string, Claim>, sources: Sources, from: str
                 const claim = found(id);
                 const key = keyOf(claim, id);
                 const before = notes.find((note) => note.n === numbered.get(key));
-                // Read in the same place as one already listed for the same thing: its words join that note.
+                // Read in the same place, under the same heading, as one already listed for the same thing: its words
+                // join that note.
                 const beside = notes.find(
                     (note) =>
                         !note.marked &&
                         note.about === about &&
                         note.citation.url === claim.url &&
+                        note.citation.headline === claim.headline &&
                         note.locator === claim.locator,
                 );
                 if (before === undefined && beside !== undefined) {

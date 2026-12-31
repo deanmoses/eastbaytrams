@@ -57,3 +57,12 @@ export function citationOf(
         url: read?.url ?? source.url,
     };
 }
+
+/**
+ * The mark that ends a title or a headline in a citation: a comma where `more` of the citation follows, a full stop
+ * where none does, and nothing where the words end in a mark of their own.
+ */
+export function stopAfter(words: string, more: boolean): string {
+    if (/[.?!]$/v.test(words)) return '';
+    return more ? ',' : '.';
+}

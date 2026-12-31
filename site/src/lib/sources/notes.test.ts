@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Claim } from '../../built/schemas/claim.d.ts';
 import { noteBook } from './notes.ts';
-import { sourcesOf } from './sources.ts';
+import { sourcesOf, stopAfter } from './sources.ts';
 
 const sources = sourcesOf([
     {
@@ -177,4 +177,30 @@ test('a note has the heading its claim was printed under, and what its link asks
             [undefined, undefined],
         ],
     );
+});
+
+test('two items read on one page under different headings are two notes', () => {
+    const first = claim('first', { quote: 'One.', headline: 'First Car Today', locator: 'page 1' });
+    const second = claim('second', { quote: 'Two.', headline: 'Waiting for Power', locator: 'page 1' });
+    const same = claim('same', { quote: 'Three.', headline: 'First Car Today', locator: 'page 1' });
+    const page = [first, second, same].map((one): [string, Claim] => [
+        one.id,
+        { ...one, url: 'https://example.org/page' },
+    ]);
+    const notes = noteBook(new Map(page), sources, 'a record');
+    notes.list([first.id, second.id, same.id]);
+    assert.deepEqual(
+        notes.notes.map((note) => [note.citation.headline, ...note.says.map((said) => said.words)]),
+        [
+            ['First Car Today', 'One.', 'Three.'],
+            ['Waiting for Power', 'Two.'],
+        ],
+    );
+});
+
+test('a title or a headline ends in a comma where more follows, and keeps a mark of its own', () => {
+    assert.equal(stopAfter('Cars to North Berkeley', true), ',');
+    assert.equal(stopAfter('Cars to North Berkeley', false), '.');
+    assert.equal(stopAfter('Will the Cars Run?', true), '');
+    assert.equal(stopAfter('Key Route Inc.', true), '');
 });

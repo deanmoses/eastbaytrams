@@ -12,8 +12,8 @@
 // - Photographs: nothing free as published before 1931 is dated later, a printed photograph is no younger than its
 //   print, a repeat names another photograph, and photos/images.json fits its schema and holds only photographs.
 // - Claims: every claim is cited by a record or named in docs/research/, a trace's page cites only the trace's own
-//   claims, no page's copy cites a claim whose source was not opened, and the claims read at one site agree on
-//   whether its links ask for a subscription.
+//   claims, no page's copy cites a claim whose source was not opened, the claims read at one site agree on whether
+//   its links ask for a subscription, and only a claim read in a newspaper or a magazine has a headline.
 // - Links: a link in a page's copy leads to a record that has a page or to an address on the web, never to its own
 //   page, and no field of a page holds a bracket, asterisk or backtick but those that make a link in a `text`.
 //
@@ -169,14 +169,28 @@ for (const [id, claim] of claims) {
 
 // A site asks every reader for a subscription or none: a claim that leaves `access` out beside one that has it was
 // forgotten, and its note would send a reader to a wall unwarned.
+const hostOf = (claim: Json): string | undefined => {
+    const url = textOf(claim['url']);
+    return URL.canParse(url) ? new URL(url).host : undefined;
+};
 const walled = new Map<string, string>();
 for (const [id, claim] of claims) {
-    if (claim['access'] !== undefined) walled.set(new URL(textOf(claim['url'])).host, id);
+    const host = hostOf(claim);
+    if (host !== undefined && claim['access'] !== undefined) walled.set(host, id);
 }
 for (const [id, claim] of claims) {
-    const like = walled.get(new URL(textOf(claim['url'])).host);
+    const like = walled.get(hostOf(claim) ?? '');
     if (like !== undefined && claim['access'] === undefined) {
         problems.push(`claim ${id}: it has no access, and ${like}, read at the same site, has one`);
+    }
+}
+
+// A headline is of an item in a run of issues. A work that is one piece has its own title, and a note would show both.
+const ISSUED = new Set(['newspaper', 'magazine']);
+for (const [id, claim] of claims) {
+    const type = textOf(sources.get(textOf(claim['source']))?.['type']);
+    if (claim['headline'] !== undefined && !ISSUED.has(type)) {
+        problems.push(`claim ${id}: it has a headline, and its source is no newspaper or magazine`);
     }
 }
 
