@@ -70,24 +70,35 @@
                         {
                             "track": "ot-park-blvd",
                             "between": ["the Leimert bridge", "E 18th St"]
-                        }
-                    ],
-                    "basis": {
-                        "claims": ["tundria-1932/route-18"]
-                    },
-                    "goes on": [
+                        },
                         {
-                            "at": "the Leimert bridge",
-                            "where": "To Oakmore Road, beyond the Leimert bridge.",
+                            "track": "ot-e-18th-st",
+                            "between": ["Park Blvd", "1st Ave"],
                             "basis": {
-                                "claims": ["tundria-1932/route-18"],
-                                "reasoning": "The 1932 list begins route 18 at Oakmore Road, which is beyond the Leimert bridge. No record holds the track there."
+                                "claims": ["tundria-1932/route-18", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between Park Boulevard and downtown. This is the way the same list gives route 14 between East 18th Street and 12th Street, over rails that are held."
                             }
-                        }
-                    ]
-                },
-                {
-                    "legs": [
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["E 18th St", "Lake Merritt Blvd"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-18", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between Park Boulevard and downtown. This is the way the same list gives route 14 between East 18th Street and 12th Street, over rails that are held."
+                            }
+                        },
+                        {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["1st Ave", "12th St"],
+                            "basis": {
+                                "claims": ["tundria-1932/route-18", "tundria-1932/route-14"],
+                                "reasoning": "A guess: the list names no street between Park Boulevard and downtown. This is the way the same list gives route 14 between East 18th Street and 12th Street, over rails that are held."
+                            }
+                        },
+                        {
+                            "track": "ot-12th-st",
+                            "between": ["Lake Merritt Blvd", "Broadway"]
+                        },
                         {
                             "track": "ot-broadway",
                             "between": ["12th St", "Grand Ave"]
@@ -102,10 +113,27 @@
                         }
                     ],
                     "basis": {
-                        "claims": ["tundria-1932/route-18"]
-                    }
+                        "claims": ["tundria-1932/route-18", "tundria-1932/route-14"],
+                        "reasoning": "One run: the list gives the route as one, from Oakmore Road through downtown to Walavista Avenue. It names no street between Park Boulevard and downtown: East 18th Street, 1st Avenue and the 12th Street dam, now Lake Merritt Boulevard, are a guess, the way the same list gives route 14. The list has 13th Street and 12th Street downtown. Only 12th Street is drawn, in both directions: no record holds rails on 13th Street, and nothing says which blocks of it the cars rode."
+                    },
+                    "goes on": [
+                        {
+                            "at": "the Leimert bridge",
+                            "where": "To Oakmore Road, beyond the Leimert bridge.",
+                            "basis": {
+                                "claims": ["tundria-1932/route-18"],
+                                "reasoning": "The 1932 list begins route 18 at Oakmore Road, which is beyond the Leimert bridge. No record holds the track there."
+                            }
+                        }
+                    ]
                 }
-            ]
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["tundria-1932/route-18"],
+                    "reasoning": "The way by 13th Street is not held: the list names the street and not its ends. The streets between Park Boulevard and 12th Street are named by no source."
+                }
+            }
         }
     ],
     "page": {
@@ -118,6 +146,13 @@
                 "basis": {
                     "claims": ["tundria-1932/route-18"],
                     "reasoning": "The list of 1932 begins the route at Oakmore Road, which is beyond the bridge."
+                }
+            },
+            {
+                "text": "A route list of December 1932 names no street between Park Boulevard and downtown [Oakland](town:oakland): the way past the foot of Lake Merritt is a guess. The list has the cars on 13th Street too, which is not drawn.",
+                "basis": {
+                    "claims": ["tundria-1932/route-18"],
+                    "reasoning": "The list gives the way only as Oakmore Road, Park Boulevard, 13th and 12th streets, Broadway, Grand Avenue, Lakeshore Avenue and Walavista Avenue."
                 }
             }
         ]
