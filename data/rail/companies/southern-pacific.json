@@ -126,8 +126,13 @@
                 "date": "1933-03",
                 "what": "The lines on California Street and Ellsworth Street in Berkeley and on 18th Street in Oakland closed.",
                 "basis": {
-                    "claims": ["wikipedia/1933-03-closed", "east-bay-hills-project/1933-03-26-california-street"],
-                    "reasoning": "Wikipedia has each of the three lines ended after March 31, 1933, and the East Bay Hills Project has the California Street and Ellsworth Street lines given up on March 26. The page gives the month. The 18th Street line's end rests on Wikipedia alone."
+                    "claims": [
+                        "berkeley-gazette/1933-03-25-duplicate-train-service-to-end-after-midnight",
+                        "berkeley-gazette/1933-03-25-lines-to-be-discontinued-at-midnight",
+                        "wikipedia/1933-03-closed",
+                        "east-bay-hills-project/1933-03-26-california-street"
+                    ],
+                    "reasoning": "The Gazette of Saturday, March 25, 1933 has the California Street and Ellsworth Street lines given up after midnight that night. It does not name the 18th Street line, whose end rests on Wikipedia alone, as after March 31. The page gives the month."
                 }
             },
             {
@@ -267,13 +272,15 @@
             ],
             [
                 {
-                    "text": "The [Key System](company:key-system)'s trains took over some of the track. They ran on the California Street line from 1933 or 1934,",
+                    "text": "The [Key System](company:key-system)'s trains took over some of the track. They ran on the California Street line from March 26, 1933,",
                     "basis": {
                         "claims": [
+                            "berkeley-gazette/1933-03-25-lines-to-be-discontinued-at-midnight",
                             "wikipedia/h-line-on-the-california-street-line-1933",
                             "wikipedia/originally-the-sacramento-street-line",
                             "east-bay-hills-project/h-line-end-moved-to-colusa-and-monterey-by-1934"
-                        ]
+                        ],
+                        "reasoning": "The paper of Saturday, March 25, 1933 has the Key System's Sacramento Street trains on the Southern Pacific's track north of the Rose Street tower once the change was made, after midnight that night."
                     }
                 },
                 {
@@ -369,18 +376,6 @@
                             "western-railroader-1956/streetcars-sold-to-the-key-system-1930"
                         ],
                         "reasoning": "Both years are Wikipedia's, in sentences it marks as needing a citation. The Western Railroader has the cars sold to the Key System in August 1930."
-                    }
-                }
-            ],
-            [
-                {
-                    "text": "When the [Key System](company:key-system)'s trains began to use the California Street track is given as March 1933, as after 1933 and as by 1934.",
-                    "basis": {
-                        "claims": [
-                            "wikipedia/h-line-on-the-california-street-line-1933",
-                            "wikipedia/originally-the-sacramento-street-line",
-                            "east-bay-hills-project/h-line-end-moved-to-colusa-and-monterey-by-1934"
-                        ]
                     }
                 }
             ]

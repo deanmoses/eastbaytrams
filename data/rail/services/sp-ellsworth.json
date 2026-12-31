@@ -11,10 +11,14 @@
             }
         },
         "to": {
-            "date": "1933-03",
+            "date": "1933-03-25",
             "basis": {
-                "claims": ["wikipedia/1933-03-closed"],
-                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it. After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                "claims": [
+                    "berkeley-gazette/1933-03-25-duplicate-train-service-to-end-after-midnight",
+                    "berkeley-gazette/1933-03-25-lines-to-be-discontinued-at-midnight"
+                ],
+                "against": ["wikipedia/1933-03-closed"],
+                "reasoning": "The last part of the line to close: the whole line. The service is taken to have ended when cars last ran on any part of it. The Gazette of Saturday 25 March 1933 has the trains that doubled each other end after midnight that night, and names the Southern Pacific's California Street and Ellsworth Street lines among those given up, so the 25th was the last day. The East Bay Hills Project's 26 March is the first day without them. Wikipedia has them ended after 31 March."
             }
         }
     },
@@ -157,10 +161,21 @@
                     "text": "It closed under an agreement of March 1933 between the [Southern Pacific](company:southern-pacific) and the [Key System](company:key-system) to end lines that doubled each other.",
                     "basis": {
                         "claims": [
+                            "berkeley-gazette/1933-03-25-duplicate-train-service-to-end-after-midnight",
                             "wikipedia/1933-03-agreement-to-abandon-duplicating-lines",
-                            "east-bay-hills-project/1933-ellsworth-line-eliminated-for-the-key-system",
-                            "wikipedia/1933-03-closed"
+                            "east-bay-hills-project/1933-ellsworth-line-eliminated-for-the-key-system"
                         ]
+                    }
+                },
+                {
+                    "text": "Its last trains ran on March 25, 1933.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1933-03-25-duplicate-train-service-to-end-after-midnight",
+                            "berkeley-gazette/1933-03-25-lines-to-be-discontinued-at-midnight"
+                        ],
+                        "against": ["wikipedia/1933-03-closed"],
+                        "reasoning": "The paper of Saturday, March 25 has the change made after midnight that night. Wikipedia has the line ended after March 31."
                     }
                 }
             ]

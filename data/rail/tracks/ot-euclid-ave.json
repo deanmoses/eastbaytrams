@@ -65,8 +65,11 @@
                 "from": {
                     "date": "1912-12-01",
                     "basis": {
-                        "claims": ["oakland-tribune/1912-12-03-euclid-to-regal"],
-                        "reasoning": "The Sunday before the paper of Tuesday, December 3, 1912 was December 1."
+                        "claims": [
+                            "berkeley-gazette/1912-12-02-euclid-avenue-extension-opened-yesterday",
+                            "oakland-tribune/1912-12-03-euclid-to-regal"
+                        ],
+                        "reasoning": "The Gazette of Monday 2 December 1912 has the extension opened the morning before, and the Tribune of Tuesday the 3rd has it opened on Sunday."
                     }
                 }
             }

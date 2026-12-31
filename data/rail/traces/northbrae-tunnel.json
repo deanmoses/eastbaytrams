@@ -14,6 +14,7 @@
             "california-highways-1963/northbrae-tunnel-donated-1958",
             "california-highways-1963/northbrae-tunnel-opened-to-traffic-1962",
             "wikipedia/northbrae-tunnel-opened-1912",
+            "berkeley-gazette/1942-12-09-trains-through-the-thousand-oaks-tunnel-since-sunday",
             "wikipedia/northbrae-tunnel-key-system-1942",
             "wikipedia/northbrae-tunnel-road-1962",
             "wikipedia/northbrae-tunnel-under-marin-circle",
@@ -59,7 +60,11 @@
                 {
                     "text": "Later the tracks were made available to the [Key System](company:key-system), which ran its [F train](service:key-berkeley) through the tunnel to a new end of the line at Solano Avenue and The Alameda.",
                     "basis": {
-                        "claims": ["wikipedia/northbrae-tunnel-key-system-1942", "sfgate-2023/northbrae-tunnel-f-line"]
+                        "claims": [
+                            "berkeley-gazette/1942-12-09-trains-through-the-thousand-oaks-tunnel-since-sunday",
+                            "wikipedia/northbrae-tunnel-key-system-1942",
+                            "sfgate-2023/northbrae-tunnel-f-line"
+                        ]
                     }
                 },
                 {

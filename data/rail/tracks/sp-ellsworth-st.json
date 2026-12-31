@@ -44,10 +44,14 @@
         {
             "when": {
                 "to": {
-                    "date": "1933-03",
+                    "date": "1933-03-25",
                     "basis": {
-                        "claims": ["wikipedia/1933-03-closed"],
-                        "reasoning": "After 31 March 1933 by this source; 26 March for California Street by the East Bay Hills Project."
+                        "claims": [
+                            "berkeley-gazette/1933-03-25-duplicate-train-service-to-end-after-midnight",
+                            "berkeley-gazette/1933-03-25-lines-to-be-discontinued-at-midnight"
+                        ],
+                        "against": ["wikipedia/1933-03-closed"],
+                        "reasoning": "The Gazette of Saturday 25 March 1933 has the trains that doubled each other end after midnight that night, and names the Southern Pacific's California Street and Ellsworth Street lines among those given up, so the 25th was the last day. The East Bay Hills Project's 26 March is the first day without them. Wikipedia has them ended after 31 March."
                     }
                 }
             }

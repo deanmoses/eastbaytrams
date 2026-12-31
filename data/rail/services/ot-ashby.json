@@ -14,13 +14,15 @@
             }
         },
         "to": {
-            "date": "after 1928-04-14",
+            "date": "by 1928-04-15",
             "basis": {
                 "claims": [
+                    "berkeley-gazette/1928-04-16-buses-in-place-of-ashby-avenue-cars-started-today",
+                    "berkeley-gazette/1928-04-11-buses-to-supplant-ashby-avenue-cars-by-april-15",
                     "railroad-commission-volumes/1928-04-14-ashby-avenue-cars-to-hotel-claremont",
                     "railroad-commission/1928-04-14-ashby-avenue-bus-within-sixty-days"
                 ],
-                "reasoning": "The Railroad Commission's leave to take the cars off is of 14 April 1928 and held from that day, with the bus to start within sixty days. The last day a car ran was not found."
+                "reasoning": "The Railroad Commission's leave to take the cars off is of 14 April 1928. The Gazette of Monday 16 April has buses started that day in place of the street cars, so the last car ran on Sunday the 15th at the latest. No report of the last car itself was found."
             }
         }
     },
@@ -142,22 +144,24 @@
             ],
             [
                 {
-                    "text": "In 1928 the [Key System](company:key-system) took the trams off the route and started running buses over the same streets.",
+                    "text": "On April 16, 1928 the [Key System](company:key-system) started running buses over the route in place of the trams.",
                     "basis": {
                         "claims": [
+                            "berkeley-gazette/1928-04-16-buses-in-place-of-ashby-avenue-cars-started-today",
+                            "berkeley-gazette/1928-04-11-buses-to-supplant-ashby-avenue-cars-by-april-15",
                             "railroad-commission-volumes/1928-04-14-ashby-avenue-cars-to-hotel-claremont",
                             "railroad-commission/1928-04-14-ashby-avenue-bus-within-sixty-days"
                         ],
-                        "reasoning": "The state's leave is of April 14, 1928, with the bus to start within sixty days, so the month the trams stopped is not known. That they did stop is our inference: the list of routes of December 1932 has no line on these streets."
+                        "reasoning": "The state's leave is of April 14, 1928. The paper of Monday, April 16 has the buses started that day in place of the street cars, running on Russell Street for the whole way while the avenue was repaved."
                     }
                 }
             ]
         ],
         "caveat": [
             {
-                "text": "The last day a car ran was not found: the state gave its leave on April 14, 1928, and the bus was to start within sixty days.",
+                "text": "No report of the last tram itself was found: the buses began on Monday, April 16, 1928, so it ran on the Sunday at the latest.",
                 "basis": {
-                    "claims": ["railroad-commission/1928-04-14-ashby-avenue-bus-within-sixty-days"]
+                    "claims": ["berkeley-gazette/1928-04-16-buses-in-place-of-ashby-avenue-cars-started-today"]
                 }
             },
             {

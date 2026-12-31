@@ -97,13 +97,14 @@
             "part": "University Avenue, to Third Street",
             "when": {
                 "to": {
-                    "date": "1937-02-01",
+                    "date": "1937-01-31",
                     "basis": {
                         "claims": [
+                            "berkeley-gazette/1937-01-21-buses-for-rail-on-university-avenue-from-february-1",
                             "tundria-1932/1937-02-01-closed",
                             "railroad-commission/1937-01-04-university-avenue"
                         ],
-                        "reasoning": "A Railroad Commission decision of 4 January 1937 allows it between Grove and Third streets. The last day was not found in a source of the time. Where on the avenue the closed part began is not placed: the line was first drawn with it beginning at Oxford Street, on no source that was noted, the decision has Grove Street, and route 4 rode the avenue east of Shattuck Avenue until 1948."
+                        "reasoning": "A Railroad Commission decision of 4 January 1937 allows it between Grove and Third streets. The Gazette of 21 January 1937 has buses set to take the place of the rails west of Grove Street on Monday 1 February, the day the list of routes gives, so the last tram ran on Sunday 31 January. That is the day set beforehand: no report of the day itself was read. Where on the avenue the closed part began is not placed: the line was first drawn with it beginning at Oxford Street, on no source that was noted, the decision and the Gazette have Grove Street, and route 4 rode the avenue east of Shattuck Avenue until 1948."
                     }
                 }
             }

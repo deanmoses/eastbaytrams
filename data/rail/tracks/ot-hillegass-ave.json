@@ -38,13 +38,15 @@
                     }
                 },
                 "to": {
-                    "date": "after 1928-04-14",
+                    "date": "by 1928-04-15",
                     "basis": {
                         "claims": [
+                            "berkeley-gazette/1928-04-16-buses-in-place-of-ashby-avenue-cars-started-today",
+                            "berkeley-gazette/1928-04-11-buses-to-supplant-ashby-avenue-cars-by-april-15",
                             "railroad-commission-volumes/1928-04-14-ashby-avenue-cars-to-hotel-claremont",
                             "railroad-commission/1928-04-14-ashby-avenue-bus-within-sixty-days"
                         ],
-                        "reasoning": "The Railroad Commission's leave to take the cars off is of 14 April 1928 and held from that day, with the bus to start within sixty days. The last day a car ran was not found."
+                        "reasoning": "The Railroad Commission's leave to take the cars off is of 14 April 1928. The Gazette of Monday 16 April has buses started that day in place of the street cars, so the last car ran on Sunday the 15th at the latest. No report of the last car itself was found."
                     }
                 }
             }

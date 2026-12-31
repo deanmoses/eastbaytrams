@@ -35,7 +35,10 @@
                 }
             },
             "basis": {
-                "claims": ["wikipedia/northbrae-tunnel-key-system-1942"],
+                "claims": [
+                    "berkeley-gazette/1942-12-09-trains-through-the-thousand-oaks-tunnel-since-sunday",
+                    "wikipedia/northbrae-tunnel-key-system-1942"
+                ],
                 "reasoning": "The Key System's trains ran on the track from then, after the Southern Pacific gave up its own. Whether it bought the rails or only had the use of them is not said."
             }
         }
@@ -108,7 +111,10 @@
                 "from": {
                     "date": "1942-12-06",
                     "basis": {
-                        "claims": ["wikipedia/northbrae-tunnel-key-system-1942"]
+                        "claims": [
+                            "berkeley-gazette/1942-12-09-trains-through-the-thousand-oaks-tunnel-since-sunday",
+                            "wikipedia/northbrae-tunnel-key-system-1942"
+                        ]
                     }
                 },
                 "to": {

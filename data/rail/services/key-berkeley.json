@@ -193,6 +193,7 @@
                             "basis": {
                                 "claims": [
                                     "wikipedia/f-line-to-hopkins-street-1941",
+                                    "berkeley-gazette/1942-12-09-trains-through-the-thousand-oaks-tunnel-since-sunday",
                                     "wikipedia/northbrae-tunnel-key-system-1942"
                                 ],
                                 "reasoning": "To Hopkins Street from 6 August 1941, and on through the Northbrae Tunnel from 6 December 1942."
@@ -203,6 +204,7 @@
                             "between": ["Sutter St", "The Alameda"],
                             "basis": {
                                 "claims": [
+                                    "berkeley-gazette/1942-12-09-trains-through-the-thousand-oaks-tunnel-since-sunday",
                                     "wikipedia/northbrae-tunnel-key-system-1942",
                                     "gadsdon-flickr/f-line-end-at-the-alameda-1958"
                                 ]
@@ -304,11 +306,12 @@
                     "text": "and from December 6, 1942 on through the [Northbrae tunnel](trace:northbrae-tunnel) to Solano Avenue and The Alameda.",
                     "basis": {
                         "claims": [
+                            "berkeley-gazette/1942-12-09-trains-through-the-thousand-oaks-tunnel-since-sunday",
                             "wikipedia/northbrae-tunnel-key-system-1942",
                             "western-railroader-news/1943-01-f-trains-through-the-northbrae-tunnel",
                             "gadsdon-flickr/f-line-end-at-the-alameda-1958"
                         ],
-                        "reasoning": "The day is from Wikipedia alone. The magazine of January and February 1943 has the trains through the tunnel by then, and gives no day."
+                        "reasoning": "The Gazette of Wednesday 9 December 1942 has the trains running through the tunnel since Sunday, which was the 6th, the day Wikipedia gives."
                     }
                 }
             ],
