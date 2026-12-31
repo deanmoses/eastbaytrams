@@ -1,373 +1,302 @@
--- The records in data/rail/ and data/evidence/ as tables, for questions across them. Nothing is built or stored:
--- each query reads the files as they are. Run from the repo's root, with DuckDB from `brew install duckdb`:
+-- The records in data/rail/ and data/evidence/ as tables, for questions across them. Nothing is kept on disk: each
+-- run of the command reads the files as they are then, so a session left open does not see a later edit. Run from
+-- the repo's root, with DuckDB from `brew install duckdb`. Give the query on the lines after the command, as here,
+-- and never in `-c "..."`: the shell takes the double quotes that a name such as "part of" needs.
 --
---   duckdb -init data/views.sql -c "from dates where track = 'ot-euclid'"
+--   duckdb -init data/views.sql <<'SQL'
+--   from track_dates where track = 'ot-euclid-ave';
+--   SQL
+--
+-- End each query with a semicolon: two with none between them are a syntax error. The questions below are written
+-- without one.
+--
+-- A file that is not valid JSON, or that has text where its field is a number or a list, stops every query: the
+-- first error names it. Other misfits load without a word, and data/check_views.py finds them.
+--
+-- The command cuts a long answer short and says so: past 1,000 rows or 10,000 bytes it shows the first and last
+-- rows, and it cuts a value at 500 characters. Ask for fewer columns or rows first. `.maxrows -1`, `.maxbytes 0` and
+-- `.maxcellwidth 0`, each on a line of its own before the query, lift the three limits.
+--
+-- There is a view for each kind of record: claims, sources, companies, photos, services, streets, towns, tracks and
+-- traces. Its columns are the fields of the record's schema in data/schemas/, by the same names and with the same
+-- nesting, so read the schema to learn what a view holds. A field no record of a row has is null.
+--
+-- Every view says what it is in a comment, and so does every column that is a record's own field or that a view
+-- adds, and every function below. A field within a column has none, and neither has a column that an opened list
+-- brings, as `power` in track_uses: the schema describes both.
+--   select view_name, comment from duckdb_views() where schema_name = 'main' and not internal
+--   select column_name, data_type, comment from duckdb_columns() where schema_name = 'main' and table_name = 'tracks'
+--   select function_name, comment from duckdb_functions() where schema_name = 'main' and comment is not null
+--
+-- Writing a field:
+--   A field within a field is reached with dots, and a list counts from 1: `basis.claims[1]`, `between[2]`.
+--   A name with a space goes in double quotes: "part of".
+--   So does a column whose name is a word of SQL: "when", "from", "to", "where", "primary". Bare, each is a syntax
+--   error that does not say why. After a dot it needs none, so give the view a short name: `s.when.from.date`.
+--   A list of things with fields of their own is opened into rows with unnest:
+--     select id, unnest(owners, max_depth := 2) from tracks
+--   A list no record of a row has is null, not empty: `list_contains` of it is null, so `not list_contains(...)`
+--   drops the row. Write `coalesce(tracks, [])` where that matters.
+--
+-- A `when` has one of two forms. `when.on` is a day the fact is known to have held on, with nothing said of before or
+-- after. `when.from` and `when.to` are the first and last day of a span. A row has one form and the other is null, so
+-- look at both: most owners of a track are known only `on` a day.
+--
+-- A date is text, as `1905`, `1909-03`, `about 1891-05-12`, `by 1903` or `after 1902-12-27`. Never sort or compare
+-- one as it is written: `by 1880` sorts after `1950`. `earliest(date)` and `latest(date)` are the first and last
+-- day it can mean, and null is no limit: `by 1903` has no earliest. `about` keeps the days of the date it is about,
+-- so look at the date itself before leaning on those. data/date-cases.json has an example of each form.
+-- `surely_on(when, day)` is whether a `when` is sure to hold a day: a span with the day within it, or one known `on`
+-- that very day. `maybe_on(when, day)` is whether it may, which counts each span whose first or last day is not
+-- known, and each `when` that is only `on` a day, whatever the day. The day is written in full, as '1915-06-01'.
+--
+-- The other views are track_dates, evidence, cites, legs, passages, track_uses, track_owners, street_names,
+-- company_dates and photo_cars. track_dates and evidence hold the days of the tracks' use alone: a service's, a
+-- company's and a street name's days are in their own records.
 --
 -- Dates that rest on one source alone, or on none:
---   select track, event, date, part from dates where sources < 2
+--   select track, event, date, part from track_dates where sources < 2
 -- Dates no source of the time gives:
---   select track, event, date, claims from dates where primary_sources = 0
+--   select track, event, date, basis.claims from track_dates where primary_sources = 0
+-- Dates that a claim disputes:
+--   select track, event, date, basis.against, basis.reasoning from track_dates where len(basis.against) > 0
 -- What a date rests on, in the source's words:
---   select event, date, claim, quote, statement, url from evidence where track = 'ot-euclid'
+--   select event, date, claim, quote, statement, url from evidence where track = 'ot-euclid-ave'
 -- Every claim that names a place, cited or not:
 --   select id, coalesce(quote, statement) from claims where concat_ws(' ', id, quote, statement, context) ilike '%euclid%'
 -- Claims that no record rests on, which may disagree with what the data says:
 --   from claims where not cited
 -- Services sure to have been running on a day:
---   select id, began.date, ended.date from services where began.latest <= '1915-06-01' and ended.earliest >= '1915-06-01'
+--   select id, s.when.from.date, s.when.to.date from services s where surely_on(s.when, '1915-06-01')
 -- Those that may have been, which counts each whose first or last day is not known:
---   select id from services where (began.earliest > '1915-06-01') is not true and (ended.latest < '1915-06-01') is not true
+--   select id from services s where maybe_on(s.when, '1915-06-01')
 -- Traces that rest on hearsay or on one source alone:
 --   select id, town, sources, hearsay from traces where status = 'published' and (hearsay is not null or sources < 2)
 -- Candidates that were judged and are no trace, with why, and what would overturn it:
---   select id, town, rejected_by, rejection, reopen from traces where status = 'rejected'
+--   select id, town, rejection.rule, rejection.reasoning, rejection.reopen from traces where status = 'rejected'
 -- Every stair and path, by town, with the wider trace each is part of:
---   select town, id, part_of from traces where kind = 'path' and status = 'published' order by town, id
+--   select town, id, "part of" from traces where kind = 'path' and status = 'published' order by town, id
 -- Every service that rode a track:
---   select distinct service from legs where track = 'ot-telegraph'
+--   select distinct service from legs where track = 'ot-telegraph-ave'
+-- Those that may have ridden it on a day. A leg's `when` is its routing's, which most routings lack or have only
+-- `on` a day, so hold the service's own days too:
+--   select distinct l.service from legs l join services s on s.id = l.service where l.track = 'ot-telegraph-ave' and maybe_on(l.when, '1915-06-01') and maybe_on(s.when, '1915-06-01')
+-- The names a service ran under, and who ran it:
+--   select id, [concat_ws(' ', n.number, n.name) for n in names], [o.company for o in operators] from services
 -- Photographs taken on a track's street, oldest first:
---   select id, date, place, sure from photos where list_contains(tracks, 'ot-telegraph-ave') order by coalesce(earliest, latest)
+--   select id, date, place."where", place.sure from photos where list_contains(tracks, 'ot-telegraph-ave') order by coalesce(earliest, latest)
 -- Copy that names no claim, a page at a time:
---   select kind, record, field, paragraph, passage, text from passages where len(claims) = 0 order by all
+--   select kind, record, field, paragraph, passage, text from passages where basis.claims is null order by all
 -- Photographs no page can show, for want of a copy:
 --   select id, file from photos where not has_copy
 -- Photographs by the work they were printed in:
---   select printed_in, count(*) from photos where printed_in is not null group by all order by 2 desc
+--   select "printed in".source, count(*) from photos where "printed in" is not null group by all order by 2 desc
 -- What a street was called on a day, where it had another name then:
---   select street, names, towns, "where", until.date from street_names where (until.latest < '1932-12-05') is not true
+--   select street, names, towns, "where", until.date from street_names where (latest(until.date) < '1932-12-05') is not true
 -- Each town's first and last tram, and the tracks that name it:
---   select name, type, first_tram.date, last_tram.date, (select count(*) from tracks where town = towns.name) from towns
+--   select name, type, page.first.date, page.last.date, (select count(*) from tracks where town = towns.name) from towns
 --
--- There are three layers, and each reads only the one before it:
---   raw       a row for each file, with the record as JSON. It names no field.
---   staging   a view for each kind of thing. It alone knows the records' shape: a field is picked out, named and typed
---             here and nowhere else, so when a schema changes this is the one place to change.
---   main      the views to ask, above. They read staging's columns, never JSON.
--- A field is read by its path, as '$.quote', which gives null where no record has it. A column DuckDB infers from the
--- files is an error as soon as the last record to use it stops. data/check_views.py holds each path to the schemas.
+-- data/records.sql, which data/build_records.py makes from the schemas, reads the files: a table in `records` for
+-- each kind, typed by its schema and filled once as this file is loaded. This file never names a file or reads JSON.
+-- It holds only what a schema cannot say: a date's first and last day, lists opened into rows, and what one record
+-- says of another. Never restate a record's fields here: `select *` carries them. So a field renamed in a schema is
+-- renamed here by the build, and a view below that still asks for the earlier name fails to load.
+-- data/check_views.py holds these views to the records.
 
-create schema raw;
-create schema staging;
+.read data/records.sql
 
--- raw
+-- Dates
 
-create view raw.claims as
-select filename, json as record from read_json_objects('data/evidence/claims/*/*.json', filename = true);
-create view raw.sources as
-select filename, json as record from read_json_objects('data/evidence/sources/*.json', filename = true);
-create view raw.companies as
-select filename, json as record from read_json_objects('data/rail/companies/*.json', filename = true);
-create view raw.photos as
-select filename, json as record from read_json_objects('data/rail/photos/*.json', filename = true);
--- What photos/publish.py stored of each photograph, which is one file and no record: a row for each id in it.
-create view raw.photo_images as
-select id, json_extract(json, '$."' || id || '"') as record
-from (select json, unnest(json_keys(json)) as id from read_json_objects('photos/images.json'));
-create view raw.services as
-select filename, json as record from read_json_objects('data/rail/services/*.json', filename = true);
-create view raw.streets as
-select filename, json as record from read_json_objects('data/rail/streets/*.json', filename = true);
-create view raw.towns as
-select filename, json as record from read_json_objects('data/rail/towns/*.json', filename = true);
-create view raw.tracks as
-select filename, json as record from read_json_objects('data/rail/tracks/*.json', filename = true);
-create view raw.traces as
-select filename, json as record from read_json_objects('data/rail/traces/*.json', filename = true);
-
--- staging: dates
--- A date is text, as `1905`, `1909-03`, `about 1891-05-12`, `by 1903` or `after 1902-12-27`, which neither sorts nor
--- compares. `earliest` and `latest` are the first and last day it can mean, and null is no limit: `by 1903` has no
--- earliest. `about` keeps the days of the date it is about, so look at `date` before leaning on those.
-
-create macro staging.plain(d) as regexp_replace(d, '^(about|by|after) ', '');
-create macro staging.first_day(d) as try_cast(left(staging.plain(d) || '-01-01', 10) as date);
-create macro staging.final_day(d) as case length(staging.plain(d))
-    when 4 then try_cast(staging.plain(d) || '-12-31' as date)
-    when 7 then last_day(try_cast(staging.plain(d) || '-01' as date))
-    else try_cast(staging.plain(d) as date)
+create macro plain(d) as regexp_replace(d, '^(about|by|after) ', '');
+-- These cast and never try_cast: a day that is none, as 1909-02-30, has to stop the query, since null means no limit.
+create macro first_day(d) as cast(left(plain(d) || '-01-01', 10) as date);
+create macro final_day(d) as case length(plain(d))
+    when 4 then cast(plain(d) || '-12-31' as date)
+    when 7 then last_day(cast(plain(d) || '-01' as date))
+    else cast(plain(d) as date)
 end;
-create macro staging.earliest(d) as case when d not like 'by %' then staging.first_day(d) end;
-create macro staging.latest(d) as case when d not like 'after %' then staging.final_day(d) end;
--- A `moment` of the schemas: a date with a basis of its own.
-create macro staging.moment(j) as {
-    'date': j->>'$.date',
-    'earliest': staging.earliest(j->>'$.date'),
-    'latest': staging.latest(j->>'$.date'),
-    'claims': coalesce(j->>'$.basis.claims[*]', []),
-    'reasoning': j->>'$.basis.reasoning'
-};
+create macro earliest(d) as case when d not like 'by %' then first_day(d) end;
+create macro latest(d) as case when d not like 'after %' then final_day(d) end;
+create macro surely_on(w, day) as
+    coalesce(latest(w."from".date) <= day and earliest(w."to".date) >= day, false)
+    or coalesce(earliest(w."on".date) = day and latest(w."on".date) = day, false);
+create macro maybe_on(w, day) as (earliest(w."from".date) > day) is not true and (latest(w."to".date) < day) is not true;
 
--- staging: one view for each kind of thing
+-- A view for each kind of record
 
-create view staging.claims as
-select
-    record->>'$.id' as id, record->>'$.source' as source, record->>'$.url' as url, record->>'$.issued' as issued,
-    staging.earliest(record->>'$.issued') as issued_earliest, staging.latest(record->>'$.issued') as issued_latest,
-    record->>'$.locator' as locator, record->>'$.quote' as quote, record->>'$.statement' as statement,
-    record->>'$.medium' as medium, try_cast(record->>'$.accessed' as date) as accessed, record->>'$.context' as context
-from raw.claims;
+create view sources as from records.sources;
+create view companies as from records.companies;
+create view services as from records.services;
+create view streets as from records.streets;
+create view towns as from records.towns;
+create view tracks as from records.tracks;
 
-create view staging.sources as
-select
-    record->>'$.id' as id, record->>'$.type' as type, (record->>'$.primary')::boolean as is_primary,
-    record->>'$.title' as title, record->>'$.creator' as creator, record->>'$."part of"' as part_of,
-    record->>'$.issued' as issued, record->>'$."as of"' as as_of, record->>'$.url' as url,
-    record->>'$.rights.reason' as rights, record->>'$.reliability' as reliability
-from raw.sources;
-
-create view staging.companies as
-select
-    record->>'$.id' as id, record->>'$.name' as name,
-    staging.moment(record->'$.when.on') as known_on,
-    staging.moment(record->'$.when.from') as began, staging.moment(record->'$.when.to') as ended,
-    record->>'$.successor.company' as successor
-from raw.companies;
-
--- A `dated` of the schemas: something a page tells with its date.
-create macro staging.dated(j) as {
-    'date': j->>'$.date', 'earliest': staging.earliest(j->>'$.date'), 'latest': staging.latest(j->>'$.date'),
-    'label': j->>'$.label', 'what': j->>'$.what',
-    'claims': coalesce(j->>'$.basis.claims[*]', []), 'against': coalesce(j->>'$.basis.against[*]', []),
-    'reasoning': j->>'$.basis.reasoning'
-};
-
--- A town with no page has only the first three. Its story is in staging.passages.
-create view staging.towns as
-select
-    record->>'$.id' as id, record->>'$.name' as name, record->>'$.type' as type,
-    record->>'$.page.slug' as slug, record->>'$.page.photo' as photo,
-    staging.dated(record->'$.page.first') as first_tram, staging.dated(record->'$.page.last') as last_tram
-from raw.towns;
-
--- What happened to a company and when, as its page tells it.
-create view staging.company_dates as
-select company, unnest(staging.dated(d))
-from (select record->>'$.id' as company, unnest(record->'$.page.dates[*]') as d from raw.companies);
-
--- The copy of the pages, a row to a passage: `field` is where in the record's `page` it is, and `paragraph` and
--- `passage` count from 1.
-create view staging.passages as
-with fields as (
-    select 'service' as kind, record, 'history' as field, record->'$.page.history[*]' as paragraphs from raw.services
-    union all select 'service', record, 'caveat', [record->'$.page.caveat'] from raw.services
-    union all select 'town', record, 'history', record->'$.page.history[*]' from raw.towns
-    union all select 'company', record, 'history', record->'$.page.history[*]' from raw.companies
-    union all select 'company', record, 'uncertain', record->'$.page.uncertain[*]' from raw.companies
-    union all select 'trace', record, 'text', record->'$.page.text[*]' from raw.traces
-), paragraphs as (
-    select kind, record->>'$.id' as record, field, unnest(paragraphs) as p,
-        generate_subscripts(paragraphs, 1) as paragraph
-    from fields
-), cut as (
-    select *, p->'$[*]' as passages from paragraphs where p is not null
-)
-select kind, record, field, paragraph, generate_subscripts(passages, 1) as passage,
-    unnest(passages)->>'$.text' as text,
-    coalesce(unnest(passages)->>'$.basis.claims[*]', []) as claims,
-    coalesce(unnest(passages)->>'$.basis.against[*]', []) as against,
-    unnest(passages)->>'$.basis.reasoning' as reasoning
-from cut;
-
-create view staging.tracks as
-select
-    record->>'$.id' as id, record->>'$.name' as name, record->>'$.street' as street, record->>'$.town' as town,
-    record->>'$.from' as starts_at, record->>'$.to' as ends_at,
-    coalesce(record->>'$.basis.claims[*]', []) as claims, record->>'$.basis.reasoning' as reasoning
-from raw.tracks;
-
--- A street's historic names, a row for each name on each stretch. `until` is when the name went.
-create view staging.street_names as
-select
-    id, street, town, coalesce(n->>'$.names[*]', []) as names, coalesce(n->>'$.towns[*]', []) as towns,
-    n->>'$.between[0]' as between_start, n->>'$.between[1]' as between_end, n->>'$.where' as "where",
-    staging.moment(n->'$.until') as until,
-    coalesce(n->>'$.basis.claims[*]', []) as claims, n->>'$.basis.reasoning' as reasoning
+create view cites as
+select distinct kind, id as record, unnest(record->>'$..claims[*]') as claim
 from (
-    select record->>'$.id' as id, record->>'$.street' as street, record->>'$.town' as town,
-        unnest(record->'$.formerly[*]') as n
-    from raw.streets
+    select 'company' as kind, id, to_json(r) as record from records.companies r
+    union all select 'service', id, to_json(r) from records.services r
+    union all select 'town', id, to_json(r) from records.towns r
+    union all select 'street', id, to_json(r) from records.streets r
+    union all select 'track', id, to_json(r) from records.tracks r
+    union all select 'trace', id, to_json(r) from records.traces r
 );
-
-create view staging.track_owners as
-select
-    track, o->>'$.company' as company, staging.moment(o->'$.when.on') as known_on,
-    staging.moment(o->'$.when.from') as began, staging.moment(o->'$.when.to') as ended,
-    coalesce(o->>'$.basis.claims[*]', []) as claims, o->>'$.basis.reasoning' as reasoning
-from (select record->>'$.id' as track, unnest(record->'$.owners[*]') as o from raw.tracks);
-
-create view staging.track_uses as
-select
-    track, u->>'$.power' as power, u->>'$.part' as part,
-    u->>'$.between[0]' as between_start, u->>'$.between[1]' as between_end, staging.moment(u->'$.when.on') as known_on,
-    staging.moment(u->'$.when.from') as began, staging.moment(u->'$.when.to') as ended
-from (select record->>'$.id' as track, unnest(record->'$.use[*]') as u from raw.tracks);
-
-create view staging.services as
-select
-    record->>'$.id' as id, record->>'$.type' as type, staging.moment(record->'$.when.on') as known_on,
-    staging.moment(record->'$.when.from') as began, staging.moment(record->'$.when.to') as ended,
-    -- A stub is known only from its rails.
-    coalesce(json_exists(record, '$.stub'), false) as is_stub
-from raw.services;
-
-create view staging.service_names as
-select
-    service, n->>'$.number' as number, n->>'$.name' as name, staging.moment(n->'$.when.on') as known_on,
-    staging.moment(n->'$.when.from') as began, staging.moment(n->'$.when.to') as ended,
-    coalesce(n->>'$.basis.claims[*]', []) as claims
-from (select record->>'$.id' as service, unnest(record->'$.names[*]') as n from raw.services);
-
-create view staging.service_operators as
-select
-    service, o->>'$.company' as company, staging.moment(o->'$.when.on') as known_on,
-    staging.moment(o->'$.when.from') as began, staging.moment(o->'$.when.to') as ended,
-    coalesce(o->>'$.basis.claims[*]', []) as claims
-from (select record->>'$.id' as service, unnest(record->'$.operators[*]') as o from raw.services);
-
--- The tracks a service rode, in order within a run. `routing` and `run` count from 1 within the service.
-create view staging.service_legs as
-with routings as (
-    select record->>'$.id' as service, unnest(record->'$.routings[*]') as r,
-        generate_subscripts(record->'$.routings[*]', 1) as routing
-    from raw.services
-),
-runs as (
-    select service, routing, r, unnest(r->'$.runs[*]') as n, generate_subscripts(r->'$.runs[*]', 1) as run from routings
-),
-legs as (
-    select service, routing, run, r, unnest(n->'$.legs[*]') as l, generate_subscripts(n->'$.legs[*]', 1) as leg from runs
-)
-select
-    service, routing, run, leg, l->>'$.track' as track,
-    l->>'$.between[0]' as between_start, l->>'$.between[1]' as between_end, staging.moment(r->'$.when.on') as known_on,
-    staging.moment(r->'$.when.from') as began, staging.moment(r->'$.when.to') as ended
-from legs;
-
-create view staging.traces as
-select
-    record->>'$.id' as id, record->>'$.status' as status, record->>'$.name' as name, record->>'$.kind' as kind,
-    record->>'$.town' as town, record->>'$.rejection.rule' as rejected_by,
-    record->>'$.rejection.reasoning' as rejection, record->>'$.rejection.reopen' as reopen,
-    record->>'$."part of"' as part_of, record->>'$.where' as place, (record->>'$.point[0]')::double as longitude,
-    (record->>'$.point[1]')::double as latitude, coalesce(record->>'$.services[*]', []) as services,
-    record->>'$.hearsay' as hearsay, coalesce(record->>'$.basis.claims[*]', []) as claims,
-    coalesce(record->>'$.basis.against[*]', []) as against, record->>'$.basis.reasoning' as reasoning,
-    coalesce((record->>'$.basis.inferred')::boolean, false) as is_inferred,
-    record->>'$.page.slug' as slug, record->>'$.page.title' as title, record->>'$.page.summary' as summary,
-    coalesce(record->>'$.page.text[*]', []) as story, record->>'$.page.photo' as photo
-from raw.traces;
-
--- A photograph's `date` may start with `by`, `after` or `about`, so it does not sort. `earliest` and `latest` are the
--- first and last day it can mean: order by `coalesce(earliest, latest)`. `printed_in` is a source's id.
-create view staging.photos as
-select
-    record->>'$.id' as id, record->>'$.title' as title, record->>'$.shows' as shows, record->>'$.kind' as kind,
-    record->>'$.weak' as weak, record->>'$."repeat of"' as repeat_of, record->>'$.caption' as caption,
-    record->>'$."printed in".source' as printed_in, record->>'$."printed in".issued' as printed_issued,
-    record->>'$."printed in".locator' as printed_locator, record->>'$.url' as url, record->>'$.file' as file,
-    coalesce((record->>'$."whole page"')::boolean, false) as is_whole_page,
-    case when (record->'$.crop') is not null then (record->>'$.crop[*]')::double[] end as crop, (record->>'$.turn')::integer as turn,
-    record->>'$.quality' as quality, record->>'$.holder' as holder, record->>'$.maker' as maker,
-    record->>'$.date' as date, staging.earliest(record->>'$.date') as earliest,
-    staging.latest(record->>'$.date') as latest, record->>'$."date from"' as date_from,
-    record->>'$.rights.reason' as rights, record->>'$.rights.evidence' as rights_evidence,
-    record->>'$.rights."holder says"' as holder_says, record->>'$.rights.license' as license,
-    record->>'$.rights."license url"' as license_url, record->>'$.rights.credit' as credit,
-    try_cast(record->>'$.rights.checked' as date) as rights_checked,
-    record->>'$.place.where' as place, record->>'$.place.town' as town, record->>'$.place.sure' as sure,
-    (record->>'$.place.point[0]')::double as longitude, (record->>'$.place.point[1]')::double as latitude,
-    record->>'$.place.facing' as facing, record->>'$.place.from' as place_from,
-    (record->'$.cars') is not null as has_cars,
-    coalesce(record->>'$.tracks[*]', []) as tracks, coalesce(record->>'$.services[*]', []) as services,
-    coalesce(record->>'$.traces[*]', []) as traces, coalesce(record->>'$.companies[*]', []) as companies
-from raw.photos;
-
--- What photos/publish.py stored of a photograph. One with no `path` has no copy for the web, and is on no page.
-create view staging.photo_images as
-select
-    id as photo, (record->>'$.original[0]')::integer as original_width,
-    (record->>'$.original[1]')::integer as original_height, record->>'$.path' as path,
-    (record->>'$.widths[*]')::integer[] as widths, (record->>'$.pixels[0]')::integer as width,
-    (record->>'$.pixels[1]')::integer as height
-from raw.photo_images;
-
--- Each kind of car in view in a photograph. A photograph of an empty street has `has_cars` and no row here.
-create view staging.photo_cars as
-select
-    photo, c->>'$.type' as type, c->>'$.power' as power, c->>'$.company' as company, c->>'$.service' as service,
-    c->>'$.number' as number
-from (select record->>'$.id' as photo, unnest(record->'$.cars[*]') as c from raw.photos);
-
--- The tracks a stub stands for.
-create view staging.stub_tracks as
-select service, t->>'$.track' as track, t->>'$.between[0]' as between_start, t->>'$.between[1]' as between_end
-from (select record->>'$.id' as service, unnest(record->'$.stub.tracks[*]') as t from raw.services);
-
--- Each claim a record in data/rail/ rests on, wherever in the record it is named.
-create view staging.cites as
-select distinct kind, record->>'$.id' as record, unnest(record->>'$..claims[*]') as claim
-from (
-    select 'company' as kind, record from raw.companies
-    union all select 'service', record from raw.services
-    union all select 'town', record from raw.towns
-    union all select 'street', record from raw.streets
-    union all select 'track', record from raw.tracks
-    union all select 'trace', record from raw.traces
-);
-
--- main
-
-create view sources as from staging.sources;
-create view companies as from staging.companies;
--- `has_copy` is whether a page can show it, with the size of the picture its copies are cut from.
-create view photos as
-select p.*, i.path is not null as has_copy, i.width, i.height, i.original_width, i.original_height
-from staging.photos p left join staging.photo_images i on i.photo = p.id;
-create view photo_cars as from staging.photo_cars;
-create view street_names as from staging.street_names;
-create view towns as from staging.towns;
-create view company_dates as from staging.company_dates;
-create view passages as from staging.passages;
-create view tracks as from staging.tracks;
--- `sources` counts the works a trace's claims come from: one is a single source's word. A trace whose `status` is
--- `rejected` has no page: `rejected_by` is the rule it fails, `rejection` why, and `reopen` what would overturn it.
-create view traces as
-select t.*, (select count(distinct c.source) from staging.claims c where list_contains(t.claims, c.id)) as sources
-from staging.traces t;
-create view cites as from staging.cites;
-create view legs as from staging.service_legs;
 
 create view claims as
-select c.*, s.type as source_type, s.is_primary, c.id in (select claim from staging.cites) as cited
-from staging.claims c left join staging.sources s on s.id = c.source;
+select c.*, s.type as source_type, s."primary" as source_primary, c.id in (select claim from cites) as cited
+from records.claims c left join records.sources s on s.id = c.source;
 
-create view services as
-select
-    s.*,
-    (select list(distinct concat_ws(' ', n.number, n.name)) from staging.service_names n where n.service = s.id) as names,
-    (select list(distinct o.company) from staging.service_operators o where o.service = s.id) as operators
-from staging.services s;
+create view photos as
+select p.*, earliest(p.date) as earliest, latest(p.date) as latest, i.path is not null as has_copy, i.* exclude (id)
+from records.photos p left join records.photo_images i on i.id = p.id;
 
--- Each first and last day of a track's use, with the part it holds for, null where that is the whole track. `sources`
--- counts the works its claims come from, and `primary_sources` those made at the time.
-create view dates as
+create view traces as
+select t.*, (select count(distinct c.source) from records.claims c where list_contains(t.basis.claims, c.id)) as sources
+from records.traces t;
+
+-- Lists opened into rows: a row for each thing in the list, with its own fields, beside the id of its record
+
+create view track_uses as select id as track, unnest(use, max_depth := 2) from records.tracks;
+create view track_owners as select id as track, unnest(owners, max_depth := 2) from records.tracks;
+create view photo_cars as select id as photo, unnest(cars, max_depth := 2) from records.photos;
+create view company_dates as select id as company, unnest(page.dates, max_depth := 2) from records.companies;
+create view street_names as select id, street, town, unnest(formerly, max_depth := 2) from records.streets;
+
+create view legs as
+with routings as (
+    select id as service, unnest(routings) as r, generate_subscripts(routings, 1) as routing from records.services
+),
+runs as (
+    select service, routing, r, unnest(r.runs) as n, generate_subscripts(r.runs, 1) as run from routings
+),
+legs as (
+    select service, routing, run, r, unnest(n.legs) as l, generate_subscripts(n.legs, 1) as leg from runs
+)
+select service, routing, run, leg, unnest(l), r."when" from legs;
+
+create view passages as
+with fields as (
+    select 'service' as kind, id, 'history' as field, page.history as paragraphs from records.services
+    union all select 'service', id, 'caveat', [page.caveat] from records.services where page.caveat is not null
+    union all select 'town', id, 'history', page.history from records.towns
+    union all select 'company', id, 'history', page.history from records.companies
+    union all select 'company', id, 'uncertain', page.uncertain from records.companies
+    union all select 'trace', id, 'text', page.text from records.traces
+),
+paragraphs as (
+    select kind, id as record, field, unnest(paragraphs) as p, generate_subscripts(paragraphs, 1) as paragraph
+    from fields
+)
+select kind, record, field, paragraph, generate_subscripts(p, 1) as passage, unnest(p, max_depth := 2) from paragraphs;
+
+-- What one record says of another
+
+create view track_dates as
 with ends as (
-    select track, 'opened' as event, power, part, between_start, between_end, unnest(began) from staging.track_uses
+    select track, 'opened' as event, power, part, between, u."when"."from" as moment from track_uses u
     union all
-    select track, 'closed', power, part, between_start, between_end, unnest(ended) from staging.track_uses
+    select track, 'closed', power, part, between, u."when"."to" from track_uses u
+),
+sourced as materialized (
+    select c.id, c.source, s."primary" from records.claims c left join records.sources s on s.id = c.source
 )
 select
-    track, event, date, earliest, latest, power,
-    coalesce(part, between_start || ' to ' || between_end) as part, claims, reasoning,
-    (select count(distinct c.source) from claims c where list_contains(ends.claims, c.id)) as sources,
-    (select count(distinct c.source) from claims c where list_contains(ends.claims, c.id) and c.is_primary)
+    track, event, moment.date, earliest(moment.date) as earliest, latest(moment.date) as latest, power,
+    coalesce(part, between[1] || ' to ' || between[2]) as part, moment.basis,
+    (select count(distinct c.source) from sourced c where list_contains(moment.basis.claims, c.id)) as sources,
+    (select count(distinct c.source) from sourced c where list_contains(moment.basis.claims, c.id) and c."primary")
         as primary_sources
 from ends
-where date is not null;
+where moment.date is not null;
 
--- Each date with each claim it rests on.
 create view evidence as
 select
-    d.track, d.event, d.date, d.part, d.reasoning, c.id as claim, c.source, c.source_type, c.is_primary, c.medium,
-    c.issued, c.quote, c.statement, c.context, c.url
-from (select *, unnest(claims) as claim_id from dates) d left join claims c on c.id = d.claim_id;
+    d.track, d.event, d.date, d.part, d.basis.reasoning, c.id as claim, c.source, c.source_type, c.source_primary,
+    c.medium, c.issued, c.quote, c.statement, c.context, c.url
+from (select *, unnest(basis.claims) as claim_id from track_dates) d left join claims c on c.id = d.claim_id;
+
+-- What each view and column is
+
+-- Those of a kind of record and of its fields, from the schemas.
+.read data/record-comments.sql
+
+-- Those of what this file adds. A column that an opened list brings is a field of the thing in the list, which its
+-- schema describes, and has none here: data/check_views.py names those views in OPENED.
+comment on macro plain is 'A date without the `about`, `by` or `after` before it.';
+comment on macro first_day is 'The first day of a date, whatever word it starts with. Use `earliest`.';
+comment on macro final_day is 'The last day of a date, whatever word it starts with. Use `latest`.';
+comment on macro earliest is 'The first day a date can mean, and null where that has no limit, as for `by 1903`.';
+comment on macro latest is 'The last day a date can mean, and null where that has no limit, as for `after 1902`.';
+comment on macro surely_on is 'Whether a `when` is sure to hold a day, as surely_on(s.when, ''1915-06-01''): a span with the day within it, or one known `on` that very day. A date told as `about` counts as the day it is about.';
+comment on macro maybe_on is 'Whether a `when` may hold a day: true too where its first or last day is not known, or it is only `on` a day.';
+
+comment on column claims.source_type is 'The `type` of the claim''s source.';
+comment on column claims.source_primary is 'The `primary` of the claim''s source: whether it was made at the time.';
+comment on column claims.cited is 'Whether any record in data/rail/ rests on the claim.';
+comment on column photos.earliest is 'The first day its `date` can mean, and null where that has no limit.';
+comment on column photos.latest is 'The last day its `date` can mean, and null where that has no limit. Order photographs by coalesce(earliest, latest).';
+comment on column photos.has_copy is 'Whether a page can show it: photos/publish.py has stored a copy for the web.';
+comment on column photos.original is 'Of what photos/publish.py stored of it, as are `path`, `widths` and `pixels`: data/schemas/photo-images.schema.json describes each.';
+comment on column photos.path is 'See `original`.';
+comment on column photos.widths is 'See `original`.';
+comment on column photos.pixels is 'See `original`.';
+comment on column traces.sources is 'How many works the trace''s claims come from: one is a single source''s word.';
+
+comment on view cites is 'Each claim a record in data/rail/ rests on, wherever in the record it is named, `against` apart.';
+comment on column cites.kind is 'The kind of record: company, service, town, street, track or trace.';
+comment on column cites.record is 'The record''s id.';
+comment on column cites.claim is 'The claim''s id.';
+
+comment on view track_uses is 'Each `use` of a track.';
+comment on column track_uses.track is 'The track''s id.';
+comment on view track_owners is 'Each of a track''s `owners`.';
+comment on column track_owners.track is 'The track''s id.';
+comment on view photo_cars is 'Each kind of car in view in a photograph. A photograph of an empty street has `cars` and no row here.';
+comment on column photo_cars.photo is 'The photograph''s id.';
+comment on view company_dates is 'What happened to a company and when, as its page tells it: each of its `page.dates`.';
+comment on column company_dates.company is 'The company''s id.';
+comment on view street_names is 'A street''s historic names, a row for each name on each stretch: each of its `formerly`. `until` is when the name went.';
+comment on column street_names.id is 'The id of the street''s record.';
+comment on column street_names.street is 'The street''s name of today: the `street` of its record.';
+comment on column street_names.town is 'The `town` of the street''s record. `towns` is where the name was used.';
+comment on view legs is 'The tracks a service rode, a row for each leg, in order within a run.';
+comment on column legs.service is 'The service''s id.';
+comment on column legs.routing is 'Which of the service''s `routings`, counted from 1.';
+comment on column legs.run is 'Which of the routing''s `runs`, counted from 1.';
+comment on column legs.leg is 'Which of the run''s `legs`, counted from 1.';
+comment on column legs."when" is 'The `when` of the routing, which most routings lack.';
+comment on view passages is 'The copy of the pages, a row to a passage.';
+comment on column passages.kind is 'The kind of record whose page it is: service, town, company or trace.';
+comment on column passages.record is 'The record''s id.';
+comment on column passages.field is 'Where in the record''s `page` it is: history, caveat, uncertain or text.';
+comment on column passages.paragraph is 'Which paragraph of the field, counted from 1.';
+comment on column passages.passage is 'Which passage of the paragraph, counted from 1.';
+
+comment on view track_dates is 'Each first and last day of a track''s use. A service''s, a company''s and a street name''s days are not here.';
+comment on column track_dates.track is 'The track''s id.';
+comment on column track_dates.event is '`opened` for the `from` of a use and `closed` for its `to`.';
+comment on column track_dates.date is 'The day, as the record writes it.';
+comment on column track_dates.earliest is 'The first day `date` can mean, and null where that has no limit.';
+comment on column track_dates.latest is 'The last day `date` can mean, and null where that has no limit.';
+comment on column track_dates.power is 'The `power` of the use.';
+comment on column track_dates.part is 'The part of the track the day holds for, and null where that is the whole track.';
+comment on column track_dates.basis is 'What the day rests on: the `basis` of the date.';
+comment on column track_dates.sources is 'How many works the date''s claims come from.';
+comment on column track_dates.primary_sources is 'How many of those works were made at the time.';
+
+comment on view evidence is 'Each row of track_dates with each claim it rests on.';
+comment on column evidence.track is 'The `track` of the row of track_dates.';
+comment on column evidence.event is 'The `event` of the row of track_dates.';
+comment on column evidence.date is 'The `date` of the row of track_dates.';
+comment on column evidence.part is 'The `part` of the row of track_dates.';
+comment on column evidence.reasoning is 'The `basis.reasoning` of the row of track_dates.';
+comment on column evidence.claim is 'The claim''s id.';
+comment on column evidence.source is 'The `source` of the claim, as in `claims`.';
+comment on column evidence.source_type is 'The `source_type` of the claim, as in `claims`.';
+comment on column evidence.source_primary is 'The `source_primary` of the claim, as in `claims`.';
+comment on column evidence.medium is 'The `medium` of the claim, as in `claims`.';
+comment on column evidence.issued is 'The `issued` of the claim, as in `claims`.';
+comment on column evidence.quote is 'The `quote` of the claim, as in `claims`.';
+comment on column evidence.statement is 'The `statement` of the claim, as in `claims`.';
+comment on column evidence.context is 'The `context` of the claim, as in `claims`.';
+comment on column evidence.url is 'The `url` of the claim, as in `claims`.';

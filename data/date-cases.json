@@ -1,0 +1,357 @@
+{
+    "description": "How a date of the records is read, a case for each form. data/schemas/common.schema.json says what a date may be. `word` is how it is to be read and `plain` the date without it. `earliest` and `latest` are the first and last day it can mean, and null is no limit. `about` keeps the days of the date it is about: how far off it may be is not said here, and code that needs a width chooses its own, as site/src/lib/photos/photos.ts does. The macros of data/views.sql are held to every field of these by data/check_views.py, and `plain` and `readAs` of site/src/lib/rail/records.ts to `plain` and `word` by its test. Take the word off a date with those and nothing else, and test code that works out a first or last day against these. `spans` holds `surely_on` and `maybe_on` of data/views.sql, which say whether a `when` holds a day: each case gives the dates of a `when`, a day, and the two answers.",
+    "cases": [
+        {
+            "date": "1905",
+            "word": null,
+            "plain": "1905",
+            "earliest": "1905-01-01",
+            "latest": "1905-12-31"
+        },
+        {
+            "date": "1909-03",
+            "word": null,
+            "plain": "1909-03",
+            "earliest": "1909-03-01",
+            "latest": "1909-03-31"
+        },
+        {
+            "date": "1909-04",
+            "word": null,
+            "plain": "1909-04",
+            "earliest": "1909-04-01",
+            "latest": "1909-04-30"
+        },
+        {
+            "date": "1909-02",
+            "word": null,
+            "plain": "1909-02",
+            "earliest": "1909-02-01",
+            "latest": "1909-02-28"
+        },
+        {
+            "date": "1904-02",
+            "word": null,
+            "plain": "1904-02",
+            "earliest": "1904-02-01",
+            "latest": "1904-02-29"
+        },
+        {
+            "date": "1900-02",
+            "word": null,
+            "plain": "1900-02",
+            "earliest": "1900-02-01",
+            "latest": "1900-02-28"
+        },
+        {
+            "date": "1891-05-12",
+            "word": null,
+            "plain": "1891-05-12",
+            "earliest": "1891-05-12",
+            "latest": "1891-05-12"
+        },
+        {
+            "date": "by 1903",
+            "word": "by",
+            "plain": "1903",
+            "earliest": null,
+            "latest": "1903-12-31"
+        },
+        {
+            "date": "by 1909-03",
+            "word": "by",
+            "plain": "1909-03",
+            "earliest": null,
+            "latest": "1909-03-31"
+        },
+        {
+            "date": "by 1903-05-07",
+            "word": "by",
+            "plain": "1903-05-07",
+            "earliest": null,
+            "latest": "1903-05-07"
+        },
+        {
+            "date": "after 1906",
+            "word": "after",
+            "plain": "1906",
+            "earliest": "1906-01-01",
+            "latest": null
+        },
+        {
+            "date": "after 1902-12",
+            "word": "after",
+            "plain": "1902-12",
+            "earliest": "1902-12-01",
+            "latest": null
+        },
+        {
+            "date": "after 1902-12-27",
+            "word": "after",
+            "plain": "1902-12-27",
+            "earliest": "1902-12-27",
+            "latest": null
+        },
+        {
+            "date": "about 1862",
+            "word": "about",
+            "plain": "1862",
+            "earliest": "1862-01-01",
+            "latest": "1862-12-31"
+        },
+        {
+            "date": "about 1909-03",
+            "word": "about",
+            "plain": "1909-03",
+            "earliest": "1909-03-01",
+            "latest": "1909-03-31"
+        },
+        {
+            "date": "about 1891-05-12",
+            "word": "about",
+            "plain": "1891-05-12",
+            "earliest": "1891-05-12",
+            "latest": "1891-05-12"
+        }
+    ],
+    "spans": [
+        {
+            "when": {
+                "from": "1905",
+                "to": "1948-11-27"
+            },
+            "day": "1915-06-01",
+            "surely": true,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "1905",
+                "to": "1948-11-27"
+            },
+            "day": "1904-12-31",
+            "surely": false,
+            "maybe": false
+        },
+        {
+            "when": {
+                "from": "1905",
+                "to": "1948-11-27"
+            },
+            "day": "1948-11-28",
+            "surely": false,
+            "maybe": false
+        },
+        {
+            "when": {
+                "from": "1905",
+                "to": "1948-11-27"
+            },
+            "day": "1905-06-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "1905",
+                "to": "1948"
+            },
+            "day": "1948-06-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "by 1905",
+                "to": "1948-11-27"
+            },
+            "day": "1903-01-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "by 1905",
+                "to": "1948-11-27"
+            },
+            "day": "1905-12-31",
+            "surely": true,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "1905",
+                "to": "after 1937"
+            },
+            "day": "1940-01-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "1905",
+                "to": "after 1937"
+            },
+            "day": "1937-01-01",
+            "surely": true,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "1905"
+            },
+            "day": "1915-06-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "1905"
+            },
+            "day": "1904-12-31",
+            "surely": false,
+            "maybe": false
+        },
+        {
+            "when": {
+                "to": "1948-11-27"
+            },
+            "day": "1915-06-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "to": "1948-11-27"
+            },
+            "day": "1948-11-28",
+            "surely": false,
+            "maybe": false
+        },
+        {
+            "when": {
+                "from": "about 1915-05-20",
+                "to": "about 1915-06-10"
+            },
+            "day": "1915-06-01",
+            "surely": true,
+            "maybe": true
+        },
+        {
+            "when": {
+                "on": "1915-06-01"
+            },
+            "day": "1915-06-01",
+            "surely": true,
+            "maybe": true
+        },
+        {
+            "when": {
+                "on": "1915-06-01"
+            },
+            "day": "1990-01-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "on": "1915"
+            },
+            "day": "1915-06-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "on": "by 1915-06-01"
+            },
+            "day": "1915-06-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {},
+            "day": "1915-06-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "1905-03-07",
+                "to": "1948-11-27"
+            },
+            "day": "1905-03-07",
+            "surely": true,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "1905-03-07",
+                "to": "1948-11-27"
+            },
+            "day": "1948-11-27",
+            "surely": true,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "1905-03-07",
+                "to": "1948-11-27"
+            },
+            "day": "1905-03-06",
+            "surely": false,
+            "maybe": false
+        },
+        {
+            "when": {
+                "from": "after 1905",
+                "to": "by 1948"
+            },
+            "day": "1920-01-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "from": "after 1905",
+                "to": "by 1948"
+            },
+            "day": "1904-06-01",
+            "surely": false,
+            "maybe": false
+        },
+        {
+            "when": {
+                "from": "after 1905",
+                "to": "by 1948"
+            },
+            "day": "1949-06-01",
+            "surely": false,
+            "maybe": false
+        },
+        {
+            "when": {
+                "on": "1915"
+            },
+            "day": "1915-01-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "on": "1915-06"
+            },
+            "day": "1915-06-01",
+            "surely": false,
+            "maybe": true
+        },
+        {
+            "when": {
+                "on": "about 1915-06-01"
+            },
+            "day": "1915-06-01",
+            "surely": true,
+            "maybe": true
+        }
+    ]
+}

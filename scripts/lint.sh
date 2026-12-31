@@ -110,7 +110,7 @@ prettier_from_site() {
 }
 
 # The site's own files are the site's lint's, which formats them with the same config.
-DOCS=('*.md' '*.yml' 'data/rail/*.json' 'data/evidence/*.json' 'data/schemas/*.json' 'data/legs-accepted.json' ':!site')
+DOCS=('*.md' '*.yml' 'data/rail/*.json' 'data/evidence/*.json' 'data/schemas/*.json' 'data/legs-accepted.json' 'data/date-cases.json' ':!site')
 SHELL_SCRIPTS=('*.sh' .githooks/pre-push)
 # Ruff is always handed its files. Left to find them, it also formats the Python in a Markdown file's code blocks.
 PYTHON=('*.py')
@@ -171,7 +171,8 @@ check python3 data/test_check_legs.py
 echo -n "Data: each photograph says why it may be published... "
 check python3 data/check_photos.py
 
-# A view that reads a field no schema has gives an empty column and no error.
+# The views take the records' shape from data/records.sql, which is built from the schemas: a stale one, or a view
+# that no longer fits it, would answer a question wrongly and say nothing.
 echo -n "Data: the DuckDB views still read the records... "
 if require uv; then
     check uv run --locked --quiet python data/check_views.py

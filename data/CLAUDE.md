@@ -12,14 +12,14 @@ Some records have rules of their own, in `.claude/rules/`. They load when you op
 - `trace-records.md` — what is a trace and what is not
 - `photo-records.md` — which photographs get a record
 
-**For a question across the records,** as which dates rest on one source, use the views in `views.sql` with DuckDB, not a script. Its header has the common questions written out.
+**For a question across the records,** as which dates rest on one source, use the views in `views.sql` with DuckDB, not a script. Its header says how to write a field and has the common questions written out. A view's columns are the fields of the record's schema, by the same names.
 
 ## After a change
 
 - **A track or a service:** run `python3 maps/network/build.py` and commit the map file with it.
 - **A new town:** run `python3 maps/network/fetch.py` for its limits, then the map's build.
 - **A photograph's file or crop:** `photos/CLAUDE.md` says how its copies are made. `photos/publish.py` alone writes `photos/images.json`, and a photograph with no copy there is on no page.
-- **A schema:** a rule about one record's own fields goes in its schema, and one that needs another record in `site/check-data.ts`. A `$ref` to a shared part may have a description or a rule of that place beside it, and a rule there needs its `type` too. Change the `staging` views in `views.sql` with it. A new kind of record also needs a view in `raw`, and its folder in `FOLDERS` in both `check_views.py` and `site/check-data.ts`.
+- **A schema:** a rule about one record's own fields goes in its schema, and one that needs another record in `site/check-data.ts`. A `$ref` to a shared part may have a description or a rule of that place beside it, and a rule there needs its `type` too. Then run `python3 data/build_records.py` and commit `records.sql` and `record-comments.sql`, which it builds, with it: the views take each record's shape and each field's description from them, so they follow the schema by themselves, and one in `views.sql` that names a field that has gone fails the lint. A new kind of record also needs its folder in `RECORDS` in `build_records.py` and in `FOLDERS` in `site/check-data.ts`, and a view in `views.sql`. A view added there needs a comment, and its rows in `rows_of_files` in `check_views.py`.
 - **Anything:** `scripts/lint.sh` runs every check of the records. The head of each check's file says what it refuses.
 
 ## Facts and claims
@@ -27,6 +27,7 @@ Some records have rules of their own, in `.claude/rules/`. They load when you op
 - **A claim holds what a source says, and a record what we conclude.** Never change a claim to fit a fact. `docs/research/CLAUDE.md` says how to add one.
 - **A fact's `basis` names its claims,** and gives the reasoning wherever the fact says more or other than they do. A claim that disagrees goes in `against`, so a rival date stays tied to the fact it disputes.
 - **Be strict about what a source names.** Whether a fact is read, inferred or guessed is worked out from its `basis`. A street picked because a line on a small scan lies about there rests on an `unnamed` claim. A line taken further along a street than its source does is `inferred`. A fact with no claim is a guess, and its reasoning says so.
+- **Code that reads a date's `by`, `after` or `about`** is tested against `date-cases.json`.
 - **Leave out what is not known.** No empty value, no placeholder. An open question goes in `docs/research/open-questions.md`.
 - **A directory is one source for a publisher's whole run,** as `husted-directory`, with the edition in each claim. A journal is one source for each volume, as `electric-railway-journal-1909`.
 - **Most records were converted by a script, and are thin:** a claim with a quote and no statement, a date for a part of a track told only in words. Better them when you next read the source.

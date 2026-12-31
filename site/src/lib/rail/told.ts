@@ -6,7 +6,7 @@ import type { Claim } from '../../built/schemas/claim.d.ts';
 import type { NetworkMap, TrackHere } from '../../built/schemas/network-map.d.ts';
 import type { Paragraph } from '../../built/schemas/service.d.ts';
 import { spelledOut } from '../words.ts';
-import { calledOf, order, plain, spanOf, tracksOf } from './records.ts';
+import { calledOf, order, plain, readAs, spanOf, tracksOf } from './records.ts';
 import { leastSure, unsureOf } from './sure.ts';
 import type { Unsure } from './sure.ts';
 import type { Records, Service, Track } from './records.ts';
@@ -111,12 +111,6 @@ interface Happened {
 }
 
 const LIST = new Intl.ListFormat('en-US');
-
-/** How a record's date is to be read, where it starts with a word that says so. */
-function readOf(written: string): Read | undefined {
-    const word = written.includes(' ') ? written.slice(0, written.indexOf(' ')) : undefined;
-    return word === 'by' || word === 'after' || word === 'about' ? word : undefined;
-}
 
 /** Whether a `use` of the map file is this `use` of the record: the same power and the same days. */
 function isUse(here: NonNullable<TrackHere['use']>[number], use: Use): boolean {
@@ -276,7 +270,7 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         as?: Power,
         from?: Power,
     ): Dated => {
-        const read = readOf(written);
+        const read = readAs(written);
         return {
             part,
             date: plain(written),

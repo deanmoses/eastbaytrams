@@ -9,6 +9,7 @@
             "$ref": "common.schema.json#/$defs/claimId"
         },
         "source": {
+            "description": "The source it was read in, by id: a record in data/evidence/sources/.",
             "$ref": "common.schema.json#/$defs/id"
         },
         "url": {
