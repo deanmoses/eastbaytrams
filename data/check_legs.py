@@ -19,6 +19,7 @@ files have it, block by block, and finds how far along it each cross street meet
 - two of a track's `use` entries that give one stretch of it two last days;
 - a part of a track that no service's leg and no stub covers;
 - a leg that begins far from where the leg before it ends, though the two name the same corner;
+- a routing whose runs stand apart, where a piece has no `goes on` and the routing no `incomplete`;
 - a historic name of a street, in `rail/streets/`, in a town the street does not run in, or `between` two
   names that do not both meet the street, or that are one spot on it.
 
@@ -459,6 +460,51 @@ class Check:
                 ):
                     self.say(f"{whose} lies between two names that are one spot on {where}")
 
+    def touches(self, one, other):
+        """Whether an end of a leg of one run lies on a leg of the other: where a branch leaves, or two runs meet."""
+        for _, ends in one:
+            for _, _, point, _ in ends:
+                for name, found in other:
+                    track = self.tracks[name]
+                    off, piece, far, _ = self.streets.lay(track["street"], track.get("town")).nearest(point)
+                    low, high = sorted((found[0][1], found[1][1]))
+                    if off <= SLACK and piece == found[0][0] and low - SLACK <= far <= high + SLACK:
+                        return True
+        return False
+
+    def apart(self, service, routing, drawn):
+        """Refuses a routing whose runs stand apart, unless each piece has a `goes on` or the routing is `incomplete`.
+
+        A routing has several runs where the service branched, and a branch leaves the line it branches from.
+        Runs that stand apart are one path with its middle left out: the map draws a line in pieces, and the
+        page counts only the streets drawn. It cannot tell whether a piece's `goes on` is at the gap. A routing
+        with a leg that could not be placed is left to that fault.
+        """
+        if (
+            "incomplete" in routing
+            or len(drawn) < 2
+            or any(len(a) != len(b["legs"]) for a, b in zip(drawn, routing["runs"]))
+        ):
+            return
+        group = list(range(len(drawn)))
+
+        def find(at):
+            while group[at] != at:
+                at = group[at]
+            return at
+
+        for one, other in combinations(range(len(drawn)), 2):
+            if self.touches(drawn[one], drawn[other]) or self.touches(drawn[other], drawn[one]):
+                group[find(one)] = find(other)
+        pieces = defaultdict(list)
+        for at, run in enumerate(routing["runs"]):
+            pieces[find(at)].append(run)
+        if len(pieces) > 1 and any(not any("goes on" in run for run in runs) for runs in pieces.values()):
+            self.say(
+                f"service {service['id']}: the {len(drawn)} runs of a routing make {len(pieces)} pieces that do "
+                "not meet. A piece has no `goes on` at the end it was left from, and the routing no `incomplete`"
+            )
+
     def run(self):
         self.names()
         for track in self.tracks.values():
@@ -490,8 +536,10 @@ class Check:
                         )
         for service in self.services:
             for routing in service.get("routings", []):
+                drawn = []
                 for run in routing["runs"]:
                     before = None
+                    drawn.append([])
                     for leg in run["legs"]:
                         whose = f"service {service['id']}: its leg on {leg['track']}"
                         found = (
@@ -509,6 +557,8 @@ class Check:
                         before = (leg["track"], found[1]) if found else None
                         if found:
                             ridden[leg["track"]].append(sorted((found[0][1], found[1][1])))
+                            drawn[-1].append((leg["track"], found))
+                self.apart(service, routing, drawn)
             for entry in service.get("stub", {}).get("tracks", []):
                 if entry["track"] not in self.placed:
                     continue

@@ -125,6 +125,31 @@ class LegsTest(unittest.TestCase):
         legs = service(("main", ("0th St", "2th St")), ("side", ("2th St", "3th St")))
         self.assertOne(self.wrong(tracks, [legs]), "begins 88 m from where the leg before it")
 
+    def test_runs_that_stand_apart(self):
+        main = track("main", "Main St", "0th St", "5th St")
+        fourth = track("fourth", "4th St", "Main St", "Far St")
+
+        def runs(*each, **more):
+            legs = [{"legs": [{"track": t, "between": list(b)} for t, b in run]} for run in each]
+            return {"id": "service", "routings": [{"runs": legs} | more]}
+
+        south, north_ = [("main", ("0th St", "1st St"))], [("main", ("3th St", "5th St"))]
+        self.assertOne(self.wrong([main], [runs(south, north_)]), "make 2 pieces that do not meet")
+        # A routing that says part of its path is missing may stand apart.
+        self.assertEqual(self.wrong([main], [runs(south, north_, incomplete={"basis": {"reasoning": "-"}})]), [])
+        # So may one whose every piece says it goes on.
+        on = {"goes on": [{"at": "1st St", "where": "-"}]}
+        found = runs(south, north_)
+        found["routings"][0]["runs"][0] |= on
+        self.assertOne(self.wrong([main], [found]), "make 2 pieces that do not meet")
+        found["routings"][0]["runs"][1] |= on
+        self.assertEqual(self.wrong([main], [found]), [])
+        # A branch leaves the middle of a leg, and two runs may meet end to end.
+        whole, branch = [("main", ("0th St", "5th St"))], [("fourth", ("Main St", "Far St"))]
+        self.assertEqual(self.wrong([main, fourth], [runs(whole, branch)]), [])
+        self.assertEqual(self.wrong([main], [runs(south, [("main", ("1st St", "5th St"))])]), [])
+        self.assertOne(self.wrong([main, fourth], [runs(south, branch)]), "make 2 pieces that do not meet")
+
     def test_a_gap_in_a_street_is_bridged(self):
         far = track("far", "Far St", "0th St", "4th St")
         self.assertEqual(self.wrong([far]), [])
