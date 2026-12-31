@@ -131,6 +131,7 @@ function mapOf(kit: Kit, { frame, lit, marks }: CardMap, width: number, height: 
     return [
         `<rect width="${String(width)}" height="${String(height)}" fill="${colors.paper}"/>`,
         `<path d="${waterPath(kit.water, view)}" fill-rule="evenodd" fill="${colors.teal}" stroke="${colors.teal}" stroke-width="1.5"/>`,
+        `<path d="${ground.built}" fill="${colors.khaki}" fill-opacity="0.28"/>`,
         `<path d="${ground.areas}" fill="${colors.meadow}" fill-opacity="0.35"/>`,
         ...streets,
         `<g fill="none" stroke-linejoin="round" stroke-linecap="round">`,

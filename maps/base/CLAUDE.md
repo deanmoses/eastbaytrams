@@ -28,6 +28,7 @@ The aim is that someone who zooms to their neighborhood knows it, not a full map
 - **A park or a reservoir of the hills is at 24,** so that the map of the whole network, which has the towns' names, is not crowded by theirs: they come one step in. Its green and its water show at any scale.
 - **`named` is a closer level for an area's name alone,** where its outline should show farther out than its name: Treasure Island, the airport and the university have their shape on the map of the whole network and their name one step in.
 - **`name` is what the campaign calls it,** not the source's name, which goes in `census` or `padus`. Leave out accents: Northbrae has none.
+- **`as` is `built` for an area that is no park:** a campus, the airport, Treasure Island. A map fills it in pale khaki, not green, and green lies over it where its land is park or wild. A cemetery is green.
 - **Try the Census first,** with `census`. Where it lacks a park or draws it badly, use the Geological Survey's inventory, with `padus`.
 - **Say which piece is meant,** since one name can be several parks, or one park in several pieces. `near` is a point inside the piece. For a city's park, `by` is its manager as the Survey writes it, and takes that manager's largest piece.
 - **Where the name reads badly,** `label` moves an area's, `place` puts a point's below it, and `lines` breaks it in two.

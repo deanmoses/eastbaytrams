@@ -279,7 +279,8 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
     <g clip-path="url(#{id}-frame)">
         <rect class="paper" width={view.width} height={view.height} />
         <!-- The areas lie under the water: a shoreline park's outline takes in the water it looks on. -->
-        {#if ground}<path class="area" d={ground.areas} />{/if}
+        <!-- Built ground lies under the green, which is not see-through: a campus's land in the hills is green. -->
+        {#if ground}<path class="built" d={ground.built} /><path class="area" d={ground.areas} />{/if}
         <!-- The thin edge in the same color closes the hairline seams between neighboring bodies of water. -->
         <path class="water" fill-rule="evenodd" d={sea} />
         <!-- A pier lies over the water it stood in, and over the land that has since been filled round it. -->
@@ -602,8 +603,11 @@ stylesheet loads. Colors are the campaign's, by their CSS variables.
 
     /* Today's East Bay, in the colors of the checking page, /dev/base-map: brick is left for the tram lines. */
     .area {
-        fill: var(--map-park);
-        fill-opacity: 0.35;
+        fill: color-mix(in srgb, var(--map-park) 35%, var(--map-paper));
+    }
+
+    .built {
+        fill: color-mix(in srgb, var(--map-freeway) 28%, var(--map-paper));
     }
 
     .street,

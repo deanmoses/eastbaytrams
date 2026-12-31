@@ -264,10 +264,11 @@ export interface Street {
  * `label` where an area's name goes when its middle reads badly, and `place` says a point's name goes below it. A line drawn
  * An area with `named` has its name from that level in only, and its outline from `within`: an island or an airport that a
  * map of the whole network should show, and not name among the towns.
- * `as` a `park` is a strip of green, where another is a bridge. A `water` is a name alone, set on water the map draws from its own files.
+ * `as` a `park` is a strip of green, where another is a bridge. An area `as` `built` is a campus or an airport, which a map
+ * fills in pale khaki under the green. A `water` is a name alone, set on water the map draws from its own files.
  */
 export type Place = { name: string; within: number; source: string; note?: string; lines?: string[] } & (
-    | { kind: 'area'; ring: Point[]; label?: Point; named?: number }
+    | { kind: 'area'; ring: Point[]; label?: Point; named?: number; as?: 'built' }
     | { kind: 'line'; points: Point[]; as?: 'park' }
     | { kind: 'point'; at: Point; place?: 'below' }
     | { kind: 'water'; at: Point }
@@ -284,6 +285,8 @@ export interface Green {
     kind: 'green';
     ring: Point[];
     holes?: Point[][];
+    /** The outline of built ground, where an area is drawn without its name. */
+    as?: 'built';
     source: string;
 }
 

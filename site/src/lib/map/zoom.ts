@@ -155,7 +155,12 @@ export function groundIn(
             // An area outside the level of its name is its outline alone.
             .map((place) =>
                 place.kind === 'area' && place.named !== undefined && scale >= place.named
-                    ? { kind: 'green' as const, ring: place.ring, source: place.source }
+                    ? {
+                          kind: 'green' as const,
+                          ring: place.ring,
+                          source: place.source,
+                          ...(place.as ? { as: place.as } : {}),
+                      }
                     : place,
             ),
     };

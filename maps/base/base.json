@@ -176,7 +176,8 @@
       "near": [-122.259, 37.872],
       "label": [-122.2538, 37.8722],
       "within": 100,
-      "named": 24
+      "named": 24,
+      "as": "built"
     },
     {
       "name": "Tilden Park",
@@ -216,7 +217,7 @@
       "near": [-122.16, 37.81],
       "within": 24
     },
-    { "name": "Mills College", "kind": "area", "census": "Mills Colg", "near": [-122.183, 37.78], "within": 32 },
+    { "name": "Mills College", "kind": "area", "census": "Mills Colg", "near": [-122.183, 37.78], "within": 32, "as": "built" },
     { "name": "Knowland Park", "kind": "area", "census": "Knowland Park", "near": [-122.14, 37.75], "within": 24 },
     {
       "name": "Oakland Airport",
@@ -224,7 +225,8 @@
       "census": "Metropolitan Oakland International",
       "near": [-122.22, 37.72],
       "within": 100,
-      "named": 24
+      "named": 24,
+      "as": "built"
     },
     {
       "name": "Treasure Island",
@@ -232,7 +234,8 @@
       "census": "Treasure Is",
       "near": [-122.37, 37.824],
       "within": 100,
-      "named": 24
+      "named": 24,
+      "as": "built"
     },
     {
       "name": "Yerba Buena Island",
@@ -358,7 +361,7 @@
       "near": [-122.2299, 37.8461],
       "within": 12
     },
-    { "name": "Laney College", "kind": "area", "census": "Laney Colg", "near": [-122.2612, 37.794], "within": 8 },
+    { "name": "Laney College", "kind": "area", "census": "Laney Colg", "near": [-122.2612, 37.794], "within": 8, "as": "built" },
     { "name": "Mosswood Park", "kind": "area", "census": "Mosswood Park", "near": [-122.2613, 37.824], "within": 6 },
     { "name": "San Pablo Park", "kind": "area", "census": "San Pablo Park", "near": [-122.284, 37.8555], "within": 6 },
     { "name": "DeFremery Park", "kind": "area", "census": "De Fremery Park", "near": [-122.287, 37.8122], "within": 6 },

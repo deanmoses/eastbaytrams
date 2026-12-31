@@ -20,8 +20,8 @@ under the historic lines. A development page: the build leaves it out.
         Today's East Bay as <code>maps/base/</code> builds it, for checking that data after a change to it:
         {data.counts.map((count) => `${count.lines} ${count.kind} lines`).join(', ')}
         and {data.landmarks} landmarks. Khaki is a freeway, dark a major street and pale a minor one. Green is a landmark:
-        an area, a line or a point, or one of the {data.green} pieces of open land, which have no name. Teal is today's water,
-        from <code>maps/network/</code>.
+        an area, a line or a point, or one of the {data.green} pieces of open land, which have no name. Pale khaki is built
+        ground, such as a campus. Teal is today's water, from <code>maps/network/</code>.
     </p>
 
     {#each data.drawings as drawing (drawing.title)}
@@ -36,6 +36,7 @@ under the historic lines. A development page: the build leaves it out.
         >
             <rect class="paper" width={drawing.width} height={drawing.height} />
             <!-- The areas lie under the water: a shoreline park's outline takes in the water it looks on. -->
+            <path class="built" d={drawing.built} />
             <path class="area" d={drawing.areas} />
             <!-- The Census cuts the bay along the county lines. An edge of the water's own color hides the seams. -->
             <path class="water" fill-rule="evenodd" d={drawing.water} />
@@ -84,8 +85,11 @@ under the historic lines. A development page: the build leaves it out.
     }
 
     .area {
-        fill: var(--color-landscape-meadow-green);
-        fill-opacity: 0.35;
+        fill: color-mix(in srgb, var(--color-landscape-meadow-green) 35%, var(--paper));
+    }
+
+    .built {
+        fill: color-mix(in srgb, var(--khaki) 28%, var(--paper));
     }
 
     /* Brick is left for the tram lines, so the streets are the ink thinned out and the freeways khaki. */

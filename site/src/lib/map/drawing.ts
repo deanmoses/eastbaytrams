@@ -432,6 +432,7 @@ export function baseDrawing(
 ): {
     streets: { class: Street['class']; d: string }[];
     areas: string;
+    built: string;
     spans: string;
     greens: string;
     dots: Pixel[];
@@ -484,7 +485,16 @@ export function baseDrawing(
         })),
         areas: base.landmarks
             .flatMap((landmark) =>
-                landmark.kind === 'area' || landmark.kind === 'green' ? [areaPath(landmark, view.xy)] : [],
+                (landmark.kind === 'area' || landmark.kind === 'green') && landmark.as !== 'built'
+                    ? [areaPath(landmark, view.xy)]
+                    : [],
+            )
+            .join(''),
+        built: base.landmarks
+            .flatMap((landmark) =>
+                (landmark.kind === 'area' || landmark.kind === 'green') && landmark.as === 'built'
+                    ? [areaPath(landmark, view.xy)]
+                    : [],
             )
             .join(''),
         spans: base.landmarks

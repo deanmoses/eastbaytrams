@@ -100,6 +100,7 @@ function drawing(title: string, frame: Frame, names: boolean) {
             .join('');
 
     let areas = '';
+    let built = '';
     const spans: string[] = [];
     const dots: Pixel[] = [];
     const letters: Letters[] = names ? streetNames(shown, view) : [];
@@ -107,7 +108,8 @@ function drawing(title: string, frame: Frame, names: boolean) {
         switch (place.kind) {
             case 'area': {
                 if (!touches(place.ring, frame)) break;
-                areas += `${path(place.ring, view)}Z`;
+                if (place.as === 'built') built += `${path(place.ring, view)}Z`;
+                else areas += `${path(place.ring, view)}Z`;
                 const lines = place.lines ?? [place.name];
                 const down = HALF_CAPITAL - (LEAD / 2) * (lines.length - 1);
                 letters.push(...named(place.label ?? centre(place.ring), lines, down, 'middle', view));
@@ -154,6 +156,7 @@ function drawing(title: string, frame: Frame, names: boolean) {
         height: view.height,
         water: waterPath(water, view),
         areas,
+        built,
         minor: of('minor'),
         freeway: of('freeway'),
         major: of('major'),

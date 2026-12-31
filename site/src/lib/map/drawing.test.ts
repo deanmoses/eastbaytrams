@@ -251,6 +251,10 @@ test('open land that lies all round a frame is kept, and drawn with the holes in
     const cut = baseIn({ streets: [], landmarks: [hills] }, frame);
     assert.equal(cut.landmarks.length, 1);
     assert.equal(baseDrawing(cut, projection(frame, 800)).areas.split('Z').length - 1, 2);
+    // Built ground is drawn apart from the green, so that a map can fill it in another color.
+    const campus = baseDrawing({ streets: [], landmarks: [{ ...hills, as: 'built' }] }, projection(frame, 800));
+    assert.equal(campus.areas, '');
+    assert.equal(campus.built.split('Z').length - 1, 2);
     assert.equal(baseIn({ streets: [], landmarks: [hills] }, [-121.9, 37.6, -121.8, 37.7]).landmarks.length, 0);
 });
 
