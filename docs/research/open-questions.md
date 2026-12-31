@@ -419,7 +419,6 @@ Many questions below end at the same few sources, none of which a session can re
         - East 16th St line from 55th Ave to Fleming Ave, `key-55th-ave`: done by 11 Dec 1926, day not found
         - When line 7 or its forerunner first ran west to the SP 16th St station, `key-7` and `ot-16th-st`
     - **Closings not dated or not confirmed:**
-        - When the Grand Ave track from Perry St to the Piedmont boundary closed, `ot-grand-ave`
         - West Oakland, `ot-14th-st`, `key-wood-st` and `key-14`: when the W 14th St line and the Wood St and Peralta St track closed; what became of the west part of line 14 on 26 Sept 1943
         - Oakland Ave & Linda Ave link, `ot-linda-ave`: what the 1 May 1935 change did to it is unclear
         - Broadway Terrace, `ot-broadway-ter`: the Commission decisions of 1927-28 are listed in the index but not printed; the final day (29 Jan 1928) is from chicagorailfan only
@@ -615,6 +614,13 @@ Many questions below end at the same few sources, none of which a session can re
 
 - **Bore on:** `key-14`, the tracks `ot-25th-ave` and `ot-26th-ave`.
 - **Settled on 29 December 2026:** by the block of East 24th Street between them, now the track `ot-e-24th-st`. Hanson's history of March 1959 has the line of 1896 go "E. 21st, 25th Avenue, E. 24th, 26th Avenue, E. 27th". The 1932 list does not name the street, so that the route still crossed there in 1932 is inferred. The 1911 map draws a step in the line about there.
+
+### Did the outer end of the Grand Avenue track close before June 1948?
+
+- **Bore on:** `ot-grand-ave`.
+- **Settled on 31 December 2026:** no. The whole track closed in June 1948, as the record has it. Decision 41652 of 25 May 1948, read as a scan, has route 12 run "from Oakland Avenue and Fairview Avenue in the City of Piedmont along Fairview Avenue, Grand Avenue, Webster Street", and lists among the tracks to be abandoned those "From MacArthur Boulevard and Grand Avenue, via Grand Avenue and Fairview Avenue to Oakland Avenue". MacArthur Boulevard there was Perry Street until 1942. Fairview Avenue meets Grand Avenue about 100 m beyond Wildwood Avenue, where the track is drawn to end, and not short of it, so these cars ran over all of the outer part. The row "Grand Avenue to the Piedmont boundary" in `line-dates.md`, which has the closing as not found, took it the other way. History of Piedmont, quoting Sappers, agrees: Grand Avenue was "extended to Fairview" on 15 February 1915, and has no earlier closing.
+- **Looked:** the saved texts, with `scripts/search_sources.py`, for Grand Avenue with Fairview, with Wildwood, and with abandoned or discontinued: nothing has the outer part closing earlier.
+- **Still not known:** the day in June 1948, which the record's own reasoning covers.
 
 ### Facts on the Southern Pacific train lines' pages that rest on Wikipedia alone
 
