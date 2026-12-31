@@ -37,7 +37,8 @@
                         "claims": ["oakland-tribune/1904-06-01-opened"]
                     }
                 }
-            }
+            },
+            "services": ["key-piedmont"]
         },
         {
             "between": ["Adeline St", "Piedmont Ave"],
@@ -49,7 +50,8 @@
                         "reasoning": "19 April 1958 by some sources. No source of the time was seen."
                     }
                 }
-            }
+            },
+            "services": ["key-piedmont"]
         }
     ]
 }

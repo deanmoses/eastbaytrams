@@ -33,7 +33,8 @@
                         "reasoning": "That these were horse cars on Telegraph Avenue as far as 36th Street is from the same article, not from the sentence quoted. As far as 36th Street is taken to be from the Oakland end, at Broadway."
                     }
                 }
-            }
+            },
+            "services": ["key-5"]
         },
         {
             "power": "electric",
@@ -41,9 +42,15 @@
                 "from": {
                     "date": "1893-01-01",
                     "basis": {
-                        "claims": ["hanson-1959-03/first-revenue-car"]
+                        "claims": ["hanson-1959-03/first-revenue-car"],
+                        "reasoning": "Of the Telegraph Avenue cars. Route 4's came by Grove Street and 47th Street when they began in 1891, as docs/research/line-dates-evidence.md has. When they moved to Telegraph Avenue was not found."
                     }
-                },
+                }
+            },
+            "services": ["key-5"]
+        },
+        {
+            "when": {
                 "to": {
                     "date": "1948-11-27",
                     "basis": {
@@ -51,7 +58,8 @@
                         "reasoning": "Buses began on Sunday, November 28, so the last cars ran the evening before."
                     }
                 }
-            }
+            },
+            "services": ["key-4", "key-5"]
         }
     ],
     "beside": ["key-telegraph-ave", "sp-telegraph-ave"]

@@ -138,7 +138,7 @@ section with no data is left off.
                         <tr>
                             <th scope="row"><DateInWords date={event.date} words={event.when} /></th>
                             <td>
-                                {event.did}{event.earlier ? `, before this ${thing}` : ''}
+                                {event.did}
                             </td>
                             <td>
                                 {event.part.charAt(0).toUpperCase() + event.part.slice(1)}<NoteMarks

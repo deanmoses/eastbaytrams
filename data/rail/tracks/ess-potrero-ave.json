@@ -25,12 +25,17 @@
     ],
     "use": [
         {
+            "between": ["Carlson Blvd", "49th St"],
             "power": "electric",
             "when": {
                 "from": {
                     "date": "1909-04-10",
                     "basis": {
-                        "claims": ["el-cerrito-chronology/1909-04-10-opened"]
+                        "claims": [
+                            "el-cerrito-chronology/1909-04-10-opened",
+                            "el-cerrito-chronology/1909-04-10-pullman-line-by-23rd-street-and-railroad-avenue"
+                        ],
+                        "reasoning": "The Pullman line ran on Potrero Avenue from Railroad Avenue, now Carlson Boulevard, to San Pablo Avenue. East of 49th Street the rails were there since 1906."
                     }
                 }
             }

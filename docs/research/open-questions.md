@@ -315,6 +315,13 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the address files in `maps/addresses/data/`, on 28 December 2026. No map of the time was read for any of them.
 - **Would settle it:** the 1916 map at each corner, which names every cross street.
 
+### Where did the track on Arlington Avenue end in the 1940s?
+
+- **Bears on:** `key-arlington-euclid`, `key-6`, `ot-arlington-ave`.
+- **Known:** the map of April 1916 marks the end of track near Amherst Avenue. The Western Railroader of early 1943 says only "the Arlington terminus". The map at <https://sfstreetcars.co/>, made in 2018, draws its line 7 on to latitude 37.9132, about a kilometer farther north, and names no source for that line. It also has the line from 1907, before there was track on Arlington Avenue, so it is weak ground.
+- **Looked:** on 31 December 2026, the kept texts with `scripts/search_sources.py` for "Arlington terminus", "Arlington Euclid" and "Amherst avenue", 1938 to 1960: nothing that places the end.
+- **Would settle it:** Sappers; a map or timetable of the 1920s to 1940s that shows the end.
+
 ## When
 
 ### The last day of each route closed in the 1930s
@@ -365,13 +372,6 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** they were closed on 27 May 1931, by chicagorailfan, with the Commission's leave reported in the Electric Railway Journal. A table on Wikipedia has the line numbered 32 in 1929. No opening was found, so its place in the layer of about 1916 is an assumption.
 - **Looked,** on 27 December 2026: chicagorailfan's page, whose row is "57 40th Street 57 32 - OCSR 1892 5/27/31": one year, 1892, under the Oakland Consolidated Street Railway, with nothing to say whether it is horse or electric cars. The Railroad Commission's printed volumes stop in 1928.
 - **Would settle it:** Sappers; the Commission's decision of 1931.
-
-### Which routes' cars ran on Grove Street north of University Avenue in June 1948?
-
-- **Bears on:** `ot-martin-luther-king-jr-way`, `ot-the-alameda`, `ot-arlington-ave`, `ot-marin-ave`.
-- **Known:** these tracks are closed on 20 June 1948, the day announced for buses on routes 7, 10, 11 and 12. The announcement names no streets. `line-dates.md` has the Arlington Avenue line, route 6 of the 1932 list, part of a new route 7 by early 1942, from the Western Railroader's news, which the claim `western-railroader-news/1942-route-7-over-the-former-6-line-to-the-arlington-terminus` holds.
-- **Looked:** on 29 December 2026, `line-dates.md` and `line-dates-evidence.md` only. The issue was not opened.
-- **Would settle it:** the Western Railroader's news of early 1942, read and made a claim.
 
 ### Days and years the sources disagree on
 
@@ -658,3 +658,8 @@ Many questions below end at the same few sources, none of which a session can re
     - **First days Wikipedia gives and the pages do not follow:** 3 January 1912 for the Ellsworth Street and California Street lines, citing the Berkeley Gazette of 4 January 1912, and 29 June 1911 for Webster Street, citing the Oakland Tribune of that day. Neither paper was read.
 - **Looked:** the saved texts, with `scripts/search_sources.py`. The East Bay Hills Project's pages on the Ellsworth Street line, on Lowell Street, and on the Ninth Street line. The Oakland Tribune on the Internet Archive for 12 May 1906, 1 June, 19, 23 and 31 December 1911, 4 January and 27 July 1912. The clippings Wikipedia links to are at newspapers.com, which refuses a script, as the California Digital Newspaper Collection does.
 - **Would settle it:** Ford's book, the Berkeley Gazette of 4 January 1912 and the Oakland Post Enquirer of 25 March 1933.
+
+### Which routes' cars ran on Grove Street north of University Avenue in June 1948?
+
+- **Bore on:** `ot-martin-luther-king-jr-way`, `ot-the-alameda`, `ot-arlington-ave`, `ot-marin-ave`.
+- **Settled on 31 December 2026:** route 7's, `key-arlington-euclid`. The Western Railroader of January and February 1943 has the new route run from University and Grove over the former 6 line to the Arlington terminus. The archive's address for the issue says 1942, and the issue's own heading says 1943.

@@ -10,10 +10,10 @@
             }
         },
         "to": {
-            "date": "1948-06-20",
+            "date": "1946-09-30",
             "basis": {
-                "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
-                "reasoning": "The last part of the route to close: Grove Street north of University Avenue, The Alameda and Arlington Avenue, as route 7. Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."
+                "claims": ["western-railroader-news/1946-10-lines-6-and-k"],
+                "reasoning": "The last part of the route to close: College Avenue. The part north of University Avenue had passed to a new route 7, `key-arlington-euclid`, by early 1943, and its trams ran until June 1948."
             }
         }
     },

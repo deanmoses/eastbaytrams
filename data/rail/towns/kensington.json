@@ -23,9 +23,9 @@
             "basis": {
                 "claims": [
                     "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
-                    "western-railroader-news/1942-route-7-over-the-former-6-line-to-the-arlington-terminus"
+                    "western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus"
                 ],
-                "reasoning": "The announcement of 1948 names route 7 and no street. The news of early 1942 has the new route 7 run over the former 6 line to the Arlington terminus. June 20 is the day announced for the buses, and other sources give 1, 26 and 27 June.",
+                "reasoning": "The announcement of 1948 names route 7 and no street. The news of early 1943 has the new route 7 run over the former 6 line to the Arlington terminus. June 20 is the day announced for the buses, and other sources give 1, 26 and 27 June.",
                 "inferred": true
             }
         },

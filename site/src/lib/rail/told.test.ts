@@ -162,28 +162,10 @@ test('a run tells its streets and its real ends, and a service that goes on is d
 test('a service has the openings and closings of its rails, where it rode them', () => {
     // No horse car ran where the route rode Main Street, so that opening is not the route's. What ran before the
     // electric cars is asked of the whole track, which they opened as one. The rails closed after the route's own
-    // last day, which is no closing of the hill. A day of the rails before the route's own first day is marked as
-    // the street's. The siding is told only in words, so it is on the page of a service that rode the whole track
-    // and not on the route's, which rode part.
+    // last day, which is no closing of the hill. The rails opened before the route's own first day, for other cars,
+    // so those openings are not the route's. The siding is told only in words, so it is on the page of a service that
+    // rode the whole track and not on the route's, which rode part.
     assert.deepEqual(hill?.opened, [
-        {
-            part: 'Main Street',
-            date: '1893-05',
-            when: 'about',
-            as: 'electric',
-            from: 'horse',
-            earlier: true,
-            claims: ['a-paper/1893'],
-            against: [],
-        },
-        {
-            part: 'Hill Road',
-            date: '1905',
-            as: 'electric',
-            earlier: true,
-            claims: ['a-paper/1905'],
-            against: [],
-        },
         {
             part: 'the whole route',
             date: '1906',

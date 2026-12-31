@@ -36,6 +36,6 @@
         }
     ],
     "tracks": ["ot-university-ave", "ot-oxford-st"],
-    "services": ["key-3", "key-4", "key-5", "key-6"],
+    "services": ["key-3", "key-4", "key-5", "key-6", "key-arlington-euclid"],
     "companies": ["key-system"]
 }

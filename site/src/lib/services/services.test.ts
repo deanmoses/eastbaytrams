@@ -180,9 +180,21 @@ test('what ran is told only for a service that ever ran anything but electric ca
         page('27').events.map((event) => event.did),
         ['Opened as a horse line', 'Became a cable line', 'Became an electric line', 'Closed'],
     );
-    // Route 6 rode University Avenue, which had horse cars first, so its page tells what ran. Route 24 never did.
-    assert.ok(page('6').events.some((event) => event.did === 'Opened as a horse line'));
+    // The horse cars on University Avenue were gone before Route 6 began, so its page says nothing of them.
+    assert.ok(page('6').events.every((event) => event.did === 'Opened' || event.did === 'Closed'));
     assert.ok(page('24').events.every((event) => event.did === 'Opened' || event.did === 'Closed'));
+    // Route 4 came to Telegraph Avenue later than its electric cars did, so the change there is Route 5's alone.
+    assert.ok(page('4').events.every((event) => !event.change));
+    // A change follows an opening that says what ran before.
+    for (const candidate of pages) {
+        const first = candidate.events.findIndex((event) => event.change);
+        const before = candidate.events.slice(0, Math.max(first, 0));
+        if (first !== -1)
+            assert.ok(
+                before.some((event) => event.did.startsWith('Opened as a ')),
+                candidate.id,
+            );
+    }
     // The change is read from the data's own mark, not from the two entries naming their part alike: Telegraph
     // Avenue had horse cars on part of it and electric cars on all of it.
     assert.ok(
@@ -196,11 +208,25 @@ test('the head of a page tells the first opening and the last closing', () => {
         { label: 'Closed', when: 'February 1, 1938', date: '1938-02-01' },
     ]);
     assert.deepEqual(
-        page('6').span.map((fact) => fact.label),
+        page('5').span.map((fact) => fact.label),
         ['First opened', 'Last part closed'],
     );
     // A horse line made electric opened once.
     assert.deepEqual(page('25').span[0], { label: 'Opened', when: '1887', date: '1887' });
+});
+
+test('a page tells no day of the rails that is another service\u{2019}s', () => {
+    const eventsOf = (id: string): string[][] =>
+        (pages.find((each) => each.id === id)?.events ?? []).map((event) => [event.did, event.date, event.part]);
+    // Its streets had trams from 1891, for the routes before it.
+    assert.deepEqual(eventsOf('key-arlington-euclid'), [
+        ['Opened', '1943-01', 'the whole route'],
+        ['Closed', '1948-06-20', 'the whole route'],
+    ]);
+    // The trains opened 40th Street in 1904, and when its trams began is not known.
+    assert.deepEqual(eventsOf('key-40th'), [['Closed', '1931-05-27', 'the whole line']]);
+    // Route 4 had left Euclid Avenue before the trams there ended.
+    assert.ok(eventsOf('key-4').every(([did, date]) => did !== 'Closed' || date === '1948-11-27'));
 });
 
 test('a service drawn in part says so in words for a visitor', () => {

@@ -1,0 +1,156 @@
+{
+    "id": "key-arlington-euclid",
+    "type": "tram",
+    "when": {
+        "from": {
+            "date": "about 1943-01",
+            "basis": {
+                "claims": ["western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus"],
+                "reasoning": "The issue of January and February 1943 has the route as announced, and gives no first day."
+            }
+        },
+        "to": {
+            "date": "1948-06-20",
+            "basis": {
+                "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
+                "reasoning": "Announced as the first day of buses on routes 7, 10, 11 and 12. Other sources give 1, 26 and 27 June."
+            }
+        }
+    },
+    "names": [
+        {
+            "number": "7",
+            "name": "Arlington-Euclid",
+            "when": {
+                "on": {
+                    "date": "1948-03"
+                }
+            },
+            "basis": {
+                "claims": [
+                    "western-railroader-news/1948-03-no-7-arlington-euclid-avenues",
+                    "western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus"
+                ],
+                "reasoning": "The number is in the news of 1943 as well. Until July 1938 it was another service's, on East 16th Street in Oakland, which is `key-7`."
+            }
+        }
+    ],
+    "operators": [
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1943-01"
+                }
+            },
+            "basis": {
+                "claims": ["western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus"]
+            }
+        }
+    ],
+    "routings": [
+        {
+            "when": {
+                "from": {
+                    "date": "about 1943-01"
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ot-euclid-ave",
+                            "between": ["Regal Rd", "Hearst Ave"]
+                        },
+                        {
+                            "track": "ot-hearst-ave",
+                            "between": ["Euclid Ave", "Oxford St"]
+                        },
+                        {
+                            "track": "ot-oxford-st",
+                            "between": ["Hearst Ave", "University Ave"]
+                        },
+                        {
+                            "track": "ot-university-ave",
+                            "between": ["Oxford St", "Martin Luther King Jr Way"]
+                        },
+                        {
+                            "track": "ot-martin-luther-king-jr-way",
+                            "between": ["University Ave", "The Alameda"]
+                        },
+                        {
+                            "track": "ot-the-alameda",
+                            "between": ["Martin Luther King Jr Way", "Marin Ave"]
+                        },
+                        {
+                            "track": "ot-marin-ave",
+                            "between": ["The Alameda", "Arlington Ave"],
+                            "basis": {
+                                "claims": [
+                                    "western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus",
+                                    "terminal-railways-1916/marin-ave-unnamed"
+                                ],
+                                "reasoning": "The news has the route run over the former 6 line. The street is the one that fits where the line lies on the map of 1916."
+                            }
+                        },
+                        {
+                            "track": "ot-arlington-ave",
+                            "between": ["Marin Ave", "Amherst Ave"],
+                            "basis": {
+                                "claims": [
+                                    "western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus",
+                                    "terminal-railways-1916/arlington-ave"
+                                ],
+                                "reasoning": "The news names the Arlington terminus and not where it was. That it was still at Amherst Avenue is from the map of 1916.",
+                                "inferred": true
+                            }
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus",
+                            "tundria-1932/route-3",
+                            "tundria-1932/route-4",
+                            "tundria-1932/route-6"
+                        ],
+                        "reasoning": "The news names Euclid Avenue, Regal Road, University Avenue, Grove Street and the Arlington terminus, and says the route ran over the old 3 line and the former 6 line. The streets between are those of routes 3, 4 and 6 in the list of 1932.",
+                        "inferred": true
+                    }
+                }
+            ]
+        }
+    ],
+    "page": {
+        "slug": "7-arlington-euclid",
+        "title": "Arlington–Euclid",
+        "story": [
+            [
+                {
+                    "text": "Route 7 was made from the outer ends of [Route 3](service:key-3) and [Route 6](service:key-6), on streets where trams already ran.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus"
+                        ]
+                    }
+                }
+            ]
+        ],
+        "caveat": [
+            {
+                "text": "The news of the route names its two ends and the corner of University and Grove. The streets between are those of the earlier routes it took over.",
+                "basis": {
+                    "claims": [
+                        "western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus"
+                    ]
+                }
+            },
+            {
+                "text": " The end on Arlington Avenue is where a map of 1916 has it.",
+                "basis": {
+                    "claims": ["terminal-railways-1916/arlington-ave"],
+                    "reasoning": "No source of the 1940s that says where the track ended was found."
+                }
+            }
+        ]
+    }
+}

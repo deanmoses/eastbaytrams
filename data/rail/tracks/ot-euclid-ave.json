@@ -57,11 +57,15 @@
                 "to": {
                     "date": "1948-06-20",
                     "basis": {
-                        "claims": ["western-railroader-news/1948-06-20-buses-on-7-10-11-12"],
-                        "reasoning": "Line 7 was the Euclid Avenue line by then. The day is the first day of buses as announced."
+                        "claims": [
+                            "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                            "western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus"
+                        ],
+                        "reasoning": "Of route 7, which by early 1943 had taken over Euclid Avenue, by then the end of route 3. No other route is held there after. The day is the first day of buses as announced."
                     }
                 }
-            }
+            },
+            "services": ["key-arlington-euclid"]
         }
     ]
 }

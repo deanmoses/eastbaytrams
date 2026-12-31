@@ -30,8 +30,6 @@ export interface Dated {
     as?: Power;
     /** On an opening that changed the cars on rails already there: what ran before. */
     from?: Power;
-    /** On an opening of the rails before the service's own first day: the street's day, and not the service's. */
-    earlier?: true;
     /** Every claim the date rests on, by id, on every track it is the date of. None where the date is a guess. */
     claims: string[];
     /** Every claim that gives another date, by id. */
@@ -293,9 +291,13 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         const life = service.when !== undefined && 'on' in service.when ? undefined : service.when;
         const last = life?.to?.date;
         const ridden = tracksOf(service);
-        // What happened after the service's last day was other services' doing on the same rails.
-        const happened = happenedOn(service).filter(
-            (one) => one.what === what && (last === undefined || order(plain(one.written), plain(last)) <= 0),
+        const began = life?.from?.date;
+        const onRails = happenedOn(service).filter((one) => one.what === what);
+        // What happened before the service's first day or after its last was other services' doing on the same rails.
+        const happened = onRails.filter(
+            (one) =>
+                (began === undefined || order(plain(one.written), plain(began)) >= 0) &&
+                (last === undefined || order(plain(one.written), plain(last)) <= 0),
         );
         const keyOf = (one: Happened): string => `${one.written}|${one.as ?? ''}`;
         const together = [...new Set(happened.map((one) => keyOf(one)))].map((key) => {
@@ -315,29 +317,24 @@ export function toldOf(records: Records, map: NetworkMap, claims: Claim[]): Told
         });
         const own = what === 'opened' ? life?.from : life?.to;
         const told = own !== undefined && together.some((one) => one.date === plain(own.date));
-        // Cars ran on some of its rails before the service's own first day: those days are the street's.
-        const first = what === 'opened' ? life?.from?.date : undefined;
-        const marked = together.map((one): Dated =>
-            first !== undefined && order(one.date, plain(first)) < 0 ? { ...one, earlier: true } : one,
-        );
         // A line to a ferry pier shared the way there with others, on tracks whose days are not the line's own. The
-        // day the line itself began or ended is then the day of all of it, but for what had closed before. Where the
-        // pier's own first day is held, each part's opening is told as it is.
-        const days = marked.filter((one) => one.earlier !== true);
-        const day = own === undefined ? undefined : days.find((one) => one.date === plain(own.date));
+        // day the line itself began is then the day of all of it. Where the pier's own first day is held, each part's
+        // opening is told as it is.
+        const day = own === undefined ? undefined : together.find((one) => one.date === plain(own.date));
         const toPier = ridden.filter((track) => piers.has(trackOf.get(track)?.street ?? ''));
-        const pierOpened = what === 'opened' && happened.some((one) => toPier.includes(one.track));
-        if (day !== undefined && toPier.length > 0 && !pierOpened) {
-            if (days.length === 1) day.part = whole;
-            else if (what === 'closed' && days.every((one) => order(one.date, day.date) <= 0)) {
-                day.part = whole.replace('whole', 'rest of the');
-            }
+        const pierOpened = what === 'opened' && onRails.some((one) => toPier.includes(one.track));
+        if (what === 'opened' && day !== undefined && toPier.length > 0 && !pierOpened && together.length === 1) {
+            day.part = whole;
         }
+        // On its last day all of a service ended but what had closed before, whichever of its rails have a day held.
+        const closedBefore = what === 'closed' && together.some((one) => one !== day);
+        const left = closedBefore ? whole.replace('whole', 'rest of the') : whole;
+        if (what === 'closed' && day !== undefined) day.part = left;
         return [
-            ...marked,
+            ...together,
             ...(own === undefined || told
                 ? []
-                : [dated(whole, own.date, own.basis?.claims ?? [], own.basis?.against ?? [])]),
+                : [dated(left, own.date, own.basis?.claims ?? [], own.basis?.against ?? [])]),
         ];
     }
 

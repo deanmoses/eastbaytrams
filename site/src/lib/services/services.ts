@@ -239,7 +239,8 @@ function busesOf(id: string, overlaps: Overlaps): { buses: BusNow[]; covered: nu
 /**
  * What a date records, in words. What ran is told only for a service that ever ran anything but electric cars: an
  * electric line is what a reader takes a tram line to be. An opening with a `from` changed the cars on rails that
- * were already there, so it reads as the change. `mixed` says whether the service ever ran anything but electric cars.
+ * were already there, so it reads as the change.
+ * `mixed` says whether the service ever ran anything but electric cars.
  */
 function didOf(what: 'opened' | 'closed', entry: Dated, mixed: boolean): string {
     if (what === 'closed') return 'Closed';
@@ -255,8 +256,7 @@ function didOf(what: 'opened' | 'closed', entry: Dated, mixed: boolean): string 
  */
 function spanOf(events: Event[]): ServicePage['span'] {
     // A change of what ran is not an opening.
-    // Nor is a day of the rails before the service's own first day: that one is the street's.
-    const opened = events.filter((event) => event.what === 'opened' && !event.change && !event.earlier);
+    const opened = events.filter((event) => event.what === 'opened' && !event.change);
     const closed = events.filter((event) => event.what === 'closed');
     const first = opened[0];
     const last = closed.at(-1);
@@ -406,7 +406,6 @@ export function servicePages(
             .map(({ what, entry }) => ({
                 what,
                 change: entry.from !== undefined,
-                earlier: entry.earlier === true,
                 did: didOf(what, entry, mixed),
                 part: entry.part,
                 whole: WHOLE.has(entry.part),

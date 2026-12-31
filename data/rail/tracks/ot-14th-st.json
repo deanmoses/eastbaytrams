@@ -34,7 +34,8 @@
                         "reasoning": "The research has the horse line on 14th Street between Washington Street and Peralta Street."
                     }
                 }
-            }
+            },
+            "services": ["ot-14th"]
         },
         {
             "between": ["Peralta St", "Washington St"],
@@ -44,10 +45,11 @@
                     "date": "1892-11-02",
                     "basis": {
                         "claims": ["hanson-1959-02/1892-11-02-opened"],
-                        "reasoning": "Before that it was a horse line. The research has the electric line on 14th Street between Peralta Street and Washington Street."
+                        "reasoning": "Before that it was a horse line. The research has the electric line on 14th Street between Peralta Street and Washington Street. It was a line of its own, from Washington Street into West Oakland. When route 12 came to 14th Street was not found."
                     }
                 }
-            }
+            },
+            "services": ["ot-14th"]
         }
     ]
 }

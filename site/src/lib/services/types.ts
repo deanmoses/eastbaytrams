@@ -75,8 +75,6 @@ export interface Event {
     when: string;
     /** Whether it changed the cars on rails already there, which is not an opening. */
     change: boolean;
-    /** Whether it is a day of the rails before the service's own first day: the street's, and not the service's. */
-    earlier: boolean;
     /**
      * What happened, in words: `Opened`, `Closed`, or for a service that ever ran anything but electric cars,
      * `Opened as a horse line` and then `Became an electric line` for the same part.
