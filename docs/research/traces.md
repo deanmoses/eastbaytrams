@@ -199,6 +199,25 @@ Nothing left to see was found.
 - **Photographs, today:** [20220601 Solano avenue, Albany, CA.jpg](https://commons.wikimedia.org/wiki/File:20220601_Solano_avenue,_Albany,_CA.jpg), 1 June 2022, CC BY-SA 4.0, credit Tbo47. It shows the street's width.
 - **Photographs, old:** the Scanner's view of a red train at San Pablo Avenue is a family's, by courtesy: not free.
 
+## Kensington
+
+### The paths between the streets
+
+- **Judged:** published, as `kensington-paths` in `data/rail/traces/`.
+- **What survives:** 11 paths and stairs by the association's count, two of them blocked in 2025. Ardmore Path joins Coventry Road, Ardmore Road and Arlington Avenue, about 37.9040, -122.2786.
+- **How sure:** one source for what the paths were for. The directories of 1916 and 1917 show steps from Ardmore Road to Arlington Avenue while the trams ran there.
+- **Sources:**
+    - The [Berkeley Path Wanderers Association](https://berkeleypaths.org/pathstories/2025/4/18/good-news-for-kensingtons-paths) in 2025: "The original purpose of the paths was to make it easier to get to streetcar stops for rail transportation of the Key System." Its notice of a walk on 31 August 2025 says the same, and has the same author.
+    - Wikipedia, Kensington, California: the streetcar service "was supported by a network of mid-block pedestrian paths". It cites nothing, so it is no second source.
+- **Searched on 31 December 2026, with no word of trams:** the services district's papers on the paths, of 2011, 2012 and 2020, which say only that the developers made them and offered them to the county; the walk "All the Paths of Kensington" in "Step It Up"; and the tract's advertisements and news in the saved Oakland Tribunes of 1911 to 1913, which praise the car line and never name a path.
+- **Not read:** the tract's own map of 1911 by Dodge, Ver Mehr Co., ["Kensington Park, Contra Costa County, Cal"](https://search.library.yale.edu/catalog/13908463), at Yale's Beinecke Library. The library's page refused a script. It would show which paths were drawn with the lots. The Improvement Club's own pages were not found.
+
+### The end of the line at Arlington and Amherst avenues
+
+- **Not judged a trace yet:** nothing of the line was found there. The Tribune of 23 June 1912 has it "completed to the entrance shelters at Kensington Park". No source read says what the shelters looked like, or whether anything of them or of the gates still stands. Someone should look at the corners of Arlington Avenue with Ardmore and Coventry roads.
+- **The street's median:** the Tribune of 30 June 1912 calls Arlington Avenue a boulevard "double and parked" in its entire length. Nothing read says the trams ran in the planted strip.
+- **Traps:** the "Heart of Kensington" site and its entrance pillars are San Diego's Kensington.
+
 ## Berkeley
 
 ### The Northbrae Tunnel
@@ -878,7 +897,6 @@ Read on 28 December 2026 for a source that ties one stair or path to the trams. 
     - **Jacque Ensign Way,** by the tunnel: a founder of the association remembers that "The engineer on the red Southern Pacific train would always wave to us" as children walked it. A memory of the trains beside the path, not a path to them.
     - **Oakland:** the Oakmore stairs 3 and 4, at Oakview Drive; the Merriewood stairs; the stairs of Thornhill in Montclair; Locarno Path in Rockridge; the Cleveland Cascade, which is a fountain's steps; and the first stair off Lakeshore Avenue above Mandana Boulevard, where a walk's leader spoke of the Key System in general.
     - **Piedmont:** the Highland-Guilford steps, which the city calls a park path.
-- **Kensington's paths.** The Berkeley association in 2025: "The original purpose of the paths was to make it easier to get to streetcar stops for rail transportation of the Key System."
 - **Not read:**
     - **"Secret Stairs: East Bay"** by Charles Fleming, 2011 and 2020. No text of it is on the web. It is the likeliest source for more stairs, and a library has it.
     - **The City of Oakland's words** on stairs "mostly constructed between 1915 and 1940 when the Key Route system was expanding". A web search reports them from the city's page on the Eastmont Hills stairs, and twice the page as fetched showed only its menus.

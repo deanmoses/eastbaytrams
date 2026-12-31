@@ -413,7 +413,7 @@ Many questions below end at the same few sources, none of which a session can re
     - **Spruce St,** `ot-spruce-st`: confirmation of the 1900 loop; the 1911–13 extension; closing.
     - **Euclid Ave,** `ot-euclid-ave`: opening of the Hilgard–Rose stretch (1910–12).
     - **Northbrae / The Alameda,** `ot-the-alameda` and `ot-marin-ave`: dates it reached the Circle and Solano Ave from a period source.
-    - **Arlington Ave,** `ot-arlington-ave`: where the first terminal was; any extension to the county line.
+    - **Arlington Ave,** `ot-arlington-ave`: where the first terminal was; any extension to the county line. Since found, and not yet in the records: the Tribune of 23 June 1912 says the line was "completed to the entrance shelters at Kensington Park" and that regular service began on June 15. An advertisement in its issue of 16 June says regular service "will be inaugurated within the next few days".
     - **College Ave,** `ot-college-ave`: route north of Bancroft.
     - **Park Ave in Emeryville,** `key-park-ave`: who built it.
     - **Hollis St,** which no track holds: its opening. `line-dates.md` has 1893, and the line running by 23 September 1905.

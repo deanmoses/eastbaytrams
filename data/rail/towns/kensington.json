@@ -27,6 +27,28 @@
                 "reasoning": "The announcement of 1948 names route 7 and no street. The news of early 1942 has the new route 7 run over the former 6 line to the Arlington terminus. June 20 is the day announced for the buses, and other sources give 1, 26 and 27 June.",
                 "inferred": true
             }
-        }
+        },
+        "story": [
+            [
+                {
+                    "text": "Kensington Park was sold by its tram. In June 1912 the advertisement for its lots told buyers to “Take the Northbrae and Arlington Avenue Car Line” to the gates.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-06-23-car-line-running-to-the-gates-of-kensington-park"]
+                    }
+                },
+                {
+                    "text": "[Footpaths between the streets](trace:kensington-paths) made it easier to walk to the stops,",
+                    "basis": {
+                        "claims": ["kensington-paths-2025/paths-made-to-reach-streetcar-stops"]
+                    }
+                },
+                {
+                    "text": "and you can still climb one of them, Ardmore Path, to Arlington Avenue.",
+                    "basis": {
+                        "claims": ["step-it-up-2020/ardmore-path-from-coventry-to-arlington"]
+                    }
+                }
+            ]
+        ]
     }
 }

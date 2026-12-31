@@ -87,5 +87,5 @@ What these rest on, and where they are weak:
 - **The four places that are no city** have their dates in their records, each from a line that crossed them, by today's limits:
     - **Ashland and Cherryland:** the line of 7 May 1892 from Hayward to Oakland, and its closing between Dutton Avenue and Hayward on 10 March 1935. No source read names either place.
     - **East Richmond Heights:** the Grand Canyon Park line on McBryde Avenue, June 1909 to 1 February 1928, from the El Cerrito chronology.
-    - **Kensington:** the Arlington Avenue line, which ended at the gates of Kensington Park, a few yards over the county line. It opened between 26 May and 23 June 1912, and buses were announced for 20 June 1948. No photograph and nothing left to see was found for any of the four; `traces.md` has what a walking association says of Kensington's paths.
+    - **Kensington:** the Arlington Avenue line, which ended at the gates of Kensington Park, a few yards over the county line. It opened between 26 May and 23 June 1912, and buses were announced for 20 June 1948. No photograph was found for any of the four, and nothing left to see but Kensington's paths, which `traces.md` has.
 - **Looked for in December 2026 and not found:** anything left to see in San Pablo or San Leandro. The Hayward line's shops and powerhouse were at Elmhurst, in Oakland.

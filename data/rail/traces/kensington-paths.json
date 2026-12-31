@@ -1,0 +1,73 @@
+{
+    "id": "kensington-paths",
+    "status": "published",
+    "name": "Kensington’s paths",
+    "kind": "path",
+    "town": "Kensington",
+    "where": "Between the streets of the hillside",
+    "basis": {
+        "claims": [
+            "kensington-paths-2025/paths-made-to-reach-streetcar-stops",
+            "kensington-paths-2025/paths-created-in-1910",
+            "polk-husted-directory/1917-ardmore-road-steps-to-arlington-avenue",
+            "terminal-railways-1916/arlington-ave",
+            "oakland-tribune/1912-06-23-car-line-running-to-the-gates-of-kensington-park",
+            "step-it-up-2020/ardmore-path-from-coventry-to-arlington"
+        ],
+        "reasoning": "One source gives the paths' purpose, and it speaks of them as a whole. The street guide of 1917 shows steps to the trams' street while the trams ran, and does not say what they were for, so no path has a trace of its own. No point is given, since the paths are all over the town. No service is named: the source names none."
+    },
+    "page": {
+        "slug": "kensington-paths",
+        "title": "Why does Kensington have footpaths between its streets?",
+        "summary": "They were made so that people could walk to the trams.",
+        "story": [
+            [
+                {
+                    "text": "The paths date from 1910, when the land was divided into lots.",
+                    "basis": {
+                        "claims": ["kensington-paths-2025/paths-created-in-1910"]
+                    }
+                },
+                {
+                    "text": "The Berkeley Path Wanderers Association says their purpose “was to make it easier to get to streetcar stops”.",
+                    "basis": {
+                        "claims": ["kensington-paths-2025/paths-made-to-reach-streetcar-stops"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "By June 23, 1912, [the trams](service:key-6) ran up Arlington Avenue to the gates of Kensington Park.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-06-23-car-line-running-to-the-gates-of-kensington-park"]
+                    }
+                },
+                {
+                    "text": "A street guide of 1917 lists steps from Ardmore Road to Arlington Avenue, and more steps down to Coventry Road.",
+                    "basis": {
+                        "claims": ["polk-husted-directory/1917-ardmore-road-steps-to-arlington-avenue"]
+                    }
+                },
+                {
+                    "text": "You can still walk that way. Ardmore Path climbs from Coventry Road, crosses Ardmore Road and comes out on Arlington Avenue.",
+                    "basis": {
+                        "claims": [
+                            "step-it-up-2020/ardmore-path-from-coventry-to-arlington",
+                            "polk-husted-directory/1917-ardmore-road-steps-to-arlington-avenue"
+                        ],
+                        "reasoning": "That today's path is the steps of 1917 is from the streets each joins.",
+                        "inferred": true
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "When buses replaced the trams, people went on using the paths to walk to the shops.",
+                    "basis": {
+                        "claims": ["kensington-paths-2025/paths-made-to-reach-streetcar-stops"]
+                    }
+                }
+            ]
+        ]
+    }
+}
