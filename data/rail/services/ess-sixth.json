@@ -1,6 +1,43 @@
 {
     "id": "ess-sixth",
     "type": "tram",
+    "when": {
+        "from": {
+            "date": "about 1906",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1905-07-17-rails-for-the-sixth-street-short-line",
+                    "oakland-tribune/1906-10-23-ties-and-rails-for-the-new-sixth-street-line",
+                    "oakland-tribune/1907-02-16-struck-by-a-car-on-the-sixth-street-line"
+                ],
+                "against": ["el-cerrito-chronology/1905-01-opened"],
+                "reasoning": "The first day was not found. The line was only surveyed in May 1905 and its rails were delivered that July, so the chronology's January 1905 is too early. In October 1906 ties and rails were going down on Sixth Street, and a car of the line struck a man on 10 February 1907."
+            }
+        },
+        "to": {
+            "date": "1932-07-03",
+            "basis": {
+                "claims": [
+                    "el-cerrito-chronology/1932-07-03-closed",
+                    "oakland-tribune/1932-07-02-coaches-replace-two-richmond-car-lines"
+                ],
+                "reasoning": "The day motor coaches took its place, by both. The last car may have run the evening before."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Sixth street line",
+            "when": {
+                "on": {
+                    "date": "1927-12-23"
+                }
+            },
+            "basis": {
+                "claims": ["railroad-commission-volumes/1927-12-23-four-richmond-lines-by-name"]
+            }
+        }
+    ],
     "operators": [
         {
             "company": "east-shore-and-suburban",
@@ -19,28 +56,105 @@
             }
         }
     ],
-    "stub": {
-        "tracks": [
-            {
-                "track": "ess-6th-st-richmond",
-                "between": ["Macdonald Ave", "Barrett Ave"]
+    "routings": [
+        {
+            "when": {
+                "from": {
+                    "date": "about 1906"
+                }
             },
-            {
-                "track": "ess-barrett-ave"
-            },
-            {
-                "track": "ess-8th-st-richmond"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ess-6th-st-richmond",
+                            "between": ["Ohio Ave", "Barrett Ave"]
+                        },
+                        {
+                            "track": "ess-barrett-ave",
+                            "between": ["6th St", "8th St"]
+                        },
+                        {
+                            "track": "ess-8th-st-richmond",
+                            "between": ["Barrett Ave", "Lincoln Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1905-12-sixth-street-line-south-to-the-ohio-street-line",
+                            "el-cerrito-chronology/1905-01-sixth-street-line-by-barrett-avenue-and-8th-street",
+                            "oakland-tribune/1905-05-08-sixth-street-line-to-run-from-ohio-street-toward-san-pablo-station"
+                        ],
+                        "reasoning": "The chronology has the line opened north of Macdonald Avenue in January 1905 and extended south to the Ohio Street line in December 1905. Both are too early by the Oakland Tribune, which has the line planned from Ohio Street in May 1905 and still building in October 1906, so the two are held as one routing and which part came first is not known. The chronology ends it at about Lincoln Avenue, so the north end is approximate. The plan of May 1905 went north by Lucas Avenue and Tenth Street, not by Barrett Avenue and 8th Street: the chronology's streets are kept, as the map of 1911 draws the line stepping aside at its north end. In 1910 the Ohio Street cars rode 6th Street south of Macdonald Avenue, and whether the Sixth Street cars still did is not known."
+                    }
+                }
+            ]
         }
-    },
+    ],
     "page": {
         "slug": "richmond-sixth-street",
         "title": "Richmond Sixth Street",
         "photo": "three-car-lines-meet-at-sixth-street-and-macdonald-avenue",
+        "story": [
+            [
+                {
+                    "text": "The line was surveyed in May 1905 as a cross-town line, the first built under a new franchise. It was to start at the [Ohio Street line](service:ess-ohio), cross the Santa Fe railroad at its Sixth Street station and run on north toward San Pablo.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1905-05-08-cross-town-line-surveyed-on-sixth-street",
+                            "oakland-tribune/1905-05-08-sixth-street-line-to-run-from-ohio-street-toward-san-pablo-station"
+                        ]
+                    }
+                },
+                {
+                    "text": "Land for sale nearby was already advertised as close to the line to come.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1905-04-14-sixth-street"]
+                    }
+                },
+                {
+                    "text": "The rails were delivered that July, and in October 1906 ties and rails were going down along Sixth Street to a new furniture factory.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1905-07-17-rails-for-the-sixth-street-short-line",
+                            "oakland-tribune/1906-10-23-ties-and-rails-for-the-new-sixth-street-line"
+                        ]
+                    }
+                },
+                {
+                    "text": "By 1912 this and the [Twenty-third Street line](service:ess-23rd) were what carried people to the north of the city.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-03-14-sixth-street-line-serves-the-north-of-richmond"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "In 1927 the [Key System Transit Company](company:key-system) asked to give up all four of its local lines in [Richmond](town:richmond), this one among them. The city gave it new franchises and the Sixth Street line stayed.",
+                    "basis": {
+                        "claims": [
+                            "railroad-commission-volumes/1927-12-23-leave-for-the-grand-canyon-line-only",
+                            "railroad-commission-volumes/1927-12-23-four-richmond-lines-by-name"
+                        ]
+                    }
+                },
+                {
+                    "text": "The city council had fought to keep it, saying this line and part of the Ohio Street line were the only ones that served the harbor and the industrial land beside it.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1927-07-19-council-against-giving-up-the-cross-town-lines"]
+                    }
+                },
+                {
+                    "text": "In 1932 the company said it was run at a heavy loss, and motor coaches took its place. The rails were to remain for at least a year in case the coaches did not work.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1932-05-13-sixth-and-twenty-third-street-lines-at-a-loss",
+                            "oakland-tribune/1932-07-02-coaches-replace-two-richmond-car-lines"
+                        ]
+                    }
+                }
+            ]
+        ],
         "caveat": [
             {
                 "text": "The streets are from a local history society's chronology of 2012, not from a map of the time. It ends the line at about Lincoln Avenue, so the north end is approximate.",
@@ -48,6 +162,15 @@
                     "claims": [
                         "el-cerrito-chronology/1905-01-opened",
                         "el-cerrito-chronology/1905-01-sixth-street-line-by-barrett-avenue-and-8th-street"
+                    ]
+                }
+            },
+            {
+                "text": "The day the first tram ran was not found. The rails were delivered in July 1905, and trams were running by February 1907.",
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1905-07-17-rails-for-the-sixth-street-short-line",
+                        "oakland-tribune/1907-02-16-struck-by-a-car-on-the-sixth-street-line"
                     ]
                 }
             }

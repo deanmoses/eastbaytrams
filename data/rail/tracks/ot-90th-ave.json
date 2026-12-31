@@ -6,23 +6,26 @@
     "to": "Macarthur Blvd",
     "basis": {
         "claims": [
+            "oakland-tribune/1911-09-01-ninetieth-avenue-line-began-running",
+            "oakland-tribune/1911-06-27-first-ties-laid-on-ninetieth-avenue",
             "san-francisco-call/90th-ave",
             "san-francisco-call/1911-06-13-new-line-in-ninetieth-avenue",
-            "san-francisco-call/1911-09-23-southern-pacific-one-block-south"
+            "san-francisco-call/1911-09-23-southern-pacific-one-block-south",
+            "gibbs-hill-1911/90th-ave-unnamed",
+            "san-francisco-call/1911-09-23-opened"
         ],
-        "reasoning": "The San Francisco Call of 12 June 1911 has an officer of the company say work would begin at once on a new line in Ninetieth Avenue, formerly Grand Avenue, Elmhurst, from East 14th Street to 'the boulevard', and on 23 September 1911 it has the Ninetieth Avenue car line running to the main entrance of Toler Heights, a tract on the boulevard. So the street and its lower end, at today's International Boulevard, are read. The upper end is inferred: the boulevard is taken to be the Foothill Boulevard of 1911, which at 90th Avenue is today's MacArthur Boulevard. The same item puts the Southern Pacific's new line 'just one block south' of the tract's entrance, and Bancroft Avenue is about 600 m below MacArthur Boulevard, so the track may have stopped short of the boulevard. Whether it was single is not known."
+        "reasoning": "The Oakland Tribune of 1 September 1911 has the line along Ninetieth Avenue from East Fourteenth Street, today's International Boulevard, to Toler Heights, just beyond the Foothill Boulevard, which at 90th Avenue is today's MacArthur Boulevard. So the street and both ends are read, but for how far past the boulevard the track went: it is drawn to the boulevard. The Tribune has it nearly two miles long and in June about a mile and a half, and a single track. The map of July 1911 already draws a red line from East 14th Street at Elmhurst toward the hills, while the track was being laid."
     },
     "owners": [
         {
             "company": "oakland-traction",
             "when": {
                 "on": {
-                    "date": "1911-07"
+                    "date": "1911-09-01"
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/90th-ave-unnamed"],
-                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A solid red line leaves East 14th Street at Elmhurst for the hills, two months before the newspaper has the 90th Avenue cars running. The street is the one that fits where the line lies."
+                "claims": ["oakland-tribune/1911-09-01-single-track-nearly-two-miles"]
             }
         }
     ],
@@ -31,21 +34,22 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "by 1911-09-23",
+                    "date": "1911-09-01",
                     "basis": {
-                        "claims": ["san-francisco-call/1911-09-23-opened", "chicagorailfan/1932-01-15-closed"],
-                        "reasoning": "Of: the whole line. Running by that day, in an item on land for sale. Work was to begin in June 1911. The first day was not found; chicagorailfan has 1911."
+                        "claims": ["oakland-tribune/1911-09-01-ninetieth-avenue-line-began-running"],
+                        "reasoning": "Of: the whole line."
                     }
-                }
-            }
-        },
-        {
-            "when": {
+                },
                 "to": {
-                    "date": "1932-01-15",
+                    "date": "about 1932-06-15",
                     "basis": {
-                        "claims": ["chicagorailfan/1932-01-15-closed"],
-                        "reasoning": "Of: the whole line. The only source found. No source of the time was read."
+                        "claims": [
+                            "oakland-tribune/1932-06-14-foothill-boulevard-coach-schedule-tomorrow",
+                            "oakland-tribune/1932-06-19-shuttle-on-ninetieth-avenue-discontinued",
+                            "oakland-tribune/1932-05-05-shuttle-on-ninetieth-avenue-to-be-discontinued"
+                        ],
+                        "against": ["chicagorailfan/1932-01-15-closed"],
+                        "reasoning": "Of: the whole line. The day itself was not found. On 5 May 1932 the shuttle car was still to be discontinued, the motor coach that took its place began its new schedule on 15 June, and on 19 June the car was gone. chicagorailfan's 15 January 1932 is before the car was last reported running."
                     }
                 }
             }

@@ -17,6 +17,7 @@ A record's `page` is copy for the website, cited like any fact: its words name t
 - **Never write that a company ran a line after it was merged away.** Oakland Traction, the Key Route and the East Shore and Suburban merged on 21 March 1912. Tell a later line as one "the railway had built", or as part of what became the Key System.
 - **Write dates in prose month first:** February 1, 1938.
 - **Never name the source in the copy,** as "the Oakland Tribune reported that" or "a Berkeley history remembers". State the fact: the note beside it names the source.
+- **Say "tram", not "car",** for the vehicle: most readers take "car" for an automobile. So "a shuttle tram", never "a shuttle car". A quote keeps the source's word.
 
 ## Linking it
 

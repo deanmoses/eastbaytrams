@@ -100,7 +100,7 @@ The second source is newspapers of the time at the California Digital Newspaper 
 ### The 90th Avenue line
 
 - **Company:** Oakland Traction Company; route 26 after 1928.
-- **Streets:** 90th Avenue from East 14th Street to "the boulevard". `read`. East 14th Street is today's International Boulevard. The boulevard is `inferred` to be Foothill Boulevard, called the scenic boulevard in an advertisement of the same year for land at the line's upper end.
+- **Streets:** 90th Avenue from East 14th Street to "the boulevard". `read`. East 14th Street is today's International Boulevard. The boulevard is Foothill Boulevard, `read`: the Oakland Tribune of 1 September 1911 ends the line at Toler Heights, "just beyond the foothill boulevard". At 90th Avenue that is today's MacArthur Boulevard.
 - **Old name:** 90th Avenue was Grand Avenue, in Elmhurst. `read`.
 - **Years:** work was to begin in June 1911, and by 23 September 1911 the line "runs" to Toler Heights. chicagorailfan has it from 1911 to 15 January 1932.
 - **Sources say:**

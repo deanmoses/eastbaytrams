@@ -1,6 +1,37 @@
 {
     "id": "ot-san-lorenzo",
     "type": "tram",
+    "when": {
+        "from": {
+            "date": "1893-05-13",
+            "basis": {
+                "claims": ["hanson-1958/1893-05-13-san-lorenzo-branch-opened"]
+            }
+        },
+        "to": {
+            "date": "1927-11-03",
+            "basis": {
+                "claims": [
+                    "hanson-1958/1927-11-03-san-lorenzo-branch-abandoned",
+                    "railroad-commission-volumes/1927-10-14-closed"
+                ],
+                "reasoning": "The Railroad Commission gave leave to close on 14 October 1927. The day itself is Hanson's alone."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "San Lorenzo branch",
+            "when": {
+                "on": {
+                    "date": "1927-10-14"
+                }
+            },
+            "basis": {
+                "claims": ["railroad-commission-volumes/1927-10-14-closed"]
+            }
+        }
+    ],
     "operators": [
         {
             "company": "oakland-traction",
@@ -13,19 +44,51 @@
                 "claims": ["gibbs-hill-1911/lines-of-three-companies"],
                 "reasoning": "The first reading of the map took this line for one of Oakland Traction's."
             }
+        },
+        {
+            "company": "key-system",
+            "when": {
+                "on": {
+                    "date": "1927-10-14"
+                }
+            },
+            "basis": {
+                "claims": ["railroad-commission-volumes/1927-10-14-san-lorenzo-branch-one-man-car-every-twenty-minutes"]
+            }
         }
     ],
-    "stub": {
-        "tracks": [
-            {
-                "track": "ot-hesperian-blvd"
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1927-10-14"
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ot-hesperian-blvd",
+                            "between": ["International Blvd", "Hesperian Boulevard south of Lewelling Boulevard"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "railroad-commission-volumes/1927-10-14-san-lorenzo-branch-on-telegraph-road",
+                            "railroad-commission-volumes/1927-10-14-san-lorenzo-branch-meets-the-hayward-cars"
+                        ],
+                        "reasoning": "The branch's own car ran its length and met the Hayward cars at the junction. The track's record says why Telegraph Road is Hesperian Boulevard."
+                    }
+                }
+            ],
+            "incomplete": {
+                "basis": {
+                    "claims": ["hanson-1958/1915-pavilion-and-loop-at-san-lorenzo"],
+                    "reasoning": "A loop of 1915 to a pavilion near the San Lorenzo Hotel is not drawn: where it lay was not found."
+                }
             }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
         }
-    },
+    ],
     "page": {
         "slug": "san-lorenzo",
         "title": "San Lorenzo",
@@ -45,24 +108,55 @@
                     }
                 },
                 {
-                    "text": "In 1927, when the [Key System Transit Company](company:key-system) asked the Railroad Commission for leave to close it, one car worked by one man ran over it every twenty minutes.",
+                    "text": "In 1927, when the [Key System Transit Company](company:key-system) asked the Railroad Commission for leave to close it, one tram worked by one man ran over it every twenty minutes,",
                     "basis": {
                         "claims": [
                             "railroad-commission-volumes/1927-10-14-san-lorenzo-branch-one-man-car-every-twenty-minutes",
                             "railroad-commission-volumes/1927-10-14-closed"
                         ]
                     }
+                },
+                {
+                    "text": "and met the trams between Oakland and Hayward at San Lorenzo Junction.",
+                    "basis": {
+                        "claims": ["railroad-commission-volumes/1927-10-14-san-lorenzo-branch-meets-the-hayward-cars"]
+                    }
+                },
+                {
+                    "text": "The company told the Commission the branch earned about $220 a month and cost about $1,035 a month to run.",
+                    "basis": {
+                        "claims": ["railroad-commission-volumes/1927-10-14-san-lorenzo-branch-earnings-and-cost"]
+                    }
                 }
             ],
             [
                 {
-                    "text": "On the last day of 1927 the Oakland Tribune reported from San Lorenzo that the line was gone, and that residents wanted a bus along Telegraph Road in its place.",
+                    "text": "Alternate trams to San Lorenzo were discontinued and the line became a one-man branch. When is not known.",
+                    "basis": {
+                        "claims": ["hanson-1958/alternate-cars-to-san-lorenzo-discontinued"]
+                    }
+                },
+                {
+                    "text": "In 1915 a large pavilion was built near the San Lorenzo Hotel, with the track laid in a loop to it, and extra trams ran on weekends for the parties and picnics held there.",
+                    "basis": {
+                        "claims": ["hanson-1958/1915-pavilion-and-loop-at-san-lorenzo"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "By the last day of 1927 the line was gone, and residents of San Lorenzo wanted a bus along Telegraph Road in its place.",
                     "basis": {
                         "claims": ["oakland-tribune/1928-01-01-san-lorenzo-wants-a-bus-on-telegraph-road"],
                         "reasoning": "The item is dated San Lorenzo, December 31, and was printed on January 1, 1928."
                     }
                 }
             ]
+        ],
+        "caveat": [
+            {
+                "text": "The loop to the pavilion is not drawn."
+            }
         ]
     }
 }

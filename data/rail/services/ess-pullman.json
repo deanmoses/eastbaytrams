@@ -1,6 +1,14 @@
 {
     "id": "ess-pullman",
     "type": "tram",
+    "when": {
+        "from": {
+            "date": "1909-04-10",
+            "basis": {
+                "claims": ["el-cerrito-chronology/1909-04-10-opened"]
+            }
+        }
+    },
     "operators": [
         {
             "company": "east-shore-and-suburban",
@@ -15,24 +23,40 @@
             }
         }
     ],
-    "stub": {
-        "tracks": [
-            {
-                "track": "ess-23rd-st",
-                "between": ["Macdonald Ave", "Carlson Blvd"]
+    "routings": [
+        {
+            "when": {
+                "from": {
+                    "date": "1909-04-10"
+                }
             },
-            {
-                "track": "ess-carlson-blvd"
-            },
-            {
-                "track": "ess-potrero-ave"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ess-23rd-st",
+                            "between": ["Macdonald Ave", "Carlson Blvd"]
+                        },
+                        {
+                            "track": "ess-carlson-blvd",
+                            "between": ["23rd St", "Potrero Ave"]
+                        },
+                        {
+                            "track": "ess-potrero-ave",
+                            "between": ["Carlson Blvd", "San Pablo Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1909-04-10-pullman-line-by-23rd-street-and-railroad-avenue",
+                            "railroad-commission-volumes/1916-10-19-by-potrero-pullman-and-twenty-third"
+                        ],
+                        "reasoning": "Pullman Avenue, before that Railroad Avenue, is today's Carlson Boulevard."
+                    }
+                }
+            ]
         }
-    },
+    ],
     "page": {
         "slug": "pullman",
         "title": "Pullman",

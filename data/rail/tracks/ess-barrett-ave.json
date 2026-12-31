@@ -27,9 +27,15 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "1905-01",
+                    "date": "about 1906",
                     "basis": {
-                        "claims": ["el-cerrito-chronology/1905-01-opened"]
+                        "claims": [
+                            "oakland-tribune/1905-07-17-rails-for-the-sixth-street-short-line",
+                            "oakland-tribune/1906-10-23-ties-and-rails-for-the-new-sixth-street-line",
+                            "oakland-tribune/1907-02-16-struck-by-a-car-on-the-sixth-street-line"
+                        ],
+                        "against": ["el-cerrito-chronology/1905-01-opened"],
+                        "reasoning": "The first day was not found. The line was only surveyed in May 1905 and its rails were delivered that July, so the chronology's January 1905 is too early. In October 1906 ties and rails were going down on Sixth Street, and a car of the line struck a man on 10 February 1907."
                     }
                 }
             }

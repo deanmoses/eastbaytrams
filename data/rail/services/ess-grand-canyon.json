@@ -1,6 +1,39 @@
 {
     "id": "ess-grand-canyon",
     "type": "tram",
+    "when": {
+        "from": {
+            "date": "1909-06",
+            "basis": {
+                "claims": ["el-cerrito-chronology/1909-06-opened"]
+            }
+        },
+        "to": {
+            "date": "1928-02-01",
+            "basis": {
+                "claims": [
+                    "el-cerrito-chronology/1928-02-01-alvarado-park-line-cut-back",
+                    "railroad-commission-volumes/1927-12-23-leave-for-the-grand-canyon-line-only"
+                ],
+                "against": ["oakland-tribune/1927-10-16-rails-to-alvarado-park-abandoned"],
+                "reasoning": "The Commission's leave of 23 December 1927 took effect twenty days later. The chronology has the line cut back to McBryde and San Pablo avenues on 1 February 1928, and that is taken for the last day of the cars to the park. The Tribune's report of October 1927 is of the agreement to give the rails up.",
+                "inferred": true
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Grand Canyon line",
+            "when": {
+                "on": {
+                    "date": "1927-12-23"
+                }
+            },
+            "basis": {
+                "claims": ["railroad-commission-volumes/1927-12-23-four-richmond-lines-by-name"]
+            }
+        }
+    ],
     "operators": [
         {
             "company": "east-shore-and-suburban",
@@ -15,24 +48,122 @@
             }
         }
     ],
-    "stub": {
-        "tracks": [
-            {
-                "track": "ess-san-pablo-ave",
-                "between": ["Macdonald Ave", "McBryde Ave"]
+    "routings": [
+        {
+            "when": {
+                "from": {
+                    "date": "1909-06"
+                },
+                "to": {
+                    "date": "1910"
+                }
             },
-            {
-                "track": "ess-mcbryde-ave"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. That one service ran over all of them is our inference: the first reading of the maps of 1911 and 1916 took them for one line. It is taken for a tram service because the rails were a tram company's."
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ess-san-pablo-ave",
+                            "between": ["Macdonald Ave", "McBryde Ave"]
+                        },
+                        {
+                            "track": "ess-mcbryde-ave",
+                            "between": ["San Pablo Ave", "Alvarado Park"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1909-06-grand-canyon-line-by-san-pablo-avenue-and-park-avenue"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "when": {
+                "from": {
+                    "date": "1910"
+                },
+                "to": {
+                    "date": "1916-10-19",
+                    "basis": {
+                        "claims": ["railroad-commission-volumes/1916-10-19-san-pablo-avenue-suspended-for-five-years"],
+                        "against": [
+                            "el-cerrito-chronology/1918-san-pablo-avenue-between-macdonald-and-potrero-abandoned"
+                        ],
+                        "reasoning": "The day of the Commission's leave to stop running on San Pablo Avenue south of Macdonald Avenue. The day the cars stopped was not found, and the chronology has 1918."
+                    }
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ess-san-pablo-ave",
+                            "between": ["Potrero Ave", "McBryde Ave"]
+                        },
+                        {
+                            "track": "ess-mcbryde-ave",
+                            "between": ["San Pablo Ave", "Alvarado Park"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1910-ends-of-the-grand-canyon-and-san-pablo-lines-moved"],
+                        "reasoning": "Stege Junction was at Potrero Avenue and San Pablo Avenue."
+                    }
+                }
+            ]
+        },
+        {
+            "when": {
+                "from": {
+                    "date": "1916-10-19"
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ess-san-pablo-ave",
+                            "between": ["Macdonald Ave", "McBryde Ave"]
+                        },
+                        {
+                            "track": "ess-mcbryde-ave",
+                            "between": ["San Pablo Ave", "Alvarado Park"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "railroad-commission-volumes/1927-12-23-grand-canyon-line",
+                            "oakland-tribune/1927-12-27-grand-canyon-line-to-be-abandoned",
+                            "railroad-commission-volumes/1916-10-19-san-pablo-avenue-suspended-for-five-years"
+                        ]
+                    }
+                }
+            ]
         }
-    },
+    ],
     "page": {
         "slug": "grand-canyon-park",
         "title": "Grand Canyon Park",
+        "story": [
+            [
+                {
+                    "text": "In 1927 the [Key System Transit Company](company:key-system) asked the Railroad Commission for leave to give up its four local lines in [Richmond](town:richmond). The city gave it new franchises for the others, and only this one went.",
+                    "basis": {
+                        "claims": [
+                            "railroad-commission-volumes/1927-12-23-leave-for-the-grand-canyon-line-only",
+                            "railroad-commission-volumes/1927-12-23-four-richmond-lines-by-name"
+                        ]
+                    }
+                },
+                {
+                    "text": "A man then offered to run a motor coach over the route, and the company offered to take its transfers.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1927-10-16-rails-to-alvarado-park-abandoned"]
+                    }
+                }
+            ]
+        ],
         "caveat": [
             {
                 "text": "The streets are from a local history society's chronology of 2012, not from a map of the time. Grand Canyon Park is today's Alvarado Park, and McBryde Avenue was Park Avenue.",

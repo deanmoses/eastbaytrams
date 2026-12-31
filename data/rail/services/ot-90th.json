@@ -1,48 +1,123 @@
 {
     "id": "ot-90th",
     "type": "tram",
+    "when": {
+        "from": {
+            "date": "1911-09-01",
+            "basis": {
+                "claims": ["oakland-tribune/1911-09-01-ninetieth-avenue-line-began-running"]
+            }
+        },
+        "to": {
+            "date": "about 1932-06-15",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1932-06-14-foothill-boulevard-coach-schedule-tomorrow",
+                    "oakland-tribune/1932-06-19-shuttle-on-ninetieth-avenue-discontinued",
+                    "oakland-tribune/1932-05-05-shuttle-on-ninetieth-avenue-to-be-discontinued"
+                ],
+                "against": ["chicagorailfan/1932-01-15-closed"],
+                "reasoning": "The day itself was not found. On 5 May 1932 the shuttle car was still to be discontinued, the motor coach that took its place began its new schedule on 15 June, and on 19 June the car was gone. chicagorailfan's 15 January 1932 is before the car was last reported running."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Toler Heights extension",
+            "when": {
+                "on": {
+                    "date": "1911-09-01"
+                }
+            },
+            "basis": {
+                "claims": ["oakland-tribune/1911-09-01-toler-heights-extension"]
+            }
+        }
+    ],
     "operators": [
         {
             "company": "oakland-traction",
             "when": {
                 "on": {
-                    "date": "1911-07"
+                    "date": "1911-09-01"
                 }
             },
             "basis": {
-                "claims": ["gibbs-hill-1911/90th-ave-unnamed"],
-                "reasoning": "The map of 1911 draws Oakland Traction's lines in red. A solid red line leaves East 14th Street at Elmhurst for the hills, where these rails lay."
+                "claims": ["oakland-tribune/1911-09-01-single-track-nearly-two-miles"]
             }
         }
     ],
-    "stub": {
-        "tracks": [
-            {
-                "track": "ot-90th-ave"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+    "routings": [
+        {
+            "when": {
+                "on": {
+                    "date": "1911-09-01"
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ot-90th-ave",
+                            "between": ["International Blvd", "Macarthur Blvd"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-09-01-ninetieth-avenue-line-began-running"],
+                        "reasoning": "East Fourteenth Street is today's International Boulevard, and the Foothill Boulevard of 1911 is at 90th Avenue today's MacArthur Boulevard. The item ends the line at Toler Heights, just beyond the boulevard, and how far beyond is not known."
+                    }
+                }
+            ]
         }
-    },
+    ],
     "page": {
         "slug": "90th-avenue",
         "title": "90th Avenue",
+        "story": [
+            [
+                {
+                    "text": "In 1910 [Oakland Traction](company:oakland-traction) asked for a franchise for a short line out 90th Avenue, then also called Grand Avenue. Neighbors objected to a single track down the middle of their newly laid roadway, and the company agreed to pave six feet of it beside the rails.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1910-11-04-franchise-on-grand-or-ninetieth-avenue"]
+                    }
+                },
+                {
+                    "text": "The first ties were laid on June 27, 1911.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-06-27-first-ties-laid-on-ninetieth-avenue"]
+                    }
+                },
+                {
+                    "text": "The line ran to Toler Heights, a tract of land for sale just beyond Foothill Boulevard and was to be known as the Toler Heights extension.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-09-01-ninetieth-avenue-line-began-running",
+                            "oakland-tribune/1911-09-01-toler-heights-extension"
+                        ]
+                    }
+                },
+                {
+                    "text": "It was a single track, which the company meant to double when enough people rode it.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-09-01-single-track-nearly-two-miles"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "By 1932 the line was a shuttle tram. That spring the motor coach line on Foothill Boulevard was extended to loop by 90th Avenue, and the tram was withdrawn.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1932-05-05-shuttle-on-ninetieth-avenue-to-be-discontinued",
+                            "oakland-tribune/1932-06-19-shuttle-on-ninetieth-avenue-discontinued"
+                        ]
+                    }
+                }
+            ]
+        ],
         "caveat": [
             {
-                "text": "A newspaper of 1911 has this line on 90th Avenue from East 14th Street to 'the boulevard'.",
-                "basis": {
-                    "claims": ["san-francisco-call/1911-06-13-new-line-in-ninetieth-avenue"]
-                }
-            },
-            {
-                "text": "That the boulevard is the one now called MacArthur Boulevard, then Foothill Boulevard, is our reading, so the upper end is not certain.",
-                "basis": {
-                    "claims": ["san-francisco-call/1911-06-13-new-line-in-ninetieth-avenue"],
-                    "reasoning": "The Call does not say which boulevard. It is taken to be the Foothill Boulevard of 1911, which at 90th Avenue is today's MacArthur Boulevard.",
-                    "inferred": true
-                }
+                "text": "How far past the boulevard the track ran is not known, and it is drawn to MacArthur Boulevard, the Foothill Boulevard of the time."
             }
         ]
     }
