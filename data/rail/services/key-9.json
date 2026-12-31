@@ -67,6 +67,28 @@
                 {
                     "legs": [
                         {
+                            "track": "ot-12th-st",
+                            "between": ["Broadway", "Lake Merritt Blvd"]
+                        },
+                        {
+                            "track": "ot-lake-merritt-blvd",
+                            "between": ["12th St", "1st Ave"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "ot-1st-ave",
+                            "between": ["Lake Merritt Blvd", "International Blvd"],
+                            "basis": {
+                                "reasoning": "A guess: no source shows a line on this street. It joins what is known on either side."
+                            }
+                        },
+                        {
+                            "track": "ot-international-blvd",
+                            "between": ["1st Ave", "23rd Ave"]
+                        },
+                        {
                             "track": "ot-23rd-ave",
                             "between": ["International Blvd", "29th Ave"],
                             "basis": {
@@ -87,13 +109,14 @@
                     ],
                     "basis": {
                         "claims": ["tundria-1932/route-9"],
-                        "reasoning": "Runs with route 1 from downtown to 23rd Avenue. Assumed: 23rd Avenue and 29th Avenue to the Park Street bridge. Downtown the list has Clay Street where a Railroad Commission decision of June 1933 has 8th and Washington streets."
+                        "reasoning": "Runs with route 1 from downtown to 23rd Avenue. Assumed: 23rd Avenue and 29th Avenue to the Park Street bridge. Downtown the list has Clay Street where a Railroad Commission decision of June 1933 has 8th and Washington streets. East 14th Street is now International Boulevard. Assumed: the 12th Street dam, now Lake Merritt Boulevard, and 1st Avenue between 12th Street and East 14th Street. The list has Clay Street and 13th Street before 12th Street. Neither is drawn: no record holds rails on them, and nothing says where the cars passed from 13th Street to 12th Street, which is drawn from Broadway."
                     }
                 }
             ],
             "incomplete": {
                 "basis": {
-                    "reasoning": "No source read names the streets from International Boulevard to the Park Street bridge. 23rd Avenue and 29th Avenue are a best reading."
+                    "claims": ["tundria-1932/route-9"],
+                    "reasoning": "No source read names the streets from International Boulevard to the Park Street bridge. 23rd Avenue and 29th Avenue are a best reading. The way by Clay Street and 13th Street downtown is not held: the list names the streets and not their ends."
                 }
             }
         }
@@ -114,6 +137,19 @@
                 "basis": {
                     "claims": ["gibbs-hill-1911/23rd-ave-unnamed", "gibbs-hill-1911/29th-ave-unnamed"],
                     "reasoning": "A map of 1911 draws a line where these two avenues lie, and letters neither."
+                }
+            },
+            {
+                "text": "A route list of December 1932 names no street between 12th Street and East 14th Street: the way past the foot of Lake Merritt is a guess.",
+                "basis": {
+                    "claims": ["tundria-1932/route-9"],
+                    "reasoning": "The list goes from 12th Street to 14th Street."
+                }
+            },
+            {
+                "text": "The list has the cars on Clay Street and 13th Street downtown, which are not drawn.",
+                "basis": {
+                    "claims": ["tundria-1932/route-9"]
                 }
             }
         ]
