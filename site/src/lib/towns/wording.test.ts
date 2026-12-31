@@ -49,9 +49,11 @@ test('a first tram known only by a day gives no count of years', () => {
     assert.equal(eraOf({ ...town, first }), 'By 1908 Albany was a tram town, and it stayed one until 1938.');
 });
 
-test('a first tram dated about a month counts about as many years', () => {
-    const first = dated('1912-06', 'about June 1912');
-    assert.equal(eraOf({ ...town, first }), 'For about 26 years, from 1912 to 1938, Albany was a tram town.');
+test('a first tram dated about a month counts its years, and one dated about a year counts about as many', () => {
+    const month = dated('1912-06', 'about June 1912');
+    assert.equal(eraOf({ ...town, first: month }), 'For 26 years, from 1912 to 1938, Albany was a tram town.');
+    const year = dated('1912', 'about 1912');
+    assert.equal(eraOf({ ...town, first: year }), 'For about 26 years, from 1912 to 1938, Albany was a tram town.');
 });
 
 test('a town with no tram line says so', () => {

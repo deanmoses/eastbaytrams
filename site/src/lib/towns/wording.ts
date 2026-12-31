@@ -34,7 +34,8 @@ export function alongOf(town: TownPage): string {
 
 /**
  * When trams ran here, in a sentence: the years where a source gives both, and the answer alone where none ran.
- * A first tram dated "about" counts "about" as many years.
+ * A first tram dated about a month or a day still fixes the year, so its years are counted as they are. One dated
+ * about a year counts "about" as many.
  * A city with more than one tram line was "a city of trams". A city with a single line was "a tram town", and so
  * was a place that is no city, however many lines it had.
  */
@@ -44,8 +45,9 @@ export function eraOf(town: TownPage): string {
     if (town.first === undefined || town.last === undefined) return `${was}.`;
     const [from, to] = [town.first.date.slice(0, 4), town.last.date.slice(0, 4)];
     // A first tram known only as running by a day gives no count of years.
-    const about = town.first.when.startsWith('about ') ? 'about ' : '';
-    return about !== '' || town.first.when === inWords(town.first.date)
+    const loose = town.first.when.startsWith('about ');
+    const about = loose && town.first.date.length === 4 ? 'about ' : '';
+    return loose || town.first.when === inWords(town.first.date)
         ? `For ${about}${String(Number(to) - Number(from))} years, from ${from} to ${to}, ${was}.`
         : `${capital(yearWords(town.first))} ${was}, and it stayed one until ${to}.`;
 }
