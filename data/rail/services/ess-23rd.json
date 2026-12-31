@@ -59,24 +59,19 @@
                     "legs": [
                         {
                             "track": "ess-23rd-st",
-                            "between": ["Macdonald Ave", "Rheem Ave"]
+                            "between": ["Macdonald Ave", "Market Ave"]
+                        },
+                        {
+                            "track": "ess-market-ave",
+                            "between": ["23rd St", "Church Ln"]
                         }
                     ],
                     "basis": {
-                        "claims": ["el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue"]
-                    },
-                    "goes on": [
-                        {
-                            "at": "Rheem Ave",
-                            "where": "north on 23rd Street and east on Market Avenue to Church Lane, in San Pablo",
-                            "basis": {
-                                "claims": [
-                                    "el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue",
-                                    "oakland-tribune/1932-07-02-twenty-third-street-coach-to-market-street"
-                                ]
-                            }
-                        }
-                    ]
+                        "claims": [
+                            "el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue",
+                            "oakland-tribune/1932-07-02-twenty-third-street-coach-to-market-street"
+                        ]
+                    }
                 }
             ]
         },
@@ -95,28 +90,22 @@
                         },
                         {
                             "track": "ess-23rd-st",
-                            "between": ["Macdonald Ave", "Rheem Ave"]
+                            "between": ["Macdonald Ave", "Market Ave"]
+                        },
+                        {
+                            "track": "ess-market-ave",
+                            "between": ["23rd St", "Church Ln"]
                         }
                     ],
                     "basis": {
                         "claims": [
                             "el-cerrito-chronology/1910-ends-of-the-grand-canyon-and-san-pablo-lines-moved",
-                            "oakland-tribune/1932-07-02-coaches-replace-two-richmond-car-lines"
+                            "oakland-tribune/1932-07-02-coaches-replace-two-richmond-car-lines",
+                            "el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue",
+                            "oakland-tribune/1932-07-02-twenty-third-street-coach-to-market-street"
                         ],
                         "reasoning": "The chronology moves the line's south end from 23rd Street to San Pablo Avenue, along Macdonald Avenue. In 1932 the Tribune still calls it the Twenty-third and Macdonald Avenue line."
-                    },
-                    "goes on": [
-                        {
-                            "at": "Rheem Ave",
-                            "where": "north on 23rd Street and east on Market Avenue to Church Lane, in San Pablo",
-                            "basis": {
-                                "claims": [
-                                    "el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue",
-                                    "oakland-tribune/1932-07-02-twenty-third-street-coach-to-market-street"
-                                ]
-                            }
-                        }
-                    ]
+                    }
                 }
             ]
         }
@@ -166,13 +155,10 @@
                 }
             },
             {
-                "text": "A local history society's chronology of 2012 has it turn east on Market Avenue and end at Church Lane.",
+                "text": "The streets north of Macdonald Avenue, and the turn east on Market Avenue to Church Lane, are from a local history society's chronology of 2012, not from a map of the time.",
                 "basis": {
                     "claims": ["el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue"]
                 }
-            },
-            {
-                "text": "The north end is not drawn."
             }
         ]
     }

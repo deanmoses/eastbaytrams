@@ -5,9 +5,12 @@
     "from": "Carlson Blvd",
     "to": "San Pablo Ave",
     "basis": {
-        "claims": ["el-cerrito-chronology/potrero-ave", "railroad-commission-volumes/potrero-ave"],
-        "against": ["oakland-tribune/1905-07-17-stege-branch"],
-        "reasoning": "The El Cerrito chronology has a line opened on 1 April 1906 from San Pablo Avenue west on Potrero Avenue to about 49th Street, a shuttle that ended when the Pullman line opened in 1909. It gives the streets in words and was not checked against a map of the time. The Oakland Tribune of 17 July 1905 has service on a Stege branch already; how the two relate was not found."
+        "claims": [
+            "el-cerrito-chronology/potrero-ave",
+            "railroad-commission-volumes/potrero-ave",
+            "oakland-tribune/1905-07-17-stege-branch"
+        ],
+        "reasoning": "The El Cerrito chronology has a line from San Pablo Avenue west on Potrero Avenue to about 49th Street, a shuttle that ended when the Pullman line opened in 1909. It gives the streets in words and was not checked against a map of the time. The Oakland Tribune of 17 July 1905 has service on a Stege branch, taken for these rails."
     },
     "owners": [
         {
@@ -45,9 +48,18 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "1906-04-01",
+                    "date": "by 1905-07-17",
                     "basis": {
-                        "claims": ["el-cerrito-chronology/1906-04-01-opened"]
+                        "claims": [
+                            "oakland-tribune/1905-07-17-stege-branch",
+                            "oakland-tribune/1905-10-24-baseball-at-east-shore-park"
+                        ],
+                        "against": [
+                            "el-cerrito-chronology/1906-04-01-opened",
+                            "el-cerrito-chronology/1906-02-17-site-bought-for-eastshore-park"
+                        ],
+                        "reasoning": "The Stege branch whose service had begun by 17 July 1905 is taken for this line: these rails led off the main line to Stege, and by that October a crowd was at East Shore Park, at their end. The chronology has the railway buy the park's site only in February 1906 and the service begin on 1 April 1906.",
+                        "inferred": true
                     }
                 }
             }

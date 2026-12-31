@@ -1,0 +1,54 @@
+{
+    "id": "ess-market-ave",
+    "name": "Market Avenue",
+    "street": "Market Ave",
+    "from": "23rd St",
+    "to": "Church Ln",
+    "basis": {
+        "claims": [
+            "el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue",
+            "gibbs-hill-1911/line-north-to-san-pablo",
+            "oakland-tribune/1932-07-02-twenty-third-street-coach-to-market-street"
+        ],
+        "reasoning": "The El Cerrito chronology has the line to San Pablo turn east from 23rd Street on Market Avenue and run five blocks to Church Lane. It gives the streets in words. The 1911 map draws the line on to the town of San Pablo, and where it ended there was not made out. The motor coach that took the trams' place in 1932 ran on 23rd Street to Market Street."
+    },
+    "owners": [
+        {
+            "company": "east-shore-and-suburban",
+            "when": {
+                "on": {
+                    "date": "1911-07"
+                }
+            },
+            "basis": {
+                "claims": ["gibbs-hill-1911/lines-of-three-companies"],
+                "reasoning": "The first reading of the map took this line for one of the East Shore and Suburban's."
+            }
+        }
+    ],
+    "use": [
+        {
+            "power": "electric",
+            "when": {
+                "from": {
+                    "date": "1906-02",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1906-02-opened"],
+                        "reasoning": "Of: the whole line."
+                    }
+                }
+            }
+        },
+        {
+            "when": {
+                "to": {
+                    "date": "1932-08-01",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1932-08-01-closed"],
+                        "reasoning": "Of: the whole line."
+                    }
+                }
+            }
+        }
+    ]
+}

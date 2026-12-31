@@ -2,22 +2,26 @@
     "id": "ess-23rd-st",
     "name": "23rd Street",
     "street": "23rd St",
-    "from": "Rheem Ave",
+    "from": "Market Ave",
     "to": "Carlson Blvd",
     "basis": {
         "claims": [
             "gibbs-hill-1911/23rd-st-unnamed",
+            "el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue",
             "el-cerrito-chronology/23rd-st",
             "railroad-commission-volumes/23rd-st-unnamed"
         ],
-        "reasoning": "North of Macdonald Avenue the 1911 map draws a line along a road it names Road No. 14, to the town of San Pablo, which is taken to be 23rd Street; where it ended was not made out. South of Macdonald Avenue the El Cerrito chronology has the Pullman line opened on 10 April 1909 on 23rd Street and Railroad Avenue, now Carlson Boulevard; it gives the streets in words and was not checked against a map of the time. A Railroad Commission decision of 19 October 1916 names the same way, with \"Twenty-third avenue\", which is taken to be 23rd Street."
+        "reasoning": "North of Macdonald Avenue the 1911 map draws a line along a road it names Road No. 14, to the town of San Pablo, which is taken to be 23rd Street. The El Cerrito chronology has the line of February 1906 run north from Macdonald Avenue on 23rd Street and turn east on Market Avenue; the map's own end was not made out, so the north end rests on the chronology's words. South of Macdonald Avenue the chronology has the Pullman line opened on 10 April 1909 on 23rd Street and Railroad Avenue, now Carlson Boulevard; it gives the streets in words and was not checked against a map of the time. A Railroad Commission decision of 19 October 1916 names the same way, with \"Twenty-third avenue\", which is taken to be 23rd Street."
     },
     "stretches": [
         {
-            "between": ["Rheem Ave", "Macdonald Ave"],
+            "between": ["Market Ave", "Macdonald Ave"],
             "basis": {
-                "claims": ["gibbs-hill-1911/23rd-st-unnamed"],
-                "reasoning": "The street is the one that fits where the line lies."
+                "claims": [
+                    "gibbs-hill-1911/23rd-st-unnamed",
+                    "el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue"
+                ],
+                "reasoning": "The street is the one that fits where the map's line lies, and the one the chronology names."
             }
         },
         {
@@ -43,7 +47,7 @@
     ],
     "use": [
         {
-            "between": ["Rheem Ave", "Macdonald Ave"],
+            "between": ["Market Ave", "Macdonald Ave"],
             "power": "electric",
             "when": {
                 "from": {
@@ -56,7 +60,7 @@
             }
         },
         {
-            "between": ["Rheem Ave", "Macdonald Ave"],
+            "between": ["Market Ave", "Macdonald Ave"],
             "when": {
                 "to": {
                     "date": "1932-08-01",
@@ -77,19 +81,6 @@
                         "claims": ["el-cerrito-chronology/1909-04-10-opened"]
                     }
                 }
-            }
-        }
-    ],
-    "goes on": [
-        {
-            "at": "Rheem Ave",
-            "where": "North on 23rd Street and east on Market Avenue to Church Lane, in San Pablo.",
-            "basis": {
-                "claims": [
-                    "el-cerrito-chronology/1906-02-line-to-san-pablo-by-23rd-street-and-market-avenue",
-                    "gibbs-hill-1911/line-north-to-san-pablo"
-                ],
-                "reasoning": "The chronology has the line run north on 23rd Street and east on Market Avenue to Church Lane, and the 1911 map draws it on to the town of San Pablo. Where the map's line ended was not made out, so the track is stopped at Rheem Avenue. No record holds the rest."
             }
         }
     ]

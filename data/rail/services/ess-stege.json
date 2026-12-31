@@ -1,6 +1,43 @@
 {
     "id": "ess-stege",
     "type": "tram",
+    "when": {
+        "from": {
+            "date": "by 1905-07-17",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1905-07-17-stege-branch",
+                    "oakland-tribune/1905-10-24-baseball-at-east-shore-park"
+                ],
+                "against": [
+                    "el-cerrito-chronology/1906-04-01-opened",
+                    "el-cerrito-chronology/1906-02-17-site-bought-for-eastshore-park"
+                ],
+                "reasoning": "The Stege branch whose service had begun by 17 July 1905 is taken for this line: these rails led off the main line to Stege, and by that October a crowd was at East Shore Park, at their end. The chronology has the railway buy the park's site only in February 1906 and the service begin on 1 April 1906.",
+                "inferred": true
+            }
+        },
+        "to": {
+            "date": "1909-04-10",
+            "basis": {
+                "claims": ["el-cerrito-chronology/1909-04-10-opened"],
+                "reasoning": "The day the Pullman line opened, whose trams ran on over these rails."
+            }
+        }
+    },
+    "names": [
+        {
+            "name": "Stege branch",
+            "when": {
+                "on": {
+                    "date": "1905-07-17"
+                }
+            },
+            "basis": {
+                "claims": ["oakland-tribune/1905-07-17-stege-branch"]
+            }
+        }
+    ],
     "operators": [
         {
             "company": "east-shore-and-suburban",
@@ -15,21 +52,94 @@
             }
         }
     ],
-    "stub": {
-        "tracks": [
-            {
-                "track": "ess-potrero-ave",
-                "between": ["49th St", "San Pablo Ave"]
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+    "routings": [
+        {
+            "when": {
+                "from": {
+                    "date": "by 1905-07-17"
+                },
+                "to": {
+                    "date": "1909-04-10"
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ess-potrero-ave",
+                            "between": ["49th St", "San Pablo Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1906-02-17-line-west-on-potrero-avenue-to-about-49th-street",
+                            "oakland-tribune/1905-07-17-stege-branch"
+                        ],
+                        "reasoning": "The streets are the chronology's, which has the line leave San Pablo Avenue at Potrero Avenue and end at about 49th Street. The newspaper of 1905 names the branch and no street."
+                    }
+                }
+            ]
         }
-    },
+    ],
     "page": {
         "slug": "east-shore-park",
         "title": "East Shore Park",
+        "story": [
+            [
+                {
+                    "text": "A shuttle tram left the main line on San Pablo Avenue for Stege, where the railway had a park of its own.",
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1906-02-17-line-west-on-potrero-avenue-to-about-49th-street",
+                            "el-cerrito-chronology/1909-04-10-opened"
+                        ]
+                    }
+                },
+                {
+                    "text": "It had bought the Stege homestead, about half-way between Point Richmond and [Oakland](town:oakland), to make a park of it under its general manager, W. S. Rheem,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1905-12-23-stege-homestead-bought-for-a-park"]
+                    }
+                },
+                {
+                    "text": "with a dance pavilion and a roller skating rink.",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1906-02-17-site-bought-for-eastshore-park"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "By October 1905 a large crowd was watching baseball at East Shore Park.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1905-10-24-baseball-at-east-shore-park"]
+                    }
+                },
+                {
+                    "text": "For a rally there at the close of the election campaign of 1906, twenty thousand free tram tickets were given out.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1906-11-04-free-street-car-tickets-to-east-shore-park"]
+                    }
+                },
+                {
+                    "text": "A Sunday school going there for an outing in 1907 was told the tram ran direct to the park, and that no intoxicants would be allowed on the grounds.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1907-06-08-county-line-car-direct-to-east-shore-park"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The shuttle ended when the [Pullman line](service:ess-pullman) opened, and that line's trams ran on over its rails.",
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1909-04-10-opened",
+                            "el-cerrito-chronology/1909-04-10-pullman-line-by-23rd-street-and-railroad-avenue"
+                        ]
+                    }
+                }
+            ]
+        ],
         "caveat": [
             {
                 "text": "The streets are from a local history society's chronology of 2012, not from a map of the time.",
@@ -41,6 +151,12 @@
                 "text": "A spur of 1916 south to East Shore Park is not drawn.",
                 "basis": {
                     "claims": ["el-cerrito-chronology/1916-spur-south-from-potrero-avenue-to-eastshore-park"]
+                }
+            },
+            {
+                "text": "The day the first tram ran was not found. A newspaper has the Stege branch in service by July 17, 1905; the chronology has the trams to the park begin on April 1, 1906.",
+                "basis": {
+                    "claims": ["oakland-tribune/1905-07-17-stege-branch", "el-cerrito-chronology/1906-04-01-opened"]
                 }
             }
         ]

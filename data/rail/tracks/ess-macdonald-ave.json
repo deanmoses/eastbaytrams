@@ -45,15 +45,16 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "1905",
+                    "date": "1905-04",
                     "basis": {
                         "claims": [
-                            "el-cerrito-chronology/1905-opened",
+                            "oakland-tribune/1905-04-29-forty-minute-service-to-the-county-line",
                             "oakland-tribune/1905-05-08-bay-view-park",
                             "oakland-tribune/1905-05-09-bay-view-park",
                             "wikipedia/1905-04-29-to-the-county-line"
                         ],
-                        "reasoning": "October 1905 by the chronology, 29 April 1905 by Wikipedia, citing a newspaper that was not seen. The Oakland Tribune's advertisement has cars running on San Pablo Avenue near Stege by 9 May 1905. Only the year is held, which all of these fit. The chronology has this part run east from the depot at 18th Street."
+                        "against": ["el-cerrito-chronology/1905-opened"],
+                        "reasoning": "The Tribune of 29 April 1905 has a tram every forty minutes between the depot and the county line from 27 April. Wikipedia has 29 April, citing a newspaper that was not seen. Only the month is held, which both fit. The chronology's October 1905 is too late: the Tribune's advertisement has cars running on San Pablo Avenue near Stege by 9 May 1905. The chronology has this part run east from the depot at 18th Street."
                     }
                 }
             }

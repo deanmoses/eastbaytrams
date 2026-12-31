@@ -1,6 +1,30 @@
 {
     "id": "ess-san-pablo",
     "type": "tram",
+    "when": {
+        "from": {
+            "date": "1905-04",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1905-04-29-forty-minute-service-to-the-county-line",
+                    "wikipedia/1905-04-29-to-the-county-line"
+                ],
+                "against": ["el-cerrito-chronology/1905-10-extension-to-the-county-line-opens"],
+                "reasoning": "The Tribune of 29 April 1905 has a tram every forty minutes between the depot and the county line from 27 April, under the heading \"Better service\", which leaves it open whether trams ran there before. Wikipedia has the extension open on 29 April, citing a newspaper that was not seen. Only the month is held, which both fit. The chronology has October 1905, which is too late: the Tribune's advertisements have trams passing Stege that May."
+            }
+        },
+        "to": {
+            "date": "1909-04",
+            "basis": {
+                "claims": [
+                    "san-francisco-call/1909-05-19-subway-completed-about-five-weeks-ago",
+                    "el-cerrito-chronology/1908-05-10-through-service-from-the-county-line"
+                ],
+                "against": ["el-cerrito-chronology/1908-05-10-macdonald-avenue-subway-in-service"],
+                "reasoning": "Once the underpass at the depot was finished the trams ran through from the county line to Point Richmond, and this was no longer a service of its own: the Macdonald Avenue line holds it from then. The San Francisco Call of 19 May 1909 has the underpass finished about five weeks before, so in April 1909. The chronology has it in service, and the through trams begin, on 10 May 1908, a year earlier: the newspaper of the time is followed."
+            }
+        }
+    },
     "operators": [
         {
             "company": "east-shore-and-suburban",
@@ -15,16 +39,50 @@
             }
         }
     ],
-    "stub": {
-        "tracks": [
-            {
-                "track": "ess-san-pablo-ave",
-                "between": ["Central Ave", "Macdonald Ave"]
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+    "routings": [
+        {
+            "when": {
+                "from": {
+                    "date": "1905-04"
+                },
+                "to": {
+                    "date": "1909-04"
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ess-macdonald-ave",
+                            "between": ["18th St", "San Pablo Ave"]
+                        },
+                        {
+                            "track": "ess-san-pablo-ave",
+                            "between": ["Macdonald Ave", "Central Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1905-opened",
+                            "oakland-tribune/1905-04-29-forty-minute-service-to-the-county-line",
+                            "el-cerrito-chronology/1905-riders-walk-across-the-southern-pacific"
+                        ],
+                        "reasoning": "The newspaper has the trams run between the Southern Pacific station and the county line, and the chronology gives the streets. The county line is taken as the track's south end at Central Avenue."
+                    },
+                    "goes on": [
+                        {
+                            "at": "Central Ave",
+                            "where": "change at the county line for Oakland Transit's trams down San Pablo Avenue",
+                            "basis": {
+                                "claims": [
+                                    "oakland-tribune/1905-05-16-oakland-cars-through-to-the-county-line",
+                                    "el-cerrito-chronology/1906-02-county-line-station-bridges-cerrito-creek"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
         }
-    }
+    ]
 }

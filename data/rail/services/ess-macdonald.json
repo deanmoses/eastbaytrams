@@ -1,6 +1,27 @@
 {
     "id": "ess-macdonald",
     "type": "tram",
+    "when": {
+        "from": {
+            "date": "1904-07-28",
+            "basis": {
+                "claims": ["oakland-tribune/1904-07-28-opened"],
+                "against": ["el-cerrito-chronology/1904-07-07-from-the-refinery-to-the-depot"],
+                "reasoning": "The Tribune of 29 July 1904 has the line opened the day before. The chronology has 7 July 1904."
+            }
+        },
+        "to": {
+            "date": "1933-11-07",
+            "basis": {
+                "claims": [
+                    "richmond-record-herald/1933-11-07-closed",
+                    "el-cerrito-chronology/1933-11-07-last-streetcar-north-of-ashby",
+                    "oakland-tribune/1933-10-31-coaches-for-richmond-as-san-pablo-avenue-is-repaved"
+                ],
+                "reasoning": "The day motor coaches began in Richmond. The last tram probably ran the evening before."
+            }
+        }
+    },
     "operators": [
         {
             "company": "east-shore-and-suburban",
@@ -15,15 +36,265 @@
             }
         }
     ],
-    "stub": {
-        "tracks": [
-            {
-                "track": "ess-macdonald-ave"
-            }
-        ],
-        "basis": {
-            "claims": ["gibbs-hill-1911/lines-of-three-companies"],
-            "reasoning": "Cars ran on these rails, so a service did. It is taken for a tram service because the rails were a tram company's."
+    "routings": [
+        {
+            "when": {
+                "from": {
+                    "date": "1904-07-28"
+                },
+                "to": {
+                    "date": "1909-04",
+                    "basis": {
+                        "claims": [
+                            "san-francisco-call/1909-05-19-subway-completed-about-five-weeks-ago",
+                            "el-cerrito-chronology/1908-05-10-through-service-from-the-county-line"
+                        ],
+                        "against": ["el-cerrito-chronology/1908-05-10-macdonald-avenue-subway-in-service"],
+                        "reasoning": "The San Francisco Call of 19 May 1909 has the underpass finished about five weeks before, so in April 1909. The chronology has it in service, and the through trams begin, on 10 May 1908, a year earlier: the newspaper of the time is followed."
+                    }
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ess-macdonald-ave",
+                            "between": ["Garrard Blvd", "18th St"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1904-07-07-from-the-refinery-to-the-depot",
+                            "oakland-tribune/1904-07-28-opened"
+                        ],
+                        "reasoning": "The chronology has the first line run from the refinery to the Southern Pacific depot at 18th Street and Macdonald Avenue."
+                    },
+                    "goes on": [
+                        {
+                            "at": "Garrard Blvd",
+                            "where": "to Point Richmond and the Standard Oil refinery",
+                            "basis": {
+                                "claims": ["el-cerrito-chronology/1904-07-07-from-the-refinery-to-the-depot"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "when": {
+                "from": {
+                    "date": "1909-04"
+                },
+                "to": {
+                    "date": "1910",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1910-direct-service-by-macdonald-avenue-discontinued"]
+                    }
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ess-macdonald-ave",
+                            "between": ["Garrard Blvd", "San Pablo Ave"]
+                        },
+                        {
+                            "track": "ess-san-pablo-ave",
+                            "between": ["Macdonald Ave", "Central Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1908-05-10-through-service-from-the-county-line",
+                            "el-cerrito-chronology/1905-opened",
+                            "san-francisco-call/1909-05-19-subway-completed-about-five-weeks-ago"
+                        ],
+                        "reasoning": "With the underpass the trams ran through from the county line. The streets east of the depot are those the chronology gives the line of 1905."
+                    },
+                    "goes on": [
+                        {
+                            "at": "Garrard Blvd",
+                            "where": "to Point Richmond and the Blake Brothers quarry",
+                            "basis": {
+                                "claims": ["el-cerrito-chronology/1908-05-10-through-service-from-the-county-line"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "when": {
+                "from": {
+                    "date": "1910"
+                }
+            },
+            "runs": [
+                {
+                    "legs": [
+                        {
+                            "track": "ess-macdonald-ave",
+                            "between": ["Garrard Blvd", "23rd St"]
+                        },
+                        {
+                            "track": "ess-23rd-st",
+                            "between": ["Macdonald Ave", "Carlson Blvd"]
+                        },
+                        {
+                            "track": "ess-carlson-blvd",
+                            "between": ["23rd St", "Potrero Ave"]
+                        },
+                        {
+                            "track": "ess-potrero-ave",
+                            "between": ["Carlson Blvd", "San Pablo Ave"]
+                        },
+                        {
+                            "track": "ess-san-pablo-ave",
+                            "between": ["Potrero Ave", "Central Ave"]
+                        }
+                    ],
+                    "basis": {
+                        "claims": [
+                            "el-cerrito-chronology/1910-direct-service-by-macdonald-avenue-discontinued",
+                            "railroad-commission-volumes/1916-10-19-by-potrero-pullman-and-twenty-third",
+                            "el-cerrito-chronology/1909-04-10-pullman-line-by-23rd-street-and-railroad-avenue"
+                        ],
+                        "reasoning": "The chronology ends the direct service between Stege Junction and 23rd Street by Macdonald Avenue in 1910. It does not say in so many words which way the main line's trams then went: the Pullman line's streets are the only other rails between the two, and in 1916 the Railroad Commission names that way as the service that made San Pablo Avenue's rails needless. The day in 1910 was not found.",
+                        "inferred": true
+                    },
+                    "goes on": [
+                        {
+                            "at": "Garrard Blvd",
+                            "where": "to Point Richmond",
+                            "basis": {
+                                "claims": ["el-cerrito-chronology/1908-05-10-through-service-from-the-county-line"]
+                            }
+                        },
+                        {
+                            "at": "Central Ave",
+                            "where": "through to Oakland along San Pablo Avenue, from 6 March 1910",
+                            "basis": {
+                                "claims": [
+                                    "oakland-tribune/1910-03-06-through-service-to-richmond",
+                                    "el-cerrito-chronology/1910-direct-service-from-oakland"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
         }
+    ],
+    "page": {
+        "slug": "macdonald-avenue",
+        "title": "Macdonald Avenue",
+        "story": [
+            [
+                {
+                    "text": "This was the first electric street railway in Contra Costa County.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1904-07-29-first-electric-street-railway-in-contra-costa"]
+                    }
+                },
+                {
+                    "text": "It joined the old town of [Richmond](town:richmond), at the Point, to the new one,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1904-07-28-opened"]
+                    }
+                },
+                {
+                    "text": "from the Standard Oil refinery to the Southern Pacific depot.",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1904-07-07-from-the-refinery-to-the-depot"]
+                    }
+                },
+                {
+                    "text": "The refinery's superintendent, W. S. Rheem, was the railway's general manager.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1904-07-29-rheem-of-standard-oil-general-manager"]
+                    }
+                },
+                {
+                    "text": "On the first day the trams were packed with people going to the celebration at Recreation Park, and nearly 3000 visitors came from other towns.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1904-07-29-cars-packed-on-the-first-day"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Rheem said that day that the line would be built on to meet the San Pablo Avenue trams from [Oakland](town:oakland).",
+                    "basis": {
+                        "claims": ["oakland-tribune/1904-07-29-road-to-be-extended-to-the-san-pablo-avenue-cars"]
+                    }
+                },
+                {
+                    "text": "From April 27, 1905 a tram ran every forty minutes between the depot and the Alameda County line,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1905-04-29-forty-minute-service-to-the-county-line"]
+                    }
+                },
+                {
+                    "text": "and land along San Pablo Avenue was sold as lying on the new line.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1905-05-09-bay-view-park"]
+                    }
+                },
+                {
+                    "text": "But the two halves did not meet. A city ordinance forbade a loaded tram to cross the Southern Pacific's tracks at the depot, so riders walked across from one tram to another.",
+                    "basis": {
+                        "claims": ["el-cerrito-chronology/1905-riders-walk-across-the-southern-pacific"]
+                    }
+                },
+                {
+                    "text": "In April 1909 the railway finished an underpass there, with a road for wagons and a sidewalk beside it, and the trams ran through.",
+                    "basis": {
+                        "claims": [
+                            "san-francisco-call/1909-05-19-subway-completed-about-five-weeks-ago",
+                            "el-cerrito-chronology/1908-05-10-through-service-from-the-county-line"
+                        ]
+                    }
+                },
+                {
+                    "text": "The Southern Pacific then fenced off the old crossing to send everyone through the underpass. The fence was torn down within days.",
+                    "basis": {
+                        "claims": ["san-francisco-call/1909-05-19-fence-across-macdonald-avenue-torn-down"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From March 6, 1910 trams ran from Seventh Street and Broadway in Oakland to Richmond with no change at the county line.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1910-03-06-through-service-to-richmond"]
+                    }
+                },
+                {
+                    "text": "In 1933 the state paid to repave San Pablo Avenue north of Ashby Avenue, and motor coaches took the trams' place between the two cities.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1933-10-31-coaches-for-richmond-as-san-pablo-avenue-is-repaved"]
+                    }
+                }
+            ]
+        ],
+        "caveat": [
+            {
+                "text": "The rails west of Garrard Boulevard, to Point Richmond and the refinery, are not drawn.",
+                "basis": {
+                    "claims": ["el-cerrito-chronology/1904-07-07-from-the-refinery-to-the-depot"]
+                }
+            },
+            {
+                "text": "The streets are from a local history society's chronology of 2012, not from a map of the time. From 1910 the trams are drawn leaving Macdonald Avenue at 23rd Street and going south by the Pullman line's streets, which is our reading of the chronology.",
+                "basis": {
+                    "claims": [
+                        "el-cerrito-chronology/1910-direct-service-by-macdonald-avenue-discontinued",
+                        "railroad-commission-volumes/1916-10-19-by-potrero-pullman-and-twenty-third"
+                    ]
+                }
+            }
+        ]
     }
 }

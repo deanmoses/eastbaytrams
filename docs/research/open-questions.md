@@ -193,8 +193,9 @@ Many questions below end at the same few sources, none of which a session can re
 - **Would settle it:** an Oakland directory or street map of about 1915.
 - **In the data, 27 December 2026:** the doubt is in the note and caveat of `ot-broadway-terrace`, and its runs were not changed.
 - **Found on 30 December 2026,** on the 1916 map at full size: it letters Broadway Terrace along the line, with Prospect Drive, Edith St, Bellevue Ave and McAdam St as cross streets, and marks END OF TRACK just past McAdam St and Bellevue Ave: `data/evidence/claims/terminal-railways-1916/broadway-terrace-end-of-track-past-mcadam-street.json`. The 1911 map letters the same line Grand Ave. Decision 2962, read as the Internet Archive's OCR text of volume 8, uses both "Grand street" and "Broadway terrace". So Grand Street is taken for Broadway Terrace, inferred, and the shuttle's end at McAdam Street is where the 1916 map ends the track. The caveat of `ot-broadway-terrace` says so.
-- **Still open:** today's names for McAdam Street, Edith Street and Bellevue Avenue, which would say whether Clarewood Drive is the right place to stop the track. `street-names.md` was not searched again for them.
 - **Found on 31 December 2026,** by chance: the Oakland Tribune of 19 June 1932, page 39, id `OT19320619.1.39` at the California Digital Newspaper Collection, has house lots at Broadway Terrace and "Harbord Drive, formerly Kdith street", which is Edith Street in rough OCR. So Edith Street is today's Harbord Drive. No claim was written.
+- **Settled on 31 December 2026:** Grand Avenue and McAdam Street are both today's Broadway Terrace. The Oakland street guide of 1911 has "BROADWAY TERRACE (late Grand av)", that of 1912 runs McAdam Street through Rockridge Park, and that of 1928 has "old McAdam changed to Broadway Terrace": `data/evidence/claims/polk-husted-directory/1911-broadway-terrace-late-grand-avenue.json`, `1912-mcadam-through-rockridge-park.json` beside it, and `data/evidence/claims/polk-directory/1928-old-mcadam-changed-to-broadway-terrace.json`. So the line ran on one street under two old names, and `ot-broadway-ter` says so.
+- **Still open:** today's name for Bellevue Avenue, and so the cross street where the track ended. The record ends it at Clarewood Drive.
 
 ### Where did the Southern Pacific's trams run in Alameda, and between its two Oakland stations?
 
@@ -430,7 +431,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Known:** `line-dates-evidence.md` has what was found of each line, under "Evidence: tram lines of Oakland, Piedmont, Alameda, San Leandro and Hayward". A day that a track's own record says was not found is not repeated here. Not found, on 27 December 2026:
     - **Openings:**
         - 23rd Ave (1893), `ot-23rd-ave`: no day
-        - Broadway Terrace (1907), `ot-broadway-ter`: no day
+        - Broadway Terrace, `ot-broadway-ter`: no first day. Searched on 31 December 2026 at the California Digital Newspaper Collection: the San Francisco Call of 1908 to 1910 for "Rock Ridge" with "car line", and the Tribune's kept texts. Found: the franchise was sold on 16 December 1907, and the Rock Ridge tram was running by 7 November 1909. Nothing between says when it began.
     - **Extensions not dated:**
         - Park Blvd line beyond Trestle Glen to Oakmore over the Leimert Bridge, `ot-park-blvd`. A search result (East Bay Hills Project, page not opened) says 1926.
         - Piedmont line to Highland Ave and Crocker Ave, `ot-highland-ave`: 1904 for the link, no date for the Crocker Ave end
@@ -439,7 +440,7 @@ Many questions below end at the same few sources, none of which a session can re
     - **Closings not dated or not confirmed:**
         - West Oakland, `ot-14th-st`, `key-wood-st` and `key-14`: when the W 14th St line and the Wood St and Peralta St track closed; what became of the west part of line 14 on 26 Sept 1943
         - Oakland Ave & Linda Ave link, `ot-linda-ave`: what the 1 May 1935 change did to it is unclear
-        - Broadway Terrace, `ot-broadway-ter`: the Commission decisions of 1927-28 are listed in the index but not printed; the final day (29 Jan 1928) is from chicagorailfan only
+        - Broadway Terrace, `ot-broadway-ter`: the last day a tram ran. Searched on 31 December 2026, the Tribune of 1927 and 1928 at the California Digital Newspaper Collection, for "Rockridge bus", "Broadway Terrace" with "street car", Rockridge with "Key System", and "Rock Ridge" with bus, "car line" and "Railroad Commission". Found: buses took the trams' place for a trial about November 1927, the company asked to give the line up on 11 February 1928, and the Commission allowed it on 10 April 1928. Not found: the day of the last tram, or anything for chicagorailfan's 29 January 1928.
         - Other East Oakland lines dropped between 1916 and 1932: only the closings of E 8th St-5th Ave, `ot-e-8th-st`, and of 90th Ave, `ot-90th-ave`, were found
         - Alameda, `ot-san-jose-ave` and `ot-high-st`: the closing of San Jose Ave; the Alameda horsecar company's own dates; the exact day in 1928 the San Jose Ave & High St line was suspended and restored
 - **Would settle it:** for a day up to about 1931, the Oakland Tribune in the California Digital Newspaper Collection, and up to about 1913 the San Francisco Call there; for a closing after that, the Commission's decisions, which the question above lists, and Sappers.
@@ -455,9 +456,17 @@ Many questions below end at the same few sources, none of which a session can re
     - **The Southern Pacific:**
         - The **Railroad Commission's and Interstate Commerce Commission's decisions** on its lines themselves. Only the company's summary of them was read.
     - **Richmond:**
-        - Which year the **Macdonald Avenue subway**, on `ess-macdonald-ave`, opened: 1908 or 1909.
-        - The day in 1910 **through cars** began between Oakland and Richmond, by `ess-san-pablo-ave`.
-        - Closing dates for the **Pullman / Cutting**, **Ohio Street**, **Stege** and **San Pablo town** lines by name: `ess-pullman`, `ess-ohio`, `ess-stege` and `ess-san-pablo-north`. The chronology gives only the 6th Street, East Richmond / 23rd Street and ferry shuttle closings before the main line's.
+        - The **day in 1910** the main line's trams left Macdonald Avenue east of 23rd Street. The El Cerrito chronology gives the year only, and that they then ran by 23rd Street and Stege Junction. That they used the Pullman line's rails on Carlson Boulevard and Potrero Avenue is inferred, in `ess-macdonald`.
+        - The **spur to East Shore Park** of 1916, which only the chronology has.
+        - The first day of the **Stege branch**, in service by 17 July 1905.
+        - Closing dates for the **Pullman / Cutting** and **Ohio Street** lines, `ess-pullman` and `ess-ohio`, and names of the time for the Macdonald Avenue and county line services.
+- **Found on 31 December 2026:**
+    - The **Macdonald Avenue underpass** was finished about April 1909, by the San Francisco Call of 19 May 1909. The chronology's 10 May 1908 is held against it in `ess-san-pablo` and `ess-macdonald`.
+    - Trams ran to the **county line** every forty minutes from 27 April 1905, by the Tribune of 29 April 1905, so April 1905 is held for the opening, and Oakland's trams met them there from 16 May 1905. **Through trams** between Oakland and Richmond began on 6 March 1910.
+    - The railway bought the **Stege homestead** for East Shore Park in December 1905, and baseball was played at the park in October 1905. The chronology's April 1906 for the branch is too late.
+    - The main line closed on 7 November 1933 because **San Pablo Avenue was repaved**, by the Tribune of 31 October 1933.
+    - **No line ran on San Pablo Avenue north of McBryde Avenue.** The record of one was removed: the map of 1911 has the line to San Pablo town on Road 14, which is 23rd Street and is `ess-23rd`, and no source of the time has rails on the avenue there.
+- **Searched on 31 December 2026,** at the California Digital Newspaper Collection: the San Francisco Call of 1908 to 1910 for Richmond's subway with "East Shore" and for "railroad fence"; the Richmond Independent of 1909 to 1911 for "Stege junction", which gave one item about a saloon; the same paper of 1915 to 1917 for "East Shore park" with spur, which gave nothing; the Tribune of 1933 for Richmond's street cars and motor coaches.
 - **Looked:** the Richmond Museum and the Point Richmond History Association's newsletters: none found online in a form that could be read.
 - **Would settle it:** Demoro and Walker for the Key System's trains; a Southern Pacific timetable; a Richmond paper; Hanson's book of 1961.
 
@@ -508,7 +517,7 @@ Many questions below end at the same few sources, none of which a session can re
     - Dwight Way and Sixth Street in Berkeley, 25 February 1909: the issues of 23 to 28 February. The line opened between 21 February and 14 March.
     - 55th Street, 1 August 1906: the issues of 30 July to 4 August. An advertisement of 11 August calls the line new.
     - Potrero Avenue, Carlson Boulevard and 23rd Street in Richmond, 1906 and April 1909: the issues of 8 to 13 April 1909 and those of December 1905 to July 1906 and March to December 1909 in the cache.
-    - Broadway Terrace, 1907: advertisements of December 1906 to March 1908 speak only of cars a block or two away.
+    - Broadway Terrace, 1907: advertisements of December 1906 to March 1908 speak only of cars a block or two away. The line was not built then: its franchise was sold on 16 December 1907.
 - **Would settle it:** the San Francisco Call at the California Digital Newspaper Collection, for 1892 to 1913, and the Tribune there for 1917 to 1931.
 
 ### Smaller doubts on the train lines' days

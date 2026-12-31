@@ -3,7 +3,7 @@
     "name": "San Pablo Avenue",
     "street": "San Pablo Ave",
     "from": "Central Ave",
-    "to": "Church Ln",
+    "to": "McBryde Ave",
     "basis": {
         "claims": [
             "el-cerrito-chronology/san-pablo-ave",
@@ -13,7 +13,7 @@
             "railroad-commission-volumes/1921-12-31-san-pablo-avenue-suspended-again",
             "railroad-commission-volumes/1916-10-19-by-potrero-pullman-and-twenty-third"
         ],
-        "reasoning": "The 1911 map names San Pablo Avenue on the East Shore and Suburban's line, which it draws in its own color. The north end, in the town of San Pablo, is a guess at where the map's line stops. A Railroad Commission decision of 23 December 1927 has the Grand Canyon Park line run north along the avenue from Macdonald Avenue to McBryde Avenue, as the El Cerrito chronology does. Between Potrero Avenue and Macdonald Avenue the track was single and carried no cars from 19 October 1916, by the Commission's decisions: service was suspended for five years from that day and for ten more from 31 December 1921, and on 15 February 1917 the company had leave to take up 57.5 feet where the Santa Fe's tracks cross. The El Cerrito chronology has the stretch given up in 1918. Whether the rails were ever lifted was not found."
+        "reasoning": "The 1911 map names San Pablo Avenue on the East Shore and Suburban's line, which it draws in its own color. North of McBryde Avenue no source has rails on the avenue: the line the map draws on to the town of San Pablo is the one on 23rd Street. A Railroad Commission decision of 23 December 1927 has the Grand Canyon Park line run north along the avenue from Macdonald Avenue to McBryde Avenue, as the El Cerrito chronology does. Between Potrero Avenue and Macdonald Avenue the track was single and carried no cars from 19 October 1916, by the Commission's decisions: service was suspended for five years from that day and for ten more from 31 December 1921, and on 15 February 1917 the company had leave to take up 57.5 feet where the Santa Fe's tracks cross. The El Cerrito chronology has the stretch given up in 1918. Whether the rails were ever lifted was not found."
     },
     "owners": [
         {
@@ -47,15 +47,16 @@
             "power": "electric",
             "when": {
                 "from": {
-                    "date": "1905",
+                    "date": "1905-04",
                     "basis": {
                         "claims": [
-                            "el-cerrito-chronology/1905-opened",
+                            "oakland-tribune/1905-04-29-forty-minute-service-to-the-county-line",
                             "oakland-tribune/1905-05-08-bay-view-park",
                             "oakland-tribune/1905-05-09-bay-view-park",
                             "wikipedia/1905-04-29-to-the-county-line"
                         ],
-                        "reasoning": "October 1905 by the chronology, 29 April 1905 by Wikipedia, citing a newspaper that was not seen. The Oakland Tribune's advertisement has cars running on San Pablo Avenue near Stege by 9 May 1905. Only the year is held, which all of these fit. The chronology has it south from Macdonald Avenue to the county line, which is taken as this track's south end at Central Avenue."
+                        "against": ["el-cerrito-chronology/1905-opened"],
+                        "reasoning": "The Tribune of 29 April 1905 has a tram every forty minutes between the depot and the county line from 27 April. Wikipedia has 29 April, citing a newspaper that was not seen. Only the month is held, which both fit. The chronology's October 1905 is too late: the Tribune's advertisement has cars running on San Pablo Avenue near Stege by 9 May 1905. The chronology has it south from Macdonald Avenue to the county line, which is taken as this track's south end at Central Avenue."
                     }
                 }
             }

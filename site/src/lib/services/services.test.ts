@@ -263,7 +263,7 @@ test('a tram service with no number has a page of its own', () => {
     assert.ok((terrace.caveat ?? []).length > 0);
     assert.deepEqual(
         terrace.span.map((fact) => fact.when),
-        ['1907', 'January 29, 1928'],
+        ['by November 7, 1909', 'about November 1927'],
     );
     // No numbered service ran along it, so no street of it is shared.
     assert.ok(terrace.streets.some((street) => street.name === 'Broadway Terrace' && street.shared.length === 0));
