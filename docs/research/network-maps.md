@@ -36,7 +36,7 @@ The owner's position, from 26 December 2026: where a line ran is a fact, and fac
 - **The 1941 site draws trams and transbay trains alike,** so it cannot sort them. It is not an independent check on the 1932 list either, because it names tundria.com among its sources.
 - **Books the 1941 site names,** not seen by any session: _Key System Streetcars_ by Vernon Sappers, and _The Key System: San Francisco and the Eastshore Empire_ by Walter Rice and Emiliano Echeverria. The first is the likeliest place to check a route in print.
 - **The 1926 map draws the trams too,** as thin lines with no name, number or legend. In Berkeley they can be told apart; in downtown Oakland and East Oakland they cannot. `open-questions.md` says what was read from them.
-- **Not found:** a ready-made GIS file of the historic lines, and a tram map of the 1920s online. Fred Bain's guide map, in 1920, 1924 and 1928 editions, is said to show the lines and is held by the Oakland Public Library and UC Berkeley. The Berkeley Historical Society lists a 1920 map of Berkeley's transit lines. Neither was seen.
+- **Not found:** a ready-made GIS file of the historic lines, and a tram map of the 1920s online. Maps of the 1920s on paper are in libraries, the company's own map of its lines of 1927 among them: `open-questions.md` lists them under "What only the owner can get". None was seen.
 - **The US Geological Survey's sheets do not mark street railways.** `open-questions.md` says what they do draw.
 
 ## The date to draw
