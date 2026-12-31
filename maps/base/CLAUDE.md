@@ -25,6 +25,8 @@ The Census marks freeways and state highways, but Shattuck, Telegraph and Broadw
 The aim is that someone who zooms to their neighborhood knows it, not a full map of parks. Add a place a resident would look for to find their own.
 
 - **`within` is the level:** a map shows the landmark where a px is fewer metres of ground than this. The whole network is about 30 m to a px on a wide screen and 80 on a phone, a town's page 8 to 16, a neighborhood 2 to 4. Neighborhood parks are at 5 or 6. Set a new one against its neighbors in `base.json`, then look.
+- **A park or a reservoir of the hills is at 24,** so that the map of the whole network, which has the towns' names, is not crowded by theirs: they come one step in. Its green and its water show at any scale.
+- **`named` is a closer level for an area's name alone,** where its outline should show farther out than its name: Treasure Island, the airport and the university have their shape on the map of the whole network and their name one step in.
 - **`name` is what the campaign calls it,** not the source's name, which goes in `census` or `padus`. Leave out accents: Northbrae has none.
 - **Try the Census first,** with `census`. Where it lacks a park or draws it badly, use the Geological Survey's inventory, with `padus`.
 - **Say which piece is meant,** since one name can be several parks, or one park in several pieces. `near` is a point inside the piece. For a city's park, `by` is its manager as the Survey writes it, and takes that manager's largest piece.
@@ -50,7 +52,6 @@ The green that shows where the hills are. The build takes every piece of the Sur
 
 - **Nothing in `base.json` lists it.** To name a park of the hills, add it as a landmark: its green is drawn already.
 - **The watershed is in it,** though no one may walk there: the water district's land is most of the green behind Berkeley and Oakland.
-- **A reservoir shows as green,** since the outline of the land round it takes it in, and the maps' water has only the bay and a few lakes.
 - **It is over half of `landmarks.json`,** which `/near` sends to the browser whole. A smaller least size adds the neighborhood parks, and about a third to the file at 2 hectares.
 
 ## Sources

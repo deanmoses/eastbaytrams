@@ -95,13 +95,17 @@ test("today's side streets are drawn only close in, and a street that only cross
         groundIn(streets, landmarks, WHOLE, scale).landmarks.flatMap((place) =>
             place.kind === 'green' ? [] : [place.name],
         );
-    assert.ok(names(60).includes('Tilden Park'));
+    assert.ok(names(20).includes('Treasure Island'));
+    // An island keeps its outline farther out than its name.
+    assert.ok(!names(60).includes('Treasure Island'));
+    assert.ok(!names(60).includes('Tilden Park'));
     assert.ok(!names(20).includes('Lake Merritt'));
     assert.ok(names(12).includes('Lake Merritt'));
     for (const place of landmarks) {
         if (place.kind === 'green') continue;
-        assert.ok(!names(place.within).includes(place.name), `${place.name} at its level`);
-        assert.ok(names(place.within * 0.99).includes(place.name), `${place.name} inside its level`);
+        const level = place.kind === 'area' ? (place.named ?? place.within) : place.within;
+        assert.ok(!names(level).includes(place.name), `${place.name} at its level`);
+        assert.ok(names(level * 0.99).includes(place.name), `${place.name} inside its level`);
     }
 
     // Open land has no level: the hills are green on a map of any scale.

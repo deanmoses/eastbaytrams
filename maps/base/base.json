@@ -175,7 +175,8 @@
       "census": "Univ of California",
       "near": [-122.259, 37.872],
       "label": [-122.2538, 37.8722],
-      "within": 100
+      "within": 100,
+      "named": 24
     },
     {
       "name": "Tilden Park",
@@ -184,7 +185,7 @@
       "near": [-122.245, 37.895],
       "label": [-122.2605, 37.9145],
       "lines": ["Tilden", "Park"],
-      "within": 100
+      "within": 24
     },
     {
       "name": "Claremont Canyon",
@@ -206,25 +207,33 @@
       "kind": "area",
       "census": "Joaquin Miller Park",
       "near": [-122.186, 37.811],
-      "within": 48
+      "within": 24
     },
     {
       "name": "Redwood Regional Park",
       "kind": "area",
       "census": "Redwood Regional Pk",
       "near": [-122.16, 37.81],
-      "within": 100
+      "within": 24
     },
     { "name": "Mills College", "kind": "area", "census": "Mills Colg", "near": [-122.183, 37.78], "within": 32 },
-    { "name": "Knowland Park", "kind": "area", "census": "Knowland Park", "near": [-122.14, 37.75], "within": 48 },
+    { "name": "Knowland Park", "kind": "area", "census": "Knowland Park", "near": [-122.14, 37.75], "within": 24 },
     {
       "name": "Oakland Airport",
       "kind": "area",
       "census": "Metropolitan Oakland International",
       "near": [-122.22, 37.72],
-      "within": 100
+      "within": 100,
+      "named": 24
     },
-    { "name": "Treasure Island", "kind": "area", "census": "Treasure Is", "near": [-122.37, 37.824], "within": 100 },
+    {
+      "name": "Treasure Island",
+      "kind": "area",
+      "census": "Treasure Is",
+      "near": [-122.37, 37.824],
+      "within": 100,
+      "named": 24
+    },
     {
       "name": "Yerba Buena Island",
       "kind": "area",
@@ -298,6 +307,42 @@
       "near": [-122.2562, 37.8046],
       "lines": ["Lake", "Merritt"],
       "within": 16
+    },
+    {
+      "name": "San Pablo Reservoir",
+      "kind": "water",
+      "census": "San Pablo Reservoir",
+      "near": [-122.2489, 37.9317],
+      "lines": ["San Pablo", "Reservoir"],
+      "within": 24,
+      "label": [-122.2489, 37.9317]
+    },
+    {
+      "name": "Briones Reservoir",
+      "kind": "water",
+      "census": "Briones Reservoir",
+      "near": [-122.2088, 37.9182],
+      "lines": ["Briones", "Reservoir"],
+      "within": 24,
+      "label": [-122.2088, 37.9182]
+    },
+    {
+      "name": "Upper San Leandro Reservoir",
+      "kind": "water",
+      "census": "Upper San Leandro Reservoir",
+      "near": [-122.0989, 37.7621],
+      "lines": ["Upper San Leandro", "Reservoir"],
+      "within": 24,
+      "label": [-122.0989, 37.7621]
+    },
+    {
+      "name": "Lake Chabot",
+      "kind": "water",
+      "census": "Lk Chabot",
+      "near": [-122.1066, 37.7224],
+      "lines": ["Lake", "Chabot"],
+      "within": 24,
+      "label": [-122.1066, 37.7224]
     },
     {
       "name": "Aquatic Park",
@@ -393,14 +438,14 @@
       "kind": "area",
       "padus": "Wildcat Canyon Regional Park",
       "near": [-122.2931, 37.934],
-      "within": 48
+      "within": 24
     },
     {
       "name": "Anthony Chabot Park",
       "kind": "area",
       "padus": "Anthony Chabot Regional Park",
       "near": [-122.1194, 37.7593],
-      "within": 100
+      "within": 24
     },
     { "name": "Albany Hill", "kind": "area", "padus": "Albany Hill Park", "by": "Albany, City of", "within": 18 },
     { "name": "Memorial Park", "kind": "area", "padus": "Albany Memorial Park", "by": "Albany, City of", "within": 5 },

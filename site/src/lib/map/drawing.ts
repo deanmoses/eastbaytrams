@@ -25,8 +25,11 @@ const M_PER_DEG = 111_320;
 const M_SQUASH = Math.cos((37.8 * Math.PI) / 180);
 // The end of a line gets a dot only if no other line comes this close, in metres.
 const CLEAR = 45;
-// Water with one of these in its name is left out: the reservoirs and lakes in the hills. "Lk Merritt" stays.
-const INLAND = ['Reservoir', 'Chabot', 'Don Castro', 'Crk'];
+// Water with one of these in its name is left out: a reservoir in Oakland that has a roof over it, and a creek.
+const INLAND = ['Central Reservoir', 'Crk'];
+// A ferry's name is set where a px shows fewer metres than this: the level of a park of the hills in maps/base/base.json.
+// On the map of the whole network it would stand among the towns' names, and its dots say what it is.
+const FERRY_NAMED = 24;
 // The kinds of line, in the order they are laid down: trains under trams, the Southern Pacific under the Key Route.
 // Where kinds share a street they lie side by side in this order, from the left of the way the file draws the street.
 export const KINDS: Kind[] = ['sp', 'key', 'tram'];
@@ -291,6 +294,17 @@ function ferryNames({ name, lines, points }: Ferry, view: View): PlaceName[] {
     });
 }
 
+/** How many metres of ground a px of the drawing shows, measured between the two ends of a line. */
+function metresToPx(points: Point[], view: View): number {
+    const [from, to] = [points[0], points.at(-1)];
+    if (!from || !to) return Infinity;
+    const ground = Math.hypot((to[0] - from[0]) * M_SQUASH, to[1] - from[1]) * M_PER_DEG;
+    const [ax, ay] = view.xy(from);
+    const [bx, by] = view.xy(to);
+    const drawn = Math.hypot(bx - ax, by - ay);
+    return drawn > 0 ? ground / drawn : Infinity;
+}
+
 /** The spot a share of the way along a line on the drawing. */
 function alongLine(pixels: Pixel[], share: number): Pixel | undefined {
     const pieces = [...stretches(pixels)].map(([from, to]) => ({
@@ -428,7 +442,9 @@ export function baseDrawing(
     };
     // Ferries that share a name went to one place, and it is set once, by whichever has room for it.
     const crossings = Map.groupBy(ferries, (ferry) => ferry.lines.join(' '));
-    for (const pair of crossings.values()) set(pair.flatMap((ferry) => ferryNames(ferry, view)));
+    for (const pair of crossings.values()) {
+        set(pair.flatMap((ferry) => (metresToPx(ferry.points, view) < FERRY_NAMED ? ferryNames(ferry, view) : [])));
+    }
     for (const landmark of base.landmarks) {
         if (set(placeNames(landmark, view)) && landmark.kind === 'point') spots.push(view.xy(landmark.at));
     }

@@ -496,9 +496,10 @@ def landmarks(roads, paths, spec):
             if len(rings) != 1:
                 raise SystemExit(f"{want['name']}: {len(rings)} Census waters of that name hold the place given")
             xs, ys = [p[0] for p in rings[0]], [p[1] for p in rings[0]]
-            middle = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+            # A reservoir that winds up its valleys has land at its middle: base.json then says where the name goes.
+            middle = tuple(want["label"]) if "label" in want else ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
             if not holds(rings[0], middle):
-                raise SystemExit(f"{want['name']}: the middle of its outline is not on the water")
+                raise SystemExit(f"{want['name']}: the place for its name is not on the water: give it a label")
             made["at"] = rounded([middle])[0]
             made["source"] = "census-areawater"
         elif "census" in want:
@@ -540,8 +541,8 @@ def landmarks(roads, paths, spec):
                 runs += cut
             made["points"] = rounded(thin(max(joined(runs), key=length)))
             made["source"] = want.get("source", "census-roads")
-        for extra in ("label", "place", "lines", "as"):  # how a map might letter the name, and draw a line
-            if extra in want:
+        for extra in ("label", "place", "lines", "as", "named"):  # how a map might letter the name, and draw a line
+            if extra in want and not (extra == "label" and want["kind"] == "water"):
                 made[extra] = want[extra]
         if "note" in want:
             made["note"] = want["note"]

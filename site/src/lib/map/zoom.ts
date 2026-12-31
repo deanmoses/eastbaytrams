@@ -134,12 +134,19 @@ export function groundIn(
     const close = scale < MINOR_WITHIN;
     return {
         streets: streets.filter((street) => (close || street.class !== 'minor') && crosses(street.points, frame)),
-        landmarks: landmarks.filter((place) => {
-            const points = landmarkPoints(place);
-            // A point is a line of no length.
-            const inside = crosses(points.length > 1 ? points : [...points, ...points], frame);
-            return inside && (place.kind === 'green' || scale < place.within);
-        }),
+        landmarks: landmarks
+            .filter((place) => {
+                const points = landmarkPoints(place);
+                // A point is a line of no length.
+                const inside = crosses(points.length > 1 ? points : [...points, ...points], frame);
+                return inside && (place.kind === 'green' || scale < place.within);
+            })
+            // An area outside the level of its name is its outline alone.
+            .map((place) =>
+                place.kind === 'area' && place.named !== undefined && scale >= place.named
+                    ? { kind: 'green' as const, ring: place.ring, source: place.source }
+                    : place,
+            ),
     };
 }
 
