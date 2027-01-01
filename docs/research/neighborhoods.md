@@ -95,11 +95,9 @@ By their ids in `data/rail/services/`. Northbrae's record names the first five b
 
 - **Traces with a page:** `northbrae-tunnel`, `fountain-walk` and `berkeley-paths`. `california-and-rose-crossing` is a few blocks south.
 - **Rejected:** `northbrae-circle-and-pillars`, which the sources above reopen for the Circle.
-- **Photographs with a record:** `northbrae-tunnel-south-portal-2011`, `northbrae-tunnel-west-end-2018` and `northbrae-tunnel-inside-2018`, all of today. No record is a historic photograph of Northbrae: `car-720-below-a-north-cragmont-billboard` is the nearest.
+- **Photographs with a record:** `the-circle-northbrae-2020` and `the-fountain-at-the-circle-northbrae-2020`, which name the neighborhood, and `northbrae-tunnel-south-portal-2011`, `northbrae-tunnel-west-end-2018` and `northbrae-tunnel-inside-2018`, which name the tunnel. All are of today. No record is a historic photograph of Northbrae: `car-720-below-a-north-cragmont-billboard` is the nearest.
 - **Photographs the campaign could publish, with no record yet,** all on Wikimedia Commons under a free license and all of today:
-    - [Northbraefountain.jpg](https://commons.wikimedia.org/wiki/File:Northbraefountain.jpg), the fountain at the Circle, 15 September 2020, CC BY-SA 4.0, credit Sfbayareahistorian.
-    - [Aerial View of Northbrae.jpg](https://commons.wikimedia.org/wiki/File:Aerial_View_of_Northbrae.jpg), the Circle from Indian Rock Park, 19 August 2020, CC BY-SA 4.0, credit Sfbayareahistorian.
-    - [Marin Circle, July 2020.JPG](https://commons.wikimedia.org/wiki/File:Marin_Circle,_July_2020.JPG), 12 July 2020, CC BY-SA 3.0, credit Pi.1415926535.
+    - [Aerial View of Northbrae.jpg](https://commons.wikimedia.org/wiki/File:Aerial_View_of_Northbrae.jpg), the Circle from Indian Rock Park, 19 August 2020, CC BY-SA 4.0, credit Sfbayareahistorian. Trees hide the Circle in it.
     - [Northbraepillar.jpg](https://commons.wikimedia.org/wiki/File:Northbraepillar.jpg), a street pillar, 10 December 2021, CC BY-SA 4.0, credit Sfbayareahistorian.
 - **Historic photographs seen and not free to use:** the East Bay Hills Project's page "1912-1920 – The Road to Northbrae" shows the station, the tunnel's mouth with the steps to the Circle, and a Key Route car at Hopkins and Sutter streets, from the collections of the Western Railway Museum and others. The plaque project's page shows a postcard of the bear fountain from a private collection and Mason-McDuffie's brochure of 1907 from the Berkeley Architectural Heritage Association's archive. A postcard printed before 1931 would be in the public domain by the first rule of `photographs.md`, but no scan free to copy was found. See `open-questions.md`.
 
