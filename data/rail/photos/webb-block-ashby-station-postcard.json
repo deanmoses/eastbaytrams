@@ -1,0 +1,28 @@
+{
+    "id": "webb-block-ashby-station-postcard",
+    "title": "The Webb Block at Ashby Station, about 1905",
+    "shows": "A tinted postcard of a long three-story building with a tiled roof, towers at its ends and rows of arched windows, its front bending with the street. Shops with awnings fill the ground floor. A horse and buggy stands in the unpaved street in front, a few people are on the sidewalk, and a utility pole stands at the right. Red lettering at the top reads 'Webb Block, Ashby Station, Berkeley, Cal.'",
+    "url": "https://old.berkeleyheritage.com/essays/ashby_station.html",
+    "file": "https://old.berkeleyheritage.com/images/ashby_station/Webb_Block.jpg",
+    "holder": "Berkeley Architectural Heritage Association, which shows it in its essay on Ashby Station. The Berkeley Historical Plaque Project gives the card as of Anthony Bruce's collection",
+    "maker": "Pacific Novelty Company, for Caldecott's Pharmacy",
+    "date": "about 1905",
+    "date from": "source",
+    "rights": {
+        "reason": "published before 1931",
+        "evidence": "A printed picture postcard, with its caption lettered in red across the sky. The heritage association's caption says it was published by the Pacific Novelty Company for Caldecott's Pharmacy, a first tenant of the building, and the Berkeley Historical Plaque Project dates the card 1905. The street in front is unpaved, with a horse and buggy and no automobile.",
+        "checked": "2026-12-31"
+    },
+    "place": {
+        "where": "Ashby Avenue at Adeline Street, Berkeley",
+        "town": "Berkeley",
+        "sure": "corner",
+        "point": [-122.26897, 37.85473],
+        "facing": "north",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-ashby-ave", "key-adeline-st", "sp-adeline-st"],
+    "services": ["ot-ashby", "key-berkeley", "sp-shattuck"],
+    "neighborhoods": ["ashby-station"]
+}

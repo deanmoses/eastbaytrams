@@ -1,0 +1,402 @@
+{
+    "id": "ashby-station",
+    "name": "Ashby Station",
+    "towns": ["Berkeley"],
+    "center": {
+        "name": "Adeline Street at Ashby Avenue",
+        "point": [-122.269, 37.8547],
+        "basis": {
+            "claims": [
+                "berkeley-architectural-heritage/webb-block-gave-the-four-corners-a-central-focus",
+                "berkeley-architectural-heritage/shops-face-each-other-where-the-ashby-station-stop-was",
+                "adeline-corridor-cultural-resources-2018/commercial-buildings-dominated-ashby-and-adeline-by-1911"
+            ],
+            "reasoning": "The heritage association has the Webb Block give the four corners at Ashby and Adeline \"a central focus\", and puts the station's stop at that crossing. The point is the corner's in maps/addresses/data/berkeley.json."
+        }
+    },
+    "qualifies": [
+        {
+            "what": "neighborhood",
+            "basis": {
+                "claims": [
+                    "berkeley-architectural-heritage/ashby-station-a-classic-streetcar-suburb-by-1911",
+                    "berkeley-architectural-heritage/ashby-station-in-the-heyday-of-the-streetcar-suburb",
+                    "esa-st-paul-terrace-2024/ashby-station-one-of-several-streetcar-suburbs",
+                    "esa-st-paul-terrace-2024/berkeley-subdivisions-became-streetcar-suburbs",
+                    "adeline-corridor-cultural-resources-2018/the-area-transformed-into-a-streetcar-suburb"
+                ],
+                "reasoning": "The heritage association's essay of 2004 is titled for it, and the survey of 2024 says it of Ashby Station by name, twice. The report of 2018, made for the city's plan for Adeline Street, says it of the whole street, of which Ashby Station is the middle."
+            }
+        },
+        {
+            "what": "center",
+            "basis": {
+                "claims": [
+                    "berkeley-architectural-heritage/shops-face-each-other-where-the-ashby-station-stop-was",
+                    "berkeley-architectural-heritage/webb-block-gave-the-four-corners-a-central-focus",
+                    "esa-st-paul-terrace-2024/planned-for-walking-with-shops-on-adeline-street"
+                ],
+                "reasoning": "The heritage association has the shops built at the crossing where the station's stop was and where the Ashby Avenue tram crossed the Key Route's trains. The survey says of Berkeley's neighborhoods, in its chapter on Ashby Station, that shops were set up along Adeline Street to serve those who lived near."
+            }
+        }
+    ],
+    "services": [
+        {
+            "service": "sp-shattuck",
+            "basis": {
+                "claims": [
+                    "berkeley-architectural-heritage/four-stations-on-the-steam-route",
+                    "berkeley-architectural-heritage/newbury-station-district-renamed-ashby-station-in-1891",
+                    "oakland-tribune/1906-09-12-handy-to-ashby-station-of-sp-and-key-route"
+                ],
+                "reasoning": "The steam railroad of 1876 up Adeline Street, whose stop just south of Ashby Avenue gave the neighborhood its first name and then its second, is this service, which the Southern Pacific ran with electric trains from 1911. An advertisement of 1906 sells a cottage as handy to the Southern Pacific's Ashby station."
+            }
+        },
+        {
+            "service": "key-berkeley",
+            "basis": {
+                "claims": [
+                    "berkeley-architectural-heritage/key-system-f-line-along-adeline-in-1903",
+                    "oakland-tribune/1906-09-12-handy-to-ashby-station-of-sp-and-key-route",
+                    "berkeley-architectural-heritage/shops-face-each-other-where-the-ashby-station-stop-was"
+                ],
+                "reasoning": "The Key Route's train along Adeline Street from 1903 is this service, and the advertisement of 1906 has a Key Route station at Ashby beside the Southern Pacific's."
+            }
+        },
+        {
+            "service": "key-4",
+            "basis": {
+                "claims": [
+                    "berkeley-architectural-heritage/red-car-called-the-shattuck",
+                    "berkeley-architectural-heritage/two-electric-lines-linked-ashby-station-in-1891",
+                    "oakland-tribune/1909-12-05-near-sf-trains-ashby-station-shattuck-cars"
+                ],
+                "reasoning": "The essay names the red Shattuck car as one of the two electric lines that served Ashby Station, and an advertisement of 1909 gives \"Shattuck cars\" beside the station. The tram on Shattuck Avenue south of Dwight Way is this service."
+            }
+        },
+        {
+            "service": "key-3",
+            "basis": {
+                "claims": [
+                    "berkeley-architectural-heritage/blue-car-called-the-lorin",
+                    "berkeley-architectural-heritage/two-electric-lines-linked-ashby-station-in-1891",
+                    "berkeley-architectural-heritage/row-of-colonial-revival-houses-where-the-lorin-car-ran"
+                ],
+                "reasoning": "The essay names the blue Lorin car on Grove Street as the other of the two electric lines that served Ashby Station. The tram on Grove Street, which is Martin Luther King Jr. Way today, is this service."
+            }
+        },
+        {
+            "service": "ot-ashby",
+            "basis": {
+                "claims": [
+                    "berkeley-architectural-heritage/ashby-avenue-line-and-its-dinky",
+                    "berkeley-architectural-heritage/shops-face-each-other-where-the-ashby-station-stop-was"
+                ]
+            }
+        },
+        {
+            "service": "sp-ellsworth",
+            "basis": {
+                "claims": ["berkeley-architectural-heritage/ellsworth-line-from-woolsey-junction-in-1911"],
+                "reasoning": "The essay counts it one of two lines added across Ashby Station after the Webb Block was built. Its rails left Adeline Street at Woolsey Street, a quarter of a mile south of the center."
+            }
+        }
+    ],
+    "tracts": [
+        {
+            "name": "Newbury Tract",
+            "basis": {
+                "claims": [
+                    "berkeley-architectural-heritage/newbury-tract-map-filed-in-1882",
+                    "berkeley-architectural-heritage/ashby-station-comprises-the-newbury-and-central-park-tracts",
+                    "adeline-corridor-cultural-resources-2018/central-park-subdivision-of-1887-few-lots-sold"
+                ],
+                "reasoning": "Mark Ashby filed its map in 1882, east of Adeline Street, and a second map a year later. When its lots first went on sale was not found, and no source of the time names a seller."
+            }
+        },
+        {
+            "name": "Central Park",
+            "seller": "J. B. Whitcomb",
+            "basis": {
+                "claims": [
+                    "adeline-corridor-cultural-resources-2018/central-park-subdivision-of-1887-few-lots-sold",
+                    "berkeley-architectural-heritage/ashby-station-comprises-the-newbury-and-central-park-tracts"
+                ],
+                "reasoning": "West of Adeline Street, on Mark Ashby's land, subdivided in 1887. The seller's name is the report's of 2018 and not a source's of the time, and deeds of 1903 to 1911 call it the Central Park tract. When its lots first went on sale was not found."
+            }
+        }
+    ],
+    "traces": ["adeline-street"],
+    "page": {
+        "slug": "ashby-station",
+        "photo": "webb-block-ashby-station-postcard",
+        "summary": "It grew up around a station on the steam railroad of 1876, and filled with houses once electric trams and the Key Route's trains came. Its shops stand where the Ashby Avenue tram crossed the trains on Adeline Street.",
+        "dates": [
+            {
+                "date": "1876",
+                "label": "First train",
+                "what": "Steam trains began running to Berkeley on a strip bought that year up Adeline Street, with a stop just south of Ashby Avenue.",
+                "basis": {
+                    "claims": [
+                        "berkeley-architectural-heritage/1876-stanford-and-shattuck-bought-the-right-of-way",
+                        "berkeley-architectural-heritage/four-stations-on-the-steam-route"
+                    ],
+                    "reasoning": "The essay gives the year of the strip and the stop's place, and not the day the stop opened."
+                }
+            },
+            {
+                "date": "1882",
+                "label": "Lots laid out",
+                "what": "Mark Ashby filed the map of the Newbury Tract, on his farm beside the station.",
+                "basis": {
+                    "claims": ["berkeley-architectural-heritage/newbury-tract-map-filed-in-1882"],
+                    "reasoning": "The day the lots first went on sale was not found."
+                }
+            },
+            {
+                "date": "1891",
+                "label": "First tram",
+                "what": "Two electric tram lines from Oakland began running past the neighborhood, one on Shattuck Avenue and one on Grove Street.",
+                "basis": {
+                    "claims": [
+                        "berkeley-architectural-heritage/two-electric-lines-linked-ashby-station-in-1891",
+                        "oakland-tribune/1891-05-14-three-days"
+                    ],
+                    "reasoning": "The newspaper has the electric cars from Oakland to Berkeley running from about May 12, 1891. It does not say by which street, so only the year is given."
+                }
+            },
+            {
+                "date": "1903-10-26",
+                "what": "The Key Route's electric trains began running along Adeline Street to the ferry for San Francisco.",
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1903-10-24-running-monday",
+                        "berkeley-gazette/1903-10-28-key-route-running-for-three-days",
+                        "berkeley-architectural-heritage/key-system-f-line-along-adeline-in-1903"
+                    ]
+                }
+            },
+            {
+                "date": "1905",
+                "label": "The Webb Block",
+                "what": "Christopher Webb built a block of five stores and ten apartments at Ashby Avenue and Adeline Street.",
+                "basis": {
+                    "claims": [
+                        "berkeley-architectural-heritage/webb-block-of-1905-five-stores-and-ten-apartments",
+                        "berkeley-architectural-heritage/webb-block-gave-the-four-corners-a-central-focus"
+                    ]
+                }
+            },
+            {
+                "date": "1909-03-10",
+                "what": "The Ashby Avenue tram began running, and crossed the trains at Adeline Street.",
+                "basis": {
+                    "claims": [
+                        "berkeley-gazette/1909-03-11-ashby-car-line-put-into-operation",
+                        "berkeley-architectural-heritage/ashby-avenue-line-and-its-dinky"
+                    ]
+                }
+            },
+            {
+                "date": "1948-11-27",
+                "label": "Last tram",
+                "what": "The last trams ran on Grove Street and Shattuck Avenue. Buses began the next day.",
+                "basis": {
+                    "claims": ["western-railroader-news/1948-11-buses-november-28"],
+                    "reasoning": "Buses were announced for Sunday, November 28, so the last trams ran the evening before."
+                }
+            },
+            {
+                "date": "1958-04-20",
+                "label": "Last train",
+                "what": "The Key System's last trains ran on Adeline Street.",
+                "basis": {
+                    "claims": ["wikipedia/1958-04-20-closed"],
+                    "reasoning": "No report of the time was seen."
+                }
+            }
+        ],
+        "story": [
+            [
+                {
+                    "text": "At Ashby Avenue and Adeline Street a group of shop buildings, all put up before 1910, face each other across a wide, curving crossing. It is where the station's stop was, and where the little [Ashby Avenue tram](service:ot-ashby) crossed [the Key Route's trains](service:key-berkeley).",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/shops-face-each-other-where-the-ashby-station-stop-was"
+                        ]
+                    }
+                },
+                {
+                    "text": "The largest is the Webb Block of 1905, five stores with ten apartments over them, its front curved to follow the street.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/webb-block-of-1905-five-stores-and-ten-apartments",
+                            "berkeley-architectural-heritage/webb-block-gave-the-four-corners-a-central-focus"
+                        ]
+                    }
+                },
+                {
+                    "text": "It made Ashby Station \"a place not simply to pass through, but also as a place to live and shop.\"",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/webb-block-gave-the-four-corners-a-central-focus"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The neighborhood began as a farm. In 1876 the railroad's backers bought a strip for [steam trains to Berkeley](service:sp-shattuck) along what is now [Adeline Street](trace:adeline-street), and it cut through Mark Ashby's land.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/1876-stanford-and-shattuck-bought-the-right-of-way",
+                            "berkeley-architectural-heritage/newbury-tract-map-filed-in-1882"
+                        ]
+                    }
+                },
+                {
+                    "text": "The trains stopped just south of Ashby Avenue, at a station called Newbury.",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/four-stations-on-the-steam-route"]
+                    }
+                },
+                {
+                    "text": "In 1882 Ashby filed the map of the Newbury Tract, which he named for his home town of Newburyport, Massachusetts.",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/newbury-tract-map-filed-in-1882"]
+                    }
+                },
+                {
+                    "text": "West of the tracks his land became the Central Park tract in 1887, and few of its lots sold.",
+                    "basis": {
+                        "claims": [
+                            "adeline-corridor-cultural-resources-2018/central-park-subdivision-of-1887-few-lots-sold"
+                        ]
+                    }
+                },
+                {
+                    "text": "Until after 1900 the station was a flag stop, reached by twelve wooden steps up from the street.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/a-flag-stop-with-twelve-wooden-steps-until-after-1900"
+                        ]
+                    }
+                },
+                {
+                    "text": "When [Berkeley](town:berkeley) took the district in, in 1891, its name was changed to Ashby Station.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/newbury-station-district-renamed-ashby-station-in-1891"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "That year two electric tram lines from Oakland reached it:",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/two-electric-lines-linked-ashby-station-in-1891"]
+                    }
+                },
+                {
+                    "text": "[the red Shattuck tram](service:key-4) on Shattuck Avenue",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/red-car-called-the-shattuck"]
+                    }
+                },
+                {
+                    "text": "and [the blue Lorin tram](service:key-3) on Grove Street, which is Martin Luther King Jr. Way today.",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/blue-car-called-the-lorin"]
+                    }
+                },
+                {
+                    "text": "In 1903 the Key Route's electric trains began running along Adeline Street to the ferry for San Francisco.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/key-system-f-line-along-adeline-in-1903",
+                            "oakland-tribune/1903-10-24-running-monday"
+                        ]
+                    }
+                },
+                {
+                    "text": "The houses came after 1900, and the lots filled once the Webb Block was begun in 1905 and the earthquake of 1906 sent San Francisco's people across the bay.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/lots-filled-after-the-webb-building-and-the-earthquake"
+                        ]
+                    }
+                },
+                {
+                    "text": "By 1911 shops dominated the crossing of Ashby Avenue and Adeline Street.",
+                    "basis": {
+                        "claims": [
+                            "adeline-corridor-cultural-resources-2018/commercial-buildings-dominated-ashby-and-adeline-by-1911"
+                        ]
+                    }
+                },
+                {
+                    "text": "That year the Southern Pacific added [a local train](service:sp-ellsworth) that left Adeline Street at Woolsey Street.",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/ellsworth-line-from-woolsey-junction-in-1911"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "A house was sold by how near it stood to the station. An advertisement of 1906 offered a new cottage \"handy to Ashby station of S. P. and Key Route\",",
+                    "basis": {
+                        "claims": ["oakland-tribune/1906-09-12-handy-to-ashby-station-of-sp-and-key-route"]
+                    }
+                },
+                {
+                    "text": "and one of 1909 a flat \"near S. F. trains. Ashby station. Shattuck cars.\"",
+                    "basis": {
+                        "claims": ["oakland-tribune/1909-12-05-near-sf-trains-ashby-station-shattuck-cars"]
+                    }
+                },
+                {
+                    "text": "The houses were laid out for people on foot, and shops opened in storefronts along Adeline Street to serve those who lived near.",
+                    "basis": {
+                        "claims": ["esa-st-paul-terrace-2024/planned-for-walking-with-shops-on-adeline-street"]
+                    }
+                },
+                {
+                    "text": "Because the neighborhood was built in so few years, its streets of houses still look of a piece.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/ashby-station-in-the-heyday-of-the-streetcar-suburb"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The tracks were taken out of Adeline Street in the 1950s.",
+                    "basis": {
+                        "claims": ["adeline-corridor-cultural-resources-2018/tracks-removed-from-adeline-in-the-1950s"]
+                    }
+                },
+                {
+                    "text": "Between 1969 and 1972 several blocks of buildings between Ashby Avenue, Martin Luther King Jr. Way and Adeline Street were cleared for the Ashby BART station and its parking lots.",
+                    "basis": {
+                        "claims": [
+                            "adeline-corridor-cultural-resources-2018/bart-station-of-1969-to-1972-removed-several-blocks",
+                            "berkeley-architectural-heritage/central-blocks-removed-in-the-1960s-for-bart"
+                        ]
+                    }
+                },
+                {
+                    "text": "BART's tracks run under the street because Mable Howard, who lived in South Berkeley, led the effort to put underground a line that would have divided the neighborhood.",
+                    "basis": {
+                        "claims": ["berkeleyside-2024/mable-howard-led-the-effort-to-underground-bart"]
+                    }
+                },
+                {
+                    "text": "The shops and houses that are left stand round the open space of the station.",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/central-blocks-removed-in-the-1960s-for-bart"]
+                    }
+                }
+            ]
+        ]
+    }
+}
