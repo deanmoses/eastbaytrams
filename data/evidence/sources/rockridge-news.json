@@ -1,0 +1,12 @@
+{
+    "id": "rockridge-news",
+    "type": "newspaper",
+    "primary": false,
+    "title": "The Rockridge News",
+    "creator": "Rockridge Community Planning Council",
+    "url": "https://news.rockridge.org/",
+    "rights": {
+        "reason": "in copyright"
+    },
+    "reliability": "The monthly paper of Rockridge's neighborhood council, published since 1986 and written by neighbors. Read in an archive of every issue that a neighbor keeps, which gives each page's text and its image: the text joins words broken by a column and sometimes runs a caption into a sentence, so check a quote against the page's image. Its history pieces name few sources. It is the neighborhood's own account of itself, and the council it speaks for takes sides on what is built there. Its dates for the trams are loose: it has them on College Avenue until 1955, and they went in 1946."
+}

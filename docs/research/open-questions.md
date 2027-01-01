@@ -620,10 +620,26 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** on 31 December 2026. The kept texts with `scripts/search_sources.py` for Elmwood Park, Berry-Bangs, Dutard and the sellers' words in the Oakland Tribune of 1902 to 1913. No Berkeley Gazette is among the kept texts. The Berkeley Architectural Heritage Association's column on public transportation, its essay on Fred C. Koerber and its page for the house tour of 2015; the plaque project's pages for the Kelsey Ranch, Ozzie's Soda Fountain and Bill's Trading Post; the city's packet of 7 May 2026 and its notice of decision; Berkeleyside of 5 June and 16 December 2026; Wikipedia on Elmwood; Southworth's paper of 2005; Wikimedia Commons' category for Elmwood; the Berkeley Historical Society's catalog. The Historical Marker Database's page for its "Elmwood" marker, number 54691, turned a script away.
 - **Would settle it:** the paper of 1997 at a library; the Berkeley Gazette of 1904 to 1907 and the Tribune of February 1906 at Newspapers.com; Breed & Bancroft's brochure, the map of 1907 and a deed, at the heritage association or the historical society; Burl Willes's "Tales from the Elmwood" (2000); a walk to the corner for the pillars.
 
+### What was not found of Rockridge
+
+- **Bears on:** the neighborhood `rockridge`, whose page is not built, and the services `key-claremont` and `ot-broadway-terrace`. `neighborhoods/rockridge.md` has what was found.
+- **Not found:**
+    - **A paper of Oakland's own,** a survey or a landmark file, that ties Rockridge to the trams. Mitchell Schwarzer's "Hella Town" and any history by the Oakland Heritage Alliance were not read.
+    - **Who owned the lots Laymance sold from 1909,** and whether the Realty Syndicate's lots of the map of Rock Ridge, deeded in May 1903, were among them. The advertisement of 20 October 1909 names "the Rock Ridge Park Company".
+    - **Whether the "Rockridge Park" of 65 acres that Birdsall & Craig sold in 1906 and 1907** is land of the later tracts.
+    - **The first day of the Key Route's trains on Claremont Avenue,** and of its station at Hudson Street. The record's 1907 is the Rockridge News's.
+    - **The first days of Hudson Park's sale and of Rock Ridge Terrace's,** and who sold Vernon Park and the other small tracts of the flatland.
+    - **The first shops on College Avenue in Oakland,** with their days. The directories of 1914 to 1928 in the kept texts were not worked through.
+    - **The Sacramento Northern's days on Shafter Avenue** from a source a claim could be made of. No track or service of it has a record.
+    - **A restriction by race in a deed,** or in an advertisement of a flatland tract.
+    - **A historic photograph free to publish.** `neighborhoods/rockridge.md` lists those seen.
+- **Looked:** on 31 December 2026. The kept texts with `scripts/search_sources.py` for Rock Ridge, Rockridge, Laymance, Hudson Park, Vernon Park, the Chimes and Shafter Avenue in the Oakland Tribune of 1903 to 1928 and the directories. Wikipedia on Rockridge and its station, LocalWiki on Rockridge and Upper Rockridge, Oakland North's index of its history of Rockridge, the planners' page of 2014, the council's history and nine issues of the Rockridge News, the East Bay Hills Project's pages for Shafter and College avenues, Calisphere and Wikimedia Commons. Oakland North's article "Hills covered in beautiful homes" was not opened past its index.
+- **Would settle it:** "Hella Town" and Robin Wolf's book of photographs of Rockridge, from Arcadia, which the Rockridge News of September 2007 writes of, at a library; Oakland's Cultural Heritage Survey at the Oakland History Center; the county recorder's deeds of 1909 for the owners and the restrictions; the Tribune of 1907 at Newspapers.com for the trains' first day and the advertisements' drawings; Husted's directories of 1906 to 1912 for the shops.
+
 ### Which East Bay places does a source call a streetcar suburb?
 
 - **Bears on:** the page that defines the term and the pages of the neighborhoods the trams built, none of them built, and the page of `piedmont`.
-- **Known:** `streetcar-suburbs.md` has the sources read, with a claim for each: Piedmont, Ashby Station and Elmwood are each called one, and the hills of Oakland and Berkeley as a whole. Elmwood's record cites its claims, and no record cites the others yet. A paper of 2005 uses the term of Rockridge, and no source read uses it of Grand Lake or Piedmont Avenue.
+- **Known:** `streetcar-suburbs.md` has the sources read, with a claim for each: Piedmont, Ashby Station and Elmwood are each called one, and the hills of Oakland and Berkeley as a whole. Elmwood's record and Rockridge's cite their claims, and no record cites the others yet. No source read uses the term of Grand Lake or Piedmont Avenue.
 - **Looked:** on 31 December 2026, the kept texts with `scripts/search_sources.py` for "streetcar suburb", and the web for the term with each town's name and with Oakland's and Berkeley's neighborhoods by name. `streetcar-suburbs.md` lists what was not found and what was not read.
 - **Blocked by:** Mitchell Schwarzer's _Hella Town_ (2021) and the paper of 1997 on Elmwood, neither of which could be opened.
 - **Would settle it:** those two; Oakland's own surveys of its neighborhoods; the historical societies of Alameda, Albany and El Cerrito.

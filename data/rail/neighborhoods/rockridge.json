@@ -1,0 +1,409 @@
+{
+    "id": "rockridge",
+    "name": "Rockridge",
+    "towns": ["Oakland"],
+    "center": {
+        "name": "College Avenue at Shafter Avenue",
+        "point": [-122.2518, 37.844],
+        "basis": {
+            "claims": [
+                "wikipedia/rockridge-bart-station-in-the-center-of-rockridge",
+                "apa-norcal-rockridge-2014/bart-station-the-central-gathering-point",
+                "rockridge-news/2009-11-sacramento-northern-stop-at-shafter-and-college"
+            ],
+            "reasoning": "Wikipedia puts the BART station in the center of Rockridge, and the planners' association calls it the neighborhood's central gathering point. The station stands over College Avenue beside Shafter Avenue, the corner where the Sacramento Northern's trains stopped. It is on the shopping street, and no source names a center apart from it. The point is the corner's in maps/addresses/data/oakland.json."
+        }
+    },
+    "qualifies": [
+        {
+            "what": "neighborhood",
+            "basis": {
+                "claims": [
+                    "southworth-2005/streetcar-suburbs-such-as-rockridge-elmwood-and-piedmont",
+                    "rockridge-news/2022-01-a-streetcar-suburb-with-taxpayer-blocks-along-the-avenue",
+                    "rockridge-news/2009-11-grew-as-a-streetcar-suburb",
+                    "rockridge-news/1995-04-shops-along-the-streetcar-lines-and-rockridge-a-prime-example"
+                ],
+                "reasoning": "A planning scholar's paper calls Rockridge a streetcar suburb. The other three are the neighborhood council's own paper: an architect who works on the avenue, a report of a historian's talk, and the council's chair."
+            }
+        },
+        {
+            "what": "shopping street",
+            "basis": {
+                "claims": [
+                    "kqed-2026/commercial-districts-along-the-streetcar-lines",
+                    "rockridge-news/1995-04-shops-along-the-streetcar-lines-and-rockridge-a-prime-example",
+                    "rockridge-news/2022-01-a-streetcar-suburb-with-taxpayer-blocks-along-the-avenue",
+                    "rockridge-news/2009-11-new-businesses-along-college-avenue-with-its-streetcar"
+                ],
+                "reasoning": "KQED names Rockridge among the shopping districts the tram lines created, and Rockridge's shops are on College Avenue. The neighborhood's paper says the same of the avenue in its own words, three times."
+            }
+        }
+    ],
+    "services": [
+        {
+            "service": "key-6",
+            "basis": {
+                "claims": [
+                    "berkeley-gazette/1905-09-21-through-service-to-oakland-by-college-avenue-and-broadway",
+                    "rockridge-news/2009-11-new-businesses-along-college-avenue-with-its-streetcar",
+                    "rockridge-news/2022-06-trolleys-on-college-avenue-trains-on-claremont-and-shafter",
+                    "oakland-tribune/1909-10-20-rock-ridge-park-by-tram",
+                    "oakland-tribune/1910-09-04-college-avenue-car-to-rock-ridge-place"
+                ],
+                "reasoning": "The Gazette has through trams to Oakland by College Avenue and Broadway from 1905, which is this service's route. The neighborhood's paper has the shops open along the avenue's tram, and the sellers of the Rock Ridge tracts sent buyers by the College Avenue trams."
+            }
+        },
+        {
+            "service": "key-claremont",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1907-05-08-hudson-park-between-the-key-route-and-the-college-avenue-cars",
+                    "oakland-tribune/1907-05-08-key-route-station-at-hudson-street",
+                    "rockridge-news/2006-03-key-trains-down-claremont-avenue-in-1907",
+                    "rockridge-news/2022-06-trolleys-on-college-avenue-trains-on-claremont-and-shafter"
+                ],
+                "reasoning": "The Key Route's line on Claremont Avenue is this service. The sellers of Hudson Park, a tract off College Avenue, sold it on a station to come at Hudson Street, and the neighborhood's paper counts the trains on Claremont Avenue among Rockridge's lines."
+            }
+        },
+        {
+            "service": "ot-broadway-terrace",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1911-06-03-rock-ridge-line-through-the-golf-links",
+                    "oakland-tribune/1912-05-29-lots-fronting-on-the-rockridge-car-line",
+                    "railroad-commission-volumes/1915-12-08-rockridge-shuttle-on-grand-street",
+                    "rockridge-news/2025-03-key-routes-that-shaped-the-neighborhood"
+                ],
+                "reasoning": "The shuttle from Broadway and College Avenue was called the Rock Ridge line, and ran to the Rock Ridge tracts the neighborhood is named for. Those tracts are on the hill east of Broadway, which some sources of today count as a neighborhood of its own, Upper Rockridge. The neighborhood's paper names Broadway Terrace among the tram routes that shaped it."
+            }
+        }
+    ],
+    "tracts": [
+        {
+            "name": "Rock Ridge Park",
+            "seller": "Laymance Real Estate Company",
+            "on sale": {
+                "date": "1909-10-17",
+                "basis": {
+                    "claims": ["oakland-tribune/1909-10-18-rock-ridge-park-opening-sale"],
+                    "reasoning": "The advertisement of Monday 18 October 1909 calls the day before the opening sale."
+                }
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1909-10-18-rock-ridge-park-opening-sale",
+                    "oakland-tribune/1909-10-18-college-avenue-cars-to-lawton-avenue",
+                    "greater-oakland-1911/rock-ridge-named-by-the-livermore-brothers"
+                ],
+                "reasoning": "The first of the three Rock Ridge tracts, entered from Broadway a block east of College Avenue at Lawton Avenue. It gave the neighborhood its name. It is east of Broadway, in what is also called Upper Rockridge."
+            }
+        },
+        {
+            "name": "Rock Ridge Place",
+            "seller": "Laymance Real Estate Company",
+            "on sale": {
+                "date": "1910-06-12",
+                "basis": {
+                    "claims": ["oakland-tribune/1910-06-13-opening-of-rock-ridge-place"],
+                    "reasoning": "The paper of Monday 13 June 1910 has the opening the day before."
+                }
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1910-06-13-opening-of-rock-ridge-place",
+                    "oakland-tribune/1910-09-04-college-avenue-car-to-rock-ridge-place"
+                ],
+                "reasoning": "The second of the three, with its entrance on Broadway, a block from the College Avenue tram."
+            }
+        },
+        {
+            "name": "Rock Ridge Terrace",
+            "seller": "Laymance Real Estate Company",
+            "on sale": {
+                "date": "1912-05",
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1912-05-25-car-with-the-disc-rock-ridge-terrace",
+                        "oakland-tribune/1912-05-29-lots-fronting-on-the-rockridge-car-line"
+                    ],
+                    "reasoning": "The advertisements of late May 1912 are of its opening sale. The first day was not found."
+                }
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1912-05-25-car-with-the-disc-rock-ridge-terrace",
+                    "oakland-tribune/1912-05-29-lots-fronting-on-the-rockridge-car-line"
+                ],
+                "reasoning": "The third and highest of the three, reached by the shuttle tram."
+            }
+        },
+        {
+            "name": "Hudson Park",
+            "seller": "Crown & Lewis",
+            "on sale": {
+                "date": "by 1907-05-08",
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1907-05-08-hudson-park-between-the-key-route-and-the-college-avenue-cars"
+                    ],
+                    "reasoning": "The advertisement of 8 May 1907 says the tract has just been opened. The first day was not found."
+                }
+            },
+            "basis": {
+                "claims": ["oakland-tribune/1907-05-08-hudson-park-between-the-key-route-and-the-college-avenue-cars"],
+                "reasoning": "On Hudson Street between Claremont Avenue and College Avenue, which is in Rockridge by every bound read."
+            }
+        },
+        {
+            "name": "Vernon Park",
+            "basis": {
+                "claims": ["rockridge-news/2009-11-a-cluster-of-tiny-subdivisions-in-1912"],
+                "reasoning": "The neighborhood's paper names it first among the small tracts that are Rockridge today. It is older than the trams: the street guide of 1900 has its streets off College Avenue."
+            }
+        }
+    ],
+    "traces": ["oakland-stairs"],
+    "page": {
+        "slug": "rockridge",
+        "photo": "college-avenue-at-the-rockridge-library-2023",
+        "summary": "It grew along the tram that ran on College Avenue from 1905, and its shops still line the avenue. Its name came down from Rock Ridge, the tracts on the hill above, which were sold from 1909 as fifteen minutes from downtown by that tram.",
+        "dates": [
+            {
+                "date": "1905-09-20",
+                "label": "First tram",
+                "what": "Trams began running through between Berkeley and Oakland by College Avenue and Broadway.",
+                "basis": {
+                    "claims": ["berkeley-gazette/1905-09-21-through-service-to-oakland-by-college-avenue-and-broadway"],
+                    "reasoning": "The first tram found on College Avenue in Rockridge. Trams had run on the Berkeley end of the avenue since May 1904."
+                }
+            },
+            {
+                "date": "1907",
+                "label": "First train",
+                "what": "The Key Route's trains to the ferry began running down Claremont Avenue.",
+                "basis": {
+                    "claims": [
+                        "rockridge-news/2006-03-key-trains-down-claremont-avenue-in-1907",
+                        "oakland-tribune/1907-05-08-key-route-station-at-hudson-street"
+                    ],
+                    "reasoning": "The neighborhood's paper gives the year, and an advertisement of 8 May 1907 has the line a few weeks from opening. The day was not found."
+                }
+            },
+            {
+                "date": "1909-10-17",
+                "label": "Lots on sale",
+                "what": "The lots of Rock Ridge Park, the first of the Rock Ridge tracts, went on sale.",
+                "basis": {
+                    "claims": ["oakland-tribune/1909-10-18-rock-ridge-park-opening-sale"],
+                    "reasoning": "The advertisement of Monday 18 October 1909 calls the day before the opening sale."
+                }
+            },
+            {
+                "date": "1917",
+                "what": "The Chimes Theater opened on College Avenue, and the shopping street came to be called the Chimes district.",
+                "basis": {
+                    "claims": ["rockridge-news/2006-03-chimes-theater-of-1917-named-the-district"]
+                }
+            },
+            {
+                "date": "1946-09-30",
+                "label": "Last tram",
+                "what": "Buses replaced the trams on College Avenue.",
+                "basis": {
+                    "claims": ["western-railroader-news/1946-10-lines-6-and-k"],
+                    "reasoning": "Line 6 was the tram on College Avenue."
+                }
+            }
+        ],
+        "story": [
+            [
+                {
+                    "text": "Rockridge's shops line College Avenue, and the avenue was a tram street. Trams let people live away from the middle of the city, and shops for the neighborhood opened along the line.",
+                    "basis": {
+                        "claims": [
+                            "rockridge-news/1995-04-shops-along-the-streetcar-lines-and-rockridge-a-prime-example",
+                            "kqed-2026/commercial-districts-along-the-streetcar-lines"
+                        ]
+                    }
+                },
+                {
+                    "text": "Modest blocks of shops and apartment buildings went up along the avenue in the early 1900s, and they are largely what stands there today.",
+                    "basis": {
+                        "claims": ["rockridge-news/2022-01-a-streetcar-suburb-with-taxpayer-blocks-along-the-avenue"]
+                    }
+                },
+                {
+                    "text": "From the beginning the avenue served the houses going up fast on either side of it.",
+                    "basis": {
+                        "claims": ["rockridge-news/2006-03-college-avenue-served-the-community-from-the-beginning"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "[Trams](service:key-6) began running through between Berkeley and Oakland by College Avenue and Broadway on September 20, 1905.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1905-09-21-through-service-to-oakland-by-college-avenue-and-broadway"
+                        ]
+                    }
+                },
+                {
+                    "text": "New businesses opened along the avenue in the years that followed.",
+                    "basis": {
+                        "claims": ["rockridge-news/2009-11-new-businesses-along-college-avenue-with-its-streetcar"]
+                    }
+                },
+                {
+                    "text": "In May 1907 a new tract, Hudson Park, was sold as lying between the College Avenue trams and [the Key Route's trains on Claremont Avenue](service:key-claremont),",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1907-05-08-hudson-park-between-the-key-route-and-the-college-avenue-cars"
+                        ]
+                    }
+                },
+                {
+                    "text": "with a station promised at Hudson Street where every train would stop.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1907-05-08-key-route-station-at-hudson-street"]
+                    }
+                },
+                {
+                    "text": "The trains began running down Claremont Avenue that year.",
+                    "basis": {
+                        "claims": ["rockridge-news/2006-03-key-trains-down-claremont-avenue-in-1907"]
+                    }
+                },
+                {
+                    "text": "A third line, the Sacramento Northern's trains to Sacramento and Chico, ran down Shafter Avenue and stopped where it meets College Avenue.",
+                    "basis": {
+                        "claims": [
+                            "rockridge-news/2009-11-sacramento-northern-stop-at-shafter-and-college",
+                            "rockridge-news/2022-06-trolleys-on-college-avenue-trains-on-claremont-and-shafter"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The name came down from the hill. Rock Ridge was 176 acres above Broadway, named by the Livermore brothers, who had owned it, for a single great rock on the hillside.",
+                    "basis": {
+                        "claims": ["greater-oakland-1911/rock-ridge-named-by-the-livermore-brothers"]
+                    }
+                },
+                {
+                    "text": "The Laymance Real Estate Company put its first tract there, Rock Ridge Park, on sale on October 17, 1909,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1909-10-18-rock-ridge-park-opening-sale"]
+                    }
+                },
+                {
+                    "text": "and told buyers it was fifteen minutes from Fourteenth Street and Broadway by the College Avenue tram.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1909-10-20-rock-ridge-park-by-tram"]
+                    }
+                },
+                {
+                    "text": "They were to ask the conductor for Lawton Avenue and walk one block east.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1909-10-18-college-avenue-cars-to-lawton-avenue"]
+                    }
+                },
+                {
+                    "text": "The same advertisement promised restrictions against \"undesirable neighbors, such as negroes and Orientals\".",
+                    "basis": {
+                        "claims": ["oakland-tribune/1909-10-18-rock-ridge-park-restrictions"]
+                    }
+                },
+                {
+                    "text": "Rock Ridge Place followed on June 12, 1910,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1910-06-13-opening-of-rock-ridge-place"]
+                    }
+                },
+                {
+                    "text": "and a [shuttle tram](service:ot-broadway-terrace) called the Rock Ridge line ran from the College Avenue trams through the golf links of the Claremont Country Club to the tracts higher up.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-06-03-rock-ridge-line-through-the-golf-links",
+                            "oakland-tribune/1912-05-29-lots-fronting-on-the-rockridge-car-line"
+                        ]
+                    }
+                },
+                {
+                    "text": "The earliest of [the stairs](trace:oakland-stairs) that climb the hill were built to serve the fast-growing neighborhood in the years after the earthquake of 1906.",
+                    "basis": {
+                        "claims": ["rockridge-news/2009-01-stairs-for-the-trolley-car-suburb"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "By 1912 the name had reached the tram street. A church on Shafter Avenue near College Avenue invited all who had no church home in \"the Rock Ridge district\",",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-02-10-church-home-in-the-rock-ridge-district"]
+                    }
+                },
+                {
+                    "text": "and neighborhood socials were held in Rock Ridge Hall, on College Avenue at Lawton Avenue.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-02-08-neighborhood-social-in-rock-ridge-hall"]
+                    }
+                },
+                {
+                    "text": "In 1917 a movie theater with a full set of chimes opened on the avenue. Other businesses took its name, and by the 1920s College Avenue was known as the Chimes district.",
+                    "basis": {
+                        "claims": ["rockridge-news/2006-03-chimes-theater-of-1917-named-the-district"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Buses replaced the trams on College Avenue on September 30, 1946.",
+                    "basis": {
+                        "claims": ["western-railroader-news/1946-10-lines-6-and-k"]
+                    }
+                },
+                {
+                    "text": "In the early 1960s, 1,400 properties, most of them houses, were pulled down for a freeway and for BART,",
+                    "basis": {
+                        "claims": ["rockridge-news/2006-03-1400-properties-demolished-for-the-freeway-and-bart"]
+                    }
+                },
+                {
+                    "text": "and the freeway cut the neighborhood in half.",
+                    "basis": {
+                        "claims": ["apa-norcal-rockridge-2014/highway-24-sliced-the-neighborhood-in-half"]
+                    }
+                },
+                {
+                    "text": "On College Avenue half the businesses came to stand empty, their storefronts boarded up.",
+                    "basis": {
+                        "claims": ["rockridge-news/2006-03-half-of-the-businesses-stood-empty"]
+                    }
+                },
+                {
+                    "text": "BART named its new station on the avenue Rockridge, to the surprise of neighbors who thought they lived in Chimes,",
+                    "basis": {
+                        "claims": ["rockridge-news/2006-03-bart-named-the-station-rockridge"]
+                    }
+                },
+                {
+                    "text": "and the station, in the middle of the freeway above College Avenue, became the neighborhood's central gathering point.",
+                    "basis": {
+                        "claims": ["apa-norcal-rockridge-2014/bart-station-the-central-gathering-point"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Rockridge is known today for the comfortable scale of its streets and blocks, its canopy of street trees and the way its buildings meet the street.",
+                    "basis": {
+                        "claims": ["southworth-2005/streetcar-suburbs-such-as-rockridge-elmwood-and-piedmont"]
+                    }
+                }
+            ]
+        ]
+    }
+}
