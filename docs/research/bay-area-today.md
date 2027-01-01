@@ -11,6 +11,8 @@ Research on current politics, plans and rules in Berkeley, the East Bay and Cali
 
 ## Bus rapid transit in Berkeley
 
+Who fought over it, what they said and where rail came into it are in `revival-attempts.md`.
+
 - **Measure KK.** In November 2008 about 77% of Berkeley voters rejected Measure KK, which would have required a public vote before any bus-only lane. Source: [Metro Magazine](https://www.metro-magazine.com/bus/news/282681/northern-california-rejects-anti-brt-measure), [Berkeley Daily Planet](https://berkeleydailyplanet.com/issue/2008-11-20/article/31669).
 - **What it meant.** That was a vote against an anti-BRT measure. Opponents disputed at the time that it showed support for BRT. Source: [Berkeley Daily Planet](https://berkeleydailyplanet.com/issue/2008-11-20/article/31669).
 - **The 2010 council vote.** At a special meeting on 29 April 2010 a motion to endorse studying the "full build" option, with dedicated bus lanes, failed 4-2-2. Source: [Berkeleyside](https://www.berkeleyside.org/2010/04/30/brt-full-build-rejected-by-city-council), [Berkeley Daily Planet](https://berkeleydailyplanet.com/issue/2010-04-30/article/35183).
@@ -28,6 +30,8 @@ Research on current politics, plans and rules in Berkeley, the East Bay and Cali
 - **The lawsuit.** A neighborhood group and other plaintiffs sued the city over the decision on 28 August 2026. Source: [Berkeley Scanner](https://www.berkeleyscanner.com/2026/09/03/community/neighborhood-group-sues-berkeley-hopkins-bike-lanes/).
 
 ## Berkeley's plans
+
+Policy T-5 in full, and the other plans that name light rail, are in `revival-attempts.md`.
 
 - **General Plan Policy T-5** is to support regional efforts toward light rail or bus rapid transit on the primary transit corridors. One of its actions is to consider bus rapid transit "as an interim and low-cost alternative to a new light rail system". Source: [Transit-First Policy Implementation Plan](https://berkeleyca.gov/sites/default/files/documents/2023-03-21%20Item%2027%20Berkeley%20Transit-First%20Policy%20Implementation%20Plan.pdf), which reproduces the policy.
 - **University Avenue.** The same plan sets a University Avenue transit corridor plan for the end of 2029. Source: [Transit-First Policy Implementation Plan](https://berkeleyca.gov/sites/default/files/documents/2023-03-21%20Item%2027%20Berkeley%20Transit-First%20Policy%20Implementation%20Plan.pdf).

@@ -14,6 +14,7 @@ What has been found out about the historic network, the towns and other cities' 
 - `network-maps.md` — the source maps and route list for a map of the network
 - `open-questions.md` — what is not known or settled, and where it has been looked for
 - `photographs.md` — which historic photographs the campaign may publish, and where they were looked for
+- `revival-attempts.md` — every proposal, study and plan since the trams stopped for rail on the streets of Berkeley and its neighbors, how each ended, the objections and who made them, and what Berkeley's plans still say. Read it before writing copy that answers an objection or cites a plan
 - `street-names.md` — what each street of the network was called then, and when its name changed
 - `streetcar-suburbs.md` — what a streetcar suburb is, which East Bay places a source calls one, and what sources say such a place is like
 - `traces.md` — what the trams left in each town that can still be seen, with the sources and photographs for each
