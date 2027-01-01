@@ -1,0 +1,392 @@
+{
+    "id": "grand-lake",
+    "name": "Grand Lake",
+    "towns": ["Oakland"],
+    "center": {
+        "name": "Grand Avenue at Lake Park Avenue",
+        "point": [-122.24801, 37.81151],
+        "basis": {
+            "claims": [
+                "wikipedia/grand-lake-theater-dominates-the-corner-of-grand-and-lake-park",
+                "east-bay-hills-project/commercial-enterprises-extending-north-along-grand-avenue"
+            ],
+            "reasoning": "Our pick: no source names a center. The neighborhood has its name from the Grand Lake Theater, which stands at this corner, and Lake Park Avenue is where its two shopping streets come closest. It is also where the Key Route's trains turned off Grand Avenue. The point is the corner's in maps/addresses/data/oakland.json."
+        }
+    },
+    "qualifies": [
+        {
+            "what": "shopping street",
+            "basis": {
+                "claims": ["kqed-2026/commercial-districts-along-the-streetcar-lines"],
+                "reasoning": "KQED names Grand Lake first among the shopping districts the tram lines created. Its shops are on Grand Avenue and Lakeshore Avenue, and a tram ran on each."
+            }
+        },
+        {
+            "what": "neighborhood",
+            "basis": {
+                "claims": [
+                    "hals-ca-167/intended-to-utilize-the-streetcar-network",
+                    "hals-ca-167/commuting-drove-the-layout",
+                    "hals-ca-167/paths-and-stairways-to-the-streetcar"
+                ],
+                "reasoning": "Said of Lakeshore Highlands and not of Grand Lake by name. The survey, whose historians include the City of Oakland's preservation planner, says the tract was laid out to use the trams and trains. The tract runs from the east side of Lakeshore Avenue, one of Grand Lake's two shopping streets, up into the hills, which sources of today call Trestle Glen and count a neighborhood of its own."
+            }
+        }
+    ],
+    "services": [
+        {
+            "service": "key-12",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1906-11-24-piedmont-terrace-by-the-lake",
+                    "localwiki/davidson-stairs-built-for-the-streetcars",
+                    "east-bay-hills-project/line-12-in-front-of-the-grand-lake-theater"
+                ],
+                "reasoning": "The tram on Grand Avenue, which became line 12. A seller of lots sent buyers by it in 1906, the stairs above the avenue are said to have been built to reach it, and it is photographed at the theater."
+            }
+        },
+        {
+            "service": "key-18",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1907-07-02-lake-shore-franchise",
+                    "oakland-tribune/1920-09-02-key-route-express-and-lakeshore-avenue-car",
+                    "east-bay-hills-project/line-18-at-the-lakeshore-avenue-shopping-district"
+                ],
+                "reasoning": "The tram on Lakeshore Avenue, which became line 18. The sellers of Lakeshore Highlands sent buyers from Oakland by it, and it is photographed taking on passengers at the avenue's shops."
+            }
+        },
+        {
+            "service": "key-22nd",
+            "basis": {
+                "claims": [
+                    "east-bay-hills-project/commercial-enterprises-extending-north-along-grand-avenue",
+                    "hals-ca-167/commuting-drove-the-layout",
+                    "oakland-tribune/1920-04-18-key-route-trains-through-lakeshore-highlands",
+                    "east-bay-hills-project/22nd-street-line-to-wesley-1919"
+                ],
+                "reasoning": "The Key Route's 22nd Street line, later the B, which from 1919 ran along Grand Avenue, turned at Lake Park Avenue and went on by Lakeshore Avenue. The sources call it the Key Route, the B line or the Lakeshore train."
+            }
+        }
+    ],
+    "tracts": [
+        {
+            "name": "Piedmont Terrace by the Lake",
+            "seller": "A. J. Snyder",
+            "on sale": {
+                "date": "by 1906-11-24",
+                "basis": {
+                    "claims": ["oakland-tribune/1906-11-24-piedmont-terrace-by-the-lake"],
+                    "reasoning": "The advertisement of 24 November 1906 has salesmen on the tract. The first day was not found."
+                }
+            },
+            "basis": {
+                "claims": ["oakland-tribune/1906-11-24-piedmont-terrace-by-the-lake"],
+                "reasoning": "Reached by the Grand Avenue trams to Perry Street. Oakland LocalWiki files its page on the tract under Grand Lake. Where Perry Street was has not been worked out: no street of Oakland has the name today."
+            }
+        },
+        {
+            "name": "Lakeshore Highlands",
+            "seller": "Walter H. Leimert Company",
+            "basis": {
+                "claims": [
+                    "lakeshore-homes-association/lakeshore-highlands-mapped-1917",
+                    "oakland-tribune/1918-06-16-dedication-of-lakeshore-highlands",
+                    "wikipedia/trestle-glen-shares-lakeshore-avenue-with-grand-lake"
+                ],
+                "reasoning": "Its map, filed in 1917, runs from Lakeshore Avenue up the hills on either side of Trestle Glen, and it was dedicated on 16 June 1918. So it takes in the east side of Grand Lake's second shopping street. The hills are called Trestle Glen today, which Wikipedia and Oakland LocalWiki count a neighborhood of its own that shares the street. The first day of sale was not found: the survey of 2022 has an advertisement of 1917."
+            }
+        }
+    ],
+    "traces": ["davidson-stairs"],
+    "page": {
+        "slug": "grand-lake",
+        "photo": "grand-lake-theater-at-night-2019",
+        "summary": "It has two shopping streets, Grand Avenue and Lakeshore Avenue, and a tram ran on each. From 1919 the Key Route's trains to the San Francisco ferry ran along both, on their way into Lakeshore Highlands, the hills above, whose paths and stairways were laid out to lead to them.",
+        "dates": [
+            {
+                "date": "1905",
+                "label": "First tram",
+                "what": "Trams were running on Grand Avenue.",
+                "basis": {
+                    "claims": ["oakland-tribune/1905-09-23-grand-avenue", "chicagorailfan/1905-opened"],
+                    "reasoning": "An advertisement has a Hollis Street and Grand Avenue tram by 23 September 1905, and does not say how far out the avenue it ran. By November 1906 a seller sent buyers by it to a tract by the lake."
+                }
+            },
+            {
+                "date": "by 1906-11-24",
+                "label": "Lots on sale",
+                "what": "Lots in Piedmont Terrace by the Lake were on sale, with buyers told to take the Grand Avenue trams.",
+                "basis": {
+                    "claims": ["oakland-tribune/1906-11-24-piedmont-terrace-by-the-lake"]
+                }
+            },
+            {
+                "date": "1918-06-16",
+                "what": "Lakeshore Highlands, the tract in the hills east of Lakeshore Avenue, was dedicated.",
+                "basis": {
+                    "claims": ["oakland-tribune/1918-06-16-dedication-of-lakeshore-highlands"]
+                }
+            },
+            {
+                "date": "1919-07-19",
+                "label": "First train",
+                "what": "The Key Route's trains to the ferry were carried on from Broadway along Grand Avenue and Lakeshore Avenue to Wesley Avenue.",
+                "basis": {
+                    "claims": [
+                        "east-bay-hills-project/22nd-street-line-to-wesley-1919",
+                        "wikipedia/b-line-to-wesley-way-1919"
+                    ],
+                    "against": ["oakland-tribune/1918-06-27-two-car-lines-and-the-key-route"],
+                    "reasoning": "No report of the time was found. An advertisement of 27 June 1918 already has the Key Route running through the heart of Lakeshore Highlands, which may be a promise: docs/research/open-questions.md has the question."
+                }
+            },
+            {
+                "date": "1926-03-06",
+                "what": "The Grand Lake Theater opened at Grand Avenue and Lake Park Avenue.",
+                "basis": {
+                    "claims": [
+                        "wikipedia/grand-lake-theater-opened-1926-03-06",
+                        "east-bay-hills-project/grand-lake-theater-opened-early-1926"
+                    ],
+                    "reasoning": "The day is Wikipedia's, which cites the opening's souvenir program, not seen. The East Bay Hills Project has early 1926."
+                }
+            },
+            {
+                "date": "1948-06",
+                "label": "Last tram",
+                "what": "Buses replaced the trams on Grand Avenue. Those on Lakeshore Avenue had stopped on March 27.",
+                "basis": {
+                    "claims": [
+                        "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                        "railroad-commission/1948-05-25-buses-on-route-10",
+                        "railroad-commission/1948-05-25-grand-and-fairview-tracks",
+                        "history-of-piedmont/1948-06-27-no-12-abandoned",
+                        "western-railroader-news/1948-03-27-closed"
+                    ],
+                    "reasoning": "Buses were announced for Grand Avenue for 20 June, and two sources give 27 June, so the month is held, as on the service's record."
+                }
+            },
+            {
+                "date": "1958-04-20",
+                "label": "Last train",
+                "what": "The trains on Grand Avenue and Lakeshore Avenue stopped.",
+                "basis": {
+                    "claims": ["wikipedia/1958-04-20-closed"],
+                    "reasoning": "19 April 1958 by some sources. No source of the time was seen."
+                }
+            }
+        ],
+        "story": [
+            [
+                {
+                    "text": "Grand Lake has two shopping streets, Grand Avenue and Lakeshore Avenue. Lake Park Avenue joins them where they come closest, at the northeast corner of Lake Merritt.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/grand-lake-theater-dominates-the-corner-of-grand-and-lake-park",
+                            "wikipedia/grand-lake-where-grand-and-lakeshore-avenues-pass-under-the-freeway"
+                        ]
+                    }
+                },
+                {
+                    "text": "The tram lines that spread Oakland out in every direction made shopping districts along the way, and Grand Lake is one of them.",
+                    "basis": {
+                        "claims": ["kqed-2026/commercial-districts-along-the-streetcar-lines"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "[Trams](service:key-12) were running on Grand Avenue in 1905,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1905-09-23-grand-avenue", "chicagorailfan/1905-opened"]
+                    }
+                },
+                {
+                    "text": "and in November 1906 a seller of lots in Piedmont Terrace by the Lake told buyers to take the Grand Avenue trams to Perry Street.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1906-11-24-piedmont-terrace-by-the-lake"]
+                    }
+                },
+                {
+                    "text": "On July 1, 1907 the city granted a franchise for [a second tram line](service:key-18), along Lakeshore Avenue to the tracks on Grand Avenue.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1907-07-02-lake-shore-franchise"]
+                    }
+                },
+                {
+                    "text": "The day its trams began was not found."
+                },
+                {
+                    "text": "[The Davidson Stairs](trace:davidson-stairs), which climb from Grand Avenue to the streets above, are said to have been built so that people could reach the trams.",
+                    "basis": {
+                        "claims": ["localwiki/davidson-stairs-built-for-the-streetcars"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The valley east of Lakeshore Avenue had been a park, which picnickers reached by a tram that crossed it on a wooden trestle. The trestle left it [the name Trestle Glen](trace:trestle-glen-name).",
+                    "basis": {
+                        "claims": [
+                            "lakeshore-homes-association/wooden-trestle-across-indian-gulch",
+                            "localwiki/trestle-glen-named-for-the-trestle"
+                        ]
+                    }
+                },
+                {
+                    "text": "The Realty Syndicate bought the estate in 1904,",
+                    "basis": {
+                        "claims": ["lakeshore-homes-association/syndicate-acquired-sather-estate"]
+                    }
+                },
+                {
+                    "text": "and in 1917 the Lakeshore Highlands Company filed a map of house lots over the hills on either side of the glen, from Lakeshore Avenue up.",
+                    "basis": {
+                        "claims": ["lakeshore-homes-association/lakeshore-highlands-mapped-1917"]
+                    }
+                },
+                {
+                    "text": "Its owners hired the Olmsted Brothers, landscape architects, to design it,",
+                    "basis": {
+                        "claims": ["hals-ca-167/olmsted-brothers-retained"]
+                    }
+                },
+                {
+                    "text": "and it was dedicated on June 16, 1918.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1918-06-16-dedication-of-lakeshore-highlands"]
+                    }
+                },
+                {
+                    "text": "The tract was meant for people who would ride. Its sidewalks were made generous,",
+                    "basis": {
+                        "claims": ["hals-ca-167/intended-to-utilize-the-streetcar-network"]
+                    }
+                },
+                {
+                    "text": "and narrow paths and stairways between its streets gave a shortcut to the line.",
+                    "basis": {
+                        "claims": ["hals-ca-167/paths-and-stairways-to-the-streetcar"]
+                    }
+                },
+                {
+                    "text": "Those hills are called Trestle Glen today, and share Lakeshore Avenue's shops with Grand Lake.",
+                    "basis": {
+                        "claims": ["wikipedia/trestle-glen-shares-lakeshore-avenue-with-grand-lake"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Eleven days after the dedication the sellers advertised that two tram lines brought the tract within eight or nine minutes of City Hall, and that the Key Route ran through the heart of it.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1918-06-27-two-car-lines-and-the-key-route"]
+                    }
+                },
+                {
+                    "text": "[The Key Route's trains](service:key-22nd) to the San Francisco ferry were carried on from Broadway along Grand Avenue and Lakeshore Avenue to Wesley Avenue on July 19, 1919,",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/22nd-street-line-to-wesley-1919",
+                            "wikipedia/b-line-to-wesley-way-1919"
+                        ]
+                    }
+                },
+                {
+                    "text": "and on November 8, 1920 to Underhills Road, up a tree-lined strip of their own north of Trestle Glen Road.",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/22nd-street-line-to-underhills-1920",
+                            "hals-ca-167/commuting-drove-the-layout"
+                        ]
+                    }
+                },
+                {
+                    "text": "In September 1920 buyers from San Francisco were told to take the Key Route's Lakeshore Avenue express, and buyers from Oakland the Lakeshore Avenue tram.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1920-09-02-key-route-express-and-lakeshore-avenue-car"]
+                    }
+                },
+                {
+                    "text": "The sellers promised \"protection for all time against undesirable buildings or class of owners\".",
+                    "basis": {
+                        "claims": ["oakland-tribune/1920-04-18-protection-against-undesirable-class-of-owners"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The trains turned off Grand Avenue at Lake Park Avenue. The Grand Lake Theater went up at that corner as shops began to spread north along Grand Avenue,",
+                    "basis": {
+                        "claims": [
+                            "east-bay-hills-project/commercial-enterprises-extending-north-along-grand-avenue",
+                            "wikipedia/grand-lake-theater-dominates-the-corner-of-grand-and-lake-park"
+                        ]
+                    }
+                },
+                {
+                    "text": "and opened on March 6, 1926.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/grand-lake-theater-opened-1926-03-06",
+                            "east-bay-hills-project/grand-lake-theater-opened-early-1926"
+                        ]
+                    }
+                },
+                {
+                    "text": "Lakeshore Avenue was a street of houses when the trains came. Shops followed from the fall of 1927, most of them on its west side, pressed for by the homeowners of Lakeshore Highlands and by builders. The first was a drugstore at number 3407.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/shops-came-to-lakeshore-avenue-from-1927"]
+                    }
+                },
+                {
+                    "text": "In 1947 a tram of line 12 was photographed in front of the theater,",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/line-12-in-front-of-the-grand-lake-theater"]
+                    }
+                },
+                {
+                    "text": "and in March 1948 one of line 18 taking on passengers beside the shops of Lakeshore Avenue.",
+                    "basis": {
+                        "claims": ["east-bay-hills-project/line-18-at-the-lakeshore-avenue-shopping-district"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The last trams ran on Lakeshore Avenue on the evening of March 27, 1948,",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-03-27-closed"]
+                    }
+                },
+                {
+                    "text": "and buses replaced those on Grand Avenue that June.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                            "railroad-commission/1948-05-25-buses-on-route-10",
+                            "railroad-commission/1948-05-25-grand-and-fairview-tracks",
+                            "history-of-piedmont/1948-06-27-no-12-abandoned"
+                        ]
+                    }
+                },
+                {
+                    "text": "The trains ran until April 20, 1958.",
+                    "basis": {
+                        "claims": ["wikipedia/1958-04-20-closed"]
+                    }
+                },
+                {
+                    "text": "A freeway now passes over both avenues, and covers the south side of Lake Park Avenue.",
+                    "basis": {
+                        "claims": [
+                            "wikipedia/grand-lake-where-grand-and-lakeshore-avenues-pass-under-the-freeway",
+                            "east-bay-hills-project/lake-park-avenue-is-now-freeway"
+                        ]
+                    }
+                }
+            ]
+        ]
+    }
+}

@@ -236,11 +236,18 @@ Many questions below end at the same few sources, none of which a session can re
 - **Looked:** the notes of `key-9` and of the Park Street line in the old data, on 28 December 2026. No map was read for it.
 - **Would settle it:** the 1911 or 1916 map read at the foot of 23rd Avenue; a Sanborn fire insurance map of the bridge's approach.
 
+### When did the Key Route's trains first run on Grand Avenue and Lakeshore Avenue?
+
+- **Bears on:** `key-22nd`, the tracks `key-lake-park-ave` and `key-trestle-glen`, and the neighborhood `grand-lake`.
+- **Known:** the data has the line carried on from Broadway to Wesley Avenue on 19 July 1919 and to Underhills Road on 8 November 1920, both from the East Bay Hills Project, with Wikipedia. Two advertisements for Lakeshore Highlands read otherwise. On 27 June 1918 "the Key Route" already "runs through the heart of the property", with directions from San Francisco by the "Grand-Lakeshore Key to terminus in property": `data/evidence/claims/oakland-tribune/1918-06-27-two-car-lines-and-the-key-route.json`. On 18 April 1920 it "is now running trains through Lakeshore Highlands to the end of the Lakeshore Avenue line on regular schedule": `data/evidence/claims/oakland-tribune/1920-04-18-key-route-trains-through-lakeshore-highlands.json`. An advertisement may run ahead of the facts, and a train may have run through over the trams' rails before the line's own were laid.
+- **Looked:** on 31 December 2026, the Oakland Tribune of 16 and 27 June 1918, 19 and 20 July 1919, 18 April, 29 August and 2 September 1920 and 7 and 8 November 1920, as OCR text from the Internet Archive. No report of either opening was found in the issues of July 1919 or November 1920.
+- **Would settle it:** the Tribune of June 1918 to November 1920 read as scans for a report of the first train; Demoro's "The Key Route"; the Railroad Commission's decisions of 1918 to 1920 on the extension.
+
 ### At which end of Walavista Avenue did route 18 stop?
 
 - **Bears on:** `key-18`, and the track `ot-lakeshore-ave`.
 - **Known:** the 1932 list ends route 18 at "Lakeshore Av., Walavista Av." Walavista Avenue meets Lakeshore Avenue twice, about 720 m apart along it. The map build draws the line to the nearer meeting, and the check of legs takes the same one. `line-dates.md` has the extension to Walavista Avenue as not dated.
-- **Looked:** the repo's research, on 28 December 2026.
+- **Looked:** the repo's research, on 28 December 2026. On 31 December 2026, the East Bay Hills Project's page on the trams of Lakeshore, <https://eastbayhillsproject.org/gallery/transportation-corridors-and-lakeshore-streetcars-and-buses/>: it has the line end on a strip of its own "between Portal and Carlston Aves., just northwest of Manadana Blvd.", now a public walkway, with trams coming down Walavista Avenue's hill at Arimo Avenue and turning left onto Lakeshore Avenue. That is the further meeting and beyond it, over rails the data does not hold. Nothing was changed.
 - **Would settle it:** Sappers; the 1927 map read at the head of Lakeshore Avenue.
 
 ### Did the Chestnut Street route end at First Street or at Second Street?
