@@ -16,3 +16,4 @@ A neighborhood is a part of a town that people know by a name today, and that th
 - **A line a source ties to the neighborhood only by its place is left off `services`.** Write which were left off, and why, in the research, so that the next session does not add them.
 - **No boundary is written anywhere in a record,** though a source gives one: sources disagree, and a page draws none.
 - **Work out the center's `point`,** as `.claude/rules/trace-records.md` says of a trace's. `site/check-data.ts` refuses a service the built map draws far from it, and catches no other wrong point.
+- **A `summary` goes on from the page's own first sentence,** "Northbrae is a historic tram neighborhood in Berkeley." So it begins "It was", and does not say again that it is a neighborhood or which town it is in. The list of neighborhoods shows it under the name. It may link its words as a passage's `text` does.

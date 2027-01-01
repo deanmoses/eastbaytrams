@@ -1,0 +1,19 @@
+{
+    "id": "northbrae-stone-pillars",
+    "status": "rejected",
+    "name": "Northbrae’s stone pillars",
+    "kind": "structure",
+    "town": "Berkeley",
+    "where": "Street corners through Northbrae",
+    "basis": {
+        "claims": [
+            "apa-northbrae-2011/stone-pillars-and-circle-remain",
+            "berkeley-historical-plaque-project/northbrae-opened-in-1907"
+        ]
+    },
+    "rejection": {
+        "rule": "not-of-the-trams",
+        "reasoning": "The pillars stand, and Northbrae was sold as the trains reached it. But no source read says that they were built for the trains or because of them: the plaque has them designed as street markers, and they are the land company's ornaments. They were judged with the Circle, which sources of 1911 tie to the station and which is the trace `northbrae-circle`.",
+        "reopen": "A source that ties the pillars to the trains, as one that has a pillar mark a stop or the way to a station. The Oakland Tribune of 19 November 1911 and the plaque \"Northbrae Public Improvements\" were read and say nothing of it."
+    }
+}

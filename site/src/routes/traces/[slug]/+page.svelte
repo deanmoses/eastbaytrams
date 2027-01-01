@@ -12,6 +12,7 @@ and a section with no data is left off.
     import Notice from '#lib/blocks/Notice.svelte';
     import PageHead from '#lib/blocks/PageHead.svelte';
     import PageTitle from '#lib/blocks/PageTitle.svelte';
+    import Passages from '#lib/blocks/Passages.svelte';
     import Photographs from '#lib/blocks/Photographs.svelte';
     import Notes from '#lib/blocks/Notes.svelte';
     import Story from '#lib/blocks/Story.svelte';
@@ -72,7 +73,7 @@ and a section with no data is left off.
             { href: resolve('/traces'), text: 'Traces of the trams' },
         ]}
     >
-        <p>{trace.summary}</p>
+        <p><Passages passages={[trace.opening]} /></p>
         <Facts {facts} />
     </PageTitle>
 

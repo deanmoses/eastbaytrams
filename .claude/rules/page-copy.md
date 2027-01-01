@@ -24,8 +24,10 @@ A record's `page` is copy for the website, cited like any fact: its words name t
 
 A passage's `text` may link its words to another record's page. The schema of a passage says how a link is written.
 
-- **Link a service, a company, a town or a trace where the copy first names it,** and not again in the same story.
-- **Link only a record that has a page.** A rejected trace has none, and no neighborhood has one yet, so there is no link to a neighborhood. `site/check-data.ts` refuses the link.
+- **Link a service, a company, a town, a neighborhood or a trace where the copy first names it,** and not again in the same story.
+- **Link only a record that has a page.** A rejected trace has none. `site/check-data.ts` refuses the link.
+- **Link "streetcar suburb" to the page that explains it,** as `[a streetcar suburb](page:streetcar-suburbs)`, where a story first says it. `PAGES` in `site/src/lib/links/links.ts` holds the pages a link may name so.
+- **A neighborhood's `summary` and a trace's may link their words too,** since the page draws each under its heading. No other record's may. A record linked there is not linked again in the story.
 - **The words in the link are the copy's own,** as `the railway` or `Oakland Traction`: write the sentence first, then mark the words.
 - **A link never crosses from one passage to the next.** Cut the passage elsewhere, or link fewer words.
 - **Link to a page elsewhere only where a reader gains by leaving:** a source is cited by its claim, never by a link in the copy.

@@ -2,14 +2,29 @@
 // `[Oakland Traction](company:oakland-traction)`, or to a page elsewhere, as `[the map](https://example.org/map)`.
 // The pages draw them through src/lib/sources/prose.ts, and site/check-data.ts holds the records to what is read
 // here, so the two never disagree on what a link is. It reads no file itself.
+import { NEIGHBORHOODS_LIVE } from '../neighborhoods/live.ts';
 
 /** The kinds of record a link may name, each with the folder of its pages. */
-export const FOLDER_OF = { service: 'services', company: 'companies', town: 'towns', trace: 'traces' } as const;
+export const FOLDER_OF = {
+    service: 'services',
+    company: 'companies',
+    town: 'towns',
+    trace: 'traces',
+    neighborhood: 'neighborhoods',
+} as const;
+
+/**
+ * The pages a link may name that are no record's, each with its address: `page:streetcar-suburbs`. A page is added
+ * here only where the stories have a term it explains.
+ */
+export const PAGES = {
+    'streetcar-suburbs': '/streetcar-suburbs',
+} as const;
 
 /** A run of a passage's words: plain, or the words of a link with where it leads. */
 export interface Part {
     words: string;
-    /** Where a link leads, as it is written: `company:key-system` or an address on the web. */
+    /** Where a link leads, as it is written: `company:key-system`, `page:streetcar-suburbs` or an address on the web. */
     to?: string;
 }
 
@@ -54,16 +69,21 @@ export const plainOf = (text: string): string =>
 /** Whether a link leads to a page elsewhere on the web. */
 const isOutside = (to: string): boolean => /^https?:\/\//v.test(to);
 
-/** The address of every record's page. A record with no page has none, so nothing can link to it. */
+/**
+ * The address of every record's page, and of each of `PAGES`. A record with no page has none, so nothing can link
+ * to it. No neighborhood has one while the neighborhoods' pages are not published.
+ */
 export function addressesOf(records: Record<keyof typeof FOLDER_OF, Paged[]>): Addresses {
-    const kinds = ['service', 'company', 'town', 'trace'] as const;
-    return new Map(
-        kinds.flatMap((kind) =>
+    const kinds: (keyof typeof FOLDER_OF)[] = ['service', 'company', 'town', 'trace'];
+    if (NEIGHBORHOODS_LIVE) kinds.push('neighborhood');
+    return new Map([
+        ...kinds.flatMap((kind) =>
             records[kind].flatMap((record): [string, string][] =>
                 record.page === undefined ? [] : [[`${kind}:${record.id}`, `/${FOLDER_OF[kind]}/${record.page.slug}`]],
             ),
         ),
-    );
+        ...Object.entries(PAGES).map(([id, path]): [string, string] => [`page:${id}`, path]),
+    ]);
 }
 
 /** The first bracket, asterisk or backtick in words that hold no link: a page would show it as it is typed. */
@@ -83,10 +103,9 @@ export function faultsOf(text: string, addresses: Addresses): string[] {
         if (isOutside(part.to)) return URL.canParse(part.to) ? [] : [`links to ${part.to}, which is no whole address`];
         if (addresses.has(part.to)) return [];
         const kind = part.to.slice(0, Math.max(0, part.to.indexOf(':')));
-        const what = Object.hasOwn(FOLDER_OF, kind)
-            ? 'no record with a page'
-            : 'neither a record, as company:key-system, nor an address on the web';
-        return [`links to ${part.to}, which is ${what}`];
+        if (Object.hasOwn(FOLDER_OF, kind)) return [`links to ${part.to}, which is no record with a page`];
+        if (kind === 'page') return [`links to ${part.to}, which is no page a link may name`];
+        return [`links to ${part.to}, which is neither a record, as company:key-system, nor an address on the web`];
     });
 }
 

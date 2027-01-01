@@ -11,7 +11,7 @@ Northbrae passes on two sources that agree, one of the time and one of today.
 - **The sellers sold the lots for shops at the terminus before the first train.** Mason-McDuffie's sales manager, in the Tribune of 12 November 1911: "The limited business area at the Key Route terminus in Northbrae has been almost entirely disposed of." `data/evidence/claims/oakland-tribune/1911-11-12-business-area-at-the-key-route-terminus.json`.
 - **The paths led to the trams.** The plaque has "a network of pathways and staircases that connected with streetcars and a commuter train", and the planners' association has the first subdivision "designed so every lot was convenient to a train". `data/evidence/claims/berkeley-historical-plaque-project/pathways-and-staircases-connected-with-streetcars-and-a-train.json`, `data/evidence/claims/apa-northbrae-2011/every-lot-convenient-to-a-train.json`.
 
-**This reopens a rejected trace.** `northbrae-circle-and-pillars` was rejected because no source read tied the Circle to the trains, and its record asks for the plaque project's page. That page and the Tribune of 1911 both tie the Circle's walk and ornament to the station. They say nothing of the pillars. The record was left as it is.
+**This made the Circle a trace.** It was judged with Northbrae's stone pillars and rejected, because no source read tied it to the trains. The Tribune of 1911 and the plaque's page both tie the Circle's walk and ornament to the station, so it is the trace `northbrae-circle`. They say nothing of the pillars, which stay rejected as `northbrae-stone-pillars`.
 
 ## The order was lots, then tram, then houses
 
@@ -71,7 +71,7 @@ By their ids in `data/rail/services/`. Northbrae's record names the first five b
 
 - **The Circle, the fountain and Fountain Walk,** as above. The fountain was dedicated in 1911, destroyed in a traffic accident in 1957, or 1958 by the planners' page, and rebuilt in 1996 by neighbors: more than 1,200 people gave, by the plaque.
 - **Shops at the station.** Besides the plaque and the sales manager of 1911, the directories show them: a "Northbrae Grocery" at 1971 El Dorado Avenue in the Tribune of 28 September 1913, a Northbrae pharmacy, grocery and meat market at 1995 to 1999 El Dorado Avenue in the directories of 1928 and 1930, and a realty office that gave its address as "Northbrae Station" in 1923. In 1924 four new stores were let as being "on Key Route line": `data/evidence/claims/oakland-tribune/1924-11-21-four-new-stores-on-the-key-route-line.json`.
-- **The paths and stairs:** Fountain Walk, Black Path, Terrace Walk, The Short Cut, Eunice Steps and Indian Rock Path, by the planners' page. `berkeley-paths` and `fountain-walk` are their traces.
+- **The paths and stairs:** Fountain Walk, Black Path, Terrace Walk, The Short Cut, Eunice Steps and Indian Rock Path, by the planners' page. `berkeley-paths` and `fountain-walk` are their traces, and `northbrae-circle` the Circle's.
 - **The plan to bring the state capital.** "Many of the streets in Northbrae were named after California counties as part of a nearly successful effort to persuade the state legislators to move the capital from Sacramento to Berkeley": `data/evidence/claims/berkeley-historical-plaque-project/streets-named-for-counties-to-win-the-capital.json`. The Tribune of 7 March 1907 has the governor sign the bill, and that of 19 April 1907 has the move depend on a vote of the people. The vote and its result were not read. It is of the neighborhood and not of the trams, so it is one sentence in a story at most.
 - **A club of its own.** A "Northbrae Improvement club" was passing resolutions by November 1911, and a "Northbrae Interurban Association" spoke for annexation about 1920.
 - **Parks and a library.** Indian Rock Park was Mason-McDuffie's gift to the city, and the North Branch library of 1936 is "a community gateway", by the planners' page. Neither is of the trams.
@@ -79,8 +79,8 @@ By their ids in `data/rail/services/`. Northbrae's record names the first five b
 
 ## What is left to see
 
-- **Traces with a page:** `northbrae-tunnel`, `fountain-walk` and `berkeley-paths`. `california-and-rose-crossing` is a few blocks south.
-- **Rejected:** `northbrae-circle-and-pillars`, which the sources above reopen for the Circle.
+- **Traces with a page:** `northbrae-circle`, `northbrae-tunnel`, `fountain-walk` and `berkeley-paths`. `california-and-rose-crossing` is a few blocks south.
+- **Rejected:** `northbrae-stone-pillars`. No source read ties the pillars to the trains.
 - **Photographs with a record:** `the-circle-northbrae-2020` and `the-fountain-at-the-circle-northbrae-2020`, which name the neighborhood, and `northbrae-tunnel-south-portal-2011`, `northbrae-tunnel-west-end-2018` and `northbrae-tunnel-inside-2018`, which name the tunnel. All are of today. No record is a historic photograph of Northbrae: `car-720-below-a-north-cragmont-billboard` is the nearest.
 - **Photographs the campaign could publish, with no record yet,** all on Wikimedia Commons under a free license and all of today:
     - [Aerial View of Northbrae.jpg](https://commons.wikimedia.org/wiki/File:Aerial_View_of_Northbrae.jpg), the Circle from Indian Rock Park, 19 August 2020, CC BY-SA 4.0, credit Sfbayareahistorian. Trees hide the Circle in it.

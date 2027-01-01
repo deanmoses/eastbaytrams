@@ -14,7 +14,7 @@
             "minLength": 1
         },
         "towns": {
-            "description": "The towns it is in, each by the `name` of its record in data/rail/towns/. The first is the town its center lies in, which the page's address and trail follow. Another is named only where a source puts part of the neighborhood in it, as Claremont in both Berkeley and Oakland: with no boundary drawn, one that only touches a town's line is not in that town.",
+            "description": "The towns it is in, each by the `name` of its record in data/rail/towns/. The first is the town its center lies in. Another is named only where a source puts part of the neighborhood in it, as Claremont in both Berkeley and Oakland: with no boundary drawn, one that only touches a town's line is not in that town.",
             "type": "array",
             "items": {
                 "type": "string",

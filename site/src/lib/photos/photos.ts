@@ -180,6 +180,27 @@ export function photosAt(file: PhotoEntry[], trace: string, lead?: string): Phot
 }
 
 /**
+ * The photographs of a neighborhood, by its id, and only those with copies for the web: those that name it, and
+ * those that name one of `traces`, the traces in it. `lead` is the id of the one picked by hand, which comes first.
+ * The rest are oldest first.
+ */
+export function photosAround(file: PhotoEntry[], neighborhood: string, traces: string[], lead?: string): Photo[] {
+    const here = copied(file)
+        .filter(
+            (entry) =>
+                entry.neighborhoods?.includes(neighborhood) === true ||
+                entry.traces?.some((trace) => traces.includes(trace)) === true,
+        )
+        .toSorted(oldestFirst);
+    return led(
+        here,
+        lead,
+        `data/rail/neighborhoods/${neighborhood}.json gives its page`,
+        'it must have a copy and name the neighborhood or a trace of it',
+    );
+}
+
+/**
  * The photographs of a company, and only those with copies for the web: those that name it, taken while it ran, as
  * far as the date tells. One whose every car is surely another company's, or of a kind it never ran, is left out,
  * and the empty street is kept. `lead` is the id of the one picked by hand, which comes first. The rest are oldest

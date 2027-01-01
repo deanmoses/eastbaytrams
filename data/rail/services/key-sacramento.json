@@ -249,7 +249,7 @@
         "story": [
             [
                 {
-                    "text": "The line ran by Lowell Street, Sacramento Street and Hopkins Street to Sutter Street, in Northbrae.",
+                    "text": "The line ran by Lowell Street, Sacramento Street and Hopkins Street to Sutter Street, in [Northbrae](neighborhood:northbrae).",
                     "basis": {
                         "claims": [
                             "east-bay-hills-project/lowell-street-from-adeline",

@@ -146,11 +146,11 @@
             }
         }
     ],
-    "traces": ["northbrae-tunnel", "fountain-walk", "berkeley-paths"],
+    "traces": ["northbrae-circle", "northbrae-tunnel", "fountain-walk", "berkeley-paths"],
     "page": {
         "slug": "northbrae",
         "photo": "the-circle-northbrae-2020",
-        "summary": "A neighborhood in Berkeley laid out in 1907 with paths and stairs that led to its trams and trains. From the Circle at its center a broad walk ran down to the station, where its shops stood.",
+        "summary": "It was laid out in 1907 with paths and stairs that led to its trams and trains. From [the Circle](trace:northbrae-circle) at its center a broad walk ran down to the station, where its shops stood.",
         "dates": [
             {
                 "date": "1907-04-27",

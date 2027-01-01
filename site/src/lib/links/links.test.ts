@@ -1,15 +1,18 @@
 // The test of the links in a page's copy: what is a link, where it leads, and what is refused. Run with `npm test`
 // in site/.
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
+import { NEIGHBORHOODS_LIVE } from '../neighborhoods/live.ts';
 import { readAddresses } from '../rail/read-records.ts';
-import { addressesOf, faultsOf, partsOf, plainOf } from './links.ts';
+import { PAGES, addressesOf, faultsOf, partsOf, plainOf } from './links.ts';
 
 const addresses = addressesOf({
     service: [{ id: 'hill-1', page: { slug: '1-hill' } }, { id: 'known-from-rails' }],
     company: [{ id: 'hill-line', page: { slug: 'hill-line' } }],
     town: [{ id: 'dale', page: { slug: 'dale' } }],
     trace: [{ id: 'old-barn', page: { slug: 'why-is-the-barn-there' } }],
+    neighborhood: [{ id: 'millbrae', page: { slug: 'millbrae' } }],
 });
 
 test('a record with a page has an address under its kind, and one with none has no address', () => {
@@ -20,6 +23,9 @@ test('a record with a page has an address under its kind, and one with none has 
             ['company:hill-line', '/companies/hill-line'],
             ['town:dale', '/towns/dale'],
             ['trace:old-barn', '/traces/why-is-the-barn-there'],
+            // A neighborhood's page has an address only once the neighborhoods' pages are published.
+            ...(NEIGHBORHOODS_LIVE ? [['neighborhood:millbrae', '/neighborhoods/millbrae']] : []),
+            ['page:streetcar-suburbs', '/streetcar-suburbs'],
         ],
     );
 });
@@ -57,5 +63,15 @@ test('a link to nothing, and a mark that is no link, are faults', () => {
 
 test('the records on disk give every kind of page an address', () => {
     const kinds = new Set([...readAddresses().keys()].map((record) => record.split(':', 1)[0]));
-    assert.deepEqual(kinds, new Set(['service', 'company', 'town', 'trace']));
+    assert.deepEqual(
+        kinds,
+        new Set(['service', 'company', 'town', 'trace', ...(NEIGHBORHOODS_LIVE ? ['neighborhood'] : []), 'page']),
+    );
+});
+
+test('a page a link may name is a page of the site, and no other page is linked so', () => {
+    for (const path of Object.values(PAGES))
+        assert.ok(existsSync(new URL(`../../routes${path}/+page.svelte`, import.meta.url)), path);
+    assert.deepEqual(faultsOf('A [streetcar suburb](page:streetcar-suburbs).', addresses), []);
+    assert.match(faultsOf('The [story](page:about).', addresses).join(' '), /no page a link may name/v);
 });

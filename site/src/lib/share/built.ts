@@ -1,6 +1,7 @@
 // Every page's share picture, listed once at build time from the pages themselves: a service's, a town's and a
 // company's show the photograph picked to lead the page, or else its map with its lines lit; a trace's shows its
-// first photograph, or its place marked on the map; an index of lines shows the whole network, and a page with none
+// first photograph, or its place marked on the map; a neighborhood's shows the photograph picked to lead it, or its
+// center and its lines on the map; an index of lines shows the whole network, and a page with none
 // of these the tram. The route src/routes/share/ draws each to a file, and src/routes/+layout.server.ts tells each
 // page's head of its own. Server only: it reads files. .claude/rules/page-heads.md says more.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -11,10 +12,18 @@ import labels from '#maps/labels.json';
 import { pages as companies } from '#lib/companies/built.ts';
 import { baseFor } from '#lib/map/base.ts';
 import { network } from '#lib/map/built.ts';
-import { photograph, photographsAt, photographsBy, photographsIn, photographsOf } from '#lib/photos/built.ts';
+import { pages as neighborhoods } from '#lib/neighborhoods/built.ts';
+import {
+    photograph,
+    photographsAround,
+    photographsAt,
+    photographsBy,
+    photographsIn,
+    photographsOf,
+} from '#lib/photos/built.ts';
 import type { Photo } from '#lib/photos/types.ts';
 import { records, towns as townRecords } from '#lib/rail/built.ts';
-import { SECTIONS } from '#lib/sections.ts';
+import { EVERY_SECTION } from '#lib/sections.ts';
 import { pages as services } from '#lib/services/built.ts';
 import { pages as towns } from '#lib/towns/built.ts';
 import { pages as traces } from '#lib/traces/built.ts';
@@ -52,12 +61,12 @@ const picked = (photos: Photo[], id: string | undefined): Photo | undefined =>
 
 /** Every share picture, by its page's path. */
 export const shares: Share[] = [
-    ...SECTIONS.map((section) =>
+    ...EVERY_SECTION.map((section) =>
         share(
             section.route,
             section.title,
             undefined,
-            ['/history', '/services', '/towns'].includes(section.route) ? whole : undefined,
+            ['/history', '/services', '/towns', '/neighborhoods'].includes(section.route) ? whole : undefined,
             '',
         ),
     ),
@@ -66,6 +75,13 @@ export const shares: Share[] = [
         '/trams-came-first',
         'The trams came first',
         photograph('car-720-below-a-north-cragmont-billboard'),
+        undefined,
+        '',
+    ),
+    share(
+        '/streetcar-suburbs',
+        'Streetcar suburbs',
+        photograph('streetcar-on-an-east-bay-street-lined'),
         undefined,
         '',
     ),
@@ -98,6 +114,22 @@ export const shares: Share[] = [
             picked(photographsBy(page), records.companies.find((one) => one.id === page.id)?.page?.photo),
             page.frame === undefined ? undefined : { frame: page.frame, lit: page.lit, marks: [] },
             ', with this company\u{2019}s marked',
+        ),
+    ),
+    ...neighborhoods.map((page) =>
+        share(
+            `/neighborhoods/${page.slug}`,
+            page.heading,
+            picked(
+                photographsAround(
+                    page.id,
+                    page.traces.map((trace) => trace.id),
+                    page.photo,
+                ),
+                page.photo,
+            ),
+            { frame: page.frame, lit: page.lit, marks: [page.center.point] },
+            `, with those of ${page.name} marked`,
         ),
     ),
     ...traces.map((page) =>

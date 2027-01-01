@@ -206,7 +206,7 @@
                     }
                 },
                 {
-                    "text": " [Piedmont](town:piedmont), the town at the top of the line, started life as a streetcar suburb.",
+                    "text": " [Piedmont](town:piedmont), the town at the top of the line, started life as [a streetcar suburb](page:streetcar-suburbs).",
                     "basis": {
                         "claims": ["history-of-piedmont/piedmont-originated-as-a-streetcar-suburb"]
                     }

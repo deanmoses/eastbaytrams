@@ -6,12 +6,13 @@
 // true. A page with no record of its own, as an index, has neither. Server only.
 import { execFileSync } from 'node:child_process';
 import { pages as companies } from '#lib/companies/built.ts';
+import { pages as neighborhoods } from '#lib/neighborhoods/built.ts';
 import { towns as townRecords } from '#lib/rail/built.ts';
 import { pages as services } from '#lib/services/built.ts';
 import { pages as towns } from '#lib/towns/built.ts';
 import { pages as traces } from '#lib/traces/built.ts';
 
-const FOLDERS = ['services', 'towns', 'companies', 'traces'].map((kind) => `data/rail/${kind}`);
+const FOLDERS = ['services', 'towns', 'companies', 'traces', 'neighborhoods'].map((kind) => `data/rail/${kind}`);
 
 const git = (...words: string[]): string => execFileSync('git', words, { cwd: '..', encoding: 'utf8' });
 
@@ -61,6 +62,7 @@ function byPage(recorded: Map<string, string>): Record<string, string | undefine
         ]),
         ...companies.map((page): Dated => [`/companies/${page.slug}`, of('companies', page.id)]),
         ...traces.map((page): Dated => [`/traces/${page.slug}`, of('traces', page.id)]),
+        ...neighborhoods.map((page): Dated => [`/neighborhoods/${page.slug}`, of('neighborhoods', page.id)]),
     ]);
 }
 

@@ -3,6 +3,7 @@
 // A build reads the records through built.ts, and the map through src/lib/map/built.ts.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import type { Neighborhood } from '../../built/schemas/neighborhood.d.ts';
 import type { NetworkMap } from '../../built/schemas/network-map.d.ts';
 import type { PhotoImages } from '../../built/schemas/photo-images.d.ts';
 import type { Photograph } from '../../built/schemas/photo.d.ts';
@@ -56,7 +57,13 @@ export function readTowns(): Town[] {
 /** Where every record's page is, for the links in a page's copy. */
 export function readAddresses(): Addresses {
     const { services, companies } = readRecords();
-    return addressesOf({ service: services, company: companies, town: readTowns(), trace: readTraces() });
+    return addressesOf({
+        service: services,
+        company: companies,
+        town: readTowns(),
+        trace: readTraces(),
+        neighborhood: readNeighborhoods(),
+    });
 }
 
 /** Every claim of data/evidence/claims/. */
@@ -67,6 +74,11 @@ export function readClaims(): Claim[] {
 /** Every trace of data/rail/traces/. */
 export function readTraces(): Trace[] {
     return folder<Trace>('rail/traces', 'trace.schema.json');
+}
+
+/** Every neighborhood of data/rail/neighborhoods/. */
+export function readNeighborhoods(): Neighborhood[] {
+    return folder<Neighborhood>('rail/neighborhoods', 'neighborhood.schema.json');
 }
 
 /** Every photograph of data/rail/photos/, with its copies for the web from photos/images.json. */

@@ -49,7 +49,7 @@ under "Trams and land".
 <PageHead
     kind="article"
     title="The trams came first"
-    description="In many East Bay neighborhoods, the tram arrived before the houses. How tram owners bought open land, ran a tram to it and sold it in lots."
+    description="In many neighborhoods of San Francisco’s East Bay, the tram arrived before the houses. How tram owners bought open land, ran a tram to it and sold it in lots."
     trail={[{ name: 'East Bay Historic Rail Network', path: resolve('/history') }]}
     photo={data.billboard}
 />
@@ -59,7 +59,7 @@ under "Trams and land".
         title="The trams came first"
         above={[{ href: resolve('/history'), text: 'East Bay Historic Rail Network' }]}
     >
-        <p>In many East&nbsp;Bay neighborhoods, the tram arrived before the houses.</p>
+        <p>In many neighborhoods of San&nbsp;Francisco&rsquo;s East&nbsp;Bay, the tram arrived before the houses.</p>
     </PageTitle>
 
     <Photographs photos={[data.billboard]} />
@@ -95,9 +95,10 @@ under "Trams and land".
     <section>
         <h2>Gold for the first house</h2>
         <p>
-            In March 1908, Northbrae, in north Berkeley, was open land with a tram running to the middle of it. An ad in
-            the Oakland Tribune told buyers to &ldquo;take street car right to the heart of the tract&rdquo; and pick a
-            lot. It offered $500 in gold to the first buyer to start building a house.
+            In March 1908, <a href={resolve('/neighborhoods/[slug]', { slug: 'northbrae' })}>Northbrae</a>, in north
+            Berkeley, was open land with a tram running to the middle of it. An ad in the Oakland Tribune told buyers to
+            &ldquo;take street car right to the heart of the tract&rdquo; and pick a lot. It offered $500 in gold to the
+            first buyer to start building a house.
         </p>
         <p>The tram was already running. They were still waiting for the first house.</p>
     </section>
@@ -132,12 +133,13 @@ under "Trams and land".
         <h2>It&rsquo;s still tram territory</h2>
         <p>
             By 1912, more than 50,000 house lots had been laid out near Oakland&rsquo;s tram lines. The shops of
-            Rockridge, Grand Lake and Piedmont Avenue grew up along the tracks. In the Berkeley hills, you can still
-            walk <a href={resolve('/traces/[slug]', { slug: 'berkeley-paths' })}>the paths and stairs</a> built as shortcuts
-            down to the trams and trains.
+            <a href={resolve('/neighborhoods/[slug]', { slug: 'rockridge' })}>Rockridge</a>, Grand Lake and Piedmont
+            Avenue grew up along the tracks. In the Berkeley hills, you can still walk
+            <a href={resolve('/traces/[slug]', { slug: 'berkeley-paths' })}>the paths and stairs</a> built as shortcuts down
+            to the trams and trains.
         </p>
         <p>
-            These neighborhoods were made for trams.
+            <a href={resolve('/neighborhoods')}>These neighborhoods</a> were made for trams.
             <a href={resolve('/')}>It&rsquo;s time to bring trams&nbsp;back.</a>
         </p>
     </section>

@@ -560,6 +560,7 @@ const addresses = addressesOf({
     company: paged(companies),
     town: paged(places),
     trace: paged(traces),
+    neighborhood: paged(neighborhoods),
 });
 for (const [kind, all] of [
     ['service', services],
@@ -570,20 +571,20 @@ for (const [kind, all] of [
 ] as const) {
     for (const [id, record] of all) {
         const page = isRecord(record['page']) ? record['page'] : {};
-        for (const text of held(page, 'text').map((one) => textOf(one))) {
+        // A neighborhood's page and a trace's draw the summary under the heading, with its links, as they do a passage.
+        const linked = kind === 'neighborhood' || kind === 'trace' ? ['text', 'summary'] : ['text'];
+        for (const text of linked.flatMap((field) => held(page, field)).map((one) => textOf(one))) {
             const faults = [
                 ...faultsOf(text, addresses),
                 ...(partsOf(text).some((part) => part.to === `${kind}:${id}`) ? ['links to its own page'] : []),
             ];
             problems.push(...faults.map((fault) => `${kind} ${id}: "${text}" ${fault}`));
         }
-        // Only a passage's `text` takes a link: a page draws every other field as it is typed.
+        // Only those take a link: a page draws every other field as it is typed.
         for (const [field, words] of wordsIn(page)) {
-            const stray = field === 'text' ? undefined : strayIn(words);
+            const stray = linked.includes(field) ? undefined : strayIn(words);
             if (stray !== undefined)
-                problems.push(
-                    `${kind} ${id}: its \`${field}\`, "${words}", has a ${stray}, and only a \`text\` takes a link`,
-                );
+                problems.push(`${kind} ${id}: its \`${field}\`, "${words}", has a ${stray}, and it takes no link`);
         }
     }
 }

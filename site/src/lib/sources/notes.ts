@@ -48,8 +48,9 @@ export interface Note {
      */
     about: string | undefined;
     /**
-     * Whether the page cites it only as a source that says otherwise: a rival date, weighed and not followed. The
-     * note says so. One that a fact also rests on is an ordinary note.
+     * Whether the page cites it as a source that says otherwise: a rival date, weighed and not followed. The note
+     * says so. A claim that one fact rests on and that says otherwise than another has two notes, one of each kind:
+     * with one, the number beside the fact it differs from would lead to a note that reads as support.
      */
     otherwise: boolean;
     /**
@@ -70,6 +71,9 @@ const keyOf = (claim: Claim, id: string): string =>
         ? id
         : `${claim.url} ${claim.locator ?? ''} ${claim.headline ?? ''}`;
 
+/** The same, for the note of a claim cited as saying otherwise, which is apart from the note of what it supports. */
+const AGAINST = ' against';
+
 /** A page's notes, numbered in the order its facts first cite them. */
 export interface NoteBook {
     /** The page's record, for an error. */
@@ -77,7 +81,8 @@ export interface NoteBook {
     /**
      * The marks of a fact that rests on these claims, by id. A claim cited before keeps its number, and so does one
      * with no words to show that was read in the same place as another: the two would be the same note twice.
-     * `against` are the claims that say otherwise than the fact, whose marks follow.
+     * `against` are the claims that say otherwise than the fact, whose marks follow. Their numbers are their own:
+     * never that of the same claim where a fact rests on it.
      */
     cite: (claims: string[], against?: string[]) => Mark[];
     /**
@@ -112,16 +117,12 @@ export function noteBook(claims: Map<string, Claim>, sources: Sources, from: str
         [...new Set(ids)].flatMap((id, at, all): Mark[] => {
             const claim = found(id);
             cited.add(id);
-            const key = keyOf(claim, id);
+            const key = keyOf(claim, id) + (otherwise ? AGAINST : '');
             // Two claims of one fact that come to the same note get one mark.
-            if (all.slice(0, at).some((other) => keyOf(found(other), other) === key)) return [];
+            if (all.slice(0, at).some((other) => keyOf(found(other), other) + (otherwise ? AGAINST : '') === key))
+                return [];
             const before = numbered.get(key);
-            if (before !== undefined) {
-                // A source a fact rests on is no longer one that only says otherwise.
-                const held = notes[before - 1];
-                if (held !== undefined && !otherwise) held.otherwise = false;
-                return [{ n: before, first: false }];
-            }
+            if (before !== undefined) return [{ n: before, first: false }];
             const source = sources.sources[claim.source];
             if (source === undefined) throw new Error(`The claim ${id} names a source that is not there.`);
             const n = notes.length + 1;
@@ -189,7 +190,7 @@ export function noteBook(claims: Map<string, Claim>, sources: Sources, from: str
                     before.about = `${before.about}, and ${about.charAt(0).toLowerCase()}${about.slice(1)}`;
             }
             cite(
-                against.filter((id) => !ids.includes(id) && !cited.has(id)),
+                against.filter((id) => !ids.includes(id) && !numbered.has(keyOf(found(id), id) + AGAINST)),
                 false,
                 about,
                 true,

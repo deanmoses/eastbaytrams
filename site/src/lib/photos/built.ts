@@ -1,9 +1,9 @@
 // The historic photographs, read once at build time from the records in data/rail/photos/ and photos/images.json, which this
 // file alone reads for a build, with each page's lead from its service's record,
-// its town's record, its company's record or its trace's, and each service's kind, dates and companies from data/rail/.
+// its town's record, its company's record, its trace's or its neighborhood's, and each service's kind, dates and companies from data/rail/.
 // .claude/rules/site-history-pages.md says more.
 import images from '#photos/images.json';
-import { photoNamed, photosAt, photosBy, photosIn, photosOf, withImages } from '#lib/photos/photos.ts';
+import { photoNamed, photosAround, photosAt, photosBy, photosIn, photosOf, withImages } from '#lib/photos/photos.ts';
 import type { Photo, Photograph, Ran } from '#lib/photos/types.ts';
 import { records, towns } from '#lib/rail/built.ts';
 import { byDate, spanOf } from '#lib/rail/records.ts';
@@ -85,6 +85,10 @@ export const photographsIn = (town: string): Photo[] =>
 
 /** The photographs that show a trace's place, by its id, the one that leads its page first. */
 export const photographsAt = (trace: string, lead: string | undefined): Photo[] => photosAt(file, trace, lead);
+
+/** The photographs of a neighborhood and of the traces in it, by their ids, the one that leads its page first. */
+export const photographsAround = (neighborhood: string, traces: string[], lead: string | undefined): Photo[] =>
+    photosAround(file, neighborhood, traces, lead);
 
 /** One photograph, by its id, for a page written by hand. */
 export const photograph = (id: string): Photo => photoNamed(file, id);

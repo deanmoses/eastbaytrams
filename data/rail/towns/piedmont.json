@@ -34,7 +34,7 @@
         "story": [
             [
                 {
-                    "text": "Piedmont began as a streetcar suburb.",
+                    "text": "Piedmont began as [a streetcar suburb](page:streetcar-suburbs).",
                     "basis": {
                         "claims": ["history-of-piedmont/piedmont-originated-as-a-streetcar-suburb"]
                     }

@@ -1,0 +1,97 @@
+{
+    "id": "northbrae-circle",
+    "status": "published",
+    "name": "The Circle",
+    "kind": "structure",
+    "town": "Berkeley",
+    "where": "On Marin Avenue in Northbrae, at the head of Fountain Walk",
+    "point": [-122.2724, 37.8901],
+    "services": ["key-sacramento", "sp-shattuck"],
+    "basis": {
+        "claims": [
+            "oakland-tribune/1911-11-19-walk-from-the-key-route-terminus-to-the-circle",
+            "oakland-tribune/1911-11-19-ornamentation-leading-to-the-union-station",
+            "oakland-tribune/1911-11-19-southern-pacific-at-the-same-point-as-the-key-route",
+            "berkeley-historical-plaque-project/fountain-walk-to-a-station-with-shops-and-a-bank",
+            "berkeley-historical-plaque-project/northbrae-opened-in-1907",
+            "berkeley-historical-plaque-project/circle-fountain-dedicated-1911-destroyed-1957-rededicated-1996",
+            "berkeley-historical-plaque-project/more-than-1200-gave-to-restore-the-circle-fountain",
+            "apa-northbrae-2011/stone-pillars-and-circle-remain"
+        ],
+        "against": ["apa-northbrae-2011/fountain-destroyed-in-a-1958-vehicle-accident"],
+        "reasoning": "The newspaper of 1911 has a broad walk lead from the Key Route's terminus up to the Circle, and has the ornament round the Circle lead to the union station. That ties the Circle itself to the trains: it was finished as the head of the way up from them. No source read says why it was put where it is. The union station is taken to be the one below the Circle where the Key Route's trains ended and the Southern Pacific's stopped, since the same report has the Southern Pacific reach Northbrae at the same point. The plaque gives 1957 for the accident and the planners' association 1958. The plaque is followed, as the fuller account and the one written in Berkeley. The point is the middle of the street named The Circle, from its ends in maps/addresses/data/."
+    },
+    "page": {
+        "slug": "northbrae-circle",
+        "title": "Why is there a fountain in the middle of the Circle?",
+        "summary": "The fountain was the centerpiece of the ornament that led from [Northbrae](neighborhood:northbrae)’s train station up to the Circle, the center of the neighborhood. Today’s fountain is a copy, made by neighbors in 1996.",
+        "story": [
+            [
+                {
+                    "text": "The Circle was the central point of Northbrae. In November 1911 a broad walk flanked by a massive concrete balustrade led 200 feet up the hill to it from the terminus of [the Key Route’s trains](service:key-sacramento) on Hopkins Street.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-11-19-walk-from-the-key-route-terminus-to-the-circle"]
+                    }
+                },
+                {
+                    "text": "[The Southern Pacific’s trains](service:sp-shattuck), due to begin the next month, reached Northbrae at the same point.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-11-19-southern-pacific-at-the-same-point-as-the-key-route"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The fountain at the middle of the Circle was the central group of a scheme of ornament that surrounded the Circle and led to the station. The work was in concrete and cost nearly $15,000.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-11-19-ornamentation-leading-to-the-union-station"]
+                    }
+                },
+                {
+                    "text": "John Galen Howard, then the supervising architect of the University of California, designed the Circle.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-historical-plaque-project/northbrae-opened-in-1907",
+                            "oakland-tribune/1911-11-19-ornamentation-leading-to-the-union-station"
+                        ]
+                    }
+                },
+                {
+                    "text": "The walk down is [Fountain Walk](trace:fountain-walk). The station stood at its foot, at the south end of [the Northbrae Tunnel](trace:northbrae-tunnel), with the neighborhood’s shops and a bank clustered round it.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-historical-plaque-project/fountain-walk-to-a-station-with-shops-and-a-bank"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The fountain was dedicated in 1911, and a traffic accident destroyed it in 1957. People of North Berkeley had it made again, with the city’s help, and the copy was rededicated in 1996.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-historical-plaque-project/circle-fountain-dedicated-1911-destroyed-1957-rededicated-1996"
+                        ],
+                        "against": ["apa-northbrae-2011/fountain-destroyed-in-a-1958-vehicle-accident"],
+                        "reasoning": "The plaque gives 1957 for the accident and the planners' association 1958. The plaque is followed, as the fuller account and the one written in Berkeley."
+                    }
+                },
+                {
+                    "text": "More than 1,200 residents and friends gave to the campaign. Arthur Putnam designed the first fountain’s bears, and Sarita Camille Waite sculpted the ones there now.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-historical-plaque-project/more-than-1200-gave-to-restore-the-circle-fountain"
+                        ]
+                    }
+                },
+                {
+                    "text": "The Circle, its balustrade and the fountain are there today.",
+                    "basis": {
+                        "claims": ["apa-northbrae-2011/stone-pillars-and-circle-remain"]
+                    }
+                }
+            ]
+        ],
+        "photo": "the-fountain-at-the-circle-northbrae-2020"
+    }
+}

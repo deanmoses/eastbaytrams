@@ -1,6 +1,7 @@
 // Joins the records a trace's page is made from into what the page shows. It reads no file itself: built.ts hands it
 // their contents, and traces.test.ts does the same from disk. .claude/rules/site-history-pages.md says more.
 import type { Trace } from '../../built/schemas/trace.d.ts';
+import { frameAround } from '../map/measure.ts';
 import type { Frame, Point } from '../map/types.ts';
 import { calledOf } from '../rail/records.ts';
 import type { Records } from '../rail/records.ts';
@@ -8,7 +9,9 @@ import type { Claim } from '../rail/told.ts';
 import type { ServicePage, Sources } from '../services/types.ts';
 import { noteBook } from '../sources/notes.ts';
 import type { Note } from '../sources/notes.ts';
+import { plainOf, runsOf } from '../links/links.ts';
 import type { Addresses } from '../links/links.ts';
+import { curlyQuotes } from '../quotes.ts';
 import { proseOf } from '../sources/prose.ts';
 import type { CitedPassage } from '../sources/prose.ts';
 
@@ -16,7 +19,6 @@ export type { Trace } from '../../built/schemas/trace.d.ts';
 
 /** How far a trace's map reaches to each side of it and above and below, in metres. */
 const REACH = { across: 900, up: 600 };
-const METRES_PER_DEGREE = 111_320;
 
 /** A service a trace belonged to. */
 interface TraceService {
@@ -42,8 +44,10 @@ export interface TracePage {
     name: string;
     /** The page's heading: the question. */
     title: string;
-    /** The answer, in a sentence or two. */
+    /** The answer, in a sentence or two: the words alone, for a list and a search engine. */
     summary: string;
+    /** The same words as the page draws them under its heading, with their links. They carry no notes. */
+    opening: CitedPassage;
     /** The rest of the story, a paragraph to an entry, each as its passages. */
     story: CitedPassage[][];
     town: string;
@@ -67,14 +71,6 @@ export interface TracePage {
     partOf: TraceLink | undefined;
     /** The traces that are part of it, by name. */
     parts: TraceLink[];
-}
-
-/** The part of the world round a point that a trace's map shows. */
-function frameAround([longitude, latitude]: Point): Frame {
-    const lon = REACH.across / (METRES_PER_DEGREE * Math.cos((latitude * Math.PI) / 180));
-    const lat = REACH.up / METRES_PER_DEGREE;
-    const round = (value: number): number => Math.round(value * 1e5) / 1e5;
-    return [round(longitude - lon), round(latitude - lat), round(longitude + lon), round(latitude + lat)];
 }
 
 /** A trace's point, where its record gives one. */
@@ -119,12 +115,14 @@ export function tracePages(
             other.page === undefined || other.status === 'rejected'
                 ? []
                 : [{ slug: other.page.slug, name: other.name, title: other.page.title }];
+        const summary = curlyQuotes(plainOf(written.summary));
         const made: TracePage = {
             id: trace.id,
             slug: written.slug,
             name: trace.name,
             title: written.title,
-            summary: written.summary,
+            summary,
+            opening: { text: summary, runs: runsOf(written.summary, summary, links, from), marks: [] },
             story,
             town: trace.town,
             where: trace.where,
@@ -138,7 +136,7 @@ export function tracePages(
                 if (service === undefined) throw new Error(`${from} names the service ${id}, which is not there.`);
                 return { id, heading: calledOf(records, service).name, slug: undefined };
             }),
-            frame: point === undefined ? undefined : frameAround(point),
+            frame: point === undefined ? undefined : frameAround(point, REACH),
             photo: written.photo,
             partOf: traces.filter((other) => other.id === trace['part of']).flatMap(linkOf)[0],
             parts: traces

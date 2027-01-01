@@ -267,7 +267,7 @@
             "type": "object",
             "properties": {
                 "text": {
-                    "description": "The words, as the page shows them. Words may link to another record's page, as `[Oakland Traction](company:oakland-traction)`: the words in square brackets, then in round ones the kind of record, which is `service`, `company`, `town` or `trace`, a colon and the record's id. A link to a page elsewhere has its address there instead, as `[the map](https://example.org/map)`. A round bracket in such an address is written `%28` or `%29`. The text holds no other mark: no bracket, asterisk or backtick but those that make a link.",
+                    "description": "The words, as the page shows them. Words may link to another record's page, as `[Oakland Traction](company:oakland-traction)`: the words in square brackets, then in round ones the kind of record, which is `service`, `company`, `town`, `neighborhood` or `trace`, a colon and the record's id. A link to the page that explains a term is `[a streetcar suburb](page:streetcar-suburbs)`, the one such page. A link to a page elsewhere has its address there instead, as `[the map](https://example.org/map)`. A round bracket in such an address is written `%28` or `%29`. The text holds no other mark: no bracket, asterisk or backtick but those that make a link.",
                     "type": "string",
                     "minLength": 1
                 },

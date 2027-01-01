@@ -3,6 +3,8 @@
 import { pages as companies } from '#lib/companies/built.ts';
 import { modified } from '#lib/modified.ts';
 import { pages as services } from '#lib/services/built.ts';
+import { pages as neighborhoods } from '#lib/neighborhoods/built.ts';
+import { NEIGHBORHOODS_LIVE } from '#lib/neighborhoods/live.ts';
 import { ORIGIN } from '#lib/site.ts';
 import { pages as towns } from '#lib/towns/built.ts';
 import { pages as traces } from '#lib/traces/built.ts';
@@ -10,8 +12,11 @@ import type { RequestHandler } from './$types';
 
 export const prerender = true;
 
-/** Pages that are not listed: the 404 page, which is marked `noindex` too, and the development pages. */
-const UNLISTED = [/^\/404$/v, /^\/dev(?:\/|$)/v];
+/**
+ * Pages that are not listed: the 404 page, which is marked `noindex` too, the development pages, and the
+ * neighborhoods' pages until they are published, which are marked `noindex` until then.
+ */
+const UNLISTED = [/^\/404$/v, /^\/dev(?:\/|$)/v, ...(NEIGHBORHOODS_LIVE ? [] : [/^\/neighborhoods(?:\/|$)/v])];
 
 /**
  * The real addresses of each page whose address has a part filled in from data, by its route. A new route of that
@@ -22,6 +27,7 @@ const FILLED: Record<string, string[]> = {
     '/services/[slug]': services.map((page) => `/services/${page.slug}`),
     '/companies/[slug]': companies.map((page) => `/companies/${page.slug}`),
     '/traces/[slug]': traces.map((page) => `/traces/${page.slug}`),
+    '/neighborhoods/[slug]': neighborhoods.map((page) => `/neighborhoods/${page.slug}`),
 };
 
 /** The path of every page, from the folder its +page.svelte is in. A folder in round brackets is not in the path. */

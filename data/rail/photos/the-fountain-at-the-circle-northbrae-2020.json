@@ -16,5 +16,6 @@
         "credit": "Sfbayareahistorian",
         "checked": "2026-12-31"
     },
+    "traces": ["northbrae-circle"],
     "neighborhoods": ["northbrae"]
 }

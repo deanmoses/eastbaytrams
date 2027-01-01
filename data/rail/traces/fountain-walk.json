@@ -22,7 +22,7 @@
         "story": [
             [
                 {
-                    "text": "Northbrae was laid out so that every lot was near a train.",
+                    "text": "[Northbrae](neighborhood:northbrae) was laid out so that every lot was near a train.",
                     "basis": {
                         "claims": ["apa-northbrae-2011/every-lot-convenient-to-a-train"]
                     }

@@ -13,7 +13,7 @@ has loaded in a browser it tells the site so, which is how the site counts its r
     import Invite from '#lib/blocks/Invite.svelte';
     import SiteFooter from '#lib/blocks/SiteFooter.svelte';
     import SiteHeader from '#lib/blocks/SiteHeader.svelte';
-    import { SECTIONS } from '#lib/sections.ts';
+    import { EVERY_SECTION } from '#lib/sections.ts';
     import { COUNT_PATH, readingOf } from '#lib/count/reading.ts';
     import type { LayoutProps } from './$types';
 
@@ -21,7 +21,7 @@ has loaded in a browser it tells the site so, which is how the site counts its r
 
     /** Whether the page is of the history half: a section's index, or a page under one. */
     const history = $derived(
-        SECTIONS.some(({ route }) => page.route.id === route || page.route.id?.startsWith(`${route}/`) === true),
+        EVERY_SECTION.some(({ route }) => page.route.id === route || page.route.id?.startsWith(`${route}/`) === true),
     );
 
     // The path alone, never the query: a street lookup's answer holds an address there. The dev server has nothing

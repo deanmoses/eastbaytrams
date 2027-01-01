@@ -311,15 +311,27 @@ Nothing left to see was found.
     - [Berkeley Daily Planet, 6 July 2002](https://www.berkeleydailyplanet.com/issue/2002-07-06/article/13278), of the hill tracts as a whole: "To make a trip to the streetcar lines more direct, a network of pedestrian pathways, some with stairs, was created." It then calls Rose Walk "Berkeley's most beautiful pedestrian pathway" and does not tie it to a line.
 - **Photographs, today:** [Rose Walk, Berkeley, California.png](https://commons.wikimedia.org/wiki/File:Rose_Walk,_Berkeley,_California.png), 12 October 2012, CC BY-SA 4.0, credit PigeonChickenFish.
 
-### The Circle, the stone pillars and the name Northbrae
+### The Circle in Northbrae
 
-- **Judged:** rejected, as `northbrae-circle-and-pillars` in `data/rail/traces/`.
-- **Spot:** the Circle at Marin Avenue, and the stone pillars at street corners through Northbrae.
-- **Today:** a traffic circle with a fountain and balustrade, restored in 1996, and stone pillars that carry the streets' names. A web search reports that some pillars have been destroyed.
-- **What the trains had to do with it:** hearsay as a trace of the trams. Northbrae was laid out and sold as the trains reached it, and the planners' association says so; no source read says the pillars or the Circle were built because of the trains.
-- **How sure:** hearsay, for the link. The things themselves are a city landmark.
-- **Sources:** [American Planning Association, 2011](https://planning.org/greatplaces/neighborhoods/2011/northbrae.htm): "With some 15,000 San Franciscans descending on Berkeley following the 1906 earthquake and commuter rail beginning to advance into the countryside, McDuffie and his partner Joseph Mason formed the Mason-McDuffie Co. and purchased 700 acres for a subdivision." And: "Stone pillars, identifying streets named for California counties, and a majestic public circle with classical balustrade and fountain, which was restored in 1996, remain as testaments to that effort."
-- **Not read:** the Berkeley Historical Plaque Project's page for the plaque "Northbrae Public Improvements", which refuses a script.
+- **Judged:** `northbrae-circle` in `data/rail/traces/`. It was first judged with the stone pillars and rejected, and the sources below overturned that.
+- **Spot:** on Marin Avenue at the head of Fountain Walk. The middle of the street named The Circle in `maps/addresses/data/berkeley.json` is at 37.8901, -122.2724.
+- **Today:** a traffic circle with a balustrade and a fountain. The fountain is a copy rededicated in 1996: the first was destroyed by a traffic accident in 1957, by the plaque, or 1958, by the planners' association.
+- **What the trains had to do with it:** it was finished in 1911 as the head of the way up from the station the Key Route and the Southern Pacific shared, 200 feet below.
+- **Lines:** `key-sacramento`, whose terminus the walk led from, and `sp-shattuck`, which stopped at the same point.
+- **How sure:** a newspaper of the time, read on the scan, and the plaque at the Circle agree. Neither says why the Circle was put where it is.
+- **Sources:**
+    - Oakland Tribune, 19 November 1911, page 44: "From this terminus a massive concrete balustrade flanking a broad walk leads up the hill a distance of 200 feet to the Circle, the central point in Northbrae." And: "Putnam fountain is the central group of a scheme of ornamentation surrounding the Circle and leading to the union station."
+    - [Berkeley Historical Plaque Project, "Northbrae Public Improvements"](https://berkeleyplaques.org/plaque/northbrae-public-improvements/): "The adjacent Fountain Walk connected the Circle to a train station at the south end of the Northbrae Tunnel, where neighborhood shops and a bank were clustered. Dedicated in 1911, the original Circle fountain was destroyed in a 1957 traffic accident."
+    - [American Planning Association, 2011](https://planning.org/greatplaces/neighborhoods/2011/northbrae.htm): "Stone pillars, identifying streets named for California counties, and a majestic public circle with classical balustrade and fountain, which was restored in 1996, remain as testaments to that effort."
+- **Photographs, today:** `the-circle-northbrae-2020` and `the-fountain-at-the-circle-northbrae-2020` have records.
+
+### Northbrae's stone pillars
+
+- **Judged:** rejected, as `northbrae-stone-pillars` in `data/rail/traces/`.
+- **Spot:** street corners through Northbrae.
+- **Today:** stone pillars that carry the streets' names. Wikipedia has several destroyed by property owners and automobiles over the years.
+- **What the trains had to do with it:** nothing a source read says. Northbrae was laid out and sold as the trains reached it, and the plaque has the pillars designed by John Galen Howard as street markers.
+- **Sources:** the planners' association's sentence above, and the plaque: "John Galen Howard—then Supervising Architect of the University of California—designed the Circle and the stairways, benches, and stone pillars used as street markers."
 
 ### Adeline Street, and the names Lorin and Ashby Station
 

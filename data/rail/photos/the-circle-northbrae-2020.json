@@ -16,5 +16,6 @@
         "credit": "Pi.1415926535",
         "checked": "2026-12-31"
     },
+    "traces": ["northbrae-circle"],
     "neighborhoods": ["northbrae"]
 }

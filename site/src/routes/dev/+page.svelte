@@ -35,6 +35,11 @@ build publishes it.
                     shows: 'A page for each town: whether trams ran there and when, its lines and its streets.',
                 },
                 {
+                    href: resolve('/neighborhoods'),
+                    name: 'Neighborhoods',
+                    shows: 'A page for each neighborhood the trams or trains made: its map, dates, story, lines and traces. Not published until NEIGHBORHOODS_LIVE of src/lib/neighborhoods/live.ts is true.',
+                },
+                {
                     href: resolve('/companies'),
                     name: 'Companies',
                     shows: 'A page for each company: the Key System, Oakland Traction, the Southern Pacific and the East Shore and Suburban, each with its services, towns and dates.',

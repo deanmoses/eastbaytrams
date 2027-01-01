@@ -13,6 +13,7 @@
         "evidence": "The photograph's page on Wikimedia Commons, read through its API on 31 December 2026, gives the license as CC0 and the author as the Commons user Mx. Granger, who uploaded it as their own work.",
         "license": "CC0 1.0",
         "license url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "credit": "Mx. Granger",
         "checked": "2026-12-31"
     },
     "neighborhoods": ["rockridge"]

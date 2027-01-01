@@ -59,6 +59,17 @@ reader might come with.
         </ul>
     </section>
 
+    {#if data.neighborhoods.length > 0}
+        <section>
+            <h2><a href={resolve('/neighborhoods')}>Which neighborhoods did the trams make?</a></h2>
+            <ul class="towns" role="list">
+                {#each data.neighborhoods as place (place.slug)}
+                    <li><a href={resolve('/neighborhoods/[slug]', { slug: place.slug })}>{place.name}</a></li>
+                {/each}
+            </ul>
+        </section>
+    {/if}
+
     <section>
         <h2><a href={resolve('/traces')}>What can you still see?</a></h2>
         <p>Wide medians, stairs, a tunnel: {data.traces} things the trams and trains left behind.</p>

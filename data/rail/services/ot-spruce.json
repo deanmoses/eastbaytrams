@@ -250,7 +250,7 @@
                     }
                 },
                 {
-                    "text": "By December a seller of lots in Northbrae was counting the new line on Spruce Street among the trams to its land.",
+                    "text": "By December a seller of lots in [Northbrae](neighborhood:northbrae) was counting the new line on Spruce Street among the trams to its land.",
                     "basis": {
                         "claims": ["berkeley-gazette/1911-12-22-new-line-on-spruce-street"]
                     }

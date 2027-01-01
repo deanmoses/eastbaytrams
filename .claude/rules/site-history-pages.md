@@ -4,6 +4,7 @@ paths:
     - 'site/src/lib/towns/**'
     - 'site/src/lib/companies/**'
     - 'site/src/lib/traces/**'
+    - 'site/src/lib/neighborhoods/**'
     - 'site/src/lib/photos/**'
     - 'site/src/lib/rail/**'
     - 'site/src/lib/lookup/**'
@@ -13,12 +14,13 @@ paths:
     - 'site/src/routes/towns/**'
     - 'site/src/routes/companies/**'
     - 'site/src/routes/traces/**'
+    - 'site/src/routes/neighborhoods/**'
     - 'site/src/routes/near/**'
 ---
 
 # The site's history pages
 
-The pages of the historic services, towns, companies and traces, their photographs, and street lookup. The schemas in `data/schemas/` say what their records hold, `.claude/rules/page-copy.md` how their copy is written, and the comments in the code say how each page is made from them.
+The pages of the historic services, towns, companies, neighborhoods and traces, their photographs, and street lookup. The schemas in `data/schemas/` say what their records hold, `.claude/rules/page-copy.md` how their copy is written, and the comments in the code say how each page is made from them.
 
 ## Every page
 
@@ -59,6 +61,14 @@ The pages of the historic services, towns, companies and traces, their photograp
 
 - **A trace's page links to its town, and to its services on its map, and their pages do not link back.** Never list traces on a town's page.
 - **Hearsay is labeled, never left out.** The page shows the words of every claim the trace rests on.
+
+## Neighborhoods
+
+- **A neighborhood's page lists its traces,** under "What is left to see" and as dots on its map, though a town's lists none.
+- **Its lines are named and carry no years.** The record does not hold when a line served the neighborhood, and a line's own years mislead: the F train ran from 1903 and reached Northbrae in 1941. A line is marked "Inferred" only where its `basis` in the record is.
+- **No tract is shown but where the story tells of it.**
+- **The map is the same size for every neighborhood,** drawn round its center. Never fit it to the lines or draw an edge: a neighborhood has no boundary.
+- **The heading says "tram territory" of every neighborhood, and the map's "The historic trams of".** The rest of the page says "tram" or "train" each where it is true.
 
 ## Photographs
 

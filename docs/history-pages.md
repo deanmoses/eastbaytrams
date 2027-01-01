@@ -24,7 +24,7 @@ The overall goal is to build interest in and support for East Bay Trams. Methods
 ## Not built
 
 - **Network over time.** Grab a year slider and watch the lines grow and shrink, in Berkeley, in Oakland or over the whole East Bay.
-- **Neighborhood pages,** for those the trams built: Elmwood, Rockridge, Temescal and others.
+- **Neighborhood pages** are at `/neighborhoods`. Most neighborhoods have no record yet.
 - **Then-and-now pairs of photographs,** which are very shareable.
 - **Photographs on the map.**
 - **A page on Berkeley's proposed ferry terminal,** for someone searching for news of it, with the ferries that ran there before. `docs/research/bay-area-history.md` says what not to claim of trams and those ferries.

@@ -56,6 +56,14 @@ export function segments(stretch: Stretch): Segment[] {
 export const lengthOf = (stretch: Stretch): number =>
     segments(stretch).reduce((sum, [from, to]) => sum + span(from, to), 0);
 
+/** The part of the world a map shows round a point: `reach` is how far it goes to each side and above and below, in metres. */
+export function frameAround([longitude, latitude]: Point, reach: { across: number; up: number }): Frame {
+    const lon = reach.across / (METRES_PER_DEGREE * Math.cos((latitude * Math.PI) / 180));
+    const lat = reach.up / METRES_PER_DEGREE;
+    const round = (value: number): number => Math.round(value * 1e5) / 1e5;
+    return [round(longitude - lon), round(latitude - lat), round(longitude + lon), round(latitude + lat)];
+}
+
 /** The part of the world a map of these stretches shows: the stretches, a margin, and a shape that suits a page. */
 export function frameOf(stretches: Stretch[]): Frame | undefined {
     const points = stretches.flatMap((stretch) => stretch.geometry.coordinates);

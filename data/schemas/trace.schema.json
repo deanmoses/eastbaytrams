@@ -86,7 +86,7 @@
                     "minLength": 1
                 },
                 "summary": {
-                    "description": "The answer, in a sentence or two under the heading.",
+                    "description": "The answer, in a sentence or two under the heading. It may link its words as a passage's `text` does.",
                     "type": "string",
                     "minLength": 1
                 },

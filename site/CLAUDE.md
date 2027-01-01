@@ -6,7 +6,7 @@ This file holds what the code cannot tell you. Each file's opening comment says 
 
 - `.claude/rules/svelte.md` — components and CSS
 - `.claude/rules/network-map.md` — the map, and how a page gets one
-- `.claude/rules/site-history-pages.md` — the pages of services, towns, companies and traces, photographs, and street lookup
+- `.claude/rules/site-history-pages.md` — the pages of services, towns, companies, neighborhoods and traces, photographs, and street lookup
 - `.claude/rules/page-heads.md` — what search engines and link previews read
 
 ## Where things are

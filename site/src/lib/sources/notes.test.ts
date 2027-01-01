@@ -101,9 +101,26 @@ test('a claim that says otherwise is marked after the fact\u{2019}s own, and its
         notes.notes.map((note) => note.otherwise),
         [false, true],
     );
-    // Once a fact rests on it, it is an ordinary note.
-    notes.cite(['a-paper/closed']);
-    assert.equal(notes.notes[1]?.otherwise, false);
+});
+
+test('a claim that one fact rests on and that says otherwise than another has a note of each kind', () => {
+    const notes = book();
+    notes.cite(['a-paper/opened'], ['a-paper/closed']);
+    // The fact that rests on it gets a number of its own, and the note beside the first fact still says otherwise.
+    assert.deepEqual(notes.cite(['a-paper/closed']), [{ n: 3, first: true }]);
+    assert.deepEqual(
+        notes.notes.map((note) => note.otherwise),
+        [false, true, false],
+    );
+    // In the other order too: cited first as what a fact rests on, then as saying otherwise.
+    assert.deepEqual(notes.cite([], ['a-paper/opened']), [{ n: 4, first: true }]);
+    assert.equal(notes.notes[0]?.otherwise, false);
+    assert.equal(notes.notes[3]?.otherwise, true);
+    // Each keeps its number from then on.
+    assert.deepEqual(notes.cite(['a-paper/closed'], ['a-paper/opened']), [
+        { n: 3, first: false },
+        { n: 4, first: false },
+    ]);
 });
 
 test('a work cited again is cited by its author alone', () => {
