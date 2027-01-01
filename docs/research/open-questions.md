@@ -188,6 +188,13 @@ Many questions below end at the same few sources, none of which a session can re
 - **Would settle it:** Railroad Commission decisions that recite a route, as one of 1948 does for route 12; Sappers.
 - **Caveats that rest on the 1932 list alone,** 30 December 2026: the pages of `key-2`, `key-6`, `key-10`, `key-11`, `key-12`, `key-16` and `key-18` cite the list for an end or a stretch that is not drawn, and nothing else. The list names no sources, so there was nothing to follow it to. Searched for a second source: the claims in `data/evidence/claims/` for each route's end, which gave Hanson's history of 1958 for routes 1 and 8, a decision of 1933 for route 9, one of 1935 for route 7 and one of 1925 for the Chestnut Street route, and nothing for these seven.
 
+### Which trams ran on Linda Avenue, and which came into the Piedmont station by 40th Street?
+
+- **Bears on:** `ot-linda`, `key-11`, `key-40th`, and the neighborhood `piedmont-avenue`, which names all three.
+- **Known:** the rails on Linda Avenue are held as the stub `ot-linda`, and `key-11` is not drawn on them. An advertisement in the Tribune of 27 April 1912 has a tract on Piedmont Avenue between Linda and Echo avenues "Passed by the Piedmont and OaKland avenue cars", and the Railroad Commission's decision of 1948 has route 11 end at Piedmont Avenue by Linda Avenue, by `line-dates-evidence.md`. So the Oakland Avenue trams seem to have been the service on those rails. Ted Wurm's article of 1990 has Oakland Traction trams from Rockridge come down Broadway and through the cut on 40th Street into the station at 41st Street and Piedmont Avenue, called the "Country Club Car Line", with no years: `data/evidence/claims/wurm-1990/oakland-traction-cars-into-piedmont-station-by-40th-street.json`. Whether they were the service `key-40th` is not shown.
+- **Looked:** on 31 December 2026, the kept Tribune for Piedmont Avenue with the Key Route, 1903 to 1913. `neighborhoods/piedmont-avenue.md` has the rest.
+- **Would settle it:** the decision of 1948 read for route 11's streets, and a route list or a map of 1905 to 1915 that names the trams on Linda Avenue and on 40th Street; Sappers.
+
 ### Which streets were Grand Street and McAdam Street, where the Rockridge line ran?
 
 - **Bears on:** `ot-broadway-terrace`.

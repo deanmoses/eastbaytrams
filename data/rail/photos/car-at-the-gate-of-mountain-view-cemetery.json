@@ -32,5 +32,6 @@
     ],
     "tracks": ["ot-piedmont-ave"],
     "services": ["key-10", "key-27"],
-    "companies": ["key-system"]
+    "companies": ["key-system"],
+    "neighborhoods": ["piedmont-avenue"]
 }

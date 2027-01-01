@@ -1,0 +1,348 @@
+{
+    "id": "piedmont-avenue",
+    "name": "Piedmont Avenue",
+    "towns": ["Oakland"],
+    "center": {
+        "name": "Piedmont Avenue at 41st Street",
+        "point": [-122.25251, 37.82642],
+        "basis": {
+            "claims": [
+                "wurm-1990/business-center-opposite-the-train-station",
+                "wurm-1990/station-hotel-and-shops-in-the-block-across-from-the-trains",
+                "localwiki/key-route-plaza-at-41st-and-piedmont"
+            ],
+            "reasoning": "The Oakland Heritage Alliance's article calls the block across from the Key Route's station the business center, and the station stood at 41st Street, where Key Route Plaza is today. The point is the corner's in maps/addresses/data/oakland.json."
+        }
+    },
+    "qualifies": [
+        {
+            "what": "center",
+            "basis": {
+                "claims": [
+                    "wurm-1990/business-center-opposite-the-train-station",
+                    "wurm-1990/station-hotel-and-shops-in-the-block-across-from-the-trains"
+                ],
+                "reasoning": "The article has the block across from the train station as the business center, with the people getting on and off the trams, and gathers the hotel and the shops there with the station."
+            }
+        },
+        {
+            "what": "shopping street",
+            "basis": {
+                "claims": [
+                    "kqed-2026/commercial-districts-along-the-streetcar-lines",
+                    "apa-norcal-piedmont-avenue-2015/trolleys-made-one-of-oaklands-great-walking-streets"
+                ],
+                "reasoning": "KQED names Piedmont Avenue among the shopping districts the tram lines created, and the planners' association says the trams helped make the avenue one of Oakland's great walking streets."
+            }
+        }
+    ],
+    "services": [
+        {
+            "service": "key-10",
+            "basis": {
+                "claims": [
+                    "wurm-1990/business-center-opposite-the-train-station",
+                    "apa-norcal-piedmont-avenue-2015/trolleys-made-one-of-oaklands-great-walking-streets",
+                    "oakland-tribune/1912-04-27-glen-echo-passed-by-the-cars-and-two-minutes-from-the-key-route-depot"
+                ],
+                "reasoning": "The trams on Piedmont Avenue between downtown Oakland and upper Piedmont were this service."
+            }
+        },
+        {
+            "service": "key-piedmont",
+            "basis": {
+                "claims": [
+                    "wurm-1990/rustic-station-opened-in-1904",
+                    "oakland-tribune/1904-06-01-opened",
+                    "oakland-tribune/1912-04-27-glen-echo-passed-by-the-cars-and-two-minutes-from-the-key-route-depot",
+                    "localwiki/key-route-plaza-plaque"
+                ],
+                "reasoning": "The Key Route's trains to the station at Piedmont Avenue and 41st Street were this service."
+            }
+        },
+        {
+            "service": "key-40th",
+            "basis": {
+                "claims": [
+                    "wurm-1990/oakland-traction-cars-into-piedmont-station-by-40th-street",
+                    "electric-railway-journal-1931/east-bay-street-railways-may-stop-the-40th-street-cars"
+                ],
+                "reasoning": "The article has trams come into the station from Broadway by 40th Street and the cut, and the journal of 1931 has street cars on 40th Street and the right of way to 41st Street and Piedmont Avenue. Those rails are this service's. That the trams from Rockridge the article remembers were the 40th Street trams of 1931 is not shown.",
+                "inferred": true
+            }
+        },
+        {
+            "service": "ot-linda",
+            "basis": {
+                "claims": ["gibbs-hill-1911/linda-ave-unnamed"],
+                "reasoning": "It is here because its rails ran through the middle, on Linda Avenue from Piedmont Avenue. No source names it of the neighborhood. The advertisement of 1912 that has the Oakland Avenue trams pass Glen Echo, on Linda Avenue, may be of trams on these rails.",
+                "inferred": true
+            }
+        },
+        {
+            "service": "key-11",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1912-04-27-glen-echo-passed-by-the-cars-and-two-minutes-from-the-key-route-depot"
+                ],
+                "reasoning": "The sellers of a tract on Piedmont Avenue between Linda and Echo avenues sold it as passed by the Oakland Avenue trams, which were this service."
+            }
+        },
+        {
+            "service": "key-27",
+            "basis": {
+                "claims": [
+                    "wurm-1990/horse-railway-to-the-cemeteries-in-1876",
+                    "hanson-1959-02/cable-branch-by-piedmont-avenue-to-the-cemetery-gate"
+                ],
+                "reasoning": "The line up the avenue was built to carry visitors to the cemeteries at its head. In later years the trams on its last stretch, from Pleasant Valley Avenue to the gate of Mountain View Cemetery, were this service."
+            }
+        }
+    ],
+    "tracts": [
+        {
+            "name": "Brookside Manor",
+            "seller": "Belden Estate Co.",
+            "on sale": {
+                "date": "1912-05-04",
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1912-04-27-glen-echo-opening-sale-days",
+                        "oakland-tribune/1912-05-05-brookside-manor-the-city-grew-around-glen-echo"
+                    ],
+                    "reasoning": "The advertisement of 27 April 1912 sets the opening sale for 4 and 5 May, and the paper of 5 May has it under way."
+                }
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1912-04-27-glen-echo-passed-by-the-cars-and-two-minutes-from-the-key-route-depot",
+                    "oakland-tribune/1912-05-05-brookside-manor-the-city-grew-around-glen-echo"
+                ],
+                "reasoning": "It is on Piedmont Avenue between Linda and Echo avenues, two blocks from the station. It is a late and small tract, cut from an estate the neighborhood had already grown around: the older tracts were not looked into."
+            }
+        }
+    ],
+    "traces": ["key-route-plaza"],
+    "page": {
+        "slug": "piedmont-avenue",
+        "photo": "40th-street-at-piedmont-avenue-oakland",
+        "summary": "Its avenue carried horse cars, cable cars and then trams up to Mountain View Cemetery. The Key Route's trains came to 41st Street in 1904, and the block across from their station became its business center.",
+        "dates": [
+            {
+                "date": "1876",
+                "what": "Horse cars began running up the avenue, then called Webster Street, to the cemeteries at its head.",
+                "basis": {
+                    "claims": [
+                        "wurm-1990/horse-railway-to-the-cemeteries-in-1876",
+                        "history-of-piedmont/1876-opened",
+                        "panil-chronology/1876-03-18-horse-railroad-to-the-cemetery"
+                    ],
+                    "reasoning": "Three sources of today give the year. The neighborhood league's chronology alone gives a day, March 18, and names no source, so the year is held. The network's older notes have 1879 from a table that was not opened."
+                }
+            },
+            {
+                "date": "1892-08-03",
+                "what": "A cable line was finished up the avenue to the gate of Mountain View Cemetery.",
+                "basis": {
+                    "claims": ["hanson-1959-02/cable-branch-by-piedmont-avenue-to-the-cemetery-gate"]
+                }
+            },
+            {
+                "date": "1895",
+                "label": "First tram",
+                "what": "The cable line to the cemetery was converted to electric trams.",
+                "basis": {
+                    "claims": ["hanson-1959-03/1895-opened"],
+                    "reasoning": "The article has the cable road converted in the spring of 1895, and the branch to the cemetery with it."
+                }
+            },
+            {
+                "date": "1904-06-01",
+                "label": "First train",
+                "what": "The first Key Route train arrived at the station at Piedmont Avenue and 41st Street.",
+                "basis": {
+                    "claims": ["oakland-tribune/1904-06-01-opened", "wurm-1990/rustic-station-opened-in-1904"]
+                }
+            },
+            {
+                "date": "1948-06",
+                "label": "Last tram",
+                "what": "Buses replaced the trams on Piedmont Avenue.",
+                "basis": {
+                    "claims": [
+                        "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                        "railroad-commission/1948-05-25-buses-on-route-10"
+                    ],
+                    "reasoning": "The Railroad Commission allowed it on 25 May 1948 and buses were announced for 20 June. Other sources give 1 and 27 June, so the month is held, as the service's record holds it."
+                }
+            },
+            {
+                "date": "1958-04-19",
+                "label": "Last train",
+                "what": "The last train left the station at 6:45 in the evening.",
+                "basis": {
+                    "claims": [
+                        "localwiki/key-route-plaza-plaque",
+                        "east-bay-hills-project/1958-04-19-c-line-last-evening"
+                    ],
+                    "reasoning": "The plaque at the station gives the day and the hour. The line's record holds April 20, which other sources give for its last day."
+                }
+            }
+        ],
+        "story": [
+            [
+                {
+                    "text": "Piedmont Avenue is a street of shops that runs from Broadway to the gate of Mountain View Cemetery, and the neighborhood around it has its name. It is next to [the city of Piedmont](town:piedmont) and is no part of it: all of it is in Oakland.",
+                    "basis": {
+                        "claims": ["apa-norcal-piedmont-avenue-2015/a-commercial-corridor-entirely-in-oakland"]
+                    }
+                },
+                {
+                    "text": "It is one of the shopping streets that the tram lines created as new neighborhoods spread out from downtown Oakland,",
+                    "basis": {
+                        "claims": ["kqed-2026/commercial-districts-along-the-streetcar-lines"]
+                    }
+                },
+                {
+                    "text": "and the trams helped make it one of the city's great walking streets in the early 1900s.",
+                    "basis": {
+                        "claims": [
+                            "apa-norcal-piedmont-avenue-2015/trolleys-made-one-of-oaklands-great-walking-streets"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The first rails on the avenue were for horse cars. From 1876, when the avenue was still called Webster Street, they brought visitors from Seventh and Washington streets downtown to the cemeteries at its head.",
+                    "basis": {
+                        "claims": [
+                            "wurm-1990/horse-railway-to-the-cemeteries-in-1876",
+                            "history-of-piedmont/1876-opened",
+                            "panil-chronology/1876-03-18-horse-railroad-to-the-cemetery"
+                        ]
+                    }
+                },
+                {
+                    "text": "In 1892 the owners of the horse cars saw a rival building an electric line to the cemeteries by another street, and at once began a cable line up the avenue to the gate of Mountain View Cemetery. It was finished on August 3, 1892, two months before the rival's line opened.",
+                    "basis": {
+                        "claims": ["hanson-1959-02/cable-branch-by-piedmont-avenue-to-the-cemetery-gate"]
+                    }
+                },
+                {
+                    "text": "The cable cars ran for three years. In the spring of 1895 the line to the cemetery was converted to electricity, and [trams](service:key-27) ran on the avenue from then on.",
+                    "basis": {
+                        "claims": ["hanson-1959-03/1895-opened"],
+                        "reasoning": "The article has the cable road converted in the spring of 1895, and the branch to the cemetery with it."
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The district became part of Oakland in 1897.",
+                    "basis": {
+                        "claims": ["panil-chronology/1897-piedmont-avenue-area-annexed-into-oakland"]
+                    }
+                },
+                {
+                    "text": "It went on being called Piedmont. Its school, built in 1891, was the Piedmont School, and served the children of the whole area until Piedmont became a city of its own in 1907.",
+                    "basis": {
+                        "claims": ["wurm-1990/piedmont-school-served-the-whole-area"]
+                    }
+                },
+                {
+                    "text": "So when the first [Key Route train](service:key-piedmont) from the ferry pier pulled in at 41st Street at 10:34 on the morning of June 1, 1904, it was greeted as the first train ever to enter Piedmont,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1904-06-01-opened", "wurm-1990/rustic-station-opened-in-1904"]
+                    }
+                },
+                {
+                    "text": "by citizens of the district who had long planned for it.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1904-06-01-reception-of-the-key-route-by-the-citizens-of-piedmont"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The block across from the station became the business center, busy with people on foot. The station, a hotel, a pool hall and cigar store, a barber and a shoeshine stand were all there, across from the trains, and for a while a nickelodeon.",
+                    "basis": {
+                        "claims": [
+                            "wurm-1990/business-center-opposite-the-train-station",
+                            "wurm-1990/station-hotel-and-shops-in-the-block-across-from-the-trains"
+                        ]
+                    }
+                },
+                {
+                    "text": "People got on and off [the trams that connected downtown with upper Piedmont](service:key-10),",
+                    "basis": {
+                        "claims": ["wurm-1990/business-center-opposite-the-train-station"]
+                    }
+                },
+                {
+                    "text": "and [other trams](service:key-40th) came into the station from [Rockridge](neighborhood:rockridge), down Broadway and through the cut on 40th Street.",
+                    "basis": {
+                        "claims": ["wurm-1990/oakland-traction-cars-into-piedmont-station-by-40th-street"]
+                    }
+                },
+                {
+                    "text": "By 1923 the avenue's shops had a Piedmont Avenue Merchants Association, whose manager edited a paper called the Piedmont Avenue Bulletin.",
+                    "basis": {
+                        "claims": ["polk-directory/1923-piedmont-avenue-merchants-association"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Houses were sold on the same lines. Glen Echo, an estate on the avenue, had been held whole for almost forty years while the city grew solidly around and past it. In 1912 it was cut into the lots of Brookside Manor,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1912-05-05-brookside-manor-the-city-grew-around-glen-echo"]
+                    }
+                },
+                {
+                    "text": "which went on sale on May 4.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1912-04-27-glen-echo-opening-sale-days",
+                            "oakland-tribune/1912-05-05-brookside-manor-the-city-grew-around-glen-echo"
+                        ]
+                    }
+                },
+                {
+                    "text": "Its sellers offered buyers a place passed by the Piedmont Avenue trams and [the Oakland Avenue trams](service:key-11), two minutes' walk from the Key Route station, the post office, stores, schools and churches.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1912-04-27-glen-echo-passed-by-the-cars-and-two-minutes-from-the-key-route-depot"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Buses replaced the trams on Piedmont Avenue in June 1948.",
+                    "basis": {
+                        "claims": [
+                            "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                            "railroad-commission/1948-05-25-buses-on-route-10"
+                        ]
+                    }
+                },
+                {
+                    "text": "The last train left the station at 6:45 in the evening on Saturday, April 19, 1958.",
+                    "basis": {
+                        "claims": [
+                            "localwiki/key-route-plaza-plaque",
+                            "east-bay-hills-project/1958-04-19-c-line-last-evening"
+                        ]
+                    }
+                },
+                {
+                    "text": "The station building still stands at 4063 Piedmont Avenue, and the place behind it where the trains stopped is [Key Route Plaza](trace:key-route-plaza).",
+                    "basis": {
+                        "claims": ["sfgate-2023/key-route-plaza-station-building"]
+                    }
+                }
+            ]
+        ]
+    }
+}

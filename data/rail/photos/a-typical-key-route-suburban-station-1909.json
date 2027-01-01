@@ -38,5 +38,6 @@
         }
     ],
     "services": ["key-40th", "key-piedmont", "key-10"],
-    "companies": ["key-system"]
+    "companies": ["key-system"],
+    "neighborhoods": ["piedmont-avenue"]
 }
