@@ -17,8 +17,8 @@
 -- rows, and it cuts a value at 500 characters. Ask for fewer columns or rows first. `.maxrows -1`, `.maxbytes 0` and
 -- `.maxcellwidth 0`, each on a line of its own before the query, lift the three limits.
 --
--- There is a view for each kind of record: claims, sources, companies, photos, services, streets, towns, tracks and
--- traces. Its columns are the fields of the record's schema in data/schemas/, by the same names and with the same
+-- There is a view for each kind of record: claims, sources, companies, neighborhoods, photos, services, streets, towns,
+-- tracks and traces. Its columns are the fields of the record's schema in data/schemas/, by the same names and with the same
 -- nesting, so read the schema to learn what a view holds. A field no record of a row has is null.
 --
 -- Every view says what it is in a comment, and so does every column that is a record's own field or that a view
@@ -51,7 +51,7 @@
 -- known, and each `when` that is only `on` a day, whatever the day. The day is written in full, as '1915-06-01'.
 --
 -- The other views are track_dates, evidence, cites, legs, passages, track_uses, track_owners, street_names,
--- company_dates and photo_cars. track_dates and evidence hold the days of the tracks' use alone: a service's, a
+-- company_dates, photo_cars and neighborhood_tests. track_dates and evidence hold the days of the tracks' use alone: a service's, a
 -- company's and a street name's days are in their own records.
 --
 -- Dates that rest on one source alone, or on none:
@@ -93,6 +93,10 @@
 --   select "printed in".source, count(*) from photos where "printed in" is not null group by all order by 2 desc
 -- What a street was called on a day, where it had another name then:
 --   select street, names, towns, "where", until.date from street_names where (latest(until.date) < '1932-12-05') is not true
+-- The neighborhoods a service is a line of, with the claims that tie it to each:
+--   select n.id, s.basis.claims from neighborhoods n, unnest(n.services) as t(s) where s.service = 'key-6'
+-- What each neighborhood qualifies on, and how many works say so:
+--   select id, q.what, sources from neighborhood_tests
 -- Each town's first and last tram, and the tracks that name it:
 --   select name, type, page.first.date, page.last.date, (select count(*) from tracks where town = towns.name) from towns
 --
@@ -126,6 +130,7 @@ create macro maybe_on(w, day) as (earliest(w."from".date) > day) is not true and
 
 create view sources as from records.sources;
 create view companies as from records.companies;
+create view neighborhoods as from records.neighborhoods;
 create view services as from records.services;
 create view streets as from records.streets;
 create view towns as from records.towns;
@@ -135,6 +140,7 @@ create view cites as
 select distinct kind, id as record, unnest(record->>'$..claims[*]') as claim
 from (
     select 'company' as kind, id, to_json(r) as record from records.companies r
+    union all select 'neighborhood', id, to_json(r) from records.neighborhoods r
     union all select 'service', id, to_json(r) from records.services r
     union all select 'town', id, to_json(r) from records.towns r
     union all select 'street', id, to_json(r) from records.streets r
@@ -160,6 +166,11 @@ create view track_uses as select id as track, unnest(use, max_depth := 2) from r
 create view track_owners as select id as track, unnest(owners, max_depth := 2) from records.tracks;
 create view photo_cars as select id as photo, unnest(cars, max_depth := 2) from records.photos;
 create view company_dates as select id as company, unnest(page.dates, max_depth := 2) from records.companies;
+create view neighborhood_tests as
+select
+    id, q,
+    (select count(distinct c.source) from records.claims c where list_contains(q.basis.claims, c.id)) as sources
+from (select id, unnest(qualifies) as q from records.neighborhoods);
 create view street_names as select id, street, town, unnest(formerly, max_depth := 2) from records.streets;
 
 create view legs as
@@ -182,6 +193,7 @@ with fields as (
     union all select 'company', id, 'story', page.story from records.companies
     union all select 'company', id, 'uncertain', page.uncertain from records.companies
     union all select 'trace', id, 'story', page.story from records.traces
+    union all select 'neighborhood', id, 'story', page.story from records.neighborhoods
 ),
 paragraphs as (
     select kind, id as record, field, unnest(paragraphs) as p, generate_subscripts(paragraphs, 1) as paragraph
@@ -243,7 +255,7 @@ comment on column photos.pixels is 'See `original`.';
 comment on column traces.sources is 'How many works the trace''s claims come from: one is a single source''s word.';
 
 comment on view cites is 'Each claim a record in data/rail/ rests on, wherever in the record it is named, `against` apart.';
-comment on column cites.kind is 'The kind of record: company, service, town, street, track or trace.';
+comment on column cites.kind is 'The kind of record: company, neighborhood, service, town, street, track or trace.';
 comment on column cites.record is 'The record''s id.';
 comment on column cites.claim is 'The claim''s id.';
 
@@ -259,6 +271,10 @@ comment on view street_names is 'A street''s historic names, a row for each name
 comment on column street_names.id is 'The id of the street''s record.';
 comment on column street_names.street is 'The street''s name of today: the `street` of its record.';
 comment on column street_names.town is 'The `town` of the street''s record. `towns` is where the name was used.';
+comment on view neighborhood_tests is 'What a neighborhood qualifies on, a row for each of its `qualifies`.';
+comment on column neighborhood_tests.id is 'The neighborhood''s id.';
+comment on column neighborhood_tests.q is 'The entry of `qualifies`: what the source says the lines made, and its basis.';
+comment on column neighborhood_tests.sources is 'How many works the entry''s claims come from: one is a single source''s word.';
 comment on view legs is 'The tracks a service rode, a row for each leg, in order within a run.';
 comment on column legs.service is 'The service''s id.';
 comment on column legs.routing is 'Which of the service''s `routings`, counted from 1.';
@@ -266,7 +282,7 @@ comment on column legs.run is 'Which of the routing''s `runs`, counted from 1.';
 comment on column legs.leg is 'Which of the run''s `legs`, counted from 1.';
 comment on column legs."when" is 'The `when` of the routing, which most routings lack.';
 comment on view passages is 'The copy of the pages, a row to a passage.';
-comment on column passages.kind is 'The kind of record whose page it is: service, town, company or trace.';
+comment on column passages.kind is 'The kind of record whose page it is: service, town, company, trace or neighborhood.';
 comment on column passages.record is 'The record''s id.';
 comment on column passages.field is 'Where in the record''s `page` it is: story, caveat or uncertain.';
 comment on column passages.paragraph is 'Which paragraph of the field, counted from 1.';

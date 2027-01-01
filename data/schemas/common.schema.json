@@ -8,6 +8,15 @@
             "type": "string",
             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
+        "ids": {
+            "description": "Records of one kind, by their ids, each once.",
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        },
         "claimId": {
             "description": "A claim's id: its source's id, a slash, and a few words for what it says. It is the claim's path under data/evidence/claims/, without .json.",
             "type": "string",
@@ -278,16 +287,25 @@
             },
             "minItems": 1
         },
+        "paragraphs": {
+            "title": "Paragraphs",
+            "description": "A stretch of a page's copy, a paragraph to an entry.",
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/paragraph"
+            },
+            "minItems": 1
+        },
         "dated": {
             "title": "Dated",
-            "description": "Something a page tells with its date: a town's first or last tram, or what happened to a company. It has a `basis` as any fact has.",
+            "description": "Something a page tells with its date: a town's first or last tram, what happened to a company, or a day in a neighborhood's making. It has a `basis` as any fact has.",
             "type": "object",
             "properties": {
                 "date": {
                     "$ref": "#/$defs/date"
                 },
                 "label": {
-                    "description": "On a company's page, what the date is called among the facts at its head, such as `Last tram`. Most have none.",
+                    "description": "On the page of a company or a neighborhood, what the date is called among the facts at its head, such as `Last tram`. Most have none.",
                     "type": "string",
                     "minLength": 1
                 },

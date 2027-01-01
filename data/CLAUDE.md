@@ -2,15 +2,16 @@
 
 The historic network as records written by hand: what ran where and when, the photographs, and what is left of it. The map, the bus matches and the website's history pages are made from them. `docs/domain-model.md` says what a track, a service and a company are.
 
-- `rail/` — the facts and the pages' copy: tracks, services, companies, towns, streets' historic names, photographs and traces
+- `rail/` — the facts and the pages' copy: tracks, services, companies, towns, neighborhoods, streets' historic names, photographs and traces
 - `evidence/` — the sources, and the claims read from them, in a folder for each source
 - `schemas/` — what each kind of record may hold. **Read a record's schema before writing one.** A field is described there and nowhere else, never here
 
 Some records have rules of their own, in `.claude/rules/`. They load when you open such a record: read them before adding one.
 
-- `page-copy.md` — the `page` of a service, a company, a town or a trace, which is copy for the website, and how its words name their claims
+- `page-copy.md` — the `page` of a service, a company, a town, a neighborhood or a trace, which is copy for the website, and how its words name their claims
 - `trace-records.md` — what is a trace and what is not
 - `photo-records.md` — which photographs get a record
+- `neighborhood-records.md` — which neighborhoods get a record, and which lines one names
 
 **For a question across the records,** as which dates rest on one source, use the views in `views.sql` with DuckDB, not a script. Its header says how to write a field and has the common questions written out. A view's columns are the fields of the record's schema, by the same names.
 

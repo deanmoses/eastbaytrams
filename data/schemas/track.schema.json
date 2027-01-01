@@ -100,12 +100,7 @@
                     },
                     "services": {
                         "description": "The services whose cars these days are, each by its id, where another company's cars or another kind of car had other days on the same rails. The page of a service named in an entry tells the days of the entries that name it and no others, and the page of any other service tells those of the entries that name none.",
-                        "type": "array",
-                        "items": {
-                            "$ref": "common.schema.json#/$defs/id"
-                        },
-                        "minItems": 1,
-                        "uniqueItems": true
+                        "$ref": "common.schema.json#/$defs/ids"
                     }
                 },
                 "required": ["when"],
@@ -122,12 +117,7 @@
         },
         "beside": {
             "description": "The other tracks that lay in the same street alongside this one, each by its id: another company's rails, not these rails written twice. Each names this one back.",
-            "type": "array",
-            "items": {
-                "$ref": "common.schema.json#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
+            "$ref": "common.schema.json#/$defs/ids"
         },
         "goes on": {
             "$ref": "common.schema.json#/$defs/goesOn"

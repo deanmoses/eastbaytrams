@@ -206,39 +206,23 @@
         },
         "tracks": {
             "description": "The tracks that lay in the streets in view, by their ids in data/rail/tracks/, each in the photograph's town. Like `services` they say what lay there at any time, not which rails the picture shows: where two companies had rails in a street, both are named, and data/check_photos.py refuses one without the other. Where the place is a corner, only the tracks that pass within 60 m of its point are named. A street with no track record is told in `place.where` only.",
-            "type": "array",
-            "items": {
-                "$ref": "common.schema.json#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
+            "$ref": "common.schema.json#/$defs/ids"
         },
         "services": {
             "description": "The services that ran at the place, by their ids in data/rail/services/. For a `corner` they are those the built map has within 40 m of the point, which data/check_photos.py holds. For a `street` they were picked by hand. They say what ran there, at any time, not what the picture shows: a view of 1870 on Broadway lists the electric lines that came later.",
-            "type": "array",
-            "items": {
-                "$ref": "common.schema.json#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
+            "$ref": "common.schema.json#/$defs/ids"
         },
         "traces": {
             "description": "The traces whose place the picture shows, by their ids in data/rail/traces/. A trace's page shows every photograph that names it.",
-            "type": "array",
-            "items": {
-                "$ref": "common.schema.json#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
+            "$ref": "common.schema.json#/$defs/ids"
         },
         "companies": {
             "description": "The companies the picture belongs to, by their ids in data/rail/companies/. A picture of a car with no place has this and no `services`. A picture of a bus with no tram or train in it belongs to none: a company's page shows its photographs, and the pages are of trams and trains. A company's page leaves out one whose date is outside the company's years or whose `cars` are all another company's, so where a place had two companies' rails and the cars are one's, say so in `cars`. A picture of an Oakland Traction car names Oakland Traction, not the Key System that took it over.",
-            "type": "array",
-            "items": {
-                "$ref": "common.schema.json#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
+            "$ref": "common.schema.json#/$defs/ids"
+        },
+        "neighborhoods": {
+            "description": "The neighborhoods the picture was taken in, by their ids in data/rail/neighborhoods/, named by hand: a neighborhood has no boundary to tell it by. A neighborhood's page shows every photograph that names it, historic or of today, with those of its traces. So a picture that names a trace of the neighborhood needs no entry here.",
+            "$ref": "common.schema.json#/$defs/ids"
         }
     },
     "required": ["id", "title", "shows", "url", "holder", "date", "rights"],

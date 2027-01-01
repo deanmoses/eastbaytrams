@@ -41,12 +41,7 @@
         },
         "services": {
             "description": "The services it belonged to, by their ids in data/rail/services/: the trains a station was a stop of, not every line that passed.",
-            "type": "array",
-            "items": {
-                "$ref": "common.schema.json#/$defs/id"
-            },
-            "minItems": 1,
-            "uniqueItems": true
+            "$ref": "common.schema.json#/$defs/ids"
         },
         "hearsay": {
             "description": "Held where no source read shows the thing at first hand: who says it, and what they do not show. A page labels such a trace as not confirmed and gives these words.",
@@ -97,11 +92,7 @@
                 },
                 "story": {
                     "description": "The rest of the story, a paragraph to an entry. A passage's claims are among the trace's own.",
-                    "type": "array",
-                    "items": {
-                        "$ref": "common.schema.json#/$defs/paragraph"
-                    },
-                    "minItems": 1
+                    "$ref": "common.schema.json#/$defs/paragraphs"
                 },
                 "photo": {
                     "description": "The photograph that leads the page, by its id in data/rail/photos/.",

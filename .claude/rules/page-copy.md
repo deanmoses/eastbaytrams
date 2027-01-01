@@ -3,6 +3,7 @@ paths:
     - 'data/rail/services/**'
     - 'data/rail/companies/**'
     - 'data/rail/towns/**'
+    - 'data/rail/neighborhoods/**'
     - 'data/rail/traces/**'
 ---
 
@@ -24,7 +25,7 @@ A record's `page` is copy for the website, cited like any fact: its words name t
 A passage's `text` may link its words to another record's page. The schema of a passage says how a link is written.
 
 - **Link a service, a company, a town or a trace where the copy first names it,** and not again in the same story.
-- **Link only a record that has a page.** A rejected trace has none. `site/check-data.ts` refuses the link.
+- **Link only a record that has a page.** A rejected trace has none, and no neighborhood has one yet, so there is no link to a neighborhood. `site/check-data.ts` refuses the link.
 - **The words in the link are the copy's own,** as `the railway` or `Oakland Traction`: write the sentence first, then mark the words.
 - **A link never crosses from one passage to the next.** Cut the passage elsewhere, or link fewer words.
 - **Link to a page elsewhere only where a reader gains by leaving:** a source is cited by its claim, never by a link in the copy.

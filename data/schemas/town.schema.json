@@ -37,11 +37,7 @@
                 },
                 "story": {
                     "description": "The town's story, a paragraph to an entry. Left out where there is nothing sourced to say.",
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                        "$ref": "common.schema.json#/$defs/paragraph"
-                    }
+                    "$ref": "common.schema.json#/$defs/paragraphs"
                 }
             },
             "required": ["slug"],

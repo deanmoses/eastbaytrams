@@ -46,6 +46,19 @@ from read_json('data/rail/companies/*.json', columns = {
     "page": 'STRUCT("slug" VARCHAR, "title" VARCHAR, "photo" VARCHAR, "summary" VARCHAR, "began" VARCHAR, "dates" STRUCT("date" VARCHAR, "label" VARCHAR, "what" VARCHAR, "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))[], "story" STRUCT("text" VARCHAR, "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))[][], "uncertain" STRUCT("text" VARCHAR, "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))[][])'
 });
 
+create table records.neighborhoods as
+from read_json('data/rail/neighborhoods/*.json', columns = {
+    "id": 'VARCHAR',
+    "name": 'VARCHAR',
+    "towns": 'VARCHAR[]',
+    "center": 'STRUCT("name" VARCHAR, "point" DOUBLE[], "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))',
+    "qualifies": 'STRUCT("what" VARCHAR, "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))[]',
+    "services": 'STRUCT("service" VARCHAR, "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))[]',
+    "tracts": 'STRUCT("name" VARCHAR, "seller" VARCHAR, "on sale" STRUCT("date" VARCHAR, "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN)), "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))[]',
+    "traces": 'VARCHAR[]',
+    "page": 'STRUCT("slug" VARCHAR, "photo" VARCHAR, "summary" VARCHAR, "dates" STRUCT("date" VARCHAR, "label" VARCHAR, "what" VARCHAR, "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))[], "story" STRUCT("text" VARCHAR, "basis" STRUCT("claims" VARCHAR[], "against" VARCHAR[], "reasoning" VARCHAR, "inferred" BOOLEAN))[][])'
+});
+
 create table records.photos as
 from read_json('data/rail/photos/*.json', columns = {
     "id": 'VARCHAR',
@@ -72,7 +85,8 @@ from read_json('data/rail/photos/*.json', columns = {
     "tracks": 'VARCHAR[]',
     "services": 'VARCHAR[]',
     "traces": 'VARCHAR[]',
-    "companies": 'VARCHAR[]'
+    "companies": 'VARCHAR[]',
+    "neighborhoods": 'VARCHAR[]'
 });
 
 create table records.services as

@@ -1,0 +1,371 @@
+{
+    "id": "northbrae",
+    "name": "Northbrae",
+    "towns": ["Berkeley"],
+    "center": {
+        "name": "the Circle",
+        "point": [-122.2722, 37.8901],
+        "basis": {
+            "claims": [
+                "oakland-tribune/1911-11-19-walk-from-the-key-route-terminus-to-the-circle",
+                "berkeley-historical-plaque-project/fountain-walk-to-a-station-with-shops-and-a-bank"
+            ],
+            "reasoning": "The newspaper of 1911 calls the Circle the central point in Northbrae, and the plaque its focal point. The point is OpenStreetMap's for The Circle, on Marin Avenue."
+        }
+    },
+    "qualifies": [
+        {
+            "what": "center",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1911-11-19-walk-from-the-key-route-terminus-to-the-circle",
+                    "oakland-tribune/1911-11-19-ornamentation-leading-to-the-union-station",
+                    "berkeley-historical-plaque-project/fountain-walk-to-a-station-with-shops-and-a-bank",
+                    "apa-northbrae-2011/fountain-walk-connected-to-a-train-station"
+                ]
+            }
+        },
+        {
+            "what": "neighborhood",
+            "basis": {
+                "claims": [
+                    "berkeley-historical-plaque-project/pathways-and-staircases-connected-with-streetcars-and-a-train",
+                    "apa-northbrae-2011/every-lot-convenient-to-a-train"
+                ]
+            }
+        }
+    ],
+    "services": [
+        {
+            "service": "key-6",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1908-03-15-opened",
+                    "berkeley-gazette/1908-11-12-grove-street-line-ends-on-monterey-avenue",
+                    "berkeley-gazette/1909-05-31-northbrae-car-line-extended-to-berkeley-heights"
+                ],
+                "reasoning": "The advertisement of 1908 has the Oakland Traction Company's electric service run to the center of the tract. The Gazette calls it the Grove Street line and the Northbrae line, ended on Monterey Avenue in 1908 and taken on to Berkeley Heights in 1909. The rails on Grove Street, The Alameda and Marin Avenue are this service's."
+            }
+        },
+        {
+            "service": "key-arlington-euclid",
+            "basis": {
+                "claims": ["western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus"],
+                "reasoning": "The news of 1943 names no Northbrae. It has the new route 7 run over the former 6 line to the Arlington terminus, and that line north of University Avenue is the tram through Northbrae.",
+                "inferred": true
+            }
+        },
+        {
+            "service": "key-sacramento",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1911-11-15-sacramento-street",
+                    "oakland-tribune/1911-11-19-walk-from-the-key-route-terminus-to-the-circle",
+                    "key-system-map-1926/sacramento-street-line-to-northbrae"
+                ],
+                "reasoning": "The newspaper calls the branch the Key Route's Northbrae line and puts its terminus on Hopkins Street, in Northbrae. The map of 1926 names the last station Northbrae."
+            }
+        },
+        {
+            "service": "sp-shattuck",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1911-12-23-opened",
+                    "oakland-tribune/1911-11-19-southern-pacific-at-the-same-point-as-the-key-route"
+                ]
+            }
+        },
+        {
+            "service": "key-berkeley",
+            "basis": {
+                "claims": [
+                    "tundria-1932/1941-08-06-f-to-northbrae",
+                    "wikipedia/f-line-to-hopkins-street-1941",
+                    "western-railroader-1956/f-line-through-the-northbrae-tunnel"
+                ]
+            }
+        }
+    ],
+    "tracts": [
+        {
+            "name": "Northbrae",
+            "seller": "Mason-McDuffie Company",
+            "on sale": {
+                "date": "1907-04-27",
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1907-04-20-northbrae-sale-begins-april-27",
+                        "oakland-tribune/1907-04-28-automobiles-from-berkeley-station-to-northbrae"
+                    ],
+                    "reasoning": "The advertisement of April 20 gives the day the sale was to begin. That of April 28 has the sellers taking buyers out to the tract."
+                }
+            },
+            "basis": {
+                "claims": [
+                    "berkeley-historical-plaque-project/northbrae-opened-in-1907",
+                    "oakland-tribune/1907-04-28-automobiles-from-berkeley-station-to-northbrae"
+                ]
+            }
+        },
+        {
+            "name": "Berkeley Heights",
+            "seller": "Mason-McDuffie Company",
+            "on sale": {
+                "date": "by 1909-05-28",
+                "basis": {
+                    "claims": [
+                        "berkeley-gazette/1909-05-28-excursions-for-the-first-car-service-into-the-berkeley-hills"
+                    ],
+                    "reasoning": "The company's advertisement for the tract ran that day. The first day of its sale was not found."
+                }
+            },
+            "basis": {
+                "claims": [
+                    "wikipedia/northbrae-split-into-five-sections",
+                    "berkeley-gazette/1909-05-31-northbrae-car-line-extended-to-berkeley-heights",
+                    "berkeley-gazette/1909-05-28-excursions-for-the-first-car-service-into-the-berkeley-hills"
+                ]
+            }
+        },
+        {
+            "name": "Northbrae Terrace",
+            "basis": {
+                "claims": ["wikipedia/northbrae-split-into-five-sections"]
+            }
+        },
+        {
+            "name": "Berkeley Square",
+            "basis": {
+                "claims": ["wikipedia/northbrae-split-into-five-sections"]
+            }
+        },
+        {
+            "name": "Grand View Terrace",
+            "basis": {
+                "claims": ["wikipedia/northbrae-split-into-five-sections"]
+            }
+        }
+    ],
+    "traces": ["northbrae-tunnel", "fountain-walk", "berkeley-paths"],
+    "page": {
+        "slug": "northbrae",
+        "photo": "northbrae-tunnel-south-portal-2011",
+        "summary": "A neighborhood in Berkeley laid out in 1907 with paths and stairs that led to its trams and trains. From the Circle at its center a broad walk ran down to the station, where its shops stood.",
+        "dates": [
+            {
+                "date": "1907-04-27",
+                "label": "Lots on sale",
+                "what": "The Mason-McDuffie Company began selling lots. Its automobiles waited at Berkeley station to carry buyers out to the tract.",
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1907-04-20-northbrae-sale-begins-april-27",
+                        "oakland-tribune/1907-04-28-automobiles-from-berkeley-station-to-northbrae"
+                    ],
+                    "reasoning": "The advertisement of April 20 gives the day the sale was to begin. That of April 28 has the sellers taking buyers out to the tract."
+                }
+            },
+            {
+                "date": "by 1908-03-15",
+                "label": "First tram",
+                "what": "A tram ran to the middle of the tract. The sellers were offering $500 in gold to the first buyer to begin building a home.",
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1908-03-15-northbrae-first-to-build",
+                        "oakland-tribune/1908-03-15-opened"
+                    ],
+                    "reasoning": "Advertisements of March 15 and 28 have the tram running. The first day it ran was not found."
+                }
+            },
+            {
+                "date": "by 1909-05-31",
+                "what": "The tram was taken up the hill to Berkeley Heights, under a franchise granted to Duncan McDuffie.",
+                "basis": {
+                    "claims": [
+                        "berkeley-gazette/1909-05-31-northbrae-car-line-extended-to-berkeley-heights",
+                        "berkeley-gazette/1909-05-28-excursions-for-the-first-car-service-into-the-berkeley-hills"
+                    ]
+                }
+            },
+            {
+                "date": "1911-11-15",
+                "label": "First train",
+                "what": "The Key Route's trains began running to their terminus on Hopkins Street, 200 feet below the Circle.",
+                "basis": {
+                    "claims": [
+                        "oakland-tribune/1911-11-15-sacramento-street",
+                        "oakland-tribune/1911-11-19-walk-from-the-key-route-terminus-to-the-circle"
+                    ]
+                }
+            },
+            {
+                "date": "1911-12-23",
+                "what": "The Southern Pacific's electric trains began running on its Shattuck Avenue and Northbrae line.",
+                "basis": {
+                    "claims": ["oakland-tribune/1911-12-23-opened"]
+                }
+            },
+            {
+                "date": "1948-06-20",
+                "label": "Last tram",
+                "what": "Buses replaced the trams on The Alameda and Arlington Avenue.",
+                "basis": {
+                    "claims": [
+                        "western-railroader-news/1948-06-20-buses-on-7-10-11-12",
+                        "western-railroader-news/1943-01-route-7-over-the-former-6-line-to-the-arlington-terminus"
+                    ],
+                    "reasoning": "The announcement of 1948 names route 7 and no street. The news of early 1943 has the new route 7 run over the former 6 line to the Arlington terminus, which is the tram through Northbrae. June 20 is the day announced for the buses, and other sources give 1, 26 and 27 June.",
+                    "inferred": true
+                }
+            },
+            {
+                "date": "1958-04-20",
+                "label": "Last train",
+                "what": "The last F train ran.",
+                "basis": {
+                    "claims": ["wikipedia/1958-04-20-closed"],
+                    "reasoning": "No source of the time was seen, and some sources give April 19."
+                }
+            }
+        ],
+        "story": [
+            [
+                {
+                    "text": "The Circle is the center of Northbrae.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-11-19-walk-from-the-key-route-terminus-to-the-circle",
+                            "oakland-tribune/1911-11-19-ornamentation-leading-to-the-union-station"
+                        ]
+                    }
+                },
+                {
+                    "text": "In November 1911 a broad walk flanked by a massive concrete balustrade led 200 feet up the hill to it from the terminus of [the Key Route's trains](service:key-sacramento) on Hopkins Street.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-11-19-walk-from-the-key-route-terminus-to-the-circle"]
+                    }
+                },
+                {
+                    "text": "The fountain was the middle of a scheme of ornament round the Circle that led to the station. John Galen Howard designed it, and it cost nearly $15,000.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-11-19-ornamentation-leading-to-the-union-station"]
+                    }
+                },
+                {
+                    "text": "The walk is [Fountain Walk](trace:fountain-walk), and the neighborhood's shops and a bank clustered round the station it led to.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-historical-plaque-project/fountain-walk-to-a-station-with-shops-and-a-bank",
+                            "apa-northbrae-2011/fountain-walk-connected-to-a-train-station"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Two railroads shared that station: the [Key Route](company:key-system) and the [Southern Pacific](company:southern-pacific) kept it jointly,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-11-13-joint-station-at-northbrae"]
+                    }
+                },
+                {
+                    "text": "and [the Southern Pacific's trains](service:sp-shattuck) reached Northbrae at the same point as the Key Route's.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-11-19-southern-pacific-at-the-same-point-as-the-key-route"]
+                    }
+                },
+                {
+                    "text": "Three days before the first train, nearly all the lots for businesses at the terminus had been sold.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1911-11-12-business-area-at-the-key-route-terminus",
+                            "oakland-tribune/1911-11-15-sacramento-street"
+                        ]
+                    }
+                },
+                {
+                    "text": "In 1924 four new stores in Northbrae were offered for lease as \"on Key Route line\".",
+                    "basis": {
+                        "claims": ["oakland-tribune/1924-11-21-four-new-stores-on-the-key-route-line"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The Mason-McDuffie Company opened Northbrae in 1907,",
+                    "basis": {
+                        "claims": ["berkeley-historical-plaque-project/northbrae-opened-in-1907"]
+                    }
+                },
+                {
+                    "text": "and on the first weekend of the sale its automobiles waited at Berkeley station to carry buyers out.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1907-04-28-automobiles-from-berkeley-station-to-northbrae",
+                            "oakland-tribune/1907-04-20-northbrae-sale-begins-april-27"
+                        ]
+                    }
+                },
+                {
+                    "text": "By March 1908 [a tram](service:key-6) ran to the middle of the tract,",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1908-03-15-opened",
+                            "oakland-tribune/1908-03-15-northbrae-first-to-build"
+                        ]
+                    }
+                },
+                {
+                    "text": "and the sellers were offering $500 in gold to the first buyer to begin building a home.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1908-03-15-northbrae-first-to-build"]
+                    }
+                },
+                {
+                    "text": "The land had lain empty because it was under one ownership and the owner did not wish to sell.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1908-03-28-northbrae-held-back-by-one-owner"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "In May 1909 the tram was taken up the hill to Berkeley Heights, and the company ran excursions to celebrate. The new line ran under a franchise granted to Duncan McDuffie.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1909-05-31-northbrae-car-line-extended-to-berkeley-heights",
+                            "berkeley-gazette/1909-05-28-excursions-for-the-first-car-service-into-the-berkeley-hills"
+                        ]
+                    }
+                },
+                {
+                    "text": "The streets, and a network of [paths and stairs](trace:berkeley-paths) that led to the trams and to a commuter train, were laid out by R.E. Mansell, a landscape architect and professor at the University of California.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-historical-plaque-project/pathways-and-staircases-connected-with-streetcars-and-a-train"
+                        ]
+                    }
+                },
+                {
+                    "text": "Many of the streets are named for California counties, from an effort to persuade the legislature to move the state capital from Sacramento to Berkeley.",
+                    "basis": {
+                        "claims": ["berkeley-historical-plaque-project/streets-named-for-counties-to-win-the-capital"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "From August 6, 1941 [the Key System's F train](service:key-berkeley) ran over the Southern Pacific's former track to Hopkins and Sutter streets,",
+                    "basis": {
+                        "claims": ["wikipedia/f-line-to-hopkins-street-1941", "tundria-1932/1941-08-06-f-to-northbrae"]
+                    }
+                },
+                {
+                    "text": "and it was later extended through [the Northbrae Tunnel](trace:northbrae-tunnel).",
+                    "basis": {
+                        "claims": ["western-railroader-1956/f-line-through-the-northbrae-tunnel"]
+                    }
+                }
+            ]
+        ]
+    }
+}

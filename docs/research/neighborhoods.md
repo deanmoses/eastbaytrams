@@ -1,6 +1,6 @@
 # Neighborhoods
 
-What has been found out about neighborhoods of today that were built around the historic trams and trains, for a kind of history page that is not built. No record, schema or page of a neighborhood exists: this file is the research they are to follow from.
+What has been found out about neighborhoods of today that were built around the historic trams and trains, for a kind of history page that is not built. A neighborhood's record is in `data/rail/neighborhoods/`, and `data/schemas/neighborhood.schema.json` says what one holds: this file is the research a record follows from. Northbrae has the one record.
 
 ## What a neighborhood page is
 
@@ -49,7 +49,7 @@ Northbrae passes on two sources that agree, one of the time and one of today.
 
 ### The lines
 
-By their ids in `data/rail/services/`. A neighborhood's record would name these by hand.
+By their ids in `data/rail/services/`. Northbrae's record names the first five by hand.
 
 | Service                | What it was                                                                  | In Northbrae                                                                  | What ties it to Northbrae                                                                                                                                          |
 | ---------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -121,24 +121,13 @@ No deed or advertisement of Northbrae was read that gives a restriction by race 
 - **The tram lines and the train lines,** from the table above.
 - **Sources.**
 
-### What a neighborhood's record would hold
+### What Northbrae taught the record
 
-From what was worth saying of Northbrae. A town's record is the model, and these are where a neighborhood differs.
-
-- **`id`, `name` and `town`.** The town is one, as `berkeley`. A neighborhood that crosses a town line would need two.
-- **`point`,** the center, with a `basis`: for Northbrae three sources name the Circle.
-- **`center`,** a few words for what the point is, as "the Circle": a page cannot work it out.
-- **`services`,** named by hand, each with a `basis` of the claims that tie it to the neighborhood. A town's lines are worked out from its limits and a neighborhood has none.
-- **`test`,** or the like: the claims on which the neighborhood qualifies, kept apart from the story so that a check can refuse a neighborhood without one.
-- **`tracts`,** a list: each with a name, a seller, the day lots went on sale, and a `basis`. It is where the research hangs, and the page shows only what the story uses.
-- **`traces`,** named by hand. A trace names its town and not its neighborhood, and a town's page lists none, so this would be new.
-- **`page`,** as a town's: `slug`, `photo`, `story`, and dated facts. A town's `first` and `last` fit, as the first tram and the last train. A neighborhood needs dates between them too, as a company's "Key dates" have.
-- **Other names,** as "Berkeley Heights", for tracts now inside it that a reader may search for.
-
-**What did not fit the plan:**
+`data/schemas/neighborhood.schema.json` holds each of these as a rule or in a field's description.
 
 - **The gap ran the other way.** Northbrae's lots went on sale before its tram, so a record's "tram arrived" and "lots on sale" must not be assumed to come in that order, and a page must not say they did.
-- **Two kinds of center.** The Circle is the center the sources name, and the shops were not at it but 200 feet below, at the station. Today's shopping streets are at the edges. A record needs to say what the center is and cannot assume it is a shopping street.
+- **Two kinds of center.** The Circle is the center the sources name, and the shops were not at it but 200 feet below, at the station. Today's shopping streets are at the edges. A record says what the center is and cannot assume it is a shopping street.
 - **Trains, not only trams.** Northbrae's center was made by two railroads' ferry trains more than by its tram. A neighborhood page has to say "tram" and "train" each where it is true, as a town's does.
 - **Sellers who were not the tram's owners** but held a tram franchise themselves. The record's seller and a service's operators do not show that link, and the story has to tell it.
-- **Neighbors that share a shopping street.** Solano Avenue is both Northbrae's and Thousand Oaks'. With no boundary drawn, two neighborhoods' pages may each claim it, and that is fine.
+- **Neighbors that share a shopping street.** Solano Avenue is both Northbrae's and Thousand Oaks'. With no boundary drawn, two neighborhoods' records may each claim it, and that is fine.
+- **Lines left off Northbrae's record:** `sp-california`, which only passes its west edge, `sp-ninth`, which is Thousand Oaks' and Albany's, and `ot-spruce`, whose reach to the Circle was not checked. The table under "The lines" says what was read of each.

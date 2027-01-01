@@ -14,6 +14,9 @@
 // - Claims: every claim is cited by a record or named in docs/research/, a trace's page cites only the trace's own
 //   claims, no page's copy cites a claim whose source was not opened, the claims read at one site agree on whether
 //   its links ask for a subscription, and only a claim read in a newspaper or a magazine has a headline.
+// - Neighborhoods: one has towns, services and traces that are records, shares its name with no town, qualifies on
+//   claims that hold a source's own words and name the thing, names no service whose rails the built map draws far from
+//   its center, and leads its page with a photograph of it or of a trace of it.
 // - Links: a link in a page's copy leads to a record that has a page or to an address on the web, never to its own
 //   page, and no field of a page holds a bracket, asterisk or backtick but those that make a link in a `text`.
 //
@@ -33,6 +36,7 @@ const FOLDERS = {
     'evidence/sources': 'source.schema.json',
     'evidence/claims': 'claim.schema.json',
     'rail/companies': 'company.schema.json',
+    'rail/neighborhoods': 'neighborhood.schema.json',
     'rail/photos': 'photo.schema.json',
     'rail/tracks': 'track.schema.json',
     'rail/services': 'service.schema.json',
@@ -159,6 +163,7 @@ const traces = loaded.get('rail/traces') ?? new Map<string, Json>();
 const photos = loaded.get('rail/photos') ?? new Map<string, Json>();
 const streets = loaded.get('rail/streets') ?? new Map<string, Json>();
 const places = loaded.get('rail/towns') ?? new Map<string, Json>();
+const neighborhoods = loaded.get('rail/neighborhoods') ?? new Map<string, Json>();
 
 for (const [id, claim] of claims) {
     const { source } = claim;
@@ -196,7 +201,7 @@ for (const [id, claim] of claims) {
 
 // A claim has to be cited by a record, in `claims` or `against`, or named in the research, where it is something to read.
 const cited = new Set<string>();
-for (const all of [sources, companies, tracks, services, streets, traces, places]) {
+for (const all of [sources, companies, tracks, services, streets, traces, places, neighborhoods]) {
     for (const record of all.values()) {
         for (const claim of [...held(record, 'claims'), ...held(record, 'against')].flatMap((list) => strings(list))) {
             cited.add(claim);
@@ -222,6 +227,7 @@ for (const [kind, all] of [
     ['street', streets],
     ['trace', traces],
     ['town', places],
+    ['neighborhood', neighborhoods],
     ['photo', photos],
 ] as const) {
     for (const [id, record] of all) {
@@ -429,6 +435,7 @@ for (const [id, photo] of photos) {
         ['services', services, 'rail/services'],
         ['traces', traces, 'rail/traces'],
         ['companies', companies, 'rail/companies'],
+        ['neighborhoods', neighborhoods, 'rail/neighborhoods'],
     ] as const) {
         for (const name of strings(photo[field])) {
             if (!all.has(name))
@@ -469,6 +476,7 @@ for (const [kind, all] of [
     ['service', services],
     ['company', companies],
     ['trace', traces],
+    ['neighborhood', neighborhoods],
 ] as const) {
     for (const [id, record] of all) {
         const lead = isRecord(record['page']) ? record['page']['photo'] : undefined;
@@ -529,6 +537,7 @@ for (const [kind, all] of [
     ['town', places],
     ['company', companies],
     ['trace', traces],
+    ['neighborhood', neighborhoods],
 ] as const) {
     for (const [id, record] of all) {
         const page = isRecord(record['page']) ? record['page'] : {};
@@ -557,6 +566,7 @@ for (const [kind, all] of [
     ['town', places],
     ['company', companies],
     ['trace', traces],
+    ['neighborhood', neighborhoods],
 ] as const) {
     for (const [id, record] of all) {
         const page = isRecord(record['page']) ? record['page'] : {};
@@ -675,6 +685,97 @@ for (const [kind, all, folder] of [
     for (const id of [...named[kind]].toSorted()) {
         if (!all.has(id)) problems.push(`${MAP}: no ${kind} ${id} in data/${folder}/`);
     }
+}
+
+// A neighborhood is in a town that has a record and is none itself, and names services and traces that are there.
+// It qualifies on a source's own word: each claim of `qualifies` has a quote, and names the thing.
+const NEAR = 1000;
+/** Metres from a point to the nearest part of a line, taking the ground as flat, which it is across one neighborhood. */
+function metresFrom([x, y]: [number, number], line: [number, number][]): number {
+    const east = 111_320 * Math.cos((y * Math.PI) / 180);
+    const flat = line.map(([lon, lat]): [number, number] => [(lon - x) * east, (lat - y) * 110_540]);
+    return Math.min(
+        ...flat.map(([ax, ay], index) => {
+            const [bx, by] = flat[index + 1] ?? [ax, ay];
+            const along = (bx - ax) ** 2 + (by - ay) ** 2;
+            const part = along === 0 ? 0 : Math.max(0, Math.min(1, -(ax * (bx - ax) + ay * (by - ay)) / along));
+            return Math.hypot(ax + part * (bx - ax), ay + part * (by - ay));
+        }),
+    );
+}
+const pair = (value: unknown): value is [number, number] =>
+    Array.isArray(value) && value.length === 2 && value.every((part) => typeof part === 'number');
+/** The stretches of the built map that each service rode. */
+const drawn = new Map<string, [number, number][][]>();
+for (const feature of records(isRecord(map) ? map['features'] : undefined)) {
+    const geometry = isRecord(feature['geometry']) ? feature['geometry'] : {};
+    if (geometry['type'] !== 'LineString' || !Array.isArray(geometry['coordinates'])) continue;
+    const properties = isRecord(feature['properties']) ? feature['properties'] : {};
+    const line = geometry['coordinates'].filter((point) => pair(point));
+    for (const service of records(properties['tracks']).flatMap((track) => records(track['services']))) {
+        const id = String(service['id']);
+        drawn.set(id, [...(drawn.get(id) ?? []), line]);
+    }
+}
+const neighborhoodNames = new Map<string, string>();
+const neighborhoodSlugs = new Map<string, string>();
+for (const [id, place] of neighborhoods) {
+    const name = String(place['name']);
+    if (townNames.has(name) || places.has(id)) {
+        problems.push(`neighborhood ${id}: ${name} is a town of data/rail/towns/, and a town gets no neighborhood`);
+    }
+    const twin = neighborhoodNames.get(name);
+    if (twin !== undefined) problems.push(`neighborhood ${id}: neighborhood ${twin} has its name, ${name}`);
+    neighborhoodNames.set(name, id);
+    for (const town of strings(place['towns'])) {
+        if (!townNames.has(town)) {
+            problems.push(`neighborhood ${id}: its town ${town} is no town of data/rail/towns/`);
+        }
+    }
+    for (const claim of held(place['qualifies'], 'claims').flatMap((list) => strings(list))) {
+        const word = claims.get(claim);
+        if (word === undefined) continue;
+        if (word['quote'] === undefined || word['unnamed'] === true || word['medium'] === 'not opened') {
+            problems.push(
+                `neighborhood ${id}: it qualifies on ${claim}, which has no quote, names nothing or was not opened`,
+            );
+        }
+    }
+    const center = isRecord(place['center']) ? place['center']['point'] : undefined;
+    const lines = records(place['services']).map((entry) => String(entry['service']));
+    for (const service of lines) {
+        if (!services.has(service)) {
+            problems.push(`neighborhood ${id}: no service ${service} in data/rail/services/`);
+            continue;
+        }
+        if (lines.indexOf(service) !== lines.lastIndexOf(service)) {
+            problems.push(`neighborhood ${id}: it names the service ${service} twice`);
+        }
+        const rode = drawn.get(service) ?? [];
+        if (pair(center) && rode.every((line) => metresFrom(center, line) > NEAR)) {
+            problems.push(
+                `neighborhood ${id}: the built map draws ${service} nowhere within ${String(NEAR)} m of its center`,
+            );
+        }
+    }
+    for (const trace of strings(place['traces'])) {
+        if (traces.get(trace)?.['status'] !== 'published') {
+            problems.push(`neighborhood ${id}: ${trace} is no trace with a page in data/rail/traces/`);
+        }
+    }
+    const page = isRecord(place['page']) ? place['page'] : {};
+    const lead = typeof page['photo'] === 'string' ? photos.get(page['photo']) : undefined;
+    const ofIt =
+        strings(lead?.['neighborhoods']).includes(id) ||
+        strings(lead?.['traces']).some((trace) => strings(place['traces']).includes(trace));
+    if (lead !== undefined && !ofIt) {
+        problems.push(`neighborhood ${id}: its page's photograph names neither it nor a trace of it`);
+    }
+    const { slug } = page;
+    if (typeof slug !== 'string') continue;
+    const taken = neighborhoodSlugs.get(slug);
+    if (taken !== undefined) problems.push(`neighborhood ${id}: its page's slug is neighborhood ${taken}'s too`);
+    neighborhoodSlugs.set(slug, id);
 }
 
 for (const problem of problems) console.log(problem);

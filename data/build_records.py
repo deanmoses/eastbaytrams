@@ -27,6 +27,7 @@ RECORDS = {
     "claim": ("claims", "data/evidence/claims/*/*.json"),
     "source": ("sources", "data/evidence/sources/*.json"),
     "company": ("companies", "data/rail/companies/*.json"),
+    "neighborhood": ("neighborhoods", "data/rail/neighborhoods/*.json"),
     "photo": ("photos", "data/rail/photos/*.json"),
     "service": ("services", "data/rail/services/*.json"),
     "street": ("streets", "data/rail/streets/*.json"),

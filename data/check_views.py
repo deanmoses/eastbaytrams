@@ -264,7 +264,7 @@ def rows_of_files() -> dict[str, list[tuple]]:
     # The copy of each page, by where in the record's `page` it is: paragraphs, each a list of passages.
     copy = [
         (kind, name, field, [record["page"][field]] if field == "caveat" else record["page"][field])
-        for kind in ("service", "town", "company", "trace")
+        for kind in ("service", "town", "company", "trace", "neighborhood")
         for name, record in records[kind].items()
         for field in ("story", "caveat", "uncertain")
         if field in record.get("page", {})
@@ -289,6 +289,11 @@ def rows_of_files() -> dict[str, list[tuple]]:
                 None if photo["date"].startswith(("by ", "after ")) else False,
             )
             for name, photo in photos.items()
+        ],
+        "select id, q.what, sources from neighborhood_tests": [
+            (name, test["what"], works(test["basis"]))
+            for name, place in records["neighborhood"].items()
+            for test in place["qualifies"]
         ],
         "select id, sources from traces": [
             (name, works(trace.get("basis", {}))) for name, trace in records["trace"].items()

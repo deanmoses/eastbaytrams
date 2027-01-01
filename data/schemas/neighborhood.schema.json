@@ -1,0 +1,164 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "neighborhood.schema.json",
+    "title": "Neighborhood",
+    "description": "A neighborhood of today that the historic trams or trains made, as Northbrae: a part of a town that people know by a name, and that a source says was built around the lines, or had its center or its shopping street made by them. It is no tract: a tract is what a seller sold once, and is history inside a neighborhood. It is no town either: a place with a record in data/rail/towns/ gets none here. It has no boundary, since sources draw a neighborhood's edges each their own way. So nothing about it is worked out from a map: its center is a point, and its lines and its traces are named here by hand.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+            "description": "What people call it today, as `Northbrae`. No town has the same name.",
+            "type": "string",
+            "minLength": 1
+        },
+        "towns": {
+            "description": "The towns it is in, each by the `name` of its record in data/rail/towns/. The first is the town its center lies in, which the page's address and trail follow. Another is named only where a source puts part of the neighborhood in it, as Claremont in both Berkeley and Oakland: with no boundary drawn, one that only touches a town's line is not in that town.",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "center": {
+            "description": "The middle of it, which a map of it is drawn round. It is what sources name as its center where they name one, as a circle, a station or a corner, and never taken to be a shopping street: Northbrae's shops stood below its center, and are at its edges today. Where no source names one, it is our pick and the `basis` says why.",
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "What the center is, as words that can end a sentence: `the Circle`, `College Avenue at Ashby Avenue`. No page can work it out.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "point": {
+                    "description": "Where it is, as longitude and latitude. For a corner it is the corner's point in maps/addresses/data/.",
+                    "$ref": "common.schema.json#/$defs/point"
+                },
+                "basis": {
+                    "description": "Why this is held to be the center. With no claims it is our pick, and the reasoning says why.",
+                    "$ref": "common.schema.json#/$defs/basis"
+                }
+            },
+            "required": ["name", "point", "basis"],
+            "additionalProperties": false
+        },
+        "qualifies": {
+            "description": "Why it has a record: what a source says, in its own words, that the trams or trains made of it. One entry for each thing said. It is held apart from the story so that a neighborhood with none is refused. That its lots went on sale after a line came is no entry: it supports the story, and is not the test.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "what": {
+                        "description": "What the source says the lines made. `neighborhood` where it was built or laid out around them, or the source calls it a streetcar suburb. `center` where they made its center: it was laid out to lead to a station, or its shops gathered at one. `shopping street` where they made the street its shops are on.",
+                        "enum": ["neighborhood", "center", "shopping street"]
+                    },
+                    "basis": {
+                        "description": "The claims that say so, each a source's own words. It names at least one, and is never `inferred`: what we work out from dates or from a map does not qualify a neighborhood.",
+                        "$ref": "common.schema.json#/$defs/basis",
+                        "type": "object",
+                        "properties": {
+                            "inferred": false
+                        },
+                        "required": ["claims"]
+                    }
+                },
+                "required": ["what", "basis"],
+                "additionalProperties": false
+            },
+            "minItems": 1
+        },
+        "services": {
+            "description": "Its lines: the trams and trains that sources tie to it, named by hand. A line is here because a source says it served the neighborhood, by its name, its stop or its terminus, not because its rails pass near: one that only runs along the edge is left out. The days each ran are in its own record, and are not repeated here.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "service": {
+                        "description": "The service, by its id in data/rail/services/. Each is named once.",
+                        "$ref": "common.schema.json#/$defs/id"
+                    },
+                    "basis": {
+                        "description": "The claims that tie the service to the neighborhood. It names at least one. Where they name a street, a company or a station and not this service, the reasoning says how they are of it.",
+                        "$ref": "common.schema.json#/$defs/basis",
+                        "type": "object",
+                        "required": ["claims"]
+                    }
+                },
+                "required": ["service", "basis"],
+                "additionalProperties": false
+            },
+            "minItems": 1
+        },
+        "tracts": {
+            "description": "The tracts that are inside it today, each as it was sold. It is where the research on them is kept: a page shows a tract only where the story tells of it, so none is needed, and a tract may hold no more than its name. Nothing follows from the order of a tract's `on sale` and a line's first day: Northbrae's lots were sold a year before its tram ran, so never assume either came first.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "The tract's name as it was sold, as `Berkeley Heights`. A reader may search for it.",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "seller": {
+                        "description": "Who sold its lots, as a source of the time writes the name: `Mason-McDuffie Company`. It is not taken to be a line's owner. Where the seller built or paid for a line, the story tells it.",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "on sale": {
+                        "description": "The day its lots first went on sale, with the claims that give it.",
+                        "$ref": "common.schema.json#/$defs/moment"
+                    },
+                    "basis": {
+                        "description": "Why the tract is held to be part of the neighborhood, and who sold it.",
+                        "$ref": "common.schema.json#/$defs/basis"
+                    }
+                },
+                "required": ["name", "basis"],
+                "additionalProperties": false
+            },
+            "minItems": 1
+        },
+        "traces": {
+            "description": "What the trams or trains left in it that is still there, by ids in data/rail/traces/, named by hand: a trace names its town and not its neighborhood. Only traces that have a page.",
+            "$ref": "common.schema.json#/$defs/ids"
+        },
+        "page": {
+            "description": "What the website's page about the neighborhood says that is written for a reader. Its dates and its story each have the basis of what they say. Everything outside `page` is a fact.",
+            "type": "object",
+            "properties": {
+                "slug": {
+                    "description": "The page's address: the name in lower case with hyphens, as `northbrae`.",
+                    "$ref": "common.schema.json#/$defs/slug"
+                },
+                "photo": {
+                    "description": "The photograph that leads the page, by its id in data/rail/photos/, picked by hand. It is one the page shows: it names the neighborhood in its `neighborhoods`, or a trace of the neighborhood in its `traces`. Left out where there is none.",
+                    "$ref": "common.schema.json#/$defs/id"
+                },
+                "summary": {
+                    "description": "What the trams or trains made of the neighborhood, in a sentence or two. Search engines, link previews and the list of neighborhoods show it. It carries no notes, so it says only what `qualifies` and the story cite.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "dates": {
+                    "description": "The days in the neighborhood's making that a reader should know, oldest first: its lots on sale, its first tram, its first train, its last. Each says whether it is of a tram or a train. A service's own first and last days are in its record, and one is repeated here only where it is a day of the neighborhood's.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "common.schema.json#/$defs/dated"
+                    },
+                    "minItems": 1
+                },
+                "story": {
+                    "description": "The neighborhood's story, a paragraph to an entry.",
+                    "$ref": "common.schema.json#/$defs/paragraphs"
+                }
+            },
+            "required": ["slug", "summary"],
+            "additionalProperties": false
+        }
+    },
+    "required": ["id", "name", "towns", "center", "qualifies", "services"],
+    "additionalProperties": false
+}
