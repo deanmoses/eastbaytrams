@@ -1,0 +1,31 @@
+{
+    "id": "hopkins-street-into-dimond-1910",
+    "title": "Hopkins Street, looking west into Dimond, 1910",
+    "shows": "A wide dirt road runs downhill from the camera between wooden houses, fences and orchard trees toward a cluster of low white buildings with awnings, where a few people walk. A tall pole with a crossarm stands at the left of the road and wires cross the pale sky. On a wooded hill in the hazy distance stands a large building with a tower. The print is lettered 'DIMOND.'",
+    "url": "https://calisphere.org/item/ark:/13030/kt9j49r1n3/",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/2/20/Dimond_District.jpg",
+    "crop": [0.01, 0.075, 1, 1],
+    "quality": "The file is Wikimedia Commons' copy of the library's scan, 1,023 pixels wide, with the scanner's gray scale across the top.",
+    "holder": "Oakland Public Library, Oakland History Center, Louis L. Stein Jr. Collection, negative G-311",
+    "maker": "Bushnell Photo Co",
+    "date": "1910",
+    "date from": "source",
+    "rights": {
+        "reason": "holder says public domain",
+        "evidence": "The library's page for the photograph at Calisphere, read on 31 December 2026, gives its rights as 'Public domain'. It is a commercial view of 1910 by the Bushnell Photo Co, with its title lettered in the negative. Wikimedia Commons holds a copy as 'Dimond District.jpg', marked as expired in the United States.",
+        "holder says": "Material is in the public domain. No restrictions on use.",
+        "checked": "2026-12-31"
+    },
+    "place": {
+        "where": "Hopkins Street, now MacArthur Boulevard, looking west down the hill into Dimond, Oakland",
+        "town": "Oakland",
+        "sure": "street",
+        "facing": "west",
+        "from": "source"
+    },
+    "cars": [],
+    "tracks": ["ot-macarthur-blvd"],
+    "services": ["key-10", "key-15"],
+    "companies": ["key-system"],
+    "neighborhoods": ["dimond"]
+}

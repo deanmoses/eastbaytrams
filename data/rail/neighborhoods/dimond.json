@@ -1,0 +1,328 @@
+{
+    "id": "dimond",
+    "name": "Dimond",
+    "towns": ["Oakland"],
+    "center": {
+        "name": "Fruitvale Avenue at MacArthur Boulevard",
+        "point": [-122.2163, 37.8003],
+        "basis": {
+            "claims": [
+                "apa-norcal-dimond-2015/centered-on-fruitvale-avenue-and-macarthur-boulevard",
+                "oha-news-1986/car-lines-encouraged-a-business-district-where-they-met"
+            ],
+            "reasoning": "The planners' guide centers the Dimond on this corner, and the heritage alliance's history has its business district grow here, where the two tram lines met. MacArthur Boulevard was Hopkins Street then. The point is the corner's in maps/addresses/data/oakland.json."
+        }
+    },
+    "qualifies": [
+        {
+            "what": "center",
+            "basis": {
+                "claims": ["oha-news-1986/car-lines-encouraged-a-business-district-where-they-met"],
+                "reasoning": "The Oakland Heritage Alliance's history of the district says the two lines encouraged a business district where they met, which is the corner the neighborhood is centered on today. Its word is encouraged, not made. It says the same of the settling of the area, beside the terrain, the view and the climate, and that is not taken as a second entry."
+            }
+        }
+    ],
+    "services": [
+        {
+            "service": "key-10",
+            "basis": {
+                "claims": [
+                    "oha-news-1986/railway-of-1875-by-14th-avenue-and-hopkins-street-to-fruitvale-avenue",
+                    "san-francisco-call/1896-04-13-dimond-reached-by-the-highland-park-electric-road",
+                    "oakland-tribune/1910-03-13-dimond-car-to-school-street-terrace",
+                    "tundria-1932/route-10"
+                ],
+                "reasoning": "The line to Dimond by 14th Avenue and Hopkins Street was the Highland Park and Fruit Vale road's, and the list of 1932 has it as the Hopkins half of route 10. The Dimond car that sellers of lots sent buyers by from Thirteenth Street and Broadway is taken to be the same line, run through to downtown."
+            }
+        },
+        {
+            "service": "key-22",
+            "basis": {
+                "claims": [
+                    "oha-news-1986/horsecar-up-fruitvale-avenue-from-the-southern-pacific-depot",
+                    "oakland-tribune/1910-03-13-fruitvale-avenue-car-to-school-street",
+                    "tundria-1932/route-22"
+                ],
+                "reasoning": "The line up Fruitvale Avenue from the Southern Pacific's station to Hopkins Street is this service, and the sellers of School Street Terrace sent buyers from San Francisco up by the Fruitvale Avenue car."
+            }
+        },
+        {
+            "service": "key-15",
+            "basis": {
+                "claims": [
+                    "history-of-piedmont/1943-09-26-route-10-split",
+                    "western-railroader-news/1948-03-no-15-line-thirteenth-and-jefferson-to-macarthur"
+                ],
+                "reasoning": "No source names route 15 of Dimond. It was the Hopkins half of route 10 from 1943, and ran along MacArthur Boulevard to 35th Avenue, through the corner.",
+                "inferred": true
+            }
+        }
+    ],
+    "tracts": [
+        {
+            "name": "Dimond Tract",
+            "basis": {
+                "claims": ["oakland-tribune/1905-07-12-lots-of-the-dimond-tract-on-fruitvale-avenue"],
+                "reasoning": "A deed of 1905 has its lots on the west side of Fruitvale Avenue, just north of Hopkins Street. Who sold it, and when, was not found."
+            }
+        },
+        {
+            "name": "Prospect Hill Tract",
+            "basis": {
+                "claims": ["oha-news-1986/germans-settled-along-hopkins-and-beer-gardens-sprang-up"],
+                "reasoning": "The heritage alliance's history has it built up in the late 1880s, and its map of 1905 draws it at the corner, south of Hopkins Street and east of Fruitvale Avenue. Who sold it was not found."
+            }
+        },
+        {
+            "name": "Rhoda Tract",
+            "seller": "Stotts & Rhoda",
+            "on sale": {
+                "date": "by 1906-05-12",
+                "basis": {
+                    "claims": ["oakland-tribune/1906-05-12-rhoda-tract-new-subdivision-near-cars"],
+                    "reasoning": "The advertisement of 12 May 1906 calls it a new subdivision. The first day was not found."
+                }
+            },
+            "basis": {
+                "claims": ["oakland-tribune/1906-05-12-rhoda-tract-new-subdivision-near-cars"],
+                "reasoning": "Sold from an office at Fruitvale Avenue and Hopkins Street, as in Upper Fruitvale, by Dimond post office. Where its 114 lots lay was not worked out: the heritage alliance's map of 1905 has an Alfred Rhoda Tract north of Hopkins Street and east of Fruitvale Avenue."
+            }
+        },
+        {
+            "name": "School Street Terrace",
+            "seller": "Bright-Merrill Company",
+            "on sale": {
+                "date": "1909-12-05",
+                "basis": {
+                    "claims": ["oakland-tribune/1909-12-05-grand-opening-of-school-street-terrace"]
+                }
+            },
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1909-12-05-grand-opening-of-school-street-terrace",
+                    "oakland-tribune/1910-03-13-dimond-car-to-school-street-terrace",
+                    "husted-directory/1908-dimond-or-upper-fruitvale"
+                ],
+                "reasoning": "Its sellers put it in Upper Fruitvale, which the directory of 1908 gives as Dimond's other name, and sent buyers by the Dimond car. It lay three blocks east of Fruitvale Avenue at School Street, toward the edge of what is called Dimond today, and was renamed within three years."
+            }
+        }
+    ],
+    "page": {
+        "slug": "dimond",
+        "photo": "hopkins-street-into-dimond-1910",
+        "summary": "It grew where two tram lines met, at Fruitvale Avenue and what is now MacArthur Boulevard, and its shops are still at that corner. The trams brought San Francisco out on Sundays to its beer gardens and to the canyon above them.",
+        "dates": [
+            {
+                "date": "about 1875",
+                "label": "First tram",
+                "what": "Horse-drawn trams began running from East Oakland by 14th Avenue and Hopkins Street to Fruitvale Avenue.",
+                "basis": {
+                    "claims": [
+                        "oha-news-1986/railway-of-1875-by-14th-avenue-and-hopkins-street-to-fruitvale-avenue",
+                        "chicagorailfan/hopkins-street-row",
+                        "localwiki/1875-opened"
+                    ],
+                    "reasoning": "The heritage alliance's history has the line put through in 1875, and a table of the lines has horse cars on Hopkins Street from that year. It is also the year the company was formed and asked for its franchise, so the first tram may have run later. The day was not found."
+                }
+            },
+            {
+                "date": "1893-04-01",
+                "what": "The lines to Dimond opened again as electric trams.",
+                "basis": {
+                    "claims": ["hanson-1959-03/1893-04-01-opened"],
+                    "reasoning": "Said of the whole Highland Park and Fruit Vale road, which was the line by Hopkins Street and the line up Fruitvale Avenue."
+                }
+            },
+            {
+                "date": "by 1906-05-12",
+                "label": "Lots on sale",
+                "what": "The Rhoda Tract, 114 lots in Upper Fruitvale, was on sale as a new subdivision near the trams.",
+                "basis": {
+                    "claims": ["oakland-tribune/1906-05-12-rhoda-tract-new-subdivision-near-cars"],
+                    "reasoning": "The advertisement of 12 May 1906 calls it a new subdivision. The first day was not found. The Prospect Hill Tract was built up in the late 1880s, and no day of its sale was found."
+                }
+            },
+            {
+                "date": "1937-03-01",
+                "what": "The trams on Fruitvale Avenue stopped.",
+                "basis": {
+                    "claims": [
+                        "tundria-1932/1937-03-01-closed",
+                        "railroad-commission/1937-01-11-fruitvale-avenue-line"
+                    ],
+                    "reasoning": "Route 22 was the tram on Fruitvale Avenue. The last day was not found in a source of the time."
+                }
+            },
+            {
+                "date": "1948-03-27",
+                "label": "Last tram",
+                "what": "The last trams ran on MacArthur Boulevard.",
+                "basis": {
+                    "claims": ["western-railroader-news/1948-03-27-closed"],
+                    "reasoning": "Line 15 was the tram on MacArthur Boulevard."
+                }
+            }
+        ],
+        "story": [
+            [
+                {
+                    "text": "Dimond's shops stand at Fruitvale Avenue and MacArthur Boulevard, where two tram lines met.",
+                    "basis": {
+                        "claims": [
+                            "apa-norcal-dimond-2015/centered-on-fruitvale-avenue-and-macarthur-boulevard",
+                            "oha-news-1986/car-lines-encouraged-a-business-district-where-they-met"
+                        ]
+                    }
+                },
+                {
+                    "text": "[One](service:key-10) came over the hill from East Oakland by 14th Avenue and Hopkins Street, which is MacArthur Boulevard today, as far as Fruitvale Avenue.",
+                    "basis": {
+                        "claims": [
+                            "oha-news-1986/railway-of-1875-by-14th-avenue-and-hopkins-street-to-fruitvale-avenue"
+                        ]
+                    }
+                },
+                {
+                    "text": "[The other](service:key-22) climbed Fruitvale Avenue from the Southern Pacific's Fruitvale station.",
+                    "basis": {
+                        "claims": ["oha-news-1986/horsecar-up-fruitvale-avenue-from-the-southern-pacific-depot"]
+                    }
+                },
+                {
+                    "text": "Both began with horses and were electric from 1893, and they encouraged people to settle here and a business district to grow where they met.",
+                    "basis": {
+                        "claims": ["oha-news-1986/car-lines-encouraged-a-business-district-where-they-met"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "The place was first called Upper Fruitvale. The name Dimond, said like diamond, came into use in the 1880s, after Hugh Dimond, who had settled beside Sausal Creek.",
+                    "basis": {
+                        "claims": ["oha-news-1986/dimond-district-in-use-from-the-1880s"]
+                    }
+                },
+                {
+                    "text": "By 1896 it was fast becoming one of the most popular places to live about the bay,",
+                    "basis": {
+                        "claims": ["san-francisco-call/1896-04-13-one-of-the-most-popular-residence-districts"]
+                    }
+                },
+                {
+                    "text": "reached from San Francisco by electric trams that met the trains at East Oakland and at Fruitvale station.",
+                    "basis": {
+                        "claims": ["san-francisco-call/1896-04-13-dimond-reached-by-the-highland-park-electric-road"]
+                    }
+                },
+                {
+                    "text": "Roads led up into the hills from the end of the tram line.",
+                    "basis": {
+                        "claims": ["san-francisco-call/1896-04-13-roads-diverge-from-the-electric-car-terminus"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Germans from San Francisco settled along Hopkins Street and down Fruitvale Avenue, and so many beer gardens sprang up that by 1900 the place could nearly have passed for a town in Germany.",
+                    "basis": {
+                        "claims": ["oha-news-1986/germans-settled-along-hopkins-and-beer-gardens-sprang-up"]
+                    }
+                },
+                {
+                    "text": "The gardens made Dimond a fine place for a Sunday out of the city. People came over from San Francisco by ferry and tram to pick cherries and wash them down with beer,",
+                    "basis": {
+                        "claims": ["oha-news-1986/a-sunday-out-by-ferry-and-trolley"]
+                    }
+                },
+                {
+                    "text": "and to picnic in Dimond Canyon,",
+                    "basis": {
+                        "claims": ["san-francisco-call/1896-04-13-dimond-canyon-a-famous-picnic-ground"]
+                    }
+                },
+                {
+                    "text": "a popular outing for those who came by the Dimond trams.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1911-07-16-dimond-cars-to-the-outing-point-of-dimond-canyon"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "By 1900 business had grown up beside the beer gardens, and in 1905 the Dimond Grocery opened at the corner.",
+                    "basis": {
+                        "claims": ["oha-news-1986/business-beside-the-houses-of-pleasure-by-1900"]
+                    }
+                },
+                {
+                    "text": "That year Dimond's business district could supply all a household's wants.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1905-12-23-another-business-district-in-dimond"]
+                    }
+                },
+                {
+                    "text": "The land around it was sold as lots on the strength of the trams. In 1906 the Rhoda Tract was offered as near the cars,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1906-05-12-rhoda-tract-new-subdivision-near-cars"]
+                    }
+                },
+                {
+                    "text": "and School Street Terrace opened on December 5, 1909,",
+                    "basis": {
+                        "claims": ["oakland-tribune/1909-12-05-grand-opening-of-school-street-terrace"]
+                    }
+                },
+                {
+                    "text": "with buyers told to take the Dimond tram from Thirteenth Street and Broadway.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1910-03-13-dimond-car-to-school-street-terrace"]
+                    }
+                },
+                {
+                    "text": "Its sellers counted among its merits \"no Japanese, Chinese or Negroes\".",
+                    "basis": {
+                        "claims": ["oakland-tribune/1910-03-13-school-street-terrace-restrictions"]
+                    }
+                },
+                {
+                    "text": "After the earthquake of 1906 and the district's joining Oakland the rush to build began, and the Realty Syndicate bought most of the hayfields above Hopkins Street and sold them as lots for houses.",
+                    "basis": {
+                        "claims": ["oha-news-1986/realty-syndicate-sold-the-hayfields-above-hopkins"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Prohibition closed the beer gardens.",
+                    "basis": {
+                        "claims": ["oha-news-1986/prohibition-laid-to-rest-the-beer-gardens"]
+                    }
+                },
+                {
+                    "text": "The trams on Fruitvale Avenue stopped on March 1, 1937,",
+                    "basis": {
+                        "claims": [
+                            "tundria-1932/1937-03-01-closed",
+                            "railroad-commission/1937-01-11-fruitvale-avenue-line"
+                        ]
+                    }
+                },
+                {
+                    "text": "and the last on MacArthur Boulevard, [route 15](service:key-15), ran on the evening of March 27, 1948.",
+                    "basis": {
+                        "claims": ["western-railroader-news/1948-03-27-closed"]
+                    }
+                },
+                {
+                    "text": "The shops are still at the corner where the two lines met.",
+                    "basis": {
+                        "claims": [
+                            "apa-norcal-dimond-2015/centered-on-fruitvale-avenue-and-macarthur-boulevard",
+                            "oha-news-1986/car-lines-encouraged-a-business-district-where-they-met"
+                        ]
+                    }
+                }
+            ]
+        ]
+    }
+}

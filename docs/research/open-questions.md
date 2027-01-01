@@ -378,6 +378,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Bears on:** `key-10`.
 - **Known:** the company was formed and asked for its franchise in 1875, by Oakland LocalWiki, which gives no opening. chicagorailfan has 1878, and its words were not recorded. The data has "after 1875".
 - **Looked,** on 27 December 2026: chicagorailfan's page, read whole. Its row is "96 MacArthur Blvd. (Hopkins) 15 10 G HP&F 1875 1893 3/27/48", so it has horse cars from 1875, by the Highland Park and Fruitvale Railroad, and electric cars from 1893. The 1878 is in its row for Adeline Street. The page gives years only and names no source.
+- **Looked,** on 31 December 2026: the Oakland Heritage Alliance's newsletter of fall 1986, for the neighborhood `dimond`. It has the line "put through" in 1875 to Hopkins Street as far as Fruitvale Avenue, with a loop of six blocks there, and cites nothing: `data/evidence/claims/oha-news-1986/railway-of-1875-by-14th-avenue-and-hopkins-street-to-fruitvale-avenue.json`. Dimond's page says "about 1875". The data was not changed.
 - **Would settle it:** a paper of 1875 to 1878.
 
 ### Did the Leona line's first electric car run on 6 June 1896?
