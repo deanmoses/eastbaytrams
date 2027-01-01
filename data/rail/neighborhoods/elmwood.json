@@ -1,0 +1,344 @@
+{
+    "id": "elmwood",
+    "name": "Elmwood",
+    "towns": ["Berkeley"],
+    "center": {
+        "name": "College Avenue at Ashby Avenue",
+        "point": [-122.2531, 37.8571],
+        "basis": {
+            "claims": [
+                "elmwood-district-application-2026/college-and-ashby-the-heart-of-the-business-district",
+                "wikipedia/elmwood-commercial-corridor-centered-on-ashby-and-college"
+            ],
+            "reasoning": "The application calls the corner the heart of Elmwood's business district, and Wikipedia centers the shops on it. No source read names a center of the neighborhood apart from its shops, so the corner is our pick. The point is the corner's in maps/addresses/data/berkeley.json."
+        }
+    },
+    "qualifies": [
+        {
+            "what": "neighborhood",
+            "basis": {
+                "claims": [
+                    "southworth-2005/streetcar-suburbs-such-as-rockridge-elmwood-and-piedmont",
+                    "southworth-1997/elmwood-a-streetcar-suburb",
+                    "berkeley-historical-plaque-project/college-avenue-streetcar-spurred-the-kelsey-tract",
+                    "elmwood-district-application-2026/house-building-began-after-the-line-of-1904",
+                    "elmwood-district-addendum-2026/elmwood-the-classic-streetcar-suburb"
+                ],
+                "reasoning": "Two papers by a planning scholar call Elmwood a streetcar suburb. The plaque says the tram spurred the building of the Kelsey Tract, which is the part of Elmwood east of College Avenue and north of Russell Street. The application and its addendum are the case of those who asked Berkeley to make the shops a historic district."
+            }
+        },
+        {
+            "what": "shopping street",
+            "basis": {
+                "claims": [
+                    "berkeley-architectural-heritage/farmland-on-college-avenue-subdivided-for-housing-and-small-commercial-districts",
+                    "berkeley-architectural-heritage/koerber-building-where-the-streetcar-made-a-stop",
+                    "elmwood-district-addendum-2026/elmwood-the-classic-streetcar-suburb"
+                ],
+                "reasoning": "The heritage association's column says it of College Avenue and names no neighborhood: Elmwood's shops are on that avenue. Its essay on the grocer puts the first building of shops where the tram stopped. The addendum is an advocate's."
+            }
+        }
+    ],
+    "services": [
+        {
+            "service": "key-6",
+            "basis": {
+                "claims": [
+                    "berkeley-gazette/1905-09-21-through-service-to-oakland-by-college-avenue-and-broadway",
+                    "berkeley-architectural-heritage/koerber-building-where-the-streetcar-made-a-stop",
+                    "berkeley-architectural-heritage/elmwood-park-reached-by-the-college-avenue-car-line",
+                    "oakland-tribune/1910-09-11-take-college-avenue-cars-to-barnes-addition"
+                ],
+                "reasoning": "The Gazette has through trams to Oakland by College Avenue and Broadway from 1905, which is this service's route, and the heritage association has the number 6 tram stop at College and Ashby avenues. The sellers of Elmwood Park and a builder in it sent buyers by the College Avenue trams."
+            }
+        },
+        {
+            "service": "key-31",
+            "basis": {
+                "claims": [
+                    "berkeley-gazette/1904-05-06-college-avenue-line-started-running-yesterday",
+                    "berkeley-gazette/1904-05-06-college-avenue-line-by-alcatraz-college-and-bancroft",
+                    "oakland-tribune/1906-05-12-elmwood-park-by-college-avenue-cars-from-south-berkeley",
+                    "berkeley-architectural-heritage/elmwood-park-reached-by-the-college-avenue-car-line"
+                ],
+                "reasoning": "None names this service. The College Avenue line of 1904 came up Alcatraz Avenue from Telegraph Avenue, and the advertisements of 1906 send buyers to Elmwood Park by the College Avenue trams from South Berkeley and its Key Route station. The tram on Alcatraz Avenue and College Avenue is this service.",
+                "inferred": true
+            }
+        },
+        {
+            "service": "key-claremont",
+            "basis": {
+                "claims": [
+                    "oakland-tribune/1905-12-23-elmwood-park-now-ready-to-be-sold",
+                    "oakland-tribune/1906-05-12-elmwood-park-lots-from-1750"
+                ],
+                "reasoning": "The advertisement of December 1905 sells Elmwood Park on Key Route trains soon to run by Claremont Avenue, and that of May 1906 on being close to the Key Route. The Key Route's line on Claremont Avenue is this service. The advertisements name no station.",
+                "inferred": true
+            }
+        }
+    ],
+    "tracts": [
+        {
+            "name": "Elmwood Park",
+            "seller": "Breed & Bancroft",
+            "on sale": {
+                "date": "by 1905-12-20",
+                "basis": {
+                    "claims": [
+                        "berkeley-architectural-heritage/elmwood-park-advertised-on-december-20-1905",
+                        "oakland-tribune/1905-12-23-elmwood-park-now-ready-to-be-sold"
+                    ],
+                    "reasoning": "The heritage association gives an advertisement of December 20, 1905, and the same words were read in the newspaper of December 23. The first day of the sale was not found."
+                }
+            },
+            "basis": {
+                "claims": [
+                    "berkeley-lpc-elmwood-staff-report-2026/elmwood-park-subdivided-by-breed-and-bancroft",
+                    "berkeley-architectural-heritage/elm-terrace-renamed-elmwood-park",
+                    "oakland-tribune/1906-05-12-elmwood-park-lots-from-1750"
+                ]
+            }
+        },
+        {
+            "name": "Berry-Bangs Tract",
+            "on sale": {
+                "date": "1902",
+                "basis": {
+                    "claims": ["elmwood-district-application-2026/land-not-opened-until-a-streetcar-was-promised"],
+                    "reasoning": "The application has it opened in stages in 1902 and 1903. No advertisement of those years was read."
+                }
+            },
+            "basis": {
+                "claims": ["elmwood-district-application-2026/land-not-opened-until-a-streetcar-was-promised"]
+            }
+        },
+        {
+            "name": "Berkeley View Homestead",
+            "basis": {
+                "claims": [
+                    "elmwood-district-application-2026/kelsey-ranch-subdivided-as-berkeley-view-homestead",
+                    "berkeley-historical-plaque-project/college-avenue-streetcar-spurred-the-kelsey-tract"
+                ],
+                "reasoning": "The application gives the name the Kelsey ranch was subdivided under, in 1891. The plaque calls it the Kelsey Tract and has the land subdivided after 1880."
+            }
+        },
+        {
+            "name": "Dutard Property Tract",
+            "on sale": {
+                "date": "1906-08",
+                "basis": {
+                    "claims": ["elmwood-district-application-2026/dutard-property-tract-opened-in-august-1906"]
+                }
+            },
+            "basis": {
+                "claims": ["elmwood-district-application-2026/dutard-property-tract-opened-in-august-1906"]
+            }
+        }
+    ],
+    "page": {
+        "slug": "elmwood",
+        "photo": "elmwood-cafe-at-college-avenue-and-russell-street-2012",
+        "summary": "A neighborhood in Berkeley built along the tram that began running on College Avenue in 1904. Its first shops went up in 1907 at the corner where the tram stopped, and its shops line the avenue there today.",
+        "dates": [
+            {
+                "date": "1904-05-05",
+                "label": "First tram",
+                "what": "Trams began running on College Avenue, one every fifteen minutes, on a line that came up Alcatraz Avenue from Telegraph Avenue.",
+                "basis": {
+                    "claims": [
+                        "berkeley-gazette/1904-05-06-college-avenue-line-started-running-yesterday",
+                        "berkeley-gazette/1904-05-06-college-avenue-line-by-alcatraz-college-and-bancroft"
+                    ],
+                    "against": [
+                        "berkeley-architectural-heritage/farmland-on-college-avenue-subdivided-for-housing-and-small-commercial-districts",
+                        "berkeley-historical-plaque-project/college-avenue-streetcar-spurred-the-kelsey-tract"
+                    ],
+                    "reasoning": "The newspaper of the day after has the line start on May 5, 1904. The heritage association's column and the plaque give 1903, and name no source."
+                }
+            },
+            {
+                "date": "1905-09-20",
+                "what": "Trams began running through to Oakland by College Avenue and Broadway.",
+                "basis": {
+                    "claims": ["berkeley-gazette/1905-09-21-through-service-to-oakland-by-college-avenue-and-broadway"]
+                }
+            },
+            {
+                "date": "by 1905-12-20",
+                "label": "Lots on sale",
+                "what": "Elmwood Park was advertised as ready to be sold, with electric trams on College Avenue.",
+                "basis": {
+                    "claims": [
+                        "berkeley-architectural-heritage/elmwood-park-advertised-on-december-20-1905",
+                        "oakland-tribune/1905-12-23-elmwood-park-now-ready-to-be-sold"
+                    ],
+                    "reasoning": "The heritage association gives an advertisement of December 20, 1905, and the same words were read in the newspaper of December 23. The first day of the sale was not found."
+                }
+            },
+            {
+                "date": "1907",
+                "label": "First shops",
+                "what": "Frederick Koerber, a grocer, built stores and apartments at College and Ashby avenues, where the tram stopped.",
+                "basis": {
+                    "claims": [
+                        "berkeley-architectural-heritage/koerber-building-where-the-streetcar-made-a-stop",
+                        "berkeley-lpc-elmwood-staff-report-2026/shops-began-in-1907-with-the-koerber-building"
+                    ]
+                }
+            },
+            {
+                "date": "1946-09-30",
+                "label": "Last tram",
+                "what": "Buses replaced the trams on College Avenue.",
+                "basis": {
+                    "claims": ["western-railroader-news/1946-10-lines-6-and-k"],
+                    "reasoning": "Lines 6 and K were the two on College Avenue."
+                }
+            }
+        ],
+        "story": [
+            [
+                {
+                    "text": "Elmwood's shops line two blocks of College Avenue, and the corner of Ashby Avenue is the heart of them.",
+                    "basis": {
+                        "claims": [
+                            "elmwood-district-application-2026/college-and-ashby-the-heart-of-the-business-district",
+                            "wikipedia/elmwood-commercial-corridor-centered-on-ashby-and-college",
+                            "berkeley-lpc-elmwood-staff-report-2026/two-blocks-largely-built-by-1928"
+                        ]
+                    }
+                },
+                {
+                    "text": "The first went up at that corner in 1907, where [the College Avenue tram](service:key-6) stopped: a building of stores and apartments put up by Frederick Koerber, a grocer.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/koerber-building-where-the-streetcar-made-a-stop",
+                            "berkeley-lpc-elmwood-staff-report-2026/shops-began-in-1907-with-the-koerber-building"
+                        ]
+                    }
+                },
+                {
+                    "text": "He moved his grocery into it and lived upstairs.",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/koerber-grocery-moved-to-college-and-ashby"]
+                    }
+                },
+                {
+                    "text": "The two blocks were largely built by 1928.",
+                    "basis": {
+                        "claims": ["berkeley-lpc-elmwood-staff-report-2026/two-blocks-largely-built-by-1928"]
+                    }
+                },
+                {
+                    "text": "The Elmwood Pharmacy and Soda Fountain opened at the corner of Russell Street in 1921 and served the neighborhood until 2008.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-historical-plaque-project/elmwood-pharmacy-and-soda-fountain-from-1921-to-2008"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Trams began running on College Avenue on May 5, 1904, one every fifteen minutes, on [a line that came up Alcatraz Avenue](service:key-31) from Telegraph Avenue.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1904-05-06-college-avenue-line-started-running-yesterday",
+                            "berkeley-gazette/1904-05-06-college-avenue-line-by-alcatraz-college-and-bancroft"
+                        ]
+                    }
+                },
+                {
+                    "text": "From September 20, 1905 they ran through to Oakland by Broadway, to the great rejoicing of a part of Berkeley that had had no tram straight to Oakland.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-gazette/1905-09-21-through-service-to-oakland-by-college-avenue-and-broadway"
+                        ]
+                    }
+                },
+                {
+                    "text": "With the tram the land was no longer thought remote, and the building of houses began in earnest.",
+                    "basis": {
+                        "claims": ["elmwood-district-application-2026/house-building-began-after-the-line-of-1904"]
+                    }
+                },
+                {
+                    "text": "Farmland along the avenue was cut up for houses and for small groups of shops.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-architectural-heritage/farmland-on-college-avenue-subdivided-for-housing-and-small-commercial-districts"
+                        ]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "West of the avenue, the Berry-Bangs Tract had opened in 1902 and 1903, when a tram on College Avenue was still a promise.",
+                    "basis": {
+                        "claims": ["elmwood-district-application-2026/land-not-opened-until-a-streetcar-was-promised"]
+                    }
+                },
+                {
+                    "text": "East of it, Elmwood Park was advertised in December 1905 as ready to be sold, with electric trams on College Avenue and [the Key Route's trains](service:key-claremont) soon to come by Claremont Avenue.",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1905-12-23-elmwood-park-now-ready-to-be-sold",
+                            "berkeley-architectural-heritage/elmwood-park-advertised-on-december-20-1905"
+                        ]
+                    }
+                },
+                {
+                    "text": "Its sellers, Breed & Bancroft, had first called it Elm Terrace,",
+                    "basis": {
+                        "claims": ["berkeley-architectural-heritage/elm-terrace-renamed-elmwood-park"]
+                    }
+                },
+                {
+                    "text": "and in 1906 they set sandstone pillars at its edge to mark the way in.",
+                    "basis": {
+                        "claims": [
+                            "berkeley-lpc-elmwood-staff-report-2026/elmwood-park-subdivided-by-breed-and-bancroft"
+                        ]
+                    }
+                },
+                {
+                    "text": "The elms that gave the neighborhood its name came from the Kelsey family's ranch.",
+                    "basis": {
+                        "claims": ["berkeley-historical-plaque-project/kelsey-ranch-elms-gave-elmwood-its-name"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "In 1906 the sellers sent buyers to the tract by \"College ave. cars from South Berkeley\",",
+                    "basis": {
+                        "claims": [
+                            "oakland-tribune/1906-05-12-elmwood-park-by-college-avenue-cars-from-south-berkeley",
+                            "berkeley-architectural-heritage/elmwood-park-reached-by-the-college-avenue-car-line"
+                        ]
+                    }
+                },
+                {
+                    "text": "and offered lots 50 feet wide from $1,750.",
+                    "basis": {
+                        "claims": ["oakland-tribune/1906-05-12-elmwood-park-lots-from-1750"]
+                    }
+                },
+                {
+                    "text": "Four years later a builder with new houses to sell on Russell Street told buyers to \"Take College avenue cars.\"",
+                    "basis": {
+                        "claims": ["oakland-tribune/1910-09-11-take-college-avenue-cars-to-barnes-addition"]
+                    }
+                }
+            ],
+            [
+                {
+                    "text": "Elmwood is known for the comfortable scale of its streets and blocks, its canopy of street trees and the way its buildings meet the street.",
+                    "basis": {
+                        "claims": ["southworth-2005/streetcar-suburbs-such-as-rockridge-elmwood-and-piedmont"]
+                    }
+                }
+            ]
+        ]
+    }
+}

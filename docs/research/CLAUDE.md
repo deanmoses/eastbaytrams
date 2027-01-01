@@ -10,7 +10,7 @@ What has been found out about the historic network, the towns and other cities' 
 - `line-dates.md` — when each line opened and closed, and how the 1932 route list checks against sources of the time
 - `line-dates-evidence.md` — the source for every date, and the source's own words for each date the map data uses
 - `missing-lines.md` — what sources say, in their own words, about lines the map data lacks and streets it holds only in part, for drawing them from
-- `neighborhoods.md` — neighborhoods of today that were built around the trams, the test for a record of one, and what was found of Northbrae. Their pages are not built
+- `neighborhoods.md` — neighborhoods of today that were built around the trams, the test for a record of one, and what was found of Northbrae and of Elmwood. Their pages are not built
 - `network-maps.md` — the source maps and route list for a map of the network
 - `open-questions.md` — what is not known or settled, and where it has been looked for
 - `photographs.md` — which historic photographs the campaign may publish, and where they were looked for
