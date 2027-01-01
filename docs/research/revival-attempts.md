@@ -35,8 +35,18 @@ The sources say "light rail", "LRT" or "streetcar", and BRT for bus rapid transi
 
 ### 1993: AC Transit's Alternative Modes Analysis
 
-- **The document was not found.** It is known from AC Transit's later summaries: a study of its busiest routes, finished in April 1993 with DKS Associates, that "identified the Berkeley/Oakland/San Leandro corridor as the best single corridor for further evaluation, which led directly to the Berkeley/Oakland/San Leandro MIS". Source: [Major Investment Study, volume 1](http://web.archive.org/web/20040731130737/http://www.actransit.org:80/pdf/BRT_Bground.pdf), [Federal Register, 2004](https://www.govinfo.gov/content/pkg/FR-2004-01-23/html/04-1397.htm).
-- **Do not write that it examined electric rail on several corridors.** No source that was read names its corridors, its technologies or a cost.
+- **The document itself was not found.** What it held is known from three places: AC Transit's later summaries, a City of Oakland report of February 1994 that reprints its map and drawings, and the page of an urban designer who worked on it.
+- **What it was.** A study of AC Transit's busiest routes, finished in 1993 with DKS Associates, that "identified the Berkeley/Oakland/San Leandro corridor as the best single corridor for further evaluation, which led directly to the Berkeley/Oakland/San Leandro MIS". Source: [Major Investment Study, volume 1](http://web.archive.org/web/20040731130737/http://www.actransit.org:80/pdf/BRT_Bground.pdf), [Federal Register, 2004](https://www.govinfo.gov/content/pkg/FR-2004-01-23/html/04-1397.htm). The summaries say April 1993, and Oakland's report says "this summer".
+- **It recommended light rail on San Pablo Avenue.** Oakland's report: "The Alternative Modes Analysis completed this summer recommended a future light rail line on San Pablo Avenue (due to current and projected ridership, land use growth forecasts, cost analyses, and other factors analyzed)." Source: [Golden Gate Neighborhood commercial revitalization report](https://digicoll.lib.berkeley.edu/record/230590), Oakland's Office of the City Manager, February 1994, printed page 73, PDF page 77. Its text is the scan's OCR.
+- **The line studied ran the length of the avenue:** "AC Transit is currently studying the possibility of Light Rail Transit (LRT) on San Pablo Avenue from Jack London Square to Hilltop Mall". Source: the same, PDF page 72.
+- **Riders.** "AC Transit estimate the light rail could double daily ridership from 12,800 today to 24,800 in 2010."
+- **When.** "While, according to AC Transit, light rail is still only a possibility and is at least 10 years away, the possibility should be addressed now."
+- **What it would take from the street.** "As currently planned, parking would be eliminate on one side of San Pablo Avenue."
+- **Density decided which corridor went first.** The report says the choice would weigh "density along the corridor, especially at potential stop locations", and tells the neighborhood to build homes over shops at the stops to "improve the likelihood of a successful light rail connection".
+- **It reprints the analysis's map and drawings.** PDF page 78 is the map of the avenue's southern section, with stops at 55th Street, Stanford Avenue, 61st Street, Alcatraz Avenue and 67th Street. PDF page 79 is a cross-section of San Pablo Avenue between 48th Street and Ashby Avenue and station drawings labeled "SAN PABLO LRT" for Emeryville and for Berkeley. The drawings were not looked at, only their OCR text.
+- **It also drew light rail on Telegraph.** The designer's page lists a "Telegraph Avenue LRT Mall Urban Design Concept" and a "City Hall Park LRT Hub (convergence of Telegraph Avenue/Berkeley and Oakland LRT Corridors)", and says the work explored "either BRT or LRT as principal mode of operation". Source: [Fred Glick Design](https://www.fredglickdesign.com/urban-design/alternative-modes-analysis-ac-transit-district). This is a designer's account of his own work, with no date.
+- **The site does not open to a plain fetch.** The university library's site answers with a browser check. It opens in a browser.
+- **A neighborhood planned around it.** Oakland's report told residents to "Get involved with future light rail planning for San Pablo Ave." Three years later Berkeley's University Avenue plan drew "San Pablo LRT" on its diagram. Nothing was built, and by 2017 and 2020 the avenue's studies had no rail in them.
 
 ### 1996: University Avenue
 
@@ -267,7 +277,7 @@ These are readings of the record, not decisions. Nothing here is a rule for copy
 
 ## Not found, and where it was looked for
 
-- **The 1993 Alternative Modes Analysis.** Web searches only. Library catalogs were not searched. AC Transit's district secretary or the regional agencies' library may hold it.
+- **The 1993 Alternative Modes Analysis itself.** Web searches only. Library catalogs were not searched. AC Transit's district secretary or the regional agencies' library may hold it. Still wanted from it: its corridors other than San Pablo and Telegraph, its costs, and whether it looked at trolleybuses.
 - **Any proposal between 1948 and 1975.** Nothing found for Berkeley or Emeryville. All 344 issues of AC Transit's Transit Times to 1989 were searched for light rail.
 - **A Berkeley council or commission item proposing to study a tram.** None found. The transportation commission's agendas are not indexed by search engines.
 - **A council member or mayor of Berkeley for or against trams,** other than Shirley Dean in 2001.
