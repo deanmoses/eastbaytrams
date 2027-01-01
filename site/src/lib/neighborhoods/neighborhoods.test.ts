@@ -126,6 +126,7 @@ test('a line whose tie to the neighborhood is inferred says so, and a neighborho
         [
             ['key-6', false],
             ['key-31', true],
+            ['ot-ashby', true],
             ['key-claremont', true],
         ],
     );

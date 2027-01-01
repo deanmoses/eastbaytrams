@@ -16,7 +16,8 @@
 //   its links ask for a subscription, and only a claim read in a newspaper or a magazine has a headline.
 // - Neighborhoods: one has towns, services and traces that are records, shares its name with no town, qualifies on
 //   claims that hold a source's own words and name the thing, names no service whose rails the built map draws far from
-//   its center, and leads its page with a photograph of it or of a trace of it.
+//   its center and every service it draws through its middle, and leads its page with a photograph of it or of a trace
+//   of it.
 // - Links: a link in a page's copy leads to a record that has a page or to an address on the web, never to its own
 //   page, and no field of a page holds a bracket, asterisk or backtick but those that make a link in a `text`.
 //
@@ -691,6 +692,8 @@ for (const [kind, all, folder] of [
 // A neighborhood is in a town that has a record and is none itself, and names services and traces that are there.
 // It qualifies on a source's own word: each claim of `qualifies` has a quote, and names the thing.
 const NEAR = 1000;
+/** How far from its center the middle of a neighborhood reaches, in metres: about two blocks. */
+const MIDDLE = 250;
 /** Metres from a point to the nearest part of a line, taking the ground as flat, which it is across one neighborhood. */
 function metresFrom([x, y]: [number, number], line: [number, number][]): number {
     const east = 111_320 * Math.cos((y * Math.PI) / 180);
@@ -756,6 +759,15 @@ for (const [id, place] of neighborhoods) {
         if (pair(center) && rode.every((line) => metresFrom(center, line) > NEAR)) {
             problems.push(
                 `neighborhood ${id}: the built map draws ${service} nowhere within ${String(NEAR)} m of its center`,
+            );
+        }
+    }
+    // A line through the middle is the neighborhood's whether or not a source says so, so that a new line drawn there
+    // is not left off its page.
+    for (const [service, rode] of drawn) {
+        if (pair(center) && !lines.includes(service) && rode.some((line) => metresFrom(center, line) <= MIDDLE)) {
+            problems.push(
+                `neighborhood ${id}: the built map draws ${service} within ${String(MIDDLE)} m of its center, so it belongs in its services`,
             );
         }
     }

@@ -66,6 +66,14 @@
             }
         },
         {
+            "service": "ot-ashby",
+            "basis": {
+                "claims": ["railroad-commission-volumes/1928-04-14-ashby-avenue-cars-to-hotel-claremont"],
+                "reasoning": "No source names this tram of Elmwood. The Railroad Commission has the Ashby Avenue cars run along Russell Street from Hillegass Avenue to the Hotel Claremont, which crosses College Avenue a block north of Ashby Avenue, among the shops.",
+                "inferred": true
+            }
+        },
+        {
             "service": "key-claremont",
             "basis": {
                 "claims": [

@@ -70,7 +70,7 @@
             "minItems": 1
         },
         "services": {
-            "description": "Its lines: the trams and trains that sources tie to it, named by hand. A line is here because a source says it served the neighborhood, by its name, its stop or its terminus, not because its rails pass near: one that only runs along the edge is left out. The days each ran are in its own record, and are not repeated here.",
+            "description": "Its lines, named by hand: every tram and train that ran through the middle of it, and those further out that a source ties to it. A line whose rails the built map draws within 250 m of the center is the neighborhood's whether or not a source says so, and site/check-data.ts refuses a record that leaves one out. One further out is here only because a source says it served the neighborhood, by its name, its stop or its terminus: one that only runs along the edge is left out. The days each ran are in its own record, and are not repeated here.",
             "type": "array",
             "items": {
                 "type": "object",
@@ -80,7 +80,7 @@
                         "$ref": "common.schema.json#/$defs/id"
                     },
                     "basis": {
-                        "description": "The claims that tie the service to the neighborhood. It names at least one. Where they name a street, a company or a station and not this service, the reasoning says how they are of it.",
+                        "description": "The claims that tie the service to the neighborhood. It names at least one. Where they name a street, a company or a station and not this service, the reasoning says how they are of it. For a line here only because it ran through the middle, they are the claims that put its rails there, with `inferred`, and the reasoning says that no source names it of the neighborhood.",
                         "$ref": "common.schema.json#/$defs/basis",
                         "type": "object",
                         "required": ["claims"]
