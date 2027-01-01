@@ -71,12 +71,14 @@ AC Transit's Major Investment Study compared light rail, bus rapid transit and a
 | Cost for each new rider         | about $6          | about $15          | about $23          |
 
 - **Light rail was barely faster:** "LRT would provide only a 2 to 10 percent improvement over BRT."
+- **Three streets were looked at in the north:** "College Avenue (Line 51), Telegraph Avenue (Line 40), and Shattuck Avenue (Line 43)." Source: [AC Transit, Line 1R study, 2011](https://oaklandca.s3.us-west-1.amazonaws.com/oakca1/groups/pwa/documents/report/oak044333.pdf), section 2.1.
 - **The decision.** AC Transit's board chose the bus on 2 August 2001, "with the understanding that Light Rail Transit will be considered as a long-term goal." And: "The design will not preclude a potential future upgrade to light rail transit (LRT) and will attempt to maximize the investments in BRT that would be usable if an LRT project were developed later." Source: [Resolution 2018](http://web.archive.org/web/20020613030214/http://www.actransit.org:80/onthehorizon/mis.wu).
 - **The reason given.** "BRT was selected because it could provide many of the same features as LRT at a much lower cost and with fewer traffic, parking and construction impacts." Source: the summary report.
 - **The public wanted rail.** "Much of the public feedback supported LRT, although there were concerns raised about its high cost, construction impacts and electricity usage." In Oakland, "Community input in Oakland in particular tended to favor BRT over LRT." Source: [volume 3](http://web.archive.org/web/20040731102233/http://www.actransit.org:80/pdf/BRT_Vol3_4.pdf). California had an electricity crisis that year.
 - **College Avenue was dropped though it had more riders,** because "residents and business owners along College Avenue viewed the construction disruption, parking reduction and traffic impacts as extremely undesirable". Source: the study.
 - **Berkeley's mayor,** Shirley Dean: "My first love is light rail, but it's a much more complicated project and much more expensive". Source: [Berkeley Daily Planet, 25 July 2001](https://www.berkeleydailyplanet.com/issue/2001-07-25/full_text). The Telegraph merchants' district said the year before that "Light rail should be a priority": [Berkeley Daily Planet, 14 April 2000](https://www.berkeleydailyplanet.com/issue/2000-04-14/full_text).
 - **Advocates for transit backed the bus.** A coalition of 80 groups called better buses on San Pablo and Telegraph "a viable alternative to construction of a light rail system, which would be significantly more expensive to construct and operate", and one of its staff called the bus "light-rail with rubber wheels". Source: [World Class Transit, 2000](https://transformca.org/wp-content/uploads/2025/01/2000-World-Class-Transit-for-the-Bay-Area.pdf), [Berkeley Daily Planet, 21 December 2001](https://www.berkeleydailyplanet.com/issue/2001-12-21/full_text).
+- **So did the cyclists.** The East Bay Bicycle Coalition told its members the committee chose the bus "recognizing that light rail was too expensive, and that BRT would offer the same fast, high-quality service as the rail option", and urged them "to join some eleven other groups in stating a preference for BRT." Source: [its newsletter, August 2001](https://bikeeastbay.org/wp-content/uploads/2023/07/august2001.pdf), page 3.
 - **A tram without wires was ruled out** as not yet invented: the study set aside power picked up in the street as still under development. Source: volume 2 of the study, as an agent reported it. The words were not checked.
 
 ### 2001: Berkeley's General Plan, Policy T-5
@@ -112,6 +114,7 @@ The votes are in `bay-area-today.md`. This is who fought, what they said, and wh
 - **Supporters spoke of carbon and minutes,** and of opponents with contempt. The campaign against Measure KK mailed a stranded polar bear. After the loss the TransForm planner wrote of "logic lost and mob-rule reigns in Berkeley".
 - **Who turned up decided it.** At the council's meeting of 29 April 2010, 66 people spoke against building, 23 for, and 5 for studying everything. Source: [Berkeley Daily Planet, 4 May 2010](https://www.berkeleydailyplanet.com/issue/2010-05-04/article/35234). Five months after 77% of voters had refused to block bus lanes.
 - **Their other arguments:** halving Telegraph's lanes would push traffic onto side streets, the buses run empty, the bus maker was disliked, AC Transit was not trusted, construction would kill shops, and the line would copy BART.
+- **The opponents claimed the 1966 vote as theirs.** Their site: "Why does BART run underground throughout Berkeley while other East Bay cities are split by its elevated rails? Because Berkeley voters of the 1960's insisted on a choice!" And: "Measure KK is in the same tradition". It also asked whether "AC Transit, operator of a municipal bus system", was fit to build "a huge urban infrastructure project". Source: [Berkeleyans for Better Transportation Options](https://friendofberkeley.com/bbtop/).
 
 #### Where rail came into it
 
@@ -231,6 +234,7 @@ All in force on 31 December 2026.
 - **Pride of place.** Oakland's mayor and Emeryville's council members in 2013 and 2014.
 - **It comes up unasked.** In Berkeley's housing workshops: "Restoration of key system would help". In the Telegraph survey of 2025, a wish "to reestablish a focused light rail option". In the Daily Californian in 2014: "We want them back." Source: [Daily Californian](https://www.dailycal.org/archives/a-brief-history-of-berkeley-s-trolley-system/article_a1712cb2-a039-5b79-b701-1e1cbf6624ef.html).
 - **Streetsblog's editor** is the steadiest voice for it in print, and wrote of the bus line's opening that "constructing true BRT, with train-like amenities and new pavement, ends up costing just as much as rail." Source: [Streetsblog, 7 August 2020](https://sf.streetsblog.org/2020/08/07/oakland-brt-line-opens-sunday).
+- **A transit blog's maps of 2007** drew new lines for the inner East Bay as BART and said: "More realistically, a new AC Transit light rail division would serve the highest ridership corridors more than adequately." One line ran from Rockridge by Elmwood and Telegraph to downtown Berkeley and down University. Source: [Transbay Blog, maps](https://transbayblog.com/fantasy-transit-maps/), [20 December 2007](https://transbayblog.com/2007/12/20/subway-dream-east-bay/).
 
 ## How the end of the trams is remembered
 
@@ -275,6 +279,16 @@ These are readings of the record, not decisions. Nothing here is a rule for copy
 - **One street, shown working, is what the post-mortems ask for.** That sits against the campaign's view that one line argued alone loses at the council. The post-mortems are about building, and the campaign's view is about winning support first.
 - **University Avenue has a date:** a corridor plan due by the end of 2029, on a street whose own plan gave rail "20 to 30 years" in 1996.
 
+## A tram under the campus
+
+Not a past attempt. These are sources given for the idea of a tram in a tunnel under the university's campus. None was read beyond what is said here, and the idea itself has not been researched.
+
+- **Seattle has a light rail station at its university,** reached through "3.3 miles of twin-bored tunnels", next to the stadium. Source: [Seattle Design Commission, 2016](https://seattle.gov/design-commission/unpublish/design-excellence-awards/2016-awards/uw-light-rail-station).
+- **The university there made the railway sign for what trains do to laboratories:** an "Operations and Maintenance Agreement for Vibration and Magnetic Fields on University of Washington Transportation Easement". Source: [Sound Transit, Motion M2021-42](https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/FinalRecords/2021/Motion%20M2021-42.pdf). A battery tram draws no current from a wire or rail, which is most of what makes such fields. Whether that settles it was not looked into.
+- **Berkeley's campus already has a tunnel under Campanile Way,** an "existing reinforced concrete utility/steam tunnel", repaired in 2024 because its concrete was failing. Source: [Plant Construction](https://plantconstruction.com/projects/uc-berkeley-steam-tunnel/).
+- **The Hayward Fault runs under the east of the campus,** at the stadium. Source: [Northern California Geological Society, field trip guide, 2008](https://seismo.berkeley.edu/hayward/hf_trip.pdf).
+- **The campus plan of 2022 proposes a shuttle through the central campus,** so the university has said it wants a route there. Source: the Campus Master Plan, above.
+
 ## Not found, and where it was looked for
 
 - **The 1993 Alternative Modes Analysis itself.** Web searches only. Library catalogs were not searched. AC Transit's district secretary or the regional agencies' library may hold it. Still wanted from it: its corridors other than San Pablo and Telegraph, its costs, and whether it looked at trolleybuses.
@@ -285,7 +299,7 @@ These are readings of the record, not decisions. Nothing here is a rule for copy
 - **The Broadway study's final report of 2014,** and the date Oakland's council voted not to recommend streetcars.
 - **A thesis or paper on Berkeley's opposition to the bus.**
 - **Reddit, and comments on Berkeleyside.** Neither could be read. Berkeleyside, Next City and most Chronicle pages refused the fetch.
-- **The university's long range plans of 2005 and 2021,** the West Berkeley Plan and the South Shattuck plan. Not read: the first two were not located and the others are scans.
+- **The university's long range plans of 2005 and 2021,** the West Berkeley Plan and the South Shattuck plan. Not read: the first two were not located and the others are scans. The university's [Campus Master Plan of 2022](https://www.sfgate.com/file/100/68/10068-UC-Berkeley-Campus-Master-Plan_2022.pdf) was searched: it has no light rail, streetcar or tram, and proposes a shuttle route through the central campus.
 - **A poll of rail against bus here,** and any current campaign for trams.
 
 ## Not followed up
@@ -298,3 +312,5 @@ These are readings of the record, not decisions. Nothing here is a rule for copy
 - **Berkeley's council on the three-city study,** 28 October 2014.
 - **The Berkeley Daily Planet after June 2010.**
 - **The San Pablo Avenue Specific Plan as adopted.**
+- **The three-city study's outreach summary of 2014,** for what people said of streetcars to Berkeley's BART stations. Emeryville's site refused the fetch: [phase 2 outreach summary](https://www.emeryville.org/files/assets/city/v/1/development/documents/planning/transit-study/5-ebots-phase-ii-outreach-summary_final_201406181011197458_201411051918581050.pdf).
+- **Two sources on the historic lines that no record uses yet:** a map and route list of [the network in 1944](https://tundria.com/trams/USA/SanFrancisco-1944.php), and the plaque for [the La Loma Steps](https://berkeleyplaques.org/plaque/la-loma-steps/), said to lead to the Euclid Avenue line. They belong with `network-maps.md` and `traces.md`.
