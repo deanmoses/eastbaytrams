@@ -152,7 +152,7 @@ The nearest thing to this campaign that has been tried, and it was in Oakland.
 - **SPUR:** "Downtown Oakland might benefit from a streetcar however, the case has not yet been made". Source: the same.
 - **The city's own lead on it conceded the weak point:** "One of the most credible and convincing national critiques against streetcars is that they are too slow to be worth the major investment". Source: the same.
 - **Jarrett Walker,** a transit consultant, warned in 2010 against "Streetcars that are promoted based on explicit denigration of buses", and that "A trapped streetcar can easily turn a small obstruction into a large one." Source: [Human Transit](https://humantransit.org/2010/06/oakland-a-new-streetcar-proposal.html).
-- **How it ended.** No vote against it was found. The 2019 draft of the downtown plan does not contain the word, and the city now builds bus lanes on Broadway.
+- **How it ended.** No vote against it was found. The 2019 draft of the downtown plan does not contain the word, and the city now builds bus lanes on Broadway, from 2027 to 2029. Its page for that work asks "Why doesn't Broadway have light rail or streetcars instead of buses?" and answers: "Constructing light rail or streetcars today is extremely costly and does not allow the flexibility of service that buses provide." Source: [City of Oakland](https://www.oaklandca.gov/Government/Oakland-Improvement-Projects/Broadway-Streetscape-Improvements), as updated on 25 November 2026.
 
 ### 2013 to 2015: the Emeryville-Berkeley-Oakland Transit Study
 
@@ -160,6 +160,9 @@ The nearest thing to this campaign that has been tried, and it was in Oakland.
 - **Cost.** $30 million for each mile of track, after Seattle: $129 to $148 million for West Oakland's 4.3 miles and $159 to $183 million for Emeryville's 5.3. The report's total does not add up.
 - **Oakland stopped it.** "The Oakland City Council approved its Public Works Committee recommendation, which began with 'Do not recommend metal-rail streetcars.'" And: "the Oakland City Council has requested that this report not recommend streetcars. This is based on concerns regarding cost, route rigidity, and conflicts with bicycles and freight trucks."
 - **What the public told it:** "Streetcars are inflexible and can lead to gentrification." "The cost of a streetcar could pay for many buses."
+- **At its workshops of 2014 the streetcar came second.** Asked for the mode they preferred, 16 people chose a shuttle, 13 a streetcar, 5 a branded bus and 4 an ordinary bus. Most would pay more than $3 to ride a streetcar and less than $2 to ride a shuttle. Source: [outreach summary, 10 June 2014](https://www.emeryville.org/files/assets/city/v/1/development/documents/planning/transit-study/5-ebots-phase-ii-outreach-summary_final_201406181011197458_201411051918581050.pdf), pages 11 to 15. The site refuses a plain fetch and opens in a browser.
+- **People there asked for one in Berkeley:** "Streetcar service from Amtrak to North Berkeley that extends to Downtown Berkeley". For the route on Hollis: "High potential for streetcar, except along Ashby due to traffic congestion".
+- **The same workshops listed both sides.** Against: "Impractical and inflexible form of public transit due to required route certainty", "Loss of travel lane to streetcar is problematic", "Streetcars are vulnerable to road obstructions". For: "Streetcars are not affected by potholes which creates a smoother ride for passengers", and "Facilitates development and supports the growth of transit villages".
 - **Emeryville's council backed it unanimously.** Council member Nora Davis: "I believe streetcars in the East Bay, especially this inner East Bay, is absolutely the future". Source: [E'ville Eye, 18 November 2014](https://evilleeye.com/news-commentary/development/ebot-study-session-reveals-ambitious-streetcar-plan-east-bay/).
 - **Then nothing.** The plan's first step was to find a sponsor, and none was named. Emeryville's General Plan still says the city "will investigate and implement, if appropriate, fixed guideway transit systems, such as streetcars or personal rapid transit (PRT)."
 
@@ -235,6 +238,7 @@ All in force on 31 December 2026.
 - **It comes up unasked.** In Berkeley's housing workshops: "Restoration of key system would help". In the Telegraph survey of 2025, a wish "to reestablish a focused light rail option". In the Daily Californian in 2014: "We want them back." Source: [Daily Californian](https://www.dailycal.org/archives/a-brief-history-of-berkeley-s-trolley-system/article_a1712cb2-a039-5b79-b701-1e1cbf6624ef.html).
 - **Streetsblog's editor** is the steadiest voice for it in print, and wrote of the bus line's opening that "constructing true BRT, with train-like amenities and new pavement, ends up costing just as much as rail." Source: [Streetsblog, 7 August 2020](https://sf.streetsblog.org/2020/08/07/oakland-brt-line-opens-sunday).
 - **A transit blog's maps of 2007** drew new lines for the inner East Bay as BART and said: "More realistically, a new AC Transit light rail division would serve the highest ridership corridors more than adequately." One line ran from Rockridge by Elmwood and Telegraph to downtown Berkeley and down University. Source: [Transbay Blog, maps](https://transbayblog.com/fantasy-transit-maps/), [20 December 2007](https://transbayblog.com/2007/12/20/subway-dream-east-bay/).
+- **A map from Reddit reached the student paper in 2014:** "The Berkeley, Emeryville and Albany Metro is a hypothetical light-rail system designed by some really cool person on the Internet". The paper liked it and gave students' doubts: a bicycle reaches anywhere on the map in 15 or 20 minutes, "And what about the cost of building and operating a light rail?" Source: [Daily Californian, 29 January 2014](https://www.dailycal.org/archives/we-dream-of-beam-berkeley-emeryville-and-albany-metro/article_b7731923-4ec0-5718-9e1e-d938cacf9419.html).
 
 ## How the end of the trams is remembered
 
@@ -300,13 +304,12 @@ Not a past attempt. These are sources given for the idea of a tram in a tunnel u
 - **The tally of AC Transit's vote of 2 August 2001,** and any Berkeley Daily Planet report of it.
 - **The Broadway study's final report of 2014,** and the date Oakland's council voted not to recommend streetcars.
 - **A thesis or paper on Berkeley's opposition to the bus.**
-- **Reddit, and comments on Berkeleyside.** Neither could be read. Berkeleyside, Next City and most Chronicle pages refused the fetch.
+- **Reddit, and Berkeleyside's own pieces and comments.** Reddit cannot be read by any of the tools, a browser included. Berkeleyside's search returned nothing for "streetcars" or "light rail" on 31 December 2026, which is the search failing and not the paper's silence. Next City and most Chronicle pages refused the fetch and were not tried in a browser.
 - **The university's long range plans of 2005 and 2021,** the West Berkeley Plan and the South Shattuck plan. Not read: the first two were not located and the others are scans. The university's [Campus Master Plan of 2022](https://www.sfgate.com/file/100/68/10068-UC-Berkeley-Campus-Master-Plan_2022.pdf) was searched: it has no light rail, streetcar or tram, and proposes a shuttle route through the central campus.
 - **A poll of rail against bus here,** and any current campaign for trams.
 
 ## Not followed up
 
-- **Daily Californian, 29 January 2014,** "We dream of BEAM: Berkeley, Emeryville and Albany Metro", a light rail idea on the Key Route. The page refused the fetch.
 - **A "rail referendum"** that a letter of July 2004 says a council member floated. Source: [Berkeley Daily Planet, 9 July 2004](https://www.berkeleydailyplanet.com/issue/2004-07-09/full_text).
 - **A letter of 5 June 2001** urging a Berkeley bond for a light rail system across the city. Its excerpt is with the saved texts, unread.
 - **The council's minutes of 29 April 2010** and the commissions' of 2008 to 2010, for what was said of rail.
@@ -314,5 +317,4 @@ Not a past attempt. These are sources given for the idea of a tram in a tunnel u
 - **Berkeley's council on the three-city study,** 28 October 2014.
 - **The Berkeley Daily Planet after June 2010.**
 - **The San Pablo Avenue Specific Plan as adopted.**
-- **The three-city study's outreach summary of 2014,** for what people said of streetcars to Berkeley's BART stations. Emeryville's site refused the fetch: [phase 2 outreach summary](https://www.emeryville.org/files/assets/city/v/1/development/documents/planning/transit-study/5-ebots-phase-ii-outreach-summary_final_201406181011197458_201411051918581050.pdf).
 - **Two sources on the historic lines that no record uses yet:** a map and route list of [the network in 1944](https://tundria.com/trams/USA/SanFrancisco-1944.php), and the plaque for [the La Loma Steps](https://berkeleyplaques.org/plaque/la-loma-steps/), said to lead to the Euclid Avenue line. They belong with `network-maps.md` and `traces.md`.
