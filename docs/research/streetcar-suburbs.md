@@ -34,7 +34,7 @@ What the term means, where it comes from, which East Bay places a source calls o
 | The hills of Oakland and Berkeley                  | The East Bay Express, 2015, which goes on to name Northbrae, Crocker Highlands and Upper Rockridge | `data/evidence/claims/east-bay-express-secret-staircases/streetcar-suburbs-spread-into-the-hills.json`                                                                                                                        |
 
 - **Piedmont's document was read at the city's own site.** The chapter there is the one updated in 2024, and it has the same two sentences as the copy of 2011 that History of Piedmont links to. The town's record still cites History of Piedmont's quotation of it, `history-of-piedmont/piedmont-originated-as-a-streetcar-suburb`: cite the city's own claim when that record is next changed.
-- **The Express does not call the three neighborhoods streetcar suburbs in so many words.** It has the "emerging trend" send the two towns into the hills, then names the three as hills neighborhoods of those years. Northbrae's own sources are in `neighborhoods.md`.
+- **The Express does not call the three neighborhoods streetcar suburbs in so many words.** It has the "emerging trend" send the two towns into the hills, then names the three as hills neighborhoods of those years. Northbrae's own sources are in `neighborhoods/northbrae.md`.
 - **Grand Lake and Piedmont Avenue** have no source read that uses the term, and Rockridge has the paper of 2005 alone. All three have KQED's sentence that the tram lines created their shopping streets, `kqed-2026/commercial-districts-along-the-streetcar-lines`, which is what makes a neighborhood of a set of houses, and is enough to call them neighborhoods the trams built.
 - **Wikipedia's category "Streetcar suburbs"** holds sixteen East Bay articles: Claremont, the Dimond District, Elmhurst, Elmwood, Glenview, Laurel, the Lorin District, Maxwell Park, Millsmont, Oakmore, Piedmont Avenue, Rockridge, South Berkeley, Thousand Oaks, Trestle Glen and Westbrae. A category is an editor's label with no source, and only the article on Elmwood cites one for it, the paper of 1997. Use the list as places to look into, never as a source.
 
@@ -51,7 +51,7 @@ The campaign's case for these pages is that trams made pleasant, walkable neighb
 - **Who lived there.** The guide has streetcar suburbs draw "a wide range of people from the working to upper-middle class, with the great majority being middle class". It says so in the same breath as low fares and cheap land, which is the argument from cost the campaign leaves alone.
 - **A tram went three times as far as a walk.** The guide has the electric streetcar let people "travel in 10 minutes as far they could walk in 30 minutes". The PDF's text has "io" for the 10, so read the page before quoting it.
 
-- **Elmwood's own research** is in `neighborhoods.md`: Berkeley refused the historic district in 2026, and the paper of 2005 has such places "known for the comfortable scale of the streets and blocks, the canopy of street trees, the variety of architectural expressions, and the connection of buildings to the street".
+- **Elmwood's own research** is in `neighborhoods/elmwood.md`: Berkeley refused the historic district in 2026, and the paper of 2005 has such places "known for the comfortable scale of the streets and blocks, the canopy of street trees, the variety of architectural expressions, and the connection of buildings to the street".
 
 ## Not found, and not read
 

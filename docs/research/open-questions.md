@@ -590,7 +590,7 @@ Many questions below end at the same few sources, none of which a session can re
 
 ### What was not found of Northbrae
 
-- **Bears on:** a neighborhood page for Northbrae, which is not built, and the tracks `ot-the-alameda` and `ot-martin-luther-king-jr-way`. `neighborhoods.md` has what was found.
+- **Bears on:** a neighborhood page for Northbrae, which is not built, and the tracks `ot-the-alameda` and `ot-martin-luther-king-jr-way`. `neighborhoods/northbrae.md` has what was found.
 - **Not found:**
     - **The first day of the tram to the tract.** After 28 April 1907, when buyers were driven from Berkeley station, and by 15 March 1908.
     - **Who owned the land before 1907.** The advertisements say only that it was "under one ownership".
@@ -606,7 +606,7 @@ Many questions below end at the same few sources, none of which a session can re
 
 ### What was not found of Elmwood
 
-- **Bears on:** the neighborhood `elmwood`, whose page is not built, and the services `key-6`, `key-31` and `ot-ashby`. `neighborhoods.md` has what was found.
+- **Bears on:** the neighborhood `elmwood`, whose page is not built, and the services `key-6`, `key-31` and `ot-ashby`. `neighborhoods/elmwood.md` has what was found.
 - **Not found:**
     - **A source of the time that says the tram made Elmwood or its shops.** The advertisements of 1905 to 1912 sell lots and houses on the tram. The test rests on a scholar, the heritage association and a plaque, all of today.
     - **The paper of 1997 beyond its abstract.** Wikipedia cites its page 32 for "Developed as a streetcar suburb located in open land away from the central city".
@@ -642,7 +642,7 @@ Many questions below end at the same few sources, none of which a session can re
 - **Street claims the move from the old data wrote, with none of the source's words, and a later change stopped citing:**
     - `data/evidence/claims/tundria-1932/shattuck-ave.json`: the track on Shattuck Avenue cites the list's route 4 for it.
     - `data/evidence/claims/railroad-commission-volumes/kala-bagai-way-unnamed.json`: the two tracks on Kala Bagai Way cite the claims that hold decision 15634's words.
-- **Northbrae, for a neighborhood's record that is not made yet.** `neighborhoods.md` says what each tells:
+- **Northbrae, for a neighborhood's record that is not made yet.** `neighborhoods/northbrae.md` says what each tells:
     - `data/evidence/claims/oakland-tribune/1911-11-19-walk-from-the-key-route-terminus-to-the-circle.json`, `data/evidence/claims/oakland-tribune/1911-11-19-ornamentation-leading-to-the-union-station.json`, `data/evidence/claims/oakland-tribune/1911-11-19-southern-pacific-at-the-same-point-as-the-key-route.json`, `data/evidence/claims/oakland-tribune/1911-11-12-business-area-at-the-key-route-terminus.json` and `data/evidence/claims/oakland-tribune/1911-11-13-joint-station-at-northbrae.json`: the Circle, the station and the lots for shops.
     - `data/evidence/claims/oakland-tribune/1907-04-20-northbrae-sale-begins-april-27.json`, `data/evidence/claims/oakland-tribune/1907-04-28-automobiles-from-berkeley-station-to-northbrae.json` and `data/evidence/claims/oakland-tribune/1908-03-28-northbrae-held-back-by-one-owner.json`: the first sale of lots.
     - `data/evidence/claims/oakland-tribune/1924-11-21-four-new-stores-on-the-key-route-line.json`: shops.

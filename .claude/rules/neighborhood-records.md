@@ -1,14 +1,14 @@
 ---
 paths:
     - 'data/rail/neighborhoods/**'
-    - 'docs/research/neighborhoods.md'
+    - 'docs/research/neighborhoods/**'
 ---
 
 # The neighborhoods' records
 
 A neighborhood is a part of a town that people know by a name today, and that the historic trams or trains made. `data/schemas/neighborhood.schema.json` says what its record holds, and `.claude/rules/page-copy.md` how its `page` is written.
 
-- **Research it first, in `docs/research/neighborhoods.md`,** as Northbrae is there: the test, its lines with what ties each to it, its tracts, and what was looked for and not found. A candidate that fails the test, or that nobody has judged, stays there and gets no record.
+- **Research it first, in a file of its own in `docs/research/neighborhoods/`,** as Northbrae is there: the test, its lines with what ties each to it, its tracts, and what was looked for and not found. A candidate that fails the test, or that nobody has judged, stays there and gets no record.
 - **The test is a source's own word,** that the neighborhood was built around the trams or trains, or that they made its center or its shopping street. `docs/research/streetcar-suburbs.md` lists the East Bay places a source says it of. Never qualify one on dates, on a map, or on Wikipedia's category of streetcar suburbs.
 - **Say "neighborhood", not "suburb",** and "tram" or "train" each where it is true: a neighborhood made by the ferry trains was not built by trams.
 - **Never write that the tram came before the lots, or the lots before the tram,** unless the record holds both days. Each has been true of a neighborhood here.
